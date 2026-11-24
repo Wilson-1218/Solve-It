@@ -27,9 +27,9 @@ export const seniorAlgebraLessons = [
     ],
     illustration: {
       stem: ["解 x² − 5x + 6 = 0。", "Solve x² − 5x + 6 = 0."],
-      locate: ["這是 a = 1、b = −5、c = 6。兩個數的積是 6、和是 −5，所以左方可以分解。", "Here a = 1, b = −5 and c = 6. Two numbers with product 6 and sum −5 factor the left side."],
+      locate: ["這是 a = 1、b = −5、c = 6。兩根之和是 −b/a = 5，兩根之積是 c/a = 6，所以找和為 5、積為 6 的兩數。", "Here a = 1, b = −5 and c = 6. The sum of the roots is −b/a = 5 and the product is c/a = 6, so look for two numbers that add to 5 and multiply to 6."],
       steps: [
-        { methodId: "sum-and-product", tex: String.raw`2+3=5,\quad 2\times 3=6`, note: ["兩數之和對上中間項的絕對值，兩數之積對上常數項。", "The sum matches the absolute value of the middle coefficient. The product matches the constant term."] },
+        { methodId: "sum-and-product", tex: String.raw`2+3=5,\quad 2\times 3=6`, note: ["2 與 3 的和是 −b/a = 5，積是 c/a = 6。", "2 and 3 add to −b/a = 5 and multiply to c/a = 6."] },
         { methodId: "factorisation", tex: String.raw`(x-2)(x-3)=0`, note: ["中間是減，所以兩個因式都用減號。", "The middle term is subtracted, so both factors use a minus sign."] },
         { methodId: "factorisation", tex: String.raw`x-2=0\quad\text{or}\quad x-3=0`, note: ["乘積為零，所以其中一個因式為零。", "The product is zero, so one of the factors is zero."] },
       ],

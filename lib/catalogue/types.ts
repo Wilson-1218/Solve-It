@@ -99,7 +99,17 @@ export interface TriangleFigure {
 /** Original sketch for a practice item. The drawing is not taken from a paper. */
 export interface PlotFigure {
   kind: "plot";
-  preset: "dot-rows" | "lattice-count" | "param-region" | "min-vertex" | "intercept-region" | "mix-region";
+  preset:
+    | "dot-rows"
+    | "lattice-count"
+    | "param-region"
+    | "min-vertex"
+    | "intercept-region"
+    | "mix-region"
+    | "asgs-dots"
+    | "asgs-theatre"
+    | "asgs-doors"
+    | "asgs-sectors";
   caption: Localized;
 }
 

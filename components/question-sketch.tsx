@@ -20,6 +20,10 @@ export function QuestionSketch({
         {figure.preset === "min-vertex" ? <MinVertex /> : null}
         {figure.preset === "intercept-region" ? <InterceptRegion /> : null}
         {figure.preset === "mix-region" ? <MixRegion /> : null}
+        {figure.preset === "asgs-dots" ? <AsgsDots /> : null}
+        {figure.preset === "asgs-theatre" ? <AsgsTheatre locale={locale} /> : null}
+        {figure.preset === "asgs-doors" ? <AsgsDoors /> : null}
+        {figure.preset === "asgs-sectors" ? <AsgsSectors /> : null}
       </g>
     </svg>
   );
@@ -156,6 +160,113 @@ function MixRegion() {
       <Label x={X(0.9)} y={Y(3.35)}>x + y = 4</Label>
       <Label x={X(3.6)} y={Y(0) + 16}>x</Label>
       <Label x={X(0) - 12} y={Y(3.7)}>y</Label>
+    </>
+  );
+}
+
+function AsgsDots() {
+  const arms = [1, 2, 3];
+  return (
+    <>
+      {arms.map((n, index) => {
+        const ox = 48 + index * 78;
+        const stem = n + 1;
+        return (
+          <g key={n}>
+            {Array.from({ length: stem }, (_, i) => (
+              <circle key={`s${i}`} cx={ox} cy={150 - i * 14} r="3" fill={ink} stroke="none" />
+            ))}
+            {Array.from({ length: n }, (_, i) => (
+              <circle key={`l${i}`} cx={ox - 12 - i * 12} cy={150 - (stem - 1) * 14 - 12 - i * 10} r="3" fill={ink} stroke="none" />
+            ))}
+            {Array.from({ length: n }, (_, i) => (
+              <circle key={`r${i}`} cx={ox + 12 + i * 12} cy={150 - (stem - 1) * 14 - 12 - i * 10} r="3" fill={ink} stroke="none" />
+            ))}
+            <Label x={ox} y={176}>{`T${n}`}</Label>
+          </g>
+        );
+      })}
+      <Label x={286} y={100}>⋯</Label>
+    </>
+  );
+}
+
+function AsgsTheatre({ locale }: { locale: Locale }) {
+  const row = (y: number, start: string, end: string, seats: number) => (
+    <>
+      {Array.from({ length: seats }, (_, index) => (
+        <rect key={`${y}-${index}`} x={78 + index * 22} y={y} width="18" height="16" strokeWidth="1.1" />
+      ))}
+      <line x1={78 + seats * 22} y1={y + 8} x2={214} y2={y + 8} strokeWidth="1.1" strokeDasharray="3 3" />
+      <rect x={218} y={y} width="18" height="16" strokeWidth="1.1" />
+      <Label x={87} y={y - 4} size={10}>{start}</Label>
+      <Label x={227} y={y - 4} size={10}>{end}</Label>
+    </>
+  );
+  return (
+    <>
+      <Label x={40} y={36} size={11}>{locale === "en" ? "1st" : "第 1 行"}</Label>
+      {row(28, "001", "018", 4)}
+      <Label x={40} y={92} size={11}>{locale === "en" ? "2nd" : "第 2 行"}</Label>
+      {row(84, "019", "039", 5)}
+    </>
+  );
+}
+
+function AsgsDoors() {
+  const doors = [92, 74, 58, 44];
+  return (
+    <>
+      {doors.map((w, index) => {
+        const x = 160 - w / 2;
+        const y = 168 - index * 6;
+        const h = w * 0.72;
+        return (
+          <path
+            key={w}
+            d={`M${x} ${y} V${y - h} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y - h} V${y}`}
+            strokeWidth="1.3"
+          />
+        );
+      })}
+    </>
+  );
+}
+
+function AsgsSectors() {
+  const ox = 58;
+  const oy = 164;
+  const leg = 120;
+  const radii = [leg / Math.SQRT2, leg / 2, leg / (2 * Math.SQRT2)];
+  return (
+    <>
+      <line x1={ox} y1={oy} x2={ox + leg} y2={oy} strokeWidth="1.3" />
+      <line x1={ox} y1={oy} x2={ox} y2={oy - leg} strokeWidth="1.3" />
+      <line x1={ox} y1={oy - leg} x2={ox + leg} y2={oy} strokeWidth="1.3" />
+      {radii.slice(0, 2).map((radius) => (
+        <line
+          key={radius}
+          x1={ox}
+          y1={oy - radius}
+          x2={ox + radius}
+          y2={oy}
+          strokeWidth="1.05"
+        />
+      ))}
+      {radii.map((radius) => (
+        <path
+          key={`arc-${radius}`}
+          d={`M${ox} ${oy - radius} A${radius} ${radius} 0 0 0 ${ox + radius} ${oy}`}
+          strokeWidth="1.15"
+        />
+      ))}
+      <path d={`M${ox} ${oy - 8} h8 v8`} strokeWidth="1.1" />
+      <circle cx={ox + leg / 2} cy={oy - leg / 2} r="2.3" fill={ink} stroke="none" />
+      <Label x={ox - 10} y={oy + 16}>O</Label>
+      <Label x={ox} y={oy - leg - 6}>A₁</Label>
+      <Label x={ox + leg + 12} y={oy + 4}>B₁</Label>
+      <Label x={ox + leg / 2 + 14} y={oy - leg / 2 - 4}>C₁</Label>
+      <Label x={ox + radii[0] + 2} y={oy + 16}>B₂</Label>
     </>
   );
 }

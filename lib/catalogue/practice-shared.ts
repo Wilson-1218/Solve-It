@@ -11,6 +11,7 @@ export function school(spec: {
   level: LevelTag;
   difficulty: Difficulty;
   section: "mc" | "long";
+  note?: [string, string];
   methods: MethodTag[];
   stem: Question["stem"];
   figure?: FigureSpec;
@@ -26,7 +27,7 @@ export function school(spec: {
     level: spec.level,
     difficulty: spec.difficulty,
     paperPlacement: "none",
-    sourceNote: spec.section === "mc" ? mcNote : longNote,
+    sourceNote: spec.note ? L(spec.note[0], spec.note[1]) : spec.section === "mc" ? mcNote : longNote,
     methodTags: spec.methods,
     stem: spec.stem,
     figure: spec.figure,

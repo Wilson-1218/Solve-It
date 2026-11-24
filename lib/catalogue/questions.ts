@@ -1,4 +1,5 @@
 import { methods } from "./methods";
+import { asgsPractice } from "./practice-asgs";
 import { inequalityPractice } from "./practice-inequalities";
 import { sequencePractice } from "./practice-sequences";
 import { statisticsPractice } from "./practice-statistics";
@@ -18,6 +19,7 @@ export const questions: Question[] = [
   ...sequencePractice,
   ...inequalityPractice,
   ...statisticsPractice,
+  ...asgsPractice,
   {
     id: "cp-14-area-example",
     subjectId: "math-compulsory",

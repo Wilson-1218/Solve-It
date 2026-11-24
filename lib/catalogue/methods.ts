@@ -108,6 +108,9 @@ export const methods = {
   "population-sample": tag("population-sample", "樣本與總體", "sample and population"),
   "sampling-method": tag("sampling-method", "抽樣方法", "sampling method"),
   "questionnaire-design": tag("questionnaire-design", "問卷設計", "questionnaire design"),
+  "recurrence-relation": tag("recurrence-relation", "遞推關係", "recurrence relation"),
+  installment: tag("installment", "分期付款", "repayment by installments"),
+  "infinite-geometric-sum": tag("infinite-geometric-sum", "無窮等比求和", "infinite geometric sum"),
 } as const satisfies Record<string, MethodTag>;
 
 function tag(id: string, zhHK: string, en: string): MethodTag {

@@ -1,8 +1,8 @@
 # Solve It
 
-逐步教學數學。給香港中四至中六學生用的雙語網站，現階段只收錄數學科必修部分的課題目錄，以及一課原創例子。
+逐步教學數學。給香港中四至中六，以及初中銜接用的雙語網站。必修部分和初中單元都有基本教學；等差數列與等比數列另有校內練習。
 
-Solve It is a bilingual study site for Hong Kong Secondary 4 to 6. This version ships the Compulsory Part topic catalogue and one original sample lesson.
+Solve It is a bilingual study site for Hong Kong secondary mathematics. Compulsory Part and junior units each have a basic lesson. Arithmetic and geometric sequences also have original school practice.
 
 預設語言是繁體中文（香港）。頁首可以一按切換英文，選擇會記在這部瀏覽器的 `localStorage`（`solve-it.locale`）。課題代號、字母和公式不隨語言改變。
 
@@ -40,11 +40,13 @@ npm start
 | `lib/catalogue/junior-topics.ts` | 初中單元 `j-01` 至 `j-32` |
 | `lib/catalogue/subjects.ts` | 必修部分，以及單元一、單元二、初中數學、物理的預留位置 |
 | `lib/catalogue/lessons.ts` | 各課題的基本教學摘要 |
-| `lib/catalogue/questions.ts` | 題目。現時有一題例題和兩題練習，都是原創 |
+| `lib/catalogue/questions.ts` | 題目。cp-14 有例題；cp-07、cp-08、cp-18 有校內練習；cp-07 另有 80 題數列練習 |
 | `lib/catalogue/index.ts` | 查詢函式，並在載入時檢查目錄是否完整 |
 | `lib/i18n/messages.ts` | 介面文字 |
 
-課題本身沒有年級。中四、中五、中六只會寫在次序的每一列上。出版社次序目前是空的，待擁有人提供課本目錄後才填，不會臆造章次。
+課題本身沒有年級。中四、中五、中六只會寫在次序的每一列上。
+
+數列練習在 `/topics/cp-07`，網址保留工作紙的部分和印刷題號，例如 `/topics/cp-07/asgs-p1-q1`、`/topics/cp-07/asgs-p10-q12`。卷別留空。解題手法包括遞推關係、分期付款、無窮等比求和。
 
 `dse-paper-1` 和 `dse-paper-2` 是試卷一、試卷二的類型次序，不是任何一份試卷。舊的單一 `dse-paper` 次序已移除。牛津和培生次序可以重複同一課題，年級寫在次序的每一列。
 
@@ -56,9 +58,6 @@ npm start
 
 本站不轉載課本習題、出版社圖像或文憑試題目。樣本課文和練習是為 Solve It 寫的。
 
-## 尚未做
+## 部署
 
-- 出版社目錄對應
-- 其餘 19 個課題的課文和題目
-- 收題用的管理介面
-- 部署到 Cloudflare Workers
+本機不登入 Cloudflare，也不從這部機器執行 `wrangler deploy`。協調者可用 OpenNext 乾跑產出的 `jietifang` 套件上傳。不要改動 Workers `lijiao` 或 `simple-exam`。

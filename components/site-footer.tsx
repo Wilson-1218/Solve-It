@@ -1,0 +1,29 @@
+"use client";
+
+import { useLocale } from "@/components/locale-provider";
+import { curriculumSources } from "@/lib/catalogue";
+import { messages } from "@/lib/i18n/messages";
+
+export function SiteFooter() {
+  const { locale } = useLocale();
+
+  return (
+    <footer className="mt-16 border-t border-border">
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground">
+        <p className="max-w-3xl leading-7">{messages.footer.note[locale]}</p>
+        <div>
+          <p className="font-semibold text-foreground">{messages.footer.sources[locale]}</p>
+          <ul className="mt-2 space-y-1">
+            {curriculumSources.map((source) => (
+              <li key={source.id}>
+                <a className="underline decoration-border underline-offset-4 hover:text-foreground" href={source.href}>
+                  {source.title[locale]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

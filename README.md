@@ -1,3 +1,63 @@
-# New repo
+# Solve It
 
-This repo was created by a Cursor cloud agent.
+逐步教學數學。給香港中四至中六學生用的雙語網站，現階段只收錄數學科必修部分的課題目錄，以及一課原創例子。
+
+Solve It is a bilingual study site for Hong Kong Secondary 4 to 6. This version ships the Compulsory Part topic catalogue and one original sample lesson.
+
+預設語言是繁體中文（香港）。頁首可以一按切換英文，選擇會記在這部瀏覽器的 `localStorage`（`solve-it.locale`）。課題代號、字母和公式不隨語言改變。
+
+The default language is Traditional Chinese (Hong Kong). The header switches to English in one click and stores the choice in `localStorage` (`solve-it.locale`). Topic ids, letters, and formulae do not change with the language.
+
+## 本地預覽
+
+需要 Node.js 22 或更新。
+
+```bash
+npm install
+npm run dev
+```
+
+開發伺服器預設是 [http://localhost:3000](http://localhost:3000)。這個倉庫的預覽亦可指定其他埠：
+
+```bash
+npm run dev -- --port 43123 --hostname 127.0.0.1
+```
+
+正式建置：
+
+```bash
+npm run build
+npm start
+```
+
+## 目錄、標記、次序
+
+| 檔案 | 內容 |
+| --- | --- |
+| `lib/catalogue/types.ts` | 科目、課題、次序、題目、定位／計算步驟的型別 |
+| `lib/catalogue/topics.ts` | 必修部分 20 個學習單位，代號 `cp-01` 至 `cp-20` |
+| `lib/catalogue/sequences.ts` | `official`、`dse-paper`，以及空白的 `publisher.a`、`publisher.b` |
+| `lib/catalogue/subjects.ts` | 必修部分，以及單元一、單元二、初中數學、物理的預留位置 |
+| `lib/catalogue/lessons.ts` | 課題課文。現時只有「續三角學」 |
+| `lib/catalogue/questions.ts` | 題目。現時有一題例題和兩題練習，都是原創 |
+| `lib/catalogue/index.ts` | 查詢函式，並在載入時檢查目錄是否完整 |
+| `lib/i18n/messages.ts` | 介面文字 |
+
+課題本身沒有年級。中四、中五、中六只會寫在次序的每一列上。出版社次序目前是空的，待擁有人提供課本目錄後才填，不會臆造章次。
+
+`dse-paper` 是溫習用的類型次序，不是任何一份公開試卷。卷二用練習上的卷別篩選表示，不是另一套課題。
+
+題目可標：主課題、其他課題、基礎或非基礎、難度（基礎／標準／試題）、常見卷別（卷一甲部（1）、甲部（2）、乙部、卷二）、方法標籤、雙語題幹、平面圖，以及先定位、後計算的步驟。提示和正文分開，提示不給最後答案。
+
+## 內容界線
+
+課題名稱採用教育局《數學課程及評估指引》（中四至中六，2017 年 12 月更新）和 2021 年必修部分課程闡釋的正式用語。文件索引：<https://www.edb.gov.hk/tc/curriculum-development/kla/ma/curr/index2.html>
+
+本站不轉載課本習題、出版社圖像或文憑試題目。樣本課文和練習是為 Solve It 寫的。
+
+## 尚未做
+
+- 出版社目錄對應
+- 其餘 19 個課題的課文和題目
+- 收題用的管理介面
+- 部署到 Cloudflare Workers

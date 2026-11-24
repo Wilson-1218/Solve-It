@@ -5,10 +5,10 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LessonSummary } from "@/components/lesson-summary";
-import { QuestionWalkthrough } from "@/components/question-walkthrough";
 import { useLocale } from "@/components/locale-provider";
 import { useSequence } from "@/components/sequence-provider";
 import { getLesson, getQuestion, getQuestionsForTopic, getTopic, strandById } from "@/lib/catalogue";
+import { questionLead } from "@/lib/catalogue/preview";
 import type { PaperPlacement } from "@/lib/catalogue/types";
 import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
@@ -124,14 +124,36 @@ export function TopicDetail({ topicId }: { topicId: string }) {
             {filtered.length === 0 ? (
               <p className="leading-7 text-muted-foreground">{copy.filterEmpty[locale]}</p>
             ) : (
-              filtered.map((question, index) => (
-                <section key={question.id} className="border-t border-border pt-6">
-                  <h3 className="mb-4 text-xl font-semibold">
-                    {index + 1}. {question.role === "practice" ? copy.practice[locale] : copy.example[locale]}
-                  </h3>
-                  <QuestionWalkthrough question={question} />
-                </section>
-              ))
+              <ul className="grid gap-3">
+                {filtered.map((question, index) => (
+                  <li key={question.id}>
+                    <Link
+                      href={`/topics/${topic.id}/${question.id}`}
+                      className="sketch block px-4 py-3 hover:bg-accent/40"
+                    >
+                      <span className="text-xs text-muted-foreground">
+                        {index + 1}. {copy.practice[locale]}
+                      </span>
+                      <span className="mt-1 block text-base leading-7 font-medium">{questionLead(question, locale)}</span>
+                      <span className="mt-2 flex flex-wrap gap-2">
+                        <Badge variant="outline">
+                          {messages.question.difficulty[locale]} ·{" "}
+                          {question.difficulty === "foundation"
+                            ? messages.question.diffFoundation[locale]
+                            : question.difficulty === "standard"
+                              ? messages.question.diffStandard[locale]
+                              : messages.question.diffExam[locale]}
+                        </Badge>
+                        <Badge variant="outline">
+                          {question.level === "foundation"
+                            ? messages.question.foundation[locale]
+                            : messages.question.nonFoundation[locale]}
+                        </Badge>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         )}

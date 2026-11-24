@@ -13,6 +13,7 @@ import { LocaleProvider } from "@/components/locale-provider";
 import { SequenceProvider } from "@/components/sequence-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SiteSidebar } from "@/components/site-sidebar";
 
 export const metadata: Metadata = {
   title: {
@@ -40,8 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LocaleProvider>
           <SequenceProvider>
             <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <div className="flex flex-1 flex-col md:flex-row">
+              <SiteSidebar />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <main className="flex-1">{children}</main>
+                <SiteFooter />
+              </div>
+            </div>
           </SequenceProvider>
         </LocaleProvider>
       </body>

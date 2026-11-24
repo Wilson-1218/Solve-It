@@ -11,7 +11,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 bg-background/95">
-      <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
+      <div className="flex items-center gap-3 px-4 py-3">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           <Mark />
           <span className="min-w-0">

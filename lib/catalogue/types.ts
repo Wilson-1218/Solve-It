@@ -241,25 +241,57 @@ export interface Question {
   steps: SolutionStep[];
 }
 
+export type SketchPreset =
+  | "parabola"
+  | "line"
+  | "exponential"
+  | "circle-angle"
+  | "circle-axes"
+  | "right-triangle"
+  | "parallel-lines"
+  | "sector"
+  | "similar"
+  | "boxplot"
+  | "cuboid"
+  | "coordinate"
+  | "bisector";
+
 export interface LessonFormula {
   id: string;
   name: Localized;
+  /** Empty when the summary has no new formula, only a relation in words. */
   tex: string;
   useWhen: Localized;
 }
 
-export interface LessonIdea {
-  id: string;
-  title: Localized;
-  body: RichBlock[];
+/** One original mini illustration: locate, then a short calculate. Not a past-paper item. */
+export interface LessonIllustration {
+  stem: Localized;
+  preset?: SketchPreset;
+  caption?: Localized;
+  locate: Localized;
+  steps: Array<{
+    methodId: string;
+    tex: string;
+    note: Localized;
+  }>;
+  closing: Localized;
 }
 
+/**
+ * Summary-page shape for 基本教學: recap, key facts, formulae, locating reminders,
+ * then one small original illustration. Not a copied textbook summary.
+ */
 export interface Lesson {
   topicId: string;
-  title: Localized;
-  summary: Localized;
-  ideas: LessonIdea[];
+  recap: Localized;
+  keyFacts: Localized[];
   formulas: LessonFormula[];
-  /** Question id with role `worked-example`. */
-  workedExampleId: string;
+  reminders: Localized[];
+  /** Quiet foundation / non-foundation orientation. Not an official quotation. */
+  levelNote?: Localized;
+  illustration: LessonIllustration;
+  methodIds: string[];
+  /** Only when a full worked example already exists (cp-14). */
+  workedExampleId?: string;
 }

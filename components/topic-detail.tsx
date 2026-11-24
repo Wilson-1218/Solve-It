@@ -4,9 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LessonSummary } from "@/components/lesson-summary";
 import { QuestionWalkthrough } from "@/components/question-walkthrough";
-import { MathTex } from "@/components/math-text";
-import { RichText } from "@/components/rich-text";
 import { useLocale } from "@/components/locale-provider";
 import { useSequence } from "@/components/sequence-provider";
 import { getLesson, getQuestion, getQuestionsForTopic, getTopic, strandById } from "@/lib/catalogue";
@@ -26,7 +25,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
 
   const copy = messages.topic;
   const lesson = getLesson(topic.id);
-  const example = lesson ? getQuestion(lesson.workedExampleId) : undefined;
+  const example = lesson?.workedExampleId ? getQuestion(lesson.workedExampleId) : undefined;
   const practice = getQuestionsForTopic(topic.id).filter((question) => question.role === "practice");
   const filtered = paper === "all" ? practice : practice.filter((question) => question.paperPlacement === paper);
   const index = sequence.entries.findIndex((entry) => entry.topicId === topic.id);
@@ -62,6 +61,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       </p>
       <p className="mt-5 leading-8">{topic.scope[locale]}</p>
 
+      {topic.foundationNote || (topic.objectives && topic.objectives.length > 0) ? (
       <section className="sketch mt-6 p-4">
         <h2 className="text-sm font-semibold">{copy.foundationLabel[locale]}</h2>
         <p className="mt-2 leading-7 text-muted-foreground">
@@ -87,42 +87,12 @@ export function TopicDetail({ topicId }: { topicId: string }) {
           </div>
         ) : null}
       </section>
+      ) : null}
 
       <section id="teaching" className="mt-12 scroll-mt-24" data-testid="lesson-section">
         <h2 className="font-heading text-3xl font-medium">{copy.teaching[locale]}</h2>
-        {lesson && example ? (
-          <div className="mt-5 space-y-8">
-            <div>
-              <h3 className="text-2xl font-semibold">{lesson.title[locale]}</h3>
-              <p className="mt-3 leading-8">{lesson.summary[locale]}</p>
-            </div>
-            {lesson.ideas.map((idea) => (
-              <section key={idea.id}>
-                <h3 className="text-xl font-semibold">{idea.title[locale]}</h3>
-                <div className="mt-3">
-                  <RichText blocks={idea.body} locale={locale} />
-                </div>
-              </section>
-            ))}
-            <section>
-              <h3 className="text-xl font-semibold">{copy.formulas[locale]}</h3>
-              <div className="mt-3 grid gap-3">
-                {lesson.formulas.map((formula) => (
-                  <div key={formula.id} className="sketch px-4 py-3">
-                    <p className="font-semibold">{formula.name[locale]}</p>
-                    <MathTex tex={formula.tex} display />
-                    <p className="text-sm leading-6 text-muted-foreground">{formula.useWhen[locale]}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h3 className="text-xl font-semibold">{copy.example[locale]}</h3>
-              <div className="mt-4">
-                <QuestionWalkthrough question={example} initialRevealed="all" />
-              </div>
-            </section>
-          </div>
+        {lesson ? (
+          <LessonSummary lesson={lesson} example={example} />
         ) : (
           <EmptyState title={copy.comingTitle[locale]} body={copy.comingBody[locale]} />
         )}

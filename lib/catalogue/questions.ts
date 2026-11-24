@@ -1,15 +1,15 @@
+import { methods } from "./methods";
 import { L, math, p, text } from "./rich";
-import type { MethodTag, Question } from "./types";
+import type { Question } from "./types";
 
-/** Open list. Add a tag by writing a new object; no enum change is required. */
-export const methodTags = {
-  areaFormula: { id: "area-formula", label: L("三角形面積公式", "area formula") },
-  dropPerpendicular: { id: "drop-perpendicular", label: L("作垂線", "drop a perpendicular") },
-  sineRule: { id: "sine-rule", label: L("正弦公式", "sine rule") },
-  cosineRule: { id: "cosine-rule", label: L("餘弦公式", "cosine rule") },
-  oppositeSide: { id: "opposite-side", label: L("對邊", "opposite side") },
-  includedAngle: { id: "included-angle", label: L("夾角", "included angle") },
-} as const satisfies Record<string, MethodTag>;
+const methodTags = {
+  areaFormula: methods["area-formula"],
+  dropPerpendicular: methods["drop-perpendicular"],
+  sineRule: methods["sine-rule"],
+  cosineRule: methods["cosine-rule"],
+  oppositeSide: methods["opposite-side"],
+  includedAngle: methods["included-angle"],
+};
 
 export const questions: Question[] = [
   {

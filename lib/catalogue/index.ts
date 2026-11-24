@@ -149,12 +149,28 @@ function assertCatalogue(): void {
     }
   }
 
+  const lessonIds = new Set<string>();
   for (const lesson of lessons) {
     if (!ids.has(lesson.topicId)) throw new Error(`Lesson topic ${lesson.topicId} is unknown.`);
-    const example = questions.find((question) => question.id === lesson.workedExampleId);
-    if (!example || example.role !== "worked-example" || example.primaryTopicId !== lesson.topicId) {
-      throw new Error(`Lesson ${lesson.topicId} has a bad worked example.`);
+    if (lessonIds.has(lesson.topicId)) throw new Error(`Duplicate lesson ${lesson.topicId}.`);
+    lessonIds.add(lesson.topicId);
+    if ("year" in lesson) throw new Error(`Year must not be stored on lesson ${lesson.topicId}.`);
+    if (lesson.workedExampleId) {
+      const example = questions.find((question) => question.id === lesson.workedExampleId);
+      if (!example || example.role !== "worked-example" || example.primaryTopicId !== lesson.topicId) {
+        throw new Error(`Lesson ${lesson.topicId} has a bad worked example.`);
+      }
     }
+  }
+  for (let unit = 1; unit <= 20; unit += 1) {
+    const id = `cp-${String(unit).padStart(2, "0")}`;
+    if (!lessonIds.has(id)) throw new Error(`Missing basic teaching for ${id}.`);
+  }
+  for (const topic of juniorTopics) {
+    if (!lessonIds.has(topic.id)) throw new Error(`Missing basic teaching for ${topic.id}.`);
+  }
+  if (lessons.filter((lesson) => lesson.workedExampleId).length !== 1) {
+    throw new Error("Only cp-14 should keep a full worked example.");
   }
 }
 

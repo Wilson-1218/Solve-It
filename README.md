@@ -39,7 +39,7 @@ npm start
 | `lib/catalogue/sequences.ts` | `official`、`publisher.oxford`、`publisher.pearson`、`dse-paper-1`、`dse-paper-2` |
 | `lib/catalogue/junior-topics.ts` | 初中單元 `j-01` 至 `j-32` |
 | `lib/catalogue/subjects.ts` | 必修部分，以及單元一、單元二、初中數學、物理的預留位置 |
-| `lib/catalogue/lessons.ts` | 課題課文。現時只有「續三角學」 |
+| `lib/catalogue/lessons.ts` | 各課題的基本教學摘要 |
 | `lib/catalogue/questions.ts` | 題目。現時有一題例題和兩題練習，都是原創 |
 | `lib/catalogue/index.ts` | 查詢函式，並在載入時檢查目錄是否完整 |
 | `lib/i18n/messages.ts` | 介面文字 |

@@ -46,7 +46,11 @@ export type Difficulty = "foundation" | "standard" | "exam";
  * Typological public-exam placement.
  * These are not identifiers of a real paper, year, or question number.
  */
-export type PaperPlacement = "paper1-a1" | "paper1-a2" | "paper1-b" | "paper2";
+/**
+ * Typological public-exam placement, or `none` when the item is not a
+ * public-paper question and must not be labelled as one.
+ */
+export type PaperPlacement = "paper1-a1" | "paper1-a2" | "paper1-b" | "paper2" | "none";
 
 export type YearLevel = "S4" | "S5" | "S6";
 
@@ -92,7 +96,22 @@ export interface TriangleFigure {
   caption: Localized;
 }
 
-export type FigureSpec = TriangleFigure;
+/** Original sketch for a practice item. The drawing is not taken from a paper. */
+export interface PlotFigure {
+  kind: "plot";
+  preset: "dot-rows" | "lattice-count" | "param-region" | "min-vertex" | "intercept-region" | "mix-region";
+  caption: Localized;
+}
+
+/** Two original sets of questionnaire choices. */
+export interface ChoiceFigure {
+  kind: "choices";
+  prompt: Localized;
+  sets: Array<{ title: Localized; options: Localized[] }>;
+  caption: Localized;
+}
+
+export type FigureSpec = TriangleFigure | PlotFigure | ChoiceFigure;
 
 export interface MethodTag {
   /** Open list. A new method does not need a schema change. */
@@ -234,6 +253,11 @@ export interface Question {
   level: LevelTag;
   difficulty: Difficulty;
   paperPlacement: PaperPlacement;
+  /**
+   * Private note for ourselves, such as a school-test section.
+   * Not shown on the page, and never a public-paper label.
+   */
+  sourceNote?: Localized;
   methodTags: MethodTag[];
   stem: RichBlock[];
   figure?: FigureSpec;

@@ -92,6 +92,22 @@ export const methods = {
   "order-of-operations": tag("order-of-operations", "運算次序", "order of operations"),
   "percentage-error": tag("percentage-error", "百分誤差", "percentage error"),
   "sum-and-product": tag("sum-and-product", "根與係數", "sum and product of roots"),
+  "general-term": tag("general-term", "通項公式", "general term"),
+  "partial-sum": tag("partial-sum", "前 n 項和", "sum of the first n terms"),
+  "geometric-sum": tag("geometric-sum", "等比求和", "geometric sum"),
+  "log-laws": tag("log-laws", "對數性質", "laws of logarithms"),
+  "boundary-line": tag("boundary-line", "邊界直線", "boundary line"),
+  "feasible-region": tag("feasible-region", "可行域", "feasible region"),
+  "graph-inequality": tag("graph-inequality", "圖像解不等式", "graphical solution of inequalities"),
+  "case-analysis": tag("case-analysis", "分情況討論", "considering cases"),
+  "vertex-test": tag("vertex-test", "頂點代值", "testing vertices"),
+  "line-forms": tag("line-forms", "點斜式、斜截式、一般式", "point-slope, slope-intercept and general form"),
+  "word-model": tag("word-model", "文字題建模", "modelling a word problem"),
+  "change-subject": tag("change-subject", "公式變換主項", "changing the subject"),
+  "census-survey": tag("census-survey", "普查與抽樣", "census and sample survey"),
+  "population-sample": tag("population-sample", "樣本與總體", "sample and population"),
+  "sampling-method": tag("sampling-method", "抽樣方法", "sampling method"),
+  "questionnaire-design": tag("questionnaire-design", "問卷設計", "questionnaire design"),
 } as const satisfies Record<string, MethodTag>;
 
 function tag(id: string, zhHK: string, en: string): MethodTag {

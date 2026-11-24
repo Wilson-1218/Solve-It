@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { QuestionSketch } from "@/components/question-sketch";
 import { TriangleSketch } from "@/components/triangle-figure";
 import { RichText } from "@/components/rich-text";
 import { MathTex } from "@/components/math-text";
@@ -38,9 +39,11 @@ export function QuestionWalkthrough({
         <Badge variant="secondary">
           {copy.difficulty[locale]} · {difficultyLabel(question.difficulty, locale)}
         </Badge>
-        <Badge variant="secondary">
-          {copy.paper[locale]} · {paperLabel(question.paperPlacement, locale)}
-        </Badge>
+        {question.paperPlacement === "none" ? null : (
+          <Badge variant="secondary">
+            {copy.paper[locale]} · {paperLabel(question.paperPlacement, locale)}
+          </Badge>
+        )}
         {question.methodTags.map((tag) => (
           <Badge key={tag.id} variant="outline">
             {tag.label[locale]}
@@ -60,6 +63,14 @@ export function QuestionWalkthrough({
       {question.figure?.kind === "triangle" ? (
         <figure className="sketch p-3 sm:p-4">
           <TriangleSketch figure={question.figure} />
+          <figcaption className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
+            <p>{question.figure.caption[locale]}</p>
+            <p>{copy.sameFigure[locale]}</p>
+          </figcaption>
+        </figure>
+      ) : question.figure ? (
+        <figure className="sketch p-3 sm:p-4">
+          <QuestionSketch figure={question.figure} locale={locale} />
           <figcaption className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
             <p>{question.figure.caption[locale]}</p>
             <p>{copy.sameFigure[locale]}</p>
@@ -193,6 +204,7 @@ function difficultyLabel(difficulty: Difficulty, locale: "zh-HK" | "en") {
 }
 
 function paperLabel(paper: PaperPlacement, locale: "zh-HK" | "en") {
+  if (paper === "none") return "";
   if (paper === "paper1-a1") return messages.question.p1a1[locale];
   if (paper === "paper1-a2") return messages.question.p1a2[locale];
   if (paper === "paper1-b") return messages.question.p1b[locale];

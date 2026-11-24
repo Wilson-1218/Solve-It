@@ -2,8 +2,8 @@ import { L } from "./rich";
 import type { StrandId, Topic } from "./types";
 
 const juniorScope = L(
-  "初中數學的學習單位。教學尚未寫入。",
-  "A junior secondary learning unit. Teaching is not written yet.",
+  "初中數學的學習單位。",
+  "A junior secondary learning unit.",
 );
 
 function junior(unit: number, strandId: StrandId, zhHK: string, en: string): Topic {

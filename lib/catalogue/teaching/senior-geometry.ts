@@ -51,10 +51,10 @@ export const seniorGeometryLessons = [
     ],
     formulas: [
       { name: ["圓心角與圓周角", "Centre and circumference"], tex: String.raw`\angle AOB=2\angle ACB`, when: ["兩角對同一段弧 AB，O 是圓心，C 在圓周上。", "Both angles stand on arc AB. O is the centre and C is on the circumference."] },
-      { name: ["半圓上的角", "Angle in a semicircle"], tex: String.raw`\angle\text{ in a semicircle}=90^{\circ}`, when: ["直徑所對的圓周角。", "The circumference angle standing on a diameter."] },
+      { name: ["半圓上的角", "Angle in a semicircle"], tex: String.raw`\angle ACB=90^{\circ}`, when: ["AB 是直徑，C 在圓周上。", "AB is a diameter and C is on the circumference."] },
       { name: ["同弓形", "Same segment"], tex: String.raw`\angle ACB=\angle ADB`, when: ["C、D 在同一弓形內，對同一段弧 AB。", "C and D are in the same segment, standing on arc AB."] },
       { name: ["圓內接四邊形", "Cyclic quadrilateral"], tex: String.raw`\angle A+\angle C=180^{\circ}`, when: ["對角互補。", "Opposite angles are supplementary."] },
-      { name: ["切線與半徑", "Tangent and radius"], tex: String.raw`\text{tangent}\perp\text{radius}`, when: ["半徑畫到切點。交錯弓形屬非基礎。", "The radius meets the tangent at the point of contact. The alternate segment theorem is non-foundation."] },
+      { name: ["切線與半徑", "Tangent and radius"], tex: String.raw`OT\perp \ell`, when: ["O 是圓心，T 是切點，ℓ 是切線。交錯弓形屬非基礎。", "O is the centre, T is the point of contact, and ℓ is the tangent. The alternate segment theorem is non-foundation."] },
     ],
     reminders: [
       ["未知角往往和一條已知弧有關。先把那條弧的兩端點圈出。", "An unknown angle is usually tied to a known arc. Circle the two endpoints of that arc."],

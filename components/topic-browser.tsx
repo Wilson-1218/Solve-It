@@ -114,21 +114,18 @@ export function TopicBrowser() {
                     </span>
                     <span>
                       <span className="block text-lg leading-snug font-semibold">
-                        {row.topic.name[locale]}
+                        {row.entry.label ? row.entry.label[locale] : row.topic.name[locale]}
                         {row.topic.stage === "junior" ? (
                           <span className="ml-2 text-xs font-normal text-muted-foreground">{copy.juniorMark[locale]}</span>
                         ) : null}
                       </span>
                       <span className="mt-0.5 block text-sm text-muted-foreground">
-                        {locale === "zh-HK" ? row.topic.name.en : row.topic.name["zh-HK"]}
+                        {row.entry.label
+                          ? `${row.topic.name[locale]} · ${locale === "zh-HK" ? row.topic.name.en : row.topic.name["zh-HK"]}`
+                          : locale === "zh-HK"
+                            ? row.topic.name.en
+                            : row.topic.name["zh-HK"]}
                       </span>
-                      {row.entry.label ? (
-                        <span className="mt-1 block text-sm">
-                          {copy.chapter[locale]}
-                          {locale === "zh-HK" ? "：" : ": "}
-                          {row.entry.label[locale]}
-                        </span>
-                      ) : null}
                       <span className="mt-1 block text-xs text-muted-foreground">
                         {copy.unit[locale]} {row.topic.officialUnitNumber}
                         {row.entry.year ? ` · ${yearText(row.entry.year, locale)}` : ""}

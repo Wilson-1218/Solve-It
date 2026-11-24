@@ -243,6 +243,7 @@ export interface Question {
 
 export type SketchPreset =
   | "parabola"
+  | "parabola-below"
   | "line"
   | "exponential"
   | "circle-angle"

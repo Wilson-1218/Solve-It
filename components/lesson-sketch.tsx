@@ -8,6 +8,7 @@ export function LessonSketch({ preset }: { preset: SketchPreset }) {
     <svg viewBox="0 0 320 200" className="mx-auto h-auto w-full max-w-md" role="img">
       <g filter="url(#pencil)" fill="none" stroke={ink} strokeLinecap="round" strokeLinejoin="round">
         {preset === "parabola" ? <Parabola /> : null}
+        {preset === "parabola-below" ? <ParabolaBelow /> : null}
         {preset === "line" ? <LineSketch /> : null}
         {preset === "exponential" ? <Exponential /> : null}
         {preset === "circle-angle" ? <CircleAngle /> : null}
@@ -50,7 +51,20 @@ function Parabola() {
       <Axes />
       <path d="M48 150 Q 150 20 250 150" strokeWidth="1.6" />
       <line x1="150" y1="36" x2="150" y2="168" strokeDasharray="4 4" strokeWidth="1.1" />
-      <Label x="164" y="20">vertex</Label>
+    </>
+  );
+}
+
+function ParabolaBelow() {
+  return (
+    <>
+      <line x1="24" y1="96" x2="296" y2="96" strokeWidth="1.2" />
+      <line x1="48" y1="176" x2="48" y2="28" strokeWidth="1.2" />
+      <path d="M70 40 Q 168 210 266 40" strokeWidth="1.6" />
+      <line x1="168" y1="28" x2="168" y2="168" strokeDasharray="4 4" strokeWidth="1.1" />
+      <circle cx="168" cy="125" r="2.6" fill={ink} stroke="none" />
+      <Label x="214" y="132">(2, −1)</Label>
+      <Label x="188" y="24">x = 2</Label>
     </>
   );
 }
@@ -166,8 +180,8 @@ function Similar() {
     <>
       <polygon points="40,150 110,150 70,90" strokeWidth="1.5" fill={wash} />
       <polygon points="150,160 280,160 200,70" strokeWidth="1.5" fill="none" />
-      <Label x="75" y="170">small</Label>
-      <Label x="215" y="178">large</Label>
+      <Label x="75" y="170">ABC</Label>
+      <Label x="215" y="178">PQR</Label>
     </>
   );
 }

@@ -31,7 +31,7 @@ export const seniorAlgebraLessons = [
       steps: [
         { methodId: "sum-and-product", tex: String.raw`2+3=5,\quad 2\times 3=6`, note: ["2 與 3 的和是 −b/a = 5，積是 c/a = 6。", "2 and 3 add to −b/a = 5 and multiply to c/a = 6."] },
         { methodId: "factorisation", tex: String.raw`(x-2)(x-3)=0`, note: ["中間是減，所以兩個因式都用減號。", "The middle term is subtracted, so both factors use a minus sign."] },
-        { methodId: "factorisation", tex: String.raw`x-2=0\quad\text{or}\quad x-3=0`, note: ["乘積為零，所以其中一個因式為零。", "The product is zero, so one of the factors is zero."] },
+        { methodId: "factorisation", tex: String.raw`x-2=0,\qquad x-3=0`, note: ["乘積為零，所以其中一個因式為零。", "The product is zero, so one of the factors is zero."] },
       ],
       closing: ["方程的解是 x = 2 或 x = 3。", "The solutions are x = 2 or x = 3."],
     },
@@ -58,8 +58,8 @@ export const seniorAlgebraLessons = [
       ["圖像不是另一條方程。它只是函數的點 (x, f(x)) 的集合。", "The graph is not a second equation. It is the set of points (x, f(x))."],
     ],
     illustration: {
-      preset: "parabola",
-      caption: ["開口向上的拋物線和它的對稱軸。這是示意，不是按 y = x² − 4x + 3 的坐標準確繪圖。", "An upward parabola and its axis of symmetry. This is a sketch, not a plot to scale of y = x² − 4x + 3."],
+      preset: "parabola-below",
+      caption: ["開口向上，頂點在 x 軸下方。對稱軸是 x = 2，頂點是 (2, −1)。草圖只標位置，不按格子繪。", "Opens upwards, with the vertex below the x-axis. The axis is x = 2 and the vertex is (2, −1). The sketch marks the position only."],
       stem: ["y = x² − 4x + 3。求頂點。", "For y = x² − 4x + 3, find the vertex."],
       locate: ["a = 1 > 0，開口向上。未知的是頂點。關係是對稱軸 x = −b/(2a)。", "a = 1 > 0, so it opens upwards. The unknown is the vertex. The relation is the axis x = −b/(2a)."],
       steps: [
@@ -260,7 +260,7 @@ export const seniorAlgebraLessons = [
       locate: ["左方可分解成 (x − 2)(x − 3)。x² 的係數是正，拋物線開口向上，所以大於零的部分在兩根的外側。", "The left side factors as (x − 2)(x − 3). The coefficient of x² is positive, so the parabola opens upwards and the positive part is outside the two roots."],
       steps: [
         { methodId: "factorisation", tex: String.raw`(x-2)(x-3)>0`, note: ["2 與 3 的積是 6，和是 5。", "2 and 3 multiply to 6 and add to 5."] },
-        { methodId: "inequality", tex: String.raw`x<2\quad\text{or}\quad x>3`, note: ["根把數線分成三段。開口向上時，外側為正。", "The roots split the number line into three parts. When the parabola opens upwards, the outside is positive."] },
+        { methodId: "inequality", tex: String.raw`x<2,\qquad x>3`, note: ["根把數線分成三段。開口向上時，外側為正。", "The roots split the number line into three parts. When the parabola opens upwards, the outside is positive."] },
       ],
       closing: ["解是 x < 2 或 x > 3。", "The solution is x < 2 or x > 3."],
     },

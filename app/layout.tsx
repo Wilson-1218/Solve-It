@@ -16,11 +16,11 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: {
-    default: "Solve It｜逐步教學數學",
+    default: "Solve It｜解題坊",
     template: "%s｜Solve It",
   },
   description:
-    "香港中學文憑數學必修部分的逐步教學。Solve It walks through Compulsory Part mathematics one step at a time.",
+    "解題坊。香港中學文憑數學必修部分的逐步教學。Solve It walks through Compulsory Part mathematics one step at a time.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,7 +3,7 @@ import { L } from "@/lib/catalogue/rich";
 export const messages = {
   brand: {
     name: "Solve It",
-    subtitle: L("逐步教學數學", "Mathematics, one step at a time"),
+    subtitle: L("解題坊", "Mathematics, one step at a time"),
   },
   nav: {
     topics: L("課題", "Topics"),
@@ -171,7 +171,7 @@ export const messages = {
   footer: {
     sources: L("課程文件", "Curriculum documents"),
     note: L(
-      "課題名稱採用課程指引的正式用語。Solve It 不轉載課本或公開試的題目。",
+      "課題名稱採用課程指引的正式用語。解題坊不轉載課本或公開試的題目。",
       "Topic names use the official curriculum wording. Solve It does not reproduce textbook or public-exam questions.",
     ),
   },

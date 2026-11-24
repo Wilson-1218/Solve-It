@@ -26,6 +26,7 @@ function subscribe(onStoreChange: () => void) {
 
 function readSequenceId(): SequenceId {
   const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === "dse-paper") return "dse-paper-1";
   return isSequenceId(saved) ? saved : "official";
 }
 

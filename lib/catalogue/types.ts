@@ -1,16 +1,17 @@
 /**
  * Solve It catalogue.
  *
- * Topic ids are immutable. Reordering a sequence must never change them,
- * and a publisher's chapter order must never create a second copy of a topic.
- * Compulsory Part ids are `cp-01` … `cp-20`, fixed to the unit numbers in the
- * Mathematics Curriculum and Assessment Guide (S4–S6), December 2017 update.
+ * Topic ids are immutable. Reordering a sequence must never change them.
+ * A sequence may list the same topic more than once when a book splits it
+ * across chapters, or when a paper path returns to it in a later section.
+ * That is still one topic record.
+ * Compulsory Part ids are `cp-01` … `cp-20`. Junior secondary ids are `j-01` … `j-32`.
  *
  * Year (S4 / S5 / S6) is not a property of a topic. Publishers split books
  * differently, so year lives only on a sequence entry.
  *
- * A later subject (Extended Part, junior secondary, Physics) adds its own id
- * prefix (`m1-`, `m2-`, `js-`, `phy-`). Questions keep the same tag shape.
+ * A later subject (Extended Part, Physics) adds its own id prefix (`m1-`, `m2-`, `phy-`).
+ * Questions keep the same tag shape.
  *
  * Do not paste textbook exercises, publisher figures, or HKDSE questions here.
  * Sample lessons and questions in this repo are original.
@@ -49,7 +50,14 @@ export type PaperPlacement = "paper1-a1" | "paper1-a2" | "paper1-b" | "paper2";
 
 export type YearLevel = "S4" | "S5" | "S6";
 
-export type SequenceId = "official" | "dse-paper" | "publisher.a" | "publisher.b";
+export type SequenceId =
+  | "official"
+  | "publisher.oxford"
+  | "publisher.pearson"
+  | "dse-paper-1"
+  | "dse-paper-2";
+
+export type TopicStage = "senior" | "junior";
 
 export type RichRun =
   | { kind: "text"; text: Localized }
@@ -107,6 +115,8 @@ export interface LearningObjective {
 export interface Topic {
   id: string;
   subjectId: SubjectId;
+  /** Senior Compulsory Part or junior secondary. Not a school year. */
+  stage: TopicStage;
   /** Unit number in the curriculum guide. Not a position in some other sequence. */
   officialUnitNumber: number;
   strandId: StrandId;
@@ -131,7 +141,13 @@ export interface SequenceEntry {
   topicId: string;
   /** Set only when this sequence assigns a school year. Never copy it onto the topic. */
   year?: YearLevel;
+  /** Volume or paper section that groups rows. */
   phaseId?: string;
+  /**
+   * Optional row label: a publisher chapter title, or a short note when the
+   * same topic returns in a later section. Not an exam stem.
+   */
+  label?: Localized;
 }
 
 export interface Sequence {

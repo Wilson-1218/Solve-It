@@ -1,8 +1,8 @@
+import { juniorTopics } from "./junior-topics";
 import { lessons } from "./lessons";
 import { questions } from "./questions";
 import { sequences } from "./sequences";
-import { strands } from "./topics";
-import { compulsoryTopics } from "./topics";
+import { compulsoryTopics, strands } from "./topics";
 import { curriculumSources, subjects } from "./subjects";
 import type { Lesson, Question, Sequence, SequenceId, Subject, Topic } from "./types";
 
@@ -29,9 +29,17 @@ export type {
   YearLevel,
 } from "./types";
 
-export { lessons, questions, sequences, strands, compulsoryTopics, subjects, curriculumSources };
+export const allTopics: Topic[] = [...compulsoryTopics, ...juniorTopics];
 
-const sequenceIds: SequenceId[] = ["official", "dse-paper", "publisher.a", "publisher.b"];
+export { lessons, questions, sequences, strands, compulsoryTopics, juniorTopics, subjects, curriculumSources };
+
+const sequenceIds: SequenceId[] = [
+  "official",
+  "publisher.oxford",
+  "publisher.pearson",
+  "dse-paper-1",
+  "dse-paper-2",
+];
 
 function assertCatalogue(): void {
   if (compulsoryTopics.length !== 20) {
@@ -56,38 +64,59 @@ function assertCatalogue(): void {
   for (let unit = 1; unit <= 20; unit += 1) {
     if (!numbers.has(unit)) throw new Error(`Missing official unit ${unit}.`);
   }
+  if (compulsoryTopics.some((topic) => topic.stage !== "senior")) {
+    throw new Error("Compulsory topics must be marked senior.");
+  }
 
-  if (sequences.length !== sequenceIds.length) {
+  if (juniorTopics.length !== 32) {
+    throw new Error(`Expected 32 junior topics, found ${juniorTopics.length}.`);
+  }
+  const juniorIds = new Set<string>();
+  for (const topic of juniorTopics) {
+    if (!/^j-\d{2}$/.test(topic.id) || topic.stage !== "junior" || topic.subjectId !== "math-junior") {
+      throw new Error(`Bad junior topic ${topic.id}.`);
+    }
+    if (juniorIds.has(topic.id) || ids.has(topic.id)) throw new Error(`Duplicate topic ${topic.id}.`);
+    if ("year" in topic) throw new Error(`Year must not be stored on topic ${topic.id}.`);
+    juniorIds.add(topic.id);
+    ids.add(topic.id);
+  }
+  for (let unit = 1; unit <= 32; unit += 1) {
+    if (!juniorIds.has(`j-${String(unit).padStart(2, "0")}`)) throw new Error(`Missing junior unit ${unit}.`);
+  }
+
+  if (sequences.map((sequence) => sequence.id).join() !== sequenceIds.join()) {
     throw new Error("Sequence list does not match the expected ids.");
   }
+  const knownIds = ids;
   for (const sequence of sequences) {
-    if (sequence.subjectId !== "math-compulsory") {
-      throw new Error(`${sequence.id} is not a Compulsory Part sequence.`);
-    }
-    if (sequence.status === "placeholder") {
-      if (sequence.entries.length !== 0) {
-        throw new Error(`${sequence.id} is a placeholder and must stay empty.`);
-      }
-      if (!sequence.placeholderNote) {
-        throw new Error(`${sequence.id} needs a placeholder note.`);
-      }
-      continue;
-    }
-    if (sequence.entries.length !== 20) {
-      throw new Error(`${sequence.id} must list each topic once.`);
-    }
-    const seen = new Set(sequence.entries.map((entry) => entry.topicId));
-    if (seen.size !== 20) throw new Error(`${sequence.id} repeats a topic.`);
-    for (const id of ids) {
-      if (!seen.has(id)) throw new Error(`${sequence.id} is missing ${id}.`);
-    }
+    if (sequence.entries.length === 0) throw new Error(`${sequence.id} has no entries.`);
     for (const entry of sequence.entries) {
-      if (entry.year !== undefined) {
-        throw new Error(`${sequence.id} must not assign a year in this version.`);
+      if (!knownIds.has(entry.topicId)) throw new Error(`${sequence.id} points at unknown ${entry.topicId}.`);
+    }
+    if (sequence.id === "official") {
+      if (sequence.entries.length !== 20) throw new Error("official must list 20 senior topics once.");
+      const seen = new Set(sequence.entries.map((entry) => entry.topicId));
+      if (seen.size !== 20) throw new Error("official repeats a topic.");
+      for (const entry of sequence.entries) {
+        if (entry.year !== undefined) throw new Error("official must not assign a year.");
       }
-      if (sequence.id === "dse-paper" && entry.phaseId === undefined) {
-        throw new Error(`dse-paper entry ${entry.topicId} needs a phase.`);
+    }
+    if (sequence.id === "publisher.oxford" || sequence.id === "publisher.pearson") {
+      if (sequence.entries.some((entry) => entry.topicId === "cp-20" || entry.year === undefined || !entry.label)) {
+        throw new Error(`${sequence.id} must omit unit 20 and label every row with a year.`);
       }
+    }
+    if (sequence.id === "dse-paper-1") {
+      if (sequence.entries[0]?.topicId !== "j-13") throw new Error("Paper 1 must start with formulae, not straight lines.");
+      if (sequence.entries.some((entry) => entry.topicId === "cp-10" && entry.phaseId === "p1-a1")) {
+        throw new Error("Straight lines are not an A(1) row.");
+      }
+    }
+    if (sequence.id === "dse-paper-2") {
+      if (sequence.entries[0]?.topicId !== "j-12") throw new Error("Paper 2 must start with identities.");
+      const sectionB = sequence.entries.filter((entry) => entry.phaseId === "p2-b");
+      if (sectionB[0]?.topicId !== "j-10") throw new Error("Paper 2 Section B must revisit indices.");
     }
   }
 
@@ -136,7 +165,7 @@ export function isSequenceId(value: string | null | undefined): value is Sequenc
 }
 
 export function getTopic(id: string): Topic | undefined {
-  return compulsoryTopics.find((topic) => topic.id === id);
+  return allTopics.find((topic) => topic.id === id);
 }
 
 export function getSequence(id: SequenceId): Sequence {

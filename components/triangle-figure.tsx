@@ -123,40 +123,25 @@ export function TriangleSketch({ figure }: { figure: TriangleFigure }) {
       className="mx-auto h-auto w-full max-w-xl"
       role="img"
     >
-      <polygon
-        points={`${points.A.x},${points.A.y} ${points.B.x},${points.B.y} ${points.C.x},${points.C.y}`}
-        className="fill-[oklch(0.94_0.03_190)] stroke-[oklch(0.38_0.05_195)]"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {figure.altitudeToSideC ? (
-        <line
-          x1={points.C.x}
-          y1={points.C.y}
-          x2={foot.x}
-          y2={foot.y}
-          className="stroke-[oklch(0.48_0.12_25)]"
-          strokeWidth="1.75"
-          strokeDasharray="5 4"
+      <g filter="url(#pencil)" stroke="#2a2c28" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <polygon
+          points={`${points.A.x},${points.A.y} ${points.B.x},${points.B.y} ${points.C.x},${points.C.y}`}
+          fill="#f3f4f1"
+          strokeWidth="1.7"
         />
-      ) : null}
-      {figure.altitudeToSideC ? (
-        <path
-          d={`M ${foot.x} ${foot.y - 12} L ${foot.x + towardA * 12} ${foot.y - 12} L ${foot.x + towardA * 12} ${foot.y}`}
-          className="stroke-[oklch(0.48_0.12_25)]"
-          strokeWidth="1.5"
-          fill="none"
-        />
-      ) : null}
-      {angles.map((angle) => (
-        <path
-          key={angle.slot}
-          d={angle.d}
-          className="stroke-[oklch(0.38_0.05_195)]"
-          strokeWidth="1.5"
-          fill="none"
-        />
-      ))}
+        {figure.altitudeToSideC ? (
+          <line x1={points.C.x} y1={points.C.y} x2={foot.x} y2={foot.y} strokeWidth="1.4" strokeDasharray="5 4" />
+        ) : null}
+        {figure.altitudeToSideC ? (
+          <path
+            d={`M ${foot.x} ${foot.y - 12} L ${foot.x + towardA * 12} ${foot.y - 12} L ${foot.x + towardA * 12} ${foot.y}`}
+            strokeWidth="1.3"
+          />
+        ) : null}
+        {angles.map((angle) => (
+          <path key={angle.slot} d={angle.d} strokeWidth="1.3" />
+        ))}
+      </g>
       <Vertex name={figure.vertexLabels.A} point={vertexLabels.A} />
       <Vertex name={figure.vertexLabels.B} point={vertexLabels.B} />
       <Vertex name={figure.vertexLabels.C} point={vertexLabels.C} />
@@ -184,7 +169,7 @@ function sidePoint(a: Point, b: Point, centroid: Point, avoid?: Point): Point {
 
 function Vertex({ name, point }: { name: string; point: Point }) {
   return (
-    <text x={point.x} y={point.y} textAnchor="middle" dominantBaseline="middle" className="fill-[oklch(0.28_0.025_250)] font-serif text-[18px]">
+    <text x={point.x} y={point.y} textAnchor="middle" dominantBaseline="middle" fill="#242622" fontFamily="Newsreader, Noto Sans HK, serif" fontSize="18">
       {name}
     </text>
   );
@@ -192,7 +177,7 @@ function Vertex({ name, point }: { name: string; point: Point }) {
 
 function Measure({ label, point }: { label: string; point: Point }) {
   return (
-    <text x={point.x} y={point.y} textAnchor="middle" dominantBaseline="middle" className="fill-[oklch(0.4_0.02_250)] text-[13px]">
+    <text x={point.x} y={point.y} textAnchor="middle" dominantBaseline="middle" fill="#3a3d38" fontFamily="Noto Sans HK, sans-serif" fontSize="13">
       {label}
     </text>
   );

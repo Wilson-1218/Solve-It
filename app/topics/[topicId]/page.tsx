@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { TopicDetail } from "@/components/topic-detail";
-import { compulsoryTopics, getTopic } from "@/lib/catalogue";
+import { allTopics, getTopic } from "@/lib/catalogue";
 import TopicsLoading from "../loading";
 
 export function generateStaticParams() {
-  return compulsoryTopics.map((topic) => ({ topicId: topic.id }));
+  return allTopics.map((topic) => ({ topicId: topic.id }));
 }
 
 export async function generateMetadata({

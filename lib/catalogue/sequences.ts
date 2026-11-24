@@ -1,46 +1,172 @@
 import { L } from "./rich";
-import type { Sequence } from "./types";
+import type { Localized, Sequence, SequenceEntry, YearLevel } from "./types";
 
 /**
- * publisher.a and publisher.b are placeholders.
- * Real table-of-contents mappings will be added when the owner supplies
- * publisher book outlines. Do not invent a publisher's chapter list.
- * When a mapping is added, each entry is { topicId, year?: "S4" | "S5" | "S6" }.
- * Year belongs only to the sequence entry, never to the topic.
+ * Chapter labels below are the owner's table-of-contents mapping.
+ * They are not exercise wording, figures, or exam items.
+ * Official unit 20 is not a standalone chapter in either book order, so it is omitted.
+ * cp-19 is the Further Applications slot at the end of a volume when that volume has one.
+ *
+ * The paper sequences are typological revision paths. They are not a transcript of any paper.
+ * Year-by-year question text is intentionally absent.
+ * Internal note only: the section groups were informed by 2022–2026 paper shapes.
+ * Some years put cp-11 in Paper 1 A(1), and j-24 or j-31 in a later question.
+ * Those alternates are not extra rows.
  */
-const publisherPlaceholder = L(
-  "這條次序尚未有課題對應。擁有人提供該出版社的課本目錄後，才會把同一批課題按該書的章節次序填上，並在需要時註明中四、中五或中六。課題不會因此複製一份。",
-  "This sequence has no topic mapping yet. When the owner supplies that publisher's table of contents, the same topics will be ordered by that book's chapters, with Secondary 4, 5, or 6 noted only where the book does. Topics are not duplicated.",
-);
 
-/**
- * Typological revision order for the Compulsory Part public exam.
- * It is not a past paper, a mark scheme, or an official blueprint.
- * Each topic appears once. Paper 2 is a practice filter, not another topic order.
- * The order can be refined later.
- */
-const dseEntries: Sequence["entries"] = [
-  { topicId: "cp-10", phaseId: "p1-a1" },
-  { topicId: "cp-06", phaseId: "p1-a1" },
-  { topicId: "cp-01", phaseId: "p1-a1" },
-  { topicId: "cp-17", phaseId: "p1-a1" },
-  { topicId: "cp-07", phaseId: "p1-a1" },
-  { topicId: "cp-08", phaseId: "p1-a1" },
-  { topicId: "cp-02", phaseId: "p1-a2" },
-  { topicId: "cp-03", phaseId: "p1-a2" },
-  { topicId: "cp-04", phaseId: "p1-a2" },
-  { topicId: "cp-05", phaseId: "p1-a2" },
-  { topicId: "cp-11", phaseId: "p1-a2" },
-  { topicId: "cp-12", phaseId: "p1-a2" },
-  { topicId: "cp-15", phaseId: "p1-a2" },
-  { topicId: "cp-16", phaseId: "p1-a2" },
-  { topicId: "cp-09", phaseId: "p1-b" },
-  { topicId: "cp-13", phaseId: "p1-b" },
-  { topicId: "cp-14", phaseId: "p1-b" },
-  { topicId: "cp-18", phaseId: "p1-b" },
-  { topicId: "cp-19", phaseId: "p1-b" },
-  { topicId: "cp-20", phaseId: "p1-b" },
+function chapter(
+  topicId: string,
+  year: YearLevel,
+  phaseId: string,
+  zhHK: string,
+  en: string,
+): SequenceEntry {
+  return { topicId, year, phaseId, label: L(zhHK, en) };
+}
+
+function paper(topicId: string, phaseId: string, label?: Localized): SequenceEntry {
+  return label ? { topicId, phaseId, label } : { topicId, phaseId };
+}
+
+const oxfordEntries: SequenceEntry[] = [
+  chapter("cp-01", "S4", "ox-4a", "數系", "Number Systems"),
+  chapter("cp-10", "S4", "ox-4a", "直線方程", "Equations of Straight Lines"),
+  chapter("cp-01", "S4", "ox-4a", "一元二次方程", "Quadratic Equations in One Unknown"),
+  chapter("cp-02", "S4", "ox-4a", "函數基礎", "Basic Knowledge of Functions"),
+  chapter("cp-02", "S4", "ox-4a", "二次函數", "Quadratic Functions"),
+  chapter("cp-04", "S4", "ox-4a", "續多項式", "More about Polynomials"),
+  chapter("cp-19", "S4", "ox-4a", "進階應用", "Further Applications"),
+  chapter("cp-03", "S4", "ox-4b", "指數函數", "Exponential Functions"),
+  chapter("cp-03", "S4", "ox-4b", "對數函數", "Logarithmic Functions"),
+  chapter("cp-04", "S4", "ox-4b", "有理函數", "Rational Functions"),
+  chapter("cp-14", "S4", "ox-4b", "基礎三角學", "Basic Trigonometry"),
+  chapter("cp-11", "S4", "ox-4b", "圓的基本性質", "Basic Properties of Circles"),
+  chapter("cp-11", "S4", "ox-4b", "更多圓的基本性質", "More about Basic Properties of Circles"),
+  chapter("cp-19", "S4", "ox-4b", "進階應用", "Further Applications"),
+  chapter("cp-05", "S5", "ox-5a", "續方程", "More about Equations"),
+  chapter("cp-08", "S5", "ox-5a", "一元不等式", "Inequalities in One Unknown"),
+  chapter("cp-09", "S5", "ox-5a", "續函數圖像", "More about Graphs of Functions"),
+  chapter("cp-06", "S5", "ox-5a", "變分", "Variations"),
+  chapter("cp-15", "S5", "ox-5a", "排列與組合", "Permutations and Combinations"),
+  chapter("cp-16", "S5", "ox-5a", "續概率", "More about Probability"),
+  chapter("cp-19", "S5", "ox-5a", "進階應用", "Further Applications"),
+  chapter("cp-12", "S5", "ox-5b", "軌跡", "Locus"),
+  chapter("cp-13", "S5", "ox-5b", "圓方程", "Equations of Circles"),
+  chapter("cp-14", "S5", "ox-5b", "平面三角應用", "Applications of Trigonometry in 2-dimensional Problems"),
+  chapter("cp-14", "S5", "ox-5b", "立體三角應用", "Applications of Trigonometry in 3-dimensional Problems"),
+  chapter("cp-17", "S5", "ox-5b", "離差的度量", "Measures of Dispersion"),
+  chapter("cp-19", "S5", "ox-5b", "進階應用", "Further Applications"),
+  chapter("cp-07", "S6", "ox-6", "等差數列", "Arithmetic Sequences"),
+  chapter("cp-07", "S6", "ox-6", "等比數列", "Geometric Sequences"),
+  chapter("cp-08", "S6", "ox-6", "不等式與線性規畫", "Linear Inequalities in Two Unknowns and Linear Programming"),
+  chapter("cp-18", "S6", "ox-6", "統計的應用及誤用", "Uses and Abuses of Statistics"),
+  chapter("cp-19", "S6", "ox-6", "進階應用", "Further Applications"),
 ];
+
+const pearsonEntries: SequenceEntry[] = [
+  chapter("cp-01", "S4", "pe-4a", "一元二次方程（一）", "Quadratic Equations in One Unknown (I)"),
+  chapter("cp-01", "S4", "pe-4a", "一元二次方程（二）", "Quadratic Equations in One Unknown (II)"),
+  chapter("cp-02", "S4", "pe-4a", "函數與圖像", "Functions and Graphs"),
+  chapter("cp-10", "S4", "pe-4a", "直線方程", "Equations of Straight Lines"),
+  chapter("cp-04", "S4", "pe-4a", "續多項式", "More about Polynomials"),
+  chapter("cp-19", "S4", "pe-4a", "進階應用", "Further Applications"),
+  chapter("cp-03", "S4", "pe-4b", "指數函數", "Exponential Functions"),
+  chapter("cp-03", "S4", "pe-4b", "對數函數", "Logarithmic Functions"),
+  chapter("cp-05", "S4", "pe-4b", "續方程", "More about Equations"),
+  chapter("cp-06", "S4", "pe-4b", "變分", "Variations"),
+  chapter("cp-14", "S4", "pe-4b", "續三角學", "More about Trigonometry"),
+  chapter("cp-19", "S4", "pe-4b", "進階應用", "Further Applications"),
+  chapter("cp-11", "S5", "pe-5a", "圓的基本性質", "Basic Properties of Circles"),
+  chapter("cp-11", "S5", "pe-5a", "圓的切線", "Tangents to Circles"),
+  chapter("cp-08", "S5", "pe-5a", "不等式", "Inequalities"),
+  chapter("cp-08", "S5", "pe-5a", "線性規畫", "Linear Programming"),
+  chapter("cp-14", "S5", "pe-5a", "平面三角應用", "Applications of Trigonometry in 2-dimensional Problems"),
+  chapter("cp-14", "S5", "pe-5a", "立體三角應用", "Applications of Trigonometry in 3-dimensional Problems"),
+  chapter("cp-13", "S5", "pe-5b", "圓方程", "Equations of Circles"),
+  chapter("cp-12", "S5", "pe-5b", "軌跡", "Locus"),
+  chapter("cp-17", "S5", "pe-5b", "離差的度量", "Measures of Dispersion"),
+  chapter("cp-15", "S5", "pe-5b", "排列與組合", "Permutation and Combination"),
+  chapter("cp-16", "S5", "pe-5b", "續概率", "More about Probability"),
+  chapter("cp-19", "S5", "pe-5b", "進階應用", "Further Applications"),
+  chapter("cp-07", "S6", "pe-6a", "等差數列與等比數列", "Arithmetic and Geometric Sequences"),
+  chapter("cp-07", "S6", "pe-6a", "數列求和", "Summation of Arithmetic and Geometric Sequences"),
+  chapter("cp-09", "S6", "pe-6a", "續函數圖像", "More about Graphs of Functions"),
+  chapter("cp-18", "S6", "pe-6a", "統計的應用及誤用", "Uses and Abuses of Statistics"),
+  chapter("cp-19", "S6", "pe-6a", "進階應用", "Further Applications"),
+];
+
+const paper1Entries: SequenceEntry[] = [
+  ...[
+    "j-13",
+    "j-10",
+    "j-11",
+    "j-12",
+    "j-08",
+    "j-06",
+    "j-05",
+    "j-03",
+    "j-15",
+    "cp-08",
+    "j-26",
+    "j-21",
+    "j-22",
+    "j-19",
+    "j-23",
+    "j-29",
+    "j-30",
+  ].map((topicId) => paper(topicId, "p1-a1")),
+  ...["cp-06", "cp-01", "cp-17", "cp-10", "j-18", "cp-04", "cp-12"].map((topicId) => paper(topicId, "p1-a2")),
+  ...["cp-16", "cp-15", "cp-03", "cp-14", "cp-07", "cp-02", "cp-09", "cp-13"].map((topicId) =>
+    paper(topicId, "p1-b"),
+  ),
+];
+
+const paper2SectionA = [
+  "j-12",
+  "j-13",
+  "j-10",
+  "j-08",
+  "j-11",
+  "j-09",
+  "j-03",
+  "j-14",
+  "cp-08",
+  "cp-02",
+  "cp-04",
+  "j-05",
+  "j-06",
+  "cp-06",
+  "cp-07",
+  "j-16",
+  "j-18",
+  "j-23",
+  "j-19",
+  "j-21",
+  "j-22",
+  "j-20",
+  "j-25",
+  "cp-11",
+  "j-27",
+  "j-26",
+  "cp-12",
+  "cp-10",
+  "cp-13",
+  "j-31",
+  "j-30",
+  "cp-16",
+  "cp-17",
+].map((topicId) => paper(topicId, "p2-a"));
+
+const paper2Entries: SequenceEntry[] = [
+  ...paper2SectionA,
+  paper("j-10", "p2-b", L("指數與進制", "Indices and number bases")),
+  ...["cp-03", "cp-04", "cp-01", "cp-07", "cp-09", "cp-08", "cp-11", "j-27", "cp-14", "cp-15", "cp-16", "cp-17", "cp-18"].map(
+    (topicId) => paper(topicId, "p2-b"),
+  ),
+];
+
+const volume = (zhHK: string, en: string) =>
+  L(zhHK, en);
 
 export const sequences: Sequence[] = [
   {
@@ -50,8 +176,8 @@ export const sequences: Sequence[] = [
     name: L("課程指引次序", "Curriculum guide order"),
     shortName: L("課程指引", "Guide"),
     description: L(
-      "按《數學課程及評估指引》（中四至中六，2017 年 12 月更新）必修部分的單元 1 至 20 排列。這是規範次序，不是某間出版社的冊次，也不把課題固定在中四、中五或中六。",
-      "Units 1 to 20 of the Compulsory Part, in the order of the Mathematics Curriculum and Assessment Guide (Secondary 4–6, December 2017 update). This is the canonical order. It is not a publisher's volume split, and it does not lock a topic to Secondary 4, 5, or 6.",
+      "高中必修部分單元 1 至 20，按《數學課程及評估指引》（中四至中六，2017 年 12 月更新）排列。這條次序不指定中四、中五或中六。",
+      "Senior Compulsory Part units 1 to 20, in the order of the Mathematics Curriculum and Assessment Guide (Secondary 4–6, December 2017 update). This order does not assign Secondary 4, 5, or 6.",
     ),
     entries: [
       { topicId: "cp-01" },
@@ -77,67 +203,98 @@ export const sequences: Sequence[] = [
     ],
   },
   {
-    id: "dse-paper",
+    id: "publisher.oxford",
     subjectId: "math-compulsory",
     status: "ready",
-    name: L("公開試溫習次序", "Public-exam revision order"),
-    shortName: L("公開試溫習", "Exam revision"),
+    name: L("牛津課本次序", "Oxford book order"),
+    shortName: L("牛津", "Oxford"),
     description: L(
-      "這不是任何一份公開試卷，也沒有年份或題號。它只把二十個必修課題排成一條溫習次序：先是卷一甲部（1）較常出現的短題型課題，再到甲部（2），然後是乙部較綜合的課題。每個課題只出現一次。卷二是多項選擇的練習篩選，不是另一套課題次序。這條次序日後可以再調整。",
-      "This is not a real paper, and it has no year or question number. It is a revision order of the same twenty topics: short Paper 1 Section A(1) styles first, then A(2), then the more mixed Section B topics. Each topic appears once. Paper 2 is a practice filter for multiple-choice style, not a second topic order. This order can be refined later.",
+      "牛津高中數學的章節次序。同一課題可以出現多於一次。單元 20 不是獨立一章，所以不列入。進階應用放在每冊末。年級寫在這一列，不寫在課題上。",
+      "Chapter order for the Oxford senior series. The same topic can appear more than once. Unit 20 is not a standalone chapter, so it is left out. Further Applications sits at the end of each volume. The year belongs to the row, not the topic.",
+    ),
+    phases: [
+      { id: "ox-4a", name: L("4A", "4A"), description: volume("中四上冊。", "Secondary 4, first volume.") },
+      { id: "ox-4b", name: L("4B", "4B"), description: volume("中四下冊。", "Secondary 4, second volume.") },
+      { id: "ox-5a", name: L("5A", "5A"), description: volume("中五上冊。", "Secondary 5, first volume.") },
+      { id: "ox-5b", name: L("5B", "5B"), description: volume("中五下冊。", "Secondary 5, second volume.") },
+      { id: "ox-6", name: L("中六", "Book 6"), description: volume("中六。", "Secondary 6.") },
+    ],
+    entries: oxfordEntries,
+  },
+  {
+    id: "publisher.pearson",
+    subjectId: "math-compulsory",
+    status: "ready",
+    name: L("培生課本次序", "Pearson book order"),
+    shortName: L("培生", "Pearson"),
+    description: L(
+      "培生高中數學第二版的章節次序。這套對應沒有 6B。單元 20 不是獨立一章，所以不列入。5A 的目錄沒有進階應用。同一課題可以出現多於一次。",
+      "Chapter order for the Pearson senior series, second edition. This mapping has no 6B. Unit 20 is not a standalone chapter, so it is left out. The 5A contents have no Further Applications section. The same topic can appear more than once.",
+    ),
+    phases: [
+      { id: "pe-4a", name: L("4A", "4A"), description: volume("中四上冊。", "Secondary 4, first volume.") },
+      { id: "pe-4b", name: L("4B", "4B"), description: volume("中四下冊。", "Secondary 4, second volume.") },
+      {
+        id: "pe-5a",
+        name: L("5A", "5A"),
+        description: volume("中五上冊。這冊沒有進階應用。", "Secondary 5, first volume. No Further Applications section."),
+      },
+      { id: "pe-5b", name: L("5B", "5B"), description: volume("中五下冊。", "Secondary 5, second volume.") },
+      { id: "pe-6a", name: L("6A", "6A"), description: volume("中六上冊。", "Secondary 6, first volume.") },
+    ],
+    entries: pearsonEntries,
+  },
+  {
+    id: "dse-paper-1",
+    subjectId: "math-compulsory",
+    status: "ready",
+    name: L("試卷一溫習次序", "Paper 1 revision order"),
+    shortName: L("試卷一", "Paper 1"),
+    description: L(
+      "試卷一的類型次序：甲部（1）、甲部（2）、乙部。這不是任何一份試卷，也沒有題目或圖像。甲部（1）以初中單元為主。有些年份甲部（1）會出現圓的基本性質，較後的題有時會碰到三角形的心或概率；這幾種情況不另列。",
+      "A Paper 1 path grouped as Section A(1), A(2), and B. It is not any real paper, and it has no question wording or figures. Section A(1) is mostly junior units. Some years put circle properties in A(1), and centres of triangles or probability can show up later. Those variants are not extra rows.",
     ),
     phases: [
       {
         id: "p1-a1",
-        name: L("卷一甲部（1）方向", "Paper 1 Section A(1) direction"),
-        description: L(
-          "較短、較常規的題型。一個課題只佔一個位置，所以較長的部分不會再另排一次。",
-          "Shorter, more routine item types. A topic is listed once, so its longer items are not given a second slot.",
-        ),
+        name: L("甲部（1）", "Section A(1)"),
+        description: L("較短的題。開頭是初中單元。", "Shorter items. Junior units come first."),
       },
       {
         id: "p1-a2",
-        name: L("卷一甲部（2）方向", "Paper 1 Section A(2) direction"),
-        description: L(
-          "仍然是必答，但通常要比甲部（1）多寫幾步。",
-          "Still compulsory, but usually a few more steps than Section A(1).",
-        ),
+        name: L("甲部（2）", "Section A(2)"),
+        description: L("仍然必答，通常多寫幾步。求積法仍屬初中單元。", "Still compulsory, usually a few more steps. Mensuration stays a junior unit."),
       },
       {
         id: "p1-b",
-        name: L("卷一乙部方向", "Paper 1 Section B direction"),
-        description: L(
-          "較綜合，亦較常碰到非基礎的內容。進階學習單位放在這一段的末尾。",
-          "More mixed, and more often where non-foundation content appears. The further learning units sit at the end of this stretch.",
-        ),
+        name: L("乙部", "Section B"),
+        description: L("較長、較綜合的題。", "Longer, more mixed items."),
       },
     ],
-    entries: dseEntries,
+    entries: paper1Entries,
   },
   {
-    id: "publisher.a",
+    id: "dse-paper-2",
     subjectId: "math-compulsory",
-    status: "placeholder",
-    name: L("出版社 A", "Publisher A"),
-    shortName: L("出版社 A", "Publisher A"),
+    status: "ready",
+    name: L("試卷二溫習次序", "Paper 2 revision order"),
+    shortName: L("試卷二", "Paper 2"),
     description: L(
-      "預留給第一套課本目錄。現在沒有章節名稱，也沒有中四至中六的編排。",
-      "Reserved for a first textbook table of contents. There are no chapter titles and no Secondary 4–6 placement yet.",
+      "試卷二的類型次序，分甲部和乙部。乙部可以再次列出甲部已有的課題。這不是任何一份選擇題卷。統計的應用及誤用不是每年都出現，仍放在乙部末段。",
+      "A Paper 2 path split into Section A and Section B. Section B may list a topic that already appeared in Section A. This is not any real multiple-choice paper. Uses and abuses of statistics is not set every year; it still sits near the end of Section B.",
     ),
-    placeholderNote: publisherPlaceholder,
-    entries: [],
-  },
-  {
-    id: "publisher.b",
-    subjectId: "math-compulsory",
-    status: "placeholder",
-    name: L("出版社 B", "Publisher B"),
-    shortName: L("出版社 B", "Publisher B"),
-    description: L(
-      "預留給第二套課本目錄。不會在目錄送達之前假擬章次。",
-      "Reserved for a second textbook table of contents. No chapter order is invented before that outline arrives.",
-    ),
-    placeholderNote: publisherPlaceholder,
-    entries: [],
+    phases: [
+      {
+        id: "p2-a",
+        name: L("甲部", "Section A"),
+        description: L("前半的選擇題類型。", "The earlier multiple-choice types."),
+      },
+      {
+        id: "p2-b",
+        name: L("乙部", "Section B"),
+        description: L("後半。同一課題可以再出現一次，並標上乙部。", "The later part. A topic may appear again, marked as Section B."),
+      },
+    ],
+    entries: paper2Entries,
   },
 ];

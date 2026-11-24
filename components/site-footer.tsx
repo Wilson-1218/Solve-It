@@ -1,5 +1,6 @@
 "use client";
 
+import { InkRule } from "@/components/ink-rule";
 import { useLocale } from "@/components/locale-provider";
 import { curriculumSources } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
@@ -8,8 +9,9 @@ export function SiteFooter() {
   const { locale } = useLocale();
 
   return (
-    <footer className="mt-16 border-t border-border">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground">
+    <footer className="mt-12">
+      <InkRule />
+      <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground">
         <p className="max-w-3xl leading-7">{messages.footer.note[locale]}</p>
         <div>
           <p className="font-semibold text-foreground">{messages.footer.sources[locale]}</p>

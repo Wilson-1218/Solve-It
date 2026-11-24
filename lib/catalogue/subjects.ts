@@ -64,8 +64,8 @@ export const subjects: Subject[] = [
     status: "reserved",
     stage: "junior-secondary",
     description: L(
-      "科目位置已預留。日後的課題會用自己的代號前綴，不必改寫現有的標記方式。現不收錄學習單位。",
-      "The subject slot is reserved. Future topics will use their own id prefix, so the current tagging shape can stay. No units are listed yet.",
+      "初中單元已可在試卷次序裡打開。這裡仍不是獨立的初中課程首頁。",
+      "Junior units can be opened from the paper sequences. This is still not a separate junior course home.",
     ),
     sections: [],
   },

@@ -41,7 +41,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
           {messages.nav.topics[locale]}
         </Link>
       </p>
-      <p className="mt-4 text-sm font-semibold tracking-wide text-primary">
+      <p className="mt-4 text-sm text-muted-foreground">
         {copy.idLabel[locale]} {topic.id}
         {" · "}
         {messages.topics.unit[locale]} {topic.officialUnitNumber}
@@ -50,6 +50,11 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       </p>
       <h1 className="font-heading mt-2 text-4xl leading-tight font-medium tracking-tight">
         {topic.name[locale]}
+        {topic.stage === "junior" ? (
+          <span className="ml-2 align-middle text-sm font-normal text-muted-foreground">
+            {messages.topics.juniorMark[locale]}
+          </span>
+        ) : null}
       </h1>
       <p className="mt-2 text-lg text-muted-foreground">
         <span className="sr-only">{copy.otherName[locale]}: </span>
@@ -57,7 +62,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       </p>
       <p className="mt-5 leading-8">{topic.scope[locale]}</p>
 
-      <section className="mt-6 rounded-2xl border border-border bg-card p-4">
+      <section className="sketch mt-6 p-4">
         <h2 className="text-sm font-semibold">{copy.foundationLabel[locale]}</h2>
         <p className="mt-2 leading-7 text-muted-foreground">
           {topic.foundationNote?.[locale] ?? copy.foundationEmpty[locale]}
@@ -103,7 +108,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
               <h3 className="text-xl font-semibold">{copy.formulas[locale]}</h3>
               <div className="mt-3 grid gap-3">
                 {lesson.formulas.map((formula) => (
-                  <div key={formula.id} className="rounded-2xl border border-border bg-card px-4 py-3">
+                  <div key={formula.id} className="sketch px-4 py-3">
                     <p className="font-semibold">{formula.name[locale]}</p>
                     <MathTex tex={formula.tex} display />
                     <p className="text-sm leading-6 text-muted-foreground">{formula.useWhen[locale]}</p>
@@ -183,7 +188,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="mt-5 rounded-2xl border border-dashed border-border bg-card px-5 py-8" data-testid="empty-slot">
+    <div className="sketch mt-5 px-5 py-8" data-testid="empty-slot">
       <h3 className="text-xl font-semibold">{title}</h3>
       <p className="mt-2 max-w-xl leading-7 text-muted-foreground">{body}</p>
     </div>

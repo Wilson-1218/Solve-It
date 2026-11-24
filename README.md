@@ -36,7 +36,8 @@ npm start
 | --- | --- |
 | `lib/catalogue/types.ts` | 科目、課題、次序、題目、定位／計算步驟的型別 |
 | `lib/catalogue/topics.ts` | 必修部分 20 個學習單位，代號 `cp-01` 至 `cp-20` |
-| `lib/catalogue/sequences.ts` | `official`、`dse-paper`，以及空白的 `publisher.a`、`publisher.b` |
+| `lib/catalogue/sequences.ts` | `official`、`publisher.oxford`、`publisher.pearson`、`dse-paper-1`、`dse-paper-2` |
+| `lib/catalogue/junior-topics.ts` | 初中單元 `j-01` 至 `j-32` |
 | `lib/catalogue/subjects.ts` | 必修部分，以及單元一、單元二、初中數學、物理的預留位置 |
 | `lib/catalogue/lessons.ts` | 課題課文。現時只有「續三角學」 |
 | `lib/catalogue/questions.ts` | 題目。現時有一題例題和兩題練習，都是原創 |
@@ -45,7 +46,7 @@ npm start
 
 課題本身沒有年級。中四、中五、中六只會寫在次序的每一列上。出版社次序目前是空的，待擁有人提供課本目錄後才填，不會臆造章次。
 
-`dse-paper` 是溫習用的類型次序，不是任何一份公開試卷。卷二用練習上的卷別篩選表示，不是另一套課題。
+`dse-paper-1` 和 `dse-paper-2` 是試卷一、試卷二的類型次序，不是任何一份試卷。舊的單一 `dse-paper` 次序已移除。牛津和培生次序可以重複同一課題，年級寫在次序的每一列。
 
 題目可標：主課題、其他課題、基礎或非基礎、難度（基礎／標準／試題）、常見卷別（卷一甲部（1）、甲部（2）、乙部、卷二）、方法標籤、雙語題幹、平面圖，以及先定位、後計算的步驟。提示和正文分開，提示不給最後答案。
 

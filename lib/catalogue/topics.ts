@@ -44,6 +44,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-01",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 1,
     strandId: "number-algebra",
     name: L("一元二次方程", "Quadratic equations in one unknown"),
@@ -55,6 +56,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-02",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 2,
     strandId: "number-algebra",
     name: L("函數及其圖像", "Functions and their graphs"),
@@ -66,6 +68,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-03",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 3,
     strandId: "number-algebra",
     name: L("指數函數與對數函數", "Exponential and logarithmic functions"),
@@ -77,6 +80,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-04",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 4,
     strandId: "number-algebra",
     name: L("續多項式", "More about polynomials"),
@@ -88,6 +92,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-05",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 5,
     strandId: "number-algebra",
     name: L("續方程", "More about equations"),
@@ -99,6 +104,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-06",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 6,
     strandId: "number-algebra",
     name: L("變分", "Variations"),
@@ -110,6 +116,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-07",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 7,
     strandId: "number-algebra",
     name: L(
@@ -124,6 +131,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-08",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 8,
     strandId: "number-algebra",
     name: L("不等式與線性規畫", "Inequalities and linear programming"),
@@ -135,6 +143,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-09",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 9,
     strandId: "number-algebra",
     name: L("續函數圖像", "More about graphs of functions"),
@@ -146,6 +155,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-10",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 10,
     strandId: "measures-shape-space",
     name: L("直線方程", "Equations of straight lines"),
@@ -157,6 +167,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-11",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 11,
     strandId: "measures-shape-space",
     name: L("圓的基本性質", "Basic properties of circles"),
@@ -168,6 +179,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-12",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 12,
     strandId: "measures-shape-space",
     name: L("軌跡", "Loci"),
@@ -179,6 +191,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-13",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 13,
     strandId: "measures-shape-space",
     name: L("圓方程", "Equations of circles"),
@@ -190,6 +203,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-14",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 14,
     strandId: "measures-shape-space",
     name: L("續三角學", "More about trigonometry"),
@@ -227,6 +241,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-15",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 15,
     strandId: "data-handling",
     name: L("排列與組合", "Permutations and combinations"),
@@ -238,6 +253,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-16",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 16,
     strandId: "data-handling",
     name: L("續概率", "More about probability"),
@@ -249,6 +265,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-17",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 17,
     strandId: "data-handling",
     name: L("離差的度量", "Measures of dispersion"),
@@ -260,6 +277,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-18",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 18,
     strandId: "data-handling",
     name: L("統計的應用及誤用", "Uses and abuses of statistics"),
@@ -271,6 +289,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-19",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 19,
     strandId: "further-learning",
     name: L("進階應用", "Further applications"),
@@ -282,6 +301,7 @@ export const compulsoryTopics: Topic[] = [
   {
     id: "cp-20",
     subjectId: "math-compulsory",
+    stage: "senior",
     officialUnitNumber: 20,
     strandId: "further-learning",
     name: L("探索與研究", "Inquiry and investigation"),

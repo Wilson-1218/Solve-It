@@ -58,7 +58,7 @@ export function QuestionWalkthrough({
               .join("、")}
       </p>
       {question.figure?.kind === "triangle" ? (
-        <figure className="rounded-2xl border border-border bg-card p-3 sm:p-4">
+        <figure className="sketch p-3 sm:p-4">
           <TriangleSketch figure={question.figure} />
           <figcaption className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
             <p>{question.figure.caption[locale]}</p>
@@ -74,7 +74,7 @@ export function QuestionWalkthrough({
       </div>
 
       {upcoming ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card/60 p-4">
+        <div className="sketch p-4">
           <p className="text-sm leading-7 text-muted-foreground">{copy.tryFirst[locale]}</p>
           <p className="mt-2 font-semibold">
             {upcoming.act === "locate" ? copy.locate[locale] : copy.calculate[locale]}
@@ -123,7 +123,7 @@ function StepCard({ step, index }: { step: SolutionStep; index: number }) {
   const locateCount = step.act === "locate" ? index + 1 : undefined;
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+    <section className="sketch p-4 sm:p-5">
       <h3 className="font-heading text-xl font-medium">
         {step.act === "locate" ? copy.locate[locale] : copy.calculate[locale]}
         {locateCount ? ` ${locateCount}` : ""}
@@ -176,7 +176,7 @@ function StepCard({ step, index }: { step: SolutionStep; index: number }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1 border-t border-border/80 pt-3 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-      <div className="text-sm font-semibold text-primary">{label}</div>
+      <div className="text-sm font-semibold">{label}</div>
       <div className="min-w-0">{children}</div>
     </div>
   );

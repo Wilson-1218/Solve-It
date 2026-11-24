@@ -18,8 +18,8 @@ export const messages = {
   home: {
     kicker: L("香港中學文憑 · 中四至中六", "Hong Kong DSE · Secondary 4 to 6"),
     lead: L(
-      "數學必修部分的二十個學習單位，按教育局課程指引排好。你可以改用另一條次序溫習，課題不會因此多出一份。語言可以即時切換；課題編號、字母和公式保持不變。",
-      "Twenty Compulsory Part learning units, in the order of the Education Bureau curriculum guide. Switch sequence and you are still looking at the same topics. Change language in one click; topic numbers, letters, and formulae stay as they are.",
+      "先由高中必修部分開始。課程指引排了二十個單元；也可以改看牛津、培生的章節次序，或試卷一、試卷二的溫習次序。試卷次序會用到初中單元。同一課題若分了幾章，會出現多於一次。語言可以即時切換；課題代號、字母和公式保持不變。",
+      "Start with the senior Compulsory Part. The guide lists twenty units. You can also follow the Oxford or Pearson chapter order, or a Paper 1 or Paper 2 revision order. The paper orders include junior units. A topic can appear more than once when a book splits it. Change language in one click; topic ids, letters, and formulae stay as they are.",
     ),
     browse: L("瀏覽全部課題", "Browse all topics"),
     sample: L("看三角學的一步", "See a trigonometry step"),
@@ -48,8 +48,8 @@ export const messages = {
     ),
     subjectsTitle: L("科目位置", "Where subjects sit"),
     subjectsBody: L(
-      "這一版只教必修部分。延伸部分、初中數學和物理留了位置，日後不必改標記的方式。",
-      "This version teaches the Compulsory Part only. Places are kept for the Extended Part, junior mathematics, and Physics, without a new tagging system later.",
+      "延伸部分和物理仍是空位。初中單元已可從試卷次序打開，但沒有獨立的初中課程首頁。",
+      "The Extended Part and Physics are still empty. Junior units open from the paper orders, without a separate junior course home.",
     ),
     openTopics: L("進入課題", "Open topics"),
     reserved: L("已預留", "Reserved"),
@@ -60,13 +60,11 @@ export const messages = {
     sequenceLabel: L("瀏覽次序", "Browse order"),
     saved: L("這部瀏覽器會記住你選的次序。", "This browser remembers the order you pick."),
     yearNote: L(
-      "年級不屬於課題。課程指引次序和公開試溫習次序都沒有指定中四、中五或中六。",
-      "Year is not a property of a topic. Neither the guide order nor the exam-revision order assigns Secondary 4, 5, or 6.",
+      "年級寫在次序的每一列，不寫在課題上。課程指引和試卷次序沒有指定中四、中五或中六。牛津和培生會按該冊標上年級。",
+      "Year sits on a sequence row, not on the topic. The guide and the paper orders do not assign Secondary 4, 5, or 6. Oxford and Pearson mark the year of that volume.",
     ),
-    paper2Note: L(
-      "卷二不以另一套課題次序表示。在課題的練習裏，可以用卷別篩選。",
-      "Paper 2 is not a separate topic order. Filter practice questions by paper section instead.",
-    ),
+    chapter: L("章名", "Chapter"),
+    juniorMark: L("初中", "Junior"),
     emptyTitle: L("這條次序尚未對應課題", "This order has no topics yet"),
     unit: L("單元", "Unit"),
     position: L("次序", "Order"),

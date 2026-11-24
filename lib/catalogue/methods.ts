@@ -89,6 +89,9 @@ export const methods = {
   "triangle-centres": tag("triangle-centres", "三角形的心", "centres of a triangle"),
   "significant-figures": tag("significant-figures", "有效數字", "significant figures"),
   frequency: tag("frequency", "頻數", "frequency"),
+  "order-of-operations": tag("order-of-operations", "運算次序", "order of operations"),
+  "percentage-error": tag("percentage-error", "百分誤差", "percentage error"),
+  "sum-and-product": tag("sum-and-product", "根與係數", "sum and product of roots"),
 } as const satisfies Record<string, MethodTag>;
 
 function tag(id: string, zhHK: string, en: string): MethodTag {

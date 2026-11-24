@@ -18,12 +18,12 @@ export const juniorLessons = [
       stem: ["計算 4 + 6 × 2。", "Calculate 4 + 6 × 2."],
       locate: ["沒有括號。乘先於加。未知的是整句的值。", "There are no brackets. Multiplication comes before addition. The unknown is the value of the whole expression."],
       steps: [
-        { methodId: "algebraic-expression", tex: String.raw`6\times 2=12`, note: ["先做乘法。", "Do the multiplication first."] },
-        { methodId: "algebraic-expression", tex: String.raw`4+12=16`, note: ["再加。", "Then add."] },
+        { methodId: "order-of-operations", tex: String.raw`6\times 2=12`, note: ["沒有括號時，乘法先於加法。", "Without brackets, multiplication comes before addition."] },
+        { methodId: "order-of-operations", tex: String.raw`4+12=16`, note: ["乘法做完才加。", "Add only after the product is known."] },
       ],
       closing: ["結果是 16。", "The result is 16."],
     },
-    methods: ["algebraic-expression", "estimation"],
+    methods: ["order-of-operations", "estimation"],
   }),
   lesson({
     topicId: "j-02",
@@ -68,7 +68,7 @@ export const juniorLessons = [
       locate: ["第一個非零數字是 4。三位有效數字是 4、8、1，下一位是 6，要進一。", "The first non-zero digit is 4. The three significant figures are 4, 8 and 1. The next digit is 6, so round up."],
       steps: [
         { methodId: "significant-figures", tex: String.raw`0.0481\dot{6}`, note: ["從 4 起數三位，看到下一位 6。", "Count three figures from 4, and look at the next digit 6."] },
-        { methodId: "estimation", tex: String.raw`0.0482`, note: ["1 進成 2。前面的零不是有效數字，但要保留位置。", "1 rounds up to 2. The zeros in front are not significant, but they keep the place."] },
+        { methodId: "significant-figures", tex: String.raw`0.0482`, note: ["1 進成 2。前面的零不是有效數字，但要保留位置。這是捨入，不是估算。", "1 rounds up to 2. The zeros in front are not significant, but they keep the place. This is rounding, not an estimate."] },
       ],
       closing: ["三位有效數字是 0.0482。", "To three significant figures the value is 0.0482."],
     },
@@ -83,6 +83,7 @@ export const juniorLessons = [
     ],
     formulas: [
       { name: ["有理數", "Rational number"], tex: String.raw`\dfrac{p}{q}\quad(q\neq 0)`, when: ["p、q 是整數。", "p and q are integers."] },
+      { name: ["方根相乘", "Product of square roots"], tex: String.raw`\sqrt{a}\times\sqrt{b}=\sqrt{ab}`, when: ["a ≥ 0，b ≥ 0。用來化簡，不把無理數變成有理數，除非乘積是完全平方。", "a ≥ 0 and b ≥ 0. This simplifies a product. The result is rational only when the product is a perfect square."] },
     ],
     reminders: [
       ["先問能不能寫成整數比。能就是有理數。", "Ask whether it can be written as a ratio of integers. If it can, it is rational."],
@@ -164,8 +165,8 @@ export const juniorLessons = [
       stem: ["化簡 3x + 2(x − 4)。", "Simplify 3x + 2(x − 4)."],
       locate: ["括號要先乘開。然後 3x 和 2x 才是同類項。", "Expand the bracket first. Then 3x and 2x are like terms."],
       steps: [
-        { methodId: "algebraic-expression", tex: String.raw`3x+2x-8`, note: ["2 乘每一項。", "2 multiplies every term."] },
-        { methodId: "algebraic-expression", tex: String.raw`5x-8`, note: ["合併 x 的係數。", "Add the coefficients of x."] },
+        { methodId: "algebraic-expression", tex: String.raw`2(x-4)=2x-8`, note: ["2 乘括號裡的每一項，包括 −4。", "2 multiplies every term in the bracket, including −4."] },
+        { methodId: "algebraic-expression", tex: String.raw`3x+2x-8=5x-8`, note: ["括號去掉之後，3x 和 2x 才是同類項。", "After the bracket is gone, 3x and 2x are like terms."] },
       ],
       closing: ["化簡後是 5x − 8。", "The simplified form is 5x − 8."],
     },
@@ -212,8 +213,9 @@ export const juniorLessons = [
       stem: ["解 x + y = 5 和 x − y = 1。", "Solve x + y = 5 and x − y = 1."],
       locate: ["兩條都是一次。y 的係數是 1 和 −1，相加可以消去 y。", "Both are linear. The coefficients of y are 1 and −1, so adding removes y."],
       steps: [
-        { methodId: "elimination", tex: String.raw`2x=6`, note: ["兩式相加，y 消去。", "Add the equations. y disappears."] },
-        { methodId: "substitution", tex: String.raw`x=3,\quad 3+y=5,\quad y=2`, note: ["求得 x 後代回其中一條。", "After finding x, substitute into one equation."] },
+        { methodId: "elimination", tex: String.raw`(x+y)+(x-y)=5+1`, note: ["兩式相加，y 與 −y 消去。", "Add the equations. y and −y cancel."] },
+        { methodId: "elimination", tex: String.raw`2x=6\Rightarrow x=3`, note: ["先得到一個未知數。", "One unknown is found first."] },
+        { methodId: "substitution", tex: String.raw`3+y=5\Rightarrow y=2`, note: ["把 x = 3 代回 x + y = 5。", "Put x = 3 back into x + y = 5."] },
       ],
       closing: ["x = 3，y = 2。", "x = 3 and y = 2."],
     },
@@ -228,6 +230,8 @@ export const juniorLessons = [
     ],
     formulas: [
       { name: ["同底相乘", "Product"], tex: String.raw`a^{m}a^{n}=a^{m+n}`, when: ["a ≠ 0。", "a ≠ 0."] },
+      { name: ["同底相除", "Quotient"], tex: String.raw`\dfrac{a^{m}}{a^{n}}=a^{m-n}`, when: ["同底才可以相減指數。", "Subtract indices only for the same base."] },
+      { name: ["冪的乘方", "Power of a power"], tex: String.raw`(a^{m})^{n}=a^{mn}`, when: ["指數相乘。", "Multiply the indices."] },
       { name: ["負指數", "Negative index"], tex: String.raw`a^{-n}=\dfrac{1}{a^{n}}`, when: ["n 是正整數，a ≠ 0。", "n is a positive integer and a ≠ 0."] },
       { name: ["零指數", "Zero index"], tex: String.raw`a^{0}=1`, when: ["a ≠ 0。", "a ≠ 0."] },
     ],
@@ -326,7 +330,7 @@ export const juniorLessons = [
       ["這是一個未知數。兩個未知數的線性規畫不在這課。", "There is one unknown. Linear programming in two unknowns is not this unit."],
     ],
     formulas: [
-      { name: ["轉向", "Reversing the sign"], tex: String.raw`\text{if }c<0,\ ax>b\Rightarrow x<\dfrac{b}{a}\ (a<0)`, when: ["除以負數時不等號轉向。", "Dividing by a negative number reverses the inequality."] },
+      { name: ["乘以負數", "Multiplying by a negative"], tex: String.raw`k<0,\ A>B\Rightarrow kA<kB`, when: ["兩邊乘或除以負數時，不等號轉向。正數則不轉向。", "If both sides are multiplied or divided by a negative number, reverse the inequality. A positive number does not reverse it."] },
     ],
     reminders: [
       ["先看即將乘除的數是正還是負。正數不轉向。", "Look at the number you are about to multiply or divide by. A positive number does not reverse the sign."],
@@ -352,19 +356,21 @@ export const juniorLessons = [
     formulas: [
       { name: ["絕對誤差", "Absolute error"], tex: String.raw`\text{absolute error}=|\text{measured}-\text{true}|`, when: ["真值已知時。", "When the true value is known."] },
       { name: ["最大絕對誤差", "Maximum absolute error"], tex: String.raw`\dfrac{1}{2}\times\text{smallest division}`, when: ["用刻度讀數時。", "When you read a scale."] },
+      { name: ["百分誤差", "Percentage error"], tex: String.raw`\dfrac{\text{maximum absolute error}}{\text{measured value}}\times 100\%`, when: ["用讀數做分母，比較這次量度有多準。", "The measured value is the denominator. It compares how accurate this reading is."] },
     ],
     reminders: [
       ["先看刻度的最小一格是多少，再取一半作為最大絕對誤差。", "Read the smallest division, then take half of it as the maximum absolute error."],
     ],
     illustration: {
-      stem: ["直尺最小刻度是 0.1 cm。用它量度的最大絕對誤差是多少？", "A ruler is marked in 0.1 cm. What is the maximum absolute error of a measurement with it?"],
-      locate: ["未知的是最大絕對誤差。關係是最小刻度的一半。不必知道實際長度。", "The unknown is the maximum absolute error. The relation is half the smallest division. The actual length is not needed."],
+      stem: ["直尺最小刻度是 0.1 cm，讀數是 8.0 cm。求最大絕對誤差和百分誤差。", "A ruler is marked in 0.1 cm and the reading is 8.0 cm. Find the maximum absolute error and the percentage error."],
+      locate: ["最大絕對誤差是最小刻度的一半，不必知道真值。百分誤差再用這個誤差除以讀數 8.0 cm。", "The maximum absolute error is half the smallest division. The true value is not needed. The percentage error then divides that error by the reading 8.0 cm."],
       steps: [
         { methodId: "absolute-error", tex: String.raw`\dfrac{1}{2}\times 0.1=0.05`, note: ["單位仍是 cm。", "The unit is still cm."] },
+        { methodId: "percentage-error", tex: String.raw`\dfrac{0.05}{8.0}\times 100\%=0.625\%`, note: ["分母是量度值，不是刻度。", "The denominator is the measured value, not the scale division."] },
       ],
-      closing: ["最大絕對誤差是 0.05 cm。", "The maximum absolute error is 0.05 cm."],
+      closing: ["最大絕對誤差是 0.05 cm，百分誤差是 0.625%。", "The maximum absolute error is 0.05 cm and the percentage error is 0.625%."],
     },
-    methods: ["absolute-error"],
+    methods: ["absolute-error", "percentage-error"],
   }),
   lesson({
     topicId: "j-16",
@@ -382,12 +388,12 @@ export const juniorLessons = [
     ],
     illustration: {
       preset: "sector",
-      caption: ["半徑 6 cm、圓心角 60° 的扇形。", "A sector of radius 6 cm and centre angle 60°."],
+      caption: ["扇形草圖：圓心角標成 60°，半徑記為 r。6 cm 在算式裡。", "A sector sketch: the centre angle is marked 60° and the radius is marked r. The 6 cm is in the working."],
       stem: ["半徑 6 cm，圓心角 60°。求弧長。取 π = 3.14。", "The radius is 6 cm and the centre angle is 60°. Find the arc length. Take π = 3.14."],
       locate: ["求的是弧長，不是面積。份數是 60/360 = 1/6。", "The unknown is the arc length, not the area. The fraction is 60/360 = 1/6."],
       steps: [
-        { methodId: "arc-length", tex: String.raw`\ell=2\times 3.14\times 6\times\dfrac{60}{360}`, note: ["圓周乘份數。", "Circumference times the fraction."] },
-        { methodId: "arc-length", tex: String.raw`\ell=6.28`, note: ["先約分 60/360 = 1/6，再乘。", "Simplify 60/360 = 1/6 before multiplying."] },
+        { methodId: "arc-length", tex: String.raw`\dfrac{60}{360}=\dfrac{1}{6}`, note: ["先寫出佔全圓的份數。", "Write the fraction of the whole circle first."] },
+        { methodId: "arc-length", tex: String.raw`\ell=2\times 3.14\times 6\times\dfrac{1}{6}=6.28`, note: ["圓周是 2πr。6 與 6 約去，剩下 2 × 3.14。", "The circumference is 2πr. The 6 cancels, leaving 2 × 3.14."] },
       ],
       closing: ["弧長是 6.28 cm。", "The arc length is 6.28 cm."],
     },
@@ -429,6 +435,7 @@ export const juniorLessons = [
     formulas: [
       { name: ["圓面積", "Area of a circle"], tex: String.raw`A=\pi r^{2}`, when: ["已知半徑。", "The radius is known."] },
       { name: ["長方形面積", "Area of a rectangle"], tex: String.raw`A=lw`, when: ["長和闊垂直。", "Length and width are perpendicular."] },
+      { name: ["三角形面積", "Area of a triangle"], tex: String.raw`A=\dfrac{1}{2}bh`, when: ["b 是底，h 是對應的高。", "b is a base and h is the matching height."] },
     ],
     reminders: [
       ["先問求的是一維、二維還是三維。這決定公式和單位。", "Ask whether the unknown is one-dimensional, two-dimensional or three-dimensional. That chooses the formula and the unit."],
@@ -606,7 +613,7 @@ export const juniorLessons = [
     ],
     illustration: {
       preset: "right-triangle",
-      caption: ["直角邊 3 cm 和 4 cm，斜邊為 c。", "The legs are 3 cm and 4 cm. The hypotenuse is c."],
+      caption: ["直角三角形草圖：兩條直角邊記為 a、b，斜邊記為 c。3 cm 和 4 cm 在算式裡，不靠圖上量度。", "A sketch of a right-angled triangle: the legs are a and b, the hypotenuse is c. The lengths 3 cm and 4 cm are in the working, not measured off the drawing."],
       stem: ["直角三角形的兩條直角邊是 3 cm 和 4 cm。求斜邊。", "The two shorter sides of a right-angled triangle are 3 cm and 4 cm. Find the hypotenuse."],
       locate: ["未知的是斜邊 c。兩條直角邊已知。用畢氏定理，c² = 3² + 4²。", "The unknown is the hypotenuse c. Both legs are known. Pythagoras gives c² = 3² + 4²."],
       steps: [
@@ -633,7 +640,7 @@ export const juniorLessons = [
     ],
     illustration: {
       preset: "coordinate",
-      caption: ["A(1, 2) 與 B(4, 6)。", "A(1, 2) and B(4, 6)."],
+      caption: ["兩點和連線的示意。A、B 的坐標在題目裡，圖不按 (1, 2) 和 (4, 6) 精確標出。", "A sketch of two points and the segment joining them. The coordinates are in the question. The drawing is not plotted exactly at (1, 2) and (4, 6)."],
       stem: ["求 A(1, 2) 與 B(4, 6) 的中點。", "Find the midpoint of A(1, 2) and B(4, 6)."],
       locate: ["未知的是中點，不是距離。橫坐標和縱坐標分別取平均。", "The unknown is the midpoint, not the distance. Average the x-coordinates and the y-coordinates separately."],
       steps: [
@@ -660,8 +667,8 @@ export const juniorLessons = [
       ["已知斜邊和一條直角邊時，先看那條直角邊是對邊還是鄰邊，再選正弦或餘弦。", "If you know the hypotenuse and one leg, see whether that leg is opposite or adjacent, then choose sine or cosine."],
     ],
     illustration: {
-      preset: "right-triangle",
-      caption: ["銳角 30° 的對邊是 x，斜邊是 10 cm。", "The side opposite 30° is x. The hypotenuse is 10 cm."],
+      preset: "trig-ratio",
+      caption: ["直角在左下。30° 的對邊標成 x，斜邊標成 10 cm。", "The right angle is at the lower left. The side opposite 30° is marked x and the hypotenuse is marked 10 cm."],
       stem: ["直角三角形中，銳角 30° 的對邊為 x，斜邊為 10 cm。求 x。", "In a right-angled triangle, the side opposite 30° is x and the hypotenuse is 10 cm. Find x."],
       locate: ["已知斜邊和對邊的角。對邊對上正弦，不是正切。", "The hypotenuse and the angle opposite the unknown side are known. Opposite over hypotenuse is sine, not tangent."],
       steps: [

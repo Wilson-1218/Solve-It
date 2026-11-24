@@ -8,13 +8,18 @@ export const seniorAlgebraLessons = [
       "A quadratic equation in one unknown is written ax² + bx + c = 0 with a ≠ 0. To solve it is to find every x that makes the left side zero.",
     ],
     facts: [
-      ["先試因式分解。拆不開就用二次方程公式。配方法用來解釋公式怎樣來。", "Try factorisation first. If it does not factor, use the quadratic formula. Completing the square explains where the formula comes from."],
-      ["判別式只談實根的個數，不代替求解。", "The discriminant counts real roots. It does not replace solving."],
+      ["先試因式分解。拆不開就用二次方程公式。兩根之和、兩根之積可以直接從係數讀出。", "Try factorisation first. If it does not factor, use the quadratic formula. The sum and product of the roots can be read from the coefficients."],
+      ["判別式只談實根的個數，不代替求解。a ≠ 1 時，配方前先把 x² 的係數化成 1。", "The discriminant counts real roots. It does not replace solving. If a ≠ 1, divide by a before completing the square."],
+    ],
+    levelNote: [
+      "因式分解法、二次方程公式和判別式屬基礎課題。配方法用來說明公式從何而來；要你完整配出平方的題，多放在非基礎。",
+      "Factorisation, the quadratic formula and the discriminant are foundation topics. Completing the square explains where the formula comes from. A question that asks you to complete the square in full is usually non-foundation.",
     ],
     formulas: [
       { name: ["二次方程公式", "Quadratic formula"], tex: String.raw`x=\dfrac{-b\pm\sqrt{b^{2}-4ac}}{2a}`, when: ["a ≠ 0。先把方程寫成標準形。", "a ≠ 0. Write the equation in standard form first."] },
       { name: ["判別式", "Discriminant"], tex: String.raw`\Delta=b^{2}-4ac`, when: ["Δ > 0 兩個不等實根；Δ = 0 重根；Δ < 0 沒有實根。", "Δ > 0 two distinct real roots; Δ = 0 a repeated real root; Δ < 0 no real root."] },
-      { name: ["配方", "Completing the square"], tex: String.raw`x^{2}+px=\left(x+\dfrac{p}{2}\right)^{2}-\left(\dfrac{p}{2}\right)^{2}`, when: ["用來把含 x 的項收成完全平方。", "Use it to gather the x terms into a perfect square."] },
+      { name: ["根與係數", "Sum and product of roots"], tex: String.raw`\alpha+\beta=-\dfrac{b}{a},\quad \alpha\beta=\dfrac{c}{a}`, when: ["α、β 是 ax² + bx + c = 0 的根。", "α and β are the roots of ax² + bx + c = 0."] },
+      { name: ["配方", "Completing the square"], tex: String.raw`x^{2}+px=\left(x+\dfrac{p}{2}\right)^{2}-\left(\dfrac{p}{2}\right)^{2}`, when: ["先把 x² 的係數化成 1，再把含 x 的項收成完全平方。", "Make the coefficient of x² equal to 1, then gather the x terms into a perfect square."] },
     ],
     reminders: [
       ["未知數是 x。已知的是 a、b、c。關係是整式等於零。", "The unknown is x. The knowns are a, b and c. The relation is that the polynomial equals zero."],
@@ -24,12 +29,13 @@ export const seniorAlgebraLessons = [
       stem: ["解 x² − 5x + 6 = 0。", "Solve x² − 5x + 6 = 0."],
       locate: ["這是 a = 1、b = −5、c = 6。兩個數的積是 6、和是 −5，所以左方可以分解。", "Here a = 1, b = −5 and c = 6. Two numbers with product 6 and sum −5 factor the left side."],
       steps: [
-        { methodId: "factorisation", tex: String.raw`(x-2)(x-3)=0`, note: ["2 與 3 的積是 6，和是 5，配合中間項的負號。", "2 and 3 multiply to 6 and add to 5, matching the minus sign on the middle term."] },
-        { methodId: "factorisation", tex: String.raw`x=2\quad\text{or}\quad x=3`, note: ["乘積為零，所以其中一個因式為零。", "The product is zero, so one of the factors is zero."] },
+        { methodId: "sum-and-product", tex: String.raw`2+3=5,\quad 2\times 3=6`, note: ["兩數之和對上中間項的絕對值，兩數之積對上常數項。", "The sum matches the absolute value of the middle coefficient. The product matches the constant term."] },
+        { methodId: "factorisation", tex: String.raw`(x-2)(x-3)=0`, note: ["中間是減，所以兩個因式都用減號。", "The middle term is subtracted, so both factors use a minus sign."] },
+        { methodId: "factorisation", tex: String.raw`x-2=0\quad\text{or}\quad x-3=0`, note: ["乘積為零，所以其中一個因式為零。", "The product is zero, so one of the factors is zero."] },
       ],
       closing: ["方程的解是 x = 2 或 x = 3。", "The solutions are x = 2 or x = 3."],
     },
-    methods: ["factorisation", "completing-the-square", "quadratic-formula", "discriminant"],
+    methods: ["factorisation", "completing-the-square", "quadratic-formula", "discriminant", "sum-and-product"],
   }),
   lesson({
     topicId: "cp-02",
@@ -42,8 +48,10 @@ export const seniorAlgebraLessons = [
       ["對稱軸穿過頂點。頂點的 x 坐標是 −b/(2a)。", "The axis of symmetry passes through the vertex. The x-coordinate of the vertex is −b/(2a)."],
     ],
     formulas: [
+      { name: ["函數值", "Function value"], tex: String.raw`y=f(x)`, when: ["每個允許的 x 只有一個 y。", "Each allowed x has exactly one y."] },
       { name: ["對稱軸", "Axis of symmetry"], tex: String.raw`x=-\dfrac{b}{2a}`, when: ["用於 y = ax² + bx + c，a ≠ 0。", "For y = ax² + bx + c with a ≠ 0."] },
-      { name: ["函數值", "Function value"], tex: String.raw`y=f(x)`, when: ["把輸入代入 f，得到唯一輸出。", "Substitute the input into f to get the single output."] },
+      { name: ["頂點式", "Vertex form"], tex: String.raw`y=a(x-h)^{2}+k`, when: ["頂點是 (h, k)。a 的正負決定開口。", "The vertex is (h, k). The sign of a decides the opening."] },
+      { name: ["y 截距", "y-intercept"], tex: String.raw`(0,c)`, when: ["y = ax² + bx + c 與 y 軸的交點。", "Where y = ax² + bx + c meets the y-axis."] },
     ],
     reminders: [
       ["先認 a 的正負，再找對稱軸，最後把該 x 代入求頂點的 y。", "Read the sign of a, then the axis of symmetry, then substitute that x to get the vertex height."],
@@ -51,7 +59,7 @@ export const seniorAlgebraLessons = [
     ],
     illustration: {
       preset: "parabola",
-      caption: ["y = x² − 4x + 3 的草圖，標出對稱軸。", "A sketch of y = x² − 4x + 3 with the axis of symmetry marked."],
+      caption: ["開口向上的拋物線和它的對稱軸。這是示意，不是按 y = x² − 4x + 3 的坐標準確繪圖。", "An upward parabola and its axis of symmetry. This is a sketch, not a plot to scale of y = x² − 4x + 3."],
       stem: ["y = x² − 4x + 3。求頂點。", "For y = x² − 4x + 3, find the vertex."],
       locate: ["a = 1 > 0，開口向上。未知的是頂點。關係是對稱軸 x = −b/(2a)。", "a = 1 > 0, so it opens upwards. The unknown is the vertex. The relation is the axis x = −b/(2a)."],
       steps: [
@@ -73,8 +81,10 @@ export const seniorAlgebraLessons = [
       ["換底不改變數值，只改變書寫的底。", "Change of base does not change the value. It only changes the base you write."],
     ],
     formulas: [
-      { name: ["指數律", "An index law"], tex: String.raw`a^{m}a^{n}=a^{m+n}`, when: ["同底的積，指數相加。", "For a product of the same base, add the indices."] },
-      { name: ["對數定義", "Definition of a logarithm"], tex: String.raw`y=\log_{a}x\iff a^{y}=x`, when: ["a > 0，a ≠ 1，x > 0。", "a > 0, a ≠ 1, and x > 0."] },
+      { name: ["同底相乘", "Product of powers"], tex: String.raw`a^{m}a^{n}=a^{m+n}`, when: ["同底的積，指數相加。", "For a product of the same base, add the indices."] },
+      { name: ["冪的乘方", "Power of a power"], tex: String.raw`(a^{m})^{n}=a^{mn}`, when: ["指數相乘，不是相加。", "Multiply the indices. Do not add them."] },
+      { name: ["對數定義", "Definition of a logarithm"], tex: String.raw`y=\log_{a}x\iff a^{y}=x`, when: ["a > 0，a ≠ 1，x > 0。圖像過 (0, 1) 的是 y = aˣ。", "a > 0, a ≠ 1, and x > 0. The graph of y = aˣ passes through (0, 1)."] },
+      { name: ["對數律", "A logarithm law"], tex: String.raw`\log_{a}(xy)=\log_{a}x+\log_{a}y`, when: ["x > 0，y > 0。商的對數則是相減。", "x > 0 and y > 0. The logarithm of a quotient is a difference."] },
       { name: ["換底", "Change of base"], tex: String.raw`\log_{b}a=\dfrac{\log_{k}a}{\log_{k}b}`, when: ["k > 0，k ≠ 1，b > 0，b ≠ 1。", "k > 0, k ≠ 1, b > 0, b ≠ 1."] },
     ],
     reminders: [
@@ -83,12 +93,12 @@ export const seniorAlgebraLessons = [
     ],
     illustration: {
       preset: "exponential",
-      caption: ["y = 2ˣ 經過 (0, 1)，底大於 1 時上升。", "y = 2ˣ passes through (0, 1) and rises when the base is greater than 1."],
+      caption: ["y = 2ˣ 的形狀：過 (0, 1)，底大於 1 時上升。不是按格子繪的準確圖像。", "The shape of y = 2ˣ: through (0, 1), rising when the base is greater than 1. Not a plotted graph."],
       stem: ["解 2ˣ = 8。", "Solve 2ˣ = 8."],
-      locate: ["未知數在指數。8 是 2 的冪，所以兩邊可以寫成同底。", "The unknown is in the index. 8 is a power of 2, so both sides can share that base."],
+      locate: ["未知數在指數，底是 2。用對數定義：x 就是 log₂ 8。", "The unknown is in the index and the base is 2. By the definition of a logarithm, x is log₂ 8."],
       steps: [
-        { methodId: "index-laws", tex: String.raw`2^{x}=2^{3}`, note: ["8 = 2³。底相同就可以比較指數。", "8 = 2³. Equal bases let you compare indices."] },
-        { methodId: "logarithm", tex: String.raw`x=3`, note: ["同底的指數函數是一對一的。", "An exponential with a fixed base is one-to-one."] },
+        { methodId: "logarithm", tex: String.raw`x=\log_{2}8`, note: ["由 aʸ = x 讀出 y = logₐ x。", "From aʸ = x, read y = logₐ x."] },
+        { methodId: "index-laws", tex: String.raw`2^{3}=8\Rightarrow x=3`, note: ["因為 8 = 2³，所以這個對數等於 3。", "Because 8 = 2³, this logarithm equals 3."] },
       ],
       closing: ["x = 3。", "x = 3."],
     },
@@ -108,6 +118,7 @@ export const seniorAlgebraLessons = [
       { name: ["除法算法", "Division identity"], tex: String.raw`f(x)=(x-a)q(x)+r`, when: ["r 是常數餘數。", "r is a constant remainder."] },
       { name: ["餘式定理", "Remainder theorem"], tex: String.raw`r=f(a)`, when: ["除式是 x − a。", "The divisor is x − a."] },
       { name: ["因式定理", "Factor theorem"], tex: String.raw`f(a)=0\iff (x-a)\text{ is a factor}`, when: ["用來拆因式或驗根。", "Use it to factor or to test a root."] },
+      { name: ["除以 ax + b", "Divisor ax + b"], tex: String.raw`r=f\left(-\dfrac{b}{a}\right)`, when: ["除式不是 x − a 時，先找出使除式為零的數再代入。", "If the divisor is not x − a, substitute the number that makes the divisor zero."] },
     ],
     reminders: [
       ["先指出除式是不是 x − a。是的話，未知的餘數等於 f(a)。", "First see whether the divisor is x − a. If it is, the unknown remainder equals f(a)."],
@@ -135,7 +146,8 @@ export const seniorAlgebraLessons = [
       ["一次式代入二次式，得到的是單一未知數的方程。", "Substitute the linear expression into the quadratic one. You then have one unknown."],
     ],
     formulas: [
-      { name: ["換元", "A change of unknown"], tex: String.raw`u=x+\dfrac{1}{x}`, when: ["方程同時出現 x 和 1/x，而且 x ≠ 0。", "The equation contains both x and 1/x, and x ≠ 0."] },
+      { name: ["換元", "A change of unknown"], tex: String.raw`u=x+\dfrac{1}{x}`, when: ["方程同時出現 x 和 1/x，而且 x ≠ 0。解出 u 後要代回去。", "The equation contains both x and 1/x, and x ≠ 0. After finding u, substitute back."] },
+      { name: ["一次代入二次", "Linear into quadratic"], tex: String.raw`y=mx+c,\quad x^{2}+y^{2}=r^{2}`, when: ["聯立時用一次式代入另一條，得到單一未知數的方程。", "For a simultaneous pair, substitute the linear expression into the other equation."] },
     ],
     reminders: [
       ["先找可以成對的部分，再命名新未知數。解出新未知數後要代回去。", "Find the pair of terms first, then name the new unknown. After solving for it, substitute back."],
@@ -145,8 +157,10 @@ export const seniorAlgebraLessons = [
       stem: ["解 x + 1/x = 3，其中 x ≠ 0。", "Solve x + 1/x = 3, where x ≠ 0."],
       locate: ["左方是一對倒數和。設 u = x + 1/x 還不夠，先乘 x 把分母清掉，得到二次方程。", "The left side is a number plus its reciprocal. Clearing the denominator gives a quadratic."],
       steps: [
-        { methodId: "substitution", tex: String.raw`x^{2}-3x+1=0`, note: ["兩邊乘 x，再用移項。x ≠ 0 已經寫明。", "Multiply by x, then rearrange. x ≠ 0 was already stated."] },
-        { methodId: "quadratic-formula", tex: String.raw`x=\dfrac{3\pm\sqrt{5}}{2}`, note: ["a = 1，b = −3，c = 1。兩個根都不為零，都保留。", "a = 1, b = −3, c = 1. Neither root is zero, so both stay."] },
+        { methodId: "substitution", tex: String.raw`x^{2}+1=3x`, note: ["兩邊乘 x。x ≠ 0，所以沒有失去解。", "Multiply both sides by x. Since x ≠ 0, no solution is lost."] },
+        { methodId: "substitution", tex: String.raw`x^{2}-3x+1=0`, note: ["移項，寫成標準形。", "Rearrange into standard form."] },
+        { methodId: "discriminant", tex: String.raw`\Delta=(-3)^{2}-4\cdot 1\cdot 1=5`, note: ["a = 1，b = −3，c = 1。Δ > 0，有兩個實根。", "a = 1, b = −3, c = 1. Δ > 0, so there are two real roots."] },
+        { methodId: "quadratic-formula", tex: String.raw`x=\dfrac{3\pm\sqrt{5}}{2}`, note: ["兩個根都不為零，都保留。", "Neither root is zero, so both stay."] },
       ],
       closing: ["x = (3 + √5)/2 或 x = (3 − √5)/2。", "x = (3 + √5)/2 or x = (3 − √5)/2."],
     },
@@ -165,6 +179,7 @@ export const seniorAlgebraLessons = [
     formulas: [
       { name: ["正變", "Direct variation"], tex: String.raw`y=kx`, when: ["y 隨 x 正變。", "y varies directly as x."] },
       { name: ["反變", "Inverse variation"], tex: String.raw`y=\dfrac{k}{x}`, when: ["y 隨 x 反變，x ≠ 0。", "y varies inversely as x, x ≠ 0."] },
+      { name: ["聯變", "Joint variation"], tex: String.raw`y=kxz`, when: ["y 隨 x 與 z 聯變。", "y varies jointly as x and z."] },
       { name: ["部分變", "Partial variation"], tex: String.raw`y=kx+c`, when: ["y 有一部分隨 x 正變，另一部分是常數。", "Part of y varies directly as x, and the rest is constant."] },
     ],
     reminders: [
@@ -200,6 +215,7 @@ export const seniorAlgebraLessons = [
       { name: ["等差通項", "Arithmetic term"], tex: String.raw`T_{n}=a+(n-1)d`, when: ["首項 a，公差 d。", "First term a, common difference d."] },
       { name: ["等差求和", "Arithmetic sum"], tex: String.raw`S_{n}=\dfrac{n}{2}\bigl(2a+(n-1)d\bigr)`, when: ["前 n 項。", "The first n terms."] },
       { name: ["等比通項", "Geometric term"], tex: String.raw`T_{n}=ar^{n-1}`, when: ["首項 a，公比 r。", "First term a, common ratio r."] },
+      { name: ["等比求和", "Geometric sum"], tex: String.raw`S_{n}=\dfrac{a(r^{n}-1)}{r-1}\quad(r\neq 1)`, when: ["前 n 項。r = 1 時和就是 na。", "The first n terms. If r = 1 the sum is na."] },
       { name: ["無限等比和", "Infinite geometric sum"], tex: String.raw`S=\dfrac{a}{1-r}\quad(|r|<1)`, when: ["只在公比的絕對值小於 1 時。", "Only when the absolute value of the common ratio is less than 1."] },
     ],
     reminders: [
@@ -232,20 +248,21 @@ export const seniorAlgebraLessons = [
       "Solving basic inequalities in one unknown is for every student. Linear programming is non-foundation: you still sketch the feasible region and compare vertices, but the public exam usually puts it in a longer item.",
     ],
     formulas: [
-      { name: ["目標式", "Objective"], tex: String.raw`P=ax+by`, when: ["在可行區域內求 P 的最大或最小。", "Maximise or minimise P inside the feasible region."] },
+      { name: ["二次不等式", "Quadratic inequality"], tex: String.raw`(x-p)(x-q)>0`, when: ["p < q 且 x² 的係數為正時，解是 x < p 或 x > q。", "If p < q and the coefficient of x² is positive, the solution is x < p or x > q."] },
+      { name: ["目標式", "Objective"], tex: String.raw`P=ax+by`, when: ["在可行區域的頂點上比較 P。線性規畫屬非基礎。", "Compare P at the vertices of the feasible region. Linear programming is non-foundation."] },
     ],
     reminders: [
       ["不等式：先整理成一端為零或變數孤立，再決定範圍。", "For an inequality, rearrange until one side is zero or the variable is alone, then read the range."],
       ["規畫：先把每句限制寫成不等式，再畫邊界。目標式最後才代入頂點。", "For programming, write each restriction as an inequality and draw the boundaries. Substitute vertices into the objective last."],
     ],
     illustration: {
-      stem: ["解 3 − 2x > 7。", "Solve 3 − 2x > 7."],
-      locate: ["未知數是 x。兩邊會除以 −2，所以不等號要轉向。這不是線性規畫。", "The unknown is x. Dividing by −2 will reverse the sign. This is not linear programming."],
+      stem: ["解 x² − 5x + 6 > 0。", "Solve x² − 5x + 6 > 0."],
+      locate: ["左方可分解成 (x − 2)(x − 3)。x² 的係數是正，拋物線開口向上，所以大於零的部分在兩根的外側。", "The left side factors as (x − 2)(x − 3). The coefficient of x² is positive, so the parabola opens upwards and the positive part is outside the two roots."],
       steps: [
-        { methodId: "inequality", tex: String.raw`-2x>4`, note: ["兩邊減 3。", "Subtract 3 from both sides."] },
-        { methodId: "inequality", tex: String.raw`x<-2`, note: ["除以 −2，不等號轉向。", "Divide by −2 and reverse the sign."] },
+        { methodId: "factorisation", tex: String.raw`(x-2)(x-3)>0`, note: ["2 與 3 的積是 6，和是 5。", "2 and 3 multiply to 6 and add to 5."] },
+        { methodId: "inequality", tex: String.raw`x<2\quad\text{or}\quad x>3`, note: ["根把數線分成三段。開口向上時，外側為正。", "The roots split the number line into three parts. When the parabola opens upwards, the outside is positive."] },
       ],
-      closing: ["解是 x < −2。", "The solution is x < −2."],
+      closing: ["解是 x < 2 或 x > 3。", "The solution is x < 2 or x > 3."],
     },
     methods: ["inequality", "linear-programming"],
   }),
@@ -259,9 +276,15 @@ export const seniorAlgebraLessons = [
       ["加在函數外的常數，上下移。加在括號裡的常數，左右移，方向和符號相反。", "A constant outside the function shifts up or down. A constant inside the brackets shifts left or right, opposite to the sign."],
       ["y = −f(x) 對 x 軸反射。y = f(−x) 對 y 軸反射。", "y = −f(x) reflects in the x-axis. y = f(−x) reflects in the y-axis."],
     ],
+    levelNote: [
+      "上下、左右平移，以及對坐標軸的反射，屬基礎。沿坐標軸的伸縮 y = kf(x) 和 y = f(kx) 多屬非基礎。",
+      "Shifts up, down, left and right, and reflections in the axes, are foundation. Stretches y = kf(x) and y = f(kx) are mostly non-foundation.",
+    ],
     formulas: [
       { name: ["上下平移", "Vertical shift"], tex: String.raw`y=f(x)+k`, when: ["k > 0 向上。", "If k > 0, shift up."] },
-      { name: ["左右平移", "Horizontal shift"], tex: String.raw`y=f(x+k)`, when: ["k > 0 向左。", "If k > 0, shift left."] },
+      { name: ["左右平移", "Horizontal shift"], tex: String.raw`y=f(x+k)`, when: ["k > 0 向左。括號裡的符號和移動方向相反。", "If k > 0, shift left. The sign inside the brackets is opposite to the direction of the move."] },
+      { name: ["上下伸縮", "Vertical stretch"], tex: String.raw`y=kf(x)`, when: ["k > 1 時離 x 軸更遠。這類伸縮多屬非基礎。", "If k > 1 the graph moves farther from the x-axis. Stretches of this kind are mostly non-foundation."] },
+      { name: ["對 x 軸反射", "Reflection in the x-axis"], tex: String.raw`y=-f(x)`, when: ["整個函數值變號。", "Every function value changes sign."] },
     ],
     reminders: [
       ["先認原圖的頂點或截距，再問變換動的是 x 還是整個 y。", "Mark a vertex or an intercept on the original graph, then ask whether the change acts on x or on the whole y."],
@@ -269,7 +292,7 @@ export const seniorAlgebraLessons = [
     ],
     illustration: {
       preset: "parabola",
-      caption: ["把 y = x² 的頂點平移，可對照 y = (x − 2)²。", "Shifting the vertex of y = x² matches y = (x − 2)²."],
+      caption: ["開口向上的拋物線示意。它不是 y = (x − 2)² 的準確圖像；頂點的位置在計算裡求出。", "A sketch of an upward parabola. It is not a plot of y = (x − 2)². The vertex is found in the calculation."],
       stem: ["已知 y = x² 的頂點在原點。y = (x − 2)² 的頂點在哪裡？", "The vertex of y = x² is the origin. Where is the vertex of y = (x − 2)²?"],
       locate: ["這是 f(x) = x² 寫成 f(x − 2)。括號內是 x − 2，圖像向右移。", "This is f(x) = x² written as f(x − 2). Inside the brackets, x − 2 shifts the graph to the right."],
       steps: [

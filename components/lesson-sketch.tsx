@@ -13,6 +13,8 @@ export function LessonSketch({ preset }: { preset: SketchPreset }) {
         {preset === "circle-angle" ? <CircleAngle /> : null}
         {preset === "circle-axes" ? <CircleAxes /> : null}
         {preset === "right-triangle" ? <RightTriangle /> : null}
+        {preset === "included-angle" ? <IncludedAngle /> : null}
+        {preset === "trig-ratio" ? <TrigRatio /> : null}
         {preset === "parallel-lines" ? <ParallelLines /> : null}
         {preset === "sector" ? <Sector /> : null}
         {preset === "similar" ? <Similar /> : null}
@@ -106,9 +108,34 @@ function RightTriangle() {
     <>
       <polygon points="50,160 250,160 50,50" strokeWidth="1.6" fill={wash} />
       <path d="M50 140 H70 V160" strokeWidth="1.2" />
-      <Label x="150" y="178">4 cm</Label>
-      <Label x="34" y="108">3 cm</Label>
+      <Label x="150" y="178">a</Label>
+      <Label x="34" y="108">b</Label>
       <Label x="160" y="96">c</Label>
+    </>
+  );
+}
+
+function IncludedAngle() {
+  return (
+    <>
+      <polygon points="40,160 280,160 120,48" strokeWidth="1.6" fill={wash} />
+      <path d="M78 160 A 40 40 0 0 1 108 132" strokeWidth="1.2" />
+      <Label x="100" y="150">30°</Label>
+      <Label x="70" y="100">4 cm</Label>
+      <Label x="200" y="178">9 cm</Label>
+    </>
+  );
+}
+
+function TrigRatio() {
+  return (
+    <>
+      <polygon points="60,160 250,160 60,48" strokeWidth="1.6" fill={wash} />
+      <path d="M60 140 H80 V160" strokeWidth="1.2" />
+      <path d="M100 160 A 42 42 0 0 0 86 128" strokeWidth="1.2" />
+      <Label x="118" y="148">30°</Label>
+      <Label x="40" y="100">x</Label>
+      <Label x="170" y="96">10 cm</Label>
     </>
   );
 }

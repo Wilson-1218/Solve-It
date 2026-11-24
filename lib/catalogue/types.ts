@@ -248,6 +248,8 @@ export type SketchPreset =
   | "circle-angle"
   | "circle-axes"
   | "right-triangle"
+  | "included-angle"
+  | "trig-ratio"
   | "parallel-lines"
   | "sector"
   | "similar"

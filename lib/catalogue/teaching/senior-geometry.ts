@@ -14,6 +14,8 @@ export const seniorGeometryLessons = [
     formulas: [
       { name: ["斜率", "Slope"], tex: String.raw`m=\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}}`, when: ["兩點不在同一鉛垂線上。", "The two points are not on the same vertical line."] },
       { name: ["點斜式", "Point-slope form"], tex: String.raw`y-y_{1}=m(x-x_{1})`, when: ["已知斜率和一點。", "A slope and one point are known."] },
+      { name: ["斜截式", "Slope-intercept form"], tex: String.raw`y=mx+c`, when: ["c 是 y 截距。", "c is the y-intercept."] },
+      { name: ["平行", "Parallel lines"], tex: String.raw`m_{1}=m_{2}`, when: ["兩線平行且都不是鉛垂線。", "The lines are parallel and neither is vertical."] },
       { name: ["垂直", "Perpendicular lines"], tex: String.raw`m_{1}m_{2}=-1`, when: ["兩條線都不是鉛垂線。", "Neither line is vertical."] },
     ],
     reminders: [
@@ -48,8 +50,11 @@ export const seniorGeometryLessons = [
       "Angles in the same segment, and the angle in a semicircle, are the more basic tools. Tangent theorems and the alternate segment theorem are non-foundation. You still use them, after naming the tangent and the chord.",
     ],
     formulas: [
-      { name: ["圓心角與圓周角", "Centre and circumference"], tex: String.raw`\angle\text{ at centre}=2\times\angle\text{ at circumference}`, when: ["兩角對同一段弧。", "Both angles stand on the same arc."] },
-      { name: ["切線與半徑", "Tangent and radius"], tex: String.raw`\text{tangent}\perp\text{radius}`, when: ["半徑畫到切點。", "The radius is drawn to the point of contact."] },
+      { name: ["圓心角與圓周角", "Centre and circumference"], tex: String.raw`\angle AOB=2\angle ACB`, when: ["兩角對同一段弧 AB，O 是圓心，C 在圓周上。", "Both angles stand on arc AB. O is the centre and C is on the circumference."] },
+      { name: ["半圓上的角", "Angle in a semicircle"], tex: String.raw`\angle\text{ in a semicircle}=90^{\circ}`, when: ["直徑所對的圓周角。", "The circumference angle standing on a diameter."] },
+      { name: ["同弓形", "Same segment"], tex: String.raw`\angle ACB=\angle ADB`, when: ["C、D 在同一弓形內，對同一段弧 AB。", "C and D are in the same segment, standing on arc AB."] },
+      { name: ["圓內接四邊形", "Cyclic quadrilateral"], tex: String.raw`\angle A+\angle C=180^{\circ}`, when: ["對角互補。", "Opposite angles are supplementary."] },
+      { name: ["切線與半徑", "Tangent and radius"], tex: String.raw`\text{tangent}\perp\text{radius}`, when: ["半徑畫到切點。交錯弓形屬非基礎。", "The radius meets the tangent at the point of contact. The alternate segment theorem is non-foundation."] },
     ],
     reminders: [
       ["未知角往往和一條已知弧有關。先把那條弧的兩端點圈出。", "An unknown angle is usually tied to a known arc. Circle the two endpoints of that arc."],
@@ -76,7 +81,7 @@ export const seniorGeometryLessons = [
     ],
     facts: [
       ["到兩定點等距的點，在垂直平分線上。", "Points equidistant from two fixed points lie on the perpendicular bisector."],
-      ["到一定點距離不變的點，在圓上。", "Points at a fixed distance from one point lie on a circle."],
+      ["到一定點距離不變的點，在圓上。到兩條相交直線等距的點，在角平分線上。", "Points at a fixed distance from one point lie on a circle. Points equidistant from two intersecting lines lie on the angle bisectors."],
     ],
     formulas: [
       { name: ["到一定點等距", "Fixed distance from a point"], tex: String.raw`(x-h)^{2}+(y-k)^{2}=r^{2}`, when: ["條件是到 (h, k) 的距離恆為 r。", "The condition is a constant distance r from (h, k)."] },
@@ -114,7 +119,7 @@ export const seniorGeometryLessons = [
     ],
     formulas: [
       { name: ["圓心半徑式", "Centre-radius form"], tex: String.raw`(x-h)^{2}+(y-k)^{2}=r^{2}`, when: ["圓心 (h, k)，半徑 r。", "Centre (h, k), radius r."] },
-      { name: ["一般式的圓心", "Centre from the general form"], tex: String.raw`x^{2}+y^{2}+Dx+Ey+F=0,\quad\text{centre}\left(-\dfrac{D}{2},-\dfrac{E}{2}\right)`, when: ["先確認它確實是圓。", "First check that it really is a circle."] },
+      { name: ["一般式的圓心與半徑", "Centre and radius from the general form"], tex: String.raw`\text{centre}\left(-\dfrac{D}{2},-\dfrac{E}{2}\right),\quad r=\sqrt{\dfrac{D^{2}+E^{2}}{4}-F}`, when: ["由 x² + y² + Dx + Ey + F = 0 配方讀出。根號內必須為正才是圓。", "Read these by completing the square on x² + y² + Dx + Ey + F = 0. The value inside the square root must be positive."] },
     ],
     reminders: [
       ["未知的是圓心、半徑或方程。已知的往往是圓心加半徑，或一般式。", "The unknown is the centre, the radius, or the equation. The knowns are often a centre with a radius, or the general form."],
@@ -159,7 +164,8 @@ export const seniorGeometryLessons = [
       ["若要作垂線來解釋面積，先說明角是銳角，高可以用另一邊乘 sin。垂線畫在原來的圖上。", "If you drop a perpendicular to explain the area, say first that the angle is acute, so the height is the other side times sine. Draw it on the original figure."],
     ],
     illustration: {
-      caption: ["這道小例子只用面積公式。頁下的例題才會在圖上作垂線，數字也不同。", "This short example uses only the area formula. The worked example lower on the page drops a perpendicular, and the numbers are different."],
+      preset: "included-angle",
+      caption: ["夾角 30° 的兩邊標成 4 cm 和 9 cm。頁下的例題用另一組數字，並在圖上作垂線。", "The sides enclosing 30° are marked 4 cm and 9 cm. The worked example lower on the page uses different numbers and drops a perpendicular."],
       stem: ["三角形中，兩邊 4 cm、9 cm，夾角 30°。求面積。", "Two sides of a triangle are 4 cm and 9 cm, and the included angle is 30°. Find the area."],
       locate: ["已知兩邊及其夾角，未知的是面積。用面積公式，不必先求第三邊。", "Two sides and the included angle are known. The unknown is the area. Use the area formula. The third side is not needed first."],
       steps: [

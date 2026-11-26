@@ -118,6 +118,8 @@ function main() {
     }
   }
   const rendered = merged.filter((question) => question.figureRender).length;
+  const bundled = path.join(root, "lib", "bank", "all-questions.json");
+  fs.writeFileSync(bundled, JSON.stringify(merged));
   console.log(`Synced ${merged.length} questions from ${source}. Rendered ${rendered} two-act figures.`);
 }
 

@@ -1,23 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
+import questions from "./all-questions.json";
 import { bankTopicId, type BankQuestion } from "./types";
 
-const bankRoot = path.join(process.cwd(), "bank");
-
-function readQuestion(id: string): BankQuestion | undefined {
-  const file = path.join(bankRoot, "questions", `${id}.json`);
-  if (!fs.existsSync(file)) return undefined;
-  return JSON.parse(fs.readFileSync(file, "utf8")) as BankQuestion;
-}
+const all = questions as BankQuestion[];
 
 export function loadBankQuestions(): BankQuestion[] {
-  const dir = path.join(bankRoot, "questions");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((name) => name.endsWith(".json"))
-    .map((name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")) as BankQuestion)
-    .sort((a, b) => a.year - b.year || a.paper.localeCompare(b.paper) || a.qNo - b.qNo);
+  return [...all].sort((a, b) => a.year - b.year || a.paper.localeCompare(b.paper) || a.qNo - b.qNo);
 }
 
 export function loadQuestionsForTopic(siteTopicId: string): BankQuestion[] {
@@ -33,7 +20,5 @@ export function loadPaper(year: number, paper: string): BankQuestion[] {
 }
 
 export function bankYears(): number[] {
-  return [...new Set(loadBankQuestions().map((question) => question.year))].sort();
+  return [...new Set(all.map((question) => question.year))].sort();
 }
-
-export { readQuestion };

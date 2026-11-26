@@ -478,7 +478,7 @@ async function run() {
     if (bytes.length > 720 * 1024 || encodedLength > 980000) {
       throw new Error(`pdf exceeds the Drive cap: ${bytes.length} bytes, base64 ${encodedLength}`);
     }
-    if (failures.length || pageCount !== 29) {
+    if (failures.length || pageCount !== 30) {
       throw new Error(`audit incomplete: ${pageCount} pages; ${failures.join(" | ") || "unexpected page count"}`);
     }
     log(`wrote ${storePdf}`);

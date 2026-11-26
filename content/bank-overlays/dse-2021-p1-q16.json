@@ -3,8 +3,8 @@
   "solveIt": {
     "locate": {
       "prompt": {
-        "zh-HK": "寫出區域 R 要滿足的不等式，並說明為什麼。原卷沒有附圖：在坐標面上標出 L₁、L₂ 的交點 (2, 6)，以及由 L₁、L₂ 和 x 軸圍成的可行區域 R。",
-        "en": "Write the inequalities for region R and why they hold. The paper has no figure: on the axes, mark the intersection (2, 6) of L₁ and L₂, and the feasible region R bounded by L₁, L₂ and the x-axis."
+        "zh-HK": "L₁ 經過 (0, 3) 和 (2, 6)，斜率是 3/2。L₂ 與 L₁ 垂直，斜率是 −2/3，並且經過同一個交點。可行區域包含邊界，由這兩條直線和 x 軸圍成。",
+        "en": "L₁ passes through (0, 3) and (2, 6), so its slope is 3/2. L₂ is perpendicular to L₁, so its slope is −2/3, and it passes through the same intersection. The feasible region includes its boundary and is enclosed by the two lines and the x-axis."
       },
       "hint": {
         "zh-HK": "L₁ 的 y 截距是 3，又經過 (2, 6)，斜率是 3/2。L₂ 與 L₁ 垂直，斜率是 −2/3。先不要計算 8x−5y 的最小値。",
@@ -22,14 +22,27 @@
           "xmax": 12.2,
           "ymin": -0.8,
           "ymax": 8.2,
-          "xTicks": [-2, 2, 11],
-          "yTicks": [3, 6],
+          "xTicks": [
+            -2,
+            2,
+            11
+          ],
+          "yTicks": [
+            3,
+            6
+          ],
           "axisLabelX": "x",
           "axisLabelY": "y",
           "feasibleRegion": {
             "inequalities": [
-              { "expr": "y <= 1.5x + 3", "label": "L₁" },
-              { "expr": "2x + 3y <= 22", "label": "L₂" },
+              {
+                "expr": "y <= 1.5x + 3",
+                "label": "L₁"
+              },
+              {
+                "expr": "2x + 3y <= 22",
+                "label": "L₂"
+              },
               "y >= 0"
             ],
             "drawBoundaries": true,
@@ -46,7 +59,11 @@
           "role": "solution",
           "label": "(2, 6)"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "區域 R 的邊界 → 標出 L₁、L₂ 與 x 軸",
+        "en": "Boundary of R → mark L₁, L₂ and the x-axis"
+      }
     },
     "calculate": {
       "chosen": {

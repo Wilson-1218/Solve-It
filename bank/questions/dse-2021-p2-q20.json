@@ -197,7 +197,11 @@
           "text": "52 cm²",
           "size": 16
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "AE = 3 BE → 設 BE = t",
+        "en": "AE = 3 BE → let BE = t"
+      }
     },
     "calculate": {
       "chosen": {

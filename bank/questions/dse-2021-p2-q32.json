@@ -38,7 +38,55 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "17×16^14 → 先進位成 16^15",
+        "en": "17×16^14 → carry it into a power of 16^15"
+      },
+      "prompt": {
+        "zh-HK": "14 是十六進制的 E，17 = 16+1。",
+        "en": "14 is E in hexadecimal, and 17 = 16+1."
+      },
+      "hint": {
+        "zh-HK": "16^2 + 17 = 1·16^2 + 1·16 + 1。",
+        "en": "16^2 + 17 = 1·16^2 + 1·16 + 1."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 B。",
+        "en": "Option B."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "14\\cdot16^{15}+17\\cdot16^{14}=15\\cdot16^{15}+16^{14}",
+          "note": {
+            "zh-HK": "17×16^14 進一位。",
+            "en": "Carry 17×16^14."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "F1\\,0\\cdots0\\,111_{16}",
+          "note": {
+            "zh-HK": "中間 11 個 0，共 16 位，是 F100000000000111₁₆。",
+            "en": "Eleven zeros in the middle, 16 digits altogether: F100000000000111₁₆."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 B：F100000000000111₁₆。",
+        "en": "The answer is B: F100000000000111₁₆."
+      }
+    },
+    "methods": [
+      "number-base"
+    ]
   }
 }

@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q44",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "標準分 −5 → 先求標準差",
+        "en": "Standard score −5 → find the standard deviation first"
+      },
+      "prompt": {
+        "zh-HK": "平均 45，男生 25 分，標準分 −5。女生標準分 7。",
+        "en": "The mean is 45. A boy scores 25 with standard score −5. A girl has standard score 7."
+      },
+      "hint": {
+        "zh-HK": "(25−45)/σ = −5。",
+        "en": "(25−45)/σ = −5."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac{25-45}{\\sigma}=-5,\\ \\sigma=4",
+          "note": {
+            "zh-HK": "標準差是 4。",
+            "en": "The standard deviation is 4."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "\\dfrac{x-45}{4}=7,\\ x=73",
+          "note": {
+            "zh-HK": "女生 73 分。",
+            "en": "The girl scores 73."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：73。",
+        "en": "The answer is C: 73."
+      }
+    },
+    "methods": [
+      "standard-score"
+    ]
+  }
+}

@@ -21,7 +21,66 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "標價比成本高 $80 → 設成本是 c",
+        "en": "Marked price is $80 above cost → let the cost be c"
+      },
+      "prompt": {
+        "zh-HK": "以標價九折賣出，利潤是 30%。求標價。",
+        "en": "It is sold at a 10% discount on the marked price and the profit is 30%. Find the marked price."
+      },
+      "hint": {
+        "zh-HK": "售價 = 0.9(c+80)，而且售價 = 1.3c。",
+        "en": "Selling price = 0.9(c+80), and that selling price equals 1.3c."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "百分利潤。",
+        "en": "Percentage profit."
+      },
+      "reason": {
+        "zh-HK": "折扣用標價做基準，利潤用成本做基準。",
+        "en": "The discount uses the marked price, while the profit uses the cost."
+      },
+      "steps": [
+        {
+          "tex": "0.9(c+80)=1.3c",
+          "note": {
+            "zh-HK": "售價同時等於九折和 130% 成本。",
+            "en": "The selling price is both the discounted price and 130% of the cost."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "百分",
+            "en": "Percentage"
+          }
+        },
+        {
+          "tex": "0.9c+72=1.3c,\\ 72=0.4c",
+          "note": {
+            "zh-HK": "c = 180。",
+            "en": "c = 180."
+          }
+        },
+        {
+          "tex": "c+80=260",
+          "note": {
+            "zh-HK": "標價是 $260。",
+            "en": "The marked price is $260."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "標價是 $260。",
+        "en": "The marked price is $260."
+      }
+    },
+    "methods": [
+      "percentage"
+    ]
   }
 }

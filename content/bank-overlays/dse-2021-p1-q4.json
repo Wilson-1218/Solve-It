@@ -1,0 +1,77 @@
+{
+  "id": "dse-2021-p1-q4",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "兩個不等式 → 先通分，再取交集",
+        "en": "Two inequalities → clear the fraction, then take the overlap"
+      },
+      "prompt": {
+        "zh-HK": "7(x−2)/5 + 11 > 3(x−1)，而且 x+4 ≥ 0。正整數要同時滿足。",
+        "en": "7(x−2)/5 + 11 > 3(x−1), and x+4 ≥ 0. The positive integers must satisfy both."
+      },
+      "hint": {
+        "zh-HK": "5 是正數，乘上去時不等號方向不變。",
+        "en": "5 is positive, so multiplying does not reverse the inequality."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "聯立不等式。",
+        "en": "A pair of inequalities."
+      },
+      "reason": {
+        "zh-HK": "(b) 只數開區間裏的正整數。",
+        "en": "(b) counts only the positive integers inside the overlap."
+      },
+      "steps": [
+        {
+          "tex": "7(x-2)+55>15(x-1)",
+          "note": {
+            "zh-HK": "(a) 兩邊乘 5。",
+            "en": "(a) Multiply both sides by 5."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "7x+41>15x-15",
+          "note": {
+            "zh-HK": "展開：−14+55 = 41。",
+            "en": "Expand: −14+55 = 41."
+          }
+        },
+        {
+          "tex": "56>8x,\\ x<7",
+          "note": {
+            "zh-HK": "56 > 8x。",
+            "en": "56 > 8x."
+          }
+        },
+        {
+          "tex": "-4\\le x<7",
+          "note": {
+            "zh-HK": "再與 x ≥ −4 取交集。",
+            "en": "Intersect with x ≥ −4."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "x=1,2,3,4,5,6",
+          "note": {
+            "zh-HK": "(b) 六個正整數。",
+            "en": "(b) Six positive integers."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) −4 ≤ x < 7。(b) 6 個。",
+        "en": "(a) −4 ≤ x < 7. (b) Six."
+      }
+    },
+    "methods": [
+      "inequalities"
+    ]
+  }
+}

@@ -204,6 +204,13 @@ footer {
   height: auto !important;
 }
 
+main section,
+article[id],
+[id^="dse-"],
+.scroll-mt-24 {
+  scroll-margin-top: 72px;
+}
+
 .search-results {
   position: absolute;
   top: calc(100% + 6px);

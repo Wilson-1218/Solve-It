@@ -38,7 +38,55 @@
     "strand": "Data Handling"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "70 個數的總和 → 減去已知的 30 個",
+        "en": "Total of 70 integers → subtract the known 30"
+      },
+      "prompt": {
+        "zh-HK": "平均 32 的 70 個整數，其中 30 個平均是 24。",
+        "en": "Seventy integers have mean 32, and 30 of them have mean 24."
+      },
+      "hint": {
+        "zh-HK": "其餘 40 個的平均是剩餘總和除以 40。",
+        "en": "The mean of the other 40 is the remaining total divided by 40."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "70\\times 32-30\\times 24=1520",
+          "note": {
+            "zh-HK": "剩餘總和。",
+            "en": "The remaining total."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "1520/40=38",
+          "note": {
+            "zh-HK": "其餘 40 個的平均。",
+            "en": "The mean of the other 40."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：38。",
+        "en": "The answer is A: 38."
+      }
+    },
+    "methods": [
+      "mean"
+    ]
   }
 }

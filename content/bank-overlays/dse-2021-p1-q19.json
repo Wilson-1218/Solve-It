@@ -104,7 +104,11 @@
           "b": "S",
           "role": "given"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "配方得頂點 Q → 對 x = 7 反射得 R",
+        "en": "Complete the square for Q → reflect in x = 7 to get R"
+      }
     },
     "calculate": {
       "chosen": {
@@ -117,10 +121,10 @@
       },
       "steps": [
         {
-          "tex": "Q=(6k+7,\\ 5k+4)",
+          "tex": "f(x)=(x-6k-7)^{2}-(6k+7)^{2}+36k^{2}+89k+53",
           "note": {
-            "zh-HK": "(a) 配方。",
-            "en": "(a) Completing the square."
+            "zh-HK": "(a) 一次項係數是 −(12k+14)，半係數是 6k+7。",
+            "en": "(a) The linear coefficient is −(12k+14), so half of it is 6k+7."
           },
           "mark": "1M",
           "chip": {
@@ -129,46 +133,64 @@
           }
         },
         {
+          "tex": "=(x-6k-7)^{2}+5k+4",
+          "note": {
+            "zh-HK": "(6k+7)^2 = 36k^2+84k+49，與常數項相減後餘下 5k+4。",
+            "en": "(6k+7)^2 = 36k^2+84k+49. Subtracting it from the constant terms leaves 5k+4."
+          }
+        },
+        {
+          "tex": "Q=(6k+7,\\ 5k+4)",
+          "note": {
+            "zh-HK": "(a) 頂點。",
+            "en": "(a) The vertex."
+          },
+          "mark": "1A"
+        },
+        {
           "tex": "R=(7-6k,\\ 5k+4)",
           "note": {
-            "zh-HK": "(b) 對 x = 7 反射。",
-            "en": "(b) Reflect in x = 7."
+            "zh-HK": "(b) 對 x = 7 反射，y 坐標不變。",
+            "en": "(b) Reflect in x = 7. The y-coordinate is unchanged."
           },
-          "mark": "1A",
-          "chip": {
-            "zh-HK": "圖像變換",
-            "en": "transformation of graphs"
-          }
+          "mark": "1A"
+        },
+        {
+          "tex": "m_{QS}=\\dfrac{(5k+4)-(4-3k)}{(6k+7)-7}=\\dfrac{4}{3}",
+          "note": {
+            "zh-HK": "(c)(i) S = (7, 4−3k)。",
+            "en": "(c)(i) S = (7, 4−3k)."
+          },
+          "mark": "1M"
         },
         {
           "tex": "4x-3y-9k-16=0",
           "note": {
-            "zh-HK": "(c)(i) QS 的斜率是 4/3。",
-            "en": "(c)(i) The slope of QS is 4/3."
-          },
-          "mark": "1M",
-          "chip": {
-            "zh-HK": "斜截式",
-            "en": "slope-intercept form"
+            "zh-HK": "通過 S：4(7)−3(4−3k) = 28−12+9k = 16+9k。",
+            "en": "Through S: 4(7)−3(4−3k) = 16+9k."
           }
+        },
+        {
+          "tex": "r=\\dfrac{48k^{2}}{16k}=3k",
+          "note": {
+            "zh-HK": "(c)(ii) QR = 12k，腰 10k，高 8k。面積 48k^2，半周界 16k，半徑 3k。",
+            "en": "(c)(ii) QR = 12k, the equal sides are 10k and the height is 8k. The area is 48k^2 and the semi-perimeter is 16k, so the radius is 3k."
+          },
+          "mark": "1M"
         },
         {
           "tex": "(x-7)^{2}+(y-2k-4)^{2}=9k^{2}",
           "note": {
-            "zh-HK": "(c)(ii) 內心 (7, 2k+4)，半徑 3k。",
-            "en": "(c)(ii) Incentre (7, 2k+4), radius 3k."
+            "zh-HK": "內心在對稱軸 x = 7 上，而且在 QR 下方 3k。",
+            "en": "The incentre lies on the axis x = 7, a distance 3k below QR."
           },
-          "mark": "1A",
-          "chip": {
-            "zh-HK": "圓方程",
-            "en": "equation of a circle"
-          }
+          "mark": "1A"
         },
         {
           "tex": "k=15",
           "note": {
-            "zh-HK": "(c)(iii) 可能。k = 15 時 SU 與 TV 等長而且互相平分，STUV 是矩形。",
-            "en": "(c)(iii) Yes. When k = 15, SU and TV are equal and bisect each other, so STUV is a rectangle."
+            "zh-HK": "(c)(iii) 令 SU 與 TV 互相平分而且等長，得到 k = 15，所以可能。",
+            "en": "(c)(iii) Setting SU and TV to bisect each other and to be equal gives k = 15, so it is possible."
           },
           "mark": "1A"
         }

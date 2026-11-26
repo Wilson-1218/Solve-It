@@ -219,7 +219,11 @@
           "text": "k = 28",
           "size": 16
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "少於 26 本的概率 → 先寫含 k 的分數",
+        "en": "Probability of fewer than 26 → write the fraction in k"
+      }
     },
     "calculate": {
       "chosen": {
@@ -232,10 +236,10 @@
       },
       "steps": [
         {
-          "tex": "\\dfrac{28+k}{52+k}=\\dfrac{7}{10}",
+          "tex": "\\dfrac{12+k+16}{52+k}=\\dfrac{7}{10}",
           "note": {
-            "zh-HK": "少於 26 本的頻數是 12+k+16。",
-            "en": "The frequency below 26 is 12+k+16."
+            "zh-HK": "少於 26 本是 23、24、25 三組。",
+            "en": "Fewer than 26 books means the groups 23, 24 and 25."
           },
           "mark": "1M",
           "chip": {
@@ -244,24 +248,46 @@
           }
         },
         {
-          "tex": "k=28",
+          "tex": "10(28+k)=7(52+k),\\ 3k=84,\\ k=28",
           "note": {
-            "zh-HK": "(a)。總人數 80。",
-            "en": "(a). There are 80 students."
+            "zh-HK": "(a) k = 28，總人數 80。",
+            "en": "(a) k = 28, so there are 80 students."
           },
           "mark": "1A"
         },
         {
-          "tex": "\\text{range}=5,\\ \\text{IQR}=2,\\ \\sigma\\approx 1.43",
+          "tex": "28-23=5",
           "note": {
-            "zh-HK": "(b) 全距 5，四分位數間距 2，標準差 1.43（三位有效數字）。",
-            "en": "(b) Range 5, inter-quartile range 2, standard deviation 1.43 to 3 significant figures."
+            "zh-HK": "(b) 全距。",
+            "en": "(b) The range."
+          }
+        },
+        {
+          "tex": "Q_1=24,\\ Q_3=26,\\ \\text{IQR}=2",
+          "note": {
+            "zh-HK": "第 20 位是 24，第 60 位是 26。",
+            "en": "The 20th value is 24 and the 60th value is 26."
           },
           "mark": "1A",
           "chip": {
-            "zh-HK": "四分位數間距",
+            "zh-HK": "四分位數距",
             "en": "inter-quartile range"
           }
+        },
+        {
+          "tex": "\\bar x=\\dfrac{1991}{80}=24.8875",
+          "note": {
+            "zh-HK": "平均。",
+            "en": "The mean."
+          }
+        },
+        {
+          "tex": "\\sigma=\\sqrt{\\dfrac{\\sum f(x-\\bar x)^{2}}{80}}\\approx 1.43",
+          "note": {
+            "zh-HK": "除以 80，標準差約 1.43。",
+            "en": "Divide by 80. The standard deviation is about 1.43."
+          },
+          "mark": "1A"
         }
       ],
       "result": {

@@ -40,7 +40,90 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "C 是常數加正變於 A → 設 C = k + mA",
+        "en": "C is a constant plus a part varying as A → set C = k + mA"
+      },
+      "prompt": {
+        "zh-HK": "A = 2 時 C = 62，A = 6 時 C = 74。較大罐子體積是 8 倍，而且相似。",
+        "en": "C = 62 when A = 2, and C = 74 when A = 6. The larger can is similar and has 8 times the volume."
+      },
+      "hint": {
+        "zh-HK": "體積比 8 = 2^3，面積比是 2^2。常數部分不隨面積放大。",
+        "en": "Volume ratio 8 = 2^3, so the area ratio is 2^2. The constant part does not scale."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "聯立兩點，再用相似比。",
+        "en": "Two simultaneous conditions, then the similarity ratio."
+      },
+      "reason": {
+        "zh-HK": "變分部分隨表面積，相似放大只改變 A。",
+        "en": "Only the varying part follows the surface area, and similarity changes A."
+      },
+      "steps": [
+        {
+          "tex": "62=k+2m,\\ 74=k+6m",
+          "note": {
+            "zh-HK": "(a) 代入兩組已知。",
+            "en": "(a) Substitute the two known pairs."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "變分",
+            "en": "Variation"
+          }
+        },
+        {
+          "tex": "4m=12,\\ m=3,\\ k=56",
+          "note": {
+            "zh-HK": "相減得 4m = 12。",
+            "en": "Subtracting gives 4m = 12."
+          }
+        },
+        {
+          "tex": "C=56+3\\times 13=95",
+          "note": {
+            "zh-HK": "A = 13 時，C = 95。",
+            "en": "When A = 13, C = 95."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "8=2^{3}",
+          "note": {
+            "zh-HK": "(b) 線性比是 2，面積比是 4。",
+            "en": "(b) The linear scale is 2, so the area scale is 4."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "A=4\\times 13=52",
+          "note": {
+            "zh-HK": "較大罐子表面積 52 m^2。",
+            "en": "The larger surface area is 52 m^2."
+          }
+        },
+        {
+          "tex": "C=56+3\\times 52=212",
+          "note": {
+            "zh-HK": "費用是 212。",
+            "en": "The cost is 212."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) $95。(b) $212。",
+        "en": "(a) $95. (b) $212."
+      }
+    },
+    "methods": [
+      "variation",
+      "similarity"
+    ]
   }
 }

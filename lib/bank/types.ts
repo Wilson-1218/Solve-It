@@ -33,6 +33,7 @@ export type BankQuestion = {
   solveIt?: {
     methods?: string[];
     locate?: {
+      trigger?: Bilingual | string;
       prompt?: Bilingual | string;
       hint?: Bilingual | string;
       solutionOps?: unknown[];

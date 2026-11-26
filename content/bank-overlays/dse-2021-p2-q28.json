@@ -22,7 +22,11 @@
           "y": 40,
           "text": "5/6"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "下四分位數 → 先數第 6、第 7 個",
+        "en": "Lower quartile → read the 6th and 7th values"
+      }
     },
     "calculate": {
       "chosen": {

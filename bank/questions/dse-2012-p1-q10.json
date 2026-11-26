@@ -123,7 +123,92 @@
     "strand": "Data Handling"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "莖葉圖 20 個數 → 先排序再求平均和中位數",
+        "en": "Twenty leaves → sort them, then find the mean and median"
+      },
+      "prompt": {
+        "zh-HK": "莖 1 有 13 片葉、莖 2 有 5 片、莖 3 有 2 片。後加的 4 份問卷平均是 18，其中兩個數是 19 和 20。",
+        "en": "Stem 1 has 13 leaves, stem 2 has 5 and stem 3 has 2. The four extra questionnaires average 18, and two of them are 19 and 20."
+      },
+      "hint": {
+        "zh-HK": "20 個數的中位數是第 10、11 個的平均。24 個數則看第 12、13 個。",
+        "en": "For 20 numbers the median averages the 10th and 11th. For 24 numbers, look at the 12th and 13th."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "把葉片還原成數值。",
+        "en": "Read the leaves back into numbers."
+      },
+      "reason": {
+        "zh-HK": "(b)(ii) 要看新的四個數能不能把第 12 和第 13 位都留在 16。",
+        "en": "(b)(ii) asks whether the four new numbers can leave both the 12th and 13th positions at 16."
+      },
+      "steps": [
+        {
+          "tex": "\\sum=360",
+          "note": {
+            "zh-HK": "(a) 20 個時數之和是 360。",
+            "en": "(a) The twenty hours add to 360."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "莖葉圖",
+            "en": "Stem-and-leaf"
+          }
+        },
+        {
+          "tex": "\\bar x=360/20=18",
+          "note": {
+            "zh-HK": "平均是 18 小時。",
+            "en": "The mean is 18 hours."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\dfrac{16+16}{2}=16",
+          "note": {
+            "zh-HK": "第 10、11 個都是 16，中位數是 16。",
+            "en": "The 10th and 11th values are both 16, so the median is 16."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\dfrac{360+4\\times 18}{24}=18",
+          "note": {
+            "zh-HK": "(b)(i) 新總和 360+72 = 432，平均仍是 18。",
+            "en": "(b)(i) The new total is 360+72 = 432, so the mean is still 18."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "19+20+x+y=72,\\ x+y=33",
+          "note": {
+            "zh-HK": "(b)(ii) 另外兩個數之和是 33。",
+            "en": "(b)(ii) The other two numbers add to 33."
+          }
+        },
+        {
+          "tex": "16+16=32<33",
+          "note": {
+            "zh-HK": "兩個都不超過 16 的最大和只是 32，所以至少有一個大於 16。原來只有 11 個數 ≤ 16，新的第 12 個是 16、第 13 個至少是 17，中位數不能仍是 16。",
+            "en": "Two numbers that are both at most 16 add to at most 32, so at least one exceeds 16. Only 11 of the original numbers are ≤ 16, so the new 12th is 16 and the 13th is at least 17. The median cannot stay 16."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 平均 18 小時，中位數 16 小時。(b)(i) 24 份的平均是 18。(b)(ii) 不可能，中位數不能維持 16。",
+        "en": "(a) Mean 18 hours, median 16 hours. (b)(i) The mean of the 24 questionnaires is 18. (b)(ii) No, the median cannot stay 16."
+      }
+    },
+    "methods": [
+      "stem-and-leaf",
+      "mean",
+      "median"
+    ]
   }
 }

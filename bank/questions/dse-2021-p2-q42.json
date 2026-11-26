@@ -38,7 +38,55 @@
     "strand": "Data Handling"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "至少 4 位學生 → 分四種情況相加",
+        "en": "At least 4 students → add the four cases"
+      },
+      "prompt": {
+        "zh-HK": "20 位學生、10 位老師中選 7 人，學生至少 4 人。",
+        "en": "Choose 7 people from 20 students and 10 teachers, with at least 4 students."
+      },
+      "hint": {
+        "zh-HK": "4+3、5+2、6+1、7+0。",
+        "en": "The splits are 4+3, 5+2, 6+1 and 7+0."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 D。",
+        "en": "Option D."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "C^{20}_{4}C^{10}_{3}+C^{20}_{5}C^{10}_{2}+C^{20}_{6}C^{10}_{1}+C^{20}_{7}",
+          "note": {
+            "zh-HK": "四種組合。",
+            "en": "The four combinations."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "581400+697680+387600+77520=1744200",
+          "note": {
+            "zh-HK": "總數。",
+            "en": "The total."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 D：1744200。",
+        "en": "The answer is D: 1744200."
+      }
+    },
+    "methods": [
+      "combinations"
+    ]
   }
 }

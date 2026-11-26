@@ -22,7 +22,11 @@
           "arm2": "D",
           "text": "41°"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "圓周角 96° → 先求所對的弧",
+        "en": "An inscribed angle of 96° → find the arc it stands on"
+      }
     },
     "calculate": {
       "chosen": {

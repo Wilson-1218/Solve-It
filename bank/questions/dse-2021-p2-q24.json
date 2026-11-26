@@ -176,7 +176,11 @@
           "text": "tanθ sinφ",
           "size": 16
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "兩個直角 → 把 AB、CD 寫成三角比",
+        "en": "Two right angles → write AB and CD as trig ratios"
+      }
     },
     "calculate": {
       "chosen": {

@@ -23,7 +23,11 @@
           "arm2": "D",
           "text": "33°"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "AB ∥ CD 且 AB = BC → 先求 △CDE 的角",
+        "en": "AB ∥ CD and AB = BC → find the angles in △CDE"
+      }
     },
     "calculate": {
       "chosen": {

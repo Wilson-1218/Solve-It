@@ -39,7 +39,63 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "兩段等長的等差數列 → 比較全距和方差",
+        "en": "Two equal-length blocks of an arithmetic sequence → compare range and variance"
+      },
+      "prompt": {
+        "zh-HK": "前 49 項和後 49 項（由第 51 項到第 99 項）。中間漏了第 50 項，但兩段都有 49 項。",
+        "en": "The first 49 terms and the later 49 terms from T(51) to T(99). Term 50 is omitted, but each block has 49 terms."
+      },
+      "hint": {
+        "zh-HK": "公差可以是負數，所以中位數的大小不是必然。",
+        "en": "The common difference may be negative, so the medians are not ordered for certain."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 B。",
+        "en": "Option B."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "y_{1}=|48d|=y_{2}",
+          "note": {
+            "zh-HK": "兩段都跨 48 個公差，全距相等。II 成立。",
+            "en": "Each block spans 48 steps, so the ranges are equal. II is true."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "z_{1}=z_{2}",
+          "note": {
+            "zh-HK": "兩段都是公差 d 的 49 項，方差相等，III 不成立。",
+            "en": "Both blocks are 49 terms with difference d, so the variances are equal and III is false."
+          }
+        },
+        {
+          "tex": "d<0\\Rightarrow x_{1}>x_{2}",
+          "note": {
+            "zh-HK": "I 在公差為負時不成立。",
+            "en": "I fails when the common difference is negative."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 B：II only。",
+        "en": "The answer is B: II only."
+      }
+    },
+    "methods": [
+      "statistics",
+      "arithmetic-sequence"
+    ]
   }
 }

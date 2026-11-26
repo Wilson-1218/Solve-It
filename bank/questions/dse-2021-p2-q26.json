@@ -38,7 +38,62 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "中線 → 先求 BC 的中點",
+        "en": "A median → find the midpoint of BC first"
+      },
+      "prompt": {
+        "zh-HK": "A(3, 3)，B(5, 8)，C(9, 2)。AP 是中線，所以 P 是 BC 的中點。",
+        "en": "A is (3, 3), B is (5, 8) and C is (9, 2). AP is a median, so P is the midpoint of BC."
+      },
+      "hint": {
+        "zh-HK": "斜率是 (5−3)/(7−3) = 1/2。",
+        "en": "The slope is (5−3)/(7−3) = 1/2."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "P=\\left(7,5\\right)",
+          "note": {
+            "zh-HK": "中點 ((5+9)/2, (8+2)/2)。",
+            "en": "Midpoint ((5+9)/2, (8+2)/2)."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "y-3=\\dfrac12(x-3)",
+          "note": {
+            "zh-HK": "通過 A(3, 3)。",
+            "en": "Through A(3, 3)."
+          }
+        },
+        {
+          "tex": "x-2y+3=0",
+          "note": {
+            "zh-HK": "整理。",
+            "en": "Rearrange."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：x−2y+3=0。",
+        "en": "The answer is A: x−2y+3=0."
+      }
+    },
+    "methods": [
+      "straight-line"
+    ]
   }
 }

@@ -22,7 +22,11 @@
           "text": "IQR = 10",
           "size": 16
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "箱的兩端 → 先把坐標換成年齡",
+        "en": "Ends of the box → convert the coordinates into ages"
+      }
     },
     "calculate": {
       "chosen": {

@@ -39,7 +39,63 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "PM = MN → 圓心是 M，半徑是 MN",
+        "en": "PM = MN → circle centred at M with radius MN"
+      },
+      "prompt": {
+        "zh-HK": "M(5, 7)，N(6, 8)。MN = √2。",
+        "en": "M is (5, 7) and N is (6, 8). MN = √2."
+      },
+      "hint": {
+        "zh-HK": "展開 (x−5)^2 + (y−7)^2 = 2，常數項是 25+49−2。",
+        "en": "Expand (x−5)^2 + (y−7)^2 = 2. The constant term is 25+49−2."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "MN=\\sqrt{1^{2}+1^{2}}=\\sqrt{2}",
+          "note": {
+            "zh-HK": "半徑。",
+            "en": "The radius."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "(x-5)^{2}+(y-7)^{2}=2",
+          "note": {
+            "zh-HK": "圓方程。",
+            "en": "The circle."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "x^{2}+y^{2}-10x-14y+72=0",
+          "note": {
+            "zh-HK": "展開後是 C。",
+            "en": "Expanded, this is option C."
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：(x−5)^{2}+(y−7)^{2}=2。",
+        "en": "The answer is C: (x−5)^{2}+(y−7)^{2}=2."
+      }
+    },
+    "methods": [
+      "locus",
+      "circle"
+    ]
   }
 }

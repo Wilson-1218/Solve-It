@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q5",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "準確至兩位小數 → 下界含等號、上界不含",
+        "en": "Correct to 2 d.p. → include the lower bound and exclude the upper"
+      },
+      "prompt": {
+        "zh-HK": "6.24 的誤差是 0.005。",
+        "en": "The maximum error in 6.24 is 0.005."
+      },
+      "hint": {
+        "zh-HK": "下界 6.235 會四捨五入成 6.24，上界 6.245 會進到 6.25。",
+        "en": "6.235 rounds to 6.24, while 6.245 rounds up to 6.25."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 D。",
+        "en": "Option D."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "6.24-0.005=6.235",
+          "note": {
+            "zh-HK": "下界。",
+            "en": "Lower bound."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "6.24+0.005=6.245",
+          "note": {
+            "zh-HK": "上界不包含。",
+            "en": "The upper bound is not included."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 D：6.235 ≤ x < 6.245。",
+        "en": "The answer is D: 6.235 ≤ x < 6.245."
+      }
+    },
+    "methods": [
+      "rounding"
+    ]
+  }
+}

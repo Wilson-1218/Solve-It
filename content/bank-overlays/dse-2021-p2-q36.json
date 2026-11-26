@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q36",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "等比 → 公比連乘",
+        "en": "Geometric → multiply by the common ratio"
+      },
+      "prompt": {
+        "zh-HK": "p、q、r、s 成等比。檢查 ps = qr、和是否相等、以及是否遞增。",
+        "en": "p, q, r, s are geometric. Test ps = qr, whether the sums are equal, and whether the terms increase."
+      },
+      "hint": {
+        "zh-HK": "公比可以是負數或小於 1，III 不必成立。",
+        "en": "The common ratio may be negative or less than 1, so III need not hold."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "q=pk,\\ r=pk^{2},\\ s=pk^{3}",
+          "note": {
+            "zh-HK": "設公比 k。",
+            "en": "Let the common ratio be k."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "ps=p^{2}k^{3}=qr",
+          "note": {
+            "zh-HK": "I 成立。1+8 ≠ 2+4，II 不必成立。",
+            "en": "I is true. Since 1+8 ≠ 2+4, II need not be true."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：I only。",
+        "en": "The answer is A: I only."
+      }
+    },
+    "methods": [
+      "geometric-sequence"
+    ]
+  }
+}

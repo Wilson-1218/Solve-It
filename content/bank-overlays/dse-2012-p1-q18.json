@@ -1,0 +1,102 @@
+{
+  "id": "dse-2012-p1-q18",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "∠VAB = 72° → 先在等腰 △VAB 用正弦定律",
+        "en": "∠VAB = 72° → use the sine rule in isosceles △VAB"
+      },
+      "prompt": {
+        "zh-HK": "正四棱錐 VABCD，底邊 20 cm。P、Q 在 VA、VD 上，PQ ∥ BC，而且 ∠PBA = 60°。切去小棱錐 VPBCQ。",
+        "en": "Right pyramid VABCD has a square base of side 20 cm. P and Q lie on VA and VD with PQ ∥ BC and ∠PBA = 60°. The small pyramid VPBCQ is cut off."
+      },
+      "hint": {
+        "zh-HK": "底是正方形，VA = VB。△VAB 的底角都是 72°，頂角是 36°。",
+        "en": "The base is a square, so VA = VB. Both base angles of △VAB are 72°, so the vertex angle is 36°."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "x": 36,
+          "y": 28,
+          "text": "locate",
+          "role": "solution",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "正弦定律，再在 △PBA 求 AP。",
+        "en": "The sine rule, then △PBA for AP."
+      },
+      "reason": {
+        "zh-HK": "α 是截面 PBCQ 與底面的二面角，β 是 PB 與底面的線面角。比較時要把兩條垂線畫在同一個直角三角形裏。",
+        "en": "α is the dihedral angle between plane PBCQ and the base, and β is the angle between PB and the base. Compare them in right triangles that share the height."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac{VA}{\\sin 72^{\\circ}}=\\dfrac{20}{\\sin 36^{\\circ}}",
+          "note": {
+            "zh-HK": "△VAB 等腰，∠AVB = 36°。",
+            "en": "△VAB is isosceles and ∠AVB = 36°."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "正弦定律",
+            "en": "Sine rule"
+          }
+        },
+        {
+          "tex": "VA=40\\cos 36^{\\circ}\\approx 32.4\\ \\text{cm}",
+          "note": {
+            "zh-HK": "sin 72° = 2 sin 36° cos 36°。",
+            "en": "sin 72° = 2 sin 36° cos 36°."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\dfrac{AP}{\\sin 60^{\\circ}}=\\dfrac{20}{\\sin\\angle APB}",
+          "note": {
+            "zh-HK": "(a) 在 △PBA，∠PBA = 60°，∠PAB = 72°，所以 ∠APB = 48°。",
+            "en": "(a) In △PBA, ∠PBA = 60° and ∠PAB = 72°, so ∠APB = 48°."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "AP=\\dfrac{20\\sin 60^{\\circ}}{\\sin 48^{\\circ}}\\approx 23.3\\ \\text{cm}",
+          "note": {
+            "zh-HK": "(a) 的長度。",
+            "en": "The length in (a)."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\cos\\alpha=\\dfrac{10(2-t)}{\\sqrt{(th)^{2}+100(2-t)^{2}}}\\approx 0.521,\\ \\alpha\\approx 58.6^{\\circ}",
+          "note": {
+            "zh-HK": "(b)(i) t = AP/VA ≈ 0.720，棱高 h ≈ 29.1 cm。平面法線與鉛垂線的夾角就是 α。",
+            "en": "(b)(i) t = AP/VA ≈ 0.720 and the pyramid height is h ≈ 29.1 cm. α is the angle between the plane's normal and the vertical."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "\\alpha\\approx 58.6^{\\circ},\\ \\beta\\approx 55.0^{\\circ}",
+          "note": {
+            "zh-HK": "(b)(ii) 平面法線與鉛垂線的夾角是 α，tan β = 高度 / PB 的水平投影。α > β。",
+            "en": "(b)(ii) α is the angle between the plane's normal and the vertical, and tan β = height / horizontal projection of PB. α > β."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) AP ≈ 23.3 cm。(b)(i) α ≈ 58.6°。(b)(ii) α 較大：同一高度下，到交線 BC 的水平距離比 PB 的投影短，所以 α > β。",
+        "en": "(a) AP ≈ 23.3 cm. (b)(i) α ≈ 58.6°. (b)(ii) α is greater: for the same height, the horizontal distance to the hinge BC is shorter than the projection of PB, so α > β."
+      }
+    },
+    "methods": [
+      "pyramid",
+      "sine-rule",
+      "dihedral-angle"
+    ]
+  }
+}

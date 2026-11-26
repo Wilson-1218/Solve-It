@@ -1,0 +1,100 @@
+{
+  "id": "dse-2012-p1-q13",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "x−2 是因式 → 先用因式定理求 k",
+        "en": "x−2 is a factor → use the factor theorem for k"
+      },
+      "prompt": {
+        "zh-HK": "(a) 把 x = 2 代入 kx^3 − 21x^2 + 24x − 4。(b) 矩形 OPQR 的高是圖上的 y = 15x^2 − 63x + 72。",
+        "en": "(a) substitutes x = 2 into kx^3 − 21x^2 + 24x − 4. (b) uses the graph y = 15x^2 − 63x + 72 as the height of rectangle OPQR."
+      },
+      "hint": {
+        "zh-HK": "面積 = m × y(m)。令它等於 12 後，用 (a) 的因式分解。",
+        "en": "Area = m × y(m). Set that equal to 12, then factor using (a)."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "x": 36,
+          "y": 28,
+          "text": "locate",
+          "role": "solution",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "因式定理，再解三次方程。",
+        "en": "The factor theorem, then a cubic equation."
+      },
+      "reason": {
+        "zh-HK": "第一象限的不同位置對應不同的正數 m，而且 y > 0。",
+        "en": "Distinct positions in the first quadrant are distinct positive values of m with y > 0."
+      },
+      "steps": [
+        {
+          "tex": "k(2)^{3}-21(2)^{2}+24(2)-4=0",
+          "note": {
+            "zh-HK": "(a) p(2) = 0。",
+            "en": "(a) p(2) = 0."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "因式定理",
+            "en": "Factor theorem"
+          }
+        },
+        {
+          "tex": "8k-84+48-4=0,\\ k=5",
+          "note": {
+            "zh-HK": "8k = 40。",
+            "en": "8k = 40."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "A=m(15m^{2}-63m+72)",
+          "note": {
+            "zh-HK": "(b)(i) P 是 (m, 0)，Q 的縱坐標是 y。",
+            "en": "(b)(i) P is (m, 0) and the y-coordinate of Q is y."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "15m^{3}-63m^{2}+72m=12",
+          "note": {
+            "zh-HK": "(b)(ii) 面積是 12。",
+            "en": "(b)(ii) The area is 12."
+          }
+        },
+        {
+          "tex": "5m^{3}-21m^{2}+24m-4=(m-2)^{2}(5m-1)=0",
+          "note": {
+            "zh-HK": "用 k = 5 的多項式因式分解。",
+            "en": "Factor the cubic from (a) with k = 5."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "m=2\\ \\text{或}\\ m=\\dfrac15",
+          "note": {
+            "zh-HK": "只有兩個不同正根，所以沒有三個不同位置。",
+            "en": "Only two distinct positive roots, so there are not three different positions."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) k = 5。(b)(i) 面積 = 15m^3 − 63m^2 + 72m。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。",
+        "en": "(a) k = 5. (b)(i) Area = 15m^3 − 63m^2 + 72m. (b)(ii) No: only m = 2 and m = 1/5."
+      }
+    },
+    "methods": [
+      "factor-theorem",
+      "polynomial"
+    ]
+  }
+}

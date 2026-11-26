@@ -82,7 +82,11 @@
           "v": -3.2,
           "label": "N"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "圓心半徑式 → 再作 OG 的垂直平分線",
+        "en": "Centre-radius form → then the perpendicular bisector of OG"
+      }
     },
     "calculate": {
       "chosen": {
@@ -95,16 +99,24 @@
       },
       "steps": [
         {
-          "tex": "G=(6,8),\\ OG=10",
+          "tex": "(x-6)^{2}+(y-8)^{2}=169",
           "note": {
-            "zh-HK": "(a)。",
-            "en": "(a)."
+            "zh-HK": "配方：36+64+69 = 169，半徑 13。",
+            "en": "Complete the square: 36+64+69 = 169, so the radius is 13."
           },
           "mark": "1M",
           "chip": {
-            "zh-HK": "距離公式",
-            "en": "distance formula"
+            "zh-HK": "圓方程",
+            "en": "circle equation"
           }
+        },
+        {
+          "tex": "OG=\\sqrt{6^{2}+8^{2}}=10",
+          "note": {
+            "zh-HK": "(a) G = (6, 8)。",
+            "en": "(a) G = (6, 8)."
+          },
+          "mark": "1A"
         },
         {
           "tex": "10<13",
@@ -115,21 +127,32 @@
           "mark": "1A"
         },
         {
-          "tex": "\\tfrac12\\cdot OG\\cdot MN=\\tfrac12\\cdot10\\cdot24=120",
+          "tex": "3x+4y-25=0",
           "note": {
-            "zh-HK": "(c) 四邊形 OMGN 的面積。",
-            "en": "(c) The area of quadrilateral OMGN."
+            "zh-HK": "(c) OG 的垂直平分線，通過 (3, 4)，斜率 −3/4。",
+            "en": "(c) The perpendicular bisector of OG passes through (3, 4) with slope −3/4."
           },
-          "mark": "1A",
-          "chip": {
-            "zh-HK": "軌跡",
-            "en": "locus"
+          "mark": "1M"
+        },
+        {
+          "tex": "d=5,\\ MN=2\\sqrt{13^{2}-5^{2}}=24",
+          "note": {
+            "zh-HK": "圓心到這條弦的距離是 5。",
+            "en": "The distance from the centre to the chord is 5."
           }
+        },
+        {
+          "tex": "\\dfrac12\\times 10\\times 24=120",
+          "note": {
+            "zh-HK": "兩條對角線垂直，面積是 120。",
+            "en": "The diagonals are perpendicular, so the area is 120."
+          },
+          "mark": "1A"
         }
       ],
       "result": {
-        "zh-HK": "(a) OG = 10。(b) 是，O 在圓內。(c) 面積 120。",
-        "en": "(a) OG = 10. (b) Yes, O is inside the circle. (c) The area is 120."
+        "zh-HK": "(a) OG = 10。(b) 是，10 < 13。(c) 120。",
+        "en": "(a) OG = 10. (b) Yes, because 10 < 13. (c) 120."
       }
     }
   }

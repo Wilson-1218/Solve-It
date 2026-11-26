@@ -38,7 +38,62 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "HCF 取最低次、LCM 取最高次",
+        "en": "HCF takes the lowest power and LCM the highest"
+      },
+      "prompt": {
+        "zh-HK": "HCF 是 x^2 y^2 z，LCM 是 x^3 y^4 z^5。前兩個式是 x^3 y^2 z^2 和 x^3 y^3 z^5。",
+        "en": "The HCF is x^2 y^2 z and the LCM is x^3 y^4 z^5. The first two expressions are x^3 y^2 z^2 and x^3 y^3 z^5."
+      },
+      "hint": {
+        "zh-HK": "第三個式的 x 次必須是 2，否則 HCF 的 x 次會高於 2。",
+        "en": "The third power of x must be 2, otherwise the HCF power of x would exceed 2."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "\\min(3,3,a)=2,\\ a=2",
+          "note": {
+            "zh-HK": "x 的次數。",
+            "en": "The power of x."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "\\max(2,3,b)=4,\\ b=4",
+          "note": {
+            "zh-HK": "y 的次數至少要達到 LCM。",
+            "en": "The power of y must reach the LCM."
+          }
+        },
+        {
+          "tex": "\\min(2,5,c)=1,\\ c=1",
+          "note": {
+            "zh-HK": "第三式是 x^2 y^4 z。",
+            "en": "The third expression is x^2 y^4 z."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：x^{2}y^{4}z。",
+        "en": "The answer is A: x^{2}y^{4}z."
+      }
+    },
+    "methods": [
+      "hcf-lcm"
+    ]
   }
 }

@@ -1,0 +1,60 @@
+{
+  "id": "dse-2012-p1-q15",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "每個分數變成 1.2x+5 → 標準差只乘 1.2",
+        "en": "Each score becomes 1.2x+5 → the standard deviation is multiplied by 1.2 only"
+      },
+      "prompt": {
+        "zh-HK": "原來標準差是 10 分。調整是先增 20%，再加 5 分。",
+        "en": "The original standard deviation is 10 marks. Each score is increased by 20% and then 5 marks are added."
+      },
+      "hint": {
+        "zh-HK": "加常數不改變標準差，也不改變標準分。乘正數會把標準差放大。",
+        "en": "Adding a constant changes neither the standard deviation nor the standard score. Multiplying by a positive number scales the standard deviation."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "線性變換下的標準差和標準分。",
+        "en": "Standard deviation and standard score under a linear change."
+      },
+      "reason": {
+        "zh-HK": "新分數 = 1.2 × 舊分數 + 5，係數是正的。",
+        "en": "New score = 1.2 × old score + 5, and the coefficient is positive."
+      },
+      "steps": [
+        {
+          "tex": "\\sigma'=1.2\\times 10=12",
+          "note": {
+            "zh-HK": "(a) 加 5 不影響標準差。",
+            "en": "(a) Adding 5 does not change the standard deviation."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "標準差",
+            "en": "Standard deviation"
+          }
+        },
+        {
+          "tex": "z=\\dfrac{1.2x+5-(1.2\\mu+5)}{1.2\\sigma}=\\dfrac{x-\\mu}{\\sigma}",
+          "note": {
+            "zh-HK": "(b) 分子分母的 1.2 消去，標準分不變。",
+            "en": "(b) The factor 1.2 cancels, so the standard score is unchanged."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 12 分。(b) 沒有改變，因為這是正係數的線性變換。",
+        "en": "(a) 12 marks. (b) No change, because the adjustment is a linear transformation with positive scale."
+      }
+    },
+    "methods": [
+      "standard-deviation",
+      "standard-score"
+    ]
+  }
+}

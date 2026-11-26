@@ -1,0 +1,83 @@
+{
+  "id": "dse-2021-p1-q10",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "部分常數、部分隨 (x+4)^2 → 設 f(x)=p+q(x+4)^2",
+        "en": "Partly constant, partly as (x+4)^2 → set f(x)=p+q(x+4)^2"
+      },
+      "prompt": {
+        "zh-HK": "f(−3) = 0，f(2) = 105。G 是 y = f(x)+3。",
+        "en": "f(−3) = 0 and f(2) = 105. G is the graph of y = f(x)+3."
+      },
+      "hint": {
+        "zh-HK": "f(−3) 時 (x+4)^2 = 1，不要把 −3 代進 x+4 之外的地方。",
+        "en": "At f(−3), (x+4)^2 = 1. Do not substitute −3 anywhere else."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "兩點定 p、q，再看截距。",
+        "en": "Two points fix p and q, then read the intercepts."
+      },
+      "reason": {
+        "zh-HK": "G 比 f 高 3，所以 y 截距是 f(0)+3，x 截距是 f(x) = −3。",
+        "en": "G is 3 above f, so its y-intercept is f(0)+3 and its x-intercept solves f(x) = −3."
+      },
+      "steps": [
+        {
+          "tex": "p+q=0,\\ p+36q=105",
+          "note": {
+            "zh-HK": "(a) f(−3) 和 f(2)。",
+            "en": "(a) f(−3) and f(2)."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "變分",
+            "en": "Variation"
+          }
+        },
+        {
+          "tex": "35q=105,\\ q=3,\\ p=-3",
+          "note": {
+            "zh-HK": "f(x) = −3 + 3(x+4)^2。",
+            "en": "f(x) = −3 + 3(x+4)^2."
+          }
+        },
+        {
+          "tex": "f(0)=-3+3(16)=45",
+          "note": {
+            "zh-HK": "(a) f(0) = 45。",
+            "en": "(a) f(0) = 45."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "y=3(x+4)^{2}",
+          "note": {
+            "zh-HK": "(b) G 的方程。y 截距是 x = 0 時的 48。",
+            "en": "(b) Equation of G. The y-intercept is 48 when x = 0."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "3(x+4)^{2}=0,\\ x=-4",
+          "note": {
+            "zh-HK": "(b)(ii) 只有一個 x 截距 −4。",
+            "en": "(b)(ii) The only x-intercept is −4."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) f(0) = 45。(b)(i) y 截距是 48。(b)(ii) 只有 x = −4。",
+        "en": "(a) f(0) = 45. (b)(i) The y-intercept is 48. (b)(ii) The only x-intercept is −4."
+      }
+    },
+    "methods": [
+      "variation",
+      "quadratic-graph"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "dse-2021-p2-q15",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "正六棱柱 → 先用體積求高",
+        "en": "Regular hexagonal prism → find the height from the volume"
+      },
+      "prompt": {
+        "zh-HK": "底是邊長 8 cm 的正六邊形，體積 288 cm^3。",
+        "en": "The base is a regular hexagon of side 8 cm and the volume is 288 cm^3."
+      },
+      "hint": {
+        "zh-HK": "正六邊形面積 = (3√3/2) s^2。總表面 = 兩個底加側面。",
+        "en": "Area of a regular hexagon = (3√3/2)s^2. Total surface = two bases plus the lateral faces."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "A=\\dfrac{3\\sqrt{3}}{2}\\times 64=96\\sqrt{3}",
+          "note": {
+            "zh-HK": "底面積。",
+            "en": "Base area."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "h=\\dfrac{288}{96\\sqrt{3}}=\\sqrt{3}",
+          "note": {
+            "zh-HK": "高 = 體積 / 底面積。",
+            "en": "Height = volume / base area."
+          }
+        },
+        {
+          "tex": "2A+48h=192\\sqrt{3}+48\\sqrt{3}=240\\sqrt{3}\\approx 416",
+          "note": {
+            "zh-HK": "側面周長 48 cm。最接近 416 cm^2。",
+            "en": "The lateral perimeter is 48 cm. The nearest value is 416 cm^2."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：416 cm^{2}。",
+        "en": "The answer is C: 416 cm^{2}."
+      }
+    },
+    "methods": [
+      "prism"
+    ]
+  }
+}

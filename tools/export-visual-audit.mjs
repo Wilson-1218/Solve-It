@@ -110,15 +110,21 @@ async function addShot(label, bytes) {
 
 async function captureRange(page, label, startY, endY, maxSlices = 4) {
   const viewport = page.viewportSize();
+  const stickyHeaderHeight = 72;
+  const step = Math.max(1, viewport.height - stickyHeaderHeight);
   const height = Math.max(1, endY - startY);
   let index = 0;
-  const total = Math.min(maxSlices, Math.ceil(height / viewport.height));
-  for (let offset = 0; offset < height && index < maxSlices; offset += viewport.height) {
+  const total = Math.min(maxSlices, Math.ceil(height / step));
+  for (let offset = 0; offset < height && index < maxSlices; offset += step) {
     const top = startY + offset;
     await page.evaluate((value) => {
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       window.scrollTo(0, Math.min(value, max));
     }, top);
+    await page.evaluate((sliceIndex) => {
+      const header = document.querySelector("header");
+      if (header) header.style.position = sliceIndex > 0 ? "static" : "";
+    }, index);
     await page.waitForTimeout(160);
     const visible = Math.min(viewport.height, startY + height - top);
     const bytes = await page.screenshot({
@@ -130,6 +136,10 @@ async function captureRange(page, label, startY, endY, maxSlices = 4) {
     index += 1;
     await addShot(total > 1 ? `${label} (${index}/${total})` : label, bytes);
   }
+  await page.evaluate(() => {
+    const header = document.querySelector("header");
+    if (header) header.style.position = "";
+  });
 }
 
 async function captureSlider(page, label) {

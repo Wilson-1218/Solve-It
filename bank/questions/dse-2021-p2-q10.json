@@ -39,7 +39,62 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "或 → 兩個解集取聯集",
+        "en": "Or → take the union of the two solution sets"
+      },
+      "prompt": {
+        "zh-HK": "9x+8 ≤ 4(x−3)，或者 6−7x > 20。",
+        "en": "9x+8 ≤ 4(x−3), or 6−7x > 20."
+      },
+      "hint": {
+        "zh-HK": "除以負數 −7 時要改不等號方向。",
+        "en": "Dividing by −7 reverses the inequality."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "5x\\le -20,\\ x\\le -4",
+          "note": {
+            "zh-HK": "第一式。",
+            "en": "The first inequality."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "-7x>14,\\ x<-2",
+          "note": {
+            "zh-HK": "第二式。",
+            "en": "The second inequality."
+          }
+        },
+        {
+          "tex": "x<-2",
+          "note": {
+            "zh-HK": "聯集是 x < −2。",
+            "en": "The union is x < −2."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：x < −2。",
+        "en": "The answer is C: x < −2."
+      }
+    },
+    "methods": [
+      "inequalities"
+    ]
   }
 }

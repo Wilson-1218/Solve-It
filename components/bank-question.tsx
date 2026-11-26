@@ -75,11 +75,28 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   const svg = rawSvg ? rawSvg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "") : null;
   const locate = question.solveIt?.locate;
   const calculate = question.solveIt?.calculate;
-  const authored = Boolean(locate?.prompt && locate?.solutionOps?.length && calculate);
+  const authored = Boolean(locate?.prompt && calculate?.steps?.length);
   const guide = mode === "guide";
-  const prompt = textOf(locate?.prompt, locale);
-  const seen = prompt.split(/[。.]/)[0];
-  const first = prompt.split(/[。.]/).slice(1).join("。").trim() || (locale === "zh-HK" ? "先在圖上標出已知。" : "Mark the knowns on the figure first.");
+  const trigger = textOf(locate?.trigger, locale).trim();
+  const prompt = textOf(locate?.prompt, locale).trim();
+  const fallback = locale === "zh-HK" ? "先在圖上標出已知。" : "Mark the knowns on the figure first.";
+  let seen = "";
+  let first = "";
+  if (trigger) {
+    const pieces = trigger.split(/\s*(?:→|->)\s*/);
+    seen = pieces[0].replace(/^看到[:：]\s*/, "").trim();
+    first = pieces.slice(1).join(" → ").replace(/^先做[:：]\s*/, "").trim() || fallback;
+  } else {
+    const chunks = prompt.split(/[。.]/).map((part) => part.trim()).filter(Boolean);
+    seen = chunks[0] || prompt;
+    first = chunks.slice(1).join(locale === "zh-HK" ? "。" : ". ") || fallback;
+  }
+  const compact = (value: string) => value.replace(/\s+/g, "").replace(/[。．.，,：:]/g, "");
+  const capsuleText = `${seen}${first}`;
+  const coveredByCapsule = [capsuleText, `${seen}。${first}`, `${seen}. ${first}`, `${seen}.${first}`, seen].some(
+    (candidate) => compact(candidate) === compact(prompt),
+  );
+  const showBody = Boolean(prompt) && !coveredByCapsule;
 
   function chooseMode(next: "guide" | "test") {
     setMode(next);
@@ -171,7 +188,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                 <span className="mx-1">→</span>
                 <span className="rounded-full bg-white px-2 py-0.5">先做：{first}</span>
               </p>
-              {(guide || reveal >= 2) && <p className="mt-2 leading-7">{prompt}</p>}
+              {(guide || reveal >= 2) && showBody ? <p className="mt-2 leading-7">{prompt}</p> : null}
               <button type="button" className="mt-2 text-sm underline" onClick={() => setHintOpen((open) => !open)}>
                 {copy.hint[locale]}
               </button>

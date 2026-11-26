@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q23",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "先對 y 軸反射 → 再順時針轉 90°",
+        "en": "Reflect in the y-axis first → then rotate 90° clockwise"
+      },
+      "prompt": {
+        "zh-HK": "P 是 (7, −5)。順時針 90° 把 (x, y) 變成 (y, −x)。",
+        "en": "P is (7, −5). A 90° clockwise rotation sends (x, y) to (y, −x)."
+      },
+      "hint": {
+        "zh-HK": "反射只改 x 的符號，旋轉才把坐標對調。",
+        "en": "Reflection changes only the sign of x. The rotation is what swaps the coordinates."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 B。",
+        "en": "Option B."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "Q=(-7,-5)",
+          "note": {
+            "zh-HK": "對 y 軸反射。",
+            "en": "Reflect in the y-axis."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "R=(-5,7)",
+          "note": {
+            "zh-HK": "順時針 90°：(x, y) → (y, −x)。x 坐標是 −5。",
+            "en": "Clockwise 90°: (x, y) → (y, −x). The x-coordinate is −5."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 B：−5。",
+        "en": "The answer is B: −5."
+      }
+    },
+    "methods": [
+      "transformation"
+    ]
+  }
+}

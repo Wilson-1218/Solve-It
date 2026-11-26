@@ -69,7 +69,88 @@
     "strand": "Data Handling"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "42 名兒童 → 先求總和再除",
+        "en": "42 children → find the total, then divide"
+      },
+      "prompt": {
+        "zh-HK": "代幣數 1 至 7 的人數是 15、9、2、5、4、2、5。之後再加入 n 個得到 5 枚的兒童。",
+        "en": "The frequencies for 1 to 7 tokens are 15, 9, 2, 5, 4, 2 and 5. Then n more children each get 5 tokens."
+      },
+      "hint": {
+        "zh-HK": "中位數看第 21、22 位。眾數是人數最多的 1。",
+        "en": "The median uses the 21st and 22nd places. The mode is 1, which has the greatest frequency."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "平均數、中位數和眾數。",
+        "en": "Mean, median and mode."
+      },
+      "reason": {
+        "zh-HK": "加入的 5 會改變平均，也會把中位數往較大的位置推，同時增加 5 的頻數。",
+        "en": "The extra fives change the mean, push the median toward larger positions, and increase the frequency of 5."
+      },
+      "steps": [
+        {
+          "tex": "\\sum=15+18+6+20+20+12+35=126",
+          "note": {
+            "zh-HK": "(a) 總和 126，人數 42。",
+            "en": "(a) The total is 126 and there are 42 children."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "\\bar x=126/42=3",
+          "note": {
+            "zh-HK": "(a) 平均是 3。",
+            "en": "(a) The mean is 3."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\text{第 21、22 位}=2,\\ \\text{眾數}=1",
+          "note": {
+            "zh-HK": "(b) 中位數 2，眾數 1，不相等。",
+            "en": "(b) The median is 2 and the mode is 1, so they are not equal."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\dfrac{126+5n}{42+n}=4,\\ n=42",
+          "note": {
+            "zh-HK": "(c)(i) 新平均是 4。",
+            "en": "(c)(i) The new mean is 4."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "n=11",
+          "note": {
+            "zh-HK": "(c)(ii) 總數 53 時中位數是第 27 位的 4；n = 10 時中位數是 3.5。最小 n 是 11。",
+            "en": "(c)(ii) With 53 values the median is the 27th value, which is 4. With n = 10 it is 3.5. The least n is 11."
+          }
+        },
+        {
+          "tex": "4+n<15,\\ n=10",
+          "note": {
+            "zh-HK": "(c)(iii) 5 的頻數不能達到 15，否則 1 不再是唯一眾數。最大 n 是 10。",
+            "en": "(c)(iii) The frequency of 5 must stay below 15, otherwise 1 is no longer the unique mode. The greatest n is 10."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 平均 3。(b) 不相等，中位數 2，眾數 1。(c)(i) 42。(c)(ii) 11。(c)(iii) 10。",
+        "en": "(a) Mean 3. (b) No: the median is 2 and the mode is 1. (c)(i) 42. (c)(ii) 11. (c)(iii) 10."
+      }
+    },
+    "methods": [
+      "mean",
+      "median",
+      "mode"
+    ]
   }
 }

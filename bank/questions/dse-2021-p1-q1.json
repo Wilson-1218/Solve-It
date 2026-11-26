@@ -21,7 +21,66 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "括號外的 5 → 先分配到 α 和 β",
+        "en": "The outer index 5 → apply it to both α and β"
+      },
+      "prompt": {
+        "zh-HK": "(αβ³)(α^{-2}β⁴)⁵。最後把負指數寫到分母。",
+        "en": "(αβ³)(α^{-2}β⁴)⁵. Write the negative index in the denominator at the end."
+      },
+      "hint": {
+        "zh-HK": "(ab)^n = a^n b^n，不要只把 5 乘在 β 上。",
+        "en": "(ab)^n = a^n b^n. Do not multiply the 5 into β only."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "指數定律。",
+        "en": "Index laws."
+      },
+      "reason": {
+        "zh-HK": "同底數相乘，指數相加。",
+        "en": "Add indices when multiplying the same base."
+      },
+      "steps": [
+        {
+          "tex": "(\\alpha^{-2}\\beta^{4})^{5}=\\alpha^{-10}\\beta^{20}",
+          "note": {
+            "zh-HK": "先展開括號。",
+            "en": "Expand the bracket first."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "指數",
+            "en": "Indices"
+          }
+        },
+        {
+          "tex": "\\alpha^{1-10}\\beta^{3+20}=\\alpha^{-9}\\beta^{23}",
+          "note": {
+            "zh-HK": "合併同底數。",
+            "en": "Combine the same bases."
+          }
+        },
+        {
+          "tex": "=\\dfrac{\\beta^{23}}{\\alpha^{9}}",
+          "note": {
+            "zh-HK": "正指數。",
+            "en": "Positive indices."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "β^{23} / α^9。",
+        "en": "β^{23} / α^9."
+      }
+    },
+    "methods": [
+      "index-laws"
+    ]
   }
 }

@@ -1,0 +1,62 @@
+{
+  "id": "dse-2021-p1-q5",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "男孩是女孩的 3 倍 → 設女孩有 g 張",
+        "en": "The boy has 3 times the girl's → let the girl have g"
+      },
+      "prompt": {
+        "zh-HK": "男孩把 20 張給女孩之後，女孩的張數是男孩的 2 倍。求兩人合計。",
+        "en": "After the boy gives the girl 20 stickers, the girl has twice as many as the boy. Find the total."
+      },
+      "hint": {
+        "zh-HK": "給出之後男孩是 3g−20，不是 3(g−20)。",
+        "en": "After the gift the boy has 3g−20, not 3(g−20)."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "一元方程。",
+        "en": "A linear equation."
+      },
+      "reason": {
+        "zh-HK": "贈送不改變總數，但改變兩邊的比。",
+        "en": "The gift does not change the total, but it changes the ratio."
+      },
+      "steps": [
+        {
+          "tex": "(g+20)=2(3g-20)",
+          "note": {
+            "zh-HK": "設女孩 g 張，男孩 3g 張。",
+            "en": "Let the girl have g stickers and the boy 3g."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "g+20=6g-40,\\ 5g=60,\\ g=12",
+          "note": {
+            "zh-HK": "女孩 12 張，男孩 36 張。",
+            "en": "The girl has 12 and the boy has 36."
+          }
+        },
+        {
+          "tex": "12+36=48",
+          "note": {
+            "zh-HK": "合計 48 張。",
+            "en": "The total is 48."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "兩人共有 48 張貼紙。",
+        "en": "Together they own 48 stickers."
+      }
+    },
+    "methods": [
+      "linear-equation"
+    ]
+  }
+}

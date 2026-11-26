@@ -21,7 +21,73 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "132 人分 6 區 → 每區先列方程",
+        "en": "132 guards in 6 zones → write one equation per zone"
+      },
+      "prompt": {
+        "zh-HK": "每區人數相同，而且女警衛比男警衛多 4 人。求全場男警衛人數。",
+        "en": "Each zone has the same number of guards, and there are 4 more women than men. Find the number of male guards in the centre."
+      },
+      "hint": {
+        "zh-HK": "先求每區 132/6，再設每區男警衛為 m。",
+        "en": "First find 132/6 per zone, then let m be the number of men in one zone."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "一元方程。",
+        "en": "A linear equation."
+      },
+      "reason": {
+        "zh-HK": "每區的男女人數加起來等於該區總人數。",
+        "en": "The men and women in one zone add up to the number of guards in that zone."
+      },
+      "steps": [
+        {
+          "tex": "132/6=22",
+          "note": {
+            "zh-HK": "每區 22 人。",
+            "en": "Each zone has 22 guards."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "平均分配",
+            "en": "Equal shares"
+          }
+        },
+        {
+          "tex": "m+(m+4)=22",
+          "note": {
+            "zh-HK": "設每區男警衛 m 人，女警衛 m+4 人。",
+            "en": "Let a zone have m men and m+4 women."
+          }
+        },
+        {
+          "tex": "2m=18,\\ m=9",
+          "note": {
+            "zh-HK": "每區 9 名男警衛。",
+            "en": "Each zone has 9 men."
+          }
+        },
+        {
+          "tex": "9\\times 6=54",
+          "note": {
+            "zh-HK": "六區共 54 名男警衛。",
+            "en": "Six zones have 54 men."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "全場有 54 名男警衛。",
+        "en": "There are 54 male guards in the centre."
+      }
+    },
+    "methods": [
+      "linear-equation"
+    ]
   }
 }

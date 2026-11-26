@@ -38,7 +38,62 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "4x = 3y → 代入圓方程",
+        "en": "4x = 3y → substitute into the circle"
+      },
+      "prompt": {
+        "zh-HK": "直線與圓交於 M、N。以 MN 為直徑的圓，圓心是 MN 的中點。",
+        "en": "The line meets the circle at M and N. The circle on MN as diameter has the midpoint of MN as its centre."
+      },
+      "hint": {
+        "zh-HK": "代入後得到 (x−3)(x−9) = 0。",
+        "en": "After substitution, (x−3)(x−9) = 0."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "25x^{2}-300x+675=0",
+          "note": {
+            "zh-HK": "y = 4x/3 代入並乘 9。",
+            "en": "Substitute y = 4x/3 and multiply by 9."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "M=(3,4),\\ N=(9,12)",
+          "note": {
+            "zh-HK": "兩交點。",
+            "en": "The two intersections."
+          }
+        },
+        {
+          "tex": "(x-6)^{2}+(y-8)^{2}=25",
+          "note": {
+            "zh-HK": "中點 (6, 8)，MN = 10，半徑平方 25。",
+            "en": "Midpoint (6, 8), MN = 10, so the squared radius is 25."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：(x−6)^{2}+(y−8)^{2}=25。",
+        "en": "The answer is A: (x−6)^{2}+(y−8)^{2}=25."
+      }
+    },
+    "methods": [
+      "circle"
+    ]
   }
 }

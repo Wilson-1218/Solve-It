@@ -41,7 +41,11 @@
           "size": 15,
           "role": "solution"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "截距 (−4, 0) 和 (0, 2) → 先寫直線方程",
+        "en": "Intercepts (−4, 0) and (0, 2) → write the line first"
+      }
     },
     "calculate": {
       "chosen": {

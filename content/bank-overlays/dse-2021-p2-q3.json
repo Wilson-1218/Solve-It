@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q3",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "先乘平方差 → 再乘 (u−1)",
+        "en": "Multiply the difference of squares first → then by (u−1)"
+      },
+      "prompt": {
+        "zh-HK": "(u+v)(u−v) = u^2 − v^2。",
+        "en": "(u+v)(u−v) = u^2 − v^2."
+      },
+      "hint": {
+        "zh-HK": "(u^2 − v^2)(u−1) 的四項都要寫出來。",
+        "en": "Write all four terms of (u^2 − v^2)(u−1)."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "(u+v)(u-v)=u^{2}-v^{2}",
+          "note": {
+            "zh-HK": "平方差。",
+            "en": "Difference of squares."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "(u^{2}-v^{2})(u-1)=u^{3}-u^{2}-uv^{2}+v^{2}",
+          "note": {
+            "zh-HK": "u^3 − u^2 − uv^2 + v^2。",
+            "en": "u^3 − u^2 − uv^2 + v^2."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：u^{3}-u^{2}-uv^{2}+v^{2}。",
+        "en": "The answer is C: u^{3}-u^{2}-uv^{2}+v^{2}."
+      }
+    },
+    "methods": [
+      "expansion"
+    ]
+  }
+}

@@ -223,7 +223,11 @@
           "text": "729 cm",
           "size": 16
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "矩形放上坐標 → 求 AF 與 EG 的交點",
+        "en": "Place the rectangle on axes → find where AF meets EG"
+      }
     },
     "calculate": {
       "chosen": {

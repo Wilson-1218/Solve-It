@@ -1,0 +1,69 @@
+{
+  "id": "dse-2021-p2-q7",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "f(0)=f(8)=1 → 列兩條方程",
+        "en": "f(0)=f(8)=1 → write two equations"
+      },
+      "prompt": {
+        "zh-HK": "f(x) = (x+h)(x−3) + k。",
+        "en": "f(x) = (x+h)(x−3) + k."
+      },
+      "hint": {
+        "zh-HK": "f(0) = −3h + k = 1。",
+        "en": "f(0) = −3h + k = 1."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "-3h+k=1",
+          "note": {
+            "zh-HK": "f(0) = 1。",
+            "en": "f(0) = 1."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "5(8+h)+k=1",
+          "note": {
+            "zh-HK": "f(8) = (8+h)(5) + k = 1。",
+            "en": "f(8) = (8+h)(5) + k = 1."
+          }
+        },
+        {
+          "tex": "5h+k=-39",
+          "note": {
+            "zh-HK": "40 + 5h + k = 1。",
+            "en": "40 + 5h + k = 1."
+          }
+        },
+        {
+          "tex": "8h=-40,\\ h=-5,\\ k=-14",
+          "note": {
+            "zh-HK": "兩式相減。k = 1 + 3(−5) = −14。",
+            "en": "Subtract the equations. k = 1 + 3(−5) = −14."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：−14。",
+        "en": "The answer is A: −14."
+      }
+    },
+    "methods": [
+      "functions"
+    ]
+  }
+}

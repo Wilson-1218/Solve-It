@@ -38,7 +38,55 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "w ∝ x^2 / y^3 → 寫出 w y^3 / x^2 是常數",
+        "en": "w ∝ x^2 / y^3 → w y^3 / x^2 is constant"
+      },
+      "prompt": {
+        "zh-HK": "w = k x^2 / y^3。選項要逐個倒過來檢查。",
+        "en": "w = k x^2 / y^3. Check each option by rearranging."
+      },
+      "hint": {
+        "zh-HK": "常數是 k，不是 k 的倒數以外的次方。",
+        "en": "The constant is k, not some other power of k."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 B。",
+        "en": "Option B."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "w=\\dfrac{kx^{2}}{y^{3}}",
+          "note": {
+            "zh-HK": "變分方程。",
+            "en": "The variation equation."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "\\dfrac{x^{2}}{wy^{3}}=\\dfrac{1}{k}",
+          "note": {
+            "zh-HK": "B 是常數。其餘選項仍含 x 或 y。",
+            "en": "B is constant. The other options still contain x or y."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 B：x^{2}/(w y^{3})。",
+        "en": "The answer is B: x^{2}/(w y^{3})."
+      }
+    },
+    "methods": [
+      "variation"
+    ]
   }
 }

@@ -195,7 +195,11 @@
           "arm2": "B",
           "text": "67°"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "直徑上的圓周角 → 先標 90°",
+        "en": "Angle in a semicircle → mark 90° first"
+      }
     },
     "calculate": {
       "chosen": {

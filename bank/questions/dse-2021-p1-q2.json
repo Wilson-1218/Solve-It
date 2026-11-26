@@ -21,7 +21,62 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "主項 a → 先乘 b",
+        "en": "Subject a → multiply by b first"
+      },
+      "prompt": {
+        "zh-HK": "(4−3a)/b = 5。a 在分子，而且係數是負的。",
+        "en": "(4−3a)/b = 5. The subject sits in the numerator and its coefficient is negative."
+      },
+      "hint": {
+        "zh-HK": "除以 −3 時，分子要保留 4−5b 的次序。",
+        "en": "When dividing by −3, keep the numerator as 4−5b."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "改寫公式。",
+        "en": "Changing the subject."
+      },
+      "reason": {
+        "zh-HK": "兩邊乘 b，再把含 a 的項留在一邊。",
+        "en": "Multiply by b, then isolate the term in a."
+      },
+      "steps": [
+        {
+          "tex": "4-3a=5b",
+          "note": {
+            "zh-HK": "兩邊乘 b。",
+            "en": "Multiply both sides by b."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "-3a=5b-4",
+          "note": {
+            "zh-HK": "兩邊減 4。",
+            "en": "Subtract 4."
+          }
+        },
+        {
+          "tex": "a=\\dfrac{4-5b}{3}",
+          "note": {
+            "zh-HK": "兩邊除以 −3，負號放進分子。",
+            "en": "Divide by −3 and move the sign into the numerator."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "a = (4 − 5b)/3。",
+        "en": "a = (4 − 5b)/3."
+      }
+    },
+    "methods": [
+      "change-of-subject"
+    ]
   }
 }

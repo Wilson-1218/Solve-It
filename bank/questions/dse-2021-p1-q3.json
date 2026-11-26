@@ -38,7 +38,66 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "二次三項式 → 先拆 6x^2 − 2y^2",
+        "en": "Quadratic → split 6x^2 and −2y^2 first"
+      },
+      "prompt": {
+        "zh-HK": "(a) 6x^2 + xy − 2y^2。(b) 把 (a) 整段減去，再抽出 (2x−y)。",
+        "en": "(a) is 6x^2 + xy − 2y^2. (b) subtracts that whole expression and then takes out (2x−y)."
+      },
+      "hint": {
+        "zh-HK": "(3x+2y)(2x−y) = 6x^2 + xy − 2y^2。",
+        "en": "(3x+2y)(2x−y) = 6x^2 + xy − 2y^2."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "十字相乘，再分組。",
+        "en": "Cross multiplication, then grouping."
+      },
+      "reason": {
+        "zh-HK": "(b) 是 4(2x−y) 減去 (a)。",
+        "en": "(b) is 4(2x−y) minus the expression in (a)."
+      },
+      "steps": [
+        {
+          "tex": "6x^{2}+xy-2y^{2}=(3x+2y)(2x-y)",
+          "note": {
+            "zh-HK": "(a) 3x·2x = 6x^2，2y·(−y) = −2y^2，交叉項 −3xy+4xy = xy。",
+            "en": "(a) 3x·2x = 6x^2, 2y·(−y) = −2y^2, and the cross terms −3xy+4xy = xy."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "因式分解",
+            "en": "Factorisation"
+          }
+        },
+        {
+          "tex": "8x-4y-(3x+2y)(2x-y)=4(2x-y)-(3x+2y)(2x-y)",
+          "note": {
+            "zh-HK": "(b) 8x−4y = 4(2x−y)。",
+            "en": "(b) 8x−4y = 4(2x−y)."
+          }
+        },
+        {
+          "tex": "=(2x-y)(4-3x-2y)",
+          "note": {
+            "zh-HK": "抽出 (2x−y)。",
+            "en": "Take out (2x−y)."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) (3x+2y)(2x−y)。(b) (2x−y)(4−3x−2y)。",
+        "en": "(a) (3x+2y)(2x−y). (b) (2x−y)(4−3x−2y)."
+      }
+    },
+    "methods": [
+      "factorisation"
+    ]
   }
 }

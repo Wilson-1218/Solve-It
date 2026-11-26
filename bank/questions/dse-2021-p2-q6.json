@@ -40,7 +40,62 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "恆等 → 比較 x 的係數和常數項",
+        "en": "Identity → compare the coefficient of x and the constant"
+      },
+      "prompt": {
+        "zh-HK": "a(x+3) + b(3x+1) ≡ c(x+2)。",
+        "en": "a(x+3) + b(3x+1) ≡ c(x+2)."
+      },
+      "hint": {
+        "zh-HK": "x 的係數：a + 3b = c。常數：3a + b = 2c。",
+        "en": "Coefficient of x: a + 3b = c. Constant: 3a + b = 2c."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 D。",
+        "en": "Option D."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "a+3b=c,\\ 3a+b=2c",
+          "note": {
+            "zh-HK": "比較係數。",
+            "en": "Compare coefficients."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "3a+b=2a+6b",
+          "note": {
+            "zh-HK": "把 c 代入第二式。",
+            "en": "Substitute c into the second equation."
+          }
+        },
+        {
+          "tex": "a=5b,\\ a:b=5:1",
+          "note": {
+            "zh-HK": "a − 2a = 6b − b。",
+            "en": "a − 2a = 6b − b."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 D：5:1。",
+        "en": "The answer is D: 5:1."
+      }
+    },
+    "methods": [
+      "identity"
+    ]
   }
 }

@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q37",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "恆非負 → 判別式 ≤ 0",
+        "en": "Always non-negative → discriminant ≤ 0"
+      },
+      "prompt": {
+        "zh-HK": "x^2 + kx + k + 8 ≥ 0 對所有實數 x。首項係數是 1。",
+        "en": "x^2 + kx + k + 8 ≥ 0 for every real x. The leading coefficient is 1."
+      },
+      "hint": {
+        "zh-HK": "k^2 − 4(k+8) ≤ 0。",
+        "en": "k^2 − 4(k+8) ≤ 0."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 B。",
+        "en": "Option B."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "k^{2}-4k-32\\le 0",
+          "note": {
+            "zh-HK": "判別式。",
+            "en": "The discriminant."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "(k-8)(k+4)\\le 0",
+          "note": {
+            "zh-HK": "−4 ≤ k ≤ 8。",
+            "en": "−4 ≤ k ≤ 8."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 B：−4 ≤ k ≤ 8。",
+        "en": "The answer is B: −4 ≤ k ≤ 8."
+      }
+    },
+    "methods": [
+      "quadratic-inequality"
+    ]
+  }
+}

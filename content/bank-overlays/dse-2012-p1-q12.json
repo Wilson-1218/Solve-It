@@ -1,0 +1,84 @@
+{
+  "id": "dse-2012-p1-q12",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "圓錐和半球 → 先寫體積，再比較 0.3 m^3",
+        "en": "Cone and hemisphere → write both volumes, then compare with 0.3 m^3"
+      },
+      "prompt": {
+        "zh-HK": "圓錐底半徑 48 cm、高 96 cm。半球容器半徑 60 cm，盛滿牛奶後把圓錐直放入。0.3 m^3 = 300000 cm^3。",
+        "en": "The cone has base radius 48 cm and height 96 cm. The hemispherical vessel has radius 60 cm and is full of milk. 0.3 m^3 = 300000 cm^3."
+      },
+      "hint": {
+        "zh-HK": "1 m^3 = 10^6 cm^3。先把兩個體積都寫成 π 的倍數。",
+        "en": "1 m^3 = 10^6 cm^3. Write both volumes as multiples of π first."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "x": 36,
+          "y": 28,
+          "text": "locate",
+          "role": "solution",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "圓錐體積和半球體積。",
+        "en": "Cone volume and hemisphere volume."
+      },
+      "reason": {
+        "zh-HK": "圓錐排開的牛奶不會多於它自己的體積，所以剩餘牛奶不多於半球減去圓錐。",
+        "en": "The cone displaces at most its own volume, so the milk left is at most the hemisphere minus the cone."
+      },
+      "steps": [
+        {
+          "tex": "V=\\dfrac13\\pi(48)^{2}(96)=73728\\pi",
+          "note": {
+            "zh-HK": "(a) 圓錐體積。",
+            "en": "(a) Volume of the cone."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "圓錐",
+            "en": "Cone"
+          }
+        },
+        {
+          "tex": "\\dfrac23\\pi(60)^{3}=144000\\pi",
+          "note": {
+            "zh-HK": "(b)(i) 半球牛奶。",
+            "en": "(b)(i) The milk in the hemisphere."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "144000\\pi-73728\\pi=70272\\pi",
+          "note": {
+            "zh-HK": "(b)(ii) 即使圓錐完全浸沒，剩餘也是 70272π cm^3。",
+            "en": "(b)(ii) Even if the cone were fully immersed, 70272π cm^3 would remain."
+          }
+        },
+        {
+          "tex": "70272\\pi\\approx 2.21\\times 10^{5}<300000",
+          "note": {
+            "zh-HK": "約 220800 cm^3 = 0.221 m^3，少於 0.3 m^3。",
+            "en": "About 220800 cm^3 = 0.221 m^3, which is less than 0.3 m^3."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 73728π cm^3。(b)(i) 144000π cm^3。(b)(ii) 不同意：剩餘牛奶少於 0.3 m^3。",
+        "en": "(a) 73728π cm^3. (b)(i) 144000π cm^3. (b)(ii) Disagree: the milk remaining is less than 0.3 m^3."
+      }
+    },
+    "methods": [
+      "cone",
+      "sphere"
+    ]
+  }
+}

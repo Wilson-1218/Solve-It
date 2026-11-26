@@ -221,7 +221,11 @@
           "arm1": "D",
           "arm2": "F"
         }
-      ]
+      ],
+      "trigger": {
+        "zh-HK": "BE ⊥ AC → 再延長到 F",
+        "en": "BE ⊥ AC → produce it to F"
+      }
     },
     "calculate": {
       "chosen": {

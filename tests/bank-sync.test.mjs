@@ -41,6 +41,22 @@ test("quick jump finds a paper question, a topic code, and a keyword", () => {
   assert.equal(matchJump("P2 Q34")?.href, "/papers/2021/p2#dse-2021-p2-q34");
 });
 
+test("2012 P1, 2021 P1 and 2021 P2 each have a full solveIt", () => {
+  const files = fs.readdirSync("bank/questions").filter((name) => /dse-(2012-p1|2021-p1|2021-p2)-q\d+\.json$/.test(name));
+  assert.equal(files.length, 83);
+  for (const name of files) {
+    const question = JSON.parse(fs.readFileSync(`bank/questions/${name}`, "utf8"));
+    assert.ok(question.solveIt?.locate?.trigger?.["zh-HK"], question.id);
+    assert.ok(question.solveIt?.locate?.prompt?.["zh-HK"], question.id);
+    assert.ok(question.solveIt?.calculate?.steps?.length, question.id);
+  }
+  const q18 = JSON.parse(fs.readFileSync("bank/questions/dse-2021-p1-q18.json", "utf8"));
+  const tex = q18.solveIt.calculate.steps.map((item) => item.tex).join(" ");
+  assert.match(tex, /\\cos\\angle CAD/);
+  assert.match(tex, /\\tan\\angle AFE/);
+  assert.match(q18.solveIt.calculate.result["zh-HK"], /Yes/);
+});
+
 test("2021 P1 Q18 and P2 Q34 share a viewBox and draw solution marks", () => {
   for (const id of ["dse-2021-p1-q18", "dse-2021-p2-q34"]) {
     const incoming = JSON.parse(fs.readFileSync(`../Simple-Paper/bank/questions/${id}.json`, "utf8"));

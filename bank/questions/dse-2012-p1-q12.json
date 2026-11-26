@@ -224,7 +224,89 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "圓錐和半球 → 先寫體積，再比較 0.3 m^3",
+        "en": "Cone and hemisphere → write both volumes, then compare with 0.3 m^3"
+      },
+      "prompt": {
+        "zh-HK": "圓錐底半徑 48 cm、高 96 cm。半球容器半徑 60 cm，盛滿牛奶後把圓錐直放入。0.3 m^3 = 300000 cm^3。",
+        "en": "The cone has base radius 48 cm and height 96 cm. The hemispherical vessel has radius 60 cm and is full of milk. 0.3 m^3 = 300000 cm^3."
+      },
+      "hint": {
+        "zh-HK": "1 m^3 = 10^6 cm^3。先把兩個體積都寫成 π 的倍數。",
+        "en": "1 m^3 = 10^6 cm^3. Write both volumes as multiples of π first."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "x": 36,
+          "y": 28,
+          "text": "locate",
+          "role": "solution",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "圓錐體積和半球體積。",
+        "en": "Cone volume and hemisphere volume."
+      },
+      "reason": {
+        "zh-HK": "圓錐排開的牛奶不會多於它自己的體積，所以剩餘牛奶不多於半球減去圓錐。",
+        "en": "The cone displaces at most its own volume, so the milk left is at most the hemisphere minus the cone."
+      },
+      "steps": [
+        {
+          "tex": "V=\\dfrac13\\pi(48)^{2}(96)=73728\\pi",
+          "note": {
+            "zh-HK": "(a) 圓錐體積。",
+            "en": "(a) Volume of the cone."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "圓錐",
+            "en": "Cone"
+          }
+        },
+        {
+          "tex": "\\dfrac23\\pi(60)^{3}=144000\\pi",
+          "note": {
+            "zh-HK": "(b)(i) 半球牛奶。",
+            "en": "(b)(i) The milk in the hemisphere."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "144000\\pi-73728\\pi=70272\\pi",
+          "note": {
+            "zh-HK": "(b)(ii) 即使圓錐完全浸沒，剩餘也是 70272π cm^3。",
+            "en": "(b)(ii) Even if the cone were fully immersed, 70272π cm^3 would remain."
+          }
+        },
+        {
+          "tex": "70272\\pi\\approx 2.21\\times 10^{5}<300000",
+          "note": {
+            "zh-HK": "約 220800 cm^3 = 0.221 m^3，少於 0.3 m^3。",
+            "en": "About 220800 cm^3 = 0.221 m^3, which is less than 0.3 m^3."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 73728π cm^3。(b)(i) 144000π cm^3。(b)(ii) 不同意：剩餘牛奶少於 0.3 m^3。",
+        "en": "(a) 73728π cm^3. (b)(i) 144000π cm^3. (b)(ii) Disagree: the milk remaining is less than 0.3 m^3."
+      }
+    },
+    "methods": [
+      "cone",
+      "sphere"
+    ]
+  },
+  "figureRender": {
+    "viewBox": "0 0 966.00 589.40",
+    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"966\" height=\"590\" viewBox=\"0 0 966.00 589.40\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<path d=\"M546.00,376.60 A196.00,196.00 0 0 0 742.00,561.40\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M742.00,561.40 A184.80,184.80 0 0 0 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M252.00,285.25 A112.00,36.75 0 0 1 28.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M28.00,285.25 A112.00,36.75 0 0 1 252.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M938.00,376.60 A196.00,30.80 0 0 1 546.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M546.00,376.60 A196.00,30.80 0 0 1 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M854.00,376.60 A112.00,25.20 0 0 1 630.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M630.00,376.60 A112.00,25.20 0 0 1 854.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"252.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As0 A4A1 A1A4 A4 A1\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"28.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As1 A4A3 A3A4 A4 A3\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"140.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"As2 A4A0 A0A4 A4 A0\" />\n<line x1=\"140.00\" y1=\"285.25\" x2=\"140.00\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"AsOV AOA4 A4AO AO A4\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"630.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0009 VaBl BlVa Va Bl\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"854.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0010 VaBr BrVa Va Br\" />\n<polyline points=\"140.00,238.74 186.51,238.74 186.51,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.80\" data-mark=\"AO ra_0002\" />\n<text x=\"193.20\" y=\"163.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">96 cm</text>\n<text x=\"207.20\" y=\"312.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">48 cm</text>\n<text x=\"249.20\" y=\"561.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(a)</text>\n<text x=\"742.00\" y=\"603.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(b)</text>\n</svg>\n",
+    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"966\" height=\"590\" viewBox=\"0 0 966.00 589.40\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<path d=\"M546.00,376.60 A196.00,196.00 0 0 0 742.00,561.40\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M742.00,561.40 A184.80,184.80 0 0 0 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M252.00,285.25 A112.00,36.75 0 0 1 28.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M28.00,285.25 A112.00,36.75 0 0 1 252.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M938.00,376.60 A196.00,30.80 0 0 1 546.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M546.00,376.60 A196.00,30.80 0 0 1 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M854.00,376.60 A112.00,25.20 0 0 1 630.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M630.00,376.60 A112.00,25.20 0 0 1 854.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"252.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As0 A4A1 A1A4 A4 A1\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"28.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As1 A4A3 A3A4 A4 A3\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"140.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"As2 A4A0 A0A4 A4 A0\" />\n<line x1=\"140.00\" y1=\"285.25\" x2=\"140.00\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"AsOV AOA4 A4AO AO A4\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"630.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0009 VaBl BlVa Va Bl\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"854.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0010 VaBr BrVa Va Br\" />\n<polyline points=\"140.00,238.74 186.51,238.74 186.51,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.80\" data-mark=\"AO ra_0002\" />\n<text x=\"193.20\" y=\"163.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">96 cm</text>\n<text x=\"207.20\" y=\"312.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">48 cm</text>\n<text x=\"249.20\" y=\"561.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(a)</text>\n<text x=\"742.00\" y=\"603.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(b)</text>\n<text x=\"134.40\" y=\"180.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">locate</text>\n</svg>\n"
   }
 }

@@ -77,14 +77,8 @@ export function mergeQuestion(incoming, local, overlay) {
 
 function hasLocalSolveIt(question) {
   const locate = question?.solveIt?.locate;
-  return Boolean(
-    locate &&
-      locate.prompt &&
-      locate.hint &&
-      Array.isArray(locate.solutionOps) &&
-      locate.solutionOps.length &&
-      question.solveIt.calculate,
-  );
+  const steps = question?.solveIt?.calculate?.steps;
+  return Boolean(locate?.prompt && locate?.hint && Array.isArray(steps) && steps.length);
 }
 
 function main() {

@@ -1,0 +1,92 @@
+{
+  "id": "dse-2021-p1-q14",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "Y 的體積 800π → 先求半徑",
+        "en": "Volume of Y is 800π → find the radius first"
+      },
+      "prompt": {
+        "zh-HK": "圓柱 X 和圓錐 Y 的底半徑相等，高分別是 20 cm 和 24 cm。圓錐 Z 的體積是 X 與 Y 之和，底半徑是 X 的直徑。",
+        "en": "Cylinder X and cone Y have the same base radius. Their heights are 20 cm and 24 cm. Cone Z has volume equal to X plus Y, and its base radius is the diameter of X."
+      },
+      "hint": {
+        "zh-HK": "相似要半徑比等於高的比。曲面面積用母線，不是用高。",
+        "en": "Similarity needs the radius ratio to equal the height ratio. Curved area uses the slant height, not the vertical height."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "體積公式，再比較比和曲面。",
+        "en": "Volume formulas, then the ratios and the curved surfaces."
+      },
+      "reason": {
+        "zh-HK": "Z 的高由體積反求。曲面要先求母線。",
+        "en": "The height of Z comes back from its volume. Each curved area needs a slant height."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac13\\pi r^{2}(24)=800\\pi",
+          "note": {
+            "zh-HK": "(a) Y 的體積。",
+            "en": "(a) Volume of Y."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "圓錐",
+            "en": "Cone"
+          }
+        },
+        {
+          "tex": "8r^{2}=800,\\ r=10",
+          "note": {
+            "zh-HK": "(a) 底半徑 10 cm。",
+            "en": "(a) The base radius is 10 cm."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "V_Z=\\pi(10)^{2}(20)+800\\pi=2800\\pi",
+          "note": {
+            "zh-HK": "(b) X 的體積是 2000π。",
+            "en": "(b) The volume of X is 2000π."
+          }
+        },
+        {
+          "tex": "\\dfrac13\\pi(20)^{2}H=2800\\pi,\\ H=21",
+          "note": {
+            "zh-HK": "Z 的高是 21 cm。半徑比 10:20，高的比 24:21，不成比例。不相似。",
+            "en": "The height of Z is 21 cm. The radii are in ratio 10:20 and the heights 24:21, which are not equal. Not similar."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "l_Y=26,\\ l_Z=29",
+          "note": {
+            "zh-HK": "(c) 母線 √(10^2+24^2) = 26，√(20^2+21^2) = 29。",
+            "en": "(c) The slant heights are √(10^2+24^2) = 26 and √(20^2+21^2) = 29."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "400\\pi+260\\pi=660\\pi>580\\pi",
+          "note": {
+            "zh-HK": "X 曲面 400π，Y 曲面 260π，Z 曲面 580π。同意。",
+            "en": "The curved areas are 400π, 260π and 580π. Agree."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 10 cm。(b) 不相似，因為 10:20 ≠ 24:21。(c) 同意，660π > 580π。",
+        "en": "(a) 10 cm. (b) Not similar, because 10:20 ≠ 24:21. (c) Agree, since 660π > 580π."
+      }
+    },
+    "methods": [
+      "cylinder",
+      "cone",
+      "similarity"
+    ]
+  }
+}

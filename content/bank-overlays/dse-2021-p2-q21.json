@@ -1,0 +1,62 @@
+{
+  "id": "dse-2021-p2-q21",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "正八邊形 → 用頂點的方向角檢查平行和長度",
+        "en": "Regular octagon → use vertex directions to test parallel lines and equal lengths"
+      },
+      "prompt": {
+        "zh-HK": "頂點依序是 A 至 H。弦的方向由兩頂點的角差決定。",
+        "en": "The vertices are A to H in order. The direction of a chord is fixed by the angle between its vertices."
+      },
+      "hint": {
+        "zh-HK": "相同跨度的弦等長；平行要方向角相差 0° 或 180°。",
+        "en": "Chords of the same span are equal. Parallel chords differ in direction by 0° or 180°."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 D。",
+        "en": "Option D."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "m_{AG}=m_{BF}=1",
+          "note": {
+            "zh-HK": "把頂點放在圓上，AG 和直徑 BF 的斜率都是 1，所以 I 成立。",
+            "en": "Place the vertices on a circle. AG and the diameter BF both have slope 1, so I is true."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "BD=EG=\\sqrt{2}\\,r",
+          "note": {
+            "zh-HK": "兩條弦都跨 90°，II 成立。",
+            "en": "Both chords span 90°, so II is true."
+          }
+        },
+        {
+          "tex": "\\angle CAG=90^{\\circ}=2\\times 45^{\\circ}=2\\angle BDH",
+          "note": {
+            "zh-HK": "向量內積：∠CAG = 90°，∠BDH = 45°，III 成立。",
+            "en": "From the dot product, ∠CAG = 90° and ∠BDH = 45°, so III is true."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 D：I, II and III。",
+        "en": "The answer is D: I, II and III."
+      }
+    },
+    "methods": [
+      "polygon"
+    ]
+  }
+}

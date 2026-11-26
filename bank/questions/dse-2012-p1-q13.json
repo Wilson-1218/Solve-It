@@ -169,7 +169,105 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "x−2 是因式 → 先用因式定理求 k",
+        "en": "x−2 is a factor → use the factor theorem for k"
+      },
+      "prompt": {
+        "zh-HK": "(a) 把 x = 2 代入 kx^3 − 21x^2 + 24x − 4。(b) 矩形 OPQR 的高是圖上的 y = 15x^2 − 63x + 72。",
+        "en": "(a) substitutes x = 2 into kx^3 − 21x^2 + 24x − 4. (b) uses the graph y = 15x^2 − 63x + 72 as the height of rectangle OPQR."
+      },
+      "hint": {
+        "zh-HK": "面積 = m × y(m)。令它等於 12 後，用 (a) 的因式分解。",
+        "en": "Area = m × y(m). Set that equal to 12, then factor using (a)."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "x": 36,
+          "y": 28,
+          "text": "locate",
+          "role": "solution",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "因式定理，再解三次方程。",
+        "en": "The factor theorem, then a cubic equation."
+      },
+      "reason": {
+        "zh-HK": "第一象限的不同位置對應不同的正數 m，而且 y > 0。",
+        "en": "Distinct positions in the first quadrant are distinct positive values of m with y > 0."
+      },
+      "steps": [
+        {
+          "tex": "k(2)^{3}-21(2)^{2}+24(2)-4=0",
+          "note": {
+            "zh-HK": "(a) p(2) = 0。",
+            "en": "(a) p(2) = 0."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "因式定理",
+            "en": "Factor theorem"
+          }
+        },
+        {
+          "tex": "8k-84+48-4=0,\\ k=5",
+          "note": {
+            "zh-HK": "8k = 40。",
+            "en": "8k = 40."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "A=m(15m^{2}-63m+72)",
+          "note": {
+            "zh-HK": "(b)(i) P 是 (m, 0)，Q 的縱坐標是 y。",
+            "en": "(b)(i) P is (m, 0) and the y-coordinate of Q is y."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "15m^{3}-63m^{2}+72m=12",
+          "note": {
+            "zh-HK": "(b)(ii) 面積是 12。",
+            "en": "(b)(ii) The area is 12."
+          }
+        },
+        {
+          "tex": "5m^{3}-21m^{2}+24m-4=(m-2)^{2}(5m-1)=0",
+          "note": {
+            "zh-HK": "用 k = 5 的多項式因式分解。",
+            "en": "Factor the cubic from (a) with k = 5."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "m=2\\ \\text{或}\\ m=\\dfrac15",
+          "note": {
+            "zh-HK": "只有兩個不同正根，所以沒有三個不同位置。",
+            "en": "Only two distinct positive roots, so there are not three different positions."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) k = 5。(b)(i) 面積 = 15m^3 − 63m^2 + 72m。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。",
+        "en": "(a) k = 5. (b)(i) Area = 15m^3 − 63m^2 + 72m. (b)(ii) No: only m = 2 and m = 1/5."
+      }
+    },
+    "methods": [
+      "factor-theorem",
+      "polynomial"
+    ]
+  },
+  "figureRender": {
+    "viewBox": "0 0 446.60 352.10",
+    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"447\" height=\"353\" viewBox=\"0 0 446.60 352.10\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"279.72\" y1=\"275.11\" x2=\"279.72\" y2=\"304.36\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" stroke-dasharray=\"15.84 11.88\" data-mark=\"s_0005 QP PQ Q P\" />\n<line x1=\"58.38\" y1=\"275.11\" x2=\"279.72\" y2=\"275.11\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" stroke-dasharray=\"15.84 11.88\" data-mark=\"s_0006 RQ QR R Q\" />\n<line x1=\"28.00\" y1=\"304.36\" x2=\"418.60\" y2=\"304.36\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" />\n<line x1=\"58.38\" y1=\"324.10\" x2=\"58.38\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" />\n<path d=\"M418.60,304.36 L409.09,310.40 M418.60,304.36 L409.09,298.32\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" fill=\"none\" />\n<path d=\"M58.38,28.00 L64.42,37.51 M58.38,28.00 L52.34,37.51\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" fill=\"none\" />\n<text x=\"54.38\" y=\"307.36\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.7\" text-anchor=\"end\" dominant-baseline=\"hanging\">O</text>\n<text x=\"422.60\" y=\"306.36\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.7\" text-anchor=\"start\" dominant-baseline=\"hanging\">x</text>\n<text x=\"62.38\" y=\"26.00\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.7\" text-anchor=\"start\" dominant-baseline=\"auto\">y</text>\n<path d=\"M43.33,30.05L45.63,35.97L47.94,41.83L50.24,47.61L52.55,53.33L54.85,58.98L57.16,64.56L59.47,70.06L61.77,75.50L64.08,80.87L66.38,86.17L68.69,91.40L70.99,96.56L73.30,101.65L75.60,106.67L77.91,111.62L80.22,116.50L82.52,121.31L84.83,126.05L87.13,130.72L89.44,135.33L91.74,139.86L94.05,144.32L96.36,148.71L98.66,153.04L100.97,157.29L103.27,161.48L105.58,165.59L107.88,169.64L110.19,173.61L112.49,177.52L114.80,181.36L117.11,185.12L119.41,188.82L121.72,192.45L124.02,196.00L126.33,199.49L128.63,202.91L130.94,206.26L133.24,209.54L135.55,212.75L137.86,215.89L140.16,218.96L142.47,221.96L144.77,224.89L147.08,227.75L149.38,230.54L151.69,233.27L154.00,235.92L156.30,238.50L158.61,241.01L160.91,243.46L163.22,245.83L165.52,248.14L167.83,250.37L170.13,252.53L172.44,254.63L174.75,256.66L177.05,258.61L179.36,260.50L181.66,262.32L183.97,264.06L186.27,265.74L188.58,267.35L190.89,268.89L193.19,270.35L195.50,271.75L197.80,273.08L200.11,274.34L202.41,275.53L204.72,276.65L207.02,277.70L209.33,278.68L211.64,279.60L213.94,280.44L216.25,281.21L218.55,281.91L220.86,282.55L223.16,283.11L225.47,283.60L227.78,284.03L230.08,284.38L232.39,284.67L234.69,284.88L237.00,285.03L239.30,285.10L241.61,285.11L243.91,285.04L246.22,284.91L248.53,284.71L250.83,284.44L253.14,284.09L255.44,283.68L257.75,283.20L260.05,282.65L262.36,282.03L264.67,281.34L266.97,280.58L269.28,279.75L271.58,278.85L273.89,277.88L276.19,276.84L278.50,275.73L280.80,274.56L283.11,273.31L285.42,271.99L287.72,270.61L290.03,269.15L292.33,267.62L294.64,266.03L296.94,264.36L299.25,262.63L301.56,260.82L303.86,258.95L306.17,257.01L308.47,254.99L310.78,252.91L313.08,250.76L315.39,248.53L317.69,246.24L320.00,243.88L322.31,241.45L324.61,238.95L326.92,236.38L329.22,233.74L331.53,231.03L333.83,228.25L336.14,225.40L338.45,222.48L340.75,219.49L343.06,216.43L345.36,213.31L347.67,210.11L349.97,206.84L352.28,203.51L354.58,200.10L356.89,196.62L359.20,193.08L361.50,189.46L363.81,185.78L366.11,182.02L368.42,178.20L370.72,174.31L373.03,170.34L375.34,166.31L377.64,162.21L379.95,158.04L382.25,153.79L384.56,149.48L386.86,145.10L389.17,140.65L391.47,136.13L393.78,131.54L396.09,126.88L398.39,122.15L400.70,117.35L403.00,112.48L405.31,107.55L407.61,102.54L409.92,97.46\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3.52\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />\n<text x=\"269.84\" y=\"182.55\" fill=\"#111111\" stroke=\"#ffffff\" stroke-width=\"6.08\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"21.7\" text-anchor=\"middle\" dominant-baseline=\"middle\"><tspan font-style=\"italic\">y</tspan><tspan font-style=\"normal\"> = 15</tspan><tspan font-style=\"italic\">x</tspan><tspan baseline-shift=\"super\" font-size=\"72%\" font-style=\"normal\">2</tspan><tspan font-style=\"normal\"> - 63</tspan><tspan font-style=\"italic\">x</tspan><tspan font-style=\"normal\"> + 72</tspan></text>\n<polyline points=\"256.83,304.36 256.83,281.47 279.72,281.47\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.34\" data-mark=\"P ra_0007\" />\n<text x=\"293.72\" y=\"258.31\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Q</text>\n<text x=\"282.52\" y=\"326.76\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">P</text>\n<text x=\"38.78\" y=\"269.51\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">R</text>\n</svg>\n",
+    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"447\" height=\"353\" viewBox=\"0 0 446.60 352.10\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"279.72\" y1=\"275.11\" x2=\"279.72\" y2=\"304.36\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" stroke-dasharray=\"15.84 11.88\" data-mark=\"s_0005 QP PQ Q P\" />\n<line x1=\"58.38\" y1=\"275.11\" x2=\"279.72\" y2=\"275.11\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" stroke-dasharray=\"15.84 11.88\" data-mark=\"s_0006 RQ QR R Q\" />\n<line x1=\"28.00\" y1=\"304.36\" x2=\"418.60\" y2=\"304.36\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" />\n<line x1=\"58.38\" y1=\"324.10\" x2=\"58.38\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" />\n<path d=\"M418.60,304.36 L409.09,310.40 M418.60,304.36 L409.09,298.32\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" fill=\"none\" />\n<path d=\"M58.38,28.00 L64.42,37.51 M58.38,28.00 L52.34,37.51\" stroke=\"#111\" stroke-width=\"3.52\" stroke-linecap=\"round\" fill=\"none\" />\n<text x=\"54.38\" y=\"307.36\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.7\" text-anchor=\"end\" dominant-baseline=\"hanging\">O</text>\n<text x=\"422.60\" y=\"306.36\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.7\" text-anchor=\"start\" dominant-baseline=\"hanging\">x</text>\n<text x=\"62.38\" y=\"26.00\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.7\" text-anchor=\"start\" dominant-baseline=\"auto\">y</text>\n<path d=\"M43.33,30.05L45.63,35.97L47.94,41.83L50.24,47.61L52.55,53.33L54.85,58.98L57.16,64.56L59.47,70.06L61.77,75.50L64.08,80.87L66.38,86.17L68.69,91.40L70.99,96.56L73.30,101.65L75.60,106.67L77.91,111.62L80.22,116.50L82.52,121.31L84.83,126.05L87.13,130.72L89.44,135.33L91.74,139.86L94.05,144.32L96.36,148.71L98.66,153.04L100.97,157.29L103.27,161.48L105.58,165.59L107.88,169.64L110.19,173.61L112.49,177.52L114.80,181.36L117.11,185.12L119.41,188.82L121.72,192.45L124.02,196.00L126.33,199.49L128.63,202.91L130.94,206.26L133.24,209.54L135.55,212.75L137.86,215.89L140.16,218.96L142.47,221.96L144.77,224.89L147.08,227.75L149.38,230.54L151.69,233.27L154.00,235.92L156.30,238.50L158.61,241.01L160.91,243.46L163.22,245.83L165.52,248.14L167.83,250.37L170.13,252.53L172.44,254.63L174.75,256.66L177.05,258.61L179.36,260.50L181.66,262.32L183.97,264.06L186.27,265.74L188.58,267.35L190.89,268.89L193.19,270.35L195.50,271.75L197.80,273.08L200.11,274.34L202.41,275.53L204.72,276.65L207.02,277.70L209.33,278.68L211.64,279.60L213.94,280.44L216.25,281.21L218.55,281.91L220.86,282.55L223.16,283.11L225.47,283.60L227.78,284.03L230.08,284.38L232.39,284.67L234.69,284.88L237.00,285.03L239.30,285.10L241.61,285.11L243.91,285.04L246.22,284.91L248.53,284.71L250.83,284.44L253.14,284.09L255.44,283.68L257.75,283.20L260.05,282.65L262.36,282.03L264.67,281.34L266.97,280.58L269.28,279.75L271.58,278.85L273.89,277.88L276.19,276.84L278.50,275.73L280.80,274.56L283.11,273.31L285.42,271.99L287.72,270.61L290.03,269.15L292.33,267.62L294.64,266.03L296.94,264.36L299.25,262.63L301.56,260.82L303.86,258.95L306.17,257.01L308.47,254.99L310.78,252.91L313.08,250.76L315.39,248.53L317.69,246.24L320.00,243.88L322.31,241.45L324.61,238.95L326.92,236.38L329.22,233.74L331.53,231.03L333.83,228.25L336.14,225.40L338.45,222.48L340.75,219.49L343.06,216.43L345.36,213.31L347.67,210.11L349.97,206.84L352.28,203.51L354.58,200.10L356.89,196.62L359.20,193.08L361.50,189.46L363.81,185.78L366.11,182.02L368.42,178.20L370.72,174.31L373.03,170.34L375.34,166.31L377.64,162.21L379.95,158.04L382.25,153.79L384.56,149.48L386.86,145.10L389.17,140.65L391.47,136.13L393.78,131.54L396.09,126.88L398.39,122.15L400.70,117.35L403.00,112.48L405.31,107.55L407.61,102.54L409.92,97.46\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3.52\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />\n<text x=\"269.84\" y=\"182.55\" fill=\"#111111\" stroke=\"#ffffff\" stroke-width=\"6.08\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"21.7\" text-anchor=\"middle\" dominant-baseline=\"middle\"><tspan font-style=\"italic\">y</tspan><tspan font-style=\"normal\"> = 15</tspan><tspan font-style=\"italic\">x</tspan><tspan baseline-shift=\"super\" font-size=\"72%\" font-style=\"normal\">2</tspan><tspan font-style=\"normal\"> - 63</tspan><tspan font-style=\"italic\">x</tspan><tspan font-style=\"normal\"> + 72</tspan></text>\n<polyline points=\"256.83,304.36 256.83,281.47 279.72,281.47\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.34\" data-mark=\"P ra_0007\" />\n<text x=\"293.72\" y=\"258.31\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Q</text>\n<text x=\"282.52\" y=\"326.76\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">P</text>\n<text x=\"38.78\" y=\"269.51\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">R</text>\n<text x=\"10.78\" y=\"49.56\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"6.96\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">locate</text>\n</svg>\n"
   }
 }

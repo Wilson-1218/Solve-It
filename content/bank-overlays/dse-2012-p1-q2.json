@@ -1,0 +1,73 @@
+{
+  "id": "dse-2012-p1-q2",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "主項 a → 先去掉分母",
+        "en": "Subject a → clear the denominator first"
+      },
+      "prompt": {
+        "zh-HK": "公式 (3a+b)/8 = b−1。把 a 留在一邊，其餘項移到另一邊。",
+        "en": "The formula is (3a+b)/8 = b−1. Keep a on one side and move every other term across."
+      },
+      "hint": {
+        "zh-HK": "先乘 8，再減 b。不要在兩邊同時除以 a。",
+        "en": "Multiply by 8, then subtract b. Do not divide by a yet."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "改寫公式。",
+        "en": "Changing the subject."
+      },
+      "reason": {
+        "zh-HK": "兩邊做相同運算，直到 a 的係數是 1。",
+        "en": "Apply the same operation to both sides until the coefficient of a is 1."
+      },
+      "steps": [
+        {
+          "tex": "3a+b=8(b-1)",
+          "note": {
+            "zh-HK": "兩邊乘 8。",
+            "en": "Multiply both sides by 8."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "去分母",
+            "en": "Clear the denominator"
+          }
+        },
+        {
+          "tex": "3a+b=8b-8",
+          "note": {
+            "zh-HK": "展開右邊。",
+            "en": "Expand the right-hand side."
+          }
+        },
+        {
+          "tex": "3a=7b-8",
+          "note": {
+            "zh-HK": "兩邊減 b：8b − b = 7b。",
+            "en": "Subtract b: 8b − b = 7b."
+          }
+        },
+        {
+          "tex": "a=\\dfrac{7b-8}{3}",
+          "note": {
+            "zh-HK": "兩邊除以 3。",
+            "en": "Divide both sides by 3."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "a = (7b − 8)/3。",
+        "en": "a = (7b − 8)/3."
+      }
+    },
+    "methods": [
+      "change-of-subject"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "dse-2021-p2-q11",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "兩個比 → 先求 α:β",
+        "en": "Two ratios → find α:β first"
+      },
+      "prompt": {
+        "zh-HK": "(2α+3β)/(3α+2β) = 7/10，再求 (2α+β)/(α+2β)。",
+        "en": "(2α+3β)/(3α+2β) = 7/10. Then find (2α+β)/(α+2β)."
+      },
+      "hint": {
+        "zh-HK": "交叉相乘後把 α 寫成 β 的倍數。",
+        "en": "Cross-multiply, then write α as a multiple of β."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "10(2\\alpha+3\\beta)=7(3\\alpha+2\\beta)",
+          "note": {
+            "zh-HK": "交叉相乘。",
+            "en": "Cross-multiply."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "20\\alpha+30\\beta=21\\alpha+14\\beta,\\ \\alpha=16\\beta",
+          "note": {
+            "zh-HK": "α = 16β。",
+            "en": "α = 16β."
+          }
+        },
+        {
+          "tex": "\\dfrac{32\\beta+\\beta}{16\\beta+2\\beta}=\\dfrac{33}{18}=\\dfrac{11}{6}",
+          "note": {
+            "zh-HK": "代回所求的比。",
+            "en": "Substitute into the required ratio."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：11/6。",
+        "en": "The answer is C: 11/6."
+      }
+    },
+    "methods": [
+      "ratio"
+    ]
+  }
+}

@@ -38,7 +38,62 @@
     "strand": "Number and Algebra"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "全校 33% 超重 → 先把女生的 27% 減去",
+        "en": "33% of the school is overweight → subtract the girls' 27 percentage points"
+      },
+      "prompt": {
+        "zh-HK": "女生佔 60%，其中 45% 超重。男生佔 40%。",
+        "en": "Girls are 60% of the school and 45% of the girls are overweight. Boys are 40%."
+      },
+      "hint": {
+        "zh-HK": "0.45 × 60 = 27，是全校的百分點，不是男生的百分率。",
+        "en": "0.45 × 60 = 27 percentage points of the whole school, not the boys' rate."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "0.45\\times 60=27",
+          "note": {
+            "zh-HK": "超重女生佔全校 27%。",
+            "en": "Overweight girls are 27% of the school."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "33-27=6",
+          "note": {
+            "zh-HK": "超重男生佔全校 6%。",
+            "en": "Overweight boys are 6% of the school."
+          }
+        },
+        {
+          "tex": "x=6/40\\times 100=15",
+          "note": {
+            "zh-HK": "男生佔全校 40%，所以 x = 15。",
+            "en": "Boys are 40% of the school, so x = 15."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：15。",
+        "en": "The answer is A: 15."
+      }
+    },
+    "methods": [
+      "percentage"
+    ]
   }
 }

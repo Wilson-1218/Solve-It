@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q2",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "含 a 的兩項 → 把 a 集中到一邊",
+        "en": "Two terms in a → collect a on one side"
+      },
+      "prompt": {
+        "zh-HK": "m(m−a) = a(1−m)。展開後 a 的係數會和 m 的項消掉一部分。",
+        "en": "m(m−a) = a(1−m). After expanding, part of the coefficient of a cancels."
+      },
+      "hint": {
+        "zh-HK": "右邊 a(1−m) = a − am。",
+        "en": "The right-hand side is a(1−m) = a − am."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 C。",
+        "en": "Option C."
+      },
+      "reason": {
+        "zh-HK": "把式子化到和某個選項完全相同，再停。",
+        "en": "Rewrite the expression until it matches one option, then stop."
+      },
+      "steps": [
+        {
+          "tex": "m^{2}-ma=a-am",
+          "note": {
+            "zh-HK": "展開兩邊。",
+            "en": "Expand both sides."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "m^{2}=a",
+          "note": {
+            "zh-HK": "−ma 和 −am 相消。",
+            "en": "−ma and −am cancel."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 C：m^{2}。",
+        "en": "The answer is C: m^{2}."
+      }
+    },
+    "methods": [
+      "change-of-subject"
+    ]
+  }
+}

@@ -39,7 +39,55 @@
     "strand": "Data Handling"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "locate": {
+      "trigger": {
+        "zh-HK": "最多抽三次就抽到黑球 → 三種互斥情況",
+        "en": "A black ball within three draws → three mutually exclusive cases"
+      },
+      "prompt": {
+        "zh-HK": "7 紅、3 黃、5 黑，不放回。第一次、第二次或第三次才首次抽到黑球。",
+        "en": "7 red, 3 yellow and 5 black, without replacement. The first black ball appears on draw 1, 2 or 3."
+      },
+      "hint": {
+        "zh-HK": "非黑球共 10 個。",
+        "en": "There are 10 non-black balls."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 D。",
+        "en": "Option D."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac{5}{15}+\\dfrac{10}{15}\\cdot\\dfrac{5}{14}+\\dfrac{10}{15}\\cdot\\dfrac{9}{14}\\cdot\\dfrac{5}{13}",
+          "note": {
+            "zh-HK": "三項相加。",
+            "en": "Add the three cases."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "=\\dfrac{67}{91}",
+          "note": {
+            "zh-HK": "公分母 2730，分子 2010，約成 67/91。",
+            "en": "Common denominator 2730, numerator 2010, which simplifies to 67/91."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 D：67/91。",
+        "en": "The answer is D: 67/91."
+      }
+    },
+    "methods": [
+      "probability"
+    ]
   }
 }

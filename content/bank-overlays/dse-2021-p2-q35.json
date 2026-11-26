@@ -1,0 +1,62 @@
+{
+  "id": "dse-2021-p2-q35",
+  "solveIt": {
+    "locate": {
+      "trigger": {
+        "zh-HK": "|(α+i)| = |(α−i)| → w 的模是 1",
+        "en": "|(α+i)| = |(α−i)| → the modulus of w is 1"
+      },
+      "prompt": {
+        "zh-HK": "w = (α+i)/(α−i)。u = w+1/w，v = w−1/w。",
+        "en": "w = (α+i)/(α−i). Then u = w+1/w and v = w−1/w."
+      },
+      "hint": {
+        "zh-HK": "模是 1 時，1/w 是 w 的共軛。",
+        "en": "When the modulus is 1, 1/w is the conjugate of w."
+      },
+      "solutionOps": []
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "選項 A。",
+        "en": "Option A."
+      },
+      "reason": {
+        "zh-HK": "化到與一個選項相同就停。",
+        "en": "Stop when the expression matches one option."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac{1}{w}=\\bar w",
+          "note": {
+            "zh-HK": "所以 u = 2 Re(w)，是實數。I 成立。",
+            "en": "So u = 2 Re(w), which is real. I is true."
+          },
+          "mark": "1M"
+        },
+        {
+          "tex": "v=2i\\,\\operatorname{Im}(w)",
+          "note": {
+            "zh-HK": "v 的實部是 0。II 成立。",
+            "en": "The real part of v is 0. II is true."
+          }
+        },
+        {
+          "tex": "\\operatorname{Im}(2w)=2\\operatorname{Im}(w)",
+          "note": {
+            "zh-HK": "III 只有虛部是 0 才成立，所以不是必然。",
+            "en": "III holds only when the imaginary part is 0, so it is not always true."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "答案是 A：I and II only。",
+        "en": "The answer is A: I and II only."
+      }
+    },
+    "methods": [
+      "complex-number"
+    ]
+  }
+}

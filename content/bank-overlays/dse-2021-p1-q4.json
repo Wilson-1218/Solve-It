@@ -68,6 +68,10 @@
       "result": {
         "zh-HK": "(a) −4 ≤ x < 7。(b) 6 個。",
         "en": "(a) −4 ≤ x < 7. (b) Six."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) −4 ≤ x < 7。(b) 6 個。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) −4 ≤ x < 7. (b) Six.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

@@ -117,6 +117,10 @@
       "result": {
         "zh-HK": "(a) x < 4.8。(b) 有 4 個正整數。",
         "en": "(a) x < 4.8. (b) Four positive integers."
+      },
+      "trap": {
+        "zh-HK": "(b) 求正整數時把 0 也算進去。0 不是正整數，x<4.8 的正整數只有 1、2、3、4，共 4 個。多寫 0 會失 [1A]。",
+        "en": "In (b), 0 is counted as a positive integer. It is not. The positive integers less than 4.8 are 1, 2, 3 and 4, so there are 4. Including 0 loses the answer mark."
       }
     },
     "methods": [

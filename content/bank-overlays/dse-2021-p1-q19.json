@@ -198,6 +198,10 @@
       "result": {
         "zh-HK": "(a) Q = (6k+7, 5k+4)。(b) R = (7−6k, 5k+4)。(c)(ii) (x−7)²+(y−2k−4)² = 9k²。(c)(iii) 可能，當 k = 15。",
         "en": "(a) Q = (6k+7, 5k+4). (b) R = (7−6k, 5k+4). (c)(ii) (x−7)²+(y−2k−4)² = 9k². (c)(iii) Possible when k = 15."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) Q = (6k+7, 5k+4)。(b) R = (7−6k, 5k+4)。(c)(ii) (x−7)²+(y−2k−4)² = 9k²。(c)(iii) 可能，當 k = 15。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) Q = (6k+7, 5k+4). (b) R = (7−6k, 5k+4). (c)(ii) (x−7)²+(y−2k−4)² = 9k². (c)(iii) Possible when k = 15.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     }
   }

@@ -258,6 +258,10 @@
       "result": {
         "zh-HK": "(a) k = 5。(b)(i) 面積 = 15m^3 − 63m^2 + 72m。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。",
         "en": "(a) k = 5. (b)(i) Area = 15m^3 − 63m^2 + 72m. (b)(ii) No: only m = 2 and m = 1/5."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) k = 5。(b)(i) 面積 = 15m^3 − 63m^2 + 72m。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) k = 5. (b)(i) Area = 15m^3 − 63m^2 + 72m. (b)(ii) No: only m = 2 and m = 1/5.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

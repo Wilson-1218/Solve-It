@@ -81,6 +81,10 @@
       "result": {
         "zh-HK": "(a) AD = 11 cm。(b) 總表面面積是 624 cm^2。",
         "en": "(a) AD = 11 cm. (b) The total surface area is 624 cm^2."
+      },
+      "trap": {
+        "zh-HK": "(b) 求總表面積時漏了斜面 CDEH。CD=13，這塊斜面要算進 624 cm²。只加兩個底和矩形側面會少掉這一面。",
+        "en": "In (b) the slant face CDEH is left out of the total surface area. CD is 13, and that face is part of the 624 cm². Adding only the two bases and the rectangular sides drops a face."
       }
     },
     "methods": [

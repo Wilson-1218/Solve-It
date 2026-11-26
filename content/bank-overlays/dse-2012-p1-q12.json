@@ -11,8 +11,8 @@
         "en": "The cone has base radius 48 cm and height 96 cm. The hemispherical vessel has radius 60 cm and is full of milk. 0.3 m^3 = 300000 cm^3."
       },
       "hint": {
-        "zh-HK": "1 m^3 = 10^6 cm^3。先把兩個體積都寫成 π 的倍數。",
-        "en": "1 m^3 = 10^6 cm^3. Write both volumes as multiples of π first."
+        "zh-HK": "不要把整個圓錐減掉。液面以上的小圓錐（底半徑 30 cm、體積 18000π）沒有浸在牛奶裡。",
+        "en": "Do not subtract the whole cone. The small cone above the milk, of base radius 30 cm and volume 18000π, is not immersed."
       },
       "solutionOps": [
         {
@@ -31,8 +31,8 @@
         "en": "Cone volume and hemisphere volume."
       },
       "reason": {
-        "zh-HK": "圓錐排開的牛奶不會多於它自己的體積，所以剩餘牛奶不多於半球減去圓錐。",
-        "en": "The cone displaces at most its own volume, so the milk left is at most the hemisphere minus the cone."
+        "zh-HK": "被排開的只是浸在牛奶裡的圓台，等於整個圓錐減去液面以上的小圓錐。",
+        "en": "Only the immersed frustum displaces milk. It is the whole cone minus the small cone above the surface."
       },
       "steps": [
         {
@@ -56,24 +56,29 @@
           "mark": "1A"
         },
         {
-          "tex": "144000\\pi-73728\\pi=70272\\pi",
+          "tex": "\\sqrt{60^{2}-48^{2}}=36,\\ r=30,\\ V_{\\text{above}}=18000\\pi",
           "note": {
-            "zh-HK": "(b)(ii) 即使圓錐完全浸沒，剩餘也是 70272π cm^3。",
-            "en": "(b)(ii) Even if the cone were fully immersed, 70272π cm^3 would remain."
-          }
+            "zh-HK": "底圓在液面下 36 cm。液面以上的小圓錐高 60 cm、底半徑 30 cm。",
+            "en": "The base circle is 36 cm below the surface. The small cone above the milk has height 60 cm and base radius 30 cm."
+          },
+          "mark": "1M"
         },
         {
-          "tex": "70272\\pi\\approx 2.21\\times 10^{5}<300000",
+          "tex": "144000\\pi-(73728\\pi-18000\\pi)=88272\\pi\\approx 0.277\\ \\text{m}^{3}<0.3\\ \\text{m}^{3}",
           "note": {
-            "zh-HK": "約 220800 cm^3 = 0.221 m^3，少於 0.3 m^3。",
-            "en": "About 220800 cm^3 = 0.221 m^3, which is less than 0.3 m^3."
+            "zh-HK": "剩餘牛奶少於 0.3 m³，不同意。",
+            "en": "The milk remaining is less than 0.3 m³, so disagree."
           },
           "mark": "1A"
         }
       ],
       "result": {
-        "zh-HK": "(a) 73728π cm^3。(b)(i) 144000π cm^3。(b)(ii) 不同意：剩餘牛奶少於 0.3 m^3。",
-        "en": "(a) 73728π cm^3. (b)(i) 144000π cm^3. (b)(ii) Disagree: the milk remaining is less than 0.3 m^3."
+        "zh-HK": "(a) 73728π cm^3。(b)(i) 144000π cm^3。(b)(ii) 不同意：剩餘約 0.277 m^3，少於 0.3 m^3。",
+        "en": "(a) 73728π cm^3. (b)(i) 144000π cm^3. (b)(ii) Disagree: about 0.277 m^3 remains, which is less than 0.3 m^3."
+      },
+      "trap": {
+        "zh-HK": "(b)(ii) 把整個圓錐 73728π 都減掉。液面以上的小圓錐（高 60 cm、底半徑 30 cm、體積 18000π）沒有浸在牛奶裡。應減去的是浸沒部分 55728π，剩餘 88272π≈0.277 m³，仍然少於 0.3 m³。",
+        "en": "In (b)(ii) the whole cone 73728π is subtracted. The small cone above the milk (height 60 cm, base radius 30 cm, volume 18000π) is not immersed. Subtract the immersed part 55728π. Then 88272π≈0.277 m³ remains, which is still less than 0.3 m³."
       }
     },
     "methods": [

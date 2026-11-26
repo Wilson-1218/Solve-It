@@ -81,6 +81,10 @@
       "result": {
         "zh-HK": "(a) 平均 18 小時，中位數 16 小時。(b)(i) 24 份的平均是 18。(b)(ii) 不可能，中位數不能維持 16。",
         "en": "(a) Mean 18 hours, median 16 hours. (b)(i) The mean of the 24 questionnaires is 18. (b)(ii) No, the median cannot stay 16."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) 平均 18 小時，中位數 16 小時。(b)(i) 24 份的平均是 18。(b)(ii) 不可能，中位數不能維持 16。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) Mean 18 hours, median 16 hours. (b)(i) The mean of the 24 questionnaires is 18. (b)(ii) No, the median cannot stay 16.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

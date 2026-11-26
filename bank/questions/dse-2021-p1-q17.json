@@ -111,6 +111,10 @@
       "result": {
         "zh-HK": "(a) A(1) = 6。(b) 最大的 k 是 33。",
         "en": "(a) A(1) = 6. (b) The greatest k is 33."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) A(1) = 6。(b) 最大的 k 是 33。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) A(1) = 6. (b) The greatest k is 33.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

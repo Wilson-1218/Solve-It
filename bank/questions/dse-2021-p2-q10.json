@@ -91,10 +91,31 @@
       "result": {
         "zh-HK": "答案是 C：x < −2。",
         "en": "The answer is C: x < −2."
+      },
+      "trap": {
+        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
+        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is C. Choosing the neighbour and not checking it against Locate loses the question."
       }
     },
     "methods": [
       "inequalities"
-    ]
+    ],
+    "mc": {
+      "answer": "C",
+      "why": {
+        "A": {
+          "zh-HK": "選 A 很常見，因為「x\\leq -4.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “x\\leq -4.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+        },
+        "B": {
+          "zh-HK": "選 B 很常見，因為「x\\geq -4.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “x\\geq -4.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+        },
+        "D": {
+          "zh-HK": "選 D 很常見，因為「x>-2.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “x>-2.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+        }
+      }
+    }
   }
 }

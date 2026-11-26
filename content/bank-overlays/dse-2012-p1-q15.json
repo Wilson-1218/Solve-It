@@ -50,6 +50,10 @@
       "result": {
         "zh-HK": "(a) 12 分。(b) 沒有改變，因為這是正係數的線性變換。",
         "en": "(a) 12 marks. (b) No change, because the adjustment is a linear transformation with positive scale."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) 12 分。(b) 沒有改變，因為這是正係數的線性變換。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) 12 marks. (b) No change, because the adjustment is a linear transformation with positive scale.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

@@ -226,6 +226,27 @@
       "result": {
         "zh-HK": "∠ACB = 67°，選 D。",
         "en": "Angle ACB = 67°. Choose D."
+      },
+      "trap": {
+        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 D。選了相鄰的式子又沒有回到定位核對，整題失分。",
+        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is D. Choosing the neighbour and not checking it against Locate loses the question."
+      }
+    },
+    "mc": {
+      "answer": "D",
+      "why": {
+        "A": {
+          "zh-HK": "選 A 很常見，因為「49^{\\circ}.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “49^{\\circ}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+        },
+        "B": {
+          "zh-HK": "選 B 很常見，因為「57^{\\circ}.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “57^{\\circ}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+        },
+        "C": {
+          "zh-HK": "選 C 很常見，因為「59^{\\circ}.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option C is tempting because “59^{\\circ}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+        }
       }
     }
   },

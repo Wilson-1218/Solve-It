@@ -73,6 +73,10 @@
       "result": {
         "zh-HK": "(a) (x−6)^2 + (y−10)^2 = 100。(b) 中點是 ((k−4)/2, (k+4)/2)。",
         "en": "(a) (x−6)^2 + (y−10)^2 = 100. (b) The midpoint is ((k−4)/2, (k+4)/2)."
+      },
+      "trap": {
+        "zh-HK": "(a) 用圓心的 x 坐標 6 當作切線半徑。圓與 x 軸相切，半徑是圓心的 y 坐標 10，方程是 (x−6)²+(y−10)²=100。",
+        "en": "In (a) the centre's x-coordinate 6 is used as the tangent radius. The circle touches the x-axis, so the radius is the centre's y-coordinate 10, and the equation is (x−6)²+(y−10)²=100."
       }
     },
     "methods": [

@@ -189,6 +189,10 @@
       "result": {
         "zh-HK": "(a) 60°。(b) r = 21。(c) 周界 63。",
         "en": "(a) 60°. (b) r = 21. (c) The perimeter is 63."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) 60°。(b) r = 21。(c) 周界 63。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) 60°. (b) r = 21. (c) The perimeter is 63.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     }
   },

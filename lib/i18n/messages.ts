@@ -215,6 +215,12 @@ export const messages = {
     reason: L("為何用這條", "Why this relation"),
     result: L("結果", "Result"),
     marks: L("分", "marks"),
+    selfScore: L("自評：{earned} / {total} 分", "Self-score: {earned} / {total}"),
+    mcCorrect: L("答對！可對照下方定位與速解步驟", "Correct. Compare it with Locate and the short solution below."),
+    openCalc: L("打開完整計算", "Open the full calculation"),
+    trapTitle: L("常捉陷阱 / 考生表現", "Common trap / how marks are lost"),
+    practiceA: L("基礎 · 常見於 Section A", "Foundation · usually Section A"),
+    practiceB: L("非基礎 · 常見於 Section B", "Non-foundation · usually Section B"),
   },
   error: {
     title: L("這一頁暫時顯示不出來", "This page could not be shown"),

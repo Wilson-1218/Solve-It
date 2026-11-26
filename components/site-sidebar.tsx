@@ -14,6 +14,8 @@ import {
   subjects,
 } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
+import { readMastery, type MasteryMap } from "@/lib/mastery";
+import counts from "@/lib/catalogue/topic-item-counts.json";
 import { cn } from "@/lib/utils";
 
 export function SiteSidebar() {
@@ -22,6 +24,17 @@ export function SiteSidebar() {
   const open = openPath === pathname;
   const setOpen = (next: boolean) => setOpenPath(next ? pathname : null);
   const { locale } = useLocale();
+  const [mastery, setMastery] = useState<MasteryMap>({});
+  useEffect(() => {
+    const load = () => setMastery(readMastery());
+    load();
+    window.addEventListener("solve-it-mastery", load);
+    window.addEventListener("storage", load);
+    return () => {
+      window.removeEventListener("solve-it-mastery", load);
+      window.removeEventListener("storage", load);
+    };
+  }, []);
   const { sequenceId, sequence, setSequenceId } = useSequence();
   const copy = messages.sidebar;
   const currentTopicId = pathname.match(/^\/topics\/([^/]+)/)?.[1];
@@ -78,6 +91,7 @@ export function SiteSidebar() {
                     label={entry.label?.[locale]}
                     current={entry.topicId === currentTopicId}
                     locale={locale}
+                    mastery={mastery}
                   />
                 ))}
             </div>
@@ -99,6 +113,7 @@ export function SiteSidebar() {
                   anchor
                   current={topic.id === currentTopicId}
                   locale={locale}
+                  mastery={mastery}
                 />
               ))}
             </details>
@@ -108,7 +123,7 @@ export function SiteSidebar() {
 
       <Section title={copy.junior[locale]} open={currentTopicId?.startsWith("j-") ?? false}>
         {juniorTopics.map((topic) => (
-          <TopicLink key={topic.id} topicId={topic.id} anchor current={topic.id === currentTopicId} locale={locale} />
+          <TopicLink key={topic.id} topicId={topic.id} anchor current={topic.id === currentTopicId} locale={locale} mastery={mastery} />
         ))}
       </Section>
 
@@ -179,28 +194,39 @@ function TopicLink({
   current,
   locale,
   anchor = false,
+  mastery,
 }: {
   topicId: string;
   label?: string;
   current: boolean;
   locale: "zh-HK" | "en";
   anchor?: boolean;
+  mastery: MasteryMap;
 }) {
   const topic = getTopic(topicId);
   if (!topic) return null;
   const title = label ?? topic.name[locale];
+  const total = (counts as Record<string, number>)[topicId] || 0;
+  const done = Object.values(mastery).filter((record) => record.solved && record.topicIds?.includes(topicId)).length;
   return (
     <Link
       id={anchor && current ? `side-cat-${topicId}` : undefined}
       href={`/topics/${topicId}`}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "block rounded-md px-2 py-1 leading-5",
+        "flex items-baseline justify-between gap-2 rounded-md px-2 py-1 leading-5",
         current ? "bg-accent font-semibold text-primary" : "text-foreground/85 hover:bg-muted",
       )}
     >
-      <span className="mr-1.5 text-xs text-muted-foreground">{topic.officialUnitNumber}</span>
-      {title}
+      <span>
+        <span className="mr-1.5 text-xs text-muted-foreground">{topic.officialUnitNumber}</span>
+        {title}
+      </span>
+      {total > 0 ? (
+        <span className="shrink-0 text-xs font-normal text-muted-foreground tabular-nums" data-testid={`progress-${topicId}`}>
+          {done}/{total}
+        </span>
+      ) : null}
     </Link>
   );
 }

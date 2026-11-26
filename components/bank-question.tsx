@@ -6,6 +6,7 @@ import { MarkTag, PaperStem } from "@/components/bank-stem";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankPart, BankQuestion, Bilingual } from "@/lib/bank/types";
+import { readMastery, topicIdsOf, writeMastery } from "@/lib/mastery";
 import { cn } from "@/lib/utils";
 
 const MODE_KEY = "solve-it.study-mode";
@@ -65,6 +66,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   });
   const [reveal, setReveal] = useState(0);
   const [choiceState, setChoiceState] = useState<Record<string, "pick" | "out">>({});
+  const [picked, setPicked] = useState<string | null>(null);
+  const [claimed, setClaimed] = useState<boolean[]>([]);
   const [flash, setFlash] = useState<number | "locate" | null>(null);
   const [hot, setHot] = useState<string[]>([]);
   const [solutionHot, setSolutionHot] = useState(false);
@@ -112,6 +115,57 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
       else if (state === "pick") next[label] = "out";
       else delete next[label];
       return next;
+    });
+  }
+
+  const answerLetter = (question.solveIt?.mc?.answer || "").replace(/[^A-D]/gi, "").toUpperCase();
+  const scoredMc = Boolean(answerLetter && question.choices?.length);
+  const earned = claimed.filter(Boolean).length;
+  const practice = question.id.startsWith("practice-");
+
+  useEffect(() => {
+    const saved = readMastery()[question.id];
+    const steps = question.solveIt?.calculate?.steps?.length || 0;
+    setClaimed(saved?.claimed && saved.claimed.length === steps ? saved.claimed : []);
+    setPicked(saved?.pick || null);
+  }, [question.id]);
+
+  function toggleMark(index: number) {
+    setClaimed((current) => {
+      const next = [...current];
+      while (next.length <= index) next.push(false);
+      next[index] = !next[index];
+      const got = next.filter(Boolean).length;
+      const total = question.solveIt?.calculate?.steps?.length || 0;
+      writeMastery(question.id, {
+        earned: got,
+        total,
+        solved: got > 0,
+        topicIds: topicIdsOf(question.topics),
+        claimed: next,
+      });
+      return next;
+    });
+  }
+
+  function pickChoice(label: string) {
+    if (!scoredMc) {
+      cycleChoice(label);
+      return;
+    }
+    const letter = label.replace(/[^A-D]/gi, "").toUpperCase();
+    const ok = letter === answerLetter;
+    setPicked(label);
+    if (ok) {
+      setReveal(3);
+      setShowWork(true);
+    }
+    writeMastery(question.id, {
+      earned: ok ? 1 : 0,
+      total: 1,
+      solved: ok,
+      topicIds: topicIdsOf(question.topics),
+      pick: label,
     });
   }
 
@@ -213,6 +267,11 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                 <span className="font-medium">{copy.reason[locale]} </span>
                 {textOf(calculate?.reason, locale)}
               </p>
+              {question.paper === "P1" ? (
+                <p className="mt-2 text-sm font-medium" data-testid="self-score">
+                  {copy.selfScore[locale].replace("{earned}", String(earned)).replace("{total}", String(calculate?.steps?.length || 0))}
+                </p>
+              ) : null}
               <ol className="mt-3 space-y-2">
                 {(calculate?.steps || []).map((step, index) => (
                   <li
@@ -225,7 +284,17 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                   >
                     <div className="mb-1 flex flex-wrap gap-2 text-xs">
                       {question.paper === "P1" ? (
-                        <span className="rounded bg-[#2563eb] px-1.5 py-0.5 text-white">{step.mark || (index % 2 === 0 ? "1M" : "1A")}</span>
+                        <button
+                          type="button"
+                          aria-pressed={Boolean(claimed[index])}
+                          className={cn("rounded px-1.5 py-0.5 text-white", claimed[index] ? "bg-emerald-600" : "bg-[#2563eb]")}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            toggleMark(index);
+                          }}
+                        >
+                          {step.mark || (index % 2 === 0 ? "1M" : "1A")}
+                        </button>
                       ) : null}
                       {step.chip ? <span className="rounded border border-[#bfdbfe] bg-white px-1.5 py-0.5">{textOf(step.chip, locale)}</span> : null}
                     </div>
@@ -235,6 +304,12 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                 ))}
               </ol>
               <p className="mt-3 border border-emerald-300 bg-emerald-50 p-2 leading-7 font-medium text-emerald-900">🟢 {textOf(calculate?.result, locale)}</p>
+              {calculate?.trap ? (
+                <p className="mt-3 border border-amber-300 bg-amber-50 p-2 text-sm leading-6">
+                  <span className="font-semibold">⚠️ {copy.trapTitle[locale]}</span>
+                  <span className="mt-1 block">{textOf(calculate.trap, locale)}</span>
+                </p>
+              ) : null}
             </section>
           )}
           {!guide && reveal < 1 ? (
@@ -258,12 +333,16 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
     <article id={question.id} className="sketch scroll-mt-24 px-4 py-5 text-[#111827]">
       <header className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
         <p>
-          {question.year} {question.paper} Q{question.qNo} · {question.section}
+          {practice
+            ? question.section === "B"
+              ? copy.practiceB[locale]
+              : copy.practiceA[locale]
+            : `${question.year} ${question.paper} Q${question.qNo} · ${question.section}`}
         </p>
         <MarkTag marks={question.marks} label={copy.marks[locale]} />
       </header>
       <div className="mt-3">
-        <PaperStem text={question.stem} />
+        <PaperStem text={textOf(question.stemI18n, locale) || question.stem} />
         {question.table?.rows?.length ? (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full border-collapse text-sm">
@@ -287,27 +366,50 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
             </div>
           ) : null}
           {question.choices?.length ? (
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {question.choices.map((choice) => {
-                const state = choiceState[choice.label];
-                return (
-                  <li key={choice.label}>
-                    <button
-                      type="button"
-                      className={cn(
-                        "w-full border border-[#111827] px-3 py-2 text-left",
-                        state === "pick" && "bg-[#eff6ff]",
-                        state === "out" && "text-muted-foreground line-through",
-                      )}
-                      onClick={() => cycleChoice(choice.label)}
-                    >
-                      <span className="font-medium">{choice.label} </span>
-                      <PaperStem text={choice.text} className="inline" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {question.choices.map((choice) => {
+                  const state = choiceState[choice.label];
+                  const letter = choice.label.replace(/[^A-D]/gi, "").toUpperCase();
+                  const right = scoredMc && picked === choice.label && letter === answerLetter;
+                  const wrong = scoredMc && picked === choice.label && letter !== answerLetter;
+                  return (
+                    <li key={choice.label}>
+                      <button
+                        type="button"
+                        className={cn(
+                          "w-full border border-[#111827] px-3 py-2 text-left",
+                          !scoredMc && state === "pick" && "bg-[#eff6ff]",
+                          !scoredMc && state === "out" && "text-muted-foreground line-through",
+                          right && "border-emerald-600 bg-emerald-50",
+                          wrong && "border-amber-600 bg-amber-50 text-red-800",
+                        )}
+                        onClick={() => pickChoice(choice.label)}
+                      >
+                        <span className="font-medium">{choice.label} </span>
+                        <PaperStem text={choice.text} className="inline" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {scoredMc && picked && picked.replace(/[^A-D]/gi, "").toUpperCase() === answerLetter ? (
+                <p className="mt-3 border border-emerald-300 bg-emerald-50 p-2 text-sm leading-6 text-emerald-900">{copy.mcCorrect[locale]}</p>
+              ) : null}
+              {scoredMc && picked && picked.replace(/[^A-D]/gi, "").toUpperCase() !== answerLetter ? (
+                <div className="mt-3 border border-amber-400 bg-amber-50 p-2 text-sm leading-6">
+                  <p>
+                    {textOf(question.solveIt?.mc?.why?.[picked.replace(/[^A-D]/gi, "").toUpperCase()], locale) ||
+                      (locale === "zh-HK"
+                        ? "這一項很像中途結果。回到定位，核對題目真正要的關係。"
+                        : "This option looks like a halfway result. Go back to Locate and check the relation the question actually asks for.")}
+                  </p>
+                  <button type="button" className="mt-2 underline" onClick={() => { setReveal(3); setShowWork(true); }}>
+                    {copy.openCalc[locale]}
+                  </button>
+                </div>
+              ) : null}
+            </>
           ) : null}
       </div>
       <div className={cn("mt-4", svg && "min-[900px]:grid min-[900px]:items-start min-[900px]:gap-6 min-[900px]:[grid-template-columns:minmax(260px,44%)_minmax(0,1fr)]")}>

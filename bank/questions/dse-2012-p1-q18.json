@@ -327,6 +327,10 @@
       "result": {
         "zh-HK": "(a) AP ≈ 23.3 cm。(b)(i) α ≈ 58.6°。(b)(ii) α 較大：同一高度下，到交線 BC 的水平距離比 PB 的投影短，所以 α > β。",
         "en": "(a) AP ≈ 23.3 cm. (b)(i) α ≈ 58.6°. (b)(ii) α is greater: for the same height, the horizontal distance to the hinge BC is shorter than the projection of PB, so α > β."
+      },
+      "trap": {
+        "zh-HK": "(b)(ii) 把線面角 β 和二面角 α 對調。β 是 PB 和底面的角，約 55.0°；α 是平面 PBCQ 的二面角，約 58.6°。要寫 α>β，不能只寫一個較大。",
+        "en": "In (b)(ii) the line-plane angle β is swapped with the dihedral angle α. β, about 55.0°, is the angle between PB and the base. α, about 58.6°, is the dihedral angle of plane PBCQ. Write α>β, not only the word “larger”."
       }
     },
     "methods": [

@@ -24,6 +24,7 @@ export type BankQuestion = {
   type: string;
   marks: number | null;
   stem: string;
+  stemI18n?: Bilingual;
   parts: BankPart[];
   choices: Array<{ label: string; text: string }>;
   choiceFigures?: Array<{ label: string; svg?: string }>;
@@ -43,7 +44,12 @@ export type BankQuestion = {
       reason?: Bilingual | string;
       steps?: Array<{ tex: string; note?: Bilingual | string; mark?: string; chip?: Bilingual | string }>;
       result?: Bilingual | string;
+      trap?: Bilingual | string;
     } | null;
+    mc?: {
+      answer: string;
+      why?: Record<string, Bilingual | string>;
+    };
   } | null;
   figureRender?: { viewBox: string; questionSvg: string; locateSvg: string } | null;
 };

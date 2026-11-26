@@ -199,6 +199,10 @@
       "result": {
         "zh-HK": "(a) OG = 10。(b) 是，10 < 13。(c) 120。",
         "en": "(a) OG = 10. (b) Yes, because 10 < 13. (c) 120."
+      },
+      "trap": {
+        "zh-HK": "(b) 只寫「是」。OG=10，半徑是 13，要寫 10<13，點才在圓內。少了不等式就沒有完成判斷。",
+        "en": "Part (b) says only “yes”. OG is 10 and the radius is 13, so write 10<13 before concluding that the point is inside. Without the inequality the decision is unfinished."
       }
     }
   },

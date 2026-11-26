@@ -65,6 +65,10 @@
       "result": {
         "zh-HK": "(a) 56/91。(b) 5/13。",
         "en": "(a) 56/91. (b) 5/13."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) 56/91。(b) 5/13。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) 56/91. (b) 5/13.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

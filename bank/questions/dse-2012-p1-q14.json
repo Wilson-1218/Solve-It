@@ -153,6 +153,10 @@
       "result": {
         "zh-HK": "(a) Γ ∥ L，方程 x − 3y − 6 = 0。(b)(i) 是，Γ 經過圓心。(b)(ii) 面積比是 1。",
         "en": "(a) Γ is parallel to L and its equation is x − 3y − 6 = 0. (b)(i) Yes, Γ passes through the centre. (b)(ii) The area ratio is 1."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) Γ ∥ L，方程 x − 3y − 6 = 0。(b)(i) 是，Γ 經過圓心。(b)(ii) 面積比是 1。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) Γ is parallel to L and its equation is x − 3y − 6 = 0. (b)(i) Yes, Γ passes through the centre. (b)(ii) The area ratio is 1.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

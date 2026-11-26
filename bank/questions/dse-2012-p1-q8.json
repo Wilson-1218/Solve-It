@@ -226,6 +226,10 @@
       "result": {
         "zh-HK": "(a) △ABE ∼ △CDE，AE = 6 cm。(b) 是，因為 6^2 + 8^2 = 10^2，AC 與 BD 垂直。",
         "en": "(a) △ABE ∼ △CDE and AE = 6 cm. (b) Yes, because 6^2 + 8^2 = 10^2, so AC is perpendicular to BD."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) △ABE ∼ △CDE，AE = 6 cm。(b) 是，因為 6^2 + 8^2 = 10^2，AC 與 BD 垂直。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) △ABE ∼ △CDE and AE = 6 cm. (b) Yes, because 6^2 + 8^2 = 10^2, so AC is perpendicular to BD.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

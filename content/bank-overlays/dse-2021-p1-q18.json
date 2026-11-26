@@ -172,6 +172,10 @@
       "result": {
         "zh-HK": "(a) CD ≈ 36.7 cm。(b)(i) ∠CAD ≈ 35.5°。(b)(ii) 因為 30.4° > 30°，所以超過 30°（Yes）。",
         "en": "(a) CD ≈ 36.7 cm. (b)(i) ∠CAD ≈ 35.5°. (b)(ii) Yes, because ∠AFE ≈ 30.4° > 30°."
+      },
+      "trap": {
+        "zh-HK": "(b)(ii) 只寫 Yes。要先算出約 30.4°，再寫 30.4°>30°。沒有這個不等式，判斷沒有完成。",
+        "en": "Part (b)(ii) says only Yes. Find about 30.4° and then write 30.4°>30°. Without that inequality the decision is unfinished."
       }
     },
     "methods": [

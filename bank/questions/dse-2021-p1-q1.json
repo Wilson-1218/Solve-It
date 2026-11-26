@@ -77,6 +77,10 @@
       "result": {
         "zh-HK": "β^{23} / α^9。",
         "en": "β^{23} / α^9."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「β^{23} / α^9。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “β^{23} / α^9.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

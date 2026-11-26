@@ -119,6 +119,10 @@
       "result": {
         "zh-HK": "(a) $95。(b) $212。",
         "en": "(a) $95. (b) $212."
+      },
+      "trap": {
+        "zh-HK": "(b) 體積比是 8:1，就把表面積比也當成 8:1。線比是 2:1，面積比是 4:1，費用是 $212，不是按 8 倍面積去算。",
+        "en": "In (b) the surface-area ratio is taken as 8:1 because the volume ratio is 8:1. The linear ratio is 2:1, so the area ratio is 4:1 and the cost is $212."
       }
     },
     "methods": [

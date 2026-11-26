@@ -10,6 +10,8 @@ import { useSequence } from "@/components/sequence-provider";
 import { compulsoryTopics, getLesson, getQuestion, getQuestionsForTopic, getTopic, juniorTopics, strandById } from "@/lib/catalogue";
 import { questionLead } from "@/lib/catalogue/preview";
 import { BankBlock } from "@/components/bank-block";
+import { BankQuestionCard } from "@/components/bank-question";
+import { practiceTwinsFor } from "@/lib/catalogue/practice-twins";
 import type { BankQuestion } from "@/lib/bank/types";
 import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
@@ -28,6 +30,13 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
   const lesson = getLesson(topic.id);
   const example = lesson?.workedExampleId ? getQuestion(lesson.workedExampleId) : undefined;
   const practice = getQuestionsForTopic(topic.id).filter((question) => question.role === "practice");
+  const twins = practiceTwinsFor(topic.id);
+  const visibleTwins = twins.filter((question) => {
+    if (paper === "A") return question.section === "A";
+    if (paper === "B") return question.section === "B";
+    if (paper === "P2") return false;
+    return true;
+  });
   const filtered = practice.filter((question) => {
     const place = question.paperPlacement;
     if (paper === "A") return place === "paper1-a1" || place === "paper1-a2";
@@ -105,7 +114,7 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
 
       <section id="practice" className="mt-14 scroll-mt-24" data-testid="practice-section">
         <h2 className="font-heading text-3xl font-medium">{copy.practice[locale]}</h2>
-        {practice.length === 0 ? (
+        {practice.length === 0 && twins.length === 0 ? (
           <EmptyState title={copy.practiceEmptyTitle[locale]} body={copy.practiceEmptyBody[locale]} />
         ) : (
           <div className="mt-5 space-y-8">
@@ -134,9 +143,16 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
                 ))}
               </div>
             </div>
-            {filtered.length === 0 ? (
+            {visibleTwins.length ? (
+              <div className="space-y-6">
+                {visibleTwins.map((question) => (
+                  <BankQuestionCard key={question.id} question={question} />
+                ))}
+              </div>
+            ) : null}
+            {filtered.length === 0 && visibleTwins.length === 0 ? (
               <p className="leading-7 text-muted-foreground">{copy.filterEmpty[locale]}</p>
-            ) : (
+            ) : filtered.length === 0 ? null : (
               <ul className="grid gap-3">
                 {filtered.map((question, index) => (
                   <li key={question.id}>

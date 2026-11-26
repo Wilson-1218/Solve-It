@@ -99,6 +99,10 @@
       "result": {
         "zh-HK": "(a) k = 28。(b) 全距 5，四分位數間距 2，標準差約 1.43。",
         "en": "(a) k = 28. (b) Range 5, inter-quartile range 2, standard deviation about 1.43."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) k = 28。(b) 全距 5，四分位數間距 2，標準差約 1.43。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) k = 28. (b) Range 5, inter-quartile range 2, standard deviation about 1.43.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     }
   }

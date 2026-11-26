@@ -163,6 +163,10 @@
       "result": {
         "zh-HK": "(a) a = 11.3，b = 15.3。(b) 同意：新的最長時間 15.2 s 低於原來的 Q3 15.3 s，所以至少 25% 的學生有進步。",
         "en": "(a) a = 11.3 and b = 15.3. (b) Agree: the new maximum 15.2 s is below the old Q3 15.3 s, so at least 25% improved."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) a = 11.3，b = 15.3。(b) 同意：新的最長時間 15.2 s 低於原來的 Q3 15.3 s，所以至少 25% 的學生有進步。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) a = 11.3 and b = 15.3. (b) Agree: the new maximum 15.2 s is below the old Q3 15.3 s, so at least 25% improved.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

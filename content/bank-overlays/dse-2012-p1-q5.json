@@ -64,6 +64,10 @@
       "result": {
         "zh-HK": "全場有 54 名男警衛。",
         "en": "There are 54 male guards in the centre."
+      },
+      "trap": {
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「全場有 54 名男警衛。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “There are 54 male guards in the centre.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

@@ -126,6 +126,10 @@
       "result": {
         "zh-HK": "(a) 10 cm。(b) 不相似，因為 10:20 ≠ 24:21。(c) 同意，660π > 580π。",
         "en": "(a) 10 cm. (b) Not similar, because 10:20 ≠ 24:21. (c) Agree, since 660π > 580π."
+      },
+      "trap": {
+        "zh-HK": "不相似只寫「否」，沒有 10:20≠24:21；曲面比較只寫「同意」，沒有 660π>580π。兩個判斷都要留下比較式。",
+        "en": "“Not similar” is written without 10:20≠24:21, and the curved-surface claim says only “agree” without 660π>580π. Both decisions need the comparison."
       }
     },
     "methods": [

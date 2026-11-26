@@ -104,6 +104,10 @@
       "result": {
         "zh-HK": "(a) △ACE ∼ △DBE。(b)(i) 是，直角在 A。(b)(ii) 270 cm^2。",
         "en": "(a) △ACE ∼ △DBE. (b)(i) Yes, right-angled at A. (b)(ii) 270 cm^2."
+      },
+      "trap": {
+        "zh-HK": "是非題只寫「是」，沒有寫出直角在 A，或沒有寫相似的對應。結論要有比較或對應，不能只留一個字。",
+        "en": "A yes/no part says only “yes”, without the right angle at A or the matching vertices of the similar triangles. The conclusion needs the comparison or the correspondence, not a single word."
       }
     }
   }

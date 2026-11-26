@@ -62,9 +62,9 @@ export function QuickJump() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-foreground/20" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-50 bg-[#111827]/25" onClick={() => setOpen(false)}>
       <form
-        className="mx-auto mt-24 w-[min(32rem,92vw)] bg-background p-3 shadow-lg"
+        className="relative mx-auto mt-24 w-[min(32rem,92vw)] rounded-xl border border-[#cbd5e1] bg-white p-3 shadow-[0_10px_25px_rgba(0,0,0,0.12)]"
         onClick={(event) => event.stopPropagation()}
         onSubmit={(event) => {
           event.preventDefault();
@@ -80,9 +80,9 @@ export function QuickJump() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={locale === "zh-HK" ? "課題、題號或關鍵字" : "Topic, question or keyword"}
-          className="w-full border px-3 py-2"
+          className="w-full rounded-md border border-[#cbd5e1] bg-white px-3 py-2"
         />
-        <ul className="mt-2">
+        {results.length ? <ul className="search-results max-h-80 overflow-auto py-1">
           {results.map((item) => (
             <li key={item.href}>
               <button
@@ -98,7 +98,7 @@ export function QuickJump() {
               </button>
             </li>
           ))}
-        </ul>
+        </ul> : null}
       </form>
     </div>
   );

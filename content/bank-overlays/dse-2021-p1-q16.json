@@ -20,16 +20,19 @@
           "unitPx": 22,
           "xmin": -3.2,
           "xmax": 12.2,
-          "ymin": -1.2,
+          "ymin": -0.8,
           "ymax": 8.2,
+          "xTicks": [-2, 2, 11],
+          "yTicks": [3, 6],
           "axisLabelX": "x",
           "axisLabelY": "y",
           "feasibleRegion": {
             "inequalities": [
-              "y <= 1.5x + 3",
-              "2x + 3y <= 22",
+              { "expr": "y <= 1.5x + 3", "label": "L₁" },
+              { "expr": "2x + 3y <= 22", "label": "L₂" },
               "y >= 0"
             ],
+            "drawBoundaries": true,
             "pattern": "hatch",
             "label": "R",
             "role": "solution"

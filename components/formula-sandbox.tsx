@@ -24,12 +24,27 @@ export function FormulaSandbox({ topicId }: { topicId: string }) {
   return null;
 }
 
-function Frame({ children, caption }: { children: ReactNode; caption: string }) {
+function Frame({ children, caption, viewBox = "0 0 320 240" }: { children: ReactNode; caption: string; viewBox?: string }) {
   return (
-    <div className="sketch mt-3 p-3">
-      <svg viewBox="0 0 320 240" className="h-auto w-full">{children}</svg>
+    <div className="sketch mt-3 overflow-visible p-3">
+      <svg viewBox={viewBox} className="block h-auto w-full overflow-visible">{children}</svg>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{caption}</p>
     </div>
+  );
+}
+
+function VertexTag({ x, y, text }: { x: number; y: number; text: string }) {
+  const width = 86;
+  let tx = x + 10;
+  let ty = y - 14;
+  if (tx + width > 348) tx = x - width - 8;
+  if (tx < 8) tx = 8;
+  if (ty < 18) ty = y + 18;
+  if (ty > 286) ty = 286;
+  return (
+    <text x={tx} y={ty} fill="#dc2626" fontSize="12" textAnchor="start">
+      {text}
+    </text>
   );
 }
 
@@ -38,9 +53,9 @@ function ParabolaBox() {
   const [h, setH] = useState(2);
   const [k, setK] = useState(-1);
   const [reflect, setReflect] = useState<"none" | "x" | "y">("none");
-  const ox = 160;
-  const oy = 130;
-  const unit = 28;
+  const ox = 180;
+  const oy = 150;
+  const unit = 26;
   const X = (x: number) => ox + x * unit;
   const Y = (y: number) => oy - y * unit;
   const sample = (fn: (x: number) => number) => {
@@ -71,13 +86,13 @@ function ParabolaBox() {
           </button>
         ))}
       </div>
-      <Frame caption={zh ? `頂點 (${vertex.x.toFixed(1)}, ${vertex.y.toFixed(1)})。虛線是 y = x²。` : `Vertex (${vertex.x.toFixed(1)}, ${vertex.y.toFixed(1)}). The dashed curve is y = x².`}>
-        <line x1={24} y1={oy} x2={300} y2={oy} stroke="#111827" />
-        <line x1={ox} y1={20} x2={ox} y2={220} stroke="#111827" />
+      <Frame viewBox="0 0 360 300" caption={zh ? `頂點 (${vertex.x.toFixed(1)}, ${vertex.y.toFixed(1)})。虛線是 y = x²。` : `Vertex (${vertex.x.toFixed(1)}, ${vertex.y.toFixed(1)}). The dashed curve is y = x².`}>
+        <line x1={28} y1={oy} x2={332} y2={oy} stroke="#111827" />
+        <line x1={ox} y1={24} x2={ox} y2={276} stroke="#111827" />
         <path d={sample((x) => x * x)} fill="none" stroke="#111827" strokeDasharray="4 3" />
         <path d={moved} fill="none" stroke="#dc2626" strokeWidth="2.4" />
         <circle cx={X(vertex.x)} cy={Y(vertex.y)} r="4" fill="#dc2626" />
-        <text x={X(vertex.x) + 8} y={Y(vertex.y) - 8} fill="#dc2626" fontSize="12">{`(${vertex.x.toFixed(1)}, ${vertex.y.toFixed(1)})`}</text>
+        <VertexTag x={X(vertex.x)} y={Y(vertex.y)} text={`(${vertex.x.toFixed(1)}, ${vertex.y.toFixed(1)})`} />
       </Frame>
     </div>
   );
@@ -173,15 +188,39 @@ function FeasibleBox() {
   return (
     <div>
       <Slider label="P = x + y" min={0} max={5} step={0.1} value={level} onChange={setLevel} />
-      <Frame caption={zh ? `平行線推到 P = ${level.toFixed(1)}。最大在 ${best.name}(${best.x}, ${best.y})，P = ${Math.max(...values)}。最小在 ${worst.name}，P = ${Math.min(...values)}。` : `The parallel line is at P = ${level.toFixed(1)}. Maximum at ${best.name}(${best.x}, ${best.y}), P = ${Math.max(...values)}. Minimum at ${worst.name}, P = ${Math.min(...values)}.`}>
-        <polygon points={vertices.map((vertex) => `${X(vertex.x)},${Y(vertex.y)}`).join(" ")} fill="#eff6ff" stroke="#111827" />
-        <line x1={X(0)} y1={Y(level)} x2={X(level)} y2={Y(0)} stroke="#dc2626" strokeWidth="2.2" />
-        {vertices.map((vertex) => (
-          <g key={vertex.name}>
-            <circle cx={X(vertex.x)} cy={Y(vertex.y)} r={near?.name === vertex.name ? 6 : 3.5} fill={vertex.name === best.name || vertex.name === worst.name ? "#dc2626" : "#111827"} />
-            <text x={X(vertex.x) + 6} y={Y(vertex.y) - 6} fontSize="12">{vertex.name}</text>
+      <Frame viewBox="0 0 320 250" caption={zh ? `平行線推到 P = ${level.toFixed(1)}。最大在 ${best.name}(${best.x}, ${best.y})，P = ${Math.max(...values)}。最小在 ${worst.name}，P = ${Math.min(...values)}。` : `The parallel line is at P = ${level.toFixed(1)}. Maximum at ${best.name}(${best.x}, ${best.y}), P = ${Math.max(...values)}. Minimum at ${worst.name}, P = ${Math.min(...values)}.`}>
+        <line x1={36} y1={oy} x2={280} y2={oy} stroke="#111827" />
+        <line x1={ox} y1={28} x2={ox} y2={oy} stroke="#111827" />
+        {[1, 2, 3, 4].map((tick) => (
+          <g key={`x${tick}`}>
+            <line x1={X(tick)} y1={oy - 3} x2={X(tick)} y2={oy + 3} stroke="#111827" />
+            <text x={X(tick)} y={oy + 16} fontSize="11" textAnchor="middle">{tick}</text>
           </g>
         ))}
+        {[1, 2, 3].map((tick) => (
+          <g key={`y${tick}`}>
+            <line x1={ox - 3} y1={Y(tick)} x2={ox + 3} y2={Y(tick)} stroke="#111827" />
+            <text x={ox - 8} y={Y(tick)} fontSize="11" textAnchor="end" dominantBaseline="middle">{tick}</text>
+          </g>
+        ))}
+        <polygon points={vertices.map((vertex) => `${X(vertex.x)},${Y(vertex.y)}`).join(" ")} fill="#eff6ff" stroke="#111827" />
+        <line x1={X(0)} y1={Y(level)} x2={X(level)} y2={Y(0)} stroke="#dc2626" strokeWidth="2.2" />
+        {vertices.map((vertex) => {
+          const above = vertex.name === "A" || vertex.name === "O";
+          return (
+            <g key={vertex.name}>
+              <circle cx={X(vertex.x)} cy={Y(vertex.y)} r={near?.name === vertex.name ? 6 : 3.5} fill={vertex.name === best.name || vertex.name === worst.name ? "#dc2626" : "#111827"} />
+              <text
+                x={X(vertex.x) + (vertex.name === "A" ? 14 : vertex.name === "O" ? -8 : 6)}
+                y={Y(vertex.y) + (above ? -16 : -6)}
+                fontSize="12"
+                textAnchor={vertex.name === "O" ? "end" : "start"}
+              >
+                {vertex.name}
+              </text>
+            </g>
+          );
+        })}
       </Frame>
     </div>
   );

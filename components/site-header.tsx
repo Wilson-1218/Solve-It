@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { InkRule } from "@/components/ink-rule";
 import { QuickJump } from "@/components/quick-jump";
 import { useLocale } from "@/components/locale-provider";
+import { getTopic } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 
@@ -11,9 +13,9 @@ export function SiteHeader() {
   const { locale, setLocale } = useLocale();
 
   return (
-    <header className="sticky top-0 z-30 bg-background/95">
+    <header className="sticky top-0 z-30 border-b border-transparent bg-white">
       <div className="flex items-center gap-3 px-4 py-3">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
+        <Link href="/" className="flex min-w-0 items-center gap-3 lg:hidden">
           <Mark />
           <span className="min-w-0">
             <span className="font-heading block text-[1.35rem] leading-none font-medium tracking-tight">
@@ -24,6 +26,7 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
+        <HeaderTrail />
         <nav className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <QuickJump />
           <Link
@@ -57,6 +60,20 @@ export function SiteHeader() {
       <InkRule />
     </header>
   );
+}
+
+function HeaderTrail() {
+  const pathname = usePathname();
+  const { locale } = useLocale();
+  const topicId = pathname.match(/^\/topics\/([^/]+)/)?.[1];
+  const topic = topicId ? getTopic(topicId) : undefined;
+  const paper = pathname.match(/^\/papers\/(\d+)\/(p[12])/);
+  let label = messages.nav.home[locale];
+  if (topic) label = `${String(topic.officialUnitNumber).padStart(2, "0")} ${topic.name[locale]}`;
+  else if (pathname.startsWith("/methods")) label = messages.nav.methods[locale];
+  else if (pathname.startsWith("/topics")) label = messages.nav.topics[locale];
+  else if (paper) label = `${paper[1]} ${paper[2].toUpperCase()}`;
+  return <p className="hidden min-w-0 truncate text-sm font-medium lg:block">{label}</p>;
 }
 
 function Mark() {

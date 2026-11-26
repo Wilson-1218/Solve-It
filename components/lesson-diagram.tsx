@@ -17,7 +17,7 @@ export function LessonDiagram({
   const [showWork, setShowWork] = useState(false);
   const svg = (showWork ? locateSvg : questionSvg).replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "");
   return (
-    <figure className="sketch mt-3 p-3">
+    <figure className="figure-stage question-figure sketch mt-3 p-3">
       <div className="mb-2 flex flex-wrap gap-2">
         <button type="button" className={cn("border px-2 py-1 text-sm", !showWork && "bg-[#111827] text-white")} onClick={() => setShowWork(false)}>
           {copy.originalFigure[locale]}

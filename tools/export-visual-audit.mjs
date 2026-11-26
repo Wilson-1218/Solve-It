@@ -263,7 +263,7 @@ async function run() {
       const closeDrawer = narrow.getByRole("button", { name: "收起分類" }).first();
       await closeDrawer.waitFor();
       await captureRange(narrow, "5. cp-14 390 drawer", 0, 844, 1);
-      await closeDrawer.click();
+      await narrow.locator(".absolute.inset-y-0").getByRole("button", { name: "收起分類" }).click();
       const card = narrow.locator("#dse-2021-p1-q18");
       await card.waitFor();
       await revealConstructions(card);
@@ -289,7 +289,7 @@ async function run() {
     try {
       await openPage(searchPage, base, "/methods?tag=three-perpendiculars");
       await searchPage.getByRole("heading", { name: "三垂線定理" }).waitFor();
-      await captureRange(searchPage, "6. Method index expanded", 0, 1800, 2);
+      await captureRange(searchPage, "6. Method index expanded", 0, 2700, 3);
       await searchPage.evaluate(() => window.scrollTo(0, 0));
       await searchPage.getByRole("button", { name: /搜尋/ }).click();
       await searchPage.locator("form input").fill("三垂線");

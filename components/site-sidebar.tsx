@@ -33,7 +33,11 @@ export function SiteSidebar() {
   }, [currentTopicId, sequenceId]);
 
   const panel = (
-    <nav aria-label={copy.label[locale]} className="flex flex-col gap-5 px-3 py-4 text-sm">
+    <nav aria-label={copy.label[locale]} className="flex flex-col gap-5 bg-white px-3 py-4 text-sm">
+      <Link href="/" className="px-2">
+        <span className="font-heading block text-xl leading-none font-medium">{messages.brand.name}</span>
+        <span className="mt-1 block text-xs text-muted-foreground">{messages.brand.subtitle[locale]}</span>
+      </Link>
       <div>
         <p className="px-2 text-xs font-semibold tracking-wide text-muted-foreground">{copy.sequences[locale]}</p>
         <div className="mt-1 flex flex-col">
@@ -140,13 +144,13 @@ export function SiteSidebar() {
           {copy.open[locale]}
         </button>
       </div>
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[260px] shrink-0 overflow-y-auto border-r border-border bg-background lg:block">
+      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[260px] shrink-0 overflow-y-auto border-r border-border bg-white lg:block">
         {panel}
       </aside>
       {open ? (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <button type="button" className="absolute inset-0 bg-foreground/20" aria-label={copy.close[locale]} onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-[min(20rem,88vw)] overflow-y-auto border-r border-border bg-background shadow-lg">
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button type="button" className="absolute inset-0 bg-[#111827]/70" aria-label={copy.close[locale]} onClick={() => setOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-full overflow-y-auto border-r border-[#e5e7eb] bg-white shadow-xl sm:w-[min(20rem,88vw)]">
             <div className="flex justify-end px-3 pt-3">
               <button type="button" className="text-sm text-muted-foreground" onClick={() => setOpen(false)}>
                 {copy.close[locale]}

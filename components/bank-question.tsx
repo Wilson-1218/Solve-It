@@ -25,6 +25,14 @@ function geometryTokens(text: string) {
   return tokens;
 }
 
+function partHasFigure(parts: BankPart[]): boolean {
+  return parts.some((part) => Boolean(part.figure) || partHasFigure(part.parts || []));
+}
+
+function hasPrintedFigure(question: BankQuestion) {
+  return Boolean(question.figure) || partHasFigure(question.parts || []);
+}
+
 function Parts({ parts, depth, marksLabel }: { parts: BankPart[]; depth: number; marksLabel: string }) {
   return (
     <ol className="m-0 list-none space-y-3 p-0" style={{ listStyle: "none", paddingLeft: 0 }}>
@@ -123,8 +131,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   }
 
   const figure = svg ? (
-    <figure className="min-[900px]:sticky min-[900px]:top-5 max-[899px]:sticky max-[899px]:top-16 max-[899px]:z-10 max-[899px]:bg-background">
-      {!question.figure && showWork ? <p className="mb-2 text-sm text-muted-foreground">{copy.noPrinted[locale]}</p> : null}
+    <figure className="figure-stage split-left question-figure min-w-0 max-[899px]:sticky max-[899px]:top-16 max-[899px]:z-10 max-[899px]:bg-white min-[900px]:sticky min-[900px]:top-5">
+      {!hasPrintedFigure(question) && showWork ? <p className="mb-2 text-sm text-muted-foreground">{copy.noPrinted[locale]}</p> : null}
       <div className="mb-2 flex flex-wrap gap-2">
         <button type="button" className={cn("border px-2 py-1 text-sm", !showWork && "bg-[#111827] text-white")} onClick={() => setShowWork(false)}>
           ⚫ {copy.originalFigure[locale]}
@@ -133,7 +141,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
           🔴 {copy.construction[locale]}
         </button>
       </div>
-      <div ref={figureRef} onClick={onFigureClick} dangerouslySetInnerHTML={{ __html: svg }} />
+      <div ref={figureRef} className="question-figure min-w-0" onClick={onFigureClick} dangerouslySetInnerHTML={{ __html: svg }} />
     </figure>
   ) : null;
 
@@ -285,9 +293,9 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
             </ul>
           ) : null}
       </div>
-      <div className={cn("mt-4", svg && "min-[900px]:grid min-[900px]:grid-cols-[42%_58%] min-[900px]:items-start min-[900px]:gap-4")}>
+      <div className={cn("mt-4", svg && "min-[900px]:grid min-[900px]:items-start min-[900px]:gap-6 min-[900px]:[grid-template-columns:minmax(260px,44%)_minmax(0,1fr)]")}>
         {figure}
-        <div className="mt-4 min-[900px]:mt-0">{acts}</div>
+        <div className="mt-4 min-w-0 min-[900px]:mt-0">{acts}</div>
       </div>
     </article>
   );

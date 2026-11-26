@@ -63,7 +63,7 @@ export function QuestionWalkthrough({
               .join("、")}
       </p>
       {question.figure?.kind === "triangle" ? (
-        <figure className="sketch p-3 sm:p-4">
+        <figure className="figure-stage question-figure sketch min-w-0 p-3 sm:p-4">
           {hasConstruction ? (
             <div className="mb-2 flex flex-wrap gap-2">
               <button type="button" className={`border px-2 py-1 text-sm ${showWork ? "" : "bg-[#111827] text-white"}`} onClick={() => setShowWork(false)}>
@@ -81,7 +81,7 @@ export function QuestionWalkthrough({
           </figcaption>
         </figure>
       ) : question.figure ? (
-        <figure className="sketch p-3 sm:p-4">
+        <figure className="figure-stage question-figure sketch min-w-0 p-3 sm:p-4">
           <QuestionSketch figure={question.figure} locale={locale} />
           <figcaption className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
             <p>{question.figure.caption[locale]}</p>

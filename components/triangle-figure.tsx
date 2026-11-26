@@ -120,7 +120,7 @@ export function TriangleSketch({ figure, showWork = false }: { figure: TriangleF
   return (
     <svg
       viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`}
-      className="mx-auto h-auto w-full max-w-xl"
+      className="question-figure mx-auto block h-auto w-full max-w-full"
       role="img"
     >
       <g filter="url(#pencil)" stroke="#2a2c28" fill="none" strokeLinecap="round" strokeLinejoin="round">

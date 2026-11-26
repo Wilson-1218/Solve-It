@@ -12,8 +12,9 @@ const repoPdf = path.join(root, "docs", "solve-it-visual-audit.pdf");
 const storePdf = process.env.AUDIT_PDF || "/cursor/stores/self/docs/solve-it-visual-audit-full.pdf";
 const storeHtml = process.env.AUDIT_HTML || "/cursor/stores/self/docs/solve-it-rendered-bundle.html";
 const chromePath = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
-const JPEG_QUALITY = 80;
-const DEVICE_SCALE = Number(process.env.AUDIT_DPR || "1.35");
+const JPEG_QUALITY = Number(process.env.AUDIT_JPEG_QUALITY || "45");
+const DEVICE_SCALE = Number(process.env.AUDIT_DPR || "1");
+const EMBED_MAX_WIDTH = Number(process.env.AUDIT_EMBED_WIDTH || "900");
 
 const failures = [];
 let pageCount = 0;
@@ -106,30 +107,40 @@ function slimCss(css) {
     .trim();
 }
 
-function baselineJpeg(bytes) {
-  if (bytes[0] === 0xff && bytes[1] === 0xd8) return bytes;
+function packJpeg(bytes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "audit-shot-"));
   const src = path.join(dir, "shot.bin");
   const out = path.join(dir, "shot.jpg");
   fs.writeFileSync(src, bytes);
   execFileSync("python3", [
     "-c",
-    "from PIL import Image\nimport sys\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=80, optimize=True)\n",
+    `from PIL import Image
+import sys
+image = Image.open(sys.argv[1]).convert("RGB")
+limit = int(sys.argv[3])
+if image.width > limit:
+    height = max(1, round(image.height * limit / image.width))
+    image = image.resize((limit, height), Image.Resampling.LANCZOS)
+image.save(sys.argv[2], "JPEG", quality=int(sys.argv[4]), optimize=True)
+`,
     src,
     out,
+    String(EMBED_MAX_WIDTH),
+    String(JPEG_QUALITY),
   ]);
-  return fs.readFileSync(out);
+  const packed = fs.readFileSync(out);
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (packed[0] !== 0xff || packed[1] !== 0xd8) {
+    throw new Error(`packed jpeg missing SOI (${packed.length} bytes)`);
+  }
+  return packed;
 }
 
 async function addShot(label, bytes) {
-  let image;
-  try {
-    image = await pdf.embedJpg(bytes);
-  } catch {
-    image = await pdf.embedJpg(baselineJpeg(bytes));
-  }
-  const width = image.width / DEVICE_SCALE;
-  const height = image.height / DEVICE_SCALE;
+  const packed = packJpeg(bytes);
+  const image = await pdf.embedJpg(Uint8Array.from(packed));
+  const width = image.width;
+  const height = image.height;
   const caption = 32;
   const sheet = pdf.addPage([width, height + caption]);
   sheet.drawRectangle({ x: 0, y: height, width, height: caption, color: rgb(0.07, 0.09, 0.15) });
@@ -162,8 +173,7 @@ async function captureRange(page, label, startY, endY, maxSlices = 4) {
     let shotError;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const bytes = await page.screenshot({
-        type: attempt === 0 ? "jpeg" : "png",
-        quality: attempt === 0 ? JPEG_QUALITY : undefined,
+        type: "png",
         animations: "disabled",
         clip,
       });
@@ -257,7 +267,7 @@ async function writeRenderedBundle(browser, base) {
   await context.close();
   const style = slimCss(css).replace(/url\((?:"|')?http:\/\/127\.0\.0\.1:[^)"']*#ink-wobble(?:"|')?\)/g, "url(#ink-wobble)");
   if (/data:font\/woff2;base64,/.test(style)) throw new Error("rendered bundle still contains an embedded woff2");
-  const documentHtml = `<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><title>解題坊 rendered bundle</title><style>${style}</style></head><body>${sections.join("\n")}</body></html>`;
+  const documentHtml = `<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><title>解題坊 rendered bundle</title></head><body>${sections.join("\n")}</body><style>${style}</style></html>`;
   fs.mkdirSync(path.dirname(storeHtml), { recursive: true });
   fs.writeFileSync(storeHtml, documentHtml);
   log(`html chars ${documentHtml.length}`);
@@ -457,9 +467,17 @@ async function run() {
     const bytes = await pdf.save();
     fs.writeFileSync(repoPdf, bytes);
     fs.writeFileSync(storePdf, bytes);
+    const encodedLength = Buffer.from(bytes).toString("base64").length;
     log(`pdf pages ${pageCount}`);
     log(`pdf bytes ${bytes.length}`);
-    log(`jpeg quality ${JPEG_QUALITY}, dpr ${DEVICE_SCALE}`);
+    log(`pdf base64 ${encodedLength}`);
+    log(`jpeg quality ${JPEG_QUALITY}, dpr ${DEVICE_SCALE}, embed width ${EMBED_MAX_WIDTH}`);
+    if (bytes.length > 720 * 1024 || encodedLength > 980000) {
+      throw new Error(`pdf exceeds the Drive cap: ${bytes.length} bytes, base64 ${encodedLength}`);
+    }
+    if (failures.length || pageCount !== 29) {
+      throw new Error(`audit incomplete: ${pageCount} pages; ${failures.join(" | ") || "unexpected page count"}`);
+    }
     log(`wrote ${storePdf}`);
     log(`wrote ${repoPdf}`);
     if (failures.length) {

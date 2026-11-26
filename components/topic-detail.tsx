@@ -7,47 +7,50 @@ import { Button } from "@/components/ui/button";
 import { LessonSummary } from "@/components/lesson-summary";
 import { useLocale } from "@/components/locale-provider";
 import { useSequence } from "@/components/sequence-provider";
-import { getLesson, getQuestion, getQuestionsForTopic, getTopic, strandById } from "@/lib/catalogue";
+import { compulsoryTopics, getLesson, getQuestion, getQuestionsForTopic, getTopic, juniorTopics, strandById } from "@/lib/catalogue";
 import { questionLead } from "@/lib/catalogue/preview";
-import type { PaperPlacement } from "@/lib/catalogue/types";
 import { BankBlock } from "@/components/bank-block";
 import type { BankQuestion } from "@/lib/bank/types";
 import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
-const filters: Array<PaperPlacement | "all"> = ["all", "paper1-a1", "paper1-a2", "paper1-b", "paper2"];
+const practiceChips = ["all", "A", "B", "P1", "P2"] as const;
 
 export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; bankQuestions?: BankQuestion[] }) {
   const topic = getTopic(topicId);
   const { locale } = useLocale();
   const { sequence } = useSequence();
-  const [paper, setPaper] = useState<PaperPlacement | "all">("all");
+  const [paper, setPaper] = useState<(typeof practiceChips)[number]>("all");
   if (!topic) return null;
 
   const copy = messages.topic;
   const lesson = getLesson(topic.id);
   const example = lesson?.workedExampleId ? getQuestion(lesson.workedExampleId) : undefined;
   const practice = getQuestionsForTopic(topic.id).filter((question) => question.role === "practice");
-  const filtered = paper === "all" ? practice : practice.filter((question) => question.paperPlacement === paper);
+  const filtered = practice.filter((question) => {
+    const place = question.paperPlacement;
+    if (paper === "A") return place === "paper1-a1" || place === "paper1-a2";
+    if (paper === "B") return place === "paper1-b";
+    if (paper === "P1") return place.startsWith("paper1");
+    if (paper === "P2") return place === "paper2";
+    return true;
+  });
+  const catalogue = [...compulsoryTopics, ...juniorTopics];
+  const catalogueIndex = catalogue.findIndex((item) => item.id === topic.id);
+  const previous = catalogueIndex > 0 ? catalogue[catalogueIndex - 1] : undefined;
+  const next = catalogueIndex >= 0 ? catalogue[catalogueIndex + 1] : undefined;
   const index = sequence.entries.findIndex((entry) => entry.topicId === topic.id);
-  const previous = index > 0 ? getTopic(sequence.entries[index - 1].topicId) : undefined;
-  const next = index >= 0 ? getTopic(sequence.entries[index + 1]?.topicId ?? "") : undefined;
   const otherName = locale === "zh-HK" ? topic.name.en : topic.name["zh-HK"];
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
       <p className="text-sm text-muted-foreground">
-        <Link href="/topics" className="underline decoration-border underline-offset-4">
-          {messages.nav.topics[locale]}
-        </Link>
-      </p>
-      <p className="mt-4 text-sm text-muted-foreground">
-        {copy.idLabel[locale]} {topic.id}
-        {" · "}
-        {messages.topics.unit[locale]} {topic.officialUnitNumber}
-        {" · "}
+        {topic.stage === "junior" ? messages.topics.juniorMark[locale] : messages.sidebar.compulsory[locale]}
+        {" ▸ "}
         {strandById(topic.strandId).name[locale]}
+        {" ▸ "}
+        {String(topic.officialUnitNumber).padStart(2, "0")} {topic.name[locale]}
       </p>
       <h1 className="font-heading mt-2 text-4xl leading-tight font-medium tracking-tight">
         {topic.name[locale]}
@@ -111,14 +114,22 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
                 {copy.filterLabel[locale]}
               </p>
               <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="paper-filter">
-                {filters.map((filter) => (
+                {practiceChips.map((filter) => (
                   <Button
                     key={filter}
                     size="sm"
                     variant={paper === filter ? "default" : "outline"}
                     onClick={() => setPaper(filter)}
                   >
-                    {filterLabel(filter, locale)}
+                    {filter === "all"
+                      ? messages.bank.all[locale]
+                      : filter === "A"
+                        ? "Section A（基礎保底）"
+                        : filter === "B"
+                          ? "Section B（進階衝星）"
+                          : filter === "P1"
+                            ? "卷一 P1"
+                            : "卷二 P2"}
                   </Button>
                 ))}
               </div>
@@ -168,12 +179,12 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
         <div className="flex flex-col gap-2 sm:flex-row">
           {previous ? (
             <Link href={`/topics/${previous.id}`} className={cn(buttonVariants({ variant: "outline" }))}>
-              {copy.prev[locale]} · {previous.name[locale]}
+              ← {copy.prev[locale]}
             </Link>
           ) : null}
           {next ? (
             <Link href={`/topics/${next.id}`} className={cn(buttonVariants({ variant: "outline" }))}>
-              {copy.next[locale]} · {next.name[locale]}
+              {copy.next[locale]} →
             </Link>
           ) : null}
         </div>
@@ -189,12 +200,4 @@ function EmptyState({ title, body }: { title: string; body: string }) {
       <p className="mt-2 max-w-xl leading-7 text-muted-foreground">{body}</p>
     </div>
   );
-}
-
-function filterLabel(filter: PaperPlacement | "all", locale: "zh-HK" | "en") {
-  if (filter === "all") return messages.topic.filterAll[locale];
-  if (filter === "paper1-a1") return messages.question.p1a1[locale];
-  if (filter === "paper1-a2") return messages.question.p1a2[locale];
-  if (filter === "paper1-b") return messages.question.p1b[locale];
-  return messages.question.p2[locale];
 }

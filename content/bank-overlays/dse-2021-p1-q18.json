@@ -31,7 +31,7 @@
         { "tex": "AP=45\\cos 40^{\\circ}", "note": { "zh-HK": "直角三角形 ABP 的鄰邊，AB = 45 cm。", "en": "Adjacent side in right triangle ABP, AB = 45 cm." } },
         { "tex": "CD\\cos 20^{\\circ}=45\\cos 40^{\\circ}", "note": { "zh-HK": "∠ADC = 70°，高與 CD 的夾角是 20°，兩高相等。", "en": "∠ADC = 70°, so the height meets CD at 20°, and the heights are equal." } },
         { "tex": "CD=\\dfrac{45\\cos 40^{\\circ}}{\\cos 20^{\\circ}}\\approx 36.7\\ \\text{cm}", "note": { "zh-HK": "(a) 的長度。", "en": "The length in (a)." } },
-        { "tex": "\\angle AFE", "note": { "zh-HK": "(b)(ii) 比較這個平面角與 30°：先由 (a) 和 BC = 40 cm 求出 AF、EF，再用 tan 或餘弦。題目要的是是否超過，不是只猜。", "en": "(b)(ii) Compare this plane angle with 30°: from (a) and BC = 40 cm find AF and EF, then use tangent or cosine. The question asks whether it exceeds 30°, not for a guess." } }
+        { "tex": "\\angle AFE", "mark": "1M", "chip": { "zh-HK": "三垂線定理", "en": "Theorem of three perpendiculars" }, "note": { "zh-HK": "(b)(ii) 比較這個平面角與 30°：先由 (a) 和 BC = 40 cm 求出 AF、EF，再用 tan 或餘弦。題目要的是是否超過，不是只猜。", "en": "(b)(ii) Compare this plane angle with 30°: from (a) and BC = 40 cm find AF and EF, then use tangent or cosine. The question asks whether it exceeds 30°, not for a guess." } }
       ],
       "result": {
         "zh-HK": "(a) CD ≈ 36.7 cm。(b) 平面角是 ∠AFE；作圖先得到 EF ⊥ CD。",

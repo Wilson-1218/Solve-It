@@ -5,20 +5,27 @@ import { BankQuestionCard } from "@/components/bank-question";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankQuestion } from "@/lib/bank/types";
+import { cn } from "@/lib/utils";
 
-const sections = ["all", "A(1)", "A(2)", "A", "B"] as const;
+const chips = [
+  { id: "all", zh: "全部", en: "All" },
+  { id: "A", zh: "Section A（基礎保底）", en: "Section A" },
+  { id: "B", zh: "Section B（進階衝星）", en: "Section B" },
+  { id: "P1", zh: "卷一 P1", en: "Paper 1" },
+  { id: "P2", zh: "卷二 P2", en: "Paper 2" },
+] as const;
 
 export function BankBlock({ questions }: { questions: BankQuestion[] }) {
   const { locale } = useLocale();
   const copy = messages.bank;
   const years = useMemo(() => [...new Set(questions.map((question) => question.year))].sort(), [questions]);
-  const [paper, setPaper] = useState("all");
+  const [chip, setChip] = useState<(typeof chips)[number]["id"]>("all");
   const [year, setYear] = useState("all");
-  const [section, setSection] = useState("all");
   const filtered = questions.filter((question) => {
-    if (paper !== "all" && question.paper !== paper) return false;
     if (year !== "all" && String(question.year) !== year) return false;
-    if (section !== "all" && question.section !== section) return false;
+    if (chip === "P1" || chip === "P2") return question.paper === chip;
+    if (chip === "A") return question.section === "A" || question.section.startsWith("A(");
+    if (chip === "B") return question.section === "B";
     return true;
   });
   if (!questions.length) return null;
@@ -26,15 +33,17 @@ export function BankBlock({ questions }: { questions: BankQuestion[] }) {
   return (
     <section id="bank" className="mt-14 scroll-mt-24">
       <h2 className="font-heading text-3xl font-medium">{copy.title[locale]}</h2>
-      <div className="mt-4 flex flex-wrap gap-3 text-sm">
-        <label>
-          {copy.paper[locale]}
-          <select className="ml-2 border bg-transparent px-2 py-1" value={paper} onChange={(event) => setPaper(event.target.value)}>
-            <option value="all">{copy.all[locale]}</option>
-            <option value="P1">P1</option>
-            <option value="P2">P2</option>
-          </select>
-        </label>
+      <div className="mt-4 flex flex-wrap gap-2 text-sm">
+        {chips.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={cn("border px-2 py-1", chip === item.id && "bg-[#111827] text-white")}
+            onClick={() => setChip(item.id)}
+          >
+            {locale === "zh-HK" ? item.zh : item.en}
+          </button>
+        ))}
         <label>
           {copy.year[locale]}
           <select className="ml-2 border bg-transparent px-2 py-1" value={year} onChange={(event) => setYear(event.target.value)}>
@@ -42,16 +51,6 @@ export function BankBlock({ questions }: { questions: BankQuestion[] }) {
             {Array.from({ length: 2026 - 2012 + 1 }, (_, index) => 2012 + index).map((value) => (
               <option key={value} value={value} disabled={!years.includes(value)}>
                 {value}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {copy.section[locale]}
-          <select className="ml-2 border bg-transparent px-2 py-1" value={section} onChange={(event) => setSection(event.target.value)}>
-            {sections.map((value) => (
-              <option key={value} value={value}>
-                {value === "all" ? copy.all[locale] : value}
               </option>
             ))}
           </select>

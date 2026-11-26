@@ -51,10 +51,10 @@
         "en": "8x−5y is linear, so on a closed polygon its least value occurs at a vertex."
       },
       "steps": [
-        { "tex": "L_1:\\ y=\\dfrac{3}{2}x+3", "note": { "zh-HK": "經過 (0, 3) 和 (2, 6)。", "en": "Through (0, 3) and (2, 6)." } },
+        { "tex": "L_1:\\ y=\\dfrac{3}{2}x+3", "mark": "1M", "chip": { "zh-HK": "斜截式", "en": "Slope-intercept form" }, "note": { "zh-HK": "經過 (0, 3) 和 (2, 6)。", "en": "Through (0, 3) and (2, 6)." } },
         { "tex": "L_2:\\ 2x+3y=22", "note": { "zh-HK": "斜率 −2/3，經過 (2, 6)。", "en": "Slope −2/3, through (2, 6)." } },
         { "tex": "y=0\\Rightarrow x=-2\\ \\text{或}\\ x=11", "note": { "zh-HK": "兩直線與 x 軸的交點。", "en": "Where the lines meet the x-axis." } },
-        { "tex": "8(-2)-5(0)=-16", "note": { "zh-HK": "頂點 (−2, 0)。", "en": "Vertex (−2, 0)." } },
+        { "tex": "8(-2)-5(0)=-16", "mark": "1A", "chip": { "zh-HK": "頂點檢驗", "en": "Testing vertices" }, "note": { "zh-HK": "頂點 (−2, 0)。", "en": "Vertex (−2, 0)." } },
         { "tex": "8(2)-5(6)=-14", "note": { "zh-HK": "頂點 (2, 6)。", "en": "Vertex (2, 6)." } },
         { "tex": "8(11)-5(0)=88", "note": { "zh-HK": "頂點 (11, 0)。", "en": "Vertex (11, 0)." } }
       ],

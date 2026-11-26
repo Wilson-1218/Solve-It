@@ -132,16 +132,16 @@ export function SiteSidebar() {
 
   return (
     <>
-      <div className="sticky top-14 z-20 border-b border-border bg-background/95 px-4 py-2 md:hidden">
-        <button type="button" className="text-sm font-semibold underline decoration-primary/40 underline-offset-4" onClick={() => setOpen(true)}>
+      <div className="sticky top-14 z-20 border-b border-border bg-background/95 px-4 py-2 lg:hidden">
+        <button type="button" className="text-sm font-semibold" onClick={() => setOpen(true)}>
           {copy.open[locale]}
         </button>
       </div>
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-border bg-background md:block">
+      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[260px] shrink-0 overflow-y-auto border-r border-border bg-background lg:block">
         {panel}
       </aside>
       {open ? (
-        <div className="fixed inset-0 z-40 md:hidden">
+        <div className="fixed inset-0 z-40 lg:hidden">
           <button type="button" className="absolute inset-0 bg-foreground/20" aria-label={copy.close[locale]} onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-[min(20rem,88vw)] overflow-y-auto border-r border-border bg-background shadow-lg">
             <div className="flex justify-end px-3 pt-3">

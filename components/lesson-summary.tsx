@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { LessonDiagram } from "@/components/lesson-diagram";
 import { LessonSketch } from "@/components/lesson-sketch";
+import lessonFigures from "@/lib/catalogue/lesson-figures.json";
 import { MathTex } from "@/components/math-text";
 import { QuestionWalkthrough } from "@/components/question-walkthrough";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +18,7 @@ export function LessonSummary({ lesson, example }: { lesson: Lesson; example?: Q
   const { locale } = useLocale();
   const copy = messages.topic;
   const q = messages.question;
+  const diagram = (lessonFigures as Record<string, { questionSvg: string; locateSvg: string }>)[lesson.topicId];
 
   return (
     <div className="mt-5 space-y-8" data-testid="lesson-summary">
@@ -58,7 +61,14 @@ export function LessonSummary({ lesson, example }: { lesson: Lesson; example?: Q
       <section>
         <h3 className="text-xl font-semibold">{copy.illustration[locale]}</h3>
         <p className="mt-3 leading-8">{lesson.illustration.stem[locale]}</p>
-        {lesson.illustration.preset ? (
+        {diagram ? (
+          <>
+            <LessonDiagram questionSvg={diagram.questionSvg} locateSvg={diagram.locateSvg} />
+            {lesson.illustration.caption ? (
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{lesson.illustration.caption[locale]}</p>
+            ) : null}
+          </>
+        ) : lesson.illustration.preset ? (
           <figure className="sketch mt-3 p-3">
             <LessonSketch preset={lesson.illustration.preset} />
             {lesson.illustration.caption ? (

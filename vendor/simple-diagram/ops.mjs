@@ -502,6 +502,7 @@ function curveExtras(c) {
   if (c.color != null && String(c.color).trim() !== "") {
     extra.color = String(c.color).trim();
   }
+  if (c.role === "solution") extra.role = "solution";
   if (c.domain != null) {
     if (!Array.isArray(c.domain) || c.domain.length < 2) {
       throw new Error("curve domain must be [uMin, uMax]");

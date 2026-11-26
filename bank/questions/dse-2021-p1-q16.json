@@ -95,6 +95,11 @@
       "steps": [
         {
           "tex": "L_1:\\ y=\\dfrac{3}{2}x+3",
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "斜截式",
+            "en": "Slope-intercept form"
+          },
           "note": {
             "zh-HK": "經過 (0, 3) 和 (2, 6)。",
             "en": "Through (0, 3) and (2, 6)."
@@ -116,6 +121,11 @@
         },
         {
           "tex": "8(-2)-5(0)=-16",
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "頂點檢驗",
+            "en": "Testing vertices"
+          },
           "note": {
             "zh-HK": "頂點 (−2, 0)。",
             "en": "Vertex (−2, 0)."

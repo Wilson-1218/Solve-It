@@ -3,6 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 import { mergeQuestion } from "../tools/sync-question-bank.mjs";
 import { prerenderPair, viewBoxOf } from "../tools/bank-figures.mjs";
+import { matchJump } from "../lib/search.ts";
 
 const overlay = JSON.parse(fs.readFileSync("content/bank-overlays/dse-2021-p1-q16.json", "utf8"));
 
@@ -31,6 +32,13 @@ test("2021 P1 Q16 feasible region uses one viewBox and red construction", () => 
   assert.equal(viewBoxOf(pair.questionSvg), viewBoxOf(pair.locateSvg));
   assert.match(pair.locateSvg, /#dc2626/);
   assert.doesNotMatch(pair.questionSvg, /#dc2626/);
+});
+
+test("quick jump finds a paper question, a topic code, and a keyword", () => {
+  assert.equal(matchJump("2021 P1 Q18")?.href, "/papers/2021/p1#dse-2021-p1-q18");
+  assert.equal(matchJump("cp-08")?.href, "/topics/cp-08");
+  assert.equal(matchJump("三垂線")?.href, "/topics/cp-14#dse-2021-p1-q18");
+  assert.equal(matchJump("P2 Q34")?.href, "/papers/2021/p2#dse-2021-p2-q34");
 });
 
 test("2021 P1 Q18 and P2 Q34 share a viewBox and draw solution marks", () => {

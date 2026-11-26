@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { InkRule } from "@/components/ink-rule";
+import { QuickJump } from "@/components/quick-jump";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <QuickJump />
           <Link
             href="/topics"
             className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"

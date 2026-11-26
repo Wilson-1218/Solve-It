@@ -257,6 +257,11 @@
         },
         {
           "tex": "\\angle AFE",
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "三垂線定理",
+            "en": "Theorem of three perpendiculars"
+          },
           "note": {
             "zh-HK": "(b)(ii) 比較這個平面角與 30°：先由 (a) 和 BC = 40 cm 求出 AF、EF，再用 tan 或餘弦。題目要的是是否超過，不是只猜。",
             "en": "(b)(ii) Compare this plane angle with 30°: from (a) and BC = 40 cm find AF and EF, then use tangent or cosine. The question asks whether it exceeds 30°, not for a guess."

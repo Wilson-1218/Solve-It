@@ -39,7 +39,7 @@ export type BankQuestion = {
     calculate?: {
       chosen?: Bilingual | string;
       reason?: Bilingual | string;
-      steps?: Array<{ tex: string; note?: Bilingual | string }>;
+      steps?: Array<{ tex: string; note?: Bilingual | string; mark?: string; chip?: Bilingual | string }>;
       result?: Bilingual | string;
     } | null;
   } | null;

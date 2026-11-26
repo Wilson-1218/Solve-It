@@ -127,6 +127,10 @@
       "steps": [
         {
           "tex": "\\log_5 y=\\dfrac{1}{2}\\log_5 x+2",
+          "chip": {
+            "zh-HK": "對數斜截式",
+            "en": "Log slope-intercept form"
+          },
           "note": {
             "zh-HK": "由截距寫出直線。",
             "en": "The line from the intercepts."

@@ -1,0 +1,105 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useLocale } from "@/components/locale-provider";
+import { compulsoryTopics, juniorTopics } from "@/lib/catalogue";
+import { loadBankQuestions } from "@/lib/bank/load";
+import { matchJump } from "@/lib/search";
+
+export function QuickJump() {
+  const { locale } = useLocale();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const bank = useMemo(() => loadBankQuestions(), []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+      if ((event.key === "/" && !typing) || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")) {
+        event.preventDefault();
+        setOpen(true);
+      }
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const direct = matchJump(query);
+    const topics = [...compulsoryTopics, ...juniorTopics]
+      .filter((topic) => {
+        if (!q) return false;
+        return topic.id.includes(q) || topic.name["zh-HK"].toLowerCase().includes(q) || topic.name.en.toLowerCase().includes(q);
+      })
+      .slice(0, 6)
+      .map((topic) => ({ href: `/topics/${topic.id}`, label: `${topic.id} ${topic.name[locale]}` }));
+    const questions = bank
+      .filter((question) => {
+        if (!q) return false;
+        const label = `${question.year} ${question.paper} q${question.qNo} ${question.stem}`.toLowerCase();
+        return label.includes(q) || question.id.includes(q);
+      })
+      .slice(0, 6)
+      .map((question) => ({
+        href: `/papers/${question.year}/${question.paper.toLowerCase()}#${question.id}`,
+        label: `${question.year} ${question.paper} Q${question.qNo}`,
+      }));
+    const head = direct ? [direct] : [];
+    return [...head, ...topics, ...questions].filter((item, index, list) => list.findIndex((other) => other.href === item.href) === index).slice(0, 8);
+  }, [query, bank, locale]);
+
+  if (!open) {
+    return (
+      <button type="button" className="rounded-lg px-2 py-1 text-sm text-muted-foreground hover:bg-muted" onClick={() => setOpen(true)}>
+        {locale === "zh-HK" ? "搜尋 /" : "Search /"}
+      </button>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 bg-foreground/20" onClick={() => setOpen(false)}>
+      <form
+        className="mx-auto mt-24 w-[min(32rem,92vw)] bg-background p-3 shadow-lg"
+        onClick={(event) => event.stopPropagation()}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const target = results[0];
+          if (!target) return;
+          setOpen(false);
+          setQuery("");
+          router.push(target.href);
+        }}
+      >
+        <input
+          autoFocus
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={locale === "zh-HK" ? "課題、題號或關鍵字" : "Topic, question or keyword"}
+          className="w-full border px-3 py-2"
+        />
+        <ul className="mt-2">
+          {results.map((item) => (
+            <li key={item.href}>
+              <button
+                type="button"
+                className="block w-full px-2 py-1.5 text-left hover:bg-muted"
+                onClick={() => {
+                  setOpen(false);
+                  setQuery("");
+                  router.push(item.href);
+                }}
+              >
+                {item.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </form>
+    </div>
+  );
+}

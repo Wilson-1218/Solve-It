@@ -127,7 +127,7 @@ export const messages = {
   },
   sidebar: {
     label: L("分類", "Contents"),
-    open: L("打開分類", "Open contents"),
+    open: L("☰ 切換課題 / 試卷 ▾", "☰ Topics / papers ▾"),
     close: L("收起分類", "Close contents"),
     sequences: L("次序", "Orders"),
     thisOrder: L("此次序", "This order"),

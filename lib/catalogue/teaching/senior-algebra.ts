@@ -93,7 +93,7 @@ export const seniorAlgebraLessons = [
     ],
     illustration: {
       preset: "exponential",
-      caption: ["y = 2ˣ 的形狀：過 (0, 1)，底大於 1 時上升。不是按格子繪的準確圖像。", "The shape of y = 2ˣ: through (0, 1), rising when the base is greater than 1. Not a plotted graph."],
+      caption: ["y = 2ˣ 的坐標圖：過 (0, 1)。紅點標出 (0, 1) 和 2³ = 8 的 (3, 8)。", "The coordinate graph of y = 2ˣ through (0, 1). Red points mark (0, 1) and (3, 8), where 2³ = 8."],
       stem: ["解 2ˣ = 8。", "Solve 2ˣ = 8."],
       locate: ["未知數在指數，底是 2。用對數定義：x 就是 log₂ 8。", "The unknown is in the index and the base is 2. By the definition of a logarithm, x is log₂ 8."],
       steps: [
@@ -292,7 +292,7 @@ export const seniorAlgebraLessons = [
     ],
     illustration: {
       preset: "parabola",
-      caption: ["開口向上的拋物線示意。它不是 y = (x − 2)² 的準確圖像；頂點的位置在計算裡求出。", "A sketch of an upward parabola. It is not a plot of y = (x − 2)². The vertex is found in the calculation."],
+      caption: ["黑線是 y = x²。紅線是向右平移後的 y = (x − 2)²，頂點 (2, 0)。", "The black curve is y = x². The red curve is y = (x − 2)², shifted right, with vertex (2, 0)."],
       stem: ["已知 y = x² 的頂點在原點。y = (x − 2)² 的頂點在哪裡？", "The vertex of y = x² is the origin. Where is the vertex of y = (x − 2)²?"],
       locate: ["這是 f(x) = x² 寫成 f(x − 2)。括號內是 x − 2，圖像向右移。", "This is f(x) = x² written as f(x − 2). Inside the brackets, x − 2 shifts the graph to the right."],
       steps: [

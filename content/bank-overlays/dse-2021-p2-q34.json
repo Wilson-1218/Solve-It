@@ -53,7 +53,7 @@
         "en": "The points (−4, 0) and (0, 2) give slope (2−0)/(0−(−4)) = 1/2, and the vertical intercept is 2."
       },
       "steps": [
-        { "tex": "\\log_5 y=\\dfrac{1}{2}\\log_5 x+2", "note": { "zh-HK": "由截距寫出直線。", "en": "The line from the intercepts." } },
+        { "tex": "\\log_5 y=\\dfrac{1}{2}\\log_5 x+2", "chip": { "zh-HK": "對數斜截式", "en": "Log slope-intercept form" }, "note": { "zh-HK": "由截距寫出直線。", "en": "The line from the intercepts." } },
         { "tex": "y=5^{\\frac{1}{2}\\log_5 x+2}=25\\sqrt{x}", "note": { "zh-HK": "5 的冪還原 y。", "en": "Restore y from the power of 5." } },
         { "tex": "\\dfrac{y^{2}}{x}=625", "note": { "zh-HK": "兩邊平方後除以 x。", "en": "Square both sides, then divide by x." } }
       ],

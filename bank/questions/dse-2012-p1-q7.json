@@ -1,0 +1,81 @@
+{
+  "id": "dse-2012-p1-q7",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 7,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "The box-and-whisker diagram below shows the distribution of the times taken by a large group of students of an athletic club to finish a 100 m race. The inter-quartile range and the range of the distribution are 3.2 s and 6.8 s respectively.",
+  "parts": [
+    {
+      "id": "q7a",
+      "label": "(a)",
+      "stem": "Find $a$ and $b$.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q7b",
+      "label": "(b)",
+      "stem": "The students join a training program. It is found that the longest time taken by the students to finish a 100 m race after the training is 2.9 s less than that before the training. The trainer claims that at least 25% of the students show improvement in the time taken to finish a 100 m race after the training. Do you agree? Explain your answer.",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": {
+    "id": "q7-box",
+    "ops": [
+      {
+        "op": "addBoxWhisker",
+        "y": 120,
+        "min": 90,
+        "q1": 122,
+        "median": 165,
+        "q3": 249,
+        "max": 360,
+        "axisLabel": "Time (s)",
+        "ticks": [
+          {
+            "pos": 90,
+            "label": "a"
+          },
+          {
+            "pos": 122,
+            "label": "12.1"
+          },
+          {
+            "pos": 165,
+            "label": "13.2"
+          },
+          {
+            "pos": 249,
+            "label": "b"
+          },
+          {
+            "pos": 360,
+            "label": "18.1"
+          }
+        ]
+      }
+    ],
+    "svgPath": "bank/figures/dse-2012-p1-q7.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-17",
+    "topicIds": [
+      "cp-17"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

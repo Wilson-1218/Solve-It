@@ -1,0 +1,79 @@
+{
+  "id": "dse-2012-p1-q19",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 19,
+  "type": "conventional",
+  "marks": 13,
+  "stem": "In a city, the air cargo terminal $X$ of an airport handles goods of weight $A(n)$ tonnes in the $n$th year since the start of its operation, where $n$ is a positive integer. It is given that $A(n)=ab^{2n}$, where $a$ and $b$ are positive constants. It is found that the weights of the goods handled by $X$ in the 1st year and the 2nd year since the start of its operation are $254\\,100$ tonnes and $307\\,461$ tonnes respectively.",
+  "parts": [
+    {
+      "id": "q19a",
+      "label": "(a)",
+      "stem": "",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q19ai",
+          "label": "(i)",
+          "stem": "Find $a$ and $b$. Hence find the weight of the goods handled by $X$ in the 4th year since the start of its operation.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q19aii",
+          "label": "(ii)",
+          "stem": "Express, in terms of $n$, the total weight of the goods handled by $X$ in the first $n$ years since the start of its operation.",
+          "marks": 6,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    },
+    {
+      "id": "q19b",
+      "label": "(b)",
+      "stem": "The air cargo terminal $Y$ starts to operate since $X$ has been operated for 4 years. Let $B(m)$ tonnes be the weight of the goods handled by $Y$ in the $m$th year since the start of its operation, where $m$ is a positive integer. It is given that $B(m)=2ab^{m}$.",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q19bi",
+          "label": "(i)",
+          "stem": "The manager of the airport claims that after $Y$ has been operated, the weight of the goods handled by $Y$ is less than that handled by $X$ in each year. Do you agree? Explain your answer.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q19bii",
+          "label": "(ii)",
+          "stem": "The supervisor of the airport thinks that when the total weight of the goods handled by $X$ and $Y$ since the start of the operation of $X$ exceeds $20\\,000\\,000$ tonnes, new facilities should be installed to maintain the efficiency of the air cargo terminals. According to the supervisor, in which year since the start of the operation of $X$ should the new facilities be installed?",
+          "marks": 7,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-07",
+    "topicIds": [
+      "cp-07",
+      "cp-03"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

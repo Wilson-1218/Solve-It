@@ -3,5 +3,7 @@
   "name": "Identities",
   "level": "junior",
   "strand": "Number and Algebra",
-  "questionIds": []
+  "questionIds": [
+    "dse-2021-p2-q6"
+  ]
 }

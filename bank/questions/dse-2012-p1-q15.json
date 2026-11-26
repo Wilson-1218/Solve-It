@@ -1,0 +1,44 @@
+{
+  "id": "dse-2012-p1-q15",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 15,
+  "type": "conventional",
+  "marks": 3,
+  "stem": "The standard deviation of the test scores obtained by a class of students in a Mathematics test is 10 marks. All the students fail in the test, so the test score of each student is adjusted such that each score is increased by 20% and then extra 5 marks are added.",
+  "parts": [
+    {
+      "id": "q15a",
+      "label": "(a)",
+      "stem": "Find the standard deviation of the test scores after the score adjustment.",
+      "marks": 1,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q15b",
+      "label": "(b)",
+      "stem": "Is there any change in the standard score of each student due to the score adjustment? Explain your answer.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-17",
+    "topicIds": [
+      "cp-17"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

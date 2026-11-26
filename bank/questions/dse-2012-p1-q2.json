@@ -1,0 +1,27 @@
+{
+  "id": "dse-2012-p1-q2",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 2,
+  "type": "conventional",
+  "marks": 3,
+  "stem": "Make $a$ the subject of the formula $\\dfrac{3a+b}{8}=b-1$.",
+  "parts": [],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-13",
+    "topicIds": [
+      "jr-13"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

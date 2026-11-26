@@ -1,0 +1,45 @@
+{
+  "id": "dse-2012-p1-q6",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 6,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "",
+  "parts": [
+    {
+      "id": "q6a",
+      "label": "(a)",
+      "stem": "Find the range of values of $x$ which satisfy both $\\dfrac{4x+6}{7}>2(x-3)$ and $2x-10\\leq 0$.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q6b",
+      "label": "(b)",
+      "stem": "How many positive integers satisfy both the inequalities in (a)?",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-08",
+    "topicIds": [
+      "cp-08",
+      "jr-14"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

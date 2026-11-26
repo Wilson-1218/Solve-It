@@ -3,5 +3,7 @@
   "name": "More about graphs of functions",
   "level": "compulsory",
   "strand": "Number and Algebra",
-  "questionIds": []
+  "questionIds": [
+    "dse-2012-p1-q13"
+  ]
 }

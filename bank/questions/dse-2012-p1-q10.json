@@ -1,0 +1,129 @@
+{
+  "id": "dse-2012-p1-q10",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 10,
+  "type": "conventional",
+  "marks": 6,
+  "stem": "Tom conducts a survey on the numbers of hours spent on doing homework in a week by secondary students. Questionnaires are sent out and twenty of them are returned. The stem-and-leaf diagram below shows the numbers of hours recorded in the twenty questionnaires:",
+  "parts": [
+    {
+      "id": "q10a",
+      "label": "(a)",
+      "stem": "Find the mean and the median of the numbers of hours recorded in the twenty questionnaires.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q10b",
+      "label": "(b)",
+      "stem": "Tom receives four more questionnaires. He finds that the mean of the numbers of hours recorded in these four questionnaires is 18. It is found that the numbers of hours recorded in two of these four questionnaires are 19 and 20.",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q10bi",
+          "label": "(i)",
+          "stem": "Write down the mean of the numbers of hours recorded in the twenty-four questionnaires.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q10bii",
+          "label": "(ii)",
+          "stem": "Is it possible that the median of the numbers of hours recorded in the twenty-four questionnaires is the same as the median found in (a)? Explain your answer.",
+          "marks": 4,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": {
+    "rows": [
+      [
+        "Stem (tens)",
+        "Leaf (units)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7"
+      ],
+      [
+        "2",
+        "0",
+        "0",
+        "0",
+        "5",
+        "8",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "3",
+        "4",
+        "6",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-30",
+    "topicIds": [
+      "jr-30",
+      "jr-29"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -150,7 +150,12 @@
         "zh-HK": "不等式組是 y ≤ (3/2)x + 3、2x + 3y ≤ 22、y ≥ 0。8x−5y 的最小値是 −16。",
         "en": "The system is y ≤ (3/2)x + 3, 2x + 3y ≤ 22 and y ≥ 0. The least value of 8x−5y is −16."
       }
-    }
+    },
+    "methods": [
+      "linear-programming",
+      "vertex-test",
+      "feasible-region"
+    ]
   },
   "figureRender": {
     "viewBox": "0 0 530.32 345.52",

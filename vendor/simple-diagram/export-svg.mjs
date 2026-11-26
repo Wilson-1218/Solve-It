@@ -64,6 +64,20 @@ function escapeXml(s) {
     .replace(/"/g, "&quot;");
 }
 
+function markAttr(node, tokens) {
+  const list = [];
+  for (const token of tokens || []) {
+    if (token) list.push(String(token));
+  }
+  if (node?.id) list.push(String(node.id));
+  if (node?.text) list.push(String(node.text));
+  const unique = [...new Set(list.filter(Boolean))];
+  const bits = [];
+  if (unique.length) bits.push(`data-mark="${escapeXml(unique.join(" "))}"`);
+  if (node?.role === "solution") bits.push('data-role="solution"');
+  return bits.length ? ` ${bits.join(" ")}` : "";
+}
+
 function pointMap(doc) {
   const m = new Map();
   for (const p of doc.points || []) m.set(p.id, p);
@@ -700,7 +714,8 @@ export function documentToSvg(doc, opts = {}) {
     const da = dash.length
       ? ` stroke-dasharray="${dash.map((d) => d.toFixed(2)).join(" ")}"`
       : "";
-    body += `<line x1="${sa.x.toFixed(2)}" y1="${sa.y.toFixed(2)}" x2="${sb.x.toFixed(2)}" y2="${sb.y.toFixed(2)}" stroke="${strokeOf(seg)}" stroke-width="${sw}" stroke-linecap="round"${da} />\n`;
+    const segTokens = [seg.id, seg.a && seg.b ? `${seg.a}${seg.b}` : "", seg.b && seg.a ? `${seg.b}${seg.a}` : "", seg.a, seg.b];
+    body += `<line x1="${sa.x.toFixed(2)}" y1="${sa.y.toFixed(2)}" x2="${sb.x.toFixed(2)}" y2="${sb.y.toFixed(2)}" stroke="${strokeOf(seg)}" stroke-width="${sw}" stroke-linecap="round"${da}${markAttr(seg, segTokens)} />\n`;
   }
 
   for (const raw of doc.boxWhiskers || []) {
@@ -892,7 +907,7 @@ export function documentToSvg(doc, opts = {}) {
         p3 = { x: sv.x + dx2 * sizeUu, y: sv.y + dy2 * sizeUu };
       }
       const raInk = strokeOf(ra);
-      body += `<polyline points="${p1.x.toFixed(2)},${p1.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)} ${p3.x.toFixed(2)},${p3.y.toFixed(2)}" fill="none" stroke="${raInk}" stroke-width="${markLw}" />\n`;
+      body += `<polyline points="${p1.x.toFixed(2)},${p1.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)} ${p3.x.toFixed(2)},${p3.y.toFixed(2)}" fill="none" stroke="${raInk}" stroke-width="${markLw}"${markAttr(ra, [ra.vertex])} />\n`;
     }
     for (const aa of doc.angleArcs || []) {
       if (!shown(aa)) continue;
@@ -918,7 +933,9 @@ export function documentToSvg(doc, opts = {}) {
           x: sv.x + Math.cos(t1) * rad,
           y: sv.y + Math.sin(t1) * rad,
         };
-        body += `<path d="M${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${rad.toFixed(2)},${rad.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)}" fill="none" stroke="${arcInk}" stroke-width="${markLw}" />\n`;
+        const angleName = `${aa.arm1 || ""}${aa.vertex || ""}${aa.arm2 || ""}`;
+        const angleBack = `${aa.arm2 || ""}${aa.vertex || ""}${aa.arm1 || ""}`;
+        body += `<path d="M${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${rad.toFixed(2)},${rad.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)}" fill="none" stroke="${arcInk}" stroke-width="${markLw}"${markAttr(aa, [angleName, angleBack, aa.vertex, aa.text])} />\n`;
       }
       if (geom.hasText) {
         const mid = geom.a0 + geom.delta / 2;
@@ -995,7 +1012,7 @@ export function documentToSvg(doc, opts = {}) {
       if (p.hidden === true || !shown(p)) continue;
       const s = toS(p.x, p.y);
       const pr = ink.mm(0.55).toFixed(2);
-      body += `<circle cx="${s.x.toFixed(2)}" cy="${s.y.toFixed(2)}" r="${pr}" fill="${strokeOf(p)}" />\n`;
+      body += `<circle cx="${s.x.toFixed(2)}" cy="${s.y.toFixed(2)}" r="${pr}" fill="${strokeOf(p)}"${markAttr(p, [p.id])} />\n`;
     }
   }
 

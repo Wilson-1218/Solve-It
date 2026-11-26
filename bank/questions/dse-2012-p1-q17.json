@@ -1,0 +1,45 @@
+{
+  "id": "dse-2012-p1-q17",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 17,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "The coordinates of the centre of the circle $C$ are $(6, 10)$. It is given that the $x$-axis is a tangent to $C$.",
+  "parts": [
+    {
+      "id": "q17a",
+      "label": "(a)",
+      "stem": "Find the equation of $C$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q17b",
+      "label": "(b)",
+      "stem": "The slope and the $y$-intercept of the straight line $L$ is $-1$ and $k$ respectively. If $L$ cuts $C$ at $A$ and $B$, express the coordinates of the mid-point of $AB$ in terms of $k$.",
+      "marks": 5,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-13",
+    "topicIds": [
+      "cp-13",
+      "cp-10"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

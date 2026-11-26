@@ -3,5 +3,8 @@
   "name": "Presentation of data",
   "level": "junior",
   "strand": "Data Handling",
-  "questionIds": []
+  "questionIds": [
+    "dse-2012-p1-q10",
+    "dse-2021-p2-q28"
+  ]
 }

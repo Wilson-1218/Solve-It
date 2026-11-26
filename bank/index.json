@@ -1,35 +1,35 @@
 {
   "exam": "HKDSE",
   "subject": "MATH-CP",
-  "questionCount": 64,
+  "questionCount": 83,
   "topics": [
     {
       "id": "cp-01",
       "name": "Quadratic equations in one unknown",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 3
     },
     {
       "id": "cp-02",
       "name": "Functions and their graphs",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 4
     },
     {
       "id": "cp-03",
       "name": "Exponential and logarithmic functions",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 4
     },
     {
       "id": "cp-04",
       "name": "More about polynomials",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 3
     },
     {
       "id": "cp-05",
@@ -43,63 +43,63 @@
       "name": "Variations",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 3
     },
     {
       "id": "cp-07",
       "name": "Arithmetic and geometric sequences and their summation",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 4
+      "count": 5
     },
     {
       "id": "cp-08",
       "name": "Inequalities and linear programming",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 4
+      "count": 5
     },
     {
       "id": "cp-09",
       "name": "More about graphs of functions",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 0
+      "count": 1
     },
     {
       "id": "cp-10",
       "name": "Equations of straight lines",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 2
+      "count": 6
     },
     {
       "id": "cp-11",
       "name": "Basic properties of circles",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 2
+      "count": 3
     },
     {
       "id": "cp-12",
       "name": "Loci",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 1
+      "count": 3
     },
     {
       "id": "cp-13",
       "name": "Equations of circles",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 2
+      "count": 5
     },
     {
       "id": "cp-14",
       "name": "More about trigonometry",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 1
+      "count": 3
     },
     {
       "id": "cp-15",
@@ -113,14 +113,14 @@
       "name": "More about probability",
       "level": "compulsory",
       "strand": "Data Handling",
-      "count": 1
+      "count": 2
     },
     {
       "id": "cp-17",
       "name": "Measures of dispersion",
       "level": "compulsory",
       "strand": "Data Handling",
-      "count": 3
+      "count": 7
     },
     {
       "id": "cp-18",
@@ -176,7 +176,7 @@
       "name": "Using percentages",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 3
     },
     {
       "id": "jr-06",
@@ -190,14 +190,14 @@
       "name": "Algebraic expressions",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 1
+      "count": 2
     },
     {
       "id": "jr-08",
       "name": "Linear equations in one unknown",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 0
+      "count": 1
     },
     {
       "id": "jr-09",
@@ -211,35 +211,35 @@
       "name": "Laws of integral indices",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 3
+      "count": 4
     },
     {
       "id": "jr-11",
       "name": "Polynomials",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 5
     },
     {
       "id": "jr-12",
       "name": "Identities",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 0
+      "count": 1
     },
     {
       "id": "jr-13",
       "name": "Formulae",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 2
+      "count": 4
     },
     {
       "id": "jr-14",
       "name": "Linear inequalities in one unknown",
       "level": "junior",
       "strand": "Number and Algebra",
-      "count": 0
+      "count": 3
     },
     {
       "id": "jr-15",
@@ -260,14 +260,14 @@
       "name": "3-D figures",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 0
+      "count": 2
     },
     {
       "id": "jr-18",
       "name": "Mensuration",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 3
+      "count": 6
     },
     {
       "id": "jr-19",
@@ -281,7 +281,7 @@
       "name": "Polygons",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 1
+      "count": 2
     },
     {
       "id": "jr-21",
@@ -295,14 +295,14 @@
       "name": "Similar triangles",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 3
+      "count": 5
     },
     {
       "id": "jr-23",
       "name": "Quadrilaterals",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 2
+      "count": 3
     },
     {
       "id": "jr-24",
@@ -316,14 +316,14 @@
       "name": "Pythagoras' theorem",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 0
+      "count": 1
     },
     {
       "id": "jr-26",
       "name": "Rectangular coordinate system",
       "level": "junior",
       "strand": "Measures, Shape and Space",
-      "count": 1
+      "count": 4
     },
     {
       "id": "jr-27",
@@ -344,21 +344,21 @@
       "name": "Presentation of data",
       "level": "junior",
       "strand": "Data Handling",
-      "count": 0
+      "count": 2
     },
     {
       "id": "jr-30",
       "name": "Measures of central tendency",
       "level": "junior",
       "strand": "Data Handling",
-      "count": 2
+      "count": 4
     },
     {
       "id": "jr-31",
       "name": "Probability",
       "level": "junior",
       "strand": "Data Handling",
-      "count": 1
+      "count": 4
     },
     {
       "id": "jr-32",
@@ -369,6 +369,250 @@
     }
   ],
   "questions": [
+    {
+      "id": "dse-2012-p1-q1",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 1,
+      "type": "conventional",
+      "primaryTopic": "jr-10",
+      "topicIds": [
+        "jr-10"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q2",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 2,
+      "type": "conventional",
+      "primaryTopic": "jr-13",
+      "topicIds": [
+        "jr-13"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q3",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 3,
+      "type": "conventional",
+      "primaryTopic": "jr-11",
+      "topicIds": [
+        "jr-11",
+        "cp-01"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q4",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 4,
+      "type": "conventional",
+      "primaryTopic": "jr-05",
+      "topicIds": [
+        "jr-05"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q5",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 5,
+      "type": "conventional",
+      "primaryTopic": "jr-08",
+      "topicIds": [
+        "jr-08"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q6",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 6,
+      "type": "conventional",
+      "primaryTopic": "cp-08",
+      "topicIds": [
+        "cp-08",
+        "jr-14"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q7",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 7,
+      "type": "conventional",
+      "primaryTopic": "cp-17",
+      "topicIds": [
+        "cp-17"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q8",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 8,
+      "type": "conventional",
+      "primaryTopic": "cp-11",
+      "topicIds": [
+        "cp-11",
+        "jr-22"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q9",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 9,
+      "type": "conventional",
+      "primaryTopic": "jr-18",
+      "topicIds": [
+        "jr-18",
+        "jr-17",
+        "jr-23"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q10",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 10,
+      "type": "conventional",
+      "primaryTopic": "jr-30",
+      "topicIds": [
+        "jr-30",
+        "jr-29"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q11",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 11,
+      "type": "conventional",
+      "primaryTopic": "cp-06",
+      "topicIds": [
+        "cp-06",
+        "jr-22",
+        "jr-18"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q12",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 12,
+      "type": "conventional",
+      "primaryTopic": "jr-18",
+      "topicIds": [
+        "jr-18"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q13",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 13,
+      "type": "conventional",
+      "primaryTopic": "cp-04",
+      "topicIds": [
+        "cp-04",
+        "cp-02",
+        "cp-09"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q14",
+      "year": 2012,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 14,
+      "type": "conventional",
+      "primaryTopic": "cp-12",
+      "topicIds": [
+        "cp-12",
+        "cp-10",
+        "cp-13"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q15",
+      "year": 2012,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 15,
+      "type": "conventional",
+      "primaryTopic": "cp-17",
+      "topicIds": [
+        "cp-17"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q16",
+      "year": 2012,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 16,
+      "type": "conventional",
+      "primaryTopic": "cp-16",
+      "topicIds": [
+        "cp-16",
+        "jr-31"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q17",
+      "year": 2012,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 17,
+      "type": "conventional",
+      "primaryTopic": "cp-13",
+      "topicIds": [
+        "cp-13",
+        "cp-10"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q18",
+      "year": 2012,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 18,
+      "type": "conventional",
+      "primaryTopic": "cp-14",
+      "topicIds": [
+        "cp-14",
+        "jr-17"
+      ]
+    },
+    {
+      "id": "dse-2012-p1-q19",
+      "year": 2012,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 19,
+      "type": "conventional",
+      "primaryTopic": "cp-07",
+      "topicIds": [
+        "cp-07",
+        "cp-03"
+      ]
+    },
     {
       "id": "dse-2021-p1-q1",
       "year": 2021,

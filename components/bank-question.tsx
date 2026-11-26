@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { MathTex } from "@/components/math-text";
 import { MarkTag, PaperStem } from "@/components/bank-stem";
 import { useLocale } from "@/components/locale-provider";
@@ -16,9 +16,18 @@ function textOf(value: Bilingual | string | undefined, locale: "zh-HK" | "en") {
   return value[locale] || value.en || value["zh-HK"];
 }
 
+function geometryTokens(text: string) {
+  const tokens = new Set<string>();
+  const source = text.replace(/\\theta/g, "θ");
+  if (source.includes("θ")) tokens.add("θ");
+  for (const match of source.matchAll(/[A-Z]{2,3}/g)) tokens.add(match[0]);
+  for (const match of source.matchAll(/(?:^|[^A-Za-z])([A-Z])(?![A-Za-z])/g)) tokens.add(match[1]);
+  return tokens;
+}
+
 function Parts({ parts, depth, marksLabel }: { parts: BankPart[]; depth: number; marksLabel: string }) {
   return (
-    <ol className="space-y-3">
+    <ol className="m-0 list-none space-y-3 p-0" style={{ listStyle: "none", paddingLeft: 0 }}>
       {parts.map((part) => (
         <li key={part.id} className="grid grid-cols-[3.2rem_minmax(0,1fr)_auto] gap-x-2" style={{ marginLeft: depth * 16 }}>
           <span className="pt-0.5 font-medium text-[#111827]">{part.label}</span>
@@ -48,6 +57,11 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   });
   const [reveal, setReveal] = useState(0);
   const [choiceState, setChoiceState] = useState<Record<string, "pick" | "out">>({});
+  const [flash, setFlash] = useState<number | "locate" | null>(null);
+  const [hot, setHot] = useState<string[]>([]);
+  const [solutionHot, setSolutionHot] = useState(false);
+  const figureRef = useRef<HTMLDivElement>(null);
+  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const render = question.figureRender;
   const rawSvg = render ? (showWork ? render.locateSvg : render.questionSvg) : null;
   const svg = rawSvg ? rawSvg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "") : null;
@@ -76,6 +90,38 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
     });
   }
 
+  useEffect(() => {
+    const root = figureRef.current;
+    if (!root) return;
+    const tokens = new Set(hot);
+    for (const el of root.querySelectorAll("[data-mark]")) {
+      const marks = new Set((el.getAttribute("data-mark") || "").split(/\s+/).filter(Boolean));
+      const hit = [...tokens].some((token) => marks.has(token));
+      const solution = el.getAttribute("data-role") === "solution" || (el.getAttribute("stroke") || "").toLowerCase() === "#dc2626";
+      const on = solutionHot ? solution : hit;
+      el.classList.toggle("geom-pulse", Boolean(on) && el.matches("line,path,polyline,circle,polygon"));
+    }
+  }, [hot, solutionHot, showWork, svg]);
+
+  function tokensForStep(step: { tex?: string; note?: Bilingual | string; chip?: Bilingual | string }) {
+    return geometryTokens(`${step.tex || ""} ${textOf(step.note, locale)} ${textOf(step.chip, locale)}`);
+  }
+
+  function onFigureClick(event: MouseEvent) {
+    const target = (event.target as Element).closest?.("[data-mark]");
+    if (!target) return;
+    const marks = new Set((target.getAttribute("data-mark") || "").split(/\s+/));
+    const steps = calculate?.steps || [];
+    const index = steps.findIndex((step) => [...tokensForStep(step)].some((token) => marks.has(token)));
+    if (index >= 0) {
+      setFlash(index);
+      stepRefs.current[index]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
+    setFlash("locate");
+    setShowWork(true);
+  }
+
   const figure = svg ? (
     <figure className="min-[900px]:sticky min-[900px]:top-5 max-[899px]:sticky max-[899px]:top-16 max-[899px]:z-10 max-[899px]:bg-background">
       {!question.figure && showWork ? <p className="mb-2 text-sm text-muted-foreground">{copy.noPrinted[locale]}</p> : null}
@@ -87,7 +133,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
           🔴 {copy.construction[locale]}
         </button>
       </div>
-      <div dangerouslySetInnerHTML={{ __html: svg }} />
+      <div ref={figureRef} onClick={onFigureClick} dangerouslySetInnerHTML={{ __html: svg }} />
     </figure>
   ) : null;
 
@@ -106,8 +152,10 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
           {(guide || reveal >= 1) && (
             <section
               tabIndex={0}
-              className="border border-[#fecaca] bg-[#fef2f2] p-3"
+              className={cn("border border-[#fecaca] bg-[#fef2f2] p-3", flash === "locate" && "step-flash")}
               onFocus={() => setShowWork(true)}
+              onMouseEnter={() => { setShowWork(true); setSolutionHot(true); setHot([]); }}
+              onMouseLeave={() => { setSolutionHot(false); setHot([]); }}
             >
               <h3 className="font-heading text-xl text-[#dc2626]">{locale === "zh-HK" ? "第一節：定位" : "Act 1: Locate"}</h3>
               <p className="mt-2 text-sm">
@@ -142,7 +190,14 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               </p>
               <ol className="mt-3 space-y-2">
                 {(calculate?.steps || []).map((step, index) => (
-                  <li key={index}>
+                  <li
+                    key={index}
+                    ref={(node) => { stepRefs.current[index] = node; }}
+                    className={cn("rounded px-1", flash === index && "step-flash")}
+                    onMouseEnter={() => { setShowWork(true); setSolutionHot(false); setHot([...tokensForStep(step)]); }}
+                    onMouseLeave={() => setHot([])}
+                    onClick={() => { setShowWork(true); setSolutionHot(false); setHot([...tokensForStep(step)]); }}
+                  >
                     <div className="mb-1 flex flex-wrap gap-2 text-xs">
                       {question.paper === "P1" ? (
                         <span className="rounded bg-[#2563eb] px-1.5 py-0.5 text-white">{step.mark || (index % 2 === 0 ? "1M" : "1A")}</span>

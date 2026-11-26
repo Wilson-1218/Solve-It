@@ -9,6 +9,7 @@ export const messages = {
     topics: L("課題", "Topics"),
     home: L("首頁", "Home"),
     subjects: L("科目", "Subjects"),
+    methods: L("方法", "Methods"),
   },
   locale: {
     label: L("語言", "Language"),

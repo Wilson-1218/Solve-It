@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q28",
+  "solveIt": {
+    "methods": [
+      "interquartile-range",
+      "probability"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "幹葉圖有 24 個體重。n = 24 時，下四分位數是第 6 和第 7 個的平均。",
+        "en": "The stem-and-leaf diagram has 24 weights. For n = 24 the lower quartile is the mean of the 6th and 7th."
+      },
+      "hint": {
+        "zh-HK": "第 6 和第 7 個都是 62，所以不要把 Q₁ 寫成兩數之間的空位。不少於 Q₁ 的個數包括等於 62 的。",
+        "en": "The 6th and 7th are both 62, so Q₁ is not a gap between two different values. Not less than Q₁ includes the weights equal to 62."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "id": "prob",
+          "x": 40,
+          "y": 40,
+          "text": "5/6"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "先讀 Q₁，再數體重 ≥ 62 的人數。",
+        "en": "Read Q₁ first, then count the weights that are at least 62."
+      },
+      "reason": {
+        "zh-HK": "24 個裡有 20 個不少於 62。",
+        "en": "20 of the 24 weights are at least 62."
+      },
+      "steps": [
+        {
+          "tex": "Q_1=62,\\ P=\\dfrac{20}{24}=\\dfrac56",
+          "note": {
+            "zh-HK": "答案 D。",
+            "en": "Answer D."
+          },
+          "chip": {
+            "zh-HK": "下四分位數",
+            "en": "lower quartile"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "概率是 5/6，選 D。",
+        "en": "The probability is 5/6. Choose D."
+      }
+    }
+  }
+}

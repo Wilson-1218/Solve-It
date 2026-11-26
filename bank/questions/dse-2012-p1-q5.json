@@ -1,0 +1,27 @@
+{
+  "id": "dse-2012-p1-q5",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 5,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "There are 132 guards in an exhibition centre consisting of 6 zones. Each zone has the same number of guards. In each zone, there are 4 more female guards than male guards. Find the number of male guards in the exhibition centre.",
+  "parts": [],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-08",
+    "topicIds": [
+      "jr-08"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

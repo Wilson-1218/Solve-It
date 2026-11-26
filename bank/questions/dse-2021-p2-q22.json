@@ -168,7 +168,60 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "methods": [
+      "circle-theorem"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "∠AED = 96° 是圓周角，對着的弧 AD（經過 B）是 192°。AC = BD 表示兩段弧相等。",
+        "en": "Angle AED = 96° is an inscribed angle, so arc AD through B is 192°. AC = BD means those two arcs are equal."
+      },
+      "hint": {
+        "zh-HK": "等弦對等弧時，弧 AC 和弧 BD 都走較短的那段，才會得到 AB = CD。",
+        "en": "Equal chords give equal arcs. Take the minor arcs AC and BD, which forces AB = CD."
+      },
+      "solutionOps": [
+        {
+          "op": "addAngleArc",
+          "id": "cad",
+          "vertex": "A",
+          "arm1": "C",
+          "arm2": "D",
+          "text": "41°"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "把弧分成 AB、BC、CD。",
+        "en": "Split the arc into AB, BC and CD."
+      },
+      "reason": {
+        "zh-HK": "∠BDC = 14° 給出弧 BC = 28°。弧 AB + 弧 CD + 28° = 192°，而且弧 AB = 弧 CD。",
+        "en": "Angle BDC = 14° gives arc BC = 28°. Arc AB + arc CD + 28° = 192°, and arc AB = arc CD."
+      },
+      "steps": [
+        {
+          "tex": "\\overset{\\frown}{CD}=82^{\\circ},\\ \\angle CAD=41^{\\circ}",
+          "note": {
+            "zh-HK": "答案 A。",
+            "en": "Answer A."
+          },
+          "chip": {
+            "zh-HK": "圓周角",
+            "en": "inscribed angle"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "∠CAD = 41°，選 A。",
+        "en": "Angle CAD = 41°. Choose A."
+      }
+    }
+  },
+  "figureRender": {
+    "viewBox": "0 0 376.04 336.00",
+    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"377\" height=\"336\" viewBox=\"0 0 376.04 336.00\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<circle cx=\"188.58\" cy=\"181.16\" r=\"161.03\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.36\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"348.04\" y2=\"203.56\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DA AD D A\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"287.70\" y2=\"308.00\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DE ED D E\" />\n<line x1=\"287.70\" y1=\"308.00\" x2=\"348.04\" y2=\"203.56\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"EA AE E A\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"138.88\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DC CD D C\" />\n<line x1=\"138.88\" y1=\"28.00\" x2=\"348.04\" y2=\"203.56\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"CA AC C A\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"248.92\" y2=\"31.92\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DB BD D B\" />\n<path d=\"M328.74,187.36 A25.20,25.20 0 0 0 322.98,200.93\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.19\" data-mark=\"CAD DAC A arc_0001\" />\n<text x=\"367.64\" y=\"209.16\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"260.12\" y=\"12.32\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"133.28\" y=\"5.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"5.60\" y=\"169.96\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"304.50\" y=\"324.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n",
+    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"377\" height=\"336\" viewBox=\"0 0 376.04 336.00\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<circle cx=\"188.58\" cy=\"181.16\" r=\"161.03\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.36\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"348.04\" y2=\"203.56\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DA AD D A\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"287.70\" y2=\"308.00\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DE ED D E\" />\n<line x1=\"287.70\" y1=\"308.00\" x2=\"348.04\" y2=\"203.56\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"EA AE E A\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"138.88\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DC CD D C\" />\n<line x1=\"138.88\" y1=\"28.00\" x2=\"348.04\" y2=\"203.56\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"CA AC C A\" />\n<line x1=\"28.00\" y1=\"169.96\" x2=\"248.92\" y2=\"31.92\" stroke=\"#111\" stroke-width=\"3.36\" stroke-linecap=\"round\" data-mark=\"DB BD D B\" />\n<path d=\"M328.74,187.36 A25.20,25.20 0 0 0 322.98,200.93\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.19\" data-mark=\"CAD DAC A arc_0001\" />\n<path d=\"M328.74,187.36 A25.20,25.20 0 0 0 322.98,200.93\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.19\" data-mark=\"CAD DAC A 41° cad\" data-role=\"solution\" />\n<text x=\"310.67\" y=\"187.70\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"19.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"5.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">41°</text>\n<text x=\"367.64\" y=\"209.16\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"260.12\" y=\"12.32\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"133.28\" y=\"5.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"5.60\" y=\"169.96\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"304.50\" y=\"324.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"23.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.64\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n"
   }
 }

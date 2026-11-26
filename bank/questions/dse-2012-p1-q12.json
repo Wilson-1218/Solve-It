@@ -1,0 +1,230 @@
+{
+  "id": "dse-2012-p1-q12",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 12,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "Figure 3(a) shows a solid metal right circular cone of base radius 48 cm and height 96 cm.",
+  "parts": [
+    {
+      "id": "q12a",
+      "label": "(a)",
+      "stem": "Find the volume of the circular cone in terms of $\\pi$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q12b",
+      "label": "(b)",
+      "stem": "A hemispherical vessel of radius 60 cm is held vertically on a horizontal surface. The vessel is fully filled with milk.",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q12bi",
+          "label": "(i)",
+          "stem": "Find the volume of the milk in the vessel in terms of $\\pi$.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q12bii",
+          "label": "(ii)",
+          "stem": "The circular cone is now held vertically in the vessel as shown in Figure 3(b). A craftsman claims that the volume of the milk remaining in the vessel is greater than $0.3\\,\\mathrm{m}^{3}$. Do you agree? Explain your answer.",
+          "marks": 5,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": {
+    "id": "q12-cones",
+    "ops": [
+      {
+        "op": "addShape",
+        "kind": "cone",
+        "x": 40,
+        "y": 24,
+        "w": 160,
+        "h": 210,
+        "includeBaseCenter": true,
+        "drawHeight": true,
+        "idPrefix": "A",
+        "labels": false
+      },
+      {
+        "op": "addRightAngle",
+        "vertex": "AO",
+        "arm1": "AV",
+        "arm2": "A1"
+      },
+      {
+        "op": "addText",
+        "x": 78,
+        "y": 16,
+        "text": "96 cm"
+      },
+      {
+        "op": "addText",
+        "x": 88,
+        "y": 122,
+        "text": "48 cm"
+      },
+      {
+        "op": "addText",
+        "x": 118,
+        "y": 300,
+        "text": "Figure 3(a)"
+      },
+      {
+        "op": "addPoint",
+        "id": "Hc",
+        "x": 470,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Hx",
+        "x": 610,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Hy",
+        "x": 470,
+        "y": 190,
+        "hidden": true
+      },
+      {
+        "op": "addEllipse",
+        "centerId": "Hc",
+        "rxId": "Hx",
+        "ryId": "Hy",
+        "backDashed": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Hl",
+        "x": 330,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Hr",
+        "x": 610,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Hb",
+        "x": 470,
+        "y": 300,
+        "hidden": true
+      },
+      {
+        "op": "addSector",
+        "centerId": "Hc",
+        "startId": "Hl",
+        "endId": "Hb",
+        "mode": "arc"
+      },
+      {
+        "op": "addSector",
+        "centerId": "Hc",
+        "startId": "Hb",
+        "endId": "Hr",
+        "mode": "arc"
+      },
+      {
+        "op": "addPoint",
+        "id": "Va",
+        "x": 470,
+        "y": 28,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Bl",
+        "x": 390,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Br",
+        "x": 550,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addSegment",
+        "a": "Va",
+        "b": "Bl"
+      },
+      {
+        "op": "addSegment",
+        "a": "Va",
+        "b": "Br"
+      },
+      {
+        "op": "addPoint",
+        "id": "Bc",
+        "x": 470,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "Bx",
+        "x": 550,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "By",
+        "x": 470,
+        "y": 186,
+        "hidden": true
+      },
+      {
+        "op": "addEllipse",
+        "centerId": "Bc",
+        "rxId": "Bx",
+        "ryId": "By",
+        "backDashed": true
+      },
+      {
+        "op": "addText",
+        "x": 470,
+        "y": 330,
+        "text": "Figure 3(b)"
+      }
+    ],
+    "svgPath": "bank/figures/dse-2012-p1-q12.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-18",
+    "topicIds": [
+      "jr-18"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

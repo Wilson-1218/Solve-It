@@ -186,3 +186,24 @@ footer {
 .pencil-note.is-ready {
   color: var(--primary);
 }
+
+.geom-pulse {
+  stroke: #dc2626;
+  stroke-width: 4.5px;
+  filter: drop-shadow(0 0 3px #dc2626);
+  animation: geom-pulse 0.7s ease-in-out infinite;
+}
+
+.step-flash {
+  box-shadow: inset 0 0 0 2px #dc2626;
+  animation: step-flash 1.1s ease-out;
+}
+
+@keyframes geom-pulse {
+  50% { stroke-width: 7px; }
+}
+
+@keyframes step-flash {
+  0% { background: #fef2f2; }
+  100% { background: transparent; }
+}

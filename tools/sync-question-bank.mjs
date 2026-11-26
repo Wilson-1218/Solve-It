@@ -60,7 +60,10 @@ function loadOverlays() {
 
 export function mergeQuestion(incoming, local, overlay) {
   const next = structuredClone(incoming);
-  if (hasLocalSolveIt(local)) next.solveIt = structuredClone(local.solveIt);
+  if (hasLocalSolveIt(local)) {
+    next.solveIt = structuredClone(local.solveIt);
+    if (overlay?.methods && !next.solveIt.methods) next.solveIt.methods = structuredClone(overlay.methods);
+  }
   else if (overlay) next.solveIt = structuredClone(overlay);
   else if (!next.solveIt) next.solveIt = { locate: null, calculate: null };
   const pair = prerenderPair(next);

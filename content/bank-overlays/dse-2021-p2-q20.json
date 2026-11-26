@@ -1,0 +1,56 @@
+{
+  "id": "dse-2021-p2-q20",
+  "solveIt": {
+    "methods": [
+      "area-formula",
+      "pythagoras"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "設 BE = t，則 AE = 3t，AB = 4t。直角在 E，所以向量 ED 與 EF 的數量積是 0。",
+        "en": "Let BE = t, so AE = 3t and AB = 4t. The right angle is at E, so the dot product of ED and EF is 0."
+      },
+      "hint": {
+        "zh-HK": "不要把 △DEF 的面積 25 當成正方形面積的一部分去估。先求 t²。",
+        "en": "Do not estimate the square from the area 25. Find t² first."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "id": "area",
+          "x": 250,
+          "y": 40,
+          "text": "52 cm²",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "坐標：A 在左下，E 在 AB 上靠近 B，F 在 BC 上。",
+        "en": "Coordinates: A at the lower left, E on AB nearer B, F on BC."
+      },
+      "reason": {
+        "zh-HK": "ED·EF = 0 得到 BF = 3t/4。△CDF 的兩直角邊是 4t 和 13t/4。",
+        "en": "ED·EF = 0 gives BF = 3t/4. The legs of triangle CDF are 4t and 13t/4."
+      },
+      "steps": [
+        {
+          "tex": "\\tfrac12\\cdot4t\\cdot\\tfrac{13t}{4}=52",
+          "note": {
+            "zh-HK": "t² = 8，面積 52 cm²。答案 C。",
+            "en": "t² = 8, so the area is 52 cm². Answer C."
+          },
+          "chip": {
+            "zh-HK": "面積",
+            "en": "area"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "△CDF 的面積是 52 cm²，選 C。",
+        "en": "The area of triangle CDF is 52 cm². Choose C."
+      }
+    }
+  }
+}

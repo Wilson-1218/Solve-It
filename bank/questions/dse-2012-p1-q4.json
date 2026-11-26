@@ -1,0 +1,44 @@
+{
+  "id": "dse-2012-p1-q4",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 4,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "The daily wage of Ada is 20% higher than that of Billy while the daily wage of Billy is 20% lower than that of Christine. It is given that the daily wage of Billy is \\$480.",
+  "parts": [
+    {
+      "id": "q4a",
+      "label": "(a)",
+      "stem": "Find the daily wage of Ada.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q4b",
+      "label": "(b)",
+      "stem": "Who has the highest daily wage? Explain your answer.",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-05",
+    "topicIds": [
+      "jr-05"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

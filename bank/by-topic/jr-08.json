@@ -3,5 +3,7 @@
   "name": "Linear equations in one unknown",
   "level": "junior",
   "strand": "Number and Algebra",
-  "questionIds": []
+  "questionIds": [
+    "dse-2012-p1-q5"
+  ]
 }

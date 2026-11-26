@@ -1,0 +1,80 @@
+{
+  "id": "dse-2012-p1-q14",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 14,
+  "type": "conventional",
+  "marks": 9,
+  "stem": "The $y$-intercepts of two parallel lines $L$ and $\\ell$ are $-1$ and $-3$ respectively and the $x$-intercept of $L$ is 3. $P$ is a moving point in the rectangular coordinate plane such that the perpendicular distance from $P$ to $L$ is equal to the perpendicular distance from $P$ to $\\ell$. Denote the locus of $P$ by $\\Gamma$.",
+  "parts": [
+    {
+      "id": "q14a",
+      "label": "(a)",
+      "stem": "",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q14ai",
+          "label": "(i)",
+          "stem": "Describe the geometric relationship between $\\Gamma$ and $L$.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q14aii",
+          "label": "(ii)",
+          "stem": "Find the equation of $\\Gamma$.",
+          "marks": 5,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    },
+    {
+      "id": "q14b",
+      "label": "(b)",
+      "stem": "The equation of the circle $C$ is $(x-6)^{2}+y^{2}=4$. Denote the centre of $C$ by $Q$.",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q14bi",
+          "label": "(i)",
+          "stem": "Does $\\Gamma$ pass through $Q$? Explain your answer.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q14bii",
+          "label": "(ii)",
+          "stem": "If $L$ cuts $C$ at $A$ and $B$ while $\\Gamma$ cuts $C$ at $H$ and $K$, find the ratio of the area of $\\triangle AQH$ to the area of $\\triangle BQK$.",
+          "marks": 4,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-12",
+    "topicIds": [
+      "cp-12",
+      "cp-10",
+      "cp-13"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "dse-2012-p1-q16",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 16,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "There are 8 departments in a company. To form a task group of 16 members, 2 representatives are nominated by each department. From the task group, 4 members are randomly selected.",
+  "parts": [
+    {
+      "id": "q16a",
+      "label": "(a)",
+      "stem": "Find the probability that the 4 selected members are nominated by 4 different departments.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q16b",
+      "label": "(b)",
+      "stem": "Find the probability that the 4 selected members are nominated by at most 3 different departments.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-16",
+    "topicIds": [
+      "cp-16",
+      "jr-31"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

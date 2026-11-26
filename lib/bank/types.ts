@@ -31,6 +31,7 @@ export type BankQuestion = {
   figure: BankFigure | null;
   topics: { primaryTopic: string; topicIds: string[]; strand?: string };
   solveIt?: {
+    methods?: string[];
     locate?: {
       prompt?: Bilingual | string;
       hint?: Bilingual | string;

@@ -55,6 +55,9 @@ export function SiteSidebar() {
             );
           })}
         </div>
+        <Link href="/methods" className={cn("mt-2 block rounded-md px-2 py-1.5", pathname.startsWith("/methods") ? "bg-accent font-semibold text-primary" : "hover:bg-muted")}>
+          {messages.nav.methods[locale]}
+        </Link>
       </div>
 
       {sequence.id !== "official" ? (

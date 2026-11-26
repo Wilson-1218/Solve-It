@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FormulaSandbox } from "@/components/formula-sandbox";
 import { LessonDiagram } from "@/components/lesson-diagram";
 import { LessonSketch } from "@/components/lesson-sketch";
 import lessonFigures from "@/lib/catalogue/lesson-figures.json";
@@ -44,6 +45,7 @@ export function LessonSummary({ lesson, example }: { lesson: Lesson; example?: Q
             </div>
           ))}
         </div>
+        <FormulaSandbox topicId={lesson.topicId} />
       </section>
 
       <section>
@@ -112,7 +114,7 @@ export function LessonSummary({ lesson, example }: { lesson: Lesson; example?: Q
         <h3 className="text-sm font-semibold">{copy.methods[locale]}</h3>
         <div className="mt-2 flex flex-wrap gap-2">
           {lesson.methodIds.map((id) => (
-            <Badge key={id} variant="outline">
+            <Badge key={id} variant="outline" render={<a href={`/methods?tag=${id}`} />}>
               {getMethod(id)?.label[locale] ?? id}
             </Badge>
           ))}

@@ -1,0 +1,57 @@
+{
+  "id": "dse-2021-p2-q39",
+  "solveIt": {
+    "methods": [
+      "circle-theorem",
+      "tangent",
+      "parallel-lines"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "AC 是直徑，所以圓周角 ∠ADC 和 ∠ABC 都是 90°。切線與弦 CD 的夾角等於交錯弓形的圓周角。",
+        "en": "AC is a diameter, so the angles at D and B in the semicircle are 90°. The angle between the tangent and chord CD equals the angle in the alternate segment."
+      },
+      "hint": {
+        "zh-HK": "E、D、F 在同一條切線上，∠EDC 和 ∠CDF 互補，不是相等。",
+        "en": "E, D and F lie on the same tangent, so angle EDC and angle CDF are supplementary, not equal."
+      },
+      "solutionOps": [
+        {
+          "op": "addAngleArc",
+          "id": "acb",
+          "vertex": "C",
+          "arm1": "A",
+          "arm2": "B",
+          "text": "67°"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "切線弦角給出 ∠DAC = 49°，再在 △CED 求 18°。",
+        "en": "The tangent-chord angle gives angle DAC = 49°. Triangle CED then gives 18°."
+      },
+      "reason": {
+        "zh-HK": "AB ∥ EC，所以 ∠BAC = ∠ACE。∠ACD = ∠DCE + ∠ACE。",
+        "en": "AB ∥ EC, so angle BAC = angle ACE. Angle ACD = angle DCE + angle ACE."
+      },
+      "steps": [
+        {
+          "tex": "\\angle ACD=41^{\\circ}=18^{\\circ}+(90^{\\circ}-\\angle ACB)",
+          "note": {
+            "zh-HK": "所以 ∠ACB = 67°。答案 D。",
+            "en": "So angle ACB = 67°. Answer D."
+          },
+          "chip": {
+            "zh-HK": "切線弦角",
+            "en": "tangent-chord"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "∠ACB = 67°，選 D。",
+        "en": "Angle ACB = 67°. Choose D."
+      }
+    }
+  }
+}

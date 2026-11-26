@@ -1,0 +1,243 @@
+{
+  "id": "dse-2012-p1-q18",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 18,
+  "type": "conventional",
+  "marks": 8,
+  "stem": "Figure 5(a) shows a right pyramid $VABCD$ with a square base, where $\\angle VAB=72^{\\circ}$. The length of a side of the base is 20 cm. Let $P$ and $Q$ be the points lying on $VA$ and $VD$ respectively such that $PQ$ is parallel to $BC$ and $\\angle PBA=60^{\\circ}$. A geometric model is made by cutting off the pyramid $VPBCQ$ from $VABCD$ as shown in Figure 5(b).",
+  "parts": [
+    {
+      "id": "q18a",
+      "label": "(a)",
+      "stem": "Find the length of $AP$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q18b",
+      "label": "(b)",
+      "stem": "Let $\\alpha$ be the angle between the plane $PBCQ$ and the base $ABCD$.",
+      "marks": null,
+      "figure": null,
+      "parts": [
+        {
+          "id": "q18bi",
+          "label": "(i)",
+          "stem": "Find $\\alpha$.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q18bii",
+          "label": "(ii)",
+          "stem": "Let $\\beta$ be the angle between $PB$ and the base $ABCD$. Which one of $\\alpha$ and $\\beta$ is greater? Explain your answer.",
+          "marks": 6,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": {
+    "id": "q18-pyramids",
+    "ops": [
+      {
+        "op": "add3DPolyhedron",
+        "origin": [
+          150,
+          200
+        ],
+        "scale": 46,
+        "yawDeg": 42,
+        "pitchDeg": 18,
+        "idPrefix": "L",
+        "vertices": {
+          "A": [
+            0,
+            0,
+            2
+          ],
+          "B": [
+            2,
+            0,
+            2
+          ],
+          "C": [
+            2,
+            0,
+            0
+          ],
+          "D": [
+            0,
+            0,
+            0
+          ],
+          "V": [
+            1,
+            2.5,
+            1
+          ]
+        },
+        "faces": [
+          [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          [
+            "A",
+            "B",
+            "V"
+          ],
+          [
+            "B",
+            "C",
+            "V"
+          ],
+          [
+            "C",
+            "D",
+            "V"
+          ],
+          [
+            "D",
+            "A",
+            "V"
+          ]
+        ]
+      },
+      {
+        "op": "addText",
+        "x": 200,
+        "y": 270,
+        "text": "Figure 5(a)"
+      },
+      {
+        "op": "add3DPolyhedron",
+        "origin": [
+          430,
+          200
+        ],
+        "scale": 46,
+        "yawDeg": 42,
+        "pitchDeg": 18,
+        "idPrefix": "R",
+        "vertices": {
+          "A": [
+            0,
+            0,
+            2
+          ],
+          "B": [
+            2,
+            0,
+            2
+          ],
+          "C": [
+            2,
+            0,
+            0
+          ],
+          "D": [
+            0,
+            0,
+            0
+          ],
+          "V": [
+            1,
+            2.5,
+            1
+          ],
+          "P": [
+            0.42,
+            1.05,
+            1.58
+          ],
+          "Q": [
+            0.42,
+            1.05,
+            0.42
+          ]
+        },
+        "faces": [
+          [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          [
+            "A",
+            "B",
+            "P"
+          ],
+          [
+            "P",
+            "B",
+            "V"
+          ],
+          [
+            "B",
+            "C",
+            "V"
+          ],
+          [
+            "C",
+            "D",
+            "Q"
+          ],
+          [
+            "C",
+            "Q",
+            "V"
+          ],
+          [
+            "A",
+            "P",
+            "Q",
+            "D"
+          ],
+          [
+            "P",
+            "V",
+            "Q"
+          ],
+          [
+            "P",
+            "B",
+            "C",
+            "Q"
+          ]
+        ]
+      },
+      {
+        "op": "addText",
+        "x": 470,
+        "y": 270,
+        "text": "Figure 5(b)"
+      }
+    ],
+    "svgPath": "bank/figures/dse-2012-p1-q18.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-14",
+    "topicIds": [
+      "cp-14",
+      "jr-17"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

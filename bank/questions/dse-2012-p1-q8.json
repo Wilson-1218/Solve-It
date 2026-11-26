@@ -1,0 +1,144 @@
+{
+  "id": "dse-2012-p1-q8",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 8,
+  "type": "conventional",
+  "marks": 5,
+  "stem": "In Figure 1, $AB$, $BC$, $CD$ and $AD$ are chords of the circle. $AC$ and $BD$ intersect at $E$. It is given that $BE=8\\,\\mathrm{cm}$, $CE=20\\,\\mathrm{cm}$ and $DE=15\\,\\mathrm{cm}$.",
+  "parts": [
+    {
+      "id": "q8a",
+      "label": "(a)",
+      "stem": "Write down a pair of similar triangles in Figure 1. Also find $AE$.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q8b",
+      "label": "(b)",
+      "stem": "Suppose that $AB=10\\,\\mathrm{cm}$. Are $AC$ and $BD$ perpendicular to each other? Explain your answer.",
+      "marks": 5,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": {
+    "id": "q8-circle",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "O",
+        "x": 210,
+        "y": 168,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 107.3,
+        "y": 134.6,
+        "label": "A",
+        "labelOx": -14,
+        "labelOy": -2
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 210,
+        "y": 60,
+        "label": "B",
+        "labelOx": 0,
+        "labelOy": -14
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 315.6,
+        "y": 190.5,
+        "label": "C",
+        "labelOx": 12,
+        "labelOy": 0
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 176.6,
+        "y": 270.7,
+        "label": "D",
+        "labelOx": -4,
+        "labelOy": 14
+      },
+      {
+        "op": "addCircle",
+        "id": "circle",
+        "centerId": "O",
+        "throughId": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "AB",
+        "a": "A",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "BC",
+        "a": "B",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "CD",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "DA",
+        "a": "D",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "AC",
+        "a": "A",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "BD",
+        "a": "B",
+        "b": "D"
+      },
+      {
+        "op": "addIntersection",
+        "id": "E",
+        "of1": "AC",
+        "of2": "BD",
+        "label": "E",
+        "labelOx": 12,
+        "labelOy": -6
+      }
+    ],
+    "svgPath": "bank/figures/dse-2012-p1-q8.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-11",
+    "topicIds": [
+      "cp-11",
+      "jr-22"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

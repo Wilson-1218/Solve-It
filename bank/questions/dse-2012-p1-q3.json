@@ -1,0 +1,45 @@
+{
+  "id": "dse-2012-p1-q3",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 3,
+  "type": "conventional",
+  "marks": 3,
+  "stem": "Factorize",
+  "parts": [
+    {
+      "id": "q3a",
+      "label": "(a)",
+      "stem": "$x^{2}-6xy+9y^{2}$,",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q3b",
+      "label": "(b)",
+      "stem": "$x^{2}-6xy+9y^{2}+7x-21y$.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-11",
+    "topicIds": [
+      "jr-11",
+      "cp-01"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

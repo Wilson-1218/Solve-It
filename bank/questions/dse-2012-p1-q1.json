@@ -1,0 +1,27 @@
+{
+  "id": "dse-2012-p1-q1",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 1,
+  "type": "conventional",
+  "marks": 3,
+  "stem": "Simplify $\\dfrac{m^{-12}n^{8}}{n^{3}}$ and express your answer with positive indices.",
+  "parts": [],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-10",
+    "topicIds": [
+      "jr-10"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

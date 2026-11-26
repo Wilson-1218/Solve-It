@@ -22,6 +22,8 @@ export function QuestionWalkthrough({
   const { locale } = useLocale();
   const [shown, setShown] = useState(initialRevealed === "all" ? question.steps.length : 0);
   const [openHint, setOpenHint] = useState<string | null>(null);
+  const [showWork, setShowWork] = useState(false);
+  const hasConstruction = question.figure?.kind === "triangle" && Boolean(question.figure.altitudeToSideC);
   const upcoming = question.steps[shown];
   const copy = messages.question;
 
@@ -45,7 +47,7 @@ export function QuestionWalkthrough({
           </Badge>
         )}
         {question.methodTags.map((tag) => (
-          <Badge key={tag.id} variant="outline">
+          <Badge key={tag.id} variant="outline" render={<a href={`/methods?tag=${tag.id}`} />}>
             {tag.label[locale]}
           </Badge>
         ))}
@@ -62,7 +64,17 @@ export function QuestionWalkthrough({
       </p>
       {question.figure?.kind === "triangle" ? (
         <figure className="sketch p-3 sm:p-4">
-          <TriangleSketch figure={question.figure} />
+          {hasConstruction ? (
+            <div className="mb-2 flex flex-wrap gap-2">
+              <button type="button" className={`border px-2 py-1 text-sm ${showWork ? "" : "bg-[#111827] text-white"}`} onClick={() => setShowWork(false)}>
+                ⚫ {locale === "zh-HK" ? "原題圖" : "Printed figure"}
+              </button>
+              <button type="button" className={`border border-[#fecaca] px-2 py-1 text-sm ${showWork ? "bg-[#dc2626] text-white" : ""}`} onClick={() => setShowWork(true)}>
+                🔴 {locale === "zh-HK" ? "在圖上動手" : "Work on the figure"}
+              </button>
+            </div>
+          ) : null}
+          <TriangleSketch figure={question.figure} showWork={showWork} />
           <figcaption className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
             <p>{question.figure.caption[locale]}</p>
             <p>{copy.sameFigure[locale]}</p>
@@ -80,7 +92,7 @@ export function QuestionWalkthrough({
 
       <div className="space-y-4">
         {question.steps.slice(0, shown).map((step, index) => (
-          <StepCard key={step.id} step={step} index={index} />
+          <StepCard key={step.id} step={step} index={index} onLocate={() => hasConstruction && setShowWork(true)} />
         ))}
       </div>
 
@@ -128,13 +140,13 @@ export function QuestionWalkthrough({
   );
 }
 
-function StepCard({ step, index }: { step: SolutionStep; index: number }) {
+function StepCard({ step, index, onLocate }: { step: SolutionStep; index: number; onLocate?: () => void }) {
   const { locale } = useLocale();
   const copy = messages.question;
   const locateCount = step.act === "locate" ? index + 1 : undefined;
 
   return (
-    <section className="sketch p-4 sm:p-5">
+    <section className="sketch p-4 sm:p-5" tabIndex={0} onFocus={() => step.act === "locate" && onLocate?.()}>
       <h3 className="font-heading text-xl font-medium">
         {step.act === "locate" ? copy.locate[locale] : copy.calculate[locale]}
         {locateCount ? ` ${locateCount}` : ""}

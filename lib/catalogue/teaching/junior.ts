@@ -640,7 +640,7 @@ export const juniorLessons = [
     ],
     illustration: {
       preset: "coordinate",
-      caption: ["兩點和連線的示意。A、B 的坐標在題目裡，圖不按 (1, 2) 和 (4, 6) 精確標出。", "A sketch of two points and the segment joining them. The coordinates are in the question. The drawing is not plotted exactly at (1, 2) and (4, 6)."],
+      caption: ["兩點和連線。A、B 的坐標在題目裡，圖不按 (1, 2) 和 (4, 6) 精確標出。", "Two points and the segment joining them. The coordinates are in the question. The drawing is not plotted exactly at (1, 2) and (4, 6)."],
       stem: ["求 A(1, 2) 與 B(4, 6) 的中點。", "Find the midpoint of A(1, 2) and B(4, 6)."],
       locate: ["未知的是中點，不是距離。橫坐標和縱坐標分別取平均。", "The unknown is the midpoint, not the distance. Average the x-coordinates and the y-coordinates separately."],
       steps: [

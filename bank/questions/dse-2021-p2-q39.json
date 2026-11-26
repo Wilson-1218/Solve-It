@@ -172,7 +172,62 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "methods": [
+      "circle-theorem",
+      "tangent",
+      "parallel-lines"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "AC 是直徑，所以圓周角 ∠ADC 和 ∠ABC 都是 90°。切線與弦 CD 的夾角等於交錯弓形的圓周角。",
+        "en": "AC is a diameter, so the angles at D and B in the semicircle are 90°. The angle between the tangent and chord CD equals the angle in the alternate segment."
+      },
+      "hint": {
+        "zh-HK": "E、D、F 在同一條切線上，∠EDC 和 ∠CDF 互補，不是相等。",
+        "en": "E, D and F lie on the same tangent, so angle EDC and angle CDF are supplementary, not equal."
+      },
+      "solutionOps": [
+        {
+          "op": "addAngleArc",
+          "id": "acb",
+          "vertex": "C",
+          "arm1": "A",
+          "arm2": "B",
+          "text": "67°"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "切線弦角給出 ∠DAC = 49°，再在 △CED 求 18°。",
+        "en": "The tangent-chord angle gives angle DAC = 49°. Triangle CED then gives 18°."
+      },
+      "reason": {
+        "zh-HK": "AB ∥ EC，所以 ∠BAC = ∠ACE。∠ACD = ∠DCE + ∠ACE。",
+        "en": "AB ∥ EC, so angle BAC = angle ACE. Angle ACD = angle DCE + angle ACE."
+      },
+      "steps": [
+        {
+          "tex": "\\angle ACD=41^{\\circ}=18^{\\circ}+(90^{\\circ}-\\angle ACB)",
+          "note": {
+            "zh-HK": "所以 ∠ACB = 67°。答案 D。",
+            "en": "So angle ACB = 67°. Answer D."
+          },
+          "chip": {
+            "zh-HK": "切線弦角",
+            "en": "tangent-chord"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "∠ACB = 67°，選 D。",
+        "en": "Angle ACB = 67°. Choose D."
+      }
+    }
+  },
+  "figureRender": {
+    "viewBox": "0 0 383.71 382.84",
+    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"384\" height=\"383\" viewBox=\"0 0 383.71 382.84\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<circle cx=\"215.71\" cy=\"217.64\" r=\"140.00\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.83\" />\n<line x1=\"75.71\" y1=\"217.64\" x2=\"355.71\" y2=\"217.64\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"CA AC C A\" />\n<line x1=\"75.71\" y1=\"217.64\" x2=\"129.47\" y2=\"107.32\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<line x1=\"75.71\" y1=\"217.64\" x2=\"243.29\" y2=\"354.84\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"CB BC C B\" />\n<line x1=\"355.71\" y1=\"217.64\" x2=\"243.29\" y2=\"354.84\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"28.00\" y1=\"186.65\" x2=\"230.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"s_0001 FE EF F E\" />\n<line x1=\"230.95\" y1=\"28.00\" x2=\"75.71\" y2=\"217.64\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"EC CE E C\" />\n<path d=\"M100.91,217.64 A25.20,25.20 0 0 1 95.21,233.61\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.64\" data-mark=\"ACB BCA C arc_0002\" />\n<text x=\"375.31\" y=\"228.84\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"248.89\" y=\"377.24\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"53.31\" y=\"226.04\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"123.87\" y=\"84.92\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"247.75\" y=\"11.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"5.60\" y=\"178.25\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">F</text>\n</svg>\n",
+    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"384\" height=\"383\" viewBox=\"0 0 383.71 382.84\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<circle cx=\"215.71\" cy=\"217.64\" r=\"140.00\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.83\" />\n<line x1=\"75.71\" y1=\"217.64\" x2=\"355.71\" y2=\"217.64\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"CA AC C A\" />\n<line x1=\"75.71\" y1=\"217.64\" x2=\"129.47\" y2=\"107.32\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<line x1=\"75.71\" y1=\"217.64\" x2=\"243.29\" y2=\"354.84\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"CB BC C B\" />\n<line x1=\"355.71\" y1=\"217.64\" x2=\"243.29\" y2=\"354.84\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"28.00\" y1=\"186.65\" x2=\"230.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"s_0001 FE EF F E\" />\n<line x1=\"230.95\" y1=\"28.00\" x2=\"75.71\" y2=\"217.64\" stroke=\"#111\" stroke-width=\"3.83\" stroke-linecap=\"round\" data-mark=\"EC CE E C\" />\n<path d=\"M100.91,217.64 A25.20,25.20 0 0 1 95.21,233.61\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.64\" data-mark=\"ACB BCA C arc_0002\" />\n<path d=\"M100.91,217.64 A25.20,25.20 0 0 1 95.21,233.61\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.64\" data-mark=\"ACB BCA C 67° acb\" data-role=\"solution\" />\n<text x=\"113.95\" y=\"231.30\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"21.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"6.15\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">67°</text>\n<text x=\"375.31\" y=\"228.84\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"248.89\" y=\"377.24\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"53.31\" y=\"226.04\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"123.87\" y=\"84.92\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"247.75\" y=\"11.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"5.60\" y=\"178.25\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"27.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.56\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">F</text>\n</svg>\n"
   }
 }

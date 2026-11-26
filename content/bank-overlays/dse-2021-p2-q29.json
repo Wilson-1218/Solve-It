@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q29",
+  "solveIt": {
+    "methods": [
+      "interquartile-range"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "數軸每 40 個單位是 4 歲：80 對 20，120 對 24。盒的兩端要讀成年齡，不是讀坐標。",
+        "en": "On the axis, 40 units represent 4 years: 80 is 20 and 120 is 24. Read the ends of the box as ages, not as coordinates."
+      },
+      "hint": {
+        "zh-HK": "四分位數間距是 Q₃ − Q₁，不是最大減最小，也不是盒寬的像素。",
+        "en": "The inter-quartile range is Q₃ − Q₁, not the maximum minus the minimum, and not the pixel width of the box."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "id": "iqr",
+          "x": 220,
+          "y": 80,
+          "text": "IQR = 10",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "Q₁ 在 140，Q₃ 在 240。",
+        "en": "Q₁ is at 140 and Q₃ is at 240."
+      },
+      "reason": {
+        "zh-HK": "140 對應 26 歲，240 對應 36 歲。",
+        "en": "140 corresponds to age 26 and 240 to age 36."
+      },
+      "steps": [
+        {
+          "tex": "36-26=10",
+          "note": {
+            "zh-HK": "答案 B。",
+            "en": "Answer B."
+          },
+          "chip": {
+            "zh-HK": "四分位數間距",
+            "en": "inter-quartile range"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "四分位數間距是 10，選 B。",
+        "en": "The inter-quartile range is 10. Choose B."
+      }
+    }
+  }
+}

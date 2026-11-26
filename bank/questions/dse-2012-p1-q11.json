@@ -1,0 +1,46 @@
+{
+  "id": "dse-2012-p1-q11",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 11,
+  "type": "conventional",
+  "marks": 6,
+  "stem": "Let $\\$C$ be the cost of painting a can of surface area $A\\,\\mathrm{m}^{2}$. It is given that $C$ is the sum of two parts, one part is a constant and the other part varies as $A$. When $A=2$, $C=62$; when $A=6$, $C=74$.",
+  "parts": [
+    {
+      "id": "q11a",
+      "label": "(a)",
+      "stem": "Find the cost of painting a can of surface area $13\\,\\mathrm{m}^{2}$.",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q11b",
+      "label": "(b)",
+      "stem": "There is a larger can which is similar to the can described in (a). If the volume of the larger can is 8 times that of the can described in (a), find the cost of painting the larger can.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-06",
+    "topicIds": [
+      "cp-06",
+      "jr-22",
+      "jr-18"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -3,5 +3,7 @@
   "name": "Pythagoras' theorem",
   "level": "junior",
   "strand": "Measures, Shape and Space",
-  "questionIds": []
+  "questionIds": [
+    "dse-2021-p1-q8"
+  ]
 }

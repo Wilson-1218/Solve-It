@@ -1,0 +1,56 @@
+{
+  "id": "dse-2021-p2-q38",
+  "solveIt": {
+    "methods": [
+      "coordinates",
+      "distance-formula"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "把矩形放上坐標：A(0,0)，B(960,0)，C(960,597)，D(0,597)。H 是 AF 與 EG 的交點，題目要的是 DH。",
+        "en": "Place the rectangle on coordinates: A(0,0), B(960,0), C(960,597), D(0,597). H is where AF meets EG, and the question asks for DH."
+      },
+      "hint": {
+        "zh-HK": "圖上的 DH 已經畫出。長度用交點坐標，不要在圖上量。",
+        "en": "DH is already drawn. Use the coordinates of the intersection. Do not measure the figure."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "id": "dh",
+          "x": 80,
+          "y": 120,
+          "text": "729 cm",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "E(638,0)，F(960,280)，G(480,597)。",
+        "en": "E(638, 0), F(960, 280), G(480, 597)."
+      },
+      "reason": {
+        "zh-HK": "解聯立方程得到 H，再和 D 求距離，取最接近的厘米。",
+        "en": "Solve the simultaneous equations for H, then find the distance from D and round to the nearest centimetre."
+      },
+      "steps": [
+        {
+          "tex": "DH\\approx 728.55\\ \\text{cm}\\rightarrow 729\\ \\text{cm}",
+          "note": {
+            "zh-HK": "答案 B。",
+            "en": "Answer B."
+          },
+          "chip": {
+            "zh-HK": "距離公式",
+            "en": "distance formula"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "DH 約 729 cm，選 B。",
+        "en": "DH is about 729 cm. Choose B."
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "dse-2012-p1-q13",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2012,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 13,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "",
+  "parts": [
+    {
+      "id": "q13a",
+      "label": "(a)",
+      "stem": "Find the value of $k$ such that $x-2$ is a factor of $kx^{3}-21x^{2}+24x-4$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q13b",
+      "label": "(b)",
+      "stem": "Figure 4 shows the graph of $y=15x^{2}-63x+72$. $Q$ is a variable point on the graph in the first quadrant. $P$ and $R$ are the feet of the perpendiculars from $Q$ to the $x$-axis and the $y$-axis respectively.",
+      "marks": null,
+      "figure": {
+        "id": "q13-graph",
+        "ops": [
+          {
+            "op": "addCoordPlot",
+            "id": "plot13",
+            "ox": 70,
+            "oy": 210,
+            "xUnitPx": 62,
+            "yUnitPx": 2.35,
+            "xmin": -0.35,
+            "xmax": 4.15,
+            "ymin": -6,
+            "ymax": 84,
+            "showTickLabels": false,
+            "showTicks": false,
+            "axisLabelX": "x",
+            "axisLabelY": "y",
+            "curves": [
+              {
+                "type": "quad",
+                "params": {
+                  "a": 15,
+                  "b": -63,
+                  "c": 72
+                },
+                "domain": [
+                  -0.2,
+                  4.05
+                ],
+                "label": {
+                  "show": true,
+                  "kind": "custom",
+                  "customText": "y = 15x^2 - 63x + 72",
+                  "t": 0.78,
+                  "n": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "op": "addPlotPoint",
+            "id": "Q",
+            "plotId": "plot13",
+            "u": 2.55,
+            "v": 8.89,
+            "label": "Q",
+            "ox": 10,
+            "oy": -12
+          },
+          {
+            "op": "addPlotPoint",
+            "id": "P",
+            "plotId": "plot13",
+            "u": 2.55,
+            "v": 0,
+            "label": "P",
+            "ox": 2,
+            "oy": 16
+          },
+          {
+            "op": "addPlotPoint",
+            "id": "R",
+            "plotId": "plot13",
+            "u": 0,
+            "v": 8.89,
+            "label": "R",
+            "ox": -14,
+            "oy": -4
+          },
+          {
+            "op": "addPlotPoint",
+            "id": "X1",
+            "plotId": "plot13",
+            "u": 1.2,
+            "v": 0,
+            "hidden": true
+          },
+          {
+            "op": "addSegment",
+            "a": "Q",
+            "b": "P",
+            "style": "dashed"
+          },
+          {
+            "op": "addSegment",
+            "a": "R",
+            "b": "Q",
+            "style": "dashed"
+          },
+          {
+            "op": "addPlotPoint",
+            "id": "AxR",
+            "plotId": "plot13",
+            "u": 4.05,
+            "v": 0
+          },
+          {
+            "op": "addPlotPoint",
+            "id": "AxT",
+            "plotId": "plot13",
+            "u": 0,
+            "v": 78
+          },
+          {
+            "op": "addRightAngle",
+            "vertex": "P",
+            "arm1": "X1",
+            "arm2": "Q"
+          }
+        ],
+        "svgPath": "bank/figures/dse-2012-p1-q13-q13b.svg"
+      },
+      "parts": [
+        {
+          "id": "q13bi",
+          "label": "(i)",
+          "stem": "Let $(m, 0)$ be the coordinates of $P$. Express the area of the rectangle $OPQR$ in terms of $m$.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q13bii",
+          "label": "(ii)",
+          "stem": "Are there three different positions of $Q$ such that the area of the rectangle $OPQR$ is 12? Explain your answer.",
+          "marks": 5,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-04",
+    "topicIds": [
+      "cp-04",
+      "cp-02",
+      "cp-09"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

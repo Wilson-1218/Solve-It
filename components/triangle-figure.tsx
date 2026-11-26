@@ -78,7 +78,7 @@ const opposite: Record<Slot, [Slot, Slot]> = {
   C: ["A", "B"],
 };
 
-export function TriangleSketch({ figure }: { figure: TriangleFigure }) {
+export function TriangleSketch({ figure, showWork = false }: { figure: TriangleFigure; showWork?: boolean }) {
   const points = sketchPoints(figure);
   const centroid = {
     x: (points.A.x + points.B.x + points.C.x) / 3,
@@ -129,13 +129,16 @@ export function TriangleSketch({ figure }: { figure: TriangleFigure }) {
           fill="#f3f4f1"
           strokeWidth="1.7"
         />
-        {figure.altitudeToSideC ? (
-          <line x1={points.C.x} y1={points.C.y} x2={foot.x} y2={foot.y} strokeWidth="1.4" strokeDasharray="5 4" />
+        {figure.altitudeToSideC && showWork ? (
+          <line data-mark="CD DC C D" data-role="solution" x1={points.C.x} y1={points.C.y} x2={foot.x} y2={foot.y} stroke="#dc2626" strokeWidth="2.4" strokeDasharray="5 4" />
         ) : null}
-        {figure.altitudeToSideC ? (
+        {figure.altitudeToSideC && showWork ? (
           <path
+            data-mark="D CD"
+            data-role="solution"
             d={`M ${foot.x} ${foot.y - 12} L ${foot.x + towardA * 12} ${foot.y - 12} L ${foot.x + towardA * 12} ${foot.y}`}
-            strokeWidth="1.3"
+            stroke="#dc2626"
+            strokeWidth="1.8"
           />
         ) : null}
         {angles.map((angle) => (
@@ -151,8 +154,10 @@ export function TriangleSketch({ figure }: { figure: TriangleFigure }) {
       {angles.map((angle) => (
         <Measure key={`${angle.slot}-label`} label={angle.text} point={angle.label} />
       ))}
-      {figure.altitudeToSideC && figure.altitudeFootLabel ? (
-        <Measure label={figure.altitudeFootLabel} point={{ x: foot.x - 16, y: foot.y + 22 }} />
+      {figure.altitudeToSideC && showWork && figure.altitudeFootLabel ? (
+        <text data-mark="D" x={foot.x - 16} y={foot.y + 22} textAnchor="middle" dominantBaseline="middle" fill="#dc2626" fontFamily="Noto Sans HK, sans-serif" fontSize="13">
+          {figure.altitudeFootLabel}
+        </text>
       ) : null}
     </svg>
   );

@@ -89,7 +89,7 @@ export const seniorDataLessons = [
     ],
     illustration: {
       preset: "boxplot",
-      caption: ["盒形圖示意最小、Q₁、中位數、Q₃ 和最大。不是按下面五個數精確繪製。", "A schematic box plot: minimum, Q₁, median, Q₃ and maximum. It is not drawn to the five numbers below."],
+      caption: ["盒形圖標出最小、Q₁、中位數、Q₃ 和最大。不是按下面五個數精確繪製。", "A box plot marking the minimum, Q₁, median, Q₃ and maximum. It is not drawn to the five numbers below."],
       stem: ["數據 3、5、7、9、11。求四分位數間距。", "The data are 3, 5, 7, 9 and 11. Find the interquartile range."],
       locate: ["先由小到大排列，這組已經排好。中位數是正中的 7。下半部是 3、5，上半部是 9、11。四分位數間距是 Q₃ − Q₁，不用平均數。", "Order the data. This list is already ordered. The median is the middle value 7. The lower half is 3, 5 and the upper half is 9, 11. The interquartile range is Q₃ − Q₁. The mean is not used."],
       steps: [

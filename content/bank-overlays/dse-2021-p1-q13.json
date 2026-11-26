@@ -1,0 +1,136 @@
+{
+  "id": "dse-2021-p1-q13",
+  "solveIt": {
+    "methods": [
+      "circle-equation",
+      "distance-formula",
+      "locus"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "先把圓方程寫成圓心半徑式。OP = GP 的軌跡是 OG 的垂直平分線。",
+        "en": "Write the circle in centre-radius form first. The locus OP = GP is the perpendicular bisector of OG."
+      },
+      "hint": {
+        "zh-HK": "O 在圓內要比較 OG 和半徑，不是把 (0,0) 代入後只看正負號而不開方。",
+        "en": "To decide whether O is inside, compare OG with the radius. Do not stop at the sign of the substituted equation without the radius."
+      },
+      "solutionOps": [
+        {
+          "op": "addCoordPlot",
+          "id": "plot",
+          "role": "given",
+          "ox": 80,
+          "oy": 300,
+          "unitPx": 12,
+          "xmin": -8,
+          "xmax": 16,
+          "ymin": -4,
+          "ymax": 16,
+          "curves": [
+            {
+              "type": "circle",
+              "role": "given",
+              "params": {
+                "h": 6,
+                "k": 8,
+                "r": 13,
+                "circleForm": "center"
+              }
+            },
+            {
+              "type": "line",
+              "role": "solution",
+              "params": {
+                "m": -0.75,
+                "c": 6.25
+              }
+            }
+          ]
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "O",
+          "u": 0,
+          "v": 0,
+          "label": "O",
+          "role": "given"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "G",
+          "u": 6,
+          "v": 8,
+          "label": "G",
+          "role": "given"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "M",
+          "u": -6.6,
+          "v": 11.2,
+          "label": "M"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "N",
+          "u": 12.6,
+          "v": -3.2,
+          "label": "N"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "圓心 (6, 8)，半徑 13。軌跡是 OG 的垂直平分線，四邊形用兩條互相垂直的對角線。",
+        "en": "Centre (6, 8), radius 13. The locus is the perpendicular bisector of OG. The quadrilateral uses the two perpendicular diagonals."
+      },
+      "reason": {
+        "zh-HK": "OG = 10 < 13，所以 O 在圓內。MN = 24，面積是對角線乘積的一半。",
+        "en": "OG = 10 < 13, so O is inside the circle. MN = 24, and the area is half the product of the diagonals."
+      },
+      "steps": [
+        {
+          "tex": "G=(6,8),\\ OG=10",
+          "note": {
+            "zh-HK": "(a)。",
+            "en": "(a)."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "距離公式",
+            "en": "distance formula"
+          }
+        },
+        {
+          "tex": "10<13",
+          "note": {
+            "zh-HK": "(b) O 在圓內，是。",
+            "en": "(b) O is inside the circle, so yes."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\tfrac12\\cdot OG\\cdot MN=\\tfrac12\\cdot10\\cdot24=120",
+          "note": {
+            "zh-HK": "(c) 四邊形 OMGN 的面積。",
+            "en": "(c) The area of quadrilateral OMGN."
+          },
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "軌跡",
+            "en": "locus"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) OG = 10。(b) 是，O 在圓內。(c) 面積 120。",
+        "en": "(a) OG = 10. (b) Yes, O is inside the circle. (c) The area is 120."
+      }
+    }
+  }
+}

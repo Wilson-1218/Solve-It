@@ -1,0 +1,79 @@
+{
+  "id": "dse-2021-p1-q9",
+  "solveIt": {
+    "methods": [
+      "probability",
+      "range",
+      "interquartile-range",
+      "standard-deviation"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "少於 26 本的是 23、24、25 三柱，24 那一柱的高度是 k。",
+        "en": "Fewer than 26 books means the bars for 23, 24 and 25. The bar for 24 has height k."
+      },
+      "hint": {
+        "zh-HK": "先由概率求 k，再排好 80 個數據才讀四分位數。標準差用整組數據，不是用六個柱高的標準差。",
+        "en": "Find k from the probability first. Line up all 80 values before reading the quartiles. The standard deviation uses every value, not the six bar heights."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "id": "knote",
+          "x": 325,
+          "y": 220,
+          "text": "k = 28",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "用少於 26 本的概率求 k，再寫全距、四分位數間距和標準差。",
+        "en": "Use the probability of fewer than 26 books to find k, then write the range, inter-quartile range and standard deviation."
+      },
+      "reason": {
+        "zh-HK": "n = 80。Q₁ 和 Q₃ 都落在重複的數值上。標準差取三位有效數字。",
+        "en": "n = 80. Q₁ and Q₃ both fall on repeated values. The standard deviation is given to 3 significant figures."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac{28+k}{52+k}=\\dfrac{7}{10}",
+          "note": {
+            "zh-HK": "少於 26 本的頻數是 12+k+16。",
+            "en": "The frequency below 26 is 12+k+16."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "概率",
+            "en": "probability"
+          }
+        },
+        {
+          "tex": "k=28",
+          "note": {
+            "zh-HK": "(a)。總人數 80。",
+            "en": "(a). There are 80 students."
+          },
+          "mark": "1A"
+        },
+        {
+          "tex": "\\text{range}=5,\\ \\text{IQR}=2,\\ \\sigma\\approx 1.43",
+          "note": {
+            "zh-HK": "(b) 全距 5，四分位數間距 2，標準差 1.43（三位有效數字）。",
+            "en": "(b) Range 5, inter-quartile range 2, standard deviation 1.43 to 3 significant figures."
+          },
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "四分位數間距",
+            "en": "inter-quartile range"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) k = 28。(b) 全距 5，四分位數間距 2，標準差約 1.43。",
+        "en": "(a) k = 28. (b) Range 5, inter-quartile range 2, standard deviation about 1.43."
+      }
+    }
+  }
+}

@@ -42,6 +42,7 @@ export const methods = {
   "cosine-rule": tag("cosine-rule", "餘弦公式", "cosine rule"),
   "area-formula": tag("area-formula", "三角形面積公式", "area formula"),
   "drop-perpendicular": tag("drop-perpendicular", "作垂線", "drop a perpendicular"),
+  "three-perpendiculars": tag("three-perpendiculars", "三垂線定理", "theorem of three perpendiculars"),
   "opposite-side": tag("opposite-side", "對邊", "opposite side"),
   "included-angle": tag("included-angle", "夾角", "included angle"),
   permutation: tag("permutation", "排列", "permutation"),

@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q22",
+  "solveIt": {
+    "methods": [
+      "circle-theorem"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "∠AED = 96° 是圓周角，對着的弧 AD（經過 B）是 192°。AC = BD 表示兩段弧相等。",
+        "en": "Angle AED = 96° is an inscribed angle, so arc AD through B is 192°. AC = BD means those two arcs are equal."
+      },
+      "hint": {
+        "zh-HK": "等弦對等弧時，弧 AC 和弧 BD 都走較短的那段，才會得到 AB = CD。",
+        "en": "Equal chords give equal arcs. Take the minor arcs AC and BD, which forces AB = CD."
+      },
+      "solutionOps": [
+        {
+          "op": "addAngleArc",
+          "id": "cad",
+          "vertex": "A",
+          "arm1": "C",
+          "arm2": "D",
+          "text": "41°"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "把弧分成 AB、BC、CD。",
+        "en": "Split the arc into AB, BC and CD."
+      },
+      "reason": {
+        "zh-HK": "∠BDC = 14° 給出弧 BC = 28°。弧 AB + 弧 CD + 28° = 192°，而且弧 AB = 弧 CD。",
+        "en": "Angle BDC = 14° gives arc BC = 28°. Arc AB + arc CD + 28° = 192°, and arc AB = arc CD."
+      },
+      "steps": [
+        {
+          "tex": "\\overset{\\frown}{CD}=82^{\\circ},\\ \\angle CAD=41^{\\circ}",
+          "note": {
+            "zh-HK": "答案 A。",
+            "en": "Answer A."
+          },
+          "chip": {
+            "zh-HK": "圓周角",
+            "en": "inscribed angle"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "∠CAD = 41°，選 A。",
+        "en": "Angle CAD = 41°. Choose A."
+      }
+    }
+  }
+}

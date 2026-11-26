@@ -4,8 +4,12 @@
   "level": "compulsory",
   "strand": "Data Handling",
   "questionIds": [
+    "dse-2012-p1-q15",
+    "dse-2012-p1-q7",
     "dse-2021-p1-q9",
+    "dse-2021-p2-q28",
     "dse-2021-p2-q29",
-    "dse-2021-p2-q44"
+    "dse-2021-p2-q44",
+    "dse-2021-p2-q45"
   ]
 }

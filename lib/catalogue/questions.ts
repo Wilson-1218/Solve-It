@@ -48,8 +48,8 @@ export const questions: Question[] = [
       altitudeToSideC: true,
       altitudeFootLabel: "D",
       caption: L(
-        "同一幅圖上的輔助線 CD。示意圖按所給兩邊及夾角描繪。",
-        "The auxiliary line CD is on the same figure. The sketch uses the two given sides and the included angle.",
+        "黑線是三角形 ABC。紅線是由 C 落到 AB 的高 CD，垂足是 D。",
+        "The black lines are triangle ABC. The red line is the altitude CD from C to AB, with foot D.",
       ),
     },
     steps: [

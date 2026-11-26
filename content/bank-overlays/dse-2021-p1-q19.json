@@ -1,0 +1,182 @@
+{
+  "id": "dse-2021-p1-q19",
+  "solveIt": {
+    "methods": [
+      "completing-the-square",
+      "graph-transformation",
+      "circle-equation"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "圖用 k = 1 把頂點 Q、R 和內心畫出來。計算仍留在 k。QR 是水平的，S 在它的中垂線上。",
+        "en": "The figure uses k = 1 so that vertices Q and R and the incentre are visible. The working stays in k. QR is horizontal and S lies on its perpendicular bisector."
+      },
+      "hint": {
+        "zh-HK": "f(14−x) 是對直線 x = 7 的反射，不是把每個坐標都減 14。",
+        "en": "f(14−x) is the reflection in the line x = 7, not subtraction of 14 from every coordinate."
+      },
+      "solutionOps": [
+        {
+          "op": "addCoordPlot",
+          "id": "plot",
+          "role": "given",
+          "ox": 40,
+          "oy": 260,
+          "unitPx": 12,
+          "xmin": -1,
+          "xmax": 16,
+          "ymin": -1,
+          "ymax": 12,
+          "curves": [
+            {
+              "type": "circle",
+              "role": "solution",
+              "params": {
+                "h": 7,
+                "k": 6,
+                "r": 3,
+                "circleForm": "center"
+              }
+            }
+          ]
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "Q",
+          "u": 13,
+          "v": 9,
+          "label": "Q",
+          "role": "given"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "R",
+          "u": 1,
+          "v": 9,
+          "label": "R",
+          "role": "given"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "S",
+          "u": 7,
+          "v": 1,
+          "label": "S",
+          "role": "given"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "U",
+          "u": 7,
+          "v": 6,
+          "label": "U"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "id": "T",
+          "u": 9.4,
+          "v": 4.2,
+          "label": "T"
+        },
+        {
+          "op": "addSegment",
+          "id": "QR",
+          "a": "Q",
+          "b": "R",
+          "role": "given"
+        },
+        {
+          "op": "addSegment",
+          "id": "QS",
+          "a": "Q",
+          "b": "S",
+          "role": "given"
+        },
+        {
+          "op": "addSegment",
+          "id": "RS",
+          "a": "R",
+          "b": "S",
+          "role": "given"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "配方求 Q，反射求 R。內切圓半徑是面積除以半周界。",
+        "en": "Complete the square for Q, then reflect for R. The inradius is the area divided by the semi-perimeter."
+      },
+      "reason": {
+        "zh-HK": "△QRS 等腰，QR = 12k，腰 10k，高 8k。STUV 要對角線互相平分而且等長。",
+        "en": "Triangle QRS is isosceles, with QR = 12k, equal sides 10k and height 8k. STUV needs equal diagonals that bisect each other."
+      },
+      "steps": [
+        {
+          "tex": "Q=(6k+7,\\ 5k+4)",
+          "note": {
+            "zh-HK": "(a) 配方。",
+            "en": "(a) Completing the square."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "完成平方",
+            "en": "completing the square"
+          }
+        },
+        {
+          "tex": "R=(7-6k,\\ 5k+4)",
+          "note": {
+            "zh-HK": "(b) 對 x = 7 反射。",
+            "en": "(b) Reflect in x = 7."
+          },
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "圖像變換",
+            "en": "transformation of graphs"
+          }
+        },
+        {
+          "tex": "4x-3y-9k-16=0",
+          "note": {
+            "zh-HK": "(c)(i) QS 的斜率是 4/3。",
+            "en": "(c)(i) The slope of QS is 4/3."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "斜截式",
+            "en": "slope-intercept form"
+          }
+        },
+        {
+          "tex": "(x-7)^{2}+(y-2k-4)^{2}=9k^{2}",
+          "note": {
+            "zh-HK": "(c)(ii) 內心 (7, 2k+4)，半徑 3k。",
+            "en": "(c)(ii) Incentre (7, 2k+4), radius 3k."
+          },
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "圓方程",
+            "en": "equation of a circle"
+          }
+        },
+        {
+          "tex": "k=15",
+          "note": {
+            "zh-HK": "(c)(iii) 可能。k = 15 時 SU 與 TV 等長而且互相平分，STUV 是矩形。",
+            "en": "(c)(iii) Yes. When k = 15, SU and TV are equal and bisect each other, so STUV is a rectangle."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) Q = (6k+7, 5k+4)。(b) R = (7−6k, 5k+4)。(c)(ii) (x−7)²+(y−2k−4)² = 9k²。(c)(iii) 可能，當 k = 15。",
+        "en": "(a) Q = (6k+7, 5k+4). (b) R = (7−6k, 5k+4). (c)(ii) (x−7)²+(y−2k−4)² = 9k². (c)(iii) Possible when k = 15."
+      }
+    }
+  }
+}

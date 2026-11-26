@@ -1,0 +1,55 @@
+{
+  "id": "dse-2021-p2-q24",
+  "solveIt": {
+    "methods": [
+      "sohcahtoa"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "直角在 C 和 B：CD ⊥ CA，CB ⊥ BA。θ 在 D，φ 在 C。",
+        "en": "The right angles are at C and B: CD ⊥ CA and CB ⊥ BA. θ is at D and φ is at C."
+      },
+      "hint": {
+        "zh-HK": "先用 θ 把 AC 寫成 CD tan θ，再用 φ 的正弦，不要把 AB 直接除以 CD。",
+        "en": "Write AC as CD tan θ from θ, then use sin φ. Do not divide AB by CD at the first step."
+      },
+      "solutionOps": [
+        {
+          "op": "addText",
+          "id": "ratio",
+          "x": 250,
+          "y": 40,
+          "text": "tanθ sinφ",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "在兩個直角三角形裡各寫一次比。",
+        "en": "Write one ratio in each right triangle."
+      },
+      "reason": {
+        "zh-HK": "AC/CD = tan θ，AB/AC = sin φ，所以 AB/CD = tan θ sin φ。",
+        "en": "AC/CD = tan θ and AB/AC = sin φ, so AB/CD = tan θ sin φ."
+      },
+      "steps": [
+        {
+          "tex": "\\dfrac{AB}{CD}=\\tan\\theta\\sin\\phi",
+          "note": {
+            "zh-HK": "答案 D。",
+            "en": "Answer D."
+          },
+          "chip": {
+            "zh-HK": "正切",
+            "en": "tangent ratio"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "AB/CD = tan θ sin φ，選 D。",
+        "en": "AB/CD = tan θ sin φ. Choose D."
+      }
+    }
+  }
+}

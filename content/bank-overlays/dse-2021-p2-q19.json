@@ -1,0 +1,62 @@
+{
+  "id": "dse-2021-p2-q19",
+  "solveIt": {
+    "methods": [
+      "congruent-triangles",
+      "similarity-ratio"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "BE ⊥ AC，而且把 BE 延長到 F，使 CF = AD。G 是 BF 與 CD 的交點。",
+        "en": "BE is perpendicular to AC, and BE is produced to F so that CF = AD. G is where BF meets CD."
+      },
+      "hint": {
+        "zh-HK": "III 的對應是 B↔F、C↔C、E↔E。E 是 BF 的中點，所以 BE = EF。",
+        "en": "The correspondence in III is B↔F, C↔C, E↔E. E is the midpoint of BF, so BE = EF."
+      },
+      "solutionOps": [
+        {
+          "op": "addAngleArc",
+          "id": "dae",
+          "vertex": "A",
+          "arm1": "D",
+          "arm2": "E"
+        },
+        {
+          "op": "addAngleArc",
+          "id": "dgf",
+          "vertex": "G",
+          "arm1": "D",
+          "arm2": "F"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "三句都成立。",
+        "en": "All three statements hold."
+      },
+      "reason": {
+        "zh-HK": "I 是平行或相似帶來的等角。II 兩組等角。III 是 SSS：BC = CF，CE 公共，BE = EF。",
+        "en": "I is a pair of equal angles. II is AA. III is SSS: BC = CF, CE is common, and BE = EF."
+      },
+      "steps": [
+        {
+          "tex": "\\text{I, II, III}",
+          "note": {
+            "zh-HK": "答案 D。",
+            "en": "Answer D."
+          },
+          "chip": {
+            "zh-HK": "全等",
+            "en": "congruence"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "I、II、III 都對，選 D。",
+        "en": "I, II and III are all true. Choose D."
+      }
+    }
+  }
+}

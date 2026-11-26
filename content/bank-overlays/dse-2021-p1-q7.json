@@ -1,0 +1,142 @@
+{
+  "id": "dse-2021-p1-q7",
+  "solveIt": {
+    "methods": [
+      "included-angle",
+      "cosine-rule"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "P、Q 與極 O 等距，所以 △OPQ 是等腰三角形，頂角是兩極角之差。",
+        "en": "P and Q are the same distance from the pole, so triangle OPQ is isosceles and the vertex angle is the difference of the polar angles."
+      },
+      "hint": {
+        "zh-HK": "差是 60° 時，等腰三角形的兩底角也是 60°，不要先當一般斜三角形去用餘弦。",
+        "en": "When the difference is 60°, the base angles are 60° as well. Do not start with the cosine rule as if the triangle were scalene."
+      },
+      "solutionOps": [
+        {
+          "op": "addPoint",
+          "id": "O",
+          "x": 210,
+          "y": 250,
+          "role": "given"
+        },
+        {
+          "op": "addPoint",
+          "id": "P",
+          "x": 232.57,
+          "y": 121.97,
+          "role": "given"
+        },
+        {
+          "op": "addPoint",
+          "id": "Q",
+          "x": 110.41,
+          "y": 166.44,
+          "role": "given"
+        },
+        {
+          "op": "addSegment",
+          "id": "OP",
+          "a": "O",
+          "b": "P",
+          "role": "given"
+        },
+        {
+          "op": "addSegment",
+          "id": "OQ",
+          "a": "O",
+          "b": "Q",
+          "role": "given"
+        },
+        {
+          "op": "addSegment",
+          "id": "PQ",
+          "a": "P",
+          "b": "Q",
+          "role": "given"
+        },
+        {
+          "op": "addLabel",
+          "pointId": "O",
+          "text": "O",
+          "ox": -14,
+          "oy": 12,
+          "role": "given"
+        },
+        {
+          "op": "addLabel",
+          "pointId": "P",
+          "text": "P",
+          "ox": 10,
+          "oy": -10,
+          "role": "given"
+        },
+        {
+          "op": "addLabel",
+          "pointId": "Q",
+          "text": "Q",
+          "ox": -14,
+          "oy": -8,
+          "role": "given"
+        },
+        {
+          "op": "addAngleArc",
+          "vertex": "O",
+          "arm1": "P",
+          "arm2": "Q",
+          "text": "60°"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "先求頂角，再判斷三角形是等邊。",
+        "en": "Find the vertex angle first, then recognise an equilateral triangle."
+      },
+      "reason": {
+        "zh-HK": "兩極角相減得到夾角。夾角是 60° 而且兩腰相等，三邊都等於 PQ。",
+        "en": "Subtract the polar angles. A 60° included angle and two equal sides make every side equal to PQ."
+      },
+      "steps": [
+        {
+          "tex": "\\angle POQ=140^{\\circ}-80^{\\circ}=60^{\\circ}",
+          "note": {
+            "zh-HK": "(a) 頂角。",
+            "en": "(a) The vertex angle."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "夾角",
+            "en": "included angle"
+          }
+        },
+        {
+          "tex": "\\triangle OPQ\\ \\text{equilateral},\\ r=21",
+          "note": {
+            "zh-HK": "兩腰等於 r，頂角 60°，所以三邊都是 21。",
+            "en": "The equal sides are r and the vertex angle is 60°, so every side is 21."
+          },
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "等邊",
+            "en": "equilateral"
+          }
+        },
+        {
+          "tex": "OP+PQ+QO=63",
+          "note": {
+            "zh-HK": "(c) 周界。",
+            "en": "(c) The perimeter."
+          },
+          "mark": "1A"
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) 60°。(b) r = 21。(c) 周界 63。",
+        "en": "(a) 60°. (b) r = 21. (c) The perimeter is 63."
+      }
+    }
+  }
+}

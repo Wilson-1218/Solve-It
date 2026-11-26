@@ -57,10 +57,10 @@ export function prerenderPair(question) {
   const figureOps = collectFigureOps(question);
   const solutionOps = (question.solveIt?.locate?.solutionOps || []).map((op) => ({
     ...op,
-    role: "solution",
+    role: op.role === "given" ? undefined : "solution",
   }));
   const originalHasSolution = figureOps.some((op) => op?.role === "solution");
-  const auxiliary = figureOps.length === 0 && solutionOps.some((op) => op.op === "addCoordPlot");
+  const auxiliary = figureOps.length === 0 && solutionOps.some((op) => ["addCoordPlot", "addPoint", "addCircle"].includes(op.op));
   if (!((figureOps.length && solutionOps.length) || originalHasSolution || auxiliary)) return null;
   const merged = [...figureOps, ...solutionOps];
   let probe = emptyDiagram();

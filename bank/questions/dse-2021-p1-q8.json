@@ -153,7 +153,101 @@
     "strand": "Measures, Shape and Space"
   },
   "solveIt": {
-    "locate": null,
-    "calculate": null
+    "methods": [
+      "similarity-ratio",
+      "pythagoras",
+      "area-formula"
+    ],
+    "locate": {
+      "prompt": {
+        "zh-HK": "AB、CD 延長後交於 E。先找一對相等的角，再找對頂角，才能寫出相似對應。",
+        "en": "AB and CD meet at E when produced. Match one given pair of angles, then the vertically opposite pair, before naming the similarity."
+      },
+      "hint": {
+        "zh-HK": "相似對應是 A↔D、C↔B、E↔E。不要把 AC 對上 BE。",
+        "en": "The correspondence is A↔D, C↔B, E↔E. Do not pair AC with BE."
+      },
+      "solutionOps": [
+        {
+          "op": "addAngleArc",
+          "id": "angA",
+          "vertex": "A",
+          "arm1": "C",
+          "arm2": "E"
+        },
+        {
+          "op": "addAngleArc",
+          "id": "angD",
+          "vertex": "D",
+          "arm1": "B",
+          "arm2": "E"
+        },
+        {
+          "op": "addRightAngle",
+          "id": "rightA",
+          "vertex": "A",
+          "arm1": "C",
+          "arm2": "E",
+          "size": 16
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "(a) AA 相似。(b) 用畢氏定理判斷直角，再用面積比。",
+        "en": "(a) AA similarity. (b) Use Pythagoras for the right angle, then the area ratio."
+      },
+      "reason": {
+        "zh-HK": "對頂角在 E。面積比是對應邊比的平方，大正方形在較大的三角形。",
+        "en": "The vertically opposite angles are at E. The area ratio is the square of the corresponding-side ratio, and the larger area belongs to the larger triangle."
+      },
+      "steps": [
+        {
+          "tex": "\\angle CAE=\\angle BDE,\\ \\angle AEC=\\angle DEB",
+          "note": {
+            "zh-HK": "(a) 一對已知角，一對對頂角，所以 △ACE ~ △DBE。",
+            "en": "(a) One given pair and one vertically opposite pair, so triangle ACE ~ triangle DBE."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "相似",
+            "en": "similarity"
+          }
+        },
+        {
+          "tex": "25^{2}+60^{2}=65^{2}",
+          "note": {
+            "zh-HK": "(b)(i) 直角在 A，是。",
+            "en": "(b)(i) The right angle is at A, so yes."
+          },
+          "mark": "1M",
+          "chip": {
+            "zh-HK": "畢氏定理",
+            "en": "Pythagoras"
+          }
+        },
+        {
+          "tex": "\\dfrac{AC}{BD}=\\dfrac{5}{3},\\ \\text{area}=\\dfrac12\\cdot25\\cdot60\\cdot\\dfrac{9}{25}=270",
+          "note": {
+            "zh-HK": "(b)(ii) 面積 270 cm²。",
+            "en": "(b)(ii) The area is 270 cm²."
+          },
+          "mark": "1A",
+          "chip": {
+            "zh-HK": "相似比",
+            "en": "similarity ratio"
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) △ACE ~ △DBE。(b)(i) 是，直角在 A。(b)(ii) 270 cm²。",
+        "en": "(a) Triangle ACE ~ triangle DBE. (b)(i) Yes, right-angled at A. (b)(ii) 270 cm²."
+      }
+    }
+  },
+  "figureRender": {
+    "viewBox": "0 0 728.00 448.00",
+    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"728\" height=\"448\" viewBox=\"0 0 728.00 448.00\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"196.00\" y1=\"112.00\" x2=\"28.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"196.00\" y1=\"112.00\" x2=\"700.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"AE EA A E\" />\n<line x1=\"28.00\" y1=\"420.00\" x2=\"700.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"CE EC C E\" />\n<line x1=\"488.60\" y1=\"290.81\" x2=\"488.60\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"BD DB B D\" />\n<text x=\"190.40\" y=\"86.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"499.80\" y=\"265.61\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"2.80\" y=\"428.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"488.60\" y=\"445.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"725.20\" y=\"425.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n",
+    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"728\" height=\"448\" viewBox=\"0 0 728.00 448.00\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"196.00\" y1=\"112.00\" x2=\"28.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"196.00\" y1=\"112.00\" x2=\"700.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"AE EA A E\" />\n<line x1=\"28.00\" y1=\"420.00\" x2=\"700.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"CE EC C E\" />\n<line x1=\"488.60\" y1=\"290.81\" x2=\"488.60\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"5.39\" stroke-linecap=\"round\" data-mark=\"BD DB B D\" />\n<polyline points=\"169.14,161.23 217.00,190.48 243.85,141.24\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"5.12\" data-mark=\"A rightA\" data-role=\"solution\" />\n<path d=\"M183.93,134.12 A25.20,25.20 0 0 0 217.50,125.14\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"5.12\" data-mark=\"CAE EAC A angA\" data-role=\"solution\" />\n<path d=\"M488.60,394.80 A25.20,25.20 0 0 1 513.80,420.00\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"5.12\" data-mark=\"BDE EDB D angD\" data-role=\"solution\" />\n<text x=\"190.40\" y=\"86.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"499.80\" y=\"265.61\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"2.80\" y=\"428.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"488.60\" y=\"445.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"725.20\" y=\"425.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"38.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"10.65\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n"
   }
 }

@@ -1,6 +1,7 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
@@ -8,8 +9,11 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repoPdf = path.join(root, "docs", "solve-it-visual-audit.pdf");
-const storePdf = process.env.AUDIT_PDF || "/cursor/stores/self/docs/solve-it-visual-audit.pdf";
+const storePdf = process.env.AUDIT_PDF || "/cursor/stores/self/docs/solve-it-visual-audit-full.pdf";
+const storeHtml = process.env.AUDIT_HTML || "/cursor/stores/self/docs/solve-it-rendered-bundle.html";
 const chromePath = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
+const JPEG_QUALITY = 80;
+const DEVICE_SCALE = Number(process.env.AUDIT_DPR || "1.35");
 
 const failures = [];
 let pageCount = 0;
@@ -95,10 +99,37 @@ async function openPage(page, base, pathname) {
   await page.waitForTimeout(500);
 }
 
+function slimCss(css) {
+  return css
+    .replace(/@font-face\s*\{[^}]*\}/g, "")
+    .replace(/url\(\s*(?:"|')?data:font\/woff2;base64,[^)"']+(?:"|')?\s*\)/g, "none")
+    .trim();
+}
+
+function baselineJpeg(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) return bytes;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "audit-shot-"));
+  const src = path.join(dir, "shot.bin");
+  const out = path.join(dir, "shot.jpg");
+  fs.writeFileSync(src, bytes);
+  execFileSync("python3", [
+    "-c",
+    "from PIL import Image\nimport sys\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=80, optimize=True)\n",
+    src,
+    out,
+  ]);
+  return fs.readFileSync(out);
+}
+
 async function addShot(label, bytes) {
-  const image = await pdf.embedJpg(bytes);
-  const width = image.width / 2;
-  const height = image.height / 2;
+  let image;
+  try {
+    image = await pdf.embedJpg(bytes);
+  } catch {
+    image = await pdf.embedJpg(baselineJpeg(bytes));
+  }
+  const width = image.width / DEVICE_SCALE;
+  const height = image.height / DEVICE_SCALE;
   const caption = 32;
   const sheet = pdf.addPage([width, height + caption]);
   sheet.drawRectangle({ x: 0, y: height, width, height: caption, color: rgb(0.07, 0.09, 0.15) });
@@ -127,14 +158,27 @@ async function captureRange(page, label, startY, endY, maxSlices = 4) {
     }, index);
     await page.waitForTimeout(160);
     const visible = Math.min(viewport.height, startY + height - top);
-    const bytes = await page.screenshot({
-      type: "jpeg",
-      quality: 82,
-      animations: "disabled",
-      clip: { x: 0, y: 0, width: viewport.width, height: Math.max(1, visible) },
-    });
-    index += 1;
-    await addShot(total > 1 ? `${label} (${index}/${total})` : label, bytes);
+    const clip = { x: 0, y: 0, width: viewport.width, height: Math.max(1, visible) };
+    let shotError;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const bytes = await page.screenshot({
+        type: attempt === 0 ? "jpeg" : "png",
+        quality: attempt === 0 ? JPEG_QUALITY : undefined,
+        animations: "disabled",
+        clip,
+      });
+      try {
+        index += 1;
+        await addShot(total > 1 ? `${label} (${index}/${total})` : label, bytes);
+        shotError = null;
+        break;
+      } catch (error) {
+        index -= 1;
+        shotError = error;
+        await page.waitForTimeout(200);
+      }
+    }
+    if (shotError) throw shotError;
   }
   await page.evaluate(() => {
     const header = document.querySelector("header");
@@ -165,6 +209,61 @@ async function captureElement(page, label, selector, maxSlices = 4) {
   await captureRange(page, label, Math.max(0, box.top - 8), box.top + box.height + 16, maxSlices);
 }
 
+async function writeRenderedBundle(browser, base) {
+  const routes = [
+    ["/", "page-home"],
+    ["/topics/cp-04", "page-cp-04"],
+    ["/topics/cp-08", "page-cp-08"],
+    ["/topics/cp-09", "page-cp-09"],
+    ["/topics/cp-14", "page-cp-14"],
+    ["/methods", "page-methods"],
+  ];
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "zh-HK" });
+  const page = await context.newPage();
+  await prepare(page);
+  const sections = [];
+  for (const [pathname, id] of routes) {
+    await openPage(page, base, pathname);
+    const buttons = page.locator("button");
+    const count = await buttons.count();
+    for (let index = 0; index < count; index += 1) {
+      const text = await buttons.nth(index).innerText().catch(() => "");
+      if (!/在圖上動手|定位添線|提示/.test(text)) continue;
+      if (await buttons.nth(index).isVisible().catch(() => false)) await buttons.nth(index).click().catch(() => {});
+    }
+    if (id === "page-cp-14") {
+      const card = page.locator("#practice-cp-14-a");
+      if (await card.count()) await card.locator("button", { hasText: /^1M$/ }).first().click().catch(() => {});
+    }
+    const html = await page.evaluate((sectionId) => {
+      const clone = document.body.cloneNode(true);
+      clone.querySelectorAll("script, link, noscript").forEach((node) => node.remove());
+      return `<section id="${sectionId}">${clone.innerHTML}</section>`;
+    }, id);
+    sections.push(html);
+    log(`${id} ${html.length}`);
+  }
+  const css = await page.evaluate(() =>
+    [...document.styleSheets]
+      .map((sheet) => {
+        try {
+          return [...sheet.cssRules].map((rule) => rule.cssText).join("\n");
+        } catch {
+          return "";
+        }
+      })
+      .join("\n"),
+  );
+  await context.close();
+  const style = slimCss(css).replace(/url\((?:"|')?http:\/\/127\.0\.0\.1:[^)"']*#ink-wobble(?:"|')?\)/g, "url(#ink-wobble)");
+  if (/data:font\/woff2;base64,/.test(style)) throw new Error("rendered bundle still contains an embedded woff2");
+  const documentHtml = `<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><title>解題坊 rendered bundle</title><style>${style}</style></head><body>${sections.join("\n")}</body></html>`;
+  fs.mkdirSync(path.dirname(storeHtml), { recursive: true });
+  fs.writeFileSync(storeHtml, documentHtml);
+  log(`html chars ${documentHtml.length}`);
+  log(`wrote ${storeHtml}`);
+}
+
 async function run() {
   fs.mkdirSync(path.dirname(repoPdf), { recursive: true });
   fs.mkdirSync(path.dirname(storePdf), { recursive: true });
@@ -184,7 +283,7 @@ async function run() {
     });
     const desktop = await browser.newContext({
       viewport: { width: 1440, height: 900 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: DEVICE_SCALE,
       locale: "zh-HK",
     });
     const page = await desktop.newPage();
@@ -245,6 +344,44 @@ async function run() {
           await captureElement(page, "4. 2021 P1 Q18 split view", "#dse-2021-p1-q18", 4);
         },
       },
+      {
+        label: "7. twin practice, trap, and self-score",
+        run: async () => {
+          await openPage(page, base, "/topics/cp-01");
+          const card = page.locator("#practice-cp-01-a");
+          await card.waitFor();
+          await card.getByText("常捉陷阱 / 考生表現").waitFor();
+          await card.locator("button", { hasText: /^1M$/ }).first().click();
+          await card.getByTestId("self-score").filter({ hasText: /自評：1 \// }).waitFor();
+          await captureElement(page, "7. cp-01 twin, trap, self-score", "#practice-cp-01-a", 4);
+        },
+      },
+      {
+        label: "8. geometry twin",
+        run: async () => {
+          await openPage(page, base, "/topics/cp-14");
+          const card = page.locator("#practice-cp-14-a");
+          await card.waitFor();
+          await revealConstructions(card);
+          await requireRed(card, "cp-14 twin");
+          await card.getByText("常捉陷阱 / 考生表現").waitFor();
+          await card.locator("button", { hasText: /^1A$/ }).first().click();
+          await captureElement(page, "8. cp-14 twin figure and trap", "#practice-cp-14-a", 4);
+        },
+      },
+      {
+        label: "9. paper 2 distractor",
+        run: async () => {
+          await openPage(page, base, "/papers/2021/p2");
+          const card = page.locator("#dse-2021-p2-q1");
+          await card.scrollIntoViewIfNeeded();
+          await card.waitFor();
+          await card.getByRole("button", { name: /^A\./ }).click();
+          await card.getByRole("button", { name: "打開完整計算" }).waitFor();
+          await card.getByText("回到定位").first().waitFor();
+          await captureElement(page, "9. 2021 P2 Q1 wrong option", "#dse-2021-p2-q1", 3);
+        },
+      },
     ];
 
     for (const job of jobs) {
@@ -260,7 +397,7 @@ async function run() {
 
     const phone = await browser.newContext({
       viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: DEVICE_SCALE,
       locale: "zh-HK",
       isMobile: true,
       hasTouch: true,
@@ -291,7 +428,7 @@ async function run() {
 
     const searchContext = await browser.newContext({
       viewport: { width: 1440, height: 900 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: DEVICE_SCALE,
       locale: "zh-HK",
     });
     const searchPage = await searchContext.newPage();
@@ -311,12 +448,18 @@ async function run() {
       log(`failed 6. methods / search: ${error.message}`);
     }
     await searchContext.close();
+    await writeRenderedBundle(browser, base);
 
     if (pageCount === 0) throw new Error("no pages captured");
+    const required = ["7. twin practice, trap, and self-score", "8. geometry twin", "9. paper 2 distractor"];
+    const missed = required.filter((label) => failures.some((failure) => failure.startsWith(label)));
+    if (missed.length) throw new Error(`missing required screens: ${missed.join(", ")}`);
     const bytes = await pdf.save();
     fs.writeFileSync(repoPdf, bytes);
     fs.writeFileSync(storePdf, bytes);
     log(`pdf pages ${pageCount}`);
+    log(`pdf bytes ${bytes.length}`);
+    log(`jpeg quality ${JPEG_QUALITY}, dpr ${DEVICE_SCALE}`);
     log(`wrote ${storePdf}`);
     log(`wrote ${repoPdf}`);
     if (failures.length) {

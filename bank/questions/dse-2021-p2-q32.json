@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q32",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 32,
+  "type": "mc",
+  "marks": null,
+  "stem": "$14\\times 16^{15}+17\\times 16^{14}+16^{2}+17=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "E101000000000021<sub>16</sub>."
+    },
+    {
+      "label": "B.",
+      "text": "F100000000000111<sub>16</sub>."
+    },
+    {
+      "label": "C.",
+      "text": "E110000000000021<sub>16</sub>."
+    },
+    {
+      "label": "D.",
+      "text": "F1000000000000111<sub>16</sub>."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-10",
+    "topicIds": [
+      "jr-10"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

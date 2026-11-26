@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q27",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 27,
+  "type": "mc",
+  "marks": null,
+  "stem": "The slope of the straight line $L$ is $4$. It is given that $L$ and the circle $x^{2}+y^{2}-18x-20y+96=0$ intersect at the points $P$ and $Q$. If the coordinates of the mid-point of $PQ$ are $(s,t)$, which of the following must be true?",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$s-4t-49=0$"
+    },
+    {
+      "label": "B.",
+      "text": "$s-4t+31=0$"
+    },
+    {
+      "label": "C.",
+      "text": "$s+4t-49=0$"
+    },
+    {
+      "label": "D.",
+      "text": "$s+4t+31=0$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-10",
+    "topicIds": [
+      "cp-10",
+      "cp-13"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

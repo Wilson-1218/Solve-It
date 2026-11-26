@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q10",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 10,
+  "type": "mc",
+  "marks": null,
+  "stem": "The solution of $9x+8\\leq 4(x-3)$ or $6-7x>20$ is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$x\\leq -4$."
+    },
+    {
+      "label": "B.",
+      "text": "$x\\geq -4$."
+    },
+    {
+      "label": "C.",
+      "text": "$x<-2$."
+    },
+    {
+      "label": "D.",
+      "text": "$x>-2$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-08",
+    "topicIds": [
+      "cp-08",
+      "jr-14"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

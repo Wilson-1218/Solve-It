@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q8",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 8,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $p(x)$ be a polynomial. When $p(x)$ is divided by $x+1$, the remainder is $2$. If $p(x)$ is divisible by $x-1$, find the remainder when $p(x)$ is divided by $x^{2}-1$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$x+1$"
+    },
+    {
+      "label": "B.",
+      "text": "$x-1$"
+    },
+    {
+      "label": "C.",
+      "text": "$-x+1$"
+    },
+    {
+      "label": "D.",
+      "text": "$-x-1$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-04",
+    "topicIds": [
+      "cp-04"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

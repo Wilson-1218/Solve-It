@@ -1,0 +1,27 @@
+{
+  "id": "dse-2021-p1-q6",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 6,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "The marked price of a shirt is higher than its cost by $\\$80$. The shirt is sold at a discount of 10% on its marked price. After selling the shirt, the percentage profit is 30%. Find the marked price of the shirt.",
+  "parts": [],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-05",
+    "topicIds": [
+      "jr-05"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

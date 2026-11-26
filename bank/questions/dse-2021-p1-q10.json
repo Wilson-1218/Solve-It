@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p1-q10",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 10,
+  "type": "conventional",
+  "marks": 6,
+  "stem": "It is given that $f(x)$ is partly constant and partly varies as $(x+4)^{2}$. Suppose that $f(-3)=0$ and $f(2)=105$.",
+  "parts": [
+    {
+      "id": "q10a",
+      "label": "(a)",
+      "stem": "Find $f(0)$.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q10b",
+      "label": "(b)",
+      "stem": "Denote the graph of $y=f(x)+3$ by $G$.\n\n(i) Write down the $y$-intercept of $G$.\n\n(ii) Find the $x$-intercept(s) of $G$.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-06",
+    "topicIds": [
+      "cp-06"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

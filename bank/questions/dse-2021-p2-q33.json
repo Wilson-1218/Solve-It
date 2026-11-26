@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q33",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 33,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $a$, $b$ and $c$ be positive constants. On the same rectangular coordinate system, the graph of $y=a+\\log_{b}x$ and the graph of $y=\\log_{c}x$ cut the $x$-axis at the points $S$ and $T$ respectively. Denote the origin by $O$. Find $OT:OS$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$1:b^{a}$"
+    },
+    {
+      "label": "B.",
+      "text": "$1:c^{a}$"
+    },
+    {
+      "label": "C.",
+      "text": "$b^{a}:1$"
+    },
+    {
+      "label": "D.",
+      "text": "$c^{a}:1$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-03",
+    "topicIds": [
+      "cp-03",
+      "jr-26"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

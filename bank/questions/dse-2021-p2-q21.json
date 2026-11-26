@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q21",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 21,
+  "type": "mc",
+  "marks": null,
+  "stem": "If $ABCDEFGH$ is a regular 8-sided polygon, which of the following are true?\n\nI. $AG//BF$\n\nII. $BD=EG$\n\nIII. $\\angle CAG=2\\angle BDH$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I and II only"
+    },
+    {
+      "label": "B.",
+      "text": "I and III only"
+    },
+    {
+      "label": "C.",
+      "text": "II and III only"
+    },
+    {
+      "label": "D.",
+      "text": "I, II and III"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-20",
+    "topicIds": [
+      "jr-20"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

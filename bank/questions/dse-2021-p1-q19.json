@@ -1,0 +1,54 @@
+{
+  "id": "dse-2021-p1-q19",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 19,
+  "type": "conventional",
+  "marks": 12,
+  "stem": "Let $f(x)=x^{2}-12kx-14x+36k^{2}+89k+53$, where $k$ is a positive constant. On the same rectangular coordinate system, denote the vertex of the graph of $y=f(x)$ and the vertex of the graph of $y=f(14-x)$ by $Q$ and $R$ respectively.",
+  "parts": [
+    {
+      "id": "q19a",
+      "label": "(a)",
+      "stem": "Using the method of completing the square, express, in terms of $k$, the coordinates of $Q$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q19b",
+      "label": "(b)",
+      "stem": "Write down, in terms of $k$, the coordinates of $R$.",
+      "marks": 1,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q19c",
+      "label": "(c)",
+      "stem": "The coordinates of the point $S$ are $(7, 4-3k)$. Denote the inscribed circle of $\\triangle QRS$ by $C$.\n\n(i) Express, in terms of $k$, the equation of the straight line which passes through $Q$ and $S$.\n\n(ii) Express, in terms of $k$, the equation of $C$.\n\n(iii) Suppose that $QS$ is the tangent to $C$ at the point $T$. Let $U$ be the centre of $C$. It is given that the coordinates of the point $V$ are $(-29,-14)$. Is it possible that $STUV$ is a rectangle? Explain your answer.",
+      "marks": 9,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-01",
+    "topicIds": [
+      "cp-01",
+      "cp-10",
+      "cp-02"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

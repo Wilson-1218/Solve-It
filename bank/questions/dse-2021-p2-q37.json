@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q37",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 37,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $k$ be a constant. Find the range of values of $k$ such that $x^{2}+kx+k+8\\geq 0$ for any real number $x$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$-8\\leq k\\leq 4$"
+    },
+    {
+      "label": "B.",
+      "text": "$-4\\leq k\\leq 8$"
+    },
+    {
+      "label": "C.",
+      "text": "$k\\leq -8$ or $k\\geq 4$"
+    },
+    {
+      "label": "D.",
+      "text": "$k\\leq -4$ or $k\\geq 8$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-08",
+    "topicIds": [
+      "cp-08"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

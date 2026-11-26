@@ -1,0 +1,159 @@
+{
+  "id": "dse-2021-p1-q8",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 8,
+  "type": "conventional",
+  "marks": 5,
+  "stem": "In Figure 1, $AB$ produced and $CD$ produced meet at the point $E$. It is given that $\\angle CAE=\\angle BDE$.",
+  "parts": [
+    {
+      "id": "q8a",
+      "label": "(a)",
+      "stem": "Prove that $\\triangle ACE \\sim \\triangle DBE$.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q8b",
+      "label": "(b)",
+      "stem": "It is given that $AC=25$ cm, $AE=60$ cm, $CE=65$ cm and $BD=15$ cm.\n\n(i) Is $\\triangle ACE$ a right-angled triangle? Explain your answer.\n\n(ii) Find the area of $\\triangle BDE$.",
+      "marks": 5,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": {
+    "id": "q8f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 220,
+        "y": 80
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 100,
+        "y": 300
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 429,
+        "y": 300
+      },
+      {
+        "op": "addPoint",
+        "id": "E",
+        "x": 580,
+        "y": 300
+      },
+      {
+        "op": "addPoint",
+        "id": "U",
+        "x": 429,
+        "y": 20,
+        "hidden": true
+      },
+      {
+        "op": "addIntersection",
+        "id": "B",
+        "of1": {
+          "type": "line",
+          "a": "A",
+          "b": "E"
+        },
+        "of2": {
+          "type": "line",
+          "a": "D",
+          "b": "U"
+        }
+      },
+      {
+        "op": "addSegment",
+        "id": "AC",
+        "a": "A",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "AE",
+        "a": "A",
+        "b": "E"
+      },
+      {
+        "op": "addSegment",
+        "id": "CE",
+        "a": "C",
+        "b": "E"
+      },
+      {
+        "op": "addSegment",
+        "id": "BD",
+        "a": "B",
+        "b": "D"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": -4,
+        "oy": -18,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 8,
+        "oy": -18,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": -18,
+        "oy": 6,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": 0,
+        "oy": 18,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 18,
+        "oy": 4,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p1-q8.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-22",
+    "topicIds": [
+      "jr-22",
+      "jr-25"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

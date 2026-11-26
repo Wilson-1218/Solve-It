@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q42",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 42,
+  "type": "mc",
+  "marks": null,
+  "stem": "A committee is formed by 20 students and 10 teachers. If 7 members are selected from the committee to form a choir consisting of at least 4 students, how many different choirs can be formed?",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "581400"
+    },
+    {
+      "label": "B.",
+      "text": "873120"
+    },
+    {
+      "label": "C.",
+      "text": "1162800"
+    },
+    {
+      "label": "D.",
+      "text": "1744200"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-15",
+    "topicIds": [
+      "cp-15"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

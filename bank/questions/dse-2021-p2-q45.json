@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q45",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 45,
+  "type": "mc",
+  "marks": null,
+  "stem": "It is given that $\\mathrm{T}(n)$ is the $n$th term of an arithmetic sequence. Let $x_{1}$, $y_{1}$ and $z_{1}$ be the median, the range and the variance of the group of numbers $\\{\\mathrm{T}(1),\\mathrm{T}(2),\\mathrm{T}(3),\\ldots,\\mathrm{T}(49)\\}$ respectively while $x_{2}$, $y_{2}$ and $z_{2}$ be the median, the range and the variance of the group of numbers $\\{\\mathrm{T}(51),\\mathrm{T}(52),\\mathrm{T}(53),\\ldots,\\mathrm{T}(99)\\}$ respectively. Which of the following must be true?\n\nI. $x_{1}<x_{2}$\n\nII. $y_{1}=y_{2}$\n\nIII. $z_{1}>z_{2}$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I only"
+    },
+    {
+      "label": "B.",
+      "text": "II only"
+    },
+    {
+      "label": "C.",
+      "text": "I and III only"
+    },
+    {
+      "label": "D.",
+      "text": "II and III only"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-07",
+    "topicIds": [
+      "cp-07",
+      "cp-17"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

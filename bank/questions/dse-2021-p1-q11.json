@@ -1,0 +1,75 @@
+{
+  "id": "dse-2021-p1-q11",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 11,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "The table below shows the distribution of the numbers of tokens got by a group of children in a game.",
+  "parts": [
+    {
+      "id": "q11a",
+      "label": "(a)",
+      "stem": "Find the mean of the distribution.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q11b",
+      "label": "(b)",
+      "stem": "Are the median and the mode of the distribution equal? Explain your answer.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q11c",
+      "label": "(c)",
+      "stem": "If $n$ more children play the game and each of them gets 5 tokens, write down\n\n(i) the value of $n$ such that the mean of the distribution is increased by 1;\n\n(ii) the least value of $n$ such that the median of the distribution is increased by 2;\n\n(iii) the greatest value of $n$ such that the mode of the distribution remains unchanged.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": {
+    "rows": [
+      [
+        "Number of tokens got",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      [
+        "Number of children",
+        "15",
+        "9",
+        "2",
+        "5",
+        "4",
+        "2",
+        "5"
+      ]
+    ]
+  },
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-30",
+    "topicIds": [
+      "jr-30"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

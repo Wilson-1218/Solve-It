@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p1-q17",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 17,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "Let $A(n)$ be the $n$th term of an arithmetic sequence. It is given that $A(5)=26$ and $A(12)=61$.",
+  "parts": [
+    {
+      "id": "q17a",
+      "label": "(a)",
+      "stem": "Find $A(1)$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q17b",
+      "label": "(b)",
+      "stem": "Suppose that $\\log_2 G(n)=A(n)$ for any positive integer $n$. Find the greatest value of $k$ such that $\\log_8\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)<999$.",
+      "marks": 5,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-07",
+    "topicIds": [
+      "cp-07",
+      "cp-03"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

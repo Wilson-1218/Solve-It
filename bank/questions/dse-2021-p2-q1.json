@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q1",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 1,
+  "type": "mc",
+  "marks": null,
+  "stem": "$\\dfrac{(2^{n})(8^{3n})}{64^{n}}=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$4^{n}$."
+    },
+    {
+      "label": "B.",
+      "text": "$4^{2n}$."
+    },
+    {
+      "label": "C.",
+      "text": "$4^{-3n}$."
+    },
+    {
+      "label": "D.",
+      "text": "$4^{-4n}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-10",
+    "topicIds": [
+      "jr-10",
+      "jr-11"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

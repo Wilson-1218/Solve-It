@@ -1,0 +1,10 @@
+{
+  "id": "cp-01",
+  "name": "Quadratic equations in one unknown",
+  "level": "compulsory",
+  "strand": "Number and Algebra",
+  "questionIds": [
+    "dse-2021-p1-q19",
+    "dse-2021-p2-q35"
+  ]
+}

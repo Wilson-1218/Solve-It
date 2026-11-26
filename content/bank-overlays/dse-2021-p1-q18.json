@@ -1,0 +1,42 @@
+{
+  "id": "dse-2021-p1-q18",
+  "solveIt": {
+    "locate": {
+      "prompt": {
+        "zh-HK": "平面 ACD 與底面 BCDE 的交線是 CD。用三垂線定理：在底面從 E 向 CD 作垂線，垂足記為 F。EF 在底面，AF 在平面 ACD，兩者都垂直 CD，夾角就是二面角的平面角。",
+        "en": "Plane ACD meets the base BCDE in CD. By the theorem of three perpendiculars, drop a perpendicular from E to CD on the base and call the foot F. EF lies in the base and AF lies in plane ACD; both are perpendicular to CD, so the angle between them is the plane angle of the dihedral angle."
+      },
+      "hint": {
+        "zh-HK": "AE 垂直底面，所以 AE 垂直 CD。只要再作 EF ⊥ CD，AF 就也垂直 CD。先不要判斷這個角是否大於 30°。",
+        "en": "AE is perpendicular to the base, so AE is perpendicular to CD. After EF ⊥ CD, AF is perpendicular to CD as well. Do not decide yet whether the angle exceeds 30°."
+      },
+      "solutionOps": [
+        { "op": "addPoint", "id": "F", "x": 357.47, "y": 316.58, "role": "solution" },
+        { "op": "addSegment", "id": "EF", "a": "E", "b": "F", "style": "dashed", "role": "solution" },
+        { "op": "addRightAngle", "vertex": "F", "arm1": "E", "arm2": "C", "size": 14, "role": "solution" },
+        { "op": "addLabel", "pointId": "F", "text": "F", "ox": 14, "oy": 16, "role": "solution" }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "(a) 用兩條高把梯形分成直角三角形。(b) 用平面角 ∠AFE。",
+        "en": "(a) Split the trapezium with the two heights. (b) Use the plane angle ∠AFE."
+      },
+      "reason": {
+        "zh-HK": "AD ∥ BC，高垂直於兩底。二面角的平面角是交線 CD 的兩條垂線 EF 與 AF 的夾角。",
+        "en": "AD ∥ BC, so the heights are perpendicular to both bases. The plane angle of the dihedral angle is the angle between EF and AF, the two lines perpendicular to CD."
+      },
+      "steps": [
+        { "tex": "\\angle BAP=40^{\\circ}", "note": { "zh-HK": "從 A、D 向 BC 作高，AP ⊥ BC。∠BAD = 50°，所以 ∠BAP = 40°。", "en": "Drop perpendiculars from A and D to BC. ∠BAD = 50°, so ∠BAP = 40°." } },
+        { "tex": "AP=45\\cos 40^{\\circ}", "note": { "zh-HK": "直角三角形 ABP 的鄰邊，AB = 45 cm。", "en": "Adjacent side in right triangle ABP, AB = 45 cm." } },
+        { "tex": "CD\\cos 20^{\\circ}=45\\cos 40^{\\circ}", "note": { "zh-HK": "∠ADC = 70°，高與 CD 的夾角是 20°，兩高相等。", "en": "∠ADC = 70°, so the height meets CD at 20°, and the heights are equal." } },
+        { "tex": "CD=\\dfrac{45\\cos 40^{\\circ}}{\\cos 20^{\\circ}}\\approx 36.7\\ \\text{cm}", "note": { "zh-HK": "(a) 的長度。", "en": "The length in (a)." } },
+        { "tex": "\\angle AFE", "note": { "zh-HK": "(b)(ii) 比較這個平面角與 30°：先由 (a) 和 BC = 40 cm 求出 AF、EF，再用 tan 或餘弦。題目要的是是否超過，不是只猜。", "en": "(b)(ii) Compare this plane angle with 30°: from (a) and BC = 40 cm find AF and EF, then use tangent or cosine. The question asks whether it exceeds 30°, not for a guess." } }
+      ],
+      "result": {
+        "zh-HK": "(a) CD ≈ 36.7 cm。(b) 平面角是 ∠AFE；作圖先得到 EF ⊥ CD。",
+        "en": "(a) CD ≈ 36.7 cm. (b) The plane angle is ∠AFE; the construction first gives EF ⊥ CD."
+      }
+    }
+  }
+}

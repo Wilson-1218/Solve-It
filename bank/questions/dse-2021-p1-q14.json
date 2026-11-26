@@ -1,0 +1,52 @@
+{
+  "id": "dse-2021-p1-q14",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 14,
+  "type": "conventional",
+  "marks": 8,
+  "stem": "The base radius of the solid right circular cylinder $X$ and the base radius of the solid right circular cone $Y$ are equal. The heights of $X$ and $Y$ are 20 cm and 24 cm respectively. The volume of the solid right circular cone $Z$ is equal to the sum of the volume of $X$ and the volume of $Y$. The base radius of $Z$ is equal to the base diameter of $X$. A craftsman finds that the volume of $Y$ is $800\\pi$ cm$^{3}$.",
+  "parts": [
+    {
+      "id": "q14a",
+      "label": "(a)",
+      "stem": "Find the base radius of $Y$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q14b",
+      "label": "(b)",
+      "stem": "Are $Y$ and $Z$ similar? Explain your answer.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q14c",
+      "label": "(c)",
+      "stem": "The craftsman claims that the sum of the curved surface area of $X$ and the curved surface area of $Y$ is greater than the curved surface area of $Z$. Do you agree? Explain your answer.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-18",
+    "topicIds": [
+      "jr-18"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

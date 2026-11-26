@@ -1,0 +1,174 @@
+{
+  "id": "dse-2021-p2-q22",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 22,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, $ABCDE$ is a circle. If $AC=BD$, $\\angle AED=96^{\\circ}$ and $\\angle BDC=14^{\\circ}$, then $\\angle CAD=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$41^{\\circ}$."
+    },
+    {
+      "label": "B.",
+      "text": "$44^{\\circ}$."
+    },
+    {
+      "label": "C.",
+      "text": "$49^{\\circ}$."
+    },
+    {
+      "label": "D.",
+      "text": "$55^{\\circ}$."
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q22f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "O",
+        "x": 210,
+        "y": 200,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 95.3,
+        "y": 192
+      },
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 323.9,
+        "y": 216
+      },
+      {
+        "op": "addPoint",
+        "id": "E",
+        "x": 280.8,
+        "y": 290.6
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 174.5,
+        "y": 90.6
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 253.1,
+        "y": 93.4
+      },
+      {
+        "op": "addCircle",
+        "id": "cir",
+        "centerId": "O",
+        "throughId": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "DA",
+        "a": "D",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "DE",
+        "a": "D",
+        "b": "E"
+      },
+      {
+        "op": "addSegment",
+        "id": "EA",
+        "a": "E",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "DC",
+        "a": "D",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "CA",
+        "a": "C",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "DB",
+        "a": "D",
+        "b": "B"
+      },
+      {
+        "op": "addAngleArc",
+        "vertex": "A",
+        "arm1": "C",
+        "arm2": "D"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": 14,
+        "oy": 4,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 8,
+        "oy": -14,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": -4,
+        "oy": -16,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": -16,
+        "oy": 0,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 12,
+        "oy": 12,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q22.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-11",
+    "topicIds": [
+      "cp-11"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

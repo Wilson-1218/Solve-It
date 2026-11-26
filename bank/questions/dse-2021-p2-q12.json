@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q12",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 12,
+  "type": "mc",
+  "marks": null,
+  "stem": "If $w$ varies directly as the square of $x$ and inversely as the cube of $y$, which of the following must be constant?",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{x}{w^{2}y^{6}}$"
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{x^{2}}{wy^{3}}$"
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{w}{x^{2}y^{3}}$"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{w^{2}}{xy^{2}}$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-06",
+    "topicIds": [
+      "cp-06"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "dse-2021-p1-q12",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 12,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "The polynomial $p(x)$ is divisible by $x-5$. When $p(x)$ is divided by $x^{2}+x+1$, the quotient and the remainder are $2x^{2}-37$ and $cx+c-1$ respectively, where $c$ is a constant.",
+  "parts": [
+    {
+      "id": "q12a",
+      "label": "(a)",
+      "stem": "Find $c$.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q12b",
+      "label": "(b)",
+      "stem": "Prove that $x+3$ is a factor of $p(x)$.",
+      "marks": 1,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q12c",
+      "label": "(c)",
+      "stem": "Someone claims that all the roots of the equation $p(x)=0$ are real numbers. Is the claim correct? Explain your answer.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-04",
+    "topicIds": [
+      "cp-04"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

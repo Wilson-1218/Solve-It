@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q3",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 3,
+  "type": "mc",
+  "marks": null,
+  "stem": "$(u+v)(u-v)(u-1)=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$u^{3}+u^{2}+uv^{2}+v^{2}$."
+    },
+    {
+      "label": "B.",
+      "text": "$u^{3}+u^{2}-uv^{2}+v^{2}$."
+    },
+    {
+      "label": "C.",
+      "text": "$u^{3}-u^{2}-uv^{2}+v^{2}$."
+    },
+    {
+      "label": "D.",
+      "text": "$u^{3}-u^{2}-uv^{2}-v^{2}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-11",
+    "topicIds": [
+      "jr-11"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

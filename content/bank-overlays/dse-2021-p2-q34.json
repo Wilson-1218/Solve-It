@@ -1,0 +1,66 @@
+{
+  "id": "dse-2021-p2-q34",
+  "solveIt": {
+    "locate": {
+      "prompt": {
+        "zh-HK": "在原有的 log₅ y 對 log₅ x 直線上標出截距 (−4, 0) 和 (0, 2)，並寫出截距式／斜率式 log₅ y = (1/2) log₅ x + 2。先不要把式子改寫成選項。",
+        "en": "On the given line of log₅ y against log₅ x, mark the intercepts (−4, 0) and (0, 2), and write the intercept-slope form log₅ y = (1/2) log₅ x + 2. Do not rewrite it as an option yet."
+      },
+      "hint": {
+        "zh-HK": "直線穿過橫軸刻度 −4 和縱軸刻度 2。斜率是兩截距的rise over run。",
+        "en": "The line meets the horizontal tick at −4 and the vertical tick at 2. The slope is the rise over the run between those intercepts."
+      },
+      "solutionOps": [
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "u": -4,
+          "v": 0,
+          "role": "solution",
+          "projectX": true,
+          "projectY": true,
+          "xTickLabel": "-4",
+          "label": "(-4, 0)"
+        },
+        {
+          "op": "addPlotPoint",
+          "plotId": "plot",
+          "u": 0,
+          "v": 2,
+          "role": "solution",
+          "projectX": true,
+          "projectY": true,
+          "yTickLabel": "2",
+          "label": "(0, 2)"
+        },
+        {
+          "op": "addText",
+          "x": 36,
+          "y": 28,
+          "text": "log_5 y = (1/2) log_5 x + 2",
+          "size": 15,
+          "role": "solution"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "用截距式 log₅ y = (1/2) log₅ x + 2。",
+        "en": "Use log₅ y = (1/2) log₅ x + 2."
+      },
+      "reason": {
+        "zh-HK": "兩點 (−4, 0)、(0, 2) 決定斜率 (2−0)/(0−(−4)) = 1/2，縱截距是 2。",
+        "en": "The points (−4, 0) and (0, 2) give slope (2−0)/(0−(−4)) = 1/2, and the vertical intercept is 2."
+      },
+      "steps": [
+        { "tex": "\\log_5 y=\\dfrac{1}{2}\\log_5 x+2", "note": { "zh-HK": "由截距寫出直線。", "en": "The line from the intercepts." } },
+        { "tex": "y=5^{\\frac{1}{2}\\log_5 x+2}=25\\sqrt{x}", "note": { "zh-HK": "5 的冪還原 y。", "en": "Restore y from the power of 5." } },
+        { "tex": "\\dfrac{y^{2}}{x}=625", "note": { "zh-HK": "兩邊平方後除以 x。", "en": "Square both sides, then divide by x." } }
+      ],
+      "result": {
+        "zh-HK": "必須成立的是 C：y²/x = 625。",
+        "en": "The statement that must be true is C: y²/x = 625."
+      }
+    }
+  }
+}

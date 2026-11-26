@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q7",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 7,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $f(x)=(x+h)(x-3)+k$, where $h$ and $k$ are constants. If $f(0)=f(8)=1$, find $k$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$-14$"
+    },
+    {
+      "label": "B.",
+      "text": "$-5$"
+    },
+    {
+      "label": "C.",
+      "text": "$20$"
+    },
+    {
+      "label": "D.",
+      "text": "$31$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-02",
+    "topicIds": [
+      "cp-02",
+      "jr-11"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

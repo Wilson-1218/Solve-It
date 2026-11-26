@@ -1,0 +1,27 @@
+{
+  "id": "dse-2021-p1-q5",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 5,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "The number of stickers owned by a boy is 3 times that owned by a girl. If the boy gives 20 of his stickers to the girl, then the number of stickers owned by the girl is 2 times that owned by the boy. Find the total number of stickers owned by the boy and the girl.",
+  "parts": [],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-09",
+    "topicIds": [
+      "jr-09"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

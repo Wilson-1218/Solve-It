@@ -1,0 +1,161 @@
+{
+  "id": "dse-2021-p2-q24",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 24,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, $\\dfrac{AB}{CD}=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$\\cos\\theta\\sin\\phi$."
+    },
+    {
+      "label": "B.",
+      "text": "$\\sin\\theta\\cos\\phi$."
+    },
+    {
+      "label": "C.",
+      "text": "$\\tan\\theta\\cos\\phi$."
+    },
+    {
+      "label": "D.",
+      "text": "$\\tan\\theta\\sin\\phi$."
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q24f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 40,
+        "y": 170
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 150,
+        "y": 210
+      },
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 201.3,
+        "y": 69
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 201.3,
+        "y": 210
+      },
+      {
+        "op": "addSegment",
+        "id": "DC",
+        "a": "D",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "CA",
+        "a": "C",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "CB",
+        "a": "C",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "BA",
+        "a": "B",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "DA",
+        "a": "D",
+        "b": "A"
+      },
+      {
+        "op": "addRightAngle",
+        "vertex": "C",
+        "arm1": "D",
+        "arm2": "A"
+      },
+      {
+        "op": "addRightAngle",
+        "vertex": "B",
+        "arm1": "C",
+        "arm2": "A"
+      },
+      {
+        "op": "addAngleArc",
+        "vertex": "D",
+        "arm1": "C",
+        "arm2": "A",
+        "text": "θ"
+      },
+      {
+        "op": "addAngleArc",
+        "vertex": "C",
+        "arm1": "B",
+        "arm2": "A",
+        "text": "φ"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": -14,
+        "oy": 8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": 0,
+        "oy": 16,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 12,
+        "oy": 8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": 12,
+        "oy": -8,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q24.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-22",
+    "topicIds": [
+      "jr-22"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

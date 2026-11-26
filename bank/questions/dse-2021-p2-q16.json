@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q16",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 16,
+  "type": "mc",
+  "marks": null,
+  "stem": "The sum of the total surface areas of two solid hemispheres is $351\\pi$ cm$^{2}$. If the ratio of the radius of the smaller hemisphere to the radius of the larger hemisphere is $2:3$, then the difference of the volumes of the two hemispheres is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$342\\pi$ cm$^{3}$."
+    },
+    {
+      "label": "B.",
+      "text": "$630\\pi$ cm$^{3}$."
+    },
+    {
+      "label": "C.",
+      "text": "$684\\pi$ cm$^{3}$."
+    },
+    {
+      "label": "D.",
+      "text": "$1260\\pi$ cm$^{3}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-18",
+    "topicIds": [
+      "jr-18"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

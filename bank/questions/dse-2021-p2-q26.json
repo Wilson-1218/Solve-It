@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q26",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 26,
+  "type": "mc",
+  "marks": null,
+  "stem": "The coordinates of the points $A$, $B$ and $C$ are $(3,3)$, $(5,8)$ and $(9,2)$ respectively. Let $P$ be a point such that $AP$ is a median of $\\triangle ABC$. Find the equation of the straight line which passes through $A$ and $P$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$x-2y+3=0$"
+    },
+    {
+      "label": "B.",
+      "text": "$2x-3y+1=0$"
+    },
+    {
+      "label": "C.",
+      "text": "$2x-3y+3=0$"
+    },
+    {
+      "label": "D.",
+      "text": "$3x+2y-15=0$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-10",
+    "topicIds": [
+      "cp-10"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

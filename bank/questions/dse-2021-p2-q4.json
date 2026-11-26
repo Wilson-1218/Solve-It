@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q4",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 4,
+  "type": "mc",
+  "marks": null,
+  "stem": "$\\dfrac{6}{n-6}-\\dfrac{7}{n-7}=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{n}{(n-6)(n-7)}$."
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{n}{(n-6)(7-n)}$."
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{n+84}{(n-6)(n-7)}$."
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{n+84}{(n-6)(7-n)}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-07",
+    "topicIds": [
+      "jr-07"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q23",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 23,
+  "type": "mc",
+  "marks": null,
+  "stem": "The coordinates of the point $P$ are $(7,-5)$. $P$ is reflected with respect to the $y$-axis to the point $Q$. $Q$ is then rotated clockwise about the origin through $90^{\\circ}$ to the point $R$. Find the $x$-coordinate of $R$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$-7$"
+    },
+    {
+      "label": "B.",
+      "text": "$-5$"
+    },
+    {
+      "label": "C.",
+      "text": "$5$"
+    },
+    {
+      "label": "D.",
+      "text": "$7$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-26",
+    "topicIds": [
+      "jr-26"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

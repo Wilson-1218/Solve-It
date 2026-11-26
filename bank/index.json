@@ -1,0 +1,1166 @@
+{
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "questionCount": 64,
+  "topics": [
+    {
+      "id": "cp-01",
+      "name": "Quadratic equations in one unknown",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "cp-02",
+      "name": "Functions and their graphs",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "cp-03",
+      "name": "Exponential and logarithmic functions",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "cp-04",
+      "name": "More about polynomials",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "cp-05",
+      "name": "More about equations",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 1
+    },
+    {
+      "id": "cp-06",
+      "name": "Variations",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "cp-07",
+      "name": "Arithmetic and geometric sequences and their summation",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 4
+    },
+    {
+      "id": "cp-08",
+      "name": "Inequalities and linear programming",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 4
+    },
+    {
+      "id": "cp-09",
+      "name": "More about graphs of functions",
+      "level": "compulsory",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "cp-10",
+      "name": "Equations of straight lines",
+      "level": "compulsory",
+      "strand": "Measures, Shape and Space",
+      "count": 2
+    },
+    {
+      "id": "cp-11",
+      "name": "Basic properties of circles",
+      "level": "compulsory",
+      "strand": "Measures, Shape and Space",
+      "count": 2
+    },
+    {
+      "id": "cp-12",
+      "name": "Loci",
+      "level": "compulsory",
+      "strand": "Measures, Shape and Space",
+      "count": 1
+    },
+    {
+      "id": "cp-13",
+      "name": "Equations of circles",
+      "level": "compulsory",
+      "strand": "Measures, Shape and Space",
+      "count": 2
+    },
+    {
+      "id": "cp-14",
+      "name": "More about trigonometry",
+      "level": "compulsory",
+      "strand": "Measures, Shape and Space",
+      "count": 1
+    },
+    {
+      "id": "cp-15",
+      "name": "Permutations and combinations",
+      "level": "compulsory",
+      "strand": "Data Handling",
+      "count": 2
+    },
+    {
+      "id": "cp-16",
+      "name": "More about probability",
+      "level": "compulsory",
+      "strand": "Data Handling",
+      "count": 1
+    },
+    {
+      "id": "cp-17",
+      "name": "Measures of dispersion",
+      "level": "compulsory",
+      "strand": "Data Handling",
+      "count": 3
+    },
+    {
+      "id": "cp-18",
+      "name": "Uses and abuses of statistics",
+      "level": "compulsory",
+      "strand": "Data Handling",
+      "count": 0
+    },
+    {
+      "id": "cp-19",
+      "name": "Further applications",
+      "level": "compulsory",
+      "strand": "Further Learning",
+      "count": 0
+    },
+    {
+      "id": "cp-20",
+      "name": "Inquiry and investigation",
+      "level": "compulsory",
+      "strand": "Further Learning",
+      "count": 0
+    },
+    {
+      "id": "jr-01",
+      "name": "Basic computation",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "jr-02",
+      "name": "Directed numbers",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "jr-03",
+      "name": "Approximate values and numerical estimation",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 1
+    },
+    {
+      "id": "jr-04",
+      "name": "Rational and irrational numbers",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "jr-05",
+      "name": "Using percentages",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "jr-06",
+      "name": "Rates, ratios and proportions",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "jr-07",
+      "name": "Algebraic expressions",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 1
+    },
+    {
+      "id": "jr-08",
+      "name": "Linear equations in one unknown",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "jr-09",
+      "name": "Linear equations in two unknowns",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 1
+    },
+    {
+      "id": "jr-10",
+      "name": "Laws of integral indices",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 3
+    },
+    {
+      "id": "jr-11",
+      "name": "Polynomials",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "jr-12",
+      "name": "Identities",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "jr-13",
+      "name": "Formulae",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 2
+    },
+    {
+      "id": "jr-14",
+      "name": "Linear inequalities in one unknown",
+      "level": "junior",
+      "strand": "Number and Algebra",
+      "count": 0
+    },
+    {
+      "id": "jr-15",
+      "name": "Errors in measurement",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 0
+    },
+    {
+      "id": "jr-16",
+      "name": "Arc lengths and areas of sectors",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 1
+    },
+    {
+      "id": "jr-17",
+      "name": "3-D figures",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 0
+    },
+    {
+      "id": "jr-18",
+      "name": "Mensuration",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 3
+    },
+    {
+      "id": "jr-19",
+      "name": "Angles and parallel lines",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 2
+    },
+    {
+      "id": "jr-20",
+      "name": "Polygons",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 1
+    },
+    {
+      "id": "jr-21",
+      "name": "Congruent triangles",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 0
+    },
+    {
+      "id": "jr-22",
+      "name": "Similar triangles",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 3
+    },
+    {
+      "id": "jr-23",
+      "name": "Quadrilaterals",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 2
+    },
+    {
+      "id": "jr-24",
+      "name": "Centres of triangles",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 1
+    },
+    {
+      "id": "jr-25",
+      "name": "Pythagoras' theorem",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 0
+    },
+    {
+      "id": "jr-26",
+      "name": "Rectangular coordinate system",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 1
+    },
+    {
+      "id": "jr-27",
+      "name": "Trigonometry",
+      "level": "junior",
+      "strand": "Measures, Shape and Space",
+      "count": 0
+    },
+    {
+      "id": "jr-28",
+      "name": "Organisation of data",
+      "level": "junior",
+      "strand": "Data Handling",
+      "count": 0
+    },
+    {
+      "id": "jr-29",
+      "name": "Presentation of data",
+      "level": "junior",
+      "strand": "Data Handling",
+      "count": 0
+    },
+    {
+      "id": "jr-30",
+      "name": "Measures of central tendency",
+      "level": "junior",
+      "strand": "Data Handling",
+      "count": 2
+    },
+    {
+      "id": "jr-31",
+      "name": "Probability",
+      "level": "junior",
+      "strand": "Data Handling",
+      "count": 1
+    },
+    {
+      "id": "jr-32",
+      "name": "Inquiry and investigation",
+      "level": "junior",
+      "strand": "Further Learning",
+      "count": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "dse-2021-p1-q1",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 1,
+      "type": "conventional",
+      "primaryTopic": "jr-10",
+      "topicIds": [
+        "jr-10"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q2",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 2,
+      "type": "conventional",
+      "primaryTopic": "jr-13",
+      "topicIds": [
+        "jr-13"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q3",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 3,
+      "type": "conventional",
+      "primaryTopic": "jr-11",
+      "topicIds": [
+        "jr-11"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q4",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 4,
+      "type": "conventional",
+      "primaryTopic": "cp-08",
+      "topicIds": [
+        "cp-08",
+        "jr-14"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q5",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 5,
+      "type": "conventional",
+      "primaryTopic": "jr-09",
+      "topicIds": [
+        "jr-09"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q6",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 6,
+      "type": "conventional",
+      "primaryTopic": "jr-05",
+      "topicIds": [
+        "jr-05"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q7",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 7,
+      "type": "conventional",
+      "primaryTopic": "cp-14",
+      "topicIds": [
+        "cp-14"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q8",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 8,
+      "type": "conventional",
+      "primaryTopic": "jr-22",
+      "topicIds": [
+        "jr-22",
+        "jr-25"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q9",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(1)",
+      "qNo": 9,
+      "type": "conventional",
+      "primaryTopic": "cp-17",
+      "topicIds": [
+        "cp-17"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q10",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 10,
+      "type": "conventional",
+      "primaryTopic": "cp-06",
+      "topicIds": [
+        "cp-06"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q11",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 11,
+      "type": "conventional",
+      "primaryTopic": "jr-30",
+      "topicIds": [
+        "jr-30"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q12",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 12,
+      "type": "conventional",
+      "primaryTopic": "cp-04",
+      "topicIds": [
+        "cp-04"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q13",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 13,
+      "type": "conventional",
+      "primaryTopic": "cp-13",
+      "topicIds": [
+        "cp-13",
+        "cp-12"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q14",
+      "year": 2021,
+      "paper": "P1",
+      "section": "A(2)",
+      "qNo": 14,
+      "type": "conventional",
+      "primaryTopic": "jr-18",
+      "topicIds": [
+        "jr-18"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q15",
+      "year": 2021,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 15,
+      "type": "conventional",
+      "primaryTopic": "cp-15",
+      "topicIds": [
+        "cp-15",
+        "jr-31"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q16",
+      "year": 2021,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 16,
+      "type": "conventional",
+      "primaryTopic": "cp-08",
+      "topicIds": [
+        "cp-08",
+        "cp-10"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q17",
+      "year": 2021,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 17,
+      "type": "conventional",
+      "primaryTopic": "cp-07",
+      "topicIds": [
+        "cp-07",
+        "cp-03"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q18",
+      "year": 2021,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 18,
+      "type": "conventional",
+      "primaryTopic": "jr-19",
+      "topicIds": [
+        "jr-19",
+        "cp-14"
+      ]
+    },
+    {
+      "id": "dse-2021-p1-q19",
+      "year": 2021,
+      "paper": "P1",
+      "section": "B",
+      "qNo": 19,
+      "type": "conventional",
+      "primaryTopic": "cp-01",
+      "topicIds": [
+        "cp-01",
+        "cp-10",
+        "cp-02"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q1",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 1,
+      "type": "mc",
+      "primaryTopic": "jr-10",
+      "topicIds": [
+        "jr-10",
+        "jr-11"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q2",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 2,
+      "type": "mc",
+      "primaryTopic": "jr-13",
+      "topicIds": [
+        "jr-13"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q3",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 3,
+      "type": "mc",
+      "primaryTopic": "jr-11",
+      "topicIds": [
+        "jr-11"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q4",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 4,
+      "type": "mc",
+      "primaryTopic": "jr-07",
+      "topicIds": [
+        "jr-07"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q5",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 5,
+      "type": "mc",
+      "primaryTopic": "jr-03",
+      "topicIds": [
+        "jr-03"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q6",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 6,
+      "type": "mc",
+      "primaryTopic": "jr-06",
+      "topicIds": [
+        "jr-06",
+        "jr-13",
+        "jr-12"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q7",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 7,
+      "type": "mc",
+      "primaryTopic": "cp-02",
+      "topicIds": [
+        "cp-02",
+        "jr-11"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q8",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 8,
+      "type": "mc",
+      "primaryTopic": "cp-04",
+      "topicIds": [
+        "cp-04"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q9",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 9,
+      "type": "mc",
+      "primaryTopic": "jr-05",
+      "topicIds": [
+        "jr-05"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q10",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 10,
+      "type": "mc",
+      "primaryTopic": "cp-08",
+      "topicIds": [
+        "cp-08",
+        "jr-14"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q11",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 11,
+      "type": "mc",
+      "primaryTopic": "jr-06",
+      "topicIds": [
+        "jr-06",
+        "jr-07"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q12",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 12,
+      "type": "mc",
+      "primaryTopic": "cp-06",
+      "topicIds": [
+        "cp-06"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q13",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 13,
+      "type": "mc",
+      "primaryTopic": "cp-07",
+      "topicIds": [
+        "cp-07"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q14",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 14,
+      "type": "mc",
+      "primaryTopic": "cp-02",
+      "topicIds": [
+        "cp-02"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q15",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 15,
+      "type": "mc",
+      "primaryTopic": "jr-18",
+      "topicIds": [
+        "jr-18",
+        "jr-20"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q16",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 16,
+      "type": "mc",
+      "primaryTopic": "jr-18",
+      "topicIds": [
+        "jr-18"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q17",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 17,
+      "type": "mc",
+      "primaryTopic": "jr-16",
+      "topicIds": [
+        "jr-16"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q18",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 18,
+      "type": "mc",
+      "primaryTopic": "jr-19",
+      "topicIds": [
+        "jr-19"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q19",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 19,
+      "type": "mc",
+      "primaryTopic": "jr-22",
+      "topicIds": [
+        "jr-22"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q20",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 20,
+      "type": "mc",
+      "primaryTopic": "jr-23",
+      "topicIds": [
+        "jr-23"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q21",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 21,
+      "type": "mc",
+      "primaryTopic": "jr-20",
+      "topicIds": [
+        "jr-20"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q22",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 22,
+      "type": "mc",
+      "primaryTopic": "cp-11",
+      "topicIds": [
+        "cp-11"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q23",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 23,
+      "type": "mc",
+      "primaryTopic": "jr-26",
+      "topicIds": [
+        "jr-26"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q24",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 24,
+      "type": "mc",
+      "primaryTopic": "jr-22",
+      "topicIds": [
+        "jr-22"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q25",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 25,
+      "type": "mc",
+      "primaryTopic": "cp-12",
+      "topicIds": [
+        "cp-12",
+        "jr-26"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q26",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 26,
+      "type": "mc",
+      "primaryTopic": "cp-10",
+      "topicIds": [
+        "cp-10"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q27",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 27,
+      "type": "mc",
+      "primaryTopic": "cp-10",
+      "topicIds": [
+        "cp-10",
+        "cp-13"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q28",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 28,
+      "type": "mc",
+      "primaryTopic": "jr-31",
+      "topicIds": [
+        "jr-31",
+        "cp-17",
+        "jr-29"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q29",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 29,
+      "type": "mc",
+      "primaryTopic": "cp-17",
+      "topicIds": [
+        "cp-17"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q30",
+      "year": 2021,
+      "paper": "P2",
+      "section": "A",
+      "qNo": 30,
+      "type": "mc",
+      "primaryTopic": "jr-30",
+      "topicIds": [
+        "jr-30"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q31",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 31,
+      "type": "mc",
+      "primaryTopic": "cp-05",
+      "topicIds": [
+        "cp-05"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q32",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 32,
+      "type": "mc",
+      "primaryTopic": "jr-10",
+      "topicIds": [
+        "jr-10"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q33",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 33,
+      "type": "mc",
+      "primaryTopic": "cp-03",
+      "topicIds": [
+        "cp-03",
+        "jr-26"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q34",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 34,
+      "type": "mc",
+      "primaryTopic": "cp-03",
+      "topicIds": [
+        "cp-03"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q35",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 35,
+      "type": "mc",
+      "primaryTopic": "cp-01",
+      "topicIds": [
+        "cp-01"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q36",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 36,
+      "type": "mc",
+      "primaryTopic": "cp-07",
+      "topicIds": [
+        "cp-07"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q37",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 37,
+      "type": "mc",
+      "primaryTopic": "cp-08",
+      "topicIds": [
+        "cp-08"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q38",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 38,
+      "type": "mc",
+      "primaryTopic": "jr-23",
+      "topicIds": [
+        "jr-23"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q39",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 39,
+      "type": "mc",
+      "primaryTopic": "cp-11",
+      "topicIds": [
+        "cp-11"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q40",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 40,
+      "type": "mc",
+      "primaryTopic": "cp-13",
+      "topicIds": [
+        "cp-13"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q41",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 41,
+      "type": "mc",
+      "primaryTopic": "jr-24",
+      "topicIds": [
+        "jr-24",
+        "jr-26"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q42",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 42,
+      "type": "mc",
+      "primaryTopic": "cp-15",
+      "topicIds": [
+        "cp-15"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q43",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 43,
+      "type": "mc",
+      "primaryTopic": "cp-16",
+      "topicIds": [
+        "cp-16",
+        "jr-31"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q44",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 44,
+      "type": "mc",
+      "primaryTopic": "cp-17",
+      "topicIds": [
+        "cp-17",
+        "jr-30"
+      ]
+    },
+    {
+      "id": "dse-2021-p2-q45",
+      "year": 2021,
+      "paper": "P2",
+      "section": "B",
+      "qNo": 45,
+      "type": "mc",
+      "primaryTopic": "cp-07",
+      "topicIds": [
+        "cp-07",
+        "cp-17"
+      ]
+    }
+  ]
+}

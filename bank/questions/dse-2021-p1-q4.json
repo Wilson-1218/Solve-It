@@ -1,0 +1,37 @@
+{
+  "id": "dse-2021-p1-q4",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 4,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "(a) Find the range of values of $x$ which satisfy both\n$$\\dfrac{7(x-2)}{5}+11>3(x-1)\\quad\\text{and}\\quad x+4\\geq 0.$$",
+  "parts": [
+    {
+      "id": "q4b",
+      "label": "(b)",
+      "stem": "How many positive integers satisfy both inequalities in (a)?",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-08",
+    "topicIds": [
+      "cp-08",
+      "jr-14"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

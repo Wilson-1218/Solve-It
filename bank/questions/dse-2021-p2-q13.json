@@ -1,0 +1,342 @@
+{
+  "id": "dse-2021-p2-q13",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 13,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, the 1st pattern consists of 3 dots. For any positive integer $n$, the $(n+1)$th pattern is formed by adding $(2n+3)$ dots to the $n$th pattern. Find the number of dots in the 8th pattern.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "63"
+    },
+    {
+      "label": "B.",
+      "text": "75"
+    },
+    {
+      "label": "C.",
+      "text": "80"
+    },
+    {
+      "label": "D.",
+      "text": "99"
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q13f",
+    "ops": [
+      {
+        "op": "addText",
+        "x": 36,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 64,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 50,
+        "y": 60,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 130,
+        "y": 42,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 152,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 174,
+        "y": 42,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 141,
+        "y": 58,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 163,
+        "y": 58,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 136,
+        "y": 76,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 152,
+        "y": 80,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 168,
+        "y": 76,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 250,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 270,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 290,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 310,
+        "y": 36,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 260,
+        "y": 54,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 280,
+        "y": 54,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 300,
+        "y": 54,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 250,
+        "y": 72,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 270,
+        "y": 72,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 290,
+        "y": 72,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 310,
+        "y": 72,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 260,
+        "y": 90,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 280,
+        "y": 90,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 300,
+        "y": 90,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addText",
+        "x": 280,
+        "y": 108,
+        "text": "●",
+        "size": 16
+      },
+      {
+        "op": "addPoint",
+        "id": "r1a",
+        "x": 78,
+        "y": 58
+      },
+      {
+        "op": "addPoint",
+        "id": "r1b",
+        "x": 112,
+        "y": 58
+      },
+      {
+        "op": "addPoint",
+        "id": "r1u",
+        "x": 100,
+        "y": 51
+      },
+      {
+        "op": "addPoint",
+        "id": "r1d",
+        "x": 100,
+        "y": 65
+      },
+      {
+        "op": "addSegment",
+        "id": "r1s",
+        "a": "r1a",
+        "b": "r1b"
+      },
+      {
+        "op": "addSegment",
+        "id": "r1su",
+        "a": "r1u",
+        "b": "r1b"
+      },
+      {
+        "op": "addSegment",
+        "id": "r1sd",
+        "a": "r1d",
+        "b": "r1b"
+      },
+      {
+        "op": "addPoint",
+        "id": "r2a",
+        "x": 188,
+        "y": 58
+      },
+      {
+        "op": "addPoint",
+        "id": "r2b",
+        "x": 228,
+        "y": 58
+      },
+      {
+        "op": "addPoint",
+        "id": "r2u",
+        "x": 216,
+        "y": 51
+      },
+      {
+        "op": "addPoint",
+        "id": "r2d",
+        "x": 216,
+        "y": 65
+      },
+      {
+        "op": "addSegment",
+        "id": "r2s",
+        "a": "r2a",
+        "b": "r2b"
+      },
+      {
+        "op": "addSegment",
+        "id": "r2su",
+        "a": "r2u",
+        "b": "r2b"
+      },
+      {
+        "op": "addSegment",
+        "id": "r2sd",
+        "a": "r2d",
+        "b": "r2b"
+      },
+      {
+        "op": "addText",
+        "x": 348,
+        "y": 72,
+        "text": "…",
+        "size": 18
+      },
+      {
+        "op": "addPoint",
+        "id": "padL",
+        "x": 8,
+        "y": 24,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "padR",
+        "x": 392,
+        "y": 120,
+        "hidden": true
+      },
+      {
+        "op": "setView",
+        "x": 200,
+        "y": 72,
+        "scale": 1
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q13.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-07",
+    "topicIds": [
+      "cp-07"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

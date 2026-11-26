@@ -1,0 +1,155 @@
+{
+  "id": "dse-2021-p2-q18",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 18,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, $AB=BC$ and $AB//CD$. Let $E$ be the point of intersection of $AD$ and $BC$. If $\\angle ADC=28^{\\circ}$ and $\\angle AEB=94^{\\circ}$, then $\\angle CAD=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$30^{\\circ}$."
+    },
+    {
+      "label": "B.",
+      "text": "$33^{\\circ}$."
+    },
+    {
+      "label": "C.",
+      "text": "$36^{\\circ}$."
+    },
+    {
+      "label": "D.",
+      "text": "$39^{\\circ}$."
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q18f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 90,
+        "y": 310
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 211.6,
+        "y": 145.8
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 300,
+        "y": 330
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 387.5,
+        "y": 211.8
+      },
+      {
+        "op": "addSegment",
+        "id": "AB",
+        "a": "A",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "BC",
+        "a": "B",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "AC",
+        "a": "A",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "AD",
+        "a": "A",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "CD",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addIntersection",
+        "id": "E",
+        "of1": "AD",
+        "of2": "BC"
+      },
+      {
+        "op": "addAngleArc",
+        "vertex": "A",
+        "arm1": "C",
+        "arm2": "D"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": -16,
+        "oy": 12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 0,
+        "oy": -16,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": 14,
+        "oy": 10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": 14,
+        "oy": -8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 12,
+        "oy": -8,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q18.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-19",
+    "topicIds": [
+      "jr-19"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q2",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 2,
+  "type": "mc",
+  "marks": null,
+  "stem": "If $m(m-a)=a(1-m)$, then $a=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$m$."
+    },
+    {
+      "label": "B.",
+      "text": "$2m$."
+    },
+    {
+      "label": "C.",
+      "text": "$m^{2}$."
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{m^{2}+m}{2}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-13",
+    "topicIds": [
+      "jr-13"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

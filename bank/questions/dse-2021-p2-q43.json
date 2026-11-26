@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q43",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 43,
+  "type": "mc",
+  "marks": null,
+  "stem": "A bag contains 7 red balls, 3 yellow balls and 5 black balls. A child repeats drawing one ball at a time randomly from the bag without replacement until a black ball is drawn. Find the probability that the child needs at most three draws.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{4}{7}$"
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{5}{9}$"
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{19}{27}$"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{67}{91}$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-16",
+    "topicIds": [
+      "cp-16",
+      "jr-31"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "dse-2021-p2-q28",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 28,
+  "type": "mc",
+  "marks": null,
+  "stem": "The stem-and-leaf diagram below shows the distribution of the weights (in kg) of a group of workers.\n\nIf a worker is randomly selected from the group, find the probability that the weight of the selected worker is not less than the lower quartile of the distribution.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{1}{4}$"
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{1}{5}$"
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{1}{6}$"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{5}{6}$"
+    }
+  ],
+  "table": {
+    "rows": [
+      [
+        "Stem (tens)",
+        "Leaf (units)",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      [
+        "5",
+        "3",
+        "6",
+        "7",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      [
+        "6",
+        "1",
+        "2",
+        "2",
+        "2",
+        "6",
+        "8",
+        " ",
+        " "
+      ],
+      [
+        "7",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7",
+        "7",
+        "9",
+        "9"
+      ],
+      [
+        "8",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6",
+        "7",
+        "8",
+        " "
+      ]
+    ]
+  },
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-31",
+    "topicIds": [
+      "jr-31",
+      "cp-17",
+      "jr-29"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

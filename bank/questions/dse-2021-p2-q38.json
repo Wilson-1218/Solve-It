@@ -1,0 +1,207 @@
+{
+  "id": "dse-2021-p2-q38",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 38,
+  "type": "mc",
+  "marks": null,
+  "stem": "The figure shows the rectangle $ABCD$, where $AB=960$ cm and $BC=597$ cm. Let $E$, $F$ and $G$ be points lying on $AB$, $BC$ and $CD$ respectively such that $AE=638$ cm, $BF=280$ cm and $CG=480$ cm. Denote the point of intersection of $AF$ and $EG$ by $H$. Find $DH$ correct to the nearest cm.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$728$ cm"
+    },
+    {
+      "label": "B.",
+      "text": "$729$ cm"
+    },
+    {
+      "label": "C.",
+      "text": "$741$ cm"
+    },
+    {
+      "label": "D.",
+      "text": "$742$ cm"
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q38f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 360,
+        "y": 239
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 40,
+        "y": 239
+      },
+      {
+        "op": "addSegment",
+        "id": "AB",
+        "a": "A",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "BC",
+        "a": "B",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "CD",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "DA",
+        "a": "D",
+        "b": "A"
+      },
+      {
+        "op": "addRatioPoint",
+        "id": "E",
+        "a": "A",
+        "b": "B",
+        "m": 638,
+        "n": 322
+      },
+      {
+        "op": "addRatioPoint",
+        "id": "F",
+        "a": "B",
+        "b": "C",
+        "m": 280,
+        "n": 317
+      },
+      {
+        "op": "addMidpoint",
+        "id": "G",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "EG",
+        "a": "E",
+        "b": "G"
+      },
+      {
+        "op": "addSegment",
+        "id": "AF",
+        "a": "A",
+        "b": "F"
+      },
+      {
+        "op": "addIntersection",
+        "id": "H",
+        "of1": "EG",
+        "of2": "AF"
+      },
+      {
+        "op": "addSegment",
+        "id": "DH",
+        "a": "D",
+        "b": "H"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": -14,
+        "oy": -8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 12,
+        "oy": -8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": 12,
+        "oy": 10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": -14,
+        "oy": 10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 0,
+        "oy": -14,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "F",
+        "text": "F",
+        "ox": 14,
+        "oy": 0,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "G",
+        "text": "G",
+        "ox": 0,
+        "oy": 14,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "H",
+        "text": "H",
+        "ox": 12,
+        "oy": -6,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q38.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-23",
+    "topicIds": [
+      "jr-23"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

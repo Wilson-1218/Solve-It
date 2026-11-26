@@ -10,13 +10,15 @@ import { useSequence } from "@/components/sequence-provider";
 import { getLesson, getQuestion, getQuestionsForTopic, getTopic, strandById } from "@/lib/catalogue";
 import { questionLead } from "@/lib/catalogue/preview";
 import type { PaperPlacement } from "@/lib/catalogue/types";
+import { BankBlock } from "@/components/bank-block";
+import type { BankQuestion } from "@/lib/bank/types";
 import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 const filters: Array<PaperPlacement | "all"> = ["all", "paper1-a1", "paper1-a2", "paper1-b", "paper2"];
 
-export function TopicDetail({ topicId }: { topicId: string }) {
+export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; bankQuestions?: BankQuestion[] }) {
   const topic = getTopic(topicId);
   const { locale } = useLocale();
   const { sequence } = useSequence();
@@ -158,6 +160,8 @@ export function TopicDetail({ topicId }: { topicId: string }) {
           </div>
         )}
       </section>
+
+      <BankBlock questions={bankQuestions} />
 
       <nav className="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
         {index < 0 ? <p className="text-sm text-muted-foreground">{copy.notInSequence[locale]}</p> : <span />}

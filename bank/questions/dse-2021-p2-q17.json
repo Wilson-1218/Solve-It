@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q17",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 17,
+  "type": "mc",
+  "marks": null,
+  "stem": "The area of the sector $OAB$ is $\\pi$ cm$^{2}$, where $O$ is the centre of the sector $OAB$. If $\\angle AOB=90^{\\circ}$, which of the following are true?\n\nI. The radius of the sector $OAB$ is $2$ cm.\n\nII. The perimeter of the sector $OAB$ is $\\pi$ cm.\n\nIII. The area of the circle passing through $O$, $A$ and $B$ is $2\\pi$ cm$^{2}$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I and II only"
+    },
+    {
+      "label": "B.",
+      "text": "I and III only"
+    },
+    {
+      "label": "C.",
+      "text": "II and III only"
+    },
+    {
+      "label": "D.",
+      "text": "I, II and III"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-16",
+    "topicIds": [
+      "jr-16"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

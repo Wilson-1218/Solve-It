@@ -1,0 +1,10 @@
+{
+  "id": "cp-15",
+  "name": "Permutations and combinations",
+  "level": "compulsory",
+  "strand": "Data Handling",
+  "questionIds": [
+    "dse-2021-p1-q15",
+    "dse-2021-p2-q42"
+  ]
+}

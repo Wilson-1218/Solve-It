@@ -1,0 +1,277 @@
+{
+  "id": "dse-2021-p1-q18",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 18,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "(a) A thin metal sheet $ABCD$ is in the shape of a trapezium, where $AD \\parallel BC$. It is given that $AB=45$ cm, $\\angle ADC=70^{\\circ}$ and $\\angle BAD=50^{\\circ}$. Find $CD$.",
+  "parts": [
+    {
+      "id": "q18b",
+      "label": "(b)",
+      "stem": "The metal sheet $ABCD$ described in (a) is now given. Let $E$ be a point lying on $AD$ such that $BE$ is perpendicular to $AD$. The metal sheet is folded along $BE$ such that $AE$ is perpendicular to the plane $BCDE$. Three thin triangular metal sheets are placed to this folded metal sheet to form a pyramid (see Figure 2). It is found that $BC=40$ cm.",
+      "marks": null,
+      "figure": {
+        "id": "q18f",
+        "ops": [
+          {
+            "op": "addPoint",
+            "id": "A",
+            "x": 280,
+            "y": 60
+          },
+          {
+            "op": "addPoint",
+            "id": "E",
+            "x": 255,
+            "y": 190
+          },
+          {
+            "op": "addPoint",
+            "id": "B",
+            "x": 90,
+            "y": 340
+          },
+          {
+            "op": "addPoint",
+            "id": "C",
+            "x": 310,
+            "y": 355
+          },
+          {
+            "op": "addPoint",
+            "id": "D",
+            "x": 520,
+            "y": 185
+          },
+          {
+            "op": "addSegment",
+            "id": "AE",
+            "a": "A",
+            "b": "E",
+            "style": "dashed"
+          },
+          {
+            "op": "addSegment",
+            "id": "AB",
+            "a": "A",
+            "b": "B"
+          },
+          {
+            "op": "addSegment",
+            "id": "BE",
+            "a": "B",
+            "b": "E",
+            "style": "dashed"
+          },
+          {
+            "op": "addSegment",
+            "id": "ED",
+            "a": "E",
+            "b": "D",
+            "style": "dashed"
+          },
+          {
+            "op": "addSegment",
+            "id": "AD",
+            "a": "A",
+            "b": "D"
+          },
+          {
+            "op": "addSegment",
+            "id": "AC",
+            "a": "A",
+            "b": "C"
+          },
+          {
+            "op": "addSegment",
+            "id": "BC",
+            "a": "B",
+            "b": "C"
+          },
+          {
+            "op": "addSegment",
+            "id": "CD",
+            "a": "C",
+            "b": "D"
+          },
+          {
+            "op": "addLabel",
+            "pointId": "A",
+            "text": "A",
+            "ox": 0,
+            "oy": -18,
+            "size": 16
+          },
+          {
+            "op": "addLabel",
+            "pointId": "E",
+            "text": "E",
+            "ox": -18,
+            "oy": 0,
+            "size": 16
+          },
+          {
+            "op": "addLabel",
+            "pointId": "B",
+            "text": "B",
+            "ox": -16,
+            "oy": 14,
+            "size": 16
+          },
+          {
+            "op": "addLabel",
+            "pointId": "C",
+            "text": "C",
+            "ox": 4,
+            "oy": 18,
+            "size": 16
+          },
+          {
+            "op": "addLabel",
+            "pointId": "D",
+            "text": "D",
+            "ox": 18,
+            "oy": -6,
+            "size": 16
+          }
+        ],
+        "svgPath": "bank/figures/dse-2021-p1-q18-q18b.svg"
+      },
+      "parts": [
+        {
+          "id": "q18bi",
+          "label": "(i)",
+          "stem": "Find $\\angle CAD$.",
+          "marks": null,
+          "figure": null,
+          "parts": []
+        },
+        {
+          "id": "q18bii",
+          "label": "(ii)",
+          "stem": "Does the angle between the plane $ACD$ and the plane $BCDE$ exceed $30^{\\circ}$? Explain your answer.",
+          "marks": 5,
+          "figure": null,
+          "parts": []
+        }
+      ]
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-19",
+    "topicIds": [
+      "jr-19",
+      "cp-14"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": {
+      "prompt": {
+        "zh-HK": "平面 ACD 與底面 BCDE 的交線是 CD。用三垂線定理：在底面從 E 向 CD 作垂線，垂足記為 F。EF 在底面，AF 在平面 ACD，兩者都垂直 CD，夾角就是二面角的平面角。",
+        "en": "Plane ACD meets the base BCDE in CD. By the theorem of three perpendiculars, drop a perpendicular from E to CD on the base and call the foot F. EF lies in the base and AF lies in plane ACD; both are perpendicular to CD, so the angle between them is the plane angle of the dihedral angle."
+      },
+      "hint": {
+        "zh-HK": "AE 垂直底面，所以 AE 垂直 CD。只要再作 EF ⊥ CD，AF 就也垂直 CD。先不要判斷這個角是否大於 30°。",
+        "en": "AE is perpendicular to the base, so AE is perpendicular to CD. After EF ⊥ CD, AF is perpendicular to CD as well. Do not decide yet whether the angle exceeds 30°."
+      },
+      "solutionOps": [
+        {
+          "op": "addPoint",
+          "id": "F",
+          "x": 357.47,
+          "y": 316.58,
+          "role": "solution"
+        },
+        {
+          "op": "addSegment",
+          "id": "EF",
+          "a": "E",
+          "b": "F",
+          "style": "dashed",
+          "role": "solution"
+        },
+        {
+          "op": "addRightAngle",
+          "vertex": "F",
+          "arm1": "E",
+          "arm2": "C",
+          "size": 14,
+          "role": "solution"
+        },
+        {
+          "op": "addLabel",
+          "pointId": "F",
+          "text": "F",
+          "ox": 14,
+          "oy": 16,
+          "role": "solution"
+        }
+      ]
+    },
+    "calculate": {
+      "chosen": {
+        "zh-HK": "(a) 用兩條高把梯形分成直角三角形。(b) 用平面角 ∠AFE。",
+        "en": "(a) Split the trapezium with the two heights. (b) Use the plane angle ∠AFE."
+      },
+      "reason": {
+        "zh-HK": "AD ∥ BC，高垂直於兩底。二面角的平面角是交線 CD 的兩條垂線 EF 與 AF 的夾角。",
+        "en": "AD ∥ BC, so the heights are perpendicular to both bases. The plane angle of the dihedral angle is the angle between EF and AF, the two lines perpendicular to CD."
+      },
+      "steps": [
+        {
+          "tex": "\\angle BAP=40^{\\circ}",
+          "note": {
+            "zh-HK": "從 A、D 向 BC 作高，AP ⊥ BC。∠BAD = 50°，所以 ∠BAP = 40°。",
+            "en": "Drop perpendiculars from A and D to BC. ∠BAD = 50°, so ∠BAP = 40°."
+          }
+        },
+        {
+          "tex": "AP=45\\cos 40^{\\circ}",
+          "note": {
+            "zh-HK": "直角三角形 ABP 的鄰邊，AB = 45 cm。",
+            "en": "Adjacent side in right triangle ABP, AB = 45 cm."
+          }
+        },
+        {
+          "tex": "CD\\cos 20^{\\circ}=45\\cos 40^{\\circ}",
+          "note": {
+            "zh-HK": "∠ADC = 70°，高與 CD 的夾角是 20°，兩高相等。",
+            "en": "∠ADC = 70°, so the height meets CD at 20°, and the heights are equal."
+          }
+        },
+        {
+          "tex": "CD=\\dfrac{45\\cos 40^{\\circ}}{\\cos 20^{\\circ}}\\approx 36.7\\ \\text{cm}",
+          "note": {
+            "zh-HK": "(a) 的長度。",
+            "en": "The length in (a)."
+          }
+        },
+        {
+          "tex": "\\angle AFE",
+          "note": {
+            "zh-HK": "(b)(ii) 比較這個平面角與 30°：先由 (a) 和 BC = 40 cm 求出 AF、EF，再用 tan 或餘弦。題目要的是是否超過，不是只猜。",
+            "en": "(b)(ii) Compare this plane angle with 30°: from (a) and BC = 40 cm find AF and EF, then use tangent or cosine. The question asks whether it exceeds 30°, not for a guess."
+          }
+        }
+      ],
+      "result": {
+        "zh-HK": "(a) CD ≈ 36.7 cm。(b) 平面角是 ∠AFE；作圖先得到 EF ⊥ CD。",
+        "en": "(a) CD ≈ 36.7 cm. (b) The plane angle is ∠AFE; the construction first gives EF ⊥ CD."
+      }
+    }
+  },
+  "figureRender": {
+    "viewBox": "0 0 658.00 469.00",
+    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"658\" height=\"469\" viewBox=\"0 0 658.00 469.00\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"294.00\" y1=\"28.00\" x2=\"259.00\" y2=\"210.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<line x1=\"294.00\" y1=\"28.00\" x2=\"28.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"28.00\" y1=\"420.00\" x2=\"259.00\" y2=\"210.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<line x1=\"259.00\" y1=\"210.00\" x2=\"630.00\" y2=\"203.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<line x1=\"294.00\" y1=\"28.00\" x2=\"630.00\" y2=\"203.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"294.00\" y1=\"28.00\" x2=\"336.00\" y2=\"441.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"28.00\" y1=\"420.00\" x2=\"336.00\" y2=\"441.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"336.00\" y1=\"441.00\" x2=\"630.00\" y2=\"203.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<text x=\"294.00\" y=\"2.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"233.80\" y=\"210.00\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"5.60\" y=\"439.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"341.60\" y=\"466.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"655.20\" y=\"194.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n</svg>\n",
+    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"658\" height=\"469\" viewBox=\"0 0 658.00 469.00\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"294.00\" y1=\"28.00\" x2=\"259.00\" y2=\"210.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<line x1=\"294.00\" y1=\"28.00\" x2=\"28.00\" y2=\"420.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"28.00\" y1=\"420.00\" x2=\"259.00\" y2=\"210.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<line x1=\"259.00\" y1=\"210.00\" x2=\"630.00\" y2=\"203.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<line x1=\"294.00\" y1=\"28.00\" x2=\"630.00\" y2=\"203.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"294.00\" y1=\"28.00\" x2=\"336.00\" y2=\"441.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"28.00\" y1=\"420.00\" x2=\"336.00\" y2=\"441.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"336.00\" y1=\"441.00\" x2=\"630.00\" y2=\"203.00\" stroke=\"#111\" stroke-width=\"4.87\" stroke-linecap=\"round\" />\n<line x1=\"259.00\" y1=\"210.00\" x2=\"402.46\" y2=\"387.21\" stroke=\"#dc2626\" stroke-width=\"4.87\" stroke-linecap=\"round\" stroke-dasharray=\"21.93 16.45\" />\n<polyline points=\"374.55,352.74 340.07,380.64 367.98,415.12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4.63\" />\n<text x=\"294.00\" y=\"2.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"233.80\" y=\"210.00\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"5.60\" y=\"439.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"341.60\" y=\"466.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"655.20\" y=\"194.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"422.06\" y=\"409.61\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"34.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"9.63\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">F</text>\n</svg>\n"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "dse-2021-p1-q9",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 9,
+  "type": "conventional",
+  "marks": 5,
+  "stem": "The bar chart below shows the distribution of the numbers of books read by a group of students in a year.",
+  "parts": [
+    {
+      "id": "q9lead",
+      "label": "",
+      "stem": "If a student is randomly selected from the group, then the probability that the selected student reads fewer than 26 books in the year is $\\dfrac{7}{10}$.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q9a",
+      "label": "(a)",
+      "stem": "Find $k$.",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q9b",
+      "label": "(b)",
+      "stem": "Write down the range, the inter-quartile range and the standard deviation of the distribution.",
+      "marks": 5,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": {
+    "id": "q9f",
+    "ops": [
+      {
+        "op": "addBarChart",
+        "id": "books",
+        "x": 220,
+        "y": 460,
+        "plotW": 420,
+        "plotH": 240,
+        "categories": [
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28"
+        ],
+        "values": [
+          12,
+          28,
+          16,
+          9,
+          11,
+          4
+        ],
+        "yMin": 0,
+        "yMax": 34,
+        "yTicks": [
+          -1
+        ],
+        "xLabel": "Number of books read",
+        "yLabel": "Number of students",
+        "yLabelMode": "rotate",
+        "barPattern": "hatch",
+        "showGrid": false
+      },
+      {
+        "op": "addPoint",
+        "id": "boxTL",
+        "x": 220,
+        "y": 220,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "boxTR",
+        "x": 640,
+        "y": 220,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "boxBR",
+        "x": 640,
+        "y": 460,
+        "hidden": true
+      },
+      {
+        "op": "addSegment",
+        "id": "boxTop",
+        "a": "boxTL",
+        "b": "boxTR"
+      },
+      {
+        "op": "addSegment",
+        "id": "boxRight",
+        "a": "boxTR",
+        "b": "boxBR"
+      },
+      {
+        "op": "addText",
+        "id": "chartTitle",
+        "x": 430,
+        "y": 188,
+        "text": "Distribution of the numbers of books read by the group of students in the year",
+        "size": 15,
+        "align": "center"
+      },
+      {
+        "op": "addPoint",
+        "id": "titleL",
+        "x": 120,
+        "y": 188,
+        "hidden": true
+      },
+      {
+        "op": "addPoint",
+        "id": "titleR",
+        "x": 740,
+        "y": 188,
+        "hidden": true
+      },
+      {
+        "op": "addText",
+        "id": "v23",
+        "x": 255,
+        "y": 359,
+        "text": "12",
+        "size": 16,
+        "align": "center"
+      },
+      {
+        "op": "addText",
+        "id": "v24",
+        "x": 325,
+        "y": 246,
+        "text": "k",
+        "size": 16,
+        "align": "center"
+      },
+      {
+        "op": "addText",
+        "id": "v25",
+        "x": 395,
+        "y": 331,
+        "text": "16",
+        "size": 16,
+        "align": "center"
+      },
+      {
+        "op": "addText",
+        "id": "v26",
+        "x": 465,
+        "y": 380,
+        "text": "9",
+        "size": 16,
+        "align": "center"
+      },
+      {
+        "op": "addText",
+        "id": "v27",
+        "x": 535,
+        "y": 366,
+        "text": "11",
+        "size": 16,
+        "align": "center"
+      },
+      {
+        "op": "addText",
+        "id": "v28",
+        "x": 605,
+        "y": 416,
+        "text": "4",
+        "size": 16,
+        "align": "center"
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p1-q9.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-17",
+    "topicIds": [
+      "cp-17"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

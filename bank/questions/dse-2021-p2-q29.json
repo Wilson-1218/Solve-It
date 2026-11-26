@@ -1,0 +1,97 @@
+{
+  "id": "dse-2021-p2-q29",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 29,
+  "type": "mc",
+  "marks": null,
+  "stem": "The box-and-whisker diagram below shows the distribution of the ages of a group of researchers. Find the inter-quartile range of the distribution.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "5"
+    },
+    {
+      "label": "B.",
+      "text": "10"
+    },
+    {
+      "label": "C.",
+      "text": "20"
+    },
+    {
+      "label": "D.",
+      "text": "34"
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q29f",
+    "ops": [
+      {
+        "op": "addBoxWhisker",
+        "y": 150,
+        "min": 100,
+        "q1": 140,
+        "median": 220,
+        "q3": 240,
+        "max": 300,
+        "ticks": [
+          {
+            "pos": 80,
+            "label": "20"
+          },
+          {
+            "pos": 120,
+            "label": "24"
+          },
+          {
+            "pos": 160,
+            "label": "28"
+          },
+          {
+            "pos": 200,
+            "label": "32"
+          },
+          {
+            "pos": 240,
+            "label": "36"
+          },
+          {
+            "pos": 280,
+            "label": "40"
+          },
+          {
+            "pos": 320,
+            "label": "44"
+          }
+        ],
+        "boxHeight": 36,
+        "showAxis": true,
+        "axisLabel": "Age"
+      },
+      {
+        "op": "setView",
+        "x": 231,
+        "y": 150,
+        "scale": 1
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q29.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-17",
+    "topicIds": [
+      "cp-17"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q9",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 9,
+  "type": "mc",
+  "marks": null,
+  "stem": "In a school, $33\\%$ of the students are overweight. It is given that $60\\%$ of the students in the school are girls and $45\\%$ of the girls are overweight. If $x\\%$ of the boys in the school are overweight, then $x=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$15$."
+    },
+    {
+      "label": "B.",
+      "text": "$18$."
+    },
+    {
+      "label": "C.",
+      "text": "$25$."
+    },
+    {
+      "label": "D.",
+      "text": "$55$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-05",
+    "topicIds": [
+      "jr-05"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

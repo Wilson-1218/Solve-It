@@ -1,0 +1,199 @@
+{
+  "id": "dse-2021-p2-q19",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 19,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, $ABCD$ is a rectangle. Let $E$ be a point lying on $AC$ such that $BE$ is perpendicular to $AC$. $BE$ is produced to the point $F$ such that $CF=AD$. Denote the point of intersection of $BF$ and $CD$ by $G$. Which of the following are true?\n\nI. $\\angle DAE=\\angle DGF$\n\nII. $\\triangle BCE\\sim\\triangle CGE$\n\nIII. $\\triangle BCE\\cong\\triangle FCE$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I and II only"
+    },
+    {
+      "label": "B.",
+      "text": "I and III only"
+    },
+    {
+      "label": "C.",
+      "text": "II and III only"
+    },
+    {
+      "label": "D.",
+      "text": "I, II and III"
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q19f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 70,
+        "y": 250
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 330,
+        "y": 250
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 330,
+        "y": 70
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 70,
+        "y": 70
+      },
+      {
+        "op": "addPoint",
+        "id": "F",
+        "x": 161.5,
+        "y": 6.6
+      },
+      {
+        "op": "addSegment",
+        "id": "AB",
+        "a": "A",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "BC",
+        "a": "B",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "CD",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "DA",
+        "a": "D",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "AC",
+        "a": "A",
+        "b": "C"
+      },
+      {
+        "op": "addFoot",
+        "pointId": "B",
+        "a": "A",
+        "b": "C",
+        "footId": "E",
+        "marker": false,
+        "drawSegment": false
+      },
+      {
+        "op": "addSegment",
+        "id": "BF",
+        "a": "B",
+        "b": "F"
+      },
+      {
+        "op": "addSegment",
+        "id": "CF",
+        "a": "C",
+        "b": "F"
+      },
+      {
+        "op": "addIntersection",
+        "id": "G",
+        "of1": "BF",
+        "of2": "CD"
+      },
+      {
+        "op": "addRightAngle",
+        "vertex": "E",
+        "arm1": "B",
+        "arm2": "A",
+        "size": 18
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": -14,
+        "oy": 12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 12,
+        "oy": 12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": 12,
+        "oy": -10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": -14,
+        "oy": -10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 10,
+        "oy": 8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "F",
+        "text": "F",
+        "ox": 12,
+        "oy": -12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "G",
+        "text": "G",
+        "ox": 0,
+        "oy": -14,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q19.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-22",
+    "topicIds": [
+      "jr-22"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

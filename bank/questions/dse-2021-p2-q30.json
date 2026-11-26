@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q30",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 30,
+  "type": "mc",
+  "marks": null,
+  "stem": "The mean of $70$ integers is $32$. If the mean of $30$ of these $70$ integers is $24$, then the mean of the remaining $40$ integers is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$38$."
+    },
+    {
+      "label": "B.",
+      "text": "$40$."
+    },
+    {
+      "label": "C.",
+      "text": "$43$."
+    },
+    {
+      "label": "D.",
+      "text": "$74$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-30",
+    "topicIds": [
+      "jr-30"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

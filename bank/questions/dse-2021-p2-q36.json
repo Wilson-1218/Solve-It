@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q36",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 36,
+  "type": "mc",
+  "marks": null,
+  "stem": "If $p$, $q$, $r$, $s$ is a geometric sequence, which of the following must be true?\n\nI. $ps=qr$\n\nII. $p+s=q+r$\n\nIII. $p<q<r<s$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I only"
+    },
+    {
+      "label": "B.",
+      "text": "II only"
+    },
+    {
+      "label": "C.",
+      "text": "I and III only"
+    },
+    {
+      "label": "D.",
+      "text": "II and III only"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-07",
+    "topicIds": [
+      "cp-07"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

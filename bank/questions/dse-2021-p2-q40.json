@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q40",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 40,
+  "type": "mc",
+  "marks": null,
+  "stem": "If the straight line $4x=3y$ and the circle $x^{2}+y^{2}-4x-22y+75=0$ intersect at the points $M$ and $N$, then the equation of the circle with $MN$ as a diameter is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$(x-6)^{2}+(y-8)^{2}=25$."
+    },
+    {
+      "label": "B.",
+      "text": "$(x-8)^{2}+(y-6)^{2}=25$."
+    },
+    {
+      "label": "C.",
+      "text": "$(x-6)^{2}+(y-8)^{2}=100$."
+    },
+    {
+      "label": "D.",
+      "text": "$(x-8)^{2}+(y-6)^{2}=100$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-13",
+    "topicIds": [
+      "cp-13"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

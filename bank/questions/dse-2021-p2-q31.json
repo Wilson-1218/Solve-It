@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q31",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 31,
+  "type": "mc",
+  "marks": null,
+  "stem": "The H.C.F. and the L.C.M. of three expressions are $x^{2}y^{2}z$ and $x^{3}y^{4}z^{5}$ respectively. If the first expression and the second expression are $x^{3}y^{2}z^{2}$ and $x^{3}y^{3}z^{5}$ respectively, then the third expression is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$x^{2}y^{4}z$."
+    },
+    {
+      "label": "B.",
+      "text": "$x^{2}y^{4}z^{2}$."
+    },
+    {
+      "label": "C.",
+      "text": "$x^{3}y^{3}z$."
+    },
+    {
+      "label": "D.",
+      "text": "$x^{3}y^{3}z^{2}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-05",
+    "topicIds": [
+      "cp-05"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

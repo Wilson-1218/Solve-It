@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q25",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 25,
+  "type": "mc",
+  "marks": null,
+  "stem": "The coordinates of the points $M$ and $N$ are $(5,7)$ and $(6,8)$ respectively. Let $P$ be a moving point in the rectangular coordinate plane such that $PM=MN$. Find the equation of the locus of $P$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$x-y+2=0$"
+    },
+    {
+      "label": "B.",
+      "text": "$x+y-13=0$"
+    },
+    {
+      "label": "C.",
+      "text": "$x^{2}+y^{2}-10x-14y+72=0$"
+    },
+    {
+      "label": "D.",
+      "text": "$x^{2}+y^{2}-12x-16y+98=0$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-12",
+    "topicIds": [
+      "cp-12",
+      "jr-26"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

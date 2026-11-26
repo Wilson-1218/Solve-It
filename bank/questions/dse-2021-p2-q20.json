@@ -1,0 +1,181 @@
+{
+  "id": "dse-2021-p2-q20",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 20,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, $ABCD$ is a square. Let $E$ and $F$ be points lying on $AB$ and $BC$ respectively such that $AE=3BE$ and $\\angle DEF=90^{\\circ}$. If the area of $\\triangle DEF$ is $25$ cm$^{2}$, then the area of $\\triangle CDF$ is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$48$ cm$^{2}$."
+    },
+    {
+      "label": "B.",
+      "text": "$50$ cm$^{2}$."
+    },
+    {
+      "label": "C.",
+      "text": "$52$ cm$^{2}$."
+    },
+    {
+      "label": "D.",
+      "text": "$75$ cm$^{2}$."
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q20f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 70,
+        "y": 300
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 310,
+        "y": 300
+      },
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 310,
+        "y": 60
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 70,
+        "y": 60
+      },
+      {
+        "op": "addPoint",
+        "id": "E",
+        "x": 250,
+        "y": 300
+      },
+      {
+        "op": "addPoint",
+        "id": "F",
+        "x": 310,
+        "y": 255
+      },
+      {
+        "op": "addSegment",
+        "id": "AB",
+        "a": "A",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "BC",
+        "a": "B",
+        "b": "C"
+      },
+      {
+        "op": "addSegment",
+        "id": "CD",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "DA",
+        "a": "D",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "DE",
+        "a": "D",
+        "b": "E"
+      },
+      {
+        "op": "addSegment",
+        "id": "DF",
+        "a": "D",
+        "b": "F"
+      },
+      {
+        "op": "addSegment",
+        "id": "EF",
+        "a": "E",
+        "b": "F"
+      },
+      {
+        "op": "addRightAngle",
+        "vertex": "E",
+        "arm1": "D",
+        "arm2": "F"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": -14,
+        "oy": 12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 12,
+        "oy": 12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": 12,
+        "oy": -10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": -14,
+        "oy": -10,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 0,
+        "oy": 16,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "F",
+        "text": "F",
+        "ox": 14,
+        "oy": 0,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q20.svg"
+  },
+  "topics": {
+    "primaryTopic": "jr-23",
+    "topicIds": [
+      "jr-23"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "dse-2021-p1-q13",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(2)",
+  "qNo": 13,
+  "type": "conventional",
+  "marks": 7,
+  "stem": "The equation of the circle $C$ is $x^{2}+y^{2}-12x-16y-69=0$. Let $G$ be the centre of $C$. Denote the origin by $O$.",
+  "parts": [
+    {
+      "id": "q13a",
+      "label": "(a)",
+      "stem": "Find $OG$.",
+      "marks": 2,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q13b",
+      "label": "(b)",
+      "stem": "Does $O$ lie inside $C$? Explain your answer.",
+      "marks": 1,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q13c",
+      "label": "(c)",
+      "stem": "Let $P$ be a moving point in the rectangular coordinate plane such that $OP=GP$. Denote the locus of $P$ by $\\Gamma$. Suppose that $\\Gamma$ cuts $C$ at the points $M$ and $N$. Find the area of the quadrilateral $OMGN$.",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-13",
+    "topicIds": [
+      "cp-13",
+      "cp-12"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

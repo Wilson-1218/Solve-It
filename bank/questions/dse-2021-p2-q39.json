@@ -1,0 +1,178 @@
+{
+  "id": "dse-2021-p2-q39",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 39,
+  "type": "mc",
+  "marks": null,
+  "stem": "In the figure, $AC$ is a diameter of the circle $ABCD$. $EF$ is the tangent to the circle at $D$ such that $AB//EC$. If $\\angle CDF=49^{\\circ}$ and $\\angle CED=31^{\\circ}$, then $\\angle ACB=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$49^{\\circ}$."
+    },
+    {
+      "label": "B.",
+      "text": "$57^{\\circ}$."
+    },
+    {
+      "label": "C.",
+      "text": "$59^{\\circ}$."
+    },
+    {
+      "label": "D.",
+      "text": "$67^{\\circ}$."
+    }
+  ],
+  "table": null,
+  "figure": {
+    "id": "q39f",
+    "ops": [
+      {
+        "op": "addPoint",
+        "id": "C",
+        "x": 110,
+        "y": 220
+      },
+      {
+        "op": "addPoint",
+        "id": "A",
+        "x": 310,
+        "y": 220
+      },
+      {
+        "op": "addPoint",
+        "id": "D",
+        "x": 148.4,
+        "y": 141.2
+      },
+      {
+        "op": "addPoint",
+        "id": "B",
+        "x": 229.7,
+        "y": 318
+      },
+      {
+        "op": "addMidpoint",
+        "id": "O",
+        "a": "C",
+        "b": "A",
+        "hidden": true
+      },
+      {
+        "op": "addCircle",
+        "id": "cir",
+        "centerId": "O",
+        "throughId": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "CA",
+        "a": "C",
+        "b": "A"
+      },
+      {
+        "op": "addSegment",
+        "id": "CD",
+        "a": "C",
+        "b": "D"
+      },
+      {
+        "op": "addSegment",
+        "id": "CB",
+        "a": "C",
+        "b": "B"
+      },
+      {
+        "op": "addSegment",
+        "id": "AB",
+        "a": "A",
+        "b": "B"
+      },
+      {
+        "op": "addTangent",
+        "circleId": "cir",
+        "touchId": "D",
+        "aId": "F",
+        "bId": "E",
+        "halfLen": 92
+      },
+      {
+        "op": "addSegment",
+        "id": "EC",
+        "a": "E",
+        "b": "C"
+      },
+      {
+        "op": "addAngleArc",
+        "vertex": "C",
+        "arm1": "A",
+        "arm2": "B"
+      },
+      {
+        "op": "addLabel",
+        "pointId": "A",
+        "text": "A",
+        "ox": 14,
+        "oy": 8,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "B",
+        "text": "B",
+        "ox": 4,
+        "oy": 16,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "C",
+        "text": "C",
+        "ox": -16,
+        "oy": 6,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "D",
+        "text": "D",
+        "ox": -4,
+        "oy": -16,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "E",
+        "text": "E",
+        "ox": 12,
+        "oy": -12,
+        "size": 16
+      },
+      {
+        "op": "addLabel",
+        "pointId": "F",
+        "text": "F",
+        "ox": -16,
+        "oy": -6,
+        "size": 16
+      }
+    ],
+    "svgPath": "bank/figures/dse-2021-p2-q39.svg"
+  },
+  "topics": {
+    "primaryTopic": "cp-11",
+    "topicIds": [
+      "cp-11"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

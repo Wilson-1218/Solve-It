@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q41",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 41,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $O$ be the origin. The coordinates of the point $P$ are $(26,-18)$. If the coordinates of the orthocentre of $\\triangle OPQ$ are $(21,-3)$, then the $y$-coordinate of $Q$ is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$-30$."
+    },
+    {
+      "label": "B.",
+      "text": "$-10$."
+    },
+    {
+      "label": "C.",
+      "text": "$10$."
+    },
+    {
+      "label": "D.",
+      "text": "$30$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-24",
+    "topicIds": [
+      "jr-24",
+      "jr-26"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

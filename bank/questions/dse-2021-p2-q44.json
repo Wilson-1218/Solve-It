@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q44",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 44,
+  "type": "mc",
+  "marks": null,
+  "stem": "In an examination, the mean of the examination scores is 45 marks. A boy gets 25 marks in the examination and his standard score is $-5$. If the standard score of a girl in the examination is $7$, then her examination score is",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "4 marks."
+    },
+    {
+      "label": "B.",
+      "text": "53 marks."
+    },
+    {
+      "label": "C.",
+      "text": "73 marks."
+    },
+    {
+      "label": "D.",
+      "text": "80 marks."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-17",
+    "topicIds": [
+      "cp-17",
+      "jr-30"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

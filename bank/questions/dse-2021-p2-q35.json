@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q35",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "B",
+  "qNo": 35,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $\\alpha$ be a real number. Define $u=w+\\dfrac{1}{w}$ and $v=w-\\dfrac{1}{w}$, where $w=\\dfrac{\\alpha+i}{\\alpha-i}$. Which of the following must be true?\n\nI. $u$ is a real number.\n\nII. The real part of $v$ is equal to $0$.\n\nIII. The imaginary part of $w$ is equal to the imaginary part of $2w$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I and II only"
+    },
+    {
+      "label": "B.",
+      "text": "I and III only"
+    },
+    {
+      "label": "C.",
+      "text": "II and III only"
+    },
+    {
+      "label": "D.",
+      "text": "I, II and III"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-01",
+    "topicIds": [
+      "cp-01"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

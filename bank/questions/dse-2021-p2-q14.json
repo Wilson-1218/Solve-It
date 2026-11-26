@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q14",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 14,
+  "type": "mc",
+  "marks": null,
+  "stem": "Let $m$ and $n$ be real constants. Which of the following statements about the graph of $y=(m-x)^{2}+n$ must be true?\n\nI. The graph opens upwards.\n\nII. The $y$-intercept of the graph is positive.\n\nIII. The graph passes through the point $(n,m)$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "I only"
+    },
+    {
+      "label": "B.",
+      "text": "II only"
+    },
+    {
+      "label": "C.",
+      "text": "I and III only"
+    },
+    {
+      "label": "D.",
+      "text": "II and III only"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-02",
+    "topicIds": [
+      "cp-02"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

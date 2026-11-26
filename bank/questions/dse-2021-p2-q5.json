@@ -1,0 +1,44 @@
+{
+  "id": "dse-2021-p2-q5",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 5,
+  "type": "mc",
+  "marks": null,
+  "stem": "If $x=6.24$ (correct to $2$ decimal places), find the range of values of $x$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$6.23<x\\leq 6.25$"
+    },
+    {
+      "label": "B.",
+      "text": "$6.23\\leq x<6.25$"
+    },
+    {
+      "label": "C.",
+      "text": "$6.235<x\\leq 6.245$"
+    },
+    {
+      "label": "D.",
+      "text": "$6.235\\leq x<6.245$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-03",
+    "topicIds": [
+      "jr-03"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

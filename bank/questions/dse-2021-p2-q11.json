@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q11",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 11,
+  "type": "mc",
+  "marks": null,
+  "stem": "If $\\alpha$ and $\\beta$ are non-zero numbers such that $\\dfrac{2\\alpha+3\\beta}{3\\alpha+2\\beta}=\\dfrac{7}{10}$, then $\\dfrac{2\\alpha+\\beta}{\\alpha+2\\beta}=$",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$1$."
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{3}{2}$."
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{11}{6}$."
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{13}{8}$."
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-06",
+    "topicIds": [
+      "jr-06",
+      "jr-07"
+    ],
+    "strand": "Number and Algebra"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

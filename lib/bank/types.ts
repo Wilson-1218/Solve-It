@@ -1,0 +1,51 @@
+export type Bilingual = { "zh-HK": string; en: string };
+
+export type BankPart = {
+  id: string;
+  label: string;
+  stem: string;
+  marks: number | null;
+  figure: BankFigure | null;
+  parts: BankPart[];
+};
+
+export type BankFigure = {
+  id?: string;
+  ops?: unknown[];
+  svgPath?: string;
+};
+
+export type BankQuestion = {
+  id: string;
+  year: number;
+  paper: "P1" | "P2" | string;
+  section: string;
+  qNo: number;
+  type: string;
+  marks: number | null;
+  stem: string;
+  parts: BankPart[];
+  choices: Array<{ label: string; text: string }>;
+  choiceFigures?: Array<{ label: string; svg?: string }>;
+  table: { rows: string[][] } | null;
+  figure: BankFigure | null;
+  topics: { primaryTopic: string; topicIds: string[]; strand?: string };
+  solveIt?: {
+    locate?: {
+      prompt?: Bilingual | string;
+      hint?: Bilingual | string;
+      solutionOps?: unknown[];
+    } | null;
+    calculate?: {
+      chosen?: Bilingual | string;
+      reason?: Bilingual | string;
+      steps?: Array<{ tex: string; note?: Bilingual | string }>;
+      result?: Bilingual | string;
+    } | null;
+  } | null;
+  figureRender?: { viewBox: string; questionSvg: string; locateSvg: string } | null;
+};
+
+export function bankTopicId(siteTopicId: string) {
+  return siteTopicId.startsWith("j-") ? `jr-${siteTopicId.slice(2)}` : siteTopicId;
+}

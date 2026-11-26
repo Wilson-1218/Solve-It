@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p1-q15",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "B",
+  "qNo": 15,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "A queue is randomly formed by 7 teachers and 3 students.",
+  "parts": [
+    {
+      "id": "q15a",
+      "label": "(a)",
+      "stem": "How many different queues can be formed?",
+      "marks": 1,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q15b",
+      "label": "(b)",
+      "stem": "Find the probability that no students are next to each other in the queue.",
+      "marks": 3,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-15",
+    "topicIds": [
+      "cp-15",
+      "jr-31"
+    ],
+    "strand": "Data Handling"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

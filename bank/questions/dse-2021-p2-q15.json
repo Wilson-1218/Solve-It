@@ -1,0 +1,45 @@
+{
+  "id": "dse-2021-p2-q15",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P2",
+  "section": "A",
+  "qNo": 15,
+  "type": "mc",
+  "marks": null,
+  "stem": "The base of a solid right prism is a regular 6-sided polygon of side $8$ cm. If the volume of the prism is $288$ cm$^{3}$, find the total surface area of the prism correct to the nearest cm$^{2}$.",
+  "parts": [],
+  "choices": [
+    {
+      "label": "A.",
+      "text": "$166$ cm$^{2}$"
+    },
+    {
+      "label": "B.",
+      "text": "$249$ cm$^{2}$"
+    },
+    {
+      "label": "C.",
+      "text": "$416$ cm$^{2}$"
+    },
+    {
+      "label": "D.",
+      "text": "$748$ cm$^{2}$"
+    }
+  ],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "jr-18",
+    "topicIds": [
+      "jr-18",
+      "jr-20"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

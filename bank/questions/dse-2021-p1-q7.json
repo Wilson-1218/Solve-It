@@ -1,0 +1,52 @@
+{
+  "id": "dse-2021-p1-q7",
+  "exam": "HKDSE",
+  "subject": "MATH-CP",
+  "year": 2021,
+  "paper": "P1",
+  "section": "A(1)",
+  "qNo": 7,
+  "type": "conventional",
+  "marks": 4,
+  "stem": "In a polar coordinate system, $O$ is the pole. The polar coordinates of the points $P$ and $Q$ are $(r, 80^{\\circ})$ and $(r, 140^{\\circ})$ respectively, where $r$ is a positive constant. It is given that the distance between $P$ and $Q$ is 21. Find",
+  "parts": [
+    {
+      "id": "q7a",
+      "label": "(a)",
+      "stem": "$\\angle POQ$,",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q7b",
+      "label": "(b)",
+      "stem": "$r$,",
+      "marks": null,
+      "figure": null,
+      "parts": []
+    },
+    {
+      "id": "q7c",
+      "label": "(c)",
+      "stem": "the perimeter of $\\triangle OPQ$.",
+      "marks": 4,
+      "figure": null,
+      "parts": []
+    }
+  ],
+  "choices": [],
+  "table": null,
+  "figure": null,
+  "topics": {
+    "primaryTopic": "cp-14",
+    "topicIds": [
+      "cp-14"
+    ],
+    "strand": "Measures, Shape and Space"
+  },
+  "solveIt": {
+    "locate": null,
+    "calculate": null
+  }
+}

@@ -40,12 +40,12 @@
   "solveIt": {
     "locate": {
       "trigger": {
-        "zh-HK": "y=(m−x)^2+n → 展開成開口向上的抛物線",
-        "en": "y=(m−x)^2+n → a parabola opening upwards"
+        "zh-HK": "y=$(m−x)^2+n$ → 展開成開口向上的抛物線",
+        "en": "y=$(m−x)^2+n$ → a parabola opening upwards"
       },
       "prompt": {
-        "zh-HK": "(m−x)^2 的係數是 1，所以 I 成立。n 可以是負數，所以 II、III 不必成立。",
-        "en": "The coefficient of (m−x)^2 is 1, so I is true. n may be negative, so II and III need not hold."
+        "zh-HK": "$(m−x)^2$ 的係數是 1，所以 I 成立。n 可以是負數，所以 II、III 不必成立。",
+        "en": "The coefficient of $(m−x)^2$ is 1, so I is true. n may be negative, so II and III need not hold."
       },
       "hint": {
         "zh-HK": "把 x = 0 和點 (n, m) 分別代進去。",
@@ -67,15 +67,15 @@
           "tex": "y=(x-m)^{2}+n",
           "note": {
             "zh-HK": "二次項係數是 1 > 0，I 成立。",
-            "en": "The coefficient of x^2 is 1 > 0, so I is true."
+            "en": "The coefficient of $x^2$ is 1 > 0, so I is true."
           },
           "mark": "1M"
         },
         {
           "tex": "y(0)=m^{2}+n",
           "note": {
-            "zh-HK": "m^2+n 可以是負的，II 不必成立。",
-            "en": "m^2+n can be negative, so II need not be true."
+            "zh-HK": "$m^2+n$ 可以是負的，II 不必成立。",
+            "en": "$m^2+n$ can be negative, so II need not be true."
           }
         },
         {

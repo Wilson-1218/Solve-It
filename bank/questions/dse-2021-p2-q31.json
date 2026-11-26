@@ -44,8 +44,8 @@
         "en": "HCF takes the lowest power and LCM the highest"
       },
       "prompt": {
-        "zh-HK": "HCF 是 x^2 y^2 z，LCM 是 x^3 y^4 z^5。前兩個式是 x^3 y^2 z^2 和 x^3 y^3 z^5。",
-        "en": "The HCF is x^2 y^2 z and the LCM is x^3 y^4 z^5. The first two expressions are x^3 y^2 z^2 and x^3 y^3 z^5."
+        "zh-HK": "HCF 是 $x^2 y^2$ z，LCM 是 $x^3 y^4 z^5$。前兩個式是 $x^3 y^2 z^2$ 和 $x^3 y^3 z^5$。",
+        "en": "The HCF is $x^2 y^2$ z and the LCM is $x^3 y^4 z^5$. The first two expressions are $x^3 y^2 z^2$ and $x^3 y^3 z^5$."
       },
       "hint": {
         "zh-HK": "第三個式的 x 次必須是 2，否則 HCF 的 x 次會高於 2。",
@@ -81,15 +81,15 @@
         {
           "tex": "\\min(2,5,c)=1,\\ c=1",
           "note": {
-            "zh-HK": "第三式是 x^2 y^4 z。",
-            "en": "The third expression is x^2 y^4 z."
+            "zh-HK": "第三式是 $x^2 y^4$ z。",
+            "en": "The third expression is $x^2 y^4$ z."
           },
           "mark": "1A"
         }
       ],
       "result": {
-        "zh-HK": "答案是 A：x^{2}y^{4}z。",
-        "en": "The answer is A: x^{2}y^{4}z."
+        "zh-HK": "答案是 A：$x^{2}$$y^{4}$z。",
+        "en": "The answer is A: $x^{2}$$y^{4}$z."
       },
       "trap": {
         "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 A。選了相鄰的式子又沒有回到定位核對，整題失分。",
@@ -103,16 +103,16 @@
       "answer": "A",
       "why": {
         "B": {
-          "zh-HK": "選 B 很常見，因為「x^{2}y^{4}z^{2}.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “x^{2}y^{4}z^{2}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
+          "zh-HK": "選 B 很常見，因為「$x^{2}$$y^{4}$$z^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “$x^{2}$$y^{4}$$z^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
         },
         "C": {
-          "zh-HK": "選 C 很常見，因為「x^{3}y^{3}z.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “x^{3}y^{3}z.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
+          "zh-HK": "選 C 很常見，因為「$x^{3}$$y^{3}$z.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
+          "en": "Option C is tempting because “$x^{3}$$y^{3}$z.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「x^{3}y^{3}z^{2}.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “x^{3}y^{3}z^{2}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「$x^{3}$$y^{3}$$z^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “$x^{3}$$y^{3}$$z^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
         }
       }
     }

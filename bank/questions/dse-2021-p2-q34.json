@@ -109,7 +109,7 @@
           "op": "addText",
           "x": 36,
           "y": 28,
-          "text": "log_5 y = (1/2) log_5 x + 2",
+          "text": "$log_5$ y = (1/2) $log_5$ x + 2",
           "size": 15,
           "role": "solution"
         }
@@ -172,16 +172,16 @@
       "answer": "C",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「xy^{2}=625」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “xy^{2}=625” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「$xy^{2}=625$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “$xy^{2}=625$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "B": {
-          "zh-HK": "選 B 很常見，因為「x^{2}y=625」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “x^{2}y=625” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 B 很常見，因為「$x^{2}$y=625」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “$x^{2}$y=625” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「\\dfrac{y}{x^{2}}=625」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “\\dfrac{y}{x^{2}}=625” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「$\\dfrac{y}{x^{2}}=625$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “$\\dfrac{y}{x^{2}}=625$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         }
       }
     }

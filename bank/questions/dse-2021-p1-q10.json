@@ -40,16 +40,16 @@
   "solveIt": {
     "locate": {
       "trigger": {
-        "zh-HK": "部分常數、部分隨 (x+4)^2 → 設 f(x)=p+q(x+4)^2",
-        "en": "Partly constant, partly as (x+4)^2 → set f(x)=p+q(x+4)^2"
+        "zh-HK": "部分常數、部分隨 $(x+4)^2$ → 設 f(x)=p+q$(x+4)^2$",
+        "en": "Partly constant, partly as $(x+4)^2$ → set f(x)=p+q$(x+4)^2$"
       },
       "prompt": {
         "zh-HK": "f(−3) = 0，f(2) = 105。G 是 y = f(x)+3。",
         "en": "f(−3) = 0 and f(2) = 105. G is the graph of y = f(x)+3."
       },
       "hint": {
-        "zh-HK": "f(−3) 時 (x+4)^2 = 1，不要把 −3 代進 x+4 之外的地方。",
-        "en": "At f(−3), (x+4)^2 = 1. Do not substitute −3 anywhere else."
+        "zh-HK": "f(−3) 時 $(x+4)^2 = 1$，不要把 −3 代進 x+4 之外的地方。",
+        "en": "At f(−3), $(x+4)^2 = 1.$ Do not substitute −3 anywhere else."
       },
       "solutionOps": []
     },
@@ -78,8 +78,8 @@
         {
           "tex": "35q=105,\\ q=3,\\ p=-3",
           "note": {
-            "zh-HK": "f(x) = −3 + 3(x+4)^2。",
-            "en": "f(x) = −3 + 3(x+4)^2."
+            "zh-HK": "f(x) = −3 + 3$(x+4)^2$。",
+            "en": "f(x) = −3 + 3$(x+4)^2$."
           }
         },
         {

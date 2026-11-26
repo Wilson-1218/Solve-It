@@ -92,6 +92,9 @@ async function prepare(page) {
   await page.addInitScript(() => {
     localStorage.setItem("solve-it.study-mode", "guide");
     localStorage.setItem("solve-it.locale", "zh-HK");
+    const style = document.createElement("style");
+    style.textContent = "nextjs-portal{display:none!important}";
+    document.documentElement.appendChild(style);
   });
 }
 

@@ -52,8 +52,8 @@
         "en": "x−5 divides p(x) → substitute x = 5 into the remainder"
       },
       "prompt": {
-        "zh-HK": "p(x) = (x^2+x+1)(2x^2−37) + cx + c − 1。再證明 x+3 是因式，並檢查是否所有根都是實數。",
-        "en": "p(x) = (x^2+x+1)(2x^2−37) + cx + c − 1. Then prove that x+3 is a factor and test whether every root is real."
+        "zh-HK": "p(x) = $(x^2+x+1)$$(2x^2−37) + cx + c$ − 1。再證明 x+3 是因式，並檢查是否所有根都是實數。",
+        "en": "p(x) = $(x^2+x+1)$$(2x^2−37) + cx + c$ − 1. Then prove that x+3 is a factor and test whether every root is real."
       },
       "hint": {
         "zh-HK": "餘式在 x = 5 時必須是 0，因為商式乘除式那部分不必先展開。",
@@ -102,8 +102,8 @@
         {
           "tex": "p(x)=(x-5)(x+3)(2x^{2}+6x+7)",
           "note": {
-            "zh-HK": "(c) 商式是 2x^2+6x+7。",
-            "en": "(c) The quadratic factor is 2x^2+6x+7."
+            "zh-HK": "(c) 商式是 $2x^2+6x+7$。",
+            "en": "(c) The quadratic factor is $2x^2+6x+7.$"
           }
         },
         {
@@ -116,8 +116,8 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) c = −67。(b) p(−3) = 0。(c) 不正確，因為 2x^2+6x+7 = 0 沒有實根。",
-        "en": "(a) c = −67. (b) p(−3) = 0. (c) Not correct, because 2x^2+6x+7 = 0 has no real root."
+        "zh-HK": "(a) c = −67。(b) p(−3) = 0。(c) 不正確，因為 $2x^2+6x+7 = 0$ 沒有實根。",
+        "en": "(a) c = −67. (b) p(−3) = 0. (c) Not correct, because $2x^2+6x+7 = 0$ has no real root."
       },
       "trap": {
         "zh-HK": "只寫「不正確」。2x²+6x+7 的判別式是 36−56<0，沒有實根。要寫出這個不等式，不能只否定那句話。",

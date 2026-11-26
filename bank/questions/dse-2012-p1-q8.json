@@ -168,8 +168,8 @@
         "en": "Similar triangles, then the converse of Pythagoras."
       },
       "reason": {
-        "zh-HK": "(a) 由相似得出比例。(b) 若 AE^2 + BE^2 = AB^2，交角就是直角。",
-        "en": "(a) uses the similarity ratio. (b) uses AE^2 + BE^2 = AB^2 to test a right angle at E."
+        "zh-HK": "(a) 由相似得出比例。(b) 若 $AE^2 + BE^2 = AB^2$，交角就是直角。",
+        "en": "(a) uses the similarity ratio. (b) uses $AE^2 + BE^2 = AB^2$ to test a right angle at E."
       },
       "steps": [
         {
@@ -209,8 +209,8 @@
         {
           "tex": "6^{2}+8^{2}=36+64=100=10^{2}",
           "note": {
-            "zh-HK": "(b) AB = 10。AE^2 + BE^2 = AB^2，所以 ∠AEB = 90°。",
-            "en": "(b) AB = 10. AE^2 + BE^2 = AB^2, so ∠AEB = 90°."
+            "zh-HK": "(b) AB = 10。$AE^2 + BE^2 = AB^2$，所以 ∠AEB = 90°。",
+            "en": "(b) AB = 10. $AE^2 + BE^2 = AB^2$, so ∠AEB = 90°."
           },
           "mark": "1M"
         },
@@ -224,12 +224,12 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) △ABE ∼ △CDE，AE = 6 cm。(b) 是，因為 6^2 + 8^2 = 10^2，AC 與 BD 垂直。",
-        "en": "(a) △ABE ∼ △CDE and AE = 6 cm. (b) Yes, because 6^2 + 8^2 = 10^2, so AC is perpendicular to BD."
+        "zh-HK": "(a) △ABE ∼ △CDE，AE = 6 cm。(b) 是，因為 $6^2 + 8^2 = 10^2$，AC 與 BD 垂直。",
+        "en": "(a) △ABE ∼ △CDE and AE = 6 cm. (b) Yes, because $6^2 + 8^2 = 10^2$, so AC is perpendicular to BD."
       },
       "trap": {
-        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) △ABE ∼ △CDE，AE = 6 cm。(b) 是，因為 6^2 + 8^2 = 10^2，AC 與 BD 垂直。」，漏了比較、單位或最後一句會失 [1A]。",
-        "en": "The working often stops at a halfway line. This item has to reach “(a) △ABE ∼ △CDE and AE = 6 cm. (b) Yes, because 6^2 + 8^2 = 10^2, so AC is perpendicular to BD.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) △ABE ∼ △CDE，AE = 6 cm。(b) 是，因為 $6^2 + 8^2 = 10^2$，AC 與 BD 垂直。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) △ABE ∼ △CDE and AE = 6 cm. (b) Yes, because $6^2 + 8^2 = 10^2$, so AC is perpendicular to BD.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

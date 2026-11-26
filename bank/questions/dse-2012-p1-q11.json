@@ -50,8 +50,8 @@
         "en": "C = 62 when A = 2, and C = 74 when A = 6. The larger can is similar and has 8 times the volume."
       },
       "hint": {
-        "zh-HK": "體積比 8 = 2^3，面積比是 2^2。常數部分不隨面積放大。",
-        "en": "Volume ratio 8 = 2^3, so the area ratio is 2^2. The constant part does not scale."
+        "zh-HK": "體積比 8 = $2^3$，面積比是 $2^2$。常數部分不隨面積放大。",
+        "en": "Volume ratio 8 = $2^3$, so the area ratio is $2^2$. The constant part does not scale."
       },
       "solutionOps": []
     },
@@ -103,8 +103,8 @@
         {
           "tex": "A=4\\times 13=52",
           "note": {
-            "zh-HK": "較大罐子表面積 52 m^2。",
-            "en": "The larger surface area is 52 m^2."
+            "zh-HK": "較大罐子表面積 52 $m^2$。",
+            "en": "The larger surface area is 52 $m^2$."
           }
         },
         {

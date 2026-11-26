@@ -172,8 +172,8 @@
         {
           "tex": "1020/10=102",
           "note": {
-            "zh-HK": "底面積 = 體積 / 高 = 102 cm^2。",
-            "en": "Base area = volume / height = 102 cm^2."
+            "zh-HK": "底面積 = 體積 / 高 = 102 $cm^2$。",
+            "en": "Base area = volume / height = 102 $cm^2$."
           },
           "mark": "1M",
           "chip": {
@@ -213,8 +213,8 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) AD = 11 cm。(b) 總表面面積是 624 cm^2。",
-        "en": "(a) AD = 11 cm. (b) The total surface area is 624 cm^2."
+        "zh-HK": "(a) AD = 11 cm。(b) 總表面面積是 624 $cm^2$。",
+        "en": "(a) AD = 11 cm. (b) The total surface area is 624 $cm^2$."
       },
       "trap": {
         "zh-HK": "(b) 求總表面積時漏了斜面 CDEH。CD=13，這塊斜面要算進 624 cm²。只加兩個底和矩形側面會少掉這一面。",

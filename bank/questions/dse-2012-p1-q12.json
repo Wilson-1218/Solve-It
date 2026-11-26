@@ -226,12 +226,12 @@
   "solveIt": {
     "locate": {
       "trigger": {
-        "zh-HK": "圓錐和半球 → 先寫體積，再比較 0.3 m^3",
-        "en": "Cone and hemisphere → write both volumes, then compare with 0.3 m^3"
+        "zh-HK": "圓錐和半球 → 先寫體積，再比較 0.3 $m^3$",
+        "en": "Cone and hemisphere → write both volumes, then compare with 0.3 $m^3$"
       },
       "prompt": {
-        "zh-HK": "圓錐底半徑 48 cm、高 96 cm。半球容器半徑 60 cm，盛滿牛奶後把圓錐直放入。0.3 m^3 = 300000 cm^3。",
-        "en": "The cone has base radius 48 cm and height 96 cm. The hemispherical vessel has radius 60 cm and is full of milk. 0.3 m^3 = 300000 cm^3."
+        "zh-HK": "圓錐底半徑 48 cm、高 96 cm。半球容器半徑 60 cm，盛滿牛奶後把圓錐直放入。0.3 $m^3 = 300000 cm^3$。",
+        "en": "The cone has base radius 48 cm and height 96 cm. The hemispherical vessel has radius 60 cm and is full of milk. 0.3 $m^3 = 300000 cm^3$."
       },
       "hint": {
         "zh-HK": "不要把整個圓錐減掉。液面以上的小圓錐（底半徑 30 cm、體積 18000π）沒有浸在牛奶裡。",
@@ -296,8 +296,8 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) 73728π cm^3。(b)(i) 144000π cm^3。(b)(ii) 不同意：剩餘約 0.277 m^3，少於 0.3 m^3。",
-        "en": "(a) 73728π cm^3. (b)(i) 144000π cm^3. (b)(ii) Disagree: about 0.277 m^3 remains, which is less than 0.3 m^3."
+        "zh-HK": "(a) 73728π $cm^3$。(b)(i) 144000π $cm^3$。(b)(ii) 不同意：剩餘約 0.277 $m^3$，少於 0.3 $m^3$。",
+        "en": "(a) 73728π $cm^3$. (b)(i) 144000π $cm^3$. (b)(ii) Disagree: about 0.277 $m^3$ remains, which is less than 0.3 $m^3$."
       },
       "trap": {
         "zh-HK": "(b)(ii) 把整個圓錐 73728π 都減掉。液面以上的小圓錐（高 60 cm、底半徑 30 cm、體積 18000π）沒有浸在牛奶裡。應減去的是浸沒部分 55728π，剩餘 88272π≈0.277 m³，仍然少於 0.3 m³。",

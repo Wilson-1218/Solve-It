@@ -238,16 +238,16 @@
       "answer": "C",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「48 cm^{2}.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “48 cm^{2}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「48 $cm^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “48 $cm^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "B": {
-          "zh-HK": "選 B 很常見，因為「50 cm^{2}.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “50 cm^{2}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 B 很常見，因為「50 $cm^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “50 $cm^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「75 cm^{2}.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “75 cm^{2}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「75 $cm^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “75 $cm^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         }
       }
     }

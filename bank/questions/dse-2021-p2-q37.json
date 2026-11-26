@@ -44,12 +44,12 @@
         "en": "Always non-negative → discriminant ≤ 0"
       },
       "prompt": {
-        "zh-HK": "x^2 + kx + k + 8 ≥ 0 對所有實數 x。首項係數是 1。",
-        "en": "x^2 + kx + k + 8 ≥ 0 for every real x. The leading coefficient is 1."
+        "zh-HK": "$x^2 + kx + k + 8$ ≥ 0 對所有實數 x。首項係數是 1。",
+        "en": "$x^2 + kx + k + 8$ ≥ 0 for every real x. The leading coefficient is 1."
       },
       "hint": {
-        "zh-HK": "k^2 − 4(k+8) ≤ 0。",
-        "en": "k^2 − 4(k+8) ≤ 0."
+        "zh-HK": "$k^2$ − 4(k+8) ≤ 0。",
+        "en": "$k^2$ − 4(k+8) ≤ 0."
       },
       "solutionOps": []
     },
@@ -96,16 +96,16 @@
       "answer": "B",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「-8\\leq k\\leq 4」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “-8\\leq k\\leq 4” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「-8$\\leq$ k$\\leq$ 4」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “-8$\\leq$ k$\\leq$ 4” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
         },
         "C": {
-          "zh-HK": "選 C 很常見，因為「k\\leq -8 or k\\geq 4」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “k\\leq -8 or k\\geq 4” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
+          "zh-HK": "選 C 很常見，因為「k$\\leq -8$ or k$\\geq$ 4」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
+          "en": "Option C is tempting because “k$\\leq -8$ or k$\\geq$ 4” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「k\\leq -4 or k\\geq 8」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “k\\leq -4 or k\\geq 8” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「k$\\leq -4$ or k$\\geq$ 8」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “k$\\leq -4$ or k$\\geq$ 8” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
         }
       }
     }

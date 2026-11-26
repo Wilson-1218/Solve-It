@@ -236,16 +236,16 @@
       "answer": "D",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「49^{\\circ}.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “49^{\\circ}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「$49^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “$49^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
         },
         "B": {
-          "zh-HK": "選 B 很常見，因為「57^{\\circ}.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “57^{\\circ}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+          "zh-HK": "選 B 很常見，因為「$57^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “$57^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
         },
         "C": {
-          "zh-HK": "選 C 很常見，因為「59^{\\circ}.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “59^{\\circ}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+          "zh-HK": "選 C 很常見，因為「$59^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option C is tempting because “$59^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
         }
       }
     }

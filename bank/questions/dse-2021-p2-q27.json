@@ -45,8 +45,8 @@
         "en": "Midpoint of a chord → the line from the centre is perpendicular to the chord"
       },
       "prompt": {
-        "zh-HK": "圓 x^2+y^2−18x−20y+96 = 0，圓心 (9, 10)。弦的斜率是 4。",
-        "en": "The circle is x^2+y^2−18x−20y+96 = 0, so the centre is (9, 10). The chord has slope 4."
+        "zh-HK": "圓 $x^2+y^2$−18x−20y+96 = 0，圓心 (9, 10)。弦的斜率是 4。",
+        "en": "The circle is $x^2+y^2$−18x−20y+96 = 0, so the centre is (9, 10). The chord has slope 4."
       },
       "hint": {
         "zh-HK": "垂直斜率是 −1/4。",

@@ -49,8 +49,8 @@
         "en": "M is (5, 7) and N is (6, 8). MN = √2."
       },
       "hint": {
-        "zh-HK": "展開 (x−5)^2 + (y−7)^2 = 2，常數項是 25+49−2。",
-        "en": "Expand (x−5)^2 + (y−7)^2 = 2. The constant term is 25+49−2."
+        "zh-HK": "展開 $(x−5)^2 + (y−7)^2 = 2$，常數項是 25+49−2。",
+        "en": "Expand $(x−5)^2 + (y−7)^2 = 2.$ The constant term is 25+49−2."
       },
       "solutionOps": []
     },
@@ -89,8 +89,8 @@
         }
       ],
       "result": {
-        "zh-HK": "答案是 C：(x−5)^{2}+(y−7)^{2}=2。",
-        "en": "The answer is C: (x−5)^{2}+(y−7)^{2}=2."
+        "zh-HK": "答案是 C：$(x−5)^{2}+(y−7)^{2}=2$。",
+        "en": "The answer is C: $(x−5)^{2}+(y−7)^{2}=2.$"
       },
       "trap": {
         "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
@@ -113,8 +113,8 @@
           "en": "Option B is tempting because “x+y-13=0” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「x^{2}+y^{2}-12x-16y+98=0」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “x^{2}+y^{2}-12x-16y+98=0” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「$x^{2}+y^{2}-12x-16y+98=0$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “$x^{2}+y^{2}-12x-16y+98=0$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         }
       }
     }

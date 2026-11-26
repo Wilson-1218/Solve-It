@@ -217,16 +217,16 @@
       "answer": "D",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「\\cos\\theta\\sin\\phi.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “\\cos\\theta\\sin\\phi.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「$\\cos$$\\theta$$\\sin$$\\phi$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “$\\cos$$\\theta$$\\sin$$\\phi$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
         },
         "B": {
-          "zh-HK": "選 B 很常見，因為「\\sin\\theta\\cos\\phi.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “\\sin\\theta\\cos\\phi.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+          "zh-HK": "選 B 很常見，因為「$\\sin$$\\theta$$\\cos$$\\phi$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “$\\sin$$\\theta$$\\cos$$\\phi$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
         },
         "C": {
-          "zh-HK": "選 C 很常見，因為「\\tan\\theta\\cos\\phi.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “\\tan\\theta\\cos\\phi.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
+          "zh-HK": "選 C 很常見，因為「$\\tan$$\\theta$$\\cos$$\\phi$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
+          "en": "Option C is tempting because “$\\tan$$\\theta$$\\cos$$\\phi$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
         }
       }
     }

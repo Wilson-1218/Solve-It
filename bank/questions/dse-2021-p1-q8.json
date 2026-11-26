@@ -221,8 +221,8 @@
         {
           "tex": "25^{2}+60^{2}=625+3600=4225=65^{2}",
           "note": {
-            "zh-HK": "(b)(i) AC^2 + AE^2 = CE^2，直角在 A。是。",
-            "en": "(b)(i) AC^2 + AE^2 = CE^2, so the right angle is at A. Yes."
+            "zh-HK": "(b)(i) $AC^2 + AE^2 = CE^2$，直角在 A。是。",
+            "en": "(b)(i) $AC^2 + AE^2 = CE^2$, so the right angle is at A. Yes."
           },
           "mark": "1M",
           "chip": {
@@ -247,15 +247,15 @@
         {
           "tex": "750\\times\\left(\\dfrac{3}{5}\\right)^{2}=270",
           "note": {
-            "zh-HK": "面積比是 (3/5)^2。△BDE 的面積是 270 cm^2。",
-            "en": "The area ratio is (3/5)^2. The area of △BDE is 270 cm^2."
+            "zh-HK": "面積比是 $(3/5)^2$。△BDE 的面積是 270 $cm^2$。",
+            "en": "The area ratio is $(3/5)^2$. The area of △BDE is 270 $cm^2$."
           },
           "mark": "1A"
         }
       ],
       "result": {
-        "zh-HK": "(a) △ACE ∼ △DBE。(b)(i) 是，直角在 A。(b)(ii) 270 cm^2。",
-        "en": "(a) △ACE ∼ △DBE. (b)(i) Yes, right-angled at A. (b)(ii) 270 cm^2."
+        "zh-HK": "(a) △ACE ∼ △DBE。(b)(i) 是，直角在 A。(b)(ii) 270 $cm^2$。",
+        "en": "(a) △ACE ∼ △DBE. (b)(i) Yes, right-angled at A. (b)(ii) 270 $cm^2$."
       },
       "trap": {
         "zh-HK": "是非題只寫「是」，沒有寫出直角在 A，或沒有寫相似的對應。結論要有比較或對應，不能只留一個字。",

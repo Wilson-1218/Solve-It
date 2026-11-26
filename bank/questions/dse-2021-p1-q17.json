@@ -49,8 +49,8 @@
         "en": "A(5) = 26 and A(12) = 61 in an arithmetic sequence. log₂ G(n) = A(n). Find the greatest k such that the log₈ of the product is less than 999."
       },
       "hint": {
-        "zh-HK": "log₈(乘積) = (Σ A(n)) / 3，因為 8 = 2^3。",
-        "en": "log₈ of the product is (Σ A(n))/3, because 8 = 2^3."
+        "zh-HK": "log₈(乘積) = (Σ A(n)) / 3，因為 8 = $2^3$。",
+        "en": "log₈ of the product is (Σ A(n))/3, because 8 = $2^3$."
       },
       "solutionOps": []
     },

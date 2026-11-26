@@ -9,7 +9,7 @@ export function MathTex({ tex, display = false }: { tex: string; display?: boole
     output: "html",
   });
   if (display) {
-    return <div className="katex-block overflow-x-auto py-1" dangerouslySetInnerHTML={{ __html: html }} />;
+    return <span className="katex-block block overflow-x-auto py-1" dangerouslySetInnerHTML={{ __html: html }} />;
   }
   return (
     <span

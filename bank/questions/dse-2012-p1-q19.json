@@ -75,16 +75,16 @@
   "solveIt": {
     "locate": {
       "trigger": {
-        "zh-HK": "A(n)=ab^{2n} → 用連續兩年相除求 b^2",
-        "en": "A(n)=ab^{2n} → divide two consecutive years to find b^2"
+        "zh-HK": "A(n)=$ab^{2n}$ → 用連續兩年相除求 $b^2$",
+        "en": "A(n)=$ab^{2n}$ → divide two consecutive years to find $b^2$"
       },
       "prompt": {
-        "zh-HK": "A(1) = 254100，A(2) = 307461。Y 在 X 運作 4 年後才開始，B(m) = 2ab^m。",
-        "en": "A(1) = 254100 and A(2) = 307461. Y starts after X has run for 4 years, and B(m) = 2ab^m."
+        "zh-HK": "A(1) = 254100，A(2) = 307461。Y 在 X 運作 4 年後才開始，B(m) = $2ab^m$。",
+        "en": "A(1) = 254100 and A(2) = 307461. Y starts after X has run for 4 years, and B(m) = $2ab^m$."
       },
       "hint": {
-        "zh-HK": "A(2)/A(1) = b^2。總和是等比數列。",
-        "en": "A(2)/A(1) = b^2. The total is a geometric series."
+        "zh-HK": "A(2)/A(1) = $b^2$。總和是等比數列。",
+        "en": "A(2)/A(1) = $b^2$. The total is a geometric series."
       },
       "solutionOps": []
     },
@@ -152,12 +152,12 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) a = 210000，b = 1.1，第 4 年約 450364 噸；首 n 年總重 1210000(1.21^n − 1) 噸。(b)(i) 同意。(b)(ii) 第 14 年。",
-        "en": "(a) a = 210000, b = 1.1, about 450364 tonnes in year 4; the n-year total is 1210000(1.21^n − 1) tonnes. (b)(i) Agree. (b)(ii) The 14th year."
+        "zh-HK": "(a) a = 210000，b = 1.1，第 4 年約 450364 噸；首 n 年總重 1210000$(1.21^n − 1)$ 噸。(b)(i) 同意。(b)(ii) 第 14 年。",
+        "en": "(a) a = 210000, b = 1.1, about 450364 tonnes in year 4; the n-year total is 1210000$(1.21^n − 1)$ tonnes. (b)(i) Agree. (b)(ii) The 14th year."
       },
       "trap": {
-        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) a = 210000，b = 1.1，第 4 年約 450364 噸；首 n 年總重 1210000(1.21^n − 1) 噸。(b)(i) 同意。(b)(ii) 第 14 年。」，漏了比較、單位或最後一句會失 [1A]。",
-        "en": "The working often stops at a halfway line. This item has to reach “(a) a = 210000, b = 1.1, about 450364 tonnes in year 4; the n-year total is 1210000(1.21^n − 1) tonnes. (b)(i) Agree. (b)(ii) The 14th year.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) a = 210000，b = 1.1，第 4 年約 450364 噸；首 n 年總重 1210000$(1.21^n − 1)$ 噸。(b)(i) 同意。(b)(ii) 第 14 年。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) a = 210000, b = 1.1, about 450364 tonnes in year 4; the n-year total is 1210000$(1.21^n − 1)$ tonnes. (b)(i) Agree. (b)(ii) The 14th year.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

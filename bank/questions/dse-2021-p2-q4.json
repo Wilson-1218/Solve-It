@@ -103,16 +103,16 @@
       "answer": "B",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「\\dfrac{n}{(n-6)(n-7)}.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “\\dfrac{n}{(n-6)(n-7)}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「$\\dfrac{n}{(n-6)(n-7)}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “$\\dfrac{n}{(n-6)(n-7)}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
         },
         "C": {
-          "zh-HK": "選 C 很常見，因為「\\dfrac{n+84}{(n-6)(n-7)}.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “\\dfrac{n+84}{(n-6)(n-7)}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
+          "zh-HK": "選 C 很常見，因為「$\\dfrac{n+84}{(n-6)(n-7)}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
+          "en": "Option C is tempting because “$\\dfrac{n+84}{(n-6)(n-7)}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「\\dfrac{n+84}{(n-6)(7-n)}.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “\\dfrac{n+84}{(n-6)(7-n)}.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「$\\dfrac{n+84}{(n-6)(7-n)}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “$\\dfrac{n+84}{(n-6)(7-n)}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
         }
       }
     }

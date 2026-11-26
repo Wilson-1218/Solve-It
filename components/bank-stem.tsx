@@ -1,33 +1,24 @@
-import { MathTex } from "@/components/math-text";
+import { RichMathText } from "@/components/rich-math-text";
 
-/** Render a paper stem that mixes prose with $...$ and $$...$$. */
+/** Render a paper stem that mixes prose with $...$, $$...$$, and \(...\). */
 export function PaperStem({ text, className }: { text: string; className?: string }) {
+  const inline = className?.split(/\s+/).includes("inline");
   const blocks = text.split(/\n{2,}/);
+  if (inline) {
+    return (
+      <span className={className}>
+        <RichMathText text={text} />
+      </span>
+    );
+  }
   return (
     <div className={className}>
       {blocks.map((block, index) => (
-        <p key={index} className="leading-7">
-          <InlineMath text={block} />
-        </p>
+        <div key={index} className="leading-7">
+          <RichMathText text={block} />
+        </div>
       ))}
     </div>
-  );
-}
-
-function InlineMath({ text }: { text: string }) {
-  const pieces = text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g);
-  return (
-    <>
-      {pieces.map((piece, index) => {
-        if (piece.startsWith("$$") && piece.endsWith("$$")) {
-          return <MathTex key={index} tex={piece.slice(2, -2).trim()} display />;
-        }
-        if (piece.startsWith("$") && piece.endsWith("$")) {
-          return <MathTex key={index} tex={piece.slice(1, -1).trim()} />;
-        }
-        return <span key={index}>{piece}</span>;
-      })}
-    </>
   );
 }
 

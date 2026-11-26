@@ -31,8 +31,8 @@
         "en": "Simplify one quotient: combine the powers of n, then write the negative power of m with a positive index."
       },
       "hint": {
-        "zh-HK": "n^8 / n^3 = n^5，不要把 m 的指數也加進 n。",
-        "en": "n^8 / n^3 = n^5. Do not add the index of m into n."
+        "zh-HK": "$n^8 / n^3 = n^5$，不要把 m 的指數也加進 n。",
+        "en": "$n^8 / n^3 = n^5$. Do not add the index of m into n."
       },
       "solutionOps": []
     },
@@ -68,8 +68,8 @@
         {
           "tex": "=\\dfrac{n^{5}}{m^{12}}",
           "note": {
-            "zh-HK": "m^{-12} = 1/m^{12}。",
-            "en": "m^{-12} = 1/m^{12}."
+            "zh-HK": "$m^{-12} = 1/m^{12}$。",
+            "en": "$m^{-12} = 1/m^{12}$."
           },
           "mark": "1A",
           "chip": {
@@ -79,12 +79,12 @@
         }
       ],
       "result": {
-        "zh-HK": "答案是 n^5 / m^{12}。",
-        "en": "The answer is n^5 / m^{12}."
+        "zh-HK": "答案是 $n^5 / m^{12}$。",
+        "en": "The answer is $n^5 / m^{12}$."
       },
       "trap": {
-        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「答案是 n^5 / m^{12}。」，漏了比較、單位或最後一句會失 [1A]。",
-        "en": "The working often stops at a halfway line. This item has to reach “The answer is n^5 / m^{12}.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「答案是 $n^5 / m^{12}$。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “The answer is $n^5 / m^{12}$.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

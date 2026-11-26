@@ -80,8 +80,8 @@
         "en": "Equal distance from two parallel lines → the locus is the midline"
       },
       "prompt": {
-        "zh-HK": "L 的 y 截距是 −1、x 截距是 3，ℓ 的 y 截距是 −3，而且 ℓ ∥ L。圓 C：(x−6)^2 + y^2 = 4。",
-        "en": "L has y-intercept −1 and x-intercept 3. ℓ has y-intercept −3 and ℓ ∥ L. Circle C is (x−6)^2 + y^2 = 4."
+        "zh-HK": "L 的 y 截距是 −1、x 截距是 3，ℓ 的 y 截距是 −3，而且 ℓ ∥ L。圓 C：$(x−6)^2 + y^2 = 4$。",
+        "en": "L has y-intercept −1 and x-intercept 3. ℓ has y-intercept −3 and ℓ ∥ L. Circle C is $(x−6)^2 + y^2 = 4.$"
       },
       "hint": {
         "zh-HK": "先寫 L：通過 (3, 0) 和 (0, −1)。平行線的等距軌跡與它們平行。",

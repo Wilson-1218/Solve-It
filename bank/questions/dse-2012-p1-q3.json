@@ -67,8 +67,8 @@
         {
           "tex": "x^{2}-6xy+9y^{2}=(x-3y)^{2}",
           "note": {
-            "zh-HK": "(a) 9y^2 = (3y)^2，中間項 −6xy = 2(x)(−3y)。",
-            "en": "(a) 9y^2 = (3y)^2 and the middle term is 2(x)(−3y)."
+            "zh-HK": "(a) $9y^2 = (3y)^2$，中間項 −6xy = 2(x)(−3y)。",
+            "en": "(a) $9y^2 = (3y)^2$ and the middle term is 2(x)(−3y)."
           },
           "mark": "1M",
           "chip": {
@@ -93,12 +93,12 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) (x−3y)^2。(b) (x−3y)(x−3y+7)。",
-        "en": "(a) (x−3y)^2. (b) (x−3y)(x−3y+7)."
+        "zh-HK": "(a) $(x−3y)^2$。(b) (x−3y)(x−3y+7)。",
+        "en": "(a) $(x−3y)^2$. (b) (x−3y)(x−3y+7)."
       },
       "trap": {
-        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) (x−3y)^2。(b) (x−3y)(x−3y+7)。」，漏了比較、單位或最後一句會失 [1A]。",
-        "en": "The working often stops at a halfway line. This item has to reach “(a) (x−3y)^2. (b) (x−3y)(x−3y+7).”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) $(x−3y)^2$。(b) (x−3y)(x−3y+7)。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) $(x−3y)^2$. (b) (x−3y)(x−3y+7).”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

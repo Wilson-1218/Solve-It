@@ -659,8 +659,18 @@ more.push(
     ],
     result: bi("$AC\\approx 11.3$ cm。", "$AC\\approx 11.3$ cm."),
     trap: bi("寫成 $\\dfrac{8\\sin 40^{\\circ}}{\\sin 65^{\\circ}}\\approx 5.68$ cm。邊要和它所對的角放在一起，$8$ 對 $40^{\\circ}$，$AC$ 對 $65^{\\circ}$。", "$\\dfrac{8\\sin 40^{\\circ}}{\\sin 65^{\\circ}}\\approx 5.68$ cm swaps the sines. A side stays with its opposite angle: $8$ with $40^{\\circ}$, and $AC$ with $65^{\\circ}$."),
-    figure: { ops: triFigure() },
-    solutionOps: locateText("sine rule"),
+    figure: {
+      ops: [
+        ...triFigure(),
+        { op: "addAngleArc", vertex: "A", arm1: "B", arm2: "C", text: "40°" },
+        { op: "addAngleArc", vertex: "B", arm1: "A", arm2: "C", text: "65°" },
+        { op: "addLengthLabel", segmentId: "BC", text: "8 cm" },
+      ],
+    },
+    solutionOps: [
+      { op: "addLengthLabel", segmentId: "CA", text: "AC = ?" },
+      { op: "addAngleArc", vertex: "B", arm1: "A", arm2: "C", text: "", size: 34 },
+    ],
     methods: ["sine-rule"],
   }),
   practice({

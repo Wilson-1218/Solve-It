@@ -175,8 +175,8 @@
         "en": "x−2 is a factor → use the factor theorem for k"
       },
       "prompt": {
-        "zh-HK": "(a) 把 x = 2 代入 kx^3 − 21x^2 + 24x − 4。(b) 矩形 OPQR 的高是圖上的 y = 15x^2 − 63x + 72。",
-        "en": "(a) substitutes x = 2 into kx^3 − 21x^2 + 24x − 4. (b) uses the graph y = 15x^2 − 63x + 72 as the height of rectangle OPQR."
+        "zh-HK": "(a) 把 x = 2 代入 $kx^3$ − $21x^2 + 24x$ − 4。(b) 矩形 OPQR 的高是圖上的 y = $15x^2$ − 63x + 72。",
+        "en": "(a) substitutes x = 2 into $kx^3$ − $21x^2 + 24x$ − 4. (b) uses the graph y = $15x^2$ − 63x + 72 as the height of rectangle OPQR."
       },
       "hint": {
         "zh-HK": "面積 = m × y(m)。令它等於 12 後，用 (a) 的因式分解。",
@@ -256,12 +256,12 @@
         }
       ],
       "result": {
-        "zh-HK": "(a) k = 5。(b)(i) 面積 = 15m^3 − 63m^2 + 72m。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。",
-        "en": "(a) k = 5. (b)(i) Area = 15m^3 − 63m^2 + 72m. (b)(ii) No: only m = 2 and m = 1/5."
+        "zh-HK": "(a) k = 5。(b)(i) 面積 = $15m^3$ − $63m^2 + 72m$。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。",
+        "en": "(a) k = 5. (b)(i) Area = $15m^3$ − $63m^2 + 72m.$ (b)(ii) No: only m = 2 and m = 1/5."
       },
       "trap": {
-        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) k = 5。(b)(i) 面積 = 15m^3 − 63m^2 + 72m。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。」，漏了比較、單位或最後一句會失 [1A]。",
-        "en": "The working often stops at a halfway line. This item has to reach “(a) k = 5. (b)(i) Area = 15m^3 − 63m^2 + 72m. (b)(ii) No: only m = 2 and m = 1/5.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
+        "zh-HK": "做完運算後常停在中途式。這題的結論要寫到「(a) k = 5。(b)(i) 面積 = $15m^3$ − $63m^2 + 72m$。(b)(ii) 沒有，只有 m = 2 和 m = 1/5 兩個位置。」，漏了比較、單位或最後一句會失 [1A]。",
+        "en": "The working often stops at a halfway line. This item has to reach “(a) k = 5. (b)(i) Area = $15m^3$ − $63m^2 + 72m.$ (b)(ii) No: only m = 2 and m = 1/5.”. Leaving out the comparison, the unit, or the last sentence loses the answer mark."
       }
     },
     "methods": [

@@ -40,8 +40,8 @@
   "solveIt": {
     "locate": {
       "trigger": {
-        "zh-HK": "除以 x^2−1 → 餘式是 ax+b",
-        "en": "Divide by x^2−1 → the remainder is ax+b"
+        "zh-HK": "除以 $x^2$−1 → 餘式是 ax+b",
+        "en": "Divide by $x^2$−1 → the remainder is ax+b"
       },
       "prompt": {
         "zh-HK": "p(−1) = 2，而且 x−1 整除 p(x)，所以 p(1) = 0。",

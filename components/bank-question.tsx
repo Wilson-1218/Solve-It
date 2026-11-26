@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { MathTex } from "@/components/math-text";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { RichMathText } from "@/components/rich-math-text";
 import { MarkTag, PaperStem } from "@/components/bank-stem";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
@@ -10,6 +10,24 @@ import { readMastery, topicIdsOf, writeMastery } from "@/lib/mastery";
 import { cn } from "@/lib/utils";
 
 const MODE_KEY = "solve-it.study-mode";
+const MODE_EVENT = "solve-it-study-mode";
+
+function subscribeMode(onStoreChange: () => void) {
+  window.addEventListener(MODE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    window.removeEventListener(MODE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
+}
+
+function readMode() {
+  return window.localStorage.getItem(MODE_KEY) === "test" ? "test" : "guide";
+}
+
+function serverMode() {
+  return "guide" as const;
+}
 
 function textOf(value: Bilingual | string | undefined, locale: "zh-HK" | "en") {
   if (!value) return "";
@@ -60,10 +78,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   const copy = messages.bank;
   const [showWork, setShowWork] = useState(false);
   const [hintOpen, setHintOpen] = useState(false);
-  const [mode, setMode] = useState<"guide" | "test">(() => {
-    if (typeof window === "undefined") return "guide";
-    return window.localStorage.getItem(MODE_KEY) === "test" ? "test" : "guide";
-  });
+  const mode = useSyncExternalStore(subscribeMode, readMode, serverMode);
   const [reveal, setReveal] = useState(0);
   const [choiceState, setChoiceState] = useState<Record<string, "pick" | "out">>({});
   const [picked, setPicked] = useState<string | null>(null);
@@ -102,9 +117,9 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   const showBody = Boolean(prompt) && !coveredByCapsule;
 
   function chooseMode(next: "guide" | "test") {
-    setMode(next);
-    setReveal(0);
     window.localStorage.setItem(MODE_KEY, next);
+    window.dispatchEvent(new Event(MODE_EVENT));
+    setReveal(0);
   }
 
   function cycleChoice(label: string) {
@@ -238,16 +253,22 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
             >
               <h3 className="font-heading text-xl text-[#dc2626]">{locale === "zh-HK" ? "第一節：定位" : "Act 1: Locate"}</h3>
               <p className="mt-2 text-sm">
-                <span className="rounded-full bg-white px-2 py-0.5">看到：{seen}</span>
+                <span className="rounded-full bg-white px-2 py-0.5">看到：<RichMathText text={seen} /></span>
                 <span className="mx-1">→</span>
-                <span className="rounded-full bg-white px-2 py-0.5">先做：{first}</span>
+                <span className="rounded-full bg-white px-2 py-0.5">先做：<RichMathText text={first} /></span>
               </p>
-              {(guide || reveal >= 2) && showBody ? <p className="mt-2 leading-7">{prompt}</p> : null}
+              {(guide || reveal >= 2) && showBody ? (
+                <p className="mt-2 leading-7">
+                  <RichMathText text={prompt} />
+                </p>
+              ) : null}
               <button type="button" className="mt-2 text-sm underline" onClick={() => setHintOpen((open) => !open)}>
                 {copy.hint[locale]}
               </button>
               {hintOpen ? (
-                <p className="mt-2 border border-amber-300 bg-amber-50 px-3 py-2 text-sm leading-6">⚠️ {textOf(locate?.hint, locale)}</p>
+                <p className="mt-2 border border-amber-300 bg-amber-50 px-3 py-2 text-sm leading-6">
+                  ⚠️ <RichMathText text={textOf(locate?.hint, locale)} />
+                </p>
               ) : null}
               {!guide && reveal < 2 ? (
                 <button type="button" className="mt-2 block text-sm underline" onClick={() => setReveal(2)}>
@@ -261,11 +282,11 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               <h3 className="font-heading text-xl text-[#2563eb]">{locale === "zh-HK" ? "第二節：計算" : "Act 2: Calculate"}</h3>
               <p className="mt-2 leading-7">
                 <span className="font-medium">{copy.chosen[locale]} </span>
-                {textOf(calculate?.chosen, locale)}
+                <RichMathText text={textOf(calculate?.chosen, locale)} />
               </p>
               <p className="mt-2 leading-7">
                 <span className="font-medium">{copy.reason[locale]} </span>
-                {textOf(calculate?.reason, locale)}
+                <RichMathText text={textOf(calculate?.reason, locale)} />
               </p>
               {question.paper === "P1" ? (
                 <p className="mt-2 text-sm font-medium" data-testid="self-score">
@@ -296,18 +317,30 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                           {step.mark || (index % 2 === 0 ? "1M" : "1A")}
                         </button>
                       ) : null}
-                      {step.chip ? <span className="rounded border border-[#bfdbfe] bg-white px-1.5 py-0.5">{textOf(step.chip, locale)}</span> : null}
+                      {step.chip ? (
+                        <span className="rounded border border-[#bfdbfe] bg-white px-1.5 py-0.5">
+                          <RichMathText text={textOf(step.chip, locale)} />
+                        </span>
+                      ) : null}
                     </div>
-                    <MathTex tex={step.tex} display />
-                    {step.note ? <p className="text-sm text-muted-foreground">{textOf(step.note, locale)}</p> : null}
+                    <RichMathText tex={step.tex} />
+                    {step.note ? (
+                      <p className="text-sm text-muted-foreground">
+                        <RichMathText text={textOf(step.note, locale)} />
+                      </p>
+                    ) : null}
                   </li>
                 ))}
               </ol>
-              <p className="mt-3 border border-emerald-300 bg-emerald-50 p-2 leading-7 font-medium text-emerald-900">🟢 {textOf(calculate?.result, locale)}</p>
+              <p className="mt-3 border border-emerald-300 bg-emerald-50 p-2 leading-7 font-medium text-emerald-900">
+                🟢 <RichMathText text={textOf(calculate?.result, locale)} />
+              </p>
               {calculate?.trap ? (
                 <p className="mt-3 border border-amber-300 bg-amber-50 p-2 text-sm leading-6">
                   <span className="font-semibold">⚠️ {copy.trapTitle[locale]}</span>
-                  <span className="mt-1 block">{textOf(calculate.trap, locale)}</span>
+                  <span className="mt-1 block">
+                    <RichMathText text={textOf(calculate.trap, locale)} />
+                  </span>
                 </p>
               ) : null}
             </section>
@@ -399,10 +432,14 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               {scoredMc && picked && picked.replace(/[^A-D]/gi, "").toUpperCase() !== answerLetter ? (
                 <div className="mt-3 border border-amber-400 bg-amber-50 p-2 text-sm leading-6">
                   <p>
-                    {textOf(question.solveIt?.mc?.why?.[picked.replace(/[^A-D]/gi, "").toUpperCase()], locale) ||
-                      (locale === "zh-HK"
-                        ? "這一項很像中途結果。回到定位，核對題目真正要的關係。"
-                        : "This option looks like a halfway result. Go back to Locate and check the relation the question actually asks for.")}
+                    <RichMathText
+                      text={
+                        textOf(question.solveIt?.mc?.why?.[picked.replace(/[^A-D]/gi, "").toUpperCase()], locale) ||
+                        (locale === "zh-HK"
+                          ? "這一項很像中途結果。回到定位，核對題目真正要的關係。"
+                          : "This option looks like a halfway result. Go back to Locate and check the relation the question actually asks for.")
+                      }
+                    />
                   </p>
                   <button type="button" className="mt-2 underline" onClick={() => { setReveal(3); setShowWork(true); }}>
                     {copy.openCalc[locale]}

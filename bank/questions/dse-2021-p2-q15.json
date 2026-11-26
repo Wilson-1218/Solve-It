@@ -45,12 +45,12 @@
         "en": "Regular hexagonal prism → find the height from the volume"
       },
       "prompt": {
-        "zh-HK": "底是邊長 8 cm 的正六邊形，體積 288 cm^3。",
-        "en": "The base is a regular hexagon of side 8 cm and the volume is 288 cm^3."
+        "zh-HK": "底是邊長 8 cm 的正六邊形，體積 288 $cm^3$。",
+        "en": "The base is a regular hexagon of side 8 cm and the volume is 288 $cm^3$."
       },
       "hint": {
-        "zh-HK": "正六邊形面積 = (3√3/2) s^2。總表面 = 兩個底加側面。",
-        "en": "Area of a regular hexagon = (3√3/2)s^2. Total surface = two bases plus the lateral faces."
+        "zh-HK": "正六邊形面積 = (3√3/2) $s^2$。總表面 = 兩個底加側面。",
+        "en": "Area of a regular hexagon = (3√3/2)$s^2$. Total surface = two bases plus the lateral faces."
       },
       "solutionOps": []
     },
@@ -82,15 +82,15 @@
         {
           "tex": "2A+48h=192\\sqrt{3}+48\\sqrt{3}=240\\sqrt{3}\\approx 416",
           "note": {
-            "zh-HK": "側面周長 48 cm。最接近 416 cm^2。",
-            "en": "The lateral perimeter is 48 cm. The nearest value is 416 cm^2."
+            "zh-HK": "側面周長 48 cm。最接近 416 $cm^2$。",
+            "en": "The lateral perimeter is 48 cm. The nearest value is 416 $cm^2$."
           },
           "mark": "1A"
         }
       ],
       "result": {
-        "zh-HK": "答案是 C：416 cm^{2}。",
-        "en": "The answer is C: 416 cm^{2}."
+        "zh-HK": "答案是 C：416 $cm^{2}$。",
+        "en": "The answer is C: 416 $cm^{2}$."
       },
       "trap": {
         "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
@@ -104,16 +104,16 @@
       "answer": "C",
       "why": {
         "A": {
-          "zh-HK": "選 A 很常見，因為「166 cm^{2}」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “166 cm^{2}” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 A 很常見，因為「166 $cm^{2}$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option A is tempting because “166 $cm^{2}$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "B": {
-          "zh-HK": "選 B 很常見，因為「249 cm^{2}」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “249 cm^{2}” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 B 很常見，因為「249 $cm^{2}$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option B is tempting because “249 $cm^{2}$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         },
         "D": {
-          "zh-HK": "選 D 很常見，因為「748 cm^{2}」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “748 cm^{2}” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
+          "zh-HK": "選 D 很常見，因為「748 $cm^{2}$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
+          "en": "Option D is tempting because “748 $cm^{2}$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
         }
       }
     }

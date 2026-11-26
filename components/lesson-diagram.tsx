@@ -15,6 +15,7 @@ export function LessonDiagram({
   const { locale } = useLocale();
   const copy = messages.bank;
   const [showWork, setShowWork] = useState(false);
+  const svg = (showWork ? locateSvg : questionSvg).replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "");
   return (
     <figure className="sketch mt-3 p-3">
       <div className="mb-2 flex flex-wrap gap-2">
@@ -25,7 +26,7 @@ export function LessonDiagram({
           {copy.construction[locale]}
         </button>
       </div>
-      <div dangerouslySetInnerHTML={{ __html: showWork ? locateSvg : questionSvg }} />
+      <div dangerouslySetInnerHTML={{ __html: svg }} />
     </figure>
   );
 }

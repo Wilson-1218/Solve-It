@@ -49,7 +49,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   const [reveal, setReveal] = useState(0);
   const [choiceState, setChoiceState] = useState<Record<string, "pick" | "out">>({});
   const render = question.figureRender;
-  const svg = render ? (showWork ? render.locateSvg : render.questionSvg) : null;
+  const rawSvg = render ? (showWork ? render.locateSvg : render.questionSvg) : null;
+  const svg = rawSvg ? rawSvg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "") : null;
   const locate = question.solveIt?.locate;
   const calculate = question.solveIt?.calculate;
   const authored = Boolean(locate?.prompt && locate?.solutionOps?.length && calculate);
@@ -181,10 +182,9 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
         </p>
         <MarkTag marks={question.marks} label={copy.marks[locale]} />
       </header>
-      <div className={cn("mt-3", svg && "min-[900px]:grid min-[900px]:grid-cols-[42%_58%] min-[900px]:gap-4")}>
-        <div>
-          <PaperStem text={question.stem} />
-          {question.table?.rows?.length ? (
+      <div className="mt-3">
+        <PaperStem text={question.stem} />
+        {question.table?.rows?.length ? (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <tbody>
@@ -229,8 +229,9 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               })}
             </ul>
           ) : null}
-          {figure}
-        </div>
+      </div>
+      <div className={cn("mt-4", svg && "min-[900px]:grid min-[900px]:grid-cols-[42%_58%] min-[900px]:items-start min-[900px]:gap-4")}>
+        {figure}
         <div className="mt-4 min-[900px]:mt-0">{acts}</div>
       </div>
     </article>

@@ -17,7 +17,7 @@ export function SiteHeader() {
       <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
           <Mark />
-          <span className="font-heading whitespace-nowrap text-lg leading-none font-medium tracking-tight">
+          <span className="font-heading whitespace-nowrap text-base leading-none font-medium tracking-tight sm:text-lg">
             {messages.brand.name}
           </span>
         </Link>
@@ -26,31 +26,24 @@ export function SiteHeader() {
           <QuickJump />
           <Link
             href="/solve"
-            className="shrink-0 whitespace-nowrap rounded-lg px-1.5 py-1 text-xs font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
+            className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
           >
-            <span className="sm:hidden">✨ AI 解題</span>
-            <span className="hidden sm:inline">✨ 貼上解題 JSON（AI 解題器）</span>
-          </Link>
-          <Link
-            href="/aisolve.html"
-            className="shrink-0 whitespace-nowrap rounded-lg px-1.5 py-1 text-xs font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
-          >
-            <span className="sm:hidden">AI 指引</span>
-            <span className="hidden sm:inline">aisolve.html</span>
+            <span className="sm:hidden">{locale === "zh-HK" ? "解題" : "Solver"}</span>
+            <span className="hidden sm:inline">{locale === "zh-HK" ? "AI 解題器" : "AI Solver"}</span>
           </Link>
           <Link
             href="/papers"
-            className="hidden shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted sm:inline"
+            className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
           >
             {messages.nav.papers[locale]}
           </Link>
           <Link
             href="/topics"
-            className="hidden shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted sm:inline"
+            className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
           >
             {messages.nav.topics[locale]}
           </Link>
-          <div role="group" aria-label={messages.locale.label[locale]} className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap text-xs sm:gap-2 sm:text-sm">
+          <div role="group" aria-label={messages.locale.label[locale]} className="flex shrink-0 items-baseline gap-1 whitespace-nowrap text-[11px] sm:gap-2 sm:text-sm">
             <button
               type="button"
               aria-pressed={locale === "zh-HK"}
@@ -60,6 +53,7 @@ export function SiteHeader() {
             >
               {messages.locale.zh}
             </button>
+            <span className="text-muted-foreground" aria-hidden="true">|</span>
             <button
               type="button"
               aria-pressed={locale === "en"}
@@ -94,7 +88,7 @@ function HeaderTrail() {
 
 function Mark() {
   return (
-    <svg viewBox="0 0 32 32" className="size-9 shrink-0 text-foreground" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="size-7 shrink-0 text-foreground sm:size-9" aria-hidden="true">
       <path d="M6 9.2c5-1.3 14-1.5 20.5.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M6.4 16.2h14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M6.6 23h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="text-primary" />

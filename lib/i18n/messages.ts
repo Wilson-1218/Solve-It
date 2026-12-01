@@ -189,8 +189,8 @@ export const messages = {
   footer: {
     sources: L("課程文件", "Curriculum documents"),
     note: L(
-      "課題名稱採用課程指引的正式用語。基本教學是原創的。題庫練習列出已收錄的歷屆試題題幹。",
-      "Topic names use the official curriculum wording. The lessons are original. The question bank lists past-paper stems that have been taken in.",
+      "題庫收錄 2012–2026 文憑試數學必修部分。詳解在你要求之前不會展開。",
+      "The bank holds the 2012–2026 DSE Compulsory Part. A solution stays closed until you ask for it.",
     ),
   },
   notFound: {

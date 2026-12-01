@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "@/components/locale-provider";
 import { BankQuestionCard } from "@/components/bank-question";
 import { goldRefinement, goldSchool } from "@/lib/solution/examples";
 import { materializeQuestion } from "@/lib/solution/materialize";
@@ -9,6 +10,8 @@ import type { BankQuestion } from "@/lib/bank/types";
 
 export function PasteSolver() {
   const admin = useSearchParams().get("admin") === "1";
+  const { locale } = useLocale();
+  const zh = locale === "zh-HK";
   const [text, setText] = useState(JSON.stringify(goldRefinement, null, 2));
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState<Array<{ id: string; kind: string; question: BankQuestion }>>([]);
@@ -70,10 +73,35 @@ export function PasteSolver() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="font-heading text-4xl font-medium">貼上解題 JSON</h1>
-      <p className="mt-3 max-w-2xl leading-7">
-        規格在 <a className="underline" href="/aisolve.html">aisolve.html</a>。貼上之後這一頁立刻畫出原題圖和逐步紅線。
-      </p>
+      <h1 className="font-heading text-4xl font-medium">{zh ? "AI 解題器" : "AI Solver"}</h1>
+      <section className="mt-4 max-w-3xl border border-[#e5e7eb] bg-white p-4">
+        <h2 className="font-heading text-2xl font-medium">如何使用 AI 解題器（How to use AI Solver）</h2>
+        <a
+          href="/aisolve"
+          target="_blank"
+          rel="noopener"
+          className="mt-3 inline-block border border-[#111827] px-3 py-1.5 text-sm font-semibold"
+        >
+          aisolve.html（AI 解題規範）
+        </a>
+        <ol className="mt-4 space-y-4 leading-7">
+          <li>
+            <p className="font-semibold">第一步・開啟 AI 規範頁</p>
+            <p>新分頁打開 aisolve.html（AI 解題規範）。在 Chrome 把本站與該分頁分享給 Gemini，或複製題目頁「🤖 AI 圖形頂點與題目資訊」。</p>
+            <p className="text-muted-foreground">Step 1. Open the AI spec. Open aisolve.html in a new tab. In Chrome, share this site and that tab with Gemini, or copy the “AI figure vertices and question data” panel from the question.</p>
+          </li>
+          <li>
+            <p className="font-semibold">第二步・向 AI 發問</p>
+            <p>貼上題號如 dse-2026-p2-q38 或校內題，請 AI 按 aisolve.html 的 Solution Schema v2 生成 JSON。</p>
+            <p className="text-muted-foreground">Step 2. Ask the AI. Paste an id such as dse-2026-p2-q38, or a school question, and ask for Solution Schema v2 JSON as specified in aisolve.html.</p>
+          </li>
+          <li>
+            <p className="font-semibold">第三步・貼回本站</p>
+            <p>貼入下方輸入框，即時渲染題眼、步進詳解與朱紅線，並送入暫存題庫供審核。</p>
+            <p className="text-muted-foreground">Step 3. Paste it back. The box below draws the locate cues, the stepped solution, and the red lines at once, then sends the JSON to the staging bank for review.</p>
+          </li>
+        </ol>
+      </section>
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
         <button type="button" className="border px-2 py-1" onClick={() => setText(JSON.stringify(goldRefinement, null, 2))}>
           範例：精修 2026 P1 Q17

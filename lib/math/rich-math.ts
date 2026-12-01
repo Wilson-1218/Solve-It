@@ -1,4 +1,5 @@
 import katex from "katex";
+import { normalizeMarkingTex } from "./marking-tex.mjs";
 
 function mathSpans(text: string) {
   const spans: Array<{ start: number; end: number; token: string }> = [];
@@ -65,8 +66,9 @@ function normalizeParallel(tex: string) {
 }
 
 function renderTex(tex: string, display: boolean) {
+  const source = tex.replace(/\s*\/\/\s*/g, " \\parallel ");
   return katex
-    .renderToString(normalizeParallel(tex.trim()), { ...katexOptions, displayMode: display })
+    .renderToString(normalizeParallel(source.trim()), { ...katexOptions, displayMode: display })
     .replaceAll("$", "&#36;");
 }
 
@@ -196,22 +198,35 @@ function joinPieces(pieces: MarkingPiece[], mathOf: (body: string) => string) {
   return out.replace(/[ \t]{2,}/g, " ").trim();
 }
 
-/** Turn a marking line into prose plus inline math so English can wrap. */
-export function markingLatexToProse(tex: string) {
-  return joinPieces(segmentMarkingLine(tex), (body) => `$${body}$`);
+const MIXED_STEP = /\b(?:Let|Then|Thus|Therefore|and|or|so)\b|\(rejected\)|\\(?:text|mbox|textrm|textit|textbf)\{/;
+
+/** A step mixes English with a formula, so it has to flow instead of one display block. */
+export function isMixedStep(value: string) {
+  return MIXED_STEP.test(value);
 }
 
-/** A worked line: each prose piece and each formula is rendered on its own, never nested in `$`. */
+/** Turn a marking line into prose plus inline math so English can wrap. */
+export function markingLatexToProse(tex: string) {
+  return normalizeMarkingTex(tex);
+}
+
+/**
+ * A worked line. `$...$` and top-level `\text{}` are the delimiters.
+ * `x and \angle` keeps the English word outside the formula. Nested `\text`
+ * stays inside the formula. The HTML never keeps a raw `$` or a raw command.
+ */
 export function renderStepProseHtml(tex: string) {
-  const pieces = segmentMarkingLine(tex);
-  let html = "";
-  for (const piece of pieces) {
-    const body = piece.type === "text" ? escapeText(piece.body).replace(/\$/g, "&#36;") : renderTex(piece.body, false);
-    if (!body) continue;
-    if (html && !/\s$/.test(html) && !/^\s/.test(body)) html += " ";
-    html += body;
+  const trimmed = tex.trim();
+  if (!trimmed) return "";
+  const mixed = isMixedStep(trimmed) || /(?<!\\)\$/.test(trimmed);
+  if (!mixed) return renderTex(trimmed.replace(/\s*\/\/\s*/g, " \\parallel "), false);
+  let normalized = trimmed;
+  try {
+    normalized = normalizeMarkingTex(trimmed);
+  } catch {
+    normalized = trimmed.replace(/(?<!\\)\$/g, "");
   }
-  return html.replace(/\$/g, "&#36;");
+  return renderRichMathHtml(wrapBareTex(normalized)).replaceAll("$", "&#36;");
 }
 
 /** One visual line per newline, or each entry when the field is already a list. */
@@ -224,6 +239,7 @@ export function stepLines(value: string | string[] | null | undefined) {
 /** A whole calculation line is already TeX, with or without delimiters. */
 export function renderTexFieldHtml(tex: string) {
   const trimmed = tex.trim();
+  if (isMixedStep(trimmed) || /(?<!\\)\$/.test(trimmed)) return renderStepProseHtml(trimmed);
   const body =
     trimmed.startsWith("$$") && trimmed.endsWith("$$")
       ? trimmed.slice(2, -2)

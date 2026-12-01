@@ -1,4 +1,4 @@
-import { renderRichMathHtml, renderStepProseHtml, renderTexFieldHtml, stepLines } from "@/lib/math/rich-math";
+import { isMixedStep, renderRichMathHtml, renderStepProseHtml, renderTexFieldHtml, stepLines } from "@/lib/math/rich-math";
 
 export function RichMathText({
   text = "",
@@ -9,7 +9,12 @@ export function RichMathText({
   tex?: string;
   className?: string;
 }) {
-  const html = tex != null ? renderTexFieldHtml(tex) : renderRichMathHtml(text);
+  const source = tex != null ? tex : text;
+  const html = tex != null && !isMixedStep(source) && !/(?<!\\)\$/.test(source)
+    ? renderTexFieldHtml(source)
+    : isMixedStep(source) || tex != null
+      ? renderStepProseHtml(source)
+      : renderRichMathHtml(source);
   if (!html) return null;
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }

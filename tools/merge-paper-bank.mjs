@@ -37,13 +37,35 @@ function deriveCalculate(marking, answer) {
   };
 }
 
-export function mergePaperQuestion(incoming) {
+function graftSolutions(incomingParts, localParts) {
+  return (incomingParts || []).map((part) => {
+    const match = (localParts || []).find((item) => item && (item.id === part.id || item.label === part.label));
+    const next = { ...part };
+    if (match?.solveItSolution) next.solveItSolution = match.solveItSolution;
+    if (part.parts || match?.parts) next.parts = graftSolutions(part.parts || [], match?.parts || []);
+    return next;
+  });
+}
+
+function hasSchemaSolution(question) {
+  if (!question) return false;
+  if (question.solveItSolution) return true;
+  const walk = (parts) => (parts || []).some((part) => part?.solveItSolution || walk(part.parts));
+  return walk(question.parts);
+}
+
+export function mergePaperQuestion(incoming, local) {
   const next = structuredClone(incoming);
-  next.isRefined = false;
   delete next.refined;
   delete next.solveIt;
   delete next.figureRender;
   delete next.solveItSolution;
+  next.isRefined = false;
+  if (hasSchemaSolution(local)) {
+    if (local.solveItSolution) next.solveItSolution = local.solveItSolution;
+    next.parts = graftSolutions(next.parts || [], local.parts || []);
+    next.isRefined = Boolean(local.isRefined || hasSchemaSolution(next));
+  }
   return next;
 }
 

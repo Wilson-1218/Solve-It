@@ -100,6 +100,34 @@ test("every marking line renders with no naked dollars or commands", () => {
   assert.deepEqual(hits, []);
 });
 
+test("mixed marking words stay outside the formula", () => {
+  const cases = [
+    String.raw`Let $\angle ADE=x$. Then $\angle BAD=157^{\circ}-x$ and $\angle DAC=95^{\circ}-x$`,
+    String.raw`x and \angle BAD`,
+    String.raw`$\ell=\dfrac{11}{4}$ or $\ell=-\dfrac{54}{5}$ (rejected)`,
+    String.raw`Thus $\triangle AEB$ is right-angled, so $AC\perp BD$.`,
+    String.raw`Let $\$x$ be the cost of the fan.`,
+    String.raw`$1.25z=\dfrac{kx_{\text{new}}}{\sqrt{0.36y}}$`,
+  ];
+  for (const line of cases) {
+    const html = renderStepProseHtml(line).replace(/&#36;/g, "");
+    assert.equal(html.includes("$"), false, line);
+    assert.equal(html.includes("\\angle"), false, line);
+    assert.equal(html.includes("\\frac"), false, line);
+    assert.equal(html.includes("\\sqrt"), false, line);
+  }
+  const q38 = renderStepProseHtml(cases[0]);
+  assert.match(q38, /Let/);
+  assert.match(q38, /Then/);
+  assert.match(q38, /and/);
+  const rejected = renderStepProseHtml(cases[2]);
+  assert.match(rejected, /or/);
+  assert.match(rejected, /\(rejected\)/);
+  const thus = renderStepProseHtml(cases[3]);
+  assert.match(thus, /Thus/);
+  assert.match(thus, /so/);
+});
+
 test("2026 P2 Q38 splits Let and Then out of the formula", () => {
   const question = bank.find((item) => item.id === "dse-2026-p2-q38");
   const html = renderStepProseHtml(question.markingScheme.steps[1].latex);

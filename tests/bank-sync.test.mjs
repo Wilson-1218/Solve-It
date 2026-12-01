@@ -26,6 +26,17 @@ test("a sync cannot put an old write-up or an old figure back", () => {
   const paper = mergePaperQuestion({ ...incoming, solveIt: local.solveIt, refined: true }, local);
   assert.equal(paper.solveIt, undefined);
   assert.equal(paper.isRefined, false);
+  const refinedLocal = {
+    isRefined: true,
+    solveItSolution: { steps: [{ step: 1, title: "保留", latex: "x=1", explanation: "", reason: "", markCode: "1M" }] },
+    parts: [{ label: "(b)", solveItSolution: { steps: [{ step: 1, title: "分題", latex: "y=2", explanation: "", reason: "", markCode: "1A" }] } }],
+  };
+  const kept = mergePaperQuestion({ ...incoming, stem: "new stem", parts: [{ label: "(b)", stem: "new" }] }, refinedLocal);
+  assert.equal(kept.stem, "new stem");
+  assert.equal(kept.isRefined, true);
+  assert.equal(kept.solveItSolution.steps[0].title, "保留");
+  assert.equal(kept.parts[0].stem, "new");
+  assert.equal(kept.parts[0].solveItSolution.steps[0].title, "分題");
 });
 
 test("quick jump finds a paper question, a topic code, and a keyword", () => {

@@ -57,13 +57,17 @@ function loadOverlays() {
   return overlays;
 }
 
-export function mergeQuestion(incoming) {
+export function mergeQuestion(incoming, local) {
   const next = structuredClone(incoming);
   next.isRefined = false;
   delete next.refined;
   delete next.solveIt;
   delete next.figureRender;
   delete next.solveItSolution;
+  if (local?.solveItSolution) {
+    next.solveItSolution = local.solveItSolution;
+    next.isRefined = true;
+  }
   return next;
 }
 

@@ -110,5 +110,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{5}{15}+\\dfrac{10}{15}\\cdot\\dfrac{5}{14}+\\dfrac{10}{15}\\cdot\\dfrac{9}{14}\\cdot\\dfrac{5}{13}=\\dfrac{67}{91}"
+      },
+      {
+        "latex": "\\text{D}"
+      }
+    ]
+  },
+  "refined": true
 }

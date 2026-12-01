@@ -117,5 +117,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "10(2\\alpha+3\\beta)=7(3\\alpha+2\\beta)\\Rightarrow \\alpha=16\\beta"
+      },
+      {
+        "latex": "\\dfrac{2(16\\beta)+\\beta}{16\\beta+2\\beta}=\\dfrac{33}{18}=\\dfrac{11}{6}"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

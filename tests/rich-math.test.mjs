@@ -5,7 +5,7 @@ import { renderRichMathHtml, renderTexFieldHtml } from "../lib/math/rich-math.ts
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 const twins = JSON.parse(fs.readFileSync("lib/catalogue/practice-twins.json", "utf8"));
-const forbidden = /\$|\\dfrac|\\angle|\\sin|\^\{|\^3/;
+const forbidden = /\$|\\dfrac|\\angle|\\sin|\\parallel|\^\{|\^3/;
 
 function prose(htmls, label, value) {
   if (typeof value === "string" && value) htmls.push([label, renderRichMathHtml(value)]);
@@ -28,9 +28,17 @@ function renderedFields(question) {
     }
   };
   walkParts(question.parts);
+  prose(htmls, "answer", question.answer);
+  for (const step of question.markingScheme?.steps || []) {
+    if (step.latex) htmls.push(["marking", renderTexFieldHtml(step.latex)]);
+  }
   for (const part of parts) {
     prose(htmls, "part", part.stem);
     prose(htmls, "partI18n", part.stemI18n);
+    prose(htmls, "partAnswer", part.answer);
+    for (const step of part.markingScheme?.steps || []) {
+      if (step.latex) htmls.push(["partMarking", renderTexFieldHtml(step.latex)]);
+    }
   }
   for (const choice of question.choices || []) prose(htmls, `choice.${choice.label}`, choice.text);
   for (const row of question.table?.rows || []) {
@@ -66,7 +74,7 @@ function assertClean(questions, expected) {
 }
 
 test("past papers and twin practices render without raw TeX delimiters", () => {
-  assertClean(bank, 83);
+  assertClean(bank, 961);
   assertClean(twins, 40);
 });
 

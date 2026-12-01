@@ -93,5 +93,27 @@
     "methods": [
       "linear-equation"
     ]
-  }
+  },
+  "answer": "$24$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\begin{cases}6(x+y)=132\\\\ y-x=4\\end{cases}",
+        "markCode": "1A+1A"
+      },
+      {
+        "latex": "6(2x+4)=132",
+        "markCode": "1M"
+      },
+      {
+        "latex": "x=4"
+      },
+      {
+        "latex": "\\text{The total number of male security guards is }24.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

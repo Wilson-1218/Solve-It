@@ -53,34 +53,57 @@ export function summarizeDiagram(doc) {
 /** Brief catalog of ops for MCP list_ops / agents. */
 export const OP_CATALOG = {
   addPoint: {
-    args: "id?, x, y, marker?, hidden?",
-    note: "World coords; y down on canvas; hidden:true keeps point for geometry but skips canvas/SVG/PNG marker",
+    args: "id?, x, y | circleId|onCircle + deg|angle, marker?, showDot?, hidden?, label?",
+    note: "World coords; y down. circleId/onCircle places the point at center + r·(cos θ, sin θ); 0° east, positive clockwise. Missing circle warns and skips. showDot:false or marker:none draws no dot but is not hidden. hidden:true with a non-empty label string still creates the label",
   },
   addSegment: { args: "id?, a, b, style?", note: "style: solid|dashed|dotted|dashdot" },
   addLabel: { args: "pointId, text, ox?, oy?, size?", note: "One label per point" },
   addText: {
-    args: "x, y, text, id?, size?, align?, bold?",
-    note: "Free-floating caption (not bound to point); align center|left|right (default center); bold default false; alias addCaption",
+    args: "x, y, text, id?, size?, align?, bold?, rotate?",
+    note: "Free-floating caption (not bound to point); align center|left|right (default center); bold default false; rotate degrees clockwise (omit or 0 stays horizontal and is not stored; -90 is bottom-to-top). Plain text and math text both rotate about (x, y); the turned box is included in the auto viewBox. Alias addCaption",
   },
   addCaption: {
-    args: "x, y, text, id?, size?, align?, bold?",
+    args: "x, y, text, id?, size?, align?, bold?, rotate?",
     note: "Alias of addText",
   },
   addRightAngle: {
     args: "vertex, arm1, arm2, size?, mode?, skew?",
     note: 'mode "2d" (default) paper-sized square; mode "3d" or skew:true draws a parallelogram of side `size` along the two arms',
   },
-  addAngleArc: { args: "vertex, arm1, arm2, group?, text?, reflex?" },
+  addAngleArc: {
+    args: "vertex, arm1, arm2, group?, text?, reflex?",
+    note: "text with $...$, _, ^, √, or \\ uses the same math renderer as addText. A plain string stays one italic label.",
+  },
   addReflex: { args: "same as addAngleArc", note: "Forces reflex:true" },
   addParallelMark: { args: "segmentId, group?, side?" },
   addEqualMark: { args: "segmentId, group?, side?" },
   addBoxWhisker: {
-    args: "y|x, min, q1, median, q3, max, outliers?, ticks?, boxHeight?, orientation?, showAxis?, axisLabel?|xLabel?|yLabel?",
-    note: "Dedicated boxplot; ticks[] caller-supplied (no equal-spacing invent); axisLabel (aliases xLabel, yLabel) sits outside the number line and is included in the export bbox; alias addBoxPlot",
+    args: "y|x, min, q1, median, q3, max, outliers?, ticks?, boxHeight?, cap?, capHeight?, showCaps?, axisArrows?, guideStyle?, orientation?, showAxis?, axisLabel?|xLabel?|yLabel?",
+    note: "Dedicated boxplot. cap is half-length; capHeight is full length (0 draws no caps, does not fall back to 0.55×boxHeight). showCaps:false wins. axisArrows both|right|none. guideStyle dashed|dotted|solid|none, downward only. tickGridStyle none|dotted|dashed|solid (none default, no extra lines). tickGridTop or tickGridExtend; default from y-boxHeight*0.95 down to axisY, behind the box. A tick label whose only dollars wrap a plain letter or number is drawn italic without the dollars. Labels with _, ^, √, or \\sqrt keep the math renderer and their (x,y) plus font size. alias addBoxPlot",
   },
   addBarChart: {
-    args: "x, y, categories, values|heights, plotW?, plotH?, yMin?, yMax?, yTicks?, yStep?, xLabel?, yLabel?, yLabelMode?, barPattern?, showGrid?",
-    note: "Dedicated bar chart; yLabel along axis (rotate|stack); barPattern hatch|solid; alias addBar",
+    args: "x, y, categories, values|heights, plotW?, plotH?, yMin?, yMax?, yTicks?, yStep?, xLabel?, yLabel?, yLabelMode?, barPattern?, showGrid?, title?, boxed?",
+    note: "Dedicated bar chart; yLabel along axis (rotate|stack); barPattern hatch|solid. yTicks: an array is kept as given, including [] (no ticks, no numbers). Only null/undefined builds ticks from yMin/yMax/yStep. title omitted or blank draws nothing; otherwise centered at (x+plotW/2, y-plotH-26). boxed false (default) keeps the L axes; true adds the top and right sides. alias addBar. Stored on doc.barCharts",
+  },
+  addCumulativeFrequency: {
+    args: "x, y, boundaries, values, plotW?, plotH?, yMax?, yStep?, xLabel?, yLabel?, smooth?, showGrid?, projections?",
+    note: "Ogive. (x,y) lower-left like addBarChart. boundaries and values same length (first value usually 0). smooth false = polyline, true = monotone cubic. projections[{y,xLabel?,yLabel?,role?}]. Alias addOgive. Stored as barCharts kind ogive",
+  },
+  addHistogram: {
+    args: "x, y, boundaries|centers, values|heights, plotW?, plotH?, yMax?, yStep?, xLabel?, yLabel?, showGrid?, showFrequencyPolygon?, barPattern?",
+    note: "Touching bars (zero gap). boundaries length is values+1, or centers when length matches values. Stored as barCharts kind histogram",
+  },
+  addDotPattern: {
+    args: "x, y, patterns, dotGap?, patternGap?, dotRadius?, showArrows?, labels?, verticalAlign?, centerRows?, arrowAlign?, arrowGap?, arrowWidth?, arrowYOffset?, trailingArrow?, arrowStyle?, dotFill?, dotStroke?",
+    note: "patterns: [[col,row]|[col,row,role]] or {rows,align} or {kind:triangular|square|hexagonal,count,solution?}. rows[0] is the top row of that group. verticalAlign bottom|center|top|middle. Omit or center keeps v13.5.62 top-row align and midY arrows; equal-row center does not move. middle shifts each group's first row down by (maxRows-groupRows)/2 so centers, arrows, and the ellipsis share midY. centerRows:true does that shift when verticalAlign is center. bottom arrowY = baseY - 0.25*dotGap unless arrowAlign middle. arrowGap default 20 (ink pad each side, at least 18). arrowWidth default 27. trailingArrow default true (arrow before the ellipsis only). arrowStyle line|block. Stored as barCharts kind dots",
+  },
+  addStemLeaf: {
+    args: "x, y, rows[{stem,leaves}], stemHeader?, leafHeader?, rowGap?, leafGap?, fontSize?",
+    note: "Stem-and-leaf table. Stored as barCharts kind stemLeaf. Alias addStemAndLeaf. Headers, underlines, vertical divider; stems right-aligned; leaves on a leafGap grid. A leaf that is one Latin letter after stripping $ is italic; digit leaves stay roman",
+  },
+  addStemAndLeaf: {
+    args: "same as addStemLeaf",
+    note: "Alias of addStemLeaf",
   },
   addFill: {
     args: "kind?, pattern?, pointIds? | centerId+startId+endId | polyArc | pathFill edges | inequalities+plotId? | betweenCurves, color?, opacity?, hatchSpacing?",
@@ -91,12 +114,12 @@ export const OP_CATALOG = {
   },
   addMidTick: { args: "segmentId, pointId?" },
   addFoot: {
-    args: "pointId, segmentId | a+b, footId?, drawSegment?, style?, label?, marker?",
-    note: "orthogonal projection onto line; marker foot; altitude segment by default",
+    args: "pointId, segmentId | a+b, footId?, drawSegment?, style?, label?, labelText?, labelOx?, labelOy?, ox?, oy?, marker?",
+    note: "orthogonal projection onto line; marker foot; altitude segment by default. label true, a non-empty string, or labelText creates one addLabel. labelOx/labelOy (aliases ox/oy): one numeric axis freezes the other (missing ox→0, oy→-14) and is not recomputed. Neither offset places the label distance 16 past the foot, from pointId through footId, on the other side of the base from the altitude",
   },
   addTriangleCenter: {
-    args: "a, b, c, kind, id?, hidden?, label?, ox?, oy?, drawCircle?, circleId?, circleStyle?, markTouchPoints?, touchIds?",
-    note: "kind incentre|incenter|circumcentre|circumcenter|centroid|orthocentre|orthocenter. Letter aliases from addShape resolve. Degenerate triangle warns and skips. drawCircle default false",
+    args: "a, b, c, kind, id?, hidden?, label?, ox?, oy?, drawCircle?, circleId?, circleStyle?, markTouchPoints?, touchIds?, marker?, showDot?",
+    note: "kind incentre|incenter|circumcentre|circumcenter|centroid|orthocentre|orthocenter. Letter aliases from addShape resolve. Degenerate triangle warns and skips. drawCircle default false. marker x|foot|none and showDot are written on the center point only; omit keeps the dot. Coordinates do not move",
   },
   addIncircle: {
     args: "same as addTriangleCenter",
@@ -116,7 +139,7 @@ export const OP_CATALOG = {
   },
   addPieChart: {
     args: "x,y|centerId, slices (≥2), r?, startDeg?, clockwise?, idPrefix?, labelRadiusRatio?, pattern?, opacity?",
-    note: "angle degrees or value normalized to 360. label via addText; angleText via addAngleArc; rightAngle via addRightAngle. Alias addPie",
+    note: "angle degrees or value normalized to 360. label via addText; angleText (alias angleLabel) via addAngleArc; rightAngle via addRightAngle. Both texts and no labelRadiusRatio: category at 0.68r (1.16r and side anchor if the slice is under 45°), angle text near 0.36r. Explicit labelRadiusRatio still places the category. subLabel or a newline in label is two lines on the bisector at labelRadiusRatio (gap 18) and is not pushed outside. keepLabelsInside:true keeps every category label inside. slice arcSize overrides the pie arcSize. staggerArcs:true uses arcSize on even slices and arcSize+5 on odd slices; a slice under 50° then places angleText at 0.38r–0.42r. idPrefix adds aliases {prefix}O and {prefix}0..{n-1} when those ids are free. Alias addPie",
   },
   addPie: {
     args: "same as addPieChart",
@@ -135,23 +158,29 @@ export const OP_CATALOG = {
     note: "of = segment|circle id or {type:line,a,b}; line×line|line×circle|circle×circle; no throw if missing; hidden skips draw",
   },
   addCircle: { args: "centerId, throughId, style?" },
-  addEllipse: { args: "centerId, rxId, ryId, style?, backDashed?" },
+  addEllipse: {
+    args: "centerId, rxId, ryId, style?, backDashed?",
+    note: "style solid|dashed|dotted strokes the whole ellipse. backDashed with solid (or omitted style) keeps the 3D front-solid/back-dashed rim",
+  },
   addSector: { args: "centerId, startId, endId, mode?, style?", note: "mode arc|sector" },
   addShape: {
     args: "kind, x, y, w, h?, style?, label?, labels?, idPrefix?, apexOffset?, includeBaseCenter?, drawHeight?, waterLevel?",
-    note: "kind square|rect|…|circle|semicircle|cube|cuboid|rectPrism|frustum|tetra|pyramid|triPrism|cylinder|cone; solids: h is visual height (omit = today's proportions); pyramid/cone apexOffset [dx,dy], includeBaseCenter → O or {prefix}O, drawHeight dotted OV; cylinder/cone waterLevel in (0,1) splits an ellipse; idPrefix → vertices prefix0… and segments prefixs0…; labels:false or label:false skips vertex letters; letter aliases: KC and, if no point C exists, bare C resolve to the vertex labeled C (pyramid V is K4)",
+    note: "kind square|rect|…|circle|semicircle|hemisphere|sphere|cube|cuboid|rectPrism|frustum|tetra|pyramid|triPrism|cylinder|cone. hemisphere/sphere radius is w (same as circle), centre (x,y), rim/equator ry = w/4. hemisphere opening up (default) is a bowl, down is a dome; waterLevel in (0,1) from the bottom; includeBaseCenter → O or {prefix}O. sphere backDashed defaults true. Solids: h is visual height (omit = today's proportions); pyramid/cone apexOffset [dx,dy], includeBaseCenter → O or {prefix}O, drawHeight dotted OV; cylinder/cone waterLevel in (0,1) splits an ellipse; idPrefix → vertices prefix0… and segments prefixs0…; labels:false or label:false skips vertex letters; letter aliases: KC and, if no point C exists, bare C resolve to the vertex labeled C (pyramid V is K4). hemisphere and sphere stamp role, color, and solutionStep onto the visible centre, rim, water line, and letter; other addShape kinds still do not",
   },
   add3DPolyhedron: {
     args: "vertices, faces, origin?, scale?, yawDeg?, pitchDeg?, idPrefix?, labels?",
     note: "vertices {A:[x,y,z]}; either face winding (normal flipped outward via (Fc-G)·n); front edges (and silhouette) solid, back-only edges dashed; idPrefix K + A → KA",
   },
-  addTangent: { args: "circleId, touchId|angle|deg, halfLen|length, style?" },
+  addTangent: {
+    args: "circleId, touchId|angle|deg, halfLen|length, style?, showDot?, marker?, hidden?",
+    note: "aId/bId omit showDot and marker → marker none (no black dot). showDot:true draws the dot even when hideExportPoints is on. marker x|foot still draws ×. Coordinates of a/b are unchanged",
+  },
   addRadius: { args: "circleId, throughId|angle|deg, style?" },
   addDiameter: { args: "circleId, throughId|angle|deg, style?" },
   addChord: { args: "circleId, startId+endId | deg0+deg1 | angle0+angle1, style?" },
   addCoordPlot: {
-    args: "ox, oy, unitPx?, xUnitPx?, yUnitPx?, xStep?, yStep?, xTicks?, yTicks?, window?, curves?, feasibleRegion? | feasibleRegions?",
-    note: "xTicks/yTicks replace that axis; xStep/yStep stride; xUnitPx/yUnitPx unequal scale; curve domain+style; feasibleRegion clips linear inequalities",
+    args: "ox, oy, unitPx?, xUnitPx?, yUnitPx?, xStep?, yStep?, xTicks?, yTicks?, window?, curves?, feasibleRegion? | feasibleRegions?, axisLabelX?, axisLabelY?, axisLabelXPos?",
+    note: "xTicks/yTicks replace that axis; xStep/yStep stride; xUnitPx/yUnitPx unequal scale; curve domain+style; feasibleRegion clips linear inequalities. Optional ox (alias dx) and oy (alias dy) shift only the tick text in pixels; the mark stays on the math position. Y tick text (default integers, explicit yTicks, and addPlotPoint yTickLabel) is right-aligned at x=ox-8 with a white halo. axisLabelY longer than one character (√y, log_9 y) is right-aligned at the y-arrow tip x−9; a one-character title stays at tip+(4,-2). axisLabelX/Y: only undefined/null default to x/y; \"\", whitespace, or false hides. axisLabelXPos below (default) or right (xmax tip + 18, on the axis)",
   },
   addCurve: { args: "plotId, type, params?, label?, domain?, style?", note: "type includes vline (params.x) for a vertical boundary" },
   addCurveIntersection: {
@@ -174,16 +203,16 @@ export const OP_CATALOG = {
   distributePoints: { args: "pointIds (≥3), axis x|y" },
   equalizeSegments: { args: "segmentIds (≥2), length?" },
   setView: { args: "x?, y?, scale?" },
-  setMeta: { args: "gridSnap?, gridMode?, layers?, name?, …" },
+  setMeta: { args: "gridSnap?, gridMode?, layers?, name?, autoScaleText?, …", note: "autoScaleText:true enables large-span text scale min(2.2, span/420) above 420. Omitted or false stays canvas 1:1" },
   setLayers: { args: "gridShow?, coordsShow?, helpersShow?, *Lock?" },
   movePoint: { args: "id, x, y" },
   remove: { args: "type, id", note: "type point|segment|fill|circle|…" },
   insertTemplate: {
-    args: "id, dx?, dy?, scale?",
-    note: "Builtin geometry: rightTri|isoTri|genTri|…|frustum|cuboid|cylinder|cone; alias addTemplate",
+    args: "id, dx?, dy?, scale?, idPrefix?",
+    note: "Builtin geometry: rightTri|isoTri|genTri|…|frustum|cuboid|cylinder|cone. Also a DSE id such as 2018-P2-Q41 (case and _/- ignored, optional dse- prefix). dx/dy shift that question's world points, text, and chart origins. A later DSE insert renames only internal ids that already exist, to oldId__tN. idPrefix renames every internal id to prefix_oldId. label:true is locked to the original letter. No clash and no idPrefix keeps the same ids. alias addTemplate",
   },
   addTemplate: {
-    args: "id, dx?, dy?, scale?",
+    args: "id, dx?, dy?, scale?, idPrefix?",
     note: "Alias of insertTemplate",
   },
 };

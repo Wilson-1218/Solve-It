@@ -118,5 +118,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "MN=\\sqrt{2}"
+      },
+      {
+        "latex": "(x-5)^{2}+(y-7)^{2}=2"
+      },
+      {
+        "latex": "x^{2}+y^{2}-10x-14y+72=0"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

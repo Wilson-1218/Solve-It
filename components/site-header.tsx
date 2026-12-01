@@ -30,6 +30,12 @@ export function SiteHeader() {
         <nav className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <QuickJump />
           <Link
+            href="/papers"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+          >
+            {messages.nav.papers[locale]}
+          </Link>
+          <Link
             href="/topics"
             className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
           >
@@ -72,6 +78,7 @@ function HeaderTrail() {
   if (topic) label = `${String(topic.officialUnitNumber).padStart(2, "0")} ${topic.name[locale]}`;
   else if (pathname.startsWith("/methods")) label = messages.nav.methods[locale];
   else if (pathname.startsWith("/topics")) label = messages.nav.topics[locale];
+  else if (pathname === "/papers") label = messages.nav.papers[locale];
   else if (paper) label = `${paper[1]} ${paper[2].toUpperCase()}`;
   return <p className="hidden min-w-0 truncate text-sm font-medium lg:block">{label}</p>;
 }

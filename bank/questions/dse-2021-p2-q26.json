@@ -116,5 +116,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{The mid-point of }BC\\text{ is }(7,5)."
+      },
+      {
+        "latex": "\\text{The line through }(3,3)\\text{ and }(7,5)\\text{ is }x-2y+3=0."
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

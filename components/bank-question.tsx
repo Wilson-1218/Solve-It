@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { RichMathText } from "@/components/rich-math-text";
 import { MarkTag, PaperStem } from "@/components/bank-stem";
+import { renderLiveFigures } from "@/tools/bank-figures.mjs";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankPart, BankQuestion, Bilingual } from "@/lib/bank/types";
@@ -52,6 +53,22 @@ function hasPrintedFigure(question: BankQuestion) {
   return Boolean(question.figure) || partHasFigure(question.parts || []);
 }
 
+function MarkingList({ steps }: { steps: Array<{ latex: string; markCode?: string }> }) {
+  if (!steps.length) return null;
+  return (
+    <ol className="mt-2 space-y-1 border-l-2 border-[#bfdbfe] pl-3">
+      {steps.map((step, index) => (
+        <li key={index} className="leading-7">
+          {step.markCode ? (
+            <span className="mr-2 rounded bg-[#2563eb] px-1.5 py-0.5 text-xs text-white">{step.markCode}</span>
+          ) : null}
+          <RichMathText tex={step.latex} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Parts({ parts, depth, marksLabel }: { parts: BankPart[]; depth: number; marksLabel: string }) {
   return (
     <ol className="m-0 list-none space-y-3 p-0" style={{ listStyle: "none", paddingLeft: 0 }}>
@@ -59,7 +76,14 @@ function Parts({ parts, depth, marksLabel }: { parts: BankPart[]; depth: number;
         <li key={part.id} className="grid grid-cols-[3.2rem_minmax(0,1fr)_auto] gap-x-2" style={{ marginLeft: depth * 16 }}>
           <span className="pt-0.5 font-medium text-[#111827]">{part.label}</span>
           <div>
-            <PaperStem text={part.stem} />
+            {part.stem ? <PaperStem text={part.stem} /> : null}
+            {part.answer ? (
+              <p className="mt-2 leading-7">
+                <span className="font-medium">答案 </span>
+                <RichMathText text={part.answer} />
+              </p>
+            ) : null}
+            <MarkingList steps={part.markingScheme?.steps || []} />
             {part.parts?.length ? (
               <div className="mt-2">
                 <Parts parts={part.parts} depth={depth + 1} marksLabel={marksLabel} />
@@ -89,11 +113,21 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   const figureRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const render = question.figureRender;
-  const rawSvg = render ? (showWork ? render.locateSvg : render.questionSvg) : null;
+  const solutionCount = (question.solveIt?.locate?.solutionOps || []).filter((op) => {
+    const role = op && typeof op === "object" && "role" in op ? String((op as { role?: string }).role || "") : "";
+    return role !== "given";
+  }).length;
+  const [maxStep, setMaxStep] = useState(Math.max(solutionCount, 1));
+  const liveFigures = useMemo(
+    () => renderLiveFigures(question, { solutionShow: showWork, solutionMaxStep: showWork ? maxStep : null }),
+    [question, showWork, maxStep],
+  );
+  const rawSvg = !liveFigures.length && render ? (showWork ? render.locateSvg : render.questionSvg) : null;
   const svg = rawSvg ? rawSvg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "") : null;
   const locate = question.solveIt?.locate;
   const calculate = question.solveIt?.calculate;
-  const authored = Boolean(locate?.prompt && calculate?.steps?.length);
+  const hasLocate = Boolean(textOf(locate?.prompt, "zh-HK") || textOf(locate?.prompt, "en"));
+  const hasCalc = Boolean(calculate?.steps?.length);
   const guide = mode === "guide";
   const trigger = textOf(locate?.trigger, locale).trim();
   const prompt = textOf(locate?.prompt, locale).trim();
@@ -133,7 +167,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
     });
   }
 
-  const answerLetter = (question.solveIt?.mc?.answer || "").replace(/[^A-D]/gi, "").toUpperCase();
+  const officialMc = question.type === "mc" ? question.answer || "" : "";
+  const answerLetter = (question.solveIt?.mc?.answer || officialMc).replace(/[^A-D]/gi, "").toUpperCase();
   const scoredMc = Boolean(answerLetter && question.choices?.length);
   const earned = claimed.filter(Boolean).length;
   const practice = question.id.startsWith("practice-");
@@ -216,24 +251,48 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
     setShowWork(true);
   }
 
-  const figure = svg ? (
+  const figure = liveFigures.length || svg ? (
     <figure className="figure-stage split-left question-figure min-w-0 max-[899px]:sticky max-[899px]:top-16 max-[899px]:z-10 max-[899px]:bg-white min-[900px]:sticky min-[900px]:top-5">
       {!hasPrintedFigure(question) && showWork ? <p className="mb-2 text-sm text-muted-foreground">{copy.noPrinted[locale]}</p> : null}
       <div className="mb-2 flex flex-wrap gap-2">
         <button type="button" className={cn("border px-2 py-1 text-sm", !showWork && "bg-[#111827] text-white")} onClick={() => setShowWork(false)}>
           ⚫ {copy.originalFigure[locale]}
         </button>
-        <button type="button" className={cn("border border-[#fecaca] px-2 py-1 text-sm", showWork && "bg-[#dc2626] text-white")} onClick={() => setShowWork(true)}>
+        <button type="button" className={cn("border border-[#fecaca] px-2 py-1 text-sm", showWork && "bg-[#dc2626] text-white")} onClick={() => { setShowWork(true); setMaxStep(Math.max(solutionCount, 1)); }}>
           🔴 {copy.construction[locale]}
         </button>
+        {showWork && solutionCount > 0 && liveFigures.length ? (
+          Array.from({ length: solutionCount }, (_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={cn("border border-[#fecaca] px-2 py-1 text-sm", maxStep === index + 1 && "bg-[#dc2626] text-white")}
+              onClick={() => { setShowWork(true); setMaxStep(index + 1); }}
+            >
+              {index + 1}
+            </button>
+          ))
+        ) : null}
       </div>
-      <div ref={figureRef} className="question-figure min-w-0" onClick={onFigureClick} dangerouslySetInnerHTML={{ __html: svg }} />
+      <div ref={figureRef} className="question-figure min-w-0 space-y-3" onClick={onFigureClick}>
+        {liveFigures.length
+          ? liveFigures.map((item) => (
+              <div key={item.id} dangerouslySetInnerHTML={{ __html: item.svg }} />
+            ))
+          : <div dangerouslySetInnerHTML={{ __html: svg || "" }} />}
+      </div>
     </figure>
   ) : null;
 
   const acts = (
     <div className="space-y-4 text-[#111827]">
-      {authored ? (
+      {question.answer ? (
+        <p className="leading-7">
+          <span className="font-medium">{locale === "zh-HK" ? "答案 " : "Answer "}</span>
+          <RichMathText text={question.answer} />
+        </p>
+      ) : null}
+      {hasLocate || hasCalc ? (
         <>
           <div className="flex flex-wrap gap-2 text-sm">
             <button type="button" className={cn("border px-2 py-1", guide && "bg-[#111827] text-white")} onClick={() => chooseMode("guide")}>
@@ -243,7 +302,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               🎯 {locale === "zh-HK" ? "逐步自測" : "Step through it"}
             </button>
           </div>
-          {(guide || reveal >= 1) && (
+          {(hasLocate && (guide || reveal >= 1)) && (
             <section
               tabIndex={0}
               className={cn("border border-[#fecaca] bg-[#fef2f2] p-3", flash === "locate" && "step-flash")}
@@ -277,7 +336,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               ) : null}
             </section>
           )}
-          {(guide || reveal >= 3) && (
+          {(hasCalc && (guide || reveal >= 3 || !hasLocate)) && (
             <section className="border border-[#bfdbfe] bg-[#eff6ff] p-3">
               <h3 className="font-heading text-xl text-[#2563eb]">{locale === "zh-HK" ? "第二節：計算" : "Act 2: Calculate"}</h3>
               <p className="mt-2 leading-7">
@@ -345,20 +404,24 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
               ) : null}
             </section>
           )}
-          {!guide && reveal < 1 ? (
+          {question.refined && question.markingScheme?.steps?.length ? (
+            <section className="border border-[#bfdbfe] bg-white p-3">
+              <h3 className="font-heading text-xl text-[#2563eb]">{locale === "zh-HK" ? "評卷參考" : "Marking scheme"}</h3>
+              <MarkingList steps={question.markingScheme.steps} />
+            </section>
+          ) : null}
+          {hasLocate && !guide && reveal < 1 ? (
             <button type="button" className="text-sm underline" onClick={() => { setReveal(1); setShowWork(true); }}>
               {copy.hint[locale]}
             </button>
           ) : null}
-          {!guide && reveal === 2 ? (
+          {hasLocate && !guide && reveal === 2 ? (
             <button type="button" className="text-sm underline" onClick={() => setReveal(3)}>
               {copy.calculate[locale]}
             </button>
           ) : null}
         </>
-      ) : (
-        <p className="border border-dashed border-foreground/40 px-3 py-2 text-sm">{copy.drafting[locale]}</p>
-      )}
+      ) : null}
     </div>
   );
 
@@ -449,7 +512,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
             </>
           ) : null}
       </div>
-      <div className={cn("mt-4", svg && "min-[900px]:grid min-[900px]:items-start min-[900px]:gap-6 min-[900px]:[grid-template-columns:minmax(260px,44%)_minmax(0,1fr)]")}>
+      <div className={cn("mt-4", (svg || liveFigures.length) && "min-[900px]:grid min-[900px]:items-start min-[900px]:gap-6 min-[900px]:[grid-template-columns:minmax(260px,44%)_minmax(0,1fr)]")}>
         {figure}
         <div className="mt-4 min-w-0 min-[900px]:mt-0">{acts}</div>
       </div>

@@ -7,6 +7,7 @@ export {
   STABLE_TOP_LEVEL_KEYS,
 } from "./empty-doc.mjs";
 export { collectIds, createIdFactory } from "./ids.mjs";
+export { remapTemplateOpsIds, isDirectDiagramPaste } from "./template-scope.mjs";
 export { validateDiagram } from "./validate.mjs";
 export { applyOps, OP_NAMES, opHandlers } from "./ops.mjs";
 export {
@@ -23,6 +24,7 @@ export {
   SOLUTION_FILL_OPACITY,
   elementStroke,
   resolveFillPaint,
+  readSolutionStep,
 } from "./appearance.mjs";
 export { summarizeDiagram, OP_CATALOG } from "./summarize.mjs";
 export {
@@ -37,6 +39,19 @@ export {
   applyBuiltinTemplate,
   assertTemplateCatalogIntegrity,
 } from "./templates.mjs";
+export {
+  DSE_TEMPLATES,
+  normalizeDseId,
+  findDseTemplate,
+  searchDseTemplates,
+  dseRowLabel,
+} from "./dse-templates.mjs";
+export {
+  THUMB_PAD_RATIO,
+  renderTemplateThumbnailSvg,
+  fitThumbnailViewBox,
+  thumbnailDataUrl,
+} from "./thumb-svg.mjs";
 export {
   normalizeLengthStyle,
   normalizeLengthOrient,
@@ -62,26 +77,45 @@ export {
 } from "./macros.mjs";
 export {
   documentToSvg,
+  computeExportTextScale,
+  readableInkScale,
   resolveInkBudget,
   inkUserUnitsPerMm,
   angleLabelRadius,
+  smallSpanStrokeScale,
+  exportSpanBoost,
+  mergeCollinearSegments,
+  REF_STROKE_SPAN,
+  STROKE_SCALE_FLOOR,
+  COLLINEAR_EPS,
+  DIM_ARROW_HEAD_LEN,
+  DIM_ARROW_HEAD_HALF,
+  EXPORT_SPAN_BOOST_REF,
+  EXPORT_SPAN_BOOST_CAP,
   DEFAULT_FRAME_WIDTH_MM,
   DEFAULT_FRAME_HEIGHT_MM,
   DEFAULT_MIN_STROKE_MM,
   DEFAULT_LABEL_PT,
 } from "./export-svg.mjs";
+export { MAX_PNG_DIM, MAX_PNG_AREA, pngTargetPixels, cappedPngScale, pngRasterPixels } from "./png-limit.mjs";
 export {
   chainPathFillEdges,
   clonePathEdge,
   flipPathEdge,
   pathEdgeEndpoints,
+  minorArcDelta,
+  sampleMinorArc,
+  fillOutlinePoints,
+  pointInPolygon,
 } from "./path-fill.mjs";
 export {
   normalizeBoxWhisker,
   normalizeBoxWhiskerTicks,
   boxWhiskerTickPos,
   boxWhiskerTickLabel,
+  plainBoxWhiskerTickText,
   boxWhiskerParts,
+  boxWhiskerDash,
   addBoxWhiskerBounds,
 } from "./box-whisker.mjs";
 export {
@@ -90,6 +124,14 @@ export {
   addBarChartBounds,
   barValueToWorldY,
 } from "./bar-chart.mjs";
+export {
+  normalizeStatChart,
+  statChartParts,
+  addStatChartBounds,
+  svgStatChart,
+  svgDataAttrs,
+} from "./stat-charts.mjs";
+export { recomputeConstructions, tangentEndpoints, perpendicularFoot } from "./constructions.mjs";
 export {
   normalizeFillPattern,
   hatchInkForDisplay,
@@ -104,6 +146,12 @@ export {
 export {
   coordPlotBounds,
   addCoordPlotBounds,
+  COORD_PLOT_VIEW_PAD,
+  COORD_CURVE_BOUND_CLIP,
+  coordAxisLabelText,
+  coordYAxisNamePlace,
+  coordArrowWingLeft,
+  coordXAxisNamePlacement,
   coordAxisOverhangPx,
   coordAxisScales,
   coordIntegerTicks,
@@ -116,7 +164,10 @@ export {
   COORD_CURVE_INK_PAPER,
   COORD_CURVE_INK_DARK,
   coordCurveLabelText,
+  curveLabelTExplicit,
+  curveLabelWorld,
   normalizeCoordTicks,
+  coordTickPixelShift,
   coordTickText,
   coordOriginZeroLabelSuppressed,
   coordDisplayedTickPositions,
@@ -139,4 +190,16 @@ export {
   CURVE_ROOT_SAMPLES,
   CURVE_AREA_STEPS,
 } from "./curve-intersect.mjs";
-export { parseMathRuns, svgTextInner } from "./math-text.mjs";
+export {
+  parseMathRuns,
+  svgTextInner,
+  svgPaintedText,
+  vinculumSegments,
+  layoutMathRuns,
+  radicalVectorPath,
+  textMiddleY,
+  estimateCharWidth,
+  estimateRunWidth,
+  measureRunWidth,
+  expandLatexMath,
+} from "./math-text.mjs";

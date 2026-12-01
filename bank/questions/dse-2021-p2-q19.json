@@ -33,154 +33,8 @@
     "id": "q19f",
     "ops": [
       {
-        "op": "addPoint",
-        "id": "A",
-        "x": 70,
-        "y": 250
-      },
-      {
-        "op": "addPoint",
-        "id": "B",
-        "x": 330,
-        "y": 250
-      },
-      {
-        "op": "addPoint",
-        "id": "C",
-        "x": 330,
-        "y": 70
-      },
-      {
-        "op": "addPoint",
-        "id": "D",
-        "x": 70,
-        "y": 70
-      },
-      {
-        "op": "addPoint",
-        "id": "F",
-        "x": 161.5,
-        "y": 6.6
-      },
-      {
-        "op": "addSegment",
-        "id": "AB",
-        "a": "A",
-        "b": "B"
-      },
-      {
-        "op": "addSegment",
-        "id": "BC",
-        "a": "B",
-        "b": "C"
-      },
-      {
-        "op": "addSegment",
-        "id": "CD",
-        "a": "C",
-        "b": "D"
-      },
-      {
-        "op": "addSegment",
-        "id": "DA",
-        "a": "D",
-        "b": "A"
-      },
-      {
-        "op": "addSegment",
-        "id": "AC",
-        "a": "A",
-        "b": "C"
-      },
-      {
-        "op": "addFoot",
-        "pointId": "B",
-        "a": "A",
-        "b": "C",
-        "footId": "E",
-        "marker": false,
-        "drawSegment": false
-      },
-      {
-        "op": "addSegment",
-        "id": "BF",
-        "a": "B",
-        "b": "F"
-      },
-      {
-        "op": "addSegment",
-        "id": "CF",
-        "a": "C",
-        "b": "F"
-      },
-      {
-        "op": "addIntersection",
-        "id": "G",
-        "of1": "BF",
-        "of2": "CD"
-      },
-      {
-        "op": "addRightAngle",
-        "vertex": "E",
-        "arm1": "B",
-        "arm2": "A",
-        "size": 18
-      },
-      {
-        "op": "addLabel",
-        "pointId": "A",
-        "text": "A",
-        "ox": -14,
-        "oy": 12,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "B",
-        "text": "B",
-        "ox": 12,
-        "oy": 12,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "C",
-        "text": "C",
-        "ox": 12,
-        "oy": -10,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "D",
-        "text": "D",
-        "ox": -14,
-        "oy": -10,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "E",
-        "text": "E",
-        "ox": 10,
-        "oy": 8,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "F",
-        "text": "F",
-        "ox": 12,
-        "oy": -12,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "G",
-        "text": "G",
-        "ox": 0,
-        "oy": -14,
-        "size": 16
+        "op": "insertTemplate",
+        "id": "2021-P2-Q19"
       }
     ],
     "svgPath": "bank/figures/dse-2021-p2-q19.svg"
@@ -276,9 +130,29 @@
       }
     }
   },
-  "figureRender": {
-    "viewBox": "0 0 420.00 396.76",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"397\" viewBox=\"0 0 420.00 396.76\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"28.00\" y1=\"368.76\" x2=\"392.00\" y2=\"368.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"392.00\" y1=\"368.76\" x2=\"392.00\" y2=\"116.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"BC CB B C\" />\n<line x1=\"392.00\" y1=\"116.76\" x2=\"28.00\" y2=\"116.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<line x1=\"28.00\" y1=\"116.76\" x2=\"28.00\" y2=\"368.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"DA AD D A\" />\n<line x1=\"28.00\" y1=\"368.76\" x2=\"392.00\" y2=\"116.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"392.00\" y1=\"368.76\" x2=\"156.10\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"BF FB B F\" />\n<line x1=\"392.00\" y1=\"116.76\" x2=\"156.10\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"CF FC C F\" />\n<polyline points=\"300.49,236.57 262.32,263.00 235.90,224.83\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.77\" data-mark=\"E ra_0001\" />\n<text x=\"8.40\" y=\"385.56\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"408.80\" y=\"385.56\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"408.80\" y=\"102.76\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"8.40\" y=\"102.76\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"288.06\" y=\"209.61\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"172.90\" y=\"11.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">F</text>\n<text x=\"217.55\" y=\"97.16\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">G</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"397\" viewBox=\"0 0 420.00 396.76\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"28.00\" y1=\"368.76\" x2=\"392.00\" y2=\"368.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"392.00\" y1=\"368.76\" x2=\"392.00\" y2=\"116.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"BC CB B C\" />\n<line x1=\"392.00\" y1=\"116.76\" x2=\"28.00\" y2=\"116.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<line x1=\"28.00\" y1=\"116.76\" x2=\"28.00\" y2=\"368.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"DA AD D A\" />\n<line x1=\"28.00\" y1=\"368.76\" x2=\"392.00\" y2=\"116.76\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"392.00\" y1=\"368.76\" x2=\"156.10\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"BF FB B F\" />\n<line x1=\"392.00\" y1=\"116.76\" x2=\"156.10\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.97\" stroke-linecap=\"round\" data-mark=\"CF FC C F\" />\n<polyline points=\"300.49,236.57 262.32,263.00 235.90,224.83\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.77\" data-mark=\"E ra_0001\" />\n<path d=\"M28.00,343.56 A25.20,25.20 0 0 1 48.72,354.42\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.77\" data-mark=\"DAE EAD A dae\" data-role=\"solution\" />\n<path d=\"M192.35,116.76 A25.20,25.20 0 0 1 203.20,96.04\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.77\" data-mark=\"DGF FGD G dgf\" data-role=\"solution\" />\n<text x=\"8.40\" y=\"385.56\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"408.80\" y=\"385.56\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"408.80\" y=\"102.76\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"8.40\" y=\"102.76\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"288.06\" y=\"209.61\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"172.90\" y=\"11.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">F</text>\n<text x=\"217.55\" y=\"97.16\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"7.84\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">G</text>\n</svg>\n"
-  }
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{With }AD=a\\text{ and }AB=b,\\ BE\\perp AC\\text{ and }CF=AD\\text{ give }E\\text{ as the mid-point of }BF,\\text{ and }BC=CF."
+      },
+      {
+        "latex": "\\triangle BCE\\cong\\triangle FCE\\ (\\mathrm{SSS}),\\text{ so III is true.}"
+      },
+      {
+        "latex": "\\angle DAE=\\angle DGF=\\arctan(b/a),\\text{ so I is true.}"
+      },
+      {
+        "latex": "\\triangle BCE\\text{ and }\\triangle CGE\\text{ are both right-angled with the same acute angles, so II is true.}"
+      },
+      {
+        "latex": "\\text{I, II and III}"
+      },
+      {
+        "latex": "\\text{D}"
+      }
+    ]
+  },
+  "refined": true
 }

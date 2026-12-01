@@ -86,5 +86,27 @@
     "methods": [
       "index-laws"
     ]
-  }
+  },
+  "answer": "$\\dfrac{\\beta^{23}}{\\alpha^{9}}$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "(\\alpha\\beta^{3})(\\alpha^{-2}\\beta^{4})^{5}"
+      },
+      {
+        "latex": "=(\\alpha\\beta^{3})(\\alpha^{-10}\\beta^{20})",
+        "markCode": "1M"
+      },
+      {
+        "latex": "=\\alpha^{-9}\\beta^{23}",
+        "markCode": "1M"
+      },
+      {
+        "latex": "=\\dfrac{\\beta^{23}}{\\alpha^{9}}",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

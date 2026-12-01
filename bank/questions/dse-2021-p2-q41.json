@@ -117,5 +117,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{Let }Q=(a,b).\\text{ The altitude from }P\\text{ to }OQ\\text{ has slope }-3,\\text{ so }a=3b."
+      },
+      {
+        "latex": "\\text{The altitude from }Q\\text{ to }OP\\text{ passes through }(21,-3),\\text{ so }b=10."
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

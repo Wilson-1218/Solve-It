@@ -16,7 +16,21 @@
       "stem": "Find the daily wage of Ada.",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\$576$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "480(1+20\\%)",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=\\$576",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q4b",
@@ -24,7 +38,24 @@
       "stem": "Who has the highest daily wage? Explain your answer.",
       "marks": 4,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{Christine}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{480}{1-20\\%}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=\\$600"
+          },
+          {
+            "latex": "\\text{Christine has the highest daily wage.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -111,5 +142,6 @@
     "methods": [
       "percentage"
     ]
-  }
+  },
+  "refined": true
 }

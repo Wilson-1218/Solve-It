@@ -22,6 +22,7 @@
 
 import { appearanceFields } from "./appearance.mjs";
 import { bearingArcSize, pieArcSize } from "./angle-arc.mjs";
+import { shapeAliasMap } from "./templates.mjs";
 
 const KIND = {
   incentre: "incentre",
@@ -43,7 +44,7 @@ function dist(a, b) {
   return Math.hypot(b.x - a.x, b.y - a.y);
 }
 
-function isDegenerate(A, B, C) {
+export function isDegenerate(A, B, C) {
   const ab = dist(A, B);
   const bc = dist(B, C);
   const ca = dist(C, A);
@@ -52,7 +53,7 @@ function isDegenerate(A, B, C) {
   return area2 / (ab * ca) < 1e-10;
 }
 
-function incenter(A, B, C) {
+export function incenter(A, B, C) {
   const a = dist(B, C);
   const b = dist(A, C);
   const c = dist(A, B);
@@ -64,7 +65,7 @@ function incenter(A, B, C) {
   };
 }
 
-function circumcenter(A, B, C) {
+export function circumcenter(A, B, C) {
   const d = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
   if (!(Math.abs(d) > 1e-12)) return null;
   const a2 = A.x * A.x + A.y * A.y;
@@ -76,12 +77,12 @@ function circumcenter(A, B, C) {
   };
 }
 
-function centroid(A, B, C) {
+export function centroid(A, B, C) {
   return { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
 }
 
 /** Intersection of altitude from A (⊥ BC) and altitude from B (⊥ CA). */
-function orthocenter(A, B, C) {
+export function orthocenter(A, B, C) {
   const a1 = C.x - B.x;
   const b1 = C.y - B.y;
   const c1 = a1 * A.x + b1 * A.y;
@@ -96,7 +97,7 @@ function orthocenter(A, B, C) {
   };
 }
 
-function footOnLine(P, A, B) {
+export function footOnLine(P, A, B) {
   const dx = B.x - A.x;
   const dy = B.y - A.y;
   const len2 = dx * dx + dy * dy;
@@ -156,13 +157,14 @@ export function applyTriangleCenter(doc, op, nextId, api, defaults) {
   }
 
   const look = appearanceFields(op);
+  const marker = api.resolvePointMarker ? api.resolvePointMarker(op, undefined) : undefined;
   const center = pushPoint(
     doc,
     nextId,
     pos.x,
     pos.y,
     op.id != null && op.id !== "" ? op.id : undefined,
-    undefined,
+    marker,
     op.hidden === true,
     op
   );
@@ -200,6 +202,8 @@ export function applyTriangleCenter(doc, op, nextId, api, defaults) {
 
   /** @type {string|null} */
   let throughId = null;
+  /** @type {string[]|null} */
+  let generatedTouches = null;
   if (kind === "incentre" && (drawCircle || wantTouch)) {
     const feet = [footOnLine(pos, A, B), footOnLine(pos, B, C), footOnLine(pos, C, A)];
     if (wantTouch) {
@@ -210,9 +214,11 @@ export function applyTriangleCenter(doc, op, nextId, api, defaults) {
         ids.push(p.id);
       }
       throughId = ids[0];
+      generatedTouches = ids;
     } else {
       const p = pushPoint(doc, nextId, feet[0].x, feet[0].y, undefined, undefined, true, op);
       throughId = p.id;
+      generatedTouches = [p.id];
     }
   }
 
@@ -227,6 +233,16 @@ export function applyTriangleCenter(doc, op, nextId, api, defaults) {
     if (op.circleId != null && op.circleId !== "") circle.id = String(op.circleId);
     if (op.circleStyle != null && op.circleStyle !== "") circle.style = op.circleStyle;
     handlers.addCircle(doc, circle, nextId);
+  }
+  center.construction = {
+    kind: "triangleCenter",
+    centerKind: kind,
+    a: aId,
+    b: bId,
+    c: cId,
+  };
+  if (generatedTouches && generatedTouches.length) {
+    center.construction.touchIds = generatedTouches;
   }
   return doc;
 }
@@ -596,50 +612,86 @@ export function applyPieChart(doc, op, nextId, api) {
     }
 
     const sliceSetRatio = row.slice.labelRadiusRatio != null && row.slice.labelRadiusRatio !== "";
-    const hasCategory = typeof row.slice.label === "string" && row.slice.label !== "";
-    const hasAngleText =
-      row.slice.angleText != null && row.slice.angleText !== false && row.slice.angleText !== "";
+    const pinned = sliceSetRatio || callerSetRatio;
+    const lines = pieCategoryLines(row.slice);
+    const multiline = lines.length > 1;
+    const hasCategory = lines.length > 0;
+    const keepIn =
+      op.keepLabelsInside === true || op.keepLabelsInside === "true" || op.keepLabelsInside === 1;
+    const angleRaw = sliceAngleField(row.slice);
+    const hasAngleText = angleRaw != null;
+    // subLabel / newline stays on labelRadiusRatio. keepLabelsInside blocks the 1.16r push.
     const splitLabel =
-      hasCategory && (hasAngleText || row.slice.rightAngle === true) && !sliceSetRatio && !callerSetRatio;
-    const labelRatio = sliceSetRatio ? Number(row.slice.labelRadiusRatio) : splitLabel ? 0.7 : ratio;
-    const useRatio = Number.isFinite(labelRatio) ? labelRatio : splitLabel ? 0.7 : ratio;
-    if (typeof row.slice.label === "string" && row.slice.label !== "") {
-      const mid = row.a0 + row.sweep / 2;
+      hasCategory && (hasAngleText || row.slice.rightAngle === true) && !pinned && !multiline;
+    const mid = row.a0 + row.sweep / 2;
+    const narrow = Math.abs(row.deg) < 45;
+    let labelRatio = ratio;
+    let align = "center";
+    if (sliceSetRatio) labelRatio = Number(row.slice.labelRadiusRatio);
+    else if (callerSetRatio) labelRatio = ratio;
+    else if (splitLabel && narrow && !keepIn) {
+      labelRatio = 1.16;
+      align = Math.cos(mid) >= 0 ? "left" : "right";
+    } else if (splitLabel) labelRatio = 0.68;
+    const useRatio = Number.isFinite(labelRatio) ? labelRatio : splitLabel ? 0.68 : ratio;
+    if (multiline) {
+      const gap = 18;
+      const span = (lines.length - 1) * gap;
+      const bx = cx + useRatio * r * Math.cos(mid);
+      const by = cy + useRatio * r * Math.sin(mid);
+      for (let li = 0; li < lines.length; li++) {
         handlers.addText(
+          doc,
+          {
+            x: bx,
+            y: by - span / 2 + li * gap,
+            text: lines[li],
+            align,
+            ...look,
+          },
+          nextId
+        );
+      }
+    } else if (hasCategory) {
+      handlers.addText(
         doc,
         {
           x: cx + useRatio * r * Math.cos(mid),
           y: cy + useRatio * r * Math.sin(mid),
-          text: row.slice.label,
-          align: "center",
+          text: lines[0],
+          align,
           ...look,
         },
         nextId
       );
     }
 
-    if (
-      row.startId &&
-      row.endId &&
-      row.startId !== row.endId &&
-      row.slice.angleText != null &&
-      row.slice.angleText !== false &&
-      row.slice.angleText !== ""
-    ) {
-      const text = row.slice.angleText === true ? `${trimDeg(row.deg)}°` : String(row.slice.angleText);
-      handlers.addAngleArc(
-        doc,
-        {
-          vertex: centerId,
-          arm1: row.startId,
-          arm2: row.endId,
-          text,
-          size: pieArcSize(r, op.arcSize),
-          reflex: Math.abs(row.deg) > 180 + 1e-6,
-          ...look,
-        },
-        nextId
-      );
+    if (row.startId && row.endId && row.startId !== row.endId && hasAngleText) {
+      const text = angleRaw === true ? `${trimDeg(row.deg)}°` : String(angleRaw);
+      const sliceHasArc = row.slice.arcSize != null && row.slice.arcSize !== "";
+      const arcSize = pieArcSize(r, sliceHasArc ? row.slice.arcSize : op.arcSize);
+      const stagger =
+        op.staggerArcs === true || op.staggerArcs === "true" || op.staggerArcs === 1;
+      const drawn = stagger && row.index % 2 === 1 ? arcSize + 5 : arcSize;
+      const arc = {
+        vertex: centerId,
+        arm1: row.startId,
+        arm2: row.endId,
+        text,
+        size: drawn,
+        reflex: Math.abs(row.deg) > 180 + 1e-6,
+        ...look,
+      };
+      if (stagger && Math.abs(row.deg) < 50) {
+        const lo = 0.38 * r;
+        const hi = 0.42 * r;
+        const textR = Math.min(hi, Math.max(lo, drawn + 14));
+        arc.textRadiusOffset = textR - (drawn + 11);
+      } else if (hasCategory && hasAngleText && !pinned) {
+        const textR = Math.max(0.36 * r, drawn + 12);
+        arc.textRadiusOffset = textR - (drawn + 11);
+      }
+      handlers.addAngleArc(doc, arc, nextId);
     }
 
     if (row.slice.rightAngle === true && row.startId && row.endId && row.startId !== row.endId) {
@@ -650,7 +702,62 @@ export function applyPieChart(doc, op, nextId, api) {
       );
     }
   }
+  if (prefix) {
+    const boundaryIds = [];
+    const seenBoundary = new Set();
+    for (const a of boundaryAngles) {
+      const id = rimAt(a);
+      if (seenBoundary.has(id)) continue;
+      seenBoundary.add(id);
+      boundaryIds.push(id);
+    }
+    for (let i = 0; i < boundaryIds.length; i++) {
+      registerFreeAlias(doc, `${prefix}${i}`, boundaryIds[i]);
+    }
+    registerFreeAlias(doc, `${prefix}O`, centerId);
+  }
   return doc;
+}
+
+/** Alias only when no point and no earlier alias already owns that id. */
+function registerFreeAlias(doc, aliasId, pointId) {
+  if (!aliasId || !pointId || aliasId === pointId) return;
+  if (!Array.isArray(doc.points)) return;
+  if (doc.points.some((p) => p.id === aliasId)) return;
+  const aliases = shapeAliasMap(doc);
+  if (Object.prototype.hasOwnProperty.call(aliases, aliasId)) return;
+  aliases[aliasId] = pointId;
+}
+
+/**
+ * Category lines. subLabel, or a label that contains a newline, is two (or more)
+ * lines on the bisector. A single string label stays one line, unchanged.
+ */
+function pieCategoryLines(slice) {
+  if (!slice || typeof slice !== "object") return [];
+  const label = typeof slice.label === "string" ? slice.label : "";
+  const hasSub =
+    slice.subLabel != null && slice.subLabel !== false && String(slice.subLabel).trim() !== "";
+  if (hasSub) {
+    const parts = label === "" ? [] : label.split("\n");
+    parts.push(String(slice.subLabel));
+    return parts;
+  }
+  if (label.includes("\n")) return label.split("\n");
+  if (label !== "") return [label];
+  return [];
+}
+
+/** angleText is the stored name. angleLabel is the alias when angleText is omitted. */
+function sliceAngleField(slice) {
+  if (!slice || typeof slice !== "object") return null;
+  if (slice.angleText != null && slice.angleText !== false && slice.angleText !== "") {
+    return slice.angleText;
+  }
+  if (slice.angleLabel != null && slice.angleLabel !== false && slice.angleLabel !== "") {
+    return slice.angleLabel;
+  }
+  return null;
 }
 
 function trimDeg(deg) {

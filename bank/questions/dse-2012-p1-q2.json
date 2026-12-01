@@ -93,5 +93,30 @@
     "methods": [
       "change-of-subject"
     ]
-  }
+  },
+  "answer": "$\\dfrac{7b-8}{3}$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{3a+b}{8}=b-1"
+      },
+      {
+        "latex": "3a+b=8(b-1)",
+        "markCode": "1M"
+      },
+      {
+        "latex": "3a+b=8b-8"
+      },
+      {
+        "latex": "3a=8b-8-b",
+        "markCode": "1M"
+      },
+      {
+        "latex": "a=\\dfrac{7b-8}{3}",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

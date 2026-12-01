@@ -116,5 +116,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "y=\\dfrac{4x}{3}\\text{ meets the circle at }(3,4)\\text{ and }(9,12)."
+      },
+      {
+        "latex": "\\text{The mid-point is }(6,8)\\text{ and half of }MN\\text{ is }5."
+      },
+      {
+        "latex": "(x-6)^{2}+(y-8)^{2}=25"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

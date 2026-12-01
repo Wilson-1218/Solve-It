@@ -16,7 +16,32 @@
       "stem": "Find the cost of painting a can of surface area $13\\,\\mathrm{m}^{2}$.",
       "marks": 4,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\$95$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "C=a+bA",
+            "markCode": "1A"
+          },
+          {
+            "latex": "a+2b=62,\\quad a+6b=74",
+            "markCode": "1M"
+          },
+          {
+            "latex": "a=56,\\ b=3",
+            "markCode": "1A"
+          },
+          {
+            "latex": "56+3(13)"
+          },
+          {
+            "latex": "=\\$95",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q11b",
@@ -24,7 +49,27 @@
       "stem": "There is a larger can which is similar to the can described in (a). If the volume of the larger can is 8 times that of the can described in (a), find the cost of painting the larger can.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\$212$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "13\\times(\\sqrt[3]{8})^{2}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=52\\,\\mathrm{m}^{2}"
+          },
+          {
+            "latex": "56+3(52)"
+          },
+          {
+            "latex": "=\\$212",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -129,5 +174,6 @@
       "variation",
       "similarity"
     ]
-  }
+  },
+  "refined": true
 }

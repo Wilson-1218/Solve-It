@@ -116,5 +116,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{In regular octagon }ABCDEFGH,\\ AG\\parallel BF,\\ BD=EG,\\text{ and }\\angle CAG=90^{\\circ}=2\\angle BDH."
+      },
+      {
+        "latex": "\\text{I, II and III}"
+      },
+      {
+        "latex": "\\text{D}"
+      }
+    ]
+  },
+  "refined": true
 }

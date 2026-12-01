@@ -16,7 +16,16 @@
       "stem": "If a student is randomly selected from the group, then the probability that the selected student reads fewer than 26 books in the year is $\\dfrac{7}{10}$.",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\dfrac{7}{10}$",
+      "markingScheme": {
+        "source": "derived",
+        "steps": [
+          {
+            "latex": "\\text{The probability of reading fewer than }26\\text{ books is }\\dfrac{7}{10}."
+          }
+        ]
+      }
     },
     {
       "id": "q9a",
@@ -24,7 +33,21 @@
       "stem": "Find $k$.",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$28$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{12+k+16}{12+k+16+9+11+4}=\\dfrac{7}{10}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "k=28",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q9b",
@@ -32,7 +55,25 @@
       "stem": "Write down the range, the inter-quartile range and the standard deviation of the distribution.",
       "marks": 5,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{range }5,\\ \\text{inter-quartile range }2,\\ \\text{standard deviation }1.43$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The range}=5",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\text{The inter-quartile range}=2",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\text{The standard deviation}\\approx 1.43",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -41,148 +82,8 @@
     "id": "q9f",
     "ops": [
       {
-        "op": "addBarChart",
-        "id": "books",
-        "x": 220,
-        "y": 460,
-        "plotW": 420,
-        "plotH": 240,
-        "categories": [
-          "23",
-          "24",
-          "25",
-          "26",
-          "27",
-          "28"
-        ],
-        "values": [
-          12,
-          28,
-          16,
-          9,
-          11,
-          4
-        ],
-        "yMin": 0,
-        "yMax": 34,
-        "yTicks": [
-          -1
-        ],
-        "xLabel": "Number of books read",
-        "yLabel": "Number of students",
-        "yLabelMode": "rotate",
-        "barPattern": "hatch",
-        "showGrid": false
-      },
-      {
-        "op": "addPoint",
-        "id": "boxTL",
-        "x": 220,
-        "y": 220,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "boxTR",
-        "x": 640,
-        "y": 220,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "boxBR",
-        "x": 640,
-        "y": 460,
-        "hidden": true
-      },
-      {
-        "op": "addSegment",
-        "id": "boxTop",
-        "a": "boxTL",
-        "b": "boxTR"
-      },
-      {
-        "op": "addSegment",
-        "id": "boxRight",
-        "a": "boxTR",
-        "b": "boxBR"
-      },
-      {
-        "op": "addText",
-        "id": "chartTitle",
-        "x": 430,
-        "y": 188,
-        "text": "Distribution of the numbers of books read by the group of students in the year",
-        "size": 15,
-        "align": "center"
-      },
-      {
-        "op": "addPoint",
-        "id": "titleL",
-        "x": 120,
-        "y": 188,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "titleR",
-        "x": 740,
-        "y": 188,
-        "hidden": true
-      },
-      {
-        "op": "addText",
-        "id": "v23",
-        "x": 255,
-        "y": 359,
-        "text": "12",
-        "size": 16,
-        "align": "center"
-      },
-      {
-        "op": "addText",
-        "id": "v24",
-        "x": 325,
-        "y": 246,
-        "text": "k",
-        "size": 16,
-        "align": "center"
-      },
-      {
-        "op": "addText",
-        "id": "v25",
-        "x": 395,
-        "y": 331,
-        "text": "16",
-        "size": 16,
-        "align": "center"
-      },
-      {
-        "op": "addText",
-        "id": "v26",
-        "x": 465,
-        "y": 380,
-        "text": "9",
-        "size": 16,
-        "align": "center"
-      },
-      {
-        "op": "addText",
-        "id": "v27",
-        "x": 535,
-        "y": 366,
-        "text": "11",
-        "size": 16,
-        "align": "center"
-      },
-      {
-        "op": "addText",
-        "id": "v28",
-        "x": 605,
-        "y": 416,
-        "text": "4",
-        "size": 16,
-        "align": "center"
+        "op": "insertTemplate",
+        "id": "2021-P1-Q9"
       }
     ],
     "svgPath": "bank/figures/dse-2021-p1-q9.svg"
@@ -300,9 +201,5 @@
       }
     }
   },
-  "figureRender": {
-    "viewBox": "0 0 924.00 436.80",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"924\" height=\"437\" viewBox=\"0 0 924.00 436.80\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"168.00\" y1=\"72.80\" x2=\"756.00\" y2=\"72.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"round\" data-mark=\"boxTop boxTLboxTR boxTRboxTL boxTL boxTR\" />\n<line x1=\"756.00\" y1=\"72.80\" x2=\"756.00\" y2=\"408.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"round\" data-mark=\"boxRight boxTRboxBR boxBRboxTR boxTR boxBR\" />\n<rect x=\"181.72\" y=\"290.21\" width=\"70.56\" height=\"118.59\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"279.72\" y=\"132.09\" width=\"70.56\" height=\"276.71\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"377.72\" y=\"250.68\" width=\"70.56\" height=\"158.12\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"475.72\" y=\"319.86\" width=\"70.56\" height=\"88.94\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"573.72\" y=\"300.09\" width=\"70.56\" height=\"108.71\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"671.72\" y=\"369.27\" width=\"70.56\" height=\"39.53\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<line x1=\"181.72\" y1=\"304.07\" x2=\"195.58\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"317.93\" x2=\"209.44\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"331.79\" x2=\"223.30\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"345.65\" x2=\"237.16\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"359.51\" x2=\"251.02\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"373.37\" x2=\"252.28\" y2=\"302.81\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"387.23\" x2=\"252.28\" y2=\"316.67\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"401.09\" x2=\"252.28\" y2=\"330.53\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"187.87\" y1=\"408.80\" x2=\"252.28\" y2=\"344.39\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"201.72\" y1=\"408.80\" x2=\"252.28\" y2=\"358.24\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"215.58\" y1=\"408.80\" x2=\"252.28\" y2=\"372.10\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"229.44\" y1=\"408.80\" x2=\"252.28\" y2=\"385.96\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"243.30\" y1=\"408.80\" x2=\"252.28\" y2=\"399.82\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"145.95\" x2=\"293.58\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"159.81\" x2=\"307.44\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"173.67\" x2=\"321.30\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"187.53\" x2=\"335.16\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"201.39\" x2=\"349.02\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"215.25\" x2=\"350.28\" y2=\"144.69\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"229.11\" x2=\"350.28\" y2=\"158.55\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"242.97\" x2=\"350.28\" y2=\"172.41\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"256.83\" x2=\"350.28\" y2=\"186.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"270.69\" x2=\"350.28\" y2=\"200.13\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"284.55\" x2=\"350.28\" y2=\"213.99\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"298.41\" x2=\"350.28\" y2=\"227.85\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"312.26\" x2=\"350.28\" y2=\"241.70\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"326.12\" x2=\"350.28\" y2=\"255.56\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"339.98\" x2=\"350.28\" y2=\"269.42\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"353.84\" x2=\"350.28\" y2=\"283.28\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"367.70\" x2=\"350.28\" y2=\"297.14\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"381.56\" x2=\"350.28\" y2=\"311.00\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"395.42\" x2=\"350.28\" y2=\"324.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"280.20\" y1=\"408.80\" x2=\"350.28\" y2=\"338.72\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"294.06\" y1=\"408.80\" x2=\"350.28\" y2=\"352.58\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"307.92\" y1=\"408.80\" x2=\"350.28\" y2=\"366.44\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"321.78\" y1=\"408.80\" x2=\"350.28\" y2=\"380.30\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"335.64\" y1=\"408.80\" x2=\"350.28\" y2=\"394.16\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"349.50\" y1=\"408.80\" x2=\"350.28\" y2=\"408.02\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"264.54\" x2=\"391.58\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"278.40\" x2=\"405.44\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"292.26\" x2=\"419.30\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"306.12\" x2=\"433.16\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"319.98\" x2=\"447.02\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"333.84\" x2=\"448.28\" y2=\"263.28\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"347.70\" x2=\"448.28\" y2=\"277.14\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"361.56\" x2=\"448.28\" y2=\"291.00\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"375.42\" x2=\"448.28\" y2=\"304.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"389.28\" x2=\"448.28\" y2=\"318.72\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"403.13\" x2=\"448.28\" y2=\"332.57\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"385.91\" y1=\"408.80\" x2=\"448.28\" y2=\"346.43\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"399.77\" y1=\"408.80\" x2=\"448.28\" y2=\"360.29\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"413.63\" y1=\"408.80\" x2=\"448.28\" y2=\"374.15\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"427.49\" y1=\"408.80\" x2=\"448.28\" y2=\"388.01\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"441.35\" y1=\"408.80\" x2=\"448.28\" y2=\"401.87\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"333.72\" x2=\"489.58\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"347.58\" x2=\"503.44\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"361.44\" x2=\"517.30\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"375.30\" x2=\"531.16\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"389.16\" x2=\"545.02\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"403.01\" x2=\"546.28\" y2=\"332.45\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"483.79\" y1=\"408.80\" x2=\"546.28\" y2=\"346.31\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"497.65\" y1=\"408.80\" x2=\"546.28\" y2=\"360.17\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"511.51\" y1=\"408.80\" x2=\"546.28\" y2=\"374.03\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"525.37\" y1=\"408.80\" x2=\"546.28\" y2=\"387.89\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"539.23\" y1=\"408.80\" x2=\"546.28\" y2=\"401.75\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"313.95\" x2=\"587.58\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"327.81\" x2=\"601.44\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"341.67\" x2=\"615.30\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"355.53\" x2=\"629.16\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"369.39\" x2=\"643.02\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"383.25\" x2=\"644.28\" y2=\"312.69\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"397.11\" x2=\"644.28\" y2=\"326.55\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"575.89\" y1=\"408.80\" x2=\"644.28\" y2=\"340.41\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"589.75\" y1=\"408.80\" x2=\"644.28\" y2=\"354.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"603.61\" y1=\"408.80\" x2=\"644.28\" y2=\"368.13\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"617.47\" y1=\"408.80\" x2=\"644.28\" y2=\"381.99\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"631.33\" y1=\"408.80\" x2=\"644.28\" y2=\"395.85\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"671.72\" y1=\"383.13\" x2=\"685.58\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"671.72\" y1=\"396.99\" x2=\"699.44\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"673.77\" y1=\"408.80\" x2=\"713.30\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"687.63\" y1=\"408.80\" x2=\"727.16\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"701.49\" y1=\"408.80\" x2=\"741.02\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"715.35\" y1=\"408.80\" x2=\"742.28\" y2=\"381.87\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"729.21\" y1=\"408.80\" x2=\"742.28\" y2=\"395.73\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"168.00\" y1=\"408.80\" x2=\"756.00\" y2=\"408.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"168.00\" y1=\"408.80\" x2=\"168.00\" y2=\"72.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<text x=\"217.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">23</text>\n<text x=\"315.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">24</text>\n<text x=\"413.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">25</text>\n<text x=\"511.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">26</text>\n<text x=\"609.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">27</text>\n<text x=\"707.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">28</text>\n<text x=\"462.00\" y=\"468.44\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">Number of books read</text>\n<text x=\"97.44\" y=\"240.80\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" transform=\"rotate(-90 97.44 240.80)\">Number of students</text>\n<text x=\"462.00\" y=\"28.00\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"45.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"12.68\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Distribution of the numbers of books read by the group of students in the year</text>\n<text x=\"217.00\" y=\"267.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">12</text>\n<text x=\"315.00\" y=\"109.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">k</text>\n<text x=\"413.00\" y=\"228.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">16</text>\n<text x=\"511.00\" y=\"296.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">9</text>\n<text x=\"609.00\" y=\"277.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">11</text>\n<text x=\"707.00\" y=\"347.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">4</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"924\" height=\"437\" viewBox=\"0 0 924.00 436.80\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"168.00\" y1=\"72.80\" x2=\"756.00\" y2=\"72.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"round\" data-mark=\"boxTop boxTLboxTR boxTRboxTL boxTL boxTR\" />\n<line x1=\"756.00\" y1=\"72.80\" x2=\"756.00\" y2=\"408.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"round\" data-mark=\"boxRight boxTRboxBR boxBRboxTR boxTR boxBR\" />\n<rect x=\"181.72\" y=\"290.21\" width=\"70.56\" height=\"118.59\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"279.72\" y=\"132.09\" width=\"70.56\" height=\"276.71\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"377.72\" y=\"250.68\" width=\"70.56\" height=\"158.12\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"475.72\" y=\"319.86\" width=\"70.56\" height=\"88.94\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"573.72\" y=\"300.09\" width=\"70.56\" height=\"108.71\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<rect x=\"671.72\" y=\"369.27\" width=\"70.56\" height=\"39.53\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.84\" />\n<line x1=\"181.72\" y1=\"304.07\" x2=\"195.58\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"317.93\" x2=\"209.44\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"331.79\" x2=\"223.30\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"345.65\" x2=\"237.16\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"359.51\" x2=\"251.02\" y2=\"290.21\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"373.37\" x2=\"252.28\" y2=\"302.81\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"387.23\" x2=\"252.28\" y2=\"316.67\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"181.72\" y1=\"401.09\" x2=\"252.28\" y2=\"330.53\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"187.87\" y1=\"408.80\" x2=\"252.28\" y2=\"344.39\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"201.72\" y1=\"408.80\" x2=\"252.28\" y2=\"358.24\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"215.58\" y1=\"408.80\" x2=\"252.28\" y2=\"372.10\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"229.44\" y1=\"408.80\" x2=\"252.28\" y2=\"385.96\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"243.30\" y1=\"408.80\" x2=\"252.28\" y2=\"399.82\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"145.95\" x2=\"293.58\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"159.81\" x2=\"307.44\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"173.67\" x2=\"321.30\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"187.53\" x2=\"335.16\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"201.39\" x2=\"349.02\" y2=\"132.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"215.25\" x2=\"350.28\" y2=\"144.69\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"229.11\" x2=\"350.28\" y2=\"158.55\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"242.97\" x2=\"350.28\" y2=\"172.41\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"256.83\" x2=\"350.28\" y2=\"186.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"270.69\" x2=\"350.28\" y2=\"200.13\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"284.55\" x2=\"350.28\" y2=\"213.99\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"298.41\" x2=\"350.28\" y2=\"227.85\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"312.26\" x2=\"350.28\" y2=\"241.70\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"326.12\" x2=\"350.28\" y2=\"255.56\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"339.98\" x2=\"350.28\" y2=\"269.42\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"353.84\" x2=\"350.28\" y2=\"283.28\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"367.70\" x2=\"350.28\" y2=\"297.14\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"381.56\" x2=\"350.28\" y2=\"311.00\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"279.72\" y1=\"395.42\" x2=\"350.28\" y2=\"324.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"280.20\" y1=\"408.80\" x2=\"350.28\" y2=\"338.72\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"294.06\" y1=\"408.80\" x2=\"350.28\" y2=\"352.58\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"307.92\" y1=\"408.80\" x2=\"350.28\" y2=\"366.44\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"321.78\" y1=\"408.80\" x2=\"350.28\" y2=\"380.30\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"335.64\" y1=\"408.80\" x2=\"350.28\" y2=\"394.16\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"349.50\" y1=\"408.80\" x2=\"350.28\" y2=\"408.02\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"264.54\" x2=\"391.58\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"278.40\" x2=\"405.44\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"292.26\" x2=\"419.30\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"306.12\" x2=\"433.16\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"319.98\" x2=\"447.02\" y2=\"250.68\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"333.84\" x2=\"448.28\" y2=\"263.28\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"347.70\" x2=\"448.28\" y2=\"277.14\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"361.56\" x2=\"448.28\" y2=\"291.00\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"375.42\" x2=\"448.28\" y2=\"304.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"389.28\" x2=\"448.28\" y2=\"318.72\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"377.72\" y1=\"403.13\" x2=\"448.28\" y2=\"332.57\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"385.91\" y1=\"408.80\" x2=\"448.28\" y2=\"346.43\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"399.77\" y1=\"408.80\" x2=\"448.28\" y2=\"360.29\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"413.63\" y1=\"408.80\" x2=\"448.28\" y2=\"374.15\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"427.49\" y1=\"408.80\" x2=\"448.28\" y2=\"388.01\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"441.35\" y1=\"408.80\" x2=\"448.28\" y2=\"401.87\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"333.72\" x2=\"489.58\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"347.58\" x2=\"503.44\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"361.44\" x2=\"517.30\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"375.30\" x2=\"531.16\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"389.16\" x2=\"545.02\" y2=\"319.86\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"475.72\" y1=\"403.01\" x2=\"546.28\" y2=\"332.45\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"483.79\" y1=\"408.80\" x2=\"546.28\" y2=\"346.31\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"497.65\" y1=\"408.80\" x2=\"546.28\" y2=\"360.17\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"511.51\" y1=\"408.80\" x2=\"546.28\" y2=\"374.03\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"525.37\" y1=\"408.80\" x2=\"546.28\" y2=\"387.89\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"539.23\" y1=\"408.80\" x2=\"546.28\" y2=\"401.75\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"313.95\" x2=\"587.58\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"327.81\" x2=\"601.44\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"341.67\" x2=\"615.30\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"355.53\" x2=\"629.16\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"369.39\" x2=\"643.02\" y2=\"300.09\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"383.25\" x2=\"644.28\" y2=\"312.69\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"573.72\" y1=\"397.11\" x2=\"644.28\" y2=\"326.55\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"575.89\" y1=\"408.80\" x2=\"644.28\" y2=\"340.41\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"589.75\" y1=\"408.80\" x2=\"644.28\" y2=\"354.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"603.61\" y1=\"408.80\" x2=\"644.28\" y2=\"368.13\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"617.47\" y1=\"408.80\" x2=\"644.28\" y2=\"381.99\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"631.33\" y1=\"408.80\" x2=\"644.28\" y2=\"395.85\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"671.72\" y1=\"383.13\" x2=\"685.58\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"671.72\" y1=\"396.99\" x2=\"699.44\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"673.77\" y1=\"408.80\" x2=\"713.30\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"687.63\" y1=\"408.80\" x2=\"727.16\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"701.49\" y1=\"408.80\" x2=\"741.02\" y2=\"369.27\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"715.35\" y1=\"408.80\" x2=\"742.28\" y2=\"381.87\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"729.21\" y1=\"408.80\" x2=\"742.28\" y2=\"395.73\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"168.00\" y1=\"408.80\" x2=\"756.00\" y2=\"408.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<line x1=\"168.00\" y1=\"408.80\" x2=\"168.00\" y2=\"72.80\" stroke=\"#111\" stroke-width=\"6.84\" stroke-linecap=\"butt\" />\n<text x=\"217.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">23</text>\n<text x=\"315.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">24</text>\n<text x=\"413.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">25</text>\n<text x=\"511.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">26</text>\n<text x=\"609.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">27</text>\n<text x=\"707.00\" y=\"428.96\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">28</text>\n<text x=\"462.00\" y=\"468.44\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">Number of books read</text>\n<text x=\"97.44\" y=\"240.80\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"42.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" transform=\"rotate(-90 97.44 240.80)\">Number of students</text>\n<text x=\"462.00\" y=\"28.00\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"45.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"12.68\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Distribution of the numbers of books read by the group of students in the year</text>\n<text x=\"217.00\" y=\"267.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">12</text>\n<text x=\"315.00\" y=\"109.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">k</text>\n<text x=\"413.00\" y=\"228.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">16</text>\n<text x=\"511.00\" y=\"296.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">9</text>\n<text x=\"609.00\" y=\"277.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">11</text>\n<text x=\"707.00\" y=\"347.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">4</text>\n<text x=\"315.00\" y=\"72.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"48.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"13.52\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">k = 28</text>\n</svg>\n"
-  }
+  "refined": true
 }

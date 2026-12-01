@@ -109,5 +109,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "6.24\\text{ correct to }2\\text{ decimal places means }6.235\\le x<6.245"
+      },
+      {
+        "latex": "\\text{D}"
+      }
+    ]
+  },
+  "refined": true
 }

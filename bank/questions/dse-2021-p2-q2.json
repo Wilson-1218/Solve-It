@@ -109,5 +109,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "m(m-a)=a(1-m)"
+      },
+      {
+        "latex": "m^{2}-ma=a-ma"
+      },
+      {
+        "latex": "a=m^{2}"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

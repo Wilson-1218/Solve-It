@@ -118,5 +118,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{The medians are }T(25)\\text{ and }T(75),\\text{ so I need not hold.}"
+      },
+      {
+        "latex": "\\text{Both groups have }49\\text{ terms of the same common difference, so the ranges are equal and the variances are equal.}"
+      },
+      {
+        "latex": "\\text{II only}"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

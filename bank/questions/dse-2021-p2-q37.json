@@ -109,5 +109,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "k^{2}-4(k+8)\\le 0"
+      },
+      {
+        "latex": "(k-8)(k+4)\\le 0"
+      },
+      {
+        "latex": "-4\\le k\\le 8"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

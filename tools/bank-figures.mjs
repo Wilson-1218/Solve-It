@@ -166,12 +166,64 @@ function fitSharedViewBox(questionSvg, locateSvg) {
   };
 }
 
-function render(ops, solutionShow, crop) {
+function render(ops, solutionShow, crop, solutionMaxStep) {
   let doc = emptyDiagram();
   doc = applyOps(doc, ops);
   if (crop) doc.exportCrop = crop;
-  doc.layers = { ...(doc.layers || {}), solutionShow };
-  return documentToSvg(doc, { scale: 1.4, pad: 40 });
+  const layers = { ...(doc.layers || {}), solutionShow: !!solutionShow };
+  if (solutionMaxStep != null && solutionMaxStep !== "") layers.solutionMaxStep = solutionMaxStep;
+  doc.layers = layers;
+  return documentToSvg(doc, { scale: 1.4, pad: 40, autoScaleText: false, hidePoints: true });
+}
+
+/** Number solution strokes 1, 2, 3… and drop the legacy `given` role the v13.5.86 engine rejects. */
+export function numberSolutionOps(question) {
+  let step = 1;
+  return (question?.solveIt?.locate?.solutionOps || []).map((op) => {
+    const next = { ...op };
+    if (next.role === "given") {
+      delete next.role;
+      return next;
+    }
+    next.role = "solution";
+    if (next.solutionStep == null || next.solutionStep === "") next.solutionStep = step;
+    step += 1;
+    return next;
+  });
+}
+
+function renderOps(ops, solutionShow, solutionMaxStep) {
+  const svg = render(ops, solutionShow, null, solutionMaxStep);
+  return svg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "");
+}
+
+/**
+ * One SVG per printed figure. Solution strokes overlay the root figure only,
+ * and `solutionMaxStep` hides later red steps.
+ */
+export function renderLiveFigures(question, { solutionShow = false, solutionMaxStep = null } = {}) {
+  const solutionOps = numberSolutionOps(question);
+  const figures = [];
+  const visit = (node, overlay) => {
+    const ops = node?.figure?.ops;
+    if (Array.isArray(ops) && ops.length) {
+      const withSolution = overlay && solutionOps.length ? [...ops, ...solutionOps] : ops;
+      let svg;
+      try {
+        svg = renderOps(withSolution, overlay && solutionShow, overlay ? solutionMaxStep : null);
+      } catch {
+        svg = renderOps(ops, false, null);
+      }
+      figures.push({
+        id: node.figure.id || node.id || `figure-${figures.length + 1}`,
+        label: node.label || "",
+        svg,
+      });
+    }
+    for (const part of node?.parts || []) visit(part, false);
+  };
+  visit(question, true);
+  return figures;
 }
 
 export function viewBoxOf(svg) {
@@ -182,10 +234,7 @@ export function viewBoxOf(svg) {
 /** Two SVGs that share a viewBox. Returns null when there is nothing to draw. */
 export function prerenderPair(question) {
   const figureOps = collectFigureOps(question);
-  const solutionOps = (question.solveIt?.locate?.solutionOps || []).map((op) => ({
-    ...op,
-    role: op.role === "given" ? undefined : "solution",
-  }));
+  const solutionOps = numberSolutionOps(question);
   const originalHasSolution = figureOps.some((op) => op?.role === "solution");
   const auxiliary = figureOps.length === 0 && solutionOps.some((op) => ["addCoordPlot", "addPoint", "addCircle"].includes(op.op));
   if (!((figureOps.length && solutionOps.length) || originalHasSolution || auxiliary)) return null;

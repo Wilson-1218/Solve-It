@@ -110,5 +110,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{25-45}{\\sigma}=-5\\Rightarrow \\sigma=4"
+      },
+      {
+        "latex": "45+7(4)=73"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

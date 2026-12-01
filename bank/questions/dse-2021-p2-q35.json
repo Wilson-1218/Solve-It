@@ -116,5 +116,27 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\left|\\dfrac{\\alpha+i}{\\alpha-i}\\right|=1,\\text{ so }\\dfrac{1}{w}=\\overline{w}."
+      },
+      {
+        "latex": "u=w+\\overline{w}\\text{ is real, and }v=w-\\overline{w}\\text{ has real part }0."
+      },
+      {
+        "latex": "\\operatorname{Im}(2w)=2\\operatorname{Im}(w)\\ne\\operatorname{Im}(w)\\text{ in general.}"
+      },
+      {
+        "latex": "\\text{I and II only}"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

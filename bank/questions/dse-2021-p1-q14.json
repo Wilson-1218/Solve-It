@@ -16,7 +16,27 @@
       "stem": "Find the base radius of $Y$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$10\\,\\mathrm{cm}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{Let }r\\,\\mathrm{cm}\\text{ be the base radius of }Y."
+          },
+          {
+            "latex": "\\dfrac{24\\pi r^{2}}{3}=800\\pi",
+            "markCode": "1M"
+          },
+          {
+            "latex": "r=10"
+          },
+          {
+            "latex": "\\text{Thus, the base radius of }Y\\text{ is }10\\,\\mathrm{cm}.",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q14b",
@@ -24,7 +44,30 @@
       "stem": "Are $Y$ and $Z$ similar? Explain your answer.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{no}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The volume of }Z=\\pi(10^{2})(20)+800\\pi=2800\\pi\\,\\mathrm{cm}^{3}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}=\\left(\\dfrac{1}{2}\\right)^{3}=\\dfrac{1}{8}"
+          },
+          {
+            "latex": "\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}=\\dfrac{800}{2800}=\\dfrac{2}{7}"
+          },
+          {
+            "latex": "\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}\\ne\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}"
+          },
+          {
+            "latex": "\\text{Thus, }Y\\text{ and }Z\\text{ are not similar.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     },
     {
       "id": "q14c",
@@ -32,7 +75,40 @@
       "stem": "The craftsman claims that the sum of the curved surface area of $X$ and the curved surface area of $Y$ is greater than the curved surface area of $Z$. Do you agree? Explain your answer.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{agreed}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The curved surface area of }X=2\\pi(10)(20)=400\\pi\\,\\mathrm{cm}^{2}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{The curved surface area of }Y=\\pi(10)\\sqrt{10^{2}+24^{2}}=260\\pi\\,\\mathrm{cm}^{2}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{Let }h\\,\\mathrm{cm}\\text{ be the height of }Z."
+          },
+          {
+            "latex": "\\dfrac{\\pi(20)^{2}(h)}{3}=2800\\pi"
+          },
+          {
+            "latex": "h=21"
+          },
+          {
+            "latex": "\\text{The curved surface area of }Z=\\pi(20)\\sqrt{20^{2}+21^{2}}=580\\pi\\,\\mathrm{cm}^{2}"
+          },
+          {
+            "latex": "\\text{The sum of the curved surface areas of }X\\text{ and }Y=400\\pi+260\\pi=660\\pi>580\\pi"
+          },
+          {
+            "latex": "\\text{Thus, the claim is agreed.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -137,5 +213,6 @@
       "cone",
       "similarity"
     ]
-  }
+  },
+  "refined": true
 }

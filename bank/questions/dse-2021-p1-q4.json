@@ -16,7 +16,17 @@
       "stem": "How many positive integers satisfy both inequalities in (a)?",
       "marks": 4,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$6$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "6",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -107,5 +117,36 @@
     "methods": [
       "inequalities"
     ]
-  }
+  },
+  "answer": "$-4\\le x<7$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{7(x-2)}{5}+11>3(x-1)"
+      },
+      {
+        "latex": "7x-14>15x-70"
+      },
+      {
+        "latex": "-8x>-56",
+        "markCode": "1M"
+      },
+      {
+        "latex": "x<7",
+        "markCode": "1A"
+      },
+      {
+        "latex": "x+4\\ge 0"
+      },
+      {
+        "latex": "x\\ge -4"
+      },
+      {
+        "latex": "\\text{Thus, the required range is }-4\\le x<7.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

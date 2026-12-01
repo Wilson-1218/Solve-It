@@ -34,13 +34,15 @@ test("geometry, coordinate, trigonometry, and statistics twins have dual SVGs", 
   }
 });
 
-test("every past-paper item has a trap, and Paper 2 can be scored", () => {
-  assert.equal(bank.length, 83);
-  for (const question of bank) {
+test("every refined past-paper item has a trap, and Paper 2 can be scored", () => {
+  assert.equal(bank.length, 961);
+  const refined = bank.filter((question) => question.refined);
+  assert.equal(refined.length, 83);
+  for (const question of refined) {
     assert.ok(question.solveIt.calculate.trap["zh-HK"], question.id);
     assert.ok(question.solveIt.calculate.trap.en, question.id);
   }
-  const paper2 = bank.filter((question) => question.paper === "P2");
+  const paper2 = refined.filter((question) => question.paper === "P2");
   assert.equal(paper2.length, 45);
   for (const question of paper2) {
     assert.match(question.solveIt.mc.answer, /^[A-D]$/);

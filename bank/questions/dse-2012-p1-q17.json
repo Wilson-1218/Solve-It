@@ -16,7 +16,21 @@
       "stem": "Find the equation of $C$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(x-6)^{2}+(y-10)^{2}=10^{2}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The radius of }C\\text{ is }10.",
+            "markCode": "1A"
+          },
+          {
+            "latex": "(x-6)^{2}+(y-10)^{2}=10^{2}",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q17b",
@@ -24,7 +38,34 @@
       "stem": "The slope and the $y$-intercept of the straight line $L$ is $-1$ and $k$ respectively. If $L$ cuts $C$ at $A$ and $B$, express the coordinates of the mid-point of $AB$ in terms of $k$.",
       "marks": 5,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\left(\\dfrac{k}{2}-2,\\ \\dfrac{k}{2}+2\\right)$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "y=-x+k",
+            "markCode": "1M"
+          },
+          {
+            "latex": "(x-6)^{2}+(-x+k-10)^{2}=10^{2}"
+          },
+          {
+            "latex": "2x^{2}-2(k-4)x+(k-10)^{2}-64=0"
+          },
+          {
+            "latex": "x_{0}=\\dfrac{k-4}{2}=\\dfrac{k}{2}-2",
+            "markCode": "1M+1A"
+          },
+          {
+            "latex": "y_{0}=-\\left(\\dfrac{k}{2}-2\\right)+k=\\dfrac{k}{2}+2",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\left(\\dfrac{k}{2}-2,\\ \\dfrac{k}{2}+2\\right)"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -121,5 +162,6 @@
       "circle",
       "straight-line"
     ]
-  }
+  },
+  "refined": true
 }

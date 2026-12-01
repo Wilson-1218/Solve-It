@@ -48,7 +48,9 @@ npm start
 
 數列練習在 `/topics/cp-07`，網址保留工作紙的部分和印刷題號，例如 `/topics/cp-07/asgs-p1-q1`、`/topics/cp-07/asgs-p10-q12`。卷別留空。解題手法包括遞推關係、分期付款、無窮等比求和。
 
-`npm run bank:sync` 從旁邊的 `Simple-Paper/bank`（或 `SIMPLE_PAPER_BANK`）同步題庫，保留本站已寫好的 `solveIt`，並用 Simple Diagram 13.5.48 預繪原題圖和定位添線。課題頁和 `/papers/2021/p1`、`/papers/2021/p2` 會列出這些題。
+題庫在 `/papers`，涵蓋 2012–2026 共 961 題（卷一 286 題、卷二 675 題）。可按年份、卷一／卷二、A(1)／A(2)／B／MC A／MC B、課題標籤，以及精修 83 題對全部 961 題篩選。題幹、選項、答案和評卷參考都經 KaTeX。圖用 Simple Diagram 13.5.86（`43ef239`）的 `insertTemplate` 畫出，定位添線以紅色 `#dc2626` 按 `solutionStep` 疊上。已寫好的 83 題定位、計算、陷阱和干擾項，以及 40 題孿生練習，都留在原處。
+
+`npm run bank:sync` 仍會從旁邊的 `Simple-Paper/bank` 覆寫題庫。日常不要跑它。這次的 961 題是用 `tools/merge-paper-bank.mjs` 併進來的。
 
 `dse-paper-1` 和 `dse-paper-2` 是試卷一、試卷二的類型次序，不是任何一份試卷。舊的單一 `dse-paper` 次序已移除。牛津和培生次序可以重複同一課題，年級寫在次序的每一列。
 
@@ -58,7 +60,7 @@ npm start
 
 課題名稱採用教育局《數學課程及評估指引》（中四至中六，2017 年 12 月更新）和 2021 年必修部分課程闡釋的正式用語。文件索引：<https://www.edb.gov.hk/tc/curriculum-development/kla/ma/curr/index2.html>
 
-本站不轉載課本習題、出版社圖像或文憑試題目。樣本課文和練習是為 Solve It 寫的。
+課題名稱採用課程指引的正式用語。基本教學和孿生練習是為 Solve It 寫的。歷屆試題瀏覽器收錄 2012–2026 的題幹、選項、認證圖、答案和評卷參考。
 
 ## 部署
 

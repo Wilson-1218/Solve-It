@@ -117,5 +117,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "9x+8\\le 4(x-3)\\Rightarrow x\\le -4"
+      },
+      {
+        "latex": "6-7x>20\\Rightarrow x<-2"
+      },
+      {
+        "latex": "\\text{The union is }x<-2"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

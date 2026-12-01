@@ -60,8 +60,14 @@ function escapeText(text: string) {
     .replace(/\$(\d)/g, "&#36;$1");
 }
 
+function normalizeParallel(tex: string) {
+  return tex.replace(/\\parallel/g, "\\mathrel{/\\!/}");
+}
+
 function renderTex(tex: string, display: boolean) {
-  return katex.renderToString(tex.trim(), { ...katexOptions, displayMode: display }).replaceAll("$", "&#36;");
+  return katex
+    .renderToString(normalizeParallel(tex.trim()), { ...katexOptions, displayMode: display })
+    .replaceAll("$", "&#36;");
 }
 
 /** HTML for mixed prose. `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` go through KaTeX. */

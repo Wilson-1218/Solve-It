@@ -110,5 +110,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{The centre is }(9,10).\\text{ The line from the centre to }(s,t)\\text{ is perpendicular to a chord of slope }4."
+      },
+      {
+        "latex": "\\dfrac{t-10}{s-9}=-\\dfrac{1}{4}"
+      },
+      {
+        "latex": "s+4t-49=0"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

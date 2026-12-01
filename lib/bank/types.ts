@@ -1,5 +1,9 @@
 export type Bilingual = { "zh-HK": string; en: string };
 
+export type MarkingStep = { latex: string; markCode?: string };
+
+export type MarkingScheme = { source?: string; steps: MarkingStep[] };
+
 export type BankPart = {
   id: string;
   label: string;
@@ -7,6 +11,8 @@ export type BankPart = {
   marks: number | null;
   figure: BankFigure | null;
   parts: BankPart[];
+  answer?: string;
+  markingScheme?: MarkingScheme | null;
 };
 
 export type BankFigure = {
@@ -31,6 +37,10 @@ export type BankQuestion = {
   table: { rows: string[][] } | null;
   figure: BankFigure | null;
   topics: { primaryTopic: string; topicIds: string[]; strand?: string };
+  answer?: string;
+  markingScheme?: MarkingScheme | null;
+  /** Hand-written locate / calculate / trap / distractor, kept across the 961-paper import. */
+  refined?: boolean;
   solveIt?: {
     methods?: string[];
     locate?: {

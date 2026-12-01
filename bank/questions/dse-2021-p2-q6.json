@@ -118,5 +118,27 @@
         }
       }
     }
-  }
+  },
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "a(x+3)+b(3x+1)\\equiv c(x+2)"
+      },
+      {
+        "latex": "a+3b=c,\\quad 3a+b=2c"
+      },
+      {
+        "latex": "3a+b=2(a+3b)\\Rightarrow a=5b"
+      },
+      {
+        "latex": "a:b=5:1"
+      },
+      {
+        "latex": "\\text{D}"
+      }
+    ]
+  },
+  "refined": true
 }

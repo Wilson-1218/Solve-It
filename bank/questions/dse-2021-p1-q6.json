@@ -86,5 +86,37 @@
     "methods": [
       "percentage"
     ]
-  }
+  },
+  "answer": "$\\$260$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{Let }\\$x\\text{ be the marked price of the shirt.}"
+      },
+      {
+        "latex": "\\text{The cost of the shirt}=\\$(x-80)",
+        "markCode": "1M"
+      },
+      {
+        "latex": "\\text{The selling price of the shirt}=(90\\%)x=\\$0.9x",
+        "markCode": "1M"
+      },
+      {
+        "latex": "0.9x=(x-80)(1+30\\%)",
+        "markCode": "1M"
+      },
+      {
+        "latex": "0.9x=1.3x-104"
+      },
+      {
+        "latex": "x=260"
+      },
+      {
+        "latex": "\\text{Thus, the marked price of the shirt is }\\$260.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

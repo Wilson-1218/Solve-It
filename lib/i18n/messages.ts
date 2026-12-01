@@ -7,6 +7,7 @@ export const messages = {
   },
   nav: {
     topics: L("課題", "Topics"),
+    papers: L("試題", "Papers"),
     home: L("首頁", "Home"),
     subjects: L("科目", "Subjects"),
     methods: L("方法", "Methods"),

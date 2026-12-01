@@ -16,7 +16,21 @@
       "stem": "Find the mean and the median of the numbers of hours recorded in the twenty questionnaires.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{mean }=18,\\ \\text{median }=16$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{mean}=18",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\text{median}=16",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q10b",
@@ -31,7 +45,20 @@
           "stem": "Write down the mean of the numbers of hours recorded in the twenty-four questionnaires.",
           "marks": null,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$18$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\dfrac{18\\times 20+18\\times 4}{24}"
+              },
+              {
+                "latex": "=18",
+                "markCode": "1A"
+              }
+            ]
+          }
         },
         {
           "id": "q10bii",
@@ -39,81 +66,44 @@
           "stem": "Is it possible that the median of the numbers of hours recorded in the twenty-four questionnaires is the same as the median found in (a)? Explain your answer.",
           "marks": 4,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$\\text{no}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\dfrac{a+b+19+20}{4}=18"
+              },
+              {
+                "latex": "a+b=33",
+                "markCode": "1M"
+              },
+              {
+                "latex": "\\text{Both would have to be at most }16,\\text{ so }a+b\\le 32.",
+                "markCode": "1M"
+              },
+              {
+                "latex": "\\text{It is impossible for the new median to be the same.}",
+                "markCode": "1A f.t."
+              }
+            ]
+          }
         }
       ]
     }
   ],
   "choices": [],
-  "table": {
-    "rows": [
-      [
-        "Stem (tens)",
-        "Leaf (units)",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      [
-        "1",
-        "0",
-        "0",
-        "1",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "5",
-        "6",
-        "6",
-        "7",
-        "7"
-      ],
-      [
-        "2",
-        "0",
-        "0",
-        "0",
-        "5",
-        "8",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      [
-        "3",
-        "4",
-        "6",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ]
-    ]
+  "table": null,
+  "figure": {
+    "id": "q10-stemleaf",
+    "ops": [
+      {
+        "op": "insertTemplate",
+        "id": "2012-P1-Q10"
+      }
+    ],
+    "svgPath": "bank/figures/dse-2012-p1-q10.svg"
   },
-  "figure": null,
   "topics": {
     "primaryTopic": "jr-30",
     "topicIds": [
@@ -214,5 +204,6 @@
       "mean",
       "median"
     ]
-  }
+  },
+  "refined": true
 }

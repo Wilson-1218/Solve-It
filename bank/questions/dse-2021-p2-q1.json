@@ -121,5 +121,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{(2^{n})(8^{3n})}{64^{n}}=\\dfrac{2^{n}\\cdot(2^{3})^{3n}}{(2^{6})^{n}}=\\dfrac{2^{n+9n}}{2^{6n}}=2^{4n}=4^{2n}"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

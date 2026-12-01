@@ -16,7 +16,17 @@
       "stem": "How many different queues can be formed?",
       "marks": 1,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$3628800$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The required number}=P^{10}_{10}=3628800",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q15b",
@@ -24,7 +34,21 @@
       "stem": "Find the probability that no students are next to each other in the queue.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\dfrac{7}{15}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The required probability}=\\dfrac{7!\\,C^{8}_{3}\\,3!}{3628800}",
+            "markCode": "1M+1M"
+          },
+          {
+            "latex": "=\\dfrac{1693440}{3628800}=\\dfrac{7}{15}",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -106,5 +130,6 @@
       "permutation",
       "probability"
     ]
-  }
+  },
+  "refined": true
 }

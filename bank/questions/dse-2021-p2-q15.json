@@ -117,5 +117,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{Base area}=96\\sqrt{3},\\text{ so the height}=\\sqrt{3}."
+      },
+      {
+        "latex": "\\text{Total surface area}=240\\sqrt{3}\\approx 416\\,\\mathrm{cm}^{2}"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

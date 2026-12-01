@@ -110,5 +110,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "C",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "S=(b^{-a},0)\\text{ and }T=(1,0)"
+      },
+      {
+        "latex": "OT:OS=1:b^{-a}=b^{a}:1"
+      },
+      {
+        "latex": "\\text{C}"
+      }
+    ]
+  },
+  "refined": true
 }

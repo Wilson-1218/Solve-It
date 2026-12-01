@@ -116,5 +116,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{The H.C.F. forces the third expression to contain }x^{2}z,\\text{ and the L.C.M. forces }y^{4}."
+      },
+      {
+        "latex": "\\text{The third expression is }x^{2}y^{4}z."
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

@@ -109,5 +109,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{70(32)-30(24)}{40}=38"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

@@ -116,5 +116,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "0.45(0.60)+(x/100)(0.40)=0.33"
+      },
+      {
+        "latex": "0.27+0.004x=0.33"
+      },
+      {
+        "latex": "x=15"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

@@ -27,6 +27,7 @@ import {
 import {
   normalizeBoxWhisker,
   boxWhiskerParts,
+  boxWhiskerDash,
   addBoxWhiskerBounds,
 } from "./box-whisker.mjs";
 import {
@@ -35,10 +36,13 @@ import {
   addBarChartBounds,
 } from "./bar-chart.mjs";
 import { normalizeFillPattern, hatchStrokesForPolygon, HATCH_INK_PAPER } from "./hatch.mjs";
-import { addCoordPlotBounds, svgCoordPlot } from "./coord-plot.mjs";
-import { svgTextInner } from "./math-text.mjs";
+import { fillOutlinePoints, minorArcDelta } from "./path-fill.mjs";
+import { addCoordPlotBounds, svgCoordPlot, COORD_PLOT_VIEW_PAD } from "./coord-plot.mjs";
+import { parseMathRuns, svgPaintedText } from "./math-text.mjs";
 import { arcDraw } from "./angle-arc.mjs";
 import { elementShown, elementStroke, resolveFillPaint } from "./appearance.mjs";
+import { addStatChartBounds, svgStatChart, svgDataAttrs } from "./stat-charts.mjs";
+import { approxTextWidth } from "./length-mark.mjs";
 
 /** Exam-figure default embed frame (Paper). */
 export const DEFAULT_FRAME_WIDTH_MM = 54;
@@ -64,24 +68,40 @@ function escapeXml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function markAttr(node, tokens) {
-  const list = [];
-  for (const token of tokens || []) {
-    if (token) list.push(String(token));
-  }
-  if (node?.id) list.push(String(node.id));
-  if (node?.text) list.push(String(node.text));
-  const unique = [...new Set(list.filter(Boolean))];
-  const bits = [];
-  if (unique.length) bits.push(`data-mark="${escapeXml(unique.join(" "))}"`);
-  if (node?.role === "solution") bits.push('data-role="solution"');
-  return bits.length ? ` ${bits.join(" ")}` : "";
-}
-
 function pointMap(doc) {
   const m = new Map();
   for (const p of doc.points || []) m.set(p.id, p);
   return m;
+}
+
+function addSectorArcExtrema(sec, pts, add) {
+  if (!sec) return;
+  const c = pts.get(sec.centerId);
+  const s0 = pts.get(sec.startId);
+  const s1 = pts.get(sec.endId);
+  if (!c || !s0 || !s1) return;
+  const r = Math.hypot(s0.x - c.x, s0.y - c.y) || Math.hypot(s1.x - c.x, s1.y - c.y);
+  if (!(r > 1e-9)) return;
+  const a0 = Math.atan2(s0.y - c.y, s0.x - c.x);
+  const a1 = Math.atan2(s1.y - c.y, s1.x - c.x);
+  let delta = a1 - a0;
+  while (delta <= -Math.PI) delta += Math.PI * 2;
+  while (delta > Math.PI) delta -= Math.PI * 2;
+  if (sec.reflex && Math.abs(delta) < Math.PI) {
+    delta = delta > 0 ? delta - Math.PI * 2 : delta + Math.PI * 2;
+  }
+  const lo = Math.min(a0, a0 + delta);
+  const hi = Math.max(a0, a0 + delta);
+  add(c.x + r * Math.cos(a0), c.y + r * Math.sin(a0));
+  add(c.x + r * Math.cos(a0 + delta), c.y + r * Math.sin(a0 + delta));
+  for (let k = -2; k <= 4; k++) {
+    for (const base of [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2]) {
+      const a = base + k * Math.PI * 2;
+      if (a >= lo - 1e-6 && a <= hi + 1e-6) {
+        add(c.x + r * Math.cos(a), c.y + r * Math.sin(a));
+      }
+    }
+  }
 }
 
 function boundsOf(doc, pad = 24) {
@@ -100,11 +120,43 @@ function boundsOf(doc, pad = 24) {
   for (const p of pts.values()) add(p.x, p.y);
   for (const lab of doc.labels || []) {
     const p = pts.get(lab.pointId);
-    if (p) add(p.x + (lab.ox || 0), p.y + (lab.oy || 0));
+    if (!p) continue;
+    const x = p.x + (lab.ox || 0);
+    const y = p.y + (lab.oy || 0);
+    add(x, y);
+    // Keep the anchor inside the frame. Extra glyph extent is only added when
+    // the caller did not force pad 0 (that path is a pure geometry scale check).
+    if (pad > 0) {
+      const fs = Number(lab.size) > 0 ? Number(lab.size) : 16;
+      const tw = approxTextWidth(lab.text || "", fs);
+      const anchor = lab.anchor === "end" ? "end" : lab.anchor === "start" ? "start" : "middle";
+      if (anchor === "end") {
+        add(x - tw, y - fs * 0.7);
+        add(x, y + fs * 0.45);
+      } else if (anchor === "start") {
+        add(x, y - fs * 0.7);
+        add(x + tw, y + fs * 0.45);
+      } else {
+        add(x - tw / 2, y - fs * 0.7);
+        add(x + tw / 2, y + fs * 0.45);
+      }
+    }
   }
   for (const tx of doc.texts || []) {
     if (!tx || typeof tx !== "object") continue;
-    add(Number(tx.x), Number(tx.y));
+    const x = Number(tx.x);
+    const y = Number(tx.y);
+    add(x, y);
+    if (pad > 0) addTextInkBounds(tx, x, y, add);
+  }
+  for (const sec of doc.sectors || []) addSectorArcExtrema(sec, pts, add);
+  for (const f of doc.fills || []) {
+    if (!f) continue;
+    const outline = fillOutlinePoints(f, (id) => pts.get(id), {
+      circle: (id) => (doc.circles || []).find((c) => c.id === id),
+    });
+    if (outline) for (const p of outline) add(p.x, p.y);
+    if (f.kind === "sector" || f.kind === "segment") addSectorArcExtrema(f, pts, add);
   }
   for (const cir of doc.circles || []) {
     const c = pts.get(cir.centerId);
@@ -123,7 +175,9 @@ function boundsOf(doc, pad = 24) {
   }
   for (const raw of doc.barCharts || []) {
     try {
-      addBarChartBounds(normalizeBarChart(raw), add);
+      if (raw && (raw.kind === "ogive" || raw.kind === "histogram" || raw.kind === "dots" || raw.kind === "stemLeaf")) {
+        addStatChartBounds(raw, add);
+      } else addBarChartBounds(normalizeBarChart(raw), add);
     } catch {
       /* skip corrupt */
     }
@@ -136,6 +190,7 @@ function boundsOf(doc, pad = 24) {
       /* skip corrupt */
     }
   }
+  addLengthLabelBounds(doc, add);
   if (doc.exportCrop) {
     minX = doc.exportCrop.minX;
     minY = doc.exportCrop.minY;
@@ -156,6 +211,51 @@ function boundsOf(doc, pad = 24) {
   };
 }
 
+/**
+ * Glyph box used by the auto viewBox. Omit / 0 keeps the historical
+ * center-aligned horizontal box. Nonzero rotate (clockwise degrees, y down)
+ * turns that box — or the align-aware box — about (x, y).
+ */
+function addTextInkBounds(tx, x, y, add) {
+  const fs = Number(tx.size) > 0 ? Number(tx.size) : 16;
+  const tw = approxTextWidth(tx.text || "", fs);
+  const deg = Number(tx.rotate);
+  if (!(Number.isFinite(deg) && deg !== 0)) {
+    add(x - tw / 2, y - fs * 0.7);
+    add(x + tw / 2, y + fs * 0.45);
+    return;
+  }
+  let align = String(tx.align || "center").toLowerCase();
+  if (align !== "left" && align !== "right") align = "center";
+  let x0;
+  let x1;
+  if (align === "left") {
+    x0 = 0;
+    x1 = tw;
+  } else if (align === "right") {
+    x0 = -tw;
+    x1 = 0;
+  } else {
+    x0 = -tw / 2;
+    x1 = tw / 2;
+  }
+  const y0 = -fs * 0.7;
+  const y1 = fs * 0.45;
+  const rad = (deg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  for (const dx of [x0, x1]) {
+    for (const dy of [y0, y1]) {
+      add(x + dx * cos - dy * sin, y + dx * sin + dy * cos);
+    }
+  }
+}
+
+function formatRotateDeg(deg) {
+  const n = Math.round(Number(deg) * 1000) / 1000;
+  return String(n);
+}
+
 function hexToRgba(hex, opacity) {
   let h = String(hex || "#666666").replace("#", "");
   if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
@@ -171,6 +271,136 @@ function hexToRgba(hex, opacity) {
  * with preserveAspectRatio (uniform scale = min of both axes).
  * Ink uu = physicalMm × uuPerMm.
  */
+/**
+ * When the world span is large, default 14px type and the default right-angle
+ * mark (size 10) grow by max(1, max(worldW, worldH) / 340). Spans of 420 or
+ * less stay at 1. Explicit sizes are not passed through this helper.
+ * @param {number} worldW
+ * @param {number} worldH
+ */
+export function readableInkScale(worldW, worldH) {
+  const span = Math.max(Number(worldW) || 0, Number(worldH) || 0);
+  if (!(span > 420)) return 1;
+  return Math.max(1, span / 340);
+}
+
+/** Editor stroke and dot at view.scale 1 (app.js LINE_WIDTH / POINT_R). */
+const CANVAS_LINE_PX = 1.35;
+const CANVAS_POINT_R = 3.2;
+
+/**
+ * 1:1 with the canvas. UserUnits are world pixels times the export scale.
+ * No span/340 factor and no physical-frame enlargement.
+ * @param {number} exportScale
+ */
+function canvasMatchInk(exportScale) {
+  const s = Number(exportScale) > 0 ? Number(exportScale) : 1;
+  const pxPerMm = (CANVAS_LINE_PX / DEFAULT_MIN_STROKE_MM) * s;
+  return {
+    oneToOne: true,
+    stroke: CANVAS_LINE_PX * s,
+    markStroke: CANVAS_LINE_PX * 0.95 * s,
+    pointRadius: CANVAS_POINT_R * s,
+    uuPerMm: pxPerMm,
+    fontForSize(size) {
+      const n = Number(size);
+      const base = Number.isFinite(n) && n > 0 ? n : 16;
+      return base * s;
+    },
+    mm(n) {
+      return Number(n) * pxPerMm;
+    },
+    dash(style) {
+      const mm = STYLE_DASH_MM[style] || [];
+      return mm.map((d) => d * pxPerMm);
+    },
+  };
+}
+
+/**
+ * Explicit true enables span scaling. Omitted and false stay off, so export
+ * matches the canvas. Option false and doc.meta false still win. Option true
+ * still wins over a document false. setMeta stores the flag on the document,
+ * not on doc.meta.
+ * @param {object} doc
+ * @param {object} [opts]
+ */
+function autoScaleTextEnabled(doc, opts) {
+  if (opts && opts.autoScaleText === false) return false;
+  if (doc && doc.meta && doc.meta.autoScaleText === false) return false;
+  if (opts && opts.autoScaleText === true) return true;
+  if (doc && doc.meta && doc.meta.autoScaleText === true) return true;
+  if (doc && doc.autoScaleText === true) return true;
+  return false;
+}
+
+/**
+ * Text multiplier for export. Default (omitted or false) is 1.
+ * Explicit autoScaleText true uses min(2.2, span/420) above a span of 420.
+ * @param {object} doc
+ * @param {number} span
+ * @param {object} [opts]
+ */
+export function computeExportTextScale(doc, span, opts) {
+  if (!autoScaleTextEnabled(doc, opts)) return 1;
+  if (!Number.isFinite(span) || span <= 420) return 1;
+  return Math.min(2.2, Math.max(1, span / 420));
+}
+
+/**
+ * World-space extent of length labels, including dim extension ticks and
+ * the label width, so the auto viewBox does not clip "96 cm".
+ * @param {object} doc
+ * @param {(x:number,y:number)=>void} add
+ */
+function addLengthLabelBounds(doc, add) {
+  const pts = pointMap(doc);
+  const uu = CANVAS_LINE_PX / DEFAULT_MIN_STROKE_MM;
+  for (const ll of doc.lengthLabels || []) {
+    if (!ll) continue;
+    const seg = (doc.segments || []).find((s) => s.id === ll.segmentId);
+    if (!seg) continue;
+    const a = pts.get(seg.a);
+    const b = pts.get(seg.b);
+    if (!a || !b) continue;
+    add(a.x, a.y);
+    add(b.x, b.y);
+    const style = normalizeLengthStyle(ll.style);
+    const side = ll.side === -1 ? -1 : 1;
+    const offMm = style === "text" ? 2.2 : style === "ends" ? 1.6 : 2.8;
+    const frame = lengthOffsetFrame(a, b, side, offMm * uu);
+    add(frame.p0.x, frame.p0.y);
+    add(frame.p1.x, frame.p1.y);
+    if (style === "dim") {
+      const tick = Math.max(6, 8 * (uu / 0.75));
+      const px = -frame.dy;
+      const py = frame.dx;
+      add(frame.p0.x - px * tick, frame.p0.y - py * tick);
+      add(frame.p0.x + px * tick, frame.p0.y + py * tick);
+      add(frame.p1.x - px * tick, frame.p1.y - py * tick);
+      add(frame.p1.x + px * tick, frame.p1.y + py * tick);
+    }
+    const fontSize = Number(ll.size) > 0 ? Number(ll.size) : 16;
+    const half = (String(ll.text || "").length * fontSize * 0.55) / 2 + 18;
+    const horizontal = normalizeLengthOrient(ll.orient) === "horizontal";
+    let tx = horizontal ? 1 : frame.dx;
+    let ty = horizontal ? 0 : frame.dy;
+    const tlen = Math.hypot(tx, ty) || 1;
+    tx /= tlen;
+    ty /= tlen;
+    add(frame.mx - tx * half, frame.my - ty * half);
+    add(frame.mx + tx * half, frame.my + ty * half);
+    add(frame.mx - ty * fontSize * 0.7, frame.my + tx * fontSize * 0.7);
+    add(frame.mx + ty * fontSize * 0.45, frame.my - tx * fontSize * 0.45);
+  }
+}
+
+function paperTextHalo(fontPx, ink) {
+  const fs = Number(fontPx) || 0;
+  if (ink && ink.oneToOne) return Math.min(2.4, Math.max(0.9, fs * 0.16));
+  return Math.max(3.5, ink.mm(0.35), fs * 0.28);
+}
+
 export function inkUserUnitsPerMm(viewW, viewH, frameWmm, frameHmm) {
   const fw = Math.max(1e-6, Number(frameWmm) || DEFAULT_FRAME_WIDTH_MM);
   const fh = Math.max(1e-6, Number(frameHmm) || DEFAULT_FRAME_HEIGHT_MM);
@@ -308,19 +538,19 @@ function equalMarkDrawStrokes(basis, group, side, halfLen, gap) {
   return strokes;
 }
 
-function svgArrowHead(tipX, tipY, dirX, dirY, size) {
+function svgArrowHead(tipX, tipY, dirX, dirY, size, halfW) {
   const len = Math.hypot(dirX, dirY) || 1;
   const ux = dirX / len;
   const uy = dirY / len;
   const px = -uy;
   const py = ux;
   const back = size;
-  const half = size * 0.45;
+  const half = halfW != null ? halfW : size * 0.45;
   const x1 = tipX - ux * back + px * half;
   const y1 = tipY - uy * back + py * half;
   const x2 = tipX - ux * back - px * half;
   const y2 = tipY - uy * back - py * half;
-  return `<path d="M${tipX.toFixed(2)},${tipY.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)} L${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="#111" stroke="none"/>\n`;
+  return `<polygon points="${tipX.toFixed(2)},${tipY.toFixed(2)} ${x1.toFixed(2)},${y1.toFixed(2)} ${x2.toFixed(2)},${y2.toFixed(2)}" fill="#111" stroke="none"/>\n`;
 }
 
 /**
@@ -345,7 +575,7 @@ export function angleLabelRadius(rad, fontPx) {
  * @param {(x:number,y:number)=>{x:number,y:number}} toS
  * @param {ReturnType<typeof resolveInkBudget>} ink
  */
-function svgLengthLabel(ll, doc, pts, toS, ink, inkHex = "#111") {
+function svgLengthLabel(ll, doc, pts, toS, ink, inkHex = "#111", coordScale = 1) {
   const seg = (doc.segments || []).find((s) => s.id === ll.segmentId);
   if (!seg) return "";
   const aw = pts.get(seg.a);
@@ -361,7 +591,7 @@ function svgLengthLabel(ll, doc, pts, toS, ink, inkHex = "#111") {
   const offMm = style === "text" ? 2.2 : style === "ends" ? 1.6 : 2.8;
   const frame = lengthOffsetFrame(a, b, side, ink.mm(offMm));
   const ang = orient === "horizontal" ? 0 : frame.angle || readableEdgeAngle(frame.dx, frame.dy);
-  const lw = Math.max(ink.markStroke, ink.mm(0.35)).toFixed(2);
+  const lw = Number(ink.markStroke).toFixed(3);
   let out = "";
   let lx = frame.mx;
   let ly = frame.my;
@@ -370,12 +600,20 @@ function svgLengthLabel(ll, doc, pts, toS, ink, inkHex = "#111") {
   if (style === "dim") {
     const parts = dimMarkParts(frame, fontPx, ll.text || "", designSc);
     const { tick0, tick1, lineA, lineB, arrow0, arrow1 } = parts;
+    // Fixed world size. coordScale only maps into toS user units.
+    // Do not multiply by textScale, designSc, uuPerMm, or exportScale.
+    const headLen = DIM_ARROW_HEAD_LEN * coordScale;
+    const headHalf = DIM_ARROW_HEAD_HALF * coordScale;
+    const shaft0x = frame.p0.x + frame.dx * headLen;
+    const shaft0y = frame.p0.y + frame.dy * headLen;
+    const shaft1x = frame.p1.x - frame.dx * headLen;
+    const shaft1y = frame.p1.y - frame.dy * headLen;
     out += `<line x1="${tick0.x0.toFixed(2)}" y1="${tick0.y0.toFixed(2)}" x2="${tick0.x1.toFixed(2)}" y2="${tick0.y1.toFixed(2)}" stroke="${inkHex}" stroke-width="${lw}"/>\n`;
     out += `<line x1="${tick1.x0.toFixed(2)}" y1="${tick1.y0.toFixed(2)}" x2="${tick1.x1.toFixed(2)}" y2="${tick1.y1.toFixed(2)}" stroke="${inkHex}" stroke-width="${lw}"/>\n`;
-    out += `<line x1="${lineA.x0.toFixed(2)}" y1="${lineA.y0.toFixed(2)}" x2="${lineA.x1.toFixed(2)}" y2="${lineA.y1.toFixed(2)}" stroke="${inkHex}" stroke-width="${lw}"/>\n`;
-    out += `<line x1="${lineB.x0.toFixed(2)}" y1="${lineB.y0.toFixed(2)}" x2="${lineB.x1.toFixed(2)}" y2="${lineB.y1.toFixed(2)}" stroke="${inkHex}" stroke-width="${lw}"/>\n`;
-    out += svgArrowHead(arrow0.tip.x, arrow0.tip.y, arrow0.dir.x, arrow0.dir.y, arrow0.size);
-    out += svgArrowHead(arrow1.tip.x, arrow1.tip.y, arrow1.dir.x, arrow1.dir.y, arrow1.size);
+    out += `<line x1="${shaft0x.toFixed(2)}" y1="${shaft0y.toFixed(2)}" x2="${lineA.x1.toFixed(2)}" y2="${lineA.y1.toFixed(2)}" stroke="${inkHex}" stroke-width="${lw}"/>\n`;
+    out += `<line x1="${lineB.x0.toFixed(2)}" y1="${lineB.y0.toFixed(2)}" x2="${shaft1x.toFixed(2)}" y2="${shaft1y.toFixed(2)}" stroke="${inkHex}" stroke-width="${lw}"/>\n`;
+    out += svgArrowHead(arrow0.tip.x, arrow0.tip.y, arrow0.dir.x, arrow0.dir.y, headLen, headHalf);
+    out += svgArrowHead(arrow1.tip.x, arrow1.tip.y, arrow1.dir.x, arrow1.dir.y, headLen, headHalf);
     lx = parts.label.x;
     ly = parts.label.y;
   } else if (style === "arcs") {
@@ -407,10 +645,199 @@ function svgLengthLabel(ll, doc, pts, toS, ink, inkHex = "#111") {
   const common =
     `transform="${tf}" text-anchor="middle" dominant-baseline="middle" ` +
     `font-family="STIX Two Text, Times New Roman, serif" font-style="italic" font-size="${fontPx.toFixed(1)}"`;
-  const halo = Math.max(3.5, ink.mm(0.35), fontPx * 0.28);
+  const halo = paperTextHalo(fontPx, ink);
   // White-paper halo (stroke under fill via paint-order)
   out += `<text ${common} fill="${inkHex}" stroke="#ffffff" stroke-width="${halo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill">${escapeXml(ll.text || "")}</text>\n`;
-  return out;
+  const attrs = svgDataAttrs(ll);
+  return attrs ? `<g${attrs}>\n${out}</g>\n` : out;
+}
+
+/** Reference geometry span. Smaller figures thin export ink by span/320. */
+export const REF_STROKE_SPAN = 320;
+/** Floor so a tiny figure does not disappear. Packet code sample, not the 0.45 table cell. */
+export const STROKE_SCALE_FLOOR = 0.48;
+/** World-unit collinear distance and minimum overlap. Touching endpoints do not merge. */
+export const COLLINEAR_EPS = 0.5;
+/** Dimension arrow, world units. Width is 2 × half. Not scaled by text or export. */
+export const DIM_ARROW_HEAD_LEN = 7.5;
+export const DIM_ARROW_HEAD_HALF = 3.2;
+/** Large-sheet stroke boost: viewBox span above this (world units) thickens 1.5px ink. */
+export const EXPORT_SPAN_BOOST_REF = 1400;
+export const EXPORT_SPAN_BOOST_CAP = 2.4;
+
+/**
+ * 1 below the reference span. Above it, min(cap, span/ref).
+ * Pass the viewBox in world units (SVG viewBox ÷ opts.scale).
+ * @param {number} vbW
+ * @param {number} vbH
+ */
+export function exportSpanBoost(vbW, vbH) {
+  const span = Math.max(Number(vbW) || 0, Number(vbH) || 0);
+  if (!(span > EXPORT_SPAN_BOOST_REF)) return 1;
+  return Math.min(EXPORT_SPAN_BOOST_CAP, span / EXPORT_SPAN_BOOST_REF);
+}
+
+/**
+ * Scale applied to export stroke widths when the tight geometry span is under 320.
+ * Span >= 320 (or an empty figure) stays 1. Does not touch text scale.
+ * @param {number} geomSpan
+ */
+export function smallSpanStrokeScale(geomSpan) {
+  const span = Number(geomSpan);
+  if (!Number.isFinite(span) || span >= REF_STROKE_SPAN) return 1;
+  return Math.max(STROKE_SCALE_FLOOR, Math.max(span, 1) / REF_STROKE_SPAN);
+}
+
+function geometrySpan(doc) {
+  const tight = boundsOf(doc, 0);
+  const w = tight.maxX - tight.minX;
+  const h = tight.maxY - tight.minY;
+  if (!Number.isFinite(w) || !Number.isFinite(h)) return REF_STROKE_SPAN;
+  return Math.max(w, h, 1);
+}
+
+function sameSegmentInk(a, b) {
+  return (a.style || "solid") === (b.style || "solid") && (a.role || "") === (b.role || "") && (a.color || "") === (b.color || "");
+}
+
+function segmentLength(s) {
+  return Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+}
+
+function endpointsWithin(a, b, eps) {
+  const near = (x1, y1, x2, y2) => Math.hypot(x1 - x2, y1 - y2) < eps;
+  const forward = near(a.x1, a.y1, b.x1, b.y1) && near(a.x2, a.y2, b.x2, b.y2);
+  const reverse = near(a.x1, a.y1, b.x2, b.y2) && near(a.x2, a.y2, b.x1, b.y1);
+  return forward || reverse;
+}
+
+/**
+ * Merge only when all four endpoints match within eps (either direction),
+ * or the segments are strictly collinear and their projections overlap.
+ * Collinear means the cross product and both perpendicular distances are
+ * within eps. Equal slope alone never merges a parallel edge.
+ * A shared endpoint alone is not overlap.
+ */
+function segmentsCollinearOverlap(a, b, eps) {
+  if (endpointsWithin(a, b, eps)) return true;
+  const adx = a.x2 - a.x1;
+  const ady = a.y2 - a.y1;
+  const alen = Math.hypot(adx, ady);
+  const bdx = b.x2 - b.x1;
+  const bdy = b.y2 - b.y1;
+  const blen = Math.hypot(bdx, bdy);
+  if (alen < 1e-9 || blen < 1e-9) return false;
+  // |a × b| / |a| is |b|·|sin θ| in the same units as the coordinates.
+  const crossPx = Math.abs(adx * bdy - ady * bdx) / alen;
+  if (crossPx > eps) return false;
+  const aux = adx / alen;
+  const auy = ady / alen;
+  const dist = (px, py) => Math.abs((px - a.x1) * -auy + (py - a.y1) * aux);
+  if (dist(b.x1, b.y1) > eps || dist(b.x2, b.y2) > eps) return false;
+  const proj = (px, py) => (px - a.x1) * aux + (py - a.y1) * auy;
+  const b0 = Math.min(proj(b.x1, b.y1), proj(b.x2, b.y2));
+  const b1 = Math.max(proj(b.x1, b.y1), proj(b.x2, b.y2));
+  const lo = Math.max(0, b0);
+  const hi = Math.min(alen, b1);
+  return hi - lo > eps;
+}
+
+function segmentEnvelope(items) {
+  let axis = items[0];
+  for (const s of items) if (segmentLength(s) > segmentLength(axis)) axis = s;
+  const dx = axis.x2 - axis.x1;
+  const dy = axis.y2 - axis.y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  let minT = Infinity;
+  let maxT = -Infinity;
+  let minP = null;
+  let maxP = null;
+  for (const s of items) {
+    for (const p of [
+      { x: s.x1, y: s.y1 },
+      { x: s.x2, y: s.y2 },
+    ]) {
+      const t = (p.x - axis.x1) * ux + (p.y - axis.y1) * uy;
+      if (t < minT) {
+        minT = t;
+        minP = p;
+      }
+      if (t > maxT) {
+        maxT = t;
+        maxP = p;
+      }
+    }
+  }
+  return { x1: minP.x, y1: minP.y, x2: maxP.x, y2: maxP.y };
+}
+
+/**
+ * Draw-only union of collinear overlapping strokes. Does not mutate inputs.
+ * Same style, role, and color only. Chains (AB covering AM and MB) become one envelope.
+ * @param {Array<{id?: string, x1: number, y1: number, x2: number, y2: number, style?: string, role?: string, color?: string}>} strokes
+ * @param {number} [eps]
+ * @returns {{ strokes: object[], removed: Array<{id?: string, keptId?: string}> }}
+ */
+export function mergeCollinearSegments(strokes, eps = COLLINEAR_EPS) {
+  const list = strokes || [];
+  const n = list.length;
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const find = (i) => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  const unite = (i, j) => {
+    const a = find(i);
+    const b = find(j);
+    if (a !== b) parent[b] = a;
+  };
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (!sameSegmentInk(list[i], list[j])) continue;
+      if (segmentsCollinearOverlap(list[i], list[j], eps)) unite(i, j);
+    }
+  }
+  const clusters = new Map();
+  for (let i = 0; i < n; i++) {
+    const root = find(i);
+    if (!clusters.has(root)) clusters.set(root, []);
+    clusters.get(root).push(i);
+  }
+  const emitted = new Set();
+  const out = [];
+  const removed = [];
+  for (let i = 0; i < n; i++) {
+    const root = find(i);
+    if (emitted.has(root)) continue;
+    emitted.add(root);
+    const items = clusters.get(root).map((k) => list[k]);
+    if (items.length === 1) {
+      out.push({ ...items[0], sourceIds: [items[0].id].filter((id) => id != null) });
+      continue;
+    }
+    const env = segmentEnvelope(items);
+    let keeper = items[0];
+    for (const s of items) if (segmentLength(s) > segmentLength(keeper) + 1e-9) keeper = s;
+    for (const s of items) {
+      if (s === keeper) continue;
+      removed.push({ id: s.id, keptId: keeper.id });
+    }
+    out.push({
+      ...keeper,
+      x1: env.x1,
+      y1: env.y1,
+      x2: env.x2,
+      y2: env.y2,
+      sourceIds: items.map((s) => s.id).filter((id) => id != null),
+      removedIds: items.filter((s) => s !== keeper).map((s) => s.id),
+    });
+  }
+  return { strokes: out, removed };
 }
 
 /**
@@ -423,34 +850,92 @@ function svgLengthLabel(ll, doc, pts, toS, ink, inkHex = "#111") {
  *   frameHeightMm?: number,
  *   minStrokeMm?: number,
  *   labelPt?: number,
+ *   autoScaleText?: boolean,
+ *   normalizeStroke?: boolean,
+ *   pixelWidth?: number,
+ *   pixelHeight?: number,
  * }} [opts]
  * @returns {string} SVG markup
  */
 export function documentToSvg(doc, opts = {}) {
   const scale = opts.scale != null ? Number(opts.scale) : 2;
-  const pad = opts.pad != null ? Number(opts.pad) : 24;
+  const hasCoord = Array.isArray(doc.coordPlots) && doc.coordPlots.some((p) => p && typeof p === "object");
+  // Coord plots use the tight 16px margin (packet 16–20). Every other figure keeps 24.
+  const pad = opts.pad != null ? Number(opts.pad) : hasCoord ? COORD_PLOT_VIEW_PAD : 24;
   const hidePoints =
     opts.hidePoints != null ? !!opts.hidePoints : doc.hideExportPoints !== false;
   const b = boundsOf(doc, pad / scale);
-  const w = Math.max(40, (b.maxX - b.minX) * scale);
-  const h = Math.max(40, (b.maxY - b.minY) * scale);
+  const worldW = b.maxX - b.minX;
+  const worldH = b.maxY - b.minY;
+  // Omitted autoScaleText is canvas 1:1. Explicit true multiplies every
+  // font by computeExportTextScale (span/420, cap 2.2). Strokes stay on spanNorm.
+  const textScale = computeExportTextScale(doc, Math.max(worldW, worldH), opts);
+  const defaultFont = 14;
+  const w = Math.max(40, worldW * scale);
+  const h = Math.max(40, worldH * scale);
   const toS = (x, y) => ({
     x: (x - b.minX) * scale,
     y: (y - b.minY) * scale,
   });
-  const ink = resolveInkBudget(w, h, opts);
+  // opts.scale enlarges coordinates, the viewBox, and the outer width/height.
+  // Geometry stroke-width and stroke-dasharray stay free of opts.scale:
+  // main 1.5 × spanNorm × spanBoost, aux 1.2 × spanNorm.
+  // spanNorm is max(0.48, span/320) below 320 and 1 otherwise, including
+  // when autoScaleText is false. spanBoost uses the world viewBox
+  // (SVG viewBox ÷ opts.scale) and stays 1 until that span exceeds 1400.
+  // Fonts, point radius, and millimetre offsets still follow the ink budget.
+  let ink = canvasMatchInk(scale);
+  if (textScale !== 1) {
+    const inner = ink.fontForSize.bind(ink);
+    ink = {
+      ...ink,
+      fontForSize(size) {
+        return inner(size) * textScale;
+      },
+    };
+  }
+  const spanNorm = opts.normalizeStroke !== false ? smallSpanStrokeScale(geometrySpan(doc)) : 1;
+  const spanBoost = exportSpanBoost(worldW, worldH);
+  const mainStrokeW =
+    spanBoost > 1
+      ? +((1.5 * spanNorm * spanBoost).toFixed(2))
+      : +((1.5 * spanNorm).toFixed(3));
+  const auxStrokeW = +(1.2 * spanNorm).toFixed(3);
+  const dashUnit = mainStrokeW / DEFAULT_MIN_STROKE_MM;
+  ink = {
+    ...ink,
+    stroke: mainStrokeW,
+    markStroke: auxStrokeW,
+    dash(style) {
+      const mm = STYLE_DASH_MM[style] || [];
+      return mm.map((d) => d * dashUnit);
+    },
+  };
   const pts = pointMap(doc);
   const layers = doc.layers || {};
   const helpersShow = layers.helpersShow !== false;
   const shown = (el) => elementShown(el, layers);
   const strokeOf = (el, fallback = "#111") => elementStroke(el, { fallback });
-  const sw = ink.stroke.toFixed(2);
-  const markLw = ink.markStroke.toFixed(2);
+  const sw = spanBoost > 1 ? ink.stroke.toFixed(2) : ink.stroke.toFixed(3);
+  const markLw = ink.markStroke.toFixed(3);
 
   let body = "";
+  let defs = "";
   let hatchClipSeq = 0;
 
-  /** Emit solid fill or clipped hatch for a closed path `d` (SVG userUnits). */
+  const polylinePath = (screenPts) => {
+    if (!screenPts || screenPts.length < 2) return "";
+    let d = `M${screenPts[0].x.toFixed(2)},${screenPts[0].y.toFixed(2)}`;
+    for (let i = 1; i < screenPts.length; i++) {
+      d += ` L${screenPts[i].x.toFixed(2)},${screenPts[i].y.toFixed(2)}`;
+    }
+    return `${d} Z`;
+  };
+
+  /**
+   * Solid fills are painted in document order, after any earlier hatch group.
+   * Clip paths live in defs so they cannot paint over a later solid sector.
+   */
   const emitFillPath = (f, d, screenPts) => {
     if (!d || !shown(f)) return;
     const paint = resolveFillPaint(f, { dark: false });
@@ -460,17 +945,19 @@ export function documentToSvg(doc, opts = {}) {
       const spacing = Math.max(2, Number(f.hatchSpacing) || 8) * scale;
       const strokes = hatchStrokesForPolygon(screenPts, { spacing });
       const strokeCol = paint.color || HATCH_INK_PAPER;
-      body += `<clipPath id="${clipId}"><path d="${d}" /></clipPath>\n`;
-      body += `<g clip-path="url(#${clipId})">\n`;
+      defs += `<clipPath id="${clipId}"><path d="${d}" /></clipPath>\n`;
+      body += `<g clip-path="url(#${clipId})"${svgDataAttrs(f)}>\n`;
       for (const s of strokes) {
         body += `<line x1="${s.x1.toFixed(2)}" y1="${s.y1.toFixed(2)}" x2="${s.x2.toFixed(2)}" y2="${s.y2.toFixed(2)}" stroke="${strokeCol}" stroke-width="${sw}" stroke-linecap="butt" />\n`;
       }
       body += `</g>\n`;
     } else {
       const fill = hexToRgba(paint.color, paint.opacity);
-      body += `<path d="${d}" fill="${fill}" stroke="none" />\n`;
+      body += `<path d="${d}" fill="${fill}" stroke="none"${svgDataAttrs(f)} />\n`;
     }
   };
+
+  const circleOf = (id) => (doc.circles || []).find((c) => c.id === id);
 
   for (const f of doc.fills || []) {
     const kind =
@@ -480,6 +967,15 @@ export function documentToSvg(doc, opts = {}) {
       f.kind === "pathFill"
         ? f.kind
         : "polygon";
+    const hatchWanted = normalizeFillPattern(f.pattern) === "hatch";
+    if (hatchWanted && kind !== "polygon") {
+      const outline = fillOutlinePoints(f, (id) => pts.get(id), { circle: circleOf });
+      if (outline && outline.length >= 3) {
+        const screenPts = outline.map((p) => toS(p.x, p.y));
+        emitFillPath(f, polylinePath(screenPts), screenPts);
+        continue;
+      }
+    }
     if (kind === "pathFill" && Array.isArray(f.edges) && f.edges.length >= 2) {
       let d = "";
       let ok = true;
@@ -516,10 +1012,10 @@ export function documentToSvg(doc, opts = {}) {
           const r = Math.hypot(s0.x - c.x, s0.y - c.y) || Math.hypot(s1.x - c.x, s1.y - c.y);
           const ang0 = Math.atan2(s0.y - c.y, s0.x - c.x);
           const ang1 = Math.atan2(s1.y - c.y, s1.x - c.x);
-          let delta = ang1 - ang0;
-          while (delta <= -Math.PI) delta += Math.PI * 2;
-          while (delta > Math.PI) delta -= Math.PI * 2;
+          const delta = minorArcDelta(ang0, ang1);
           const large = Math.abs(delta) > Math.PI ? 1 : 0;
+          // dTheta < 0 → counterclockwise about the given center (sweep 0).
+          // sweep 1 would pick the center mirrored across the chord.
           const sweep = delta < 0 ? 0 : 1;
           const p0 = toS(s0.x, s0.y);
           const p1 = toS(s1.x, s1.y);
@@ -643,7 +1139,7 @@ export function documentToSvg(doc, opts = {}) {
     const da = dash.length
       ? ` stroke-dasharray="${dash.map((d) => d.toFixed(2)).join(" ")}"`
       : "";
-    body += `<circle cx="${sc.x.toFixed(2)}" cy="${sc.y.toFixed(2)}" r="${rs.toFixed(2)}" fill="none" stroke="${strokeOf(cir)}" stroke-width="${sw}"${da} />\n`;
+    body += `<circle cx="${sc.x.toFixed(2)}" cy="${sc.y.toFixed(2)}" r="${rs.toFixed(2)}" fill="none" stroke="${strokeOf(cir)}" stroke-width="${sw}"${da}${svgDataAttrs(cir)} />\n`;
   }
 
   for (const sec of doc.sectors || []) {
@@ -673,9 +1169,9 @@ export function documentToSvg(doc, opts = {}) {
       : "";
     if (sec.mode === "sector") {
       const sc = toS(c.x, c.y);
-      body += `<path d="M${sc.x.toFixed(2)},${sc.y.toFixed(2)} L${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${sr.toFixed(2)},${sr.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)} Z" fill="none" stroke="${strokeOf(sec)}" stroke-width="${sw}"${da} />\n`;
+      body += `<path d="M${sc.x.toFixed(2)},${sc.y.toFixed(2)} L${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${sr.toFixed(2)},${sr.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)} Z" fill="none" stroke="${strokeOf(sec)}" stroke-width="${sw}"${da}${svgDataAttrs(sec)} />\n`;
     } else {
-      body += `<path d="M${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${sr.toFixed(2)},${sr.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)}" fill="none" stroke="${strokeOf(sec)}" stroke-width="${sw}" stroke-linecap="round"${da} />\n`;
+      body += `<path d="M${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${sr.toFixed(2)},${sr.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)}" fill="none" stroke="${strokeOf(sec)}" stroke-width="${sw}" stroke-linecap="round"${da}${svgDataAttrs(sec)} />\n`;
     }
   }
 
@@ -688,34 +1184,58 @@ export function documentToSvg(doc, opts = {}) {
     const sc = toS(c.x, c.y);
     const rx = Math.abs(rxP.x - c.x) * scale;
     const ry = Math.abs(ryP.y - c.y) * scale;
-    if (el.backDashed && (el.style === "solid" || !el.style)) {
+    const style = el.style === "dashed" || el.style === "dotted" || el.style === "dashdot" ? el.style : "solid";
+    const splitRim = !!el.backDashed && style === "solid";
+    const xR = (sc.x + rx).toFixed(2);
+    const xL = (sc.x - rx).toFixed(2);
+    const yMid = sc.y.toFixed(2);
+    const rxA = rx.toFixed(2);
+    const ryA = ry.toFixed(2);
+    if (splitRim) {
       // Front = lower half (solid); back = upper half (dashed). Canvas y grows down.
-      const xR = (sc.x + rx).toFixed(2);
-      const xL = (sc.x - rx).toFixed(2);
-      const yMid = sc.y.toFixed(2);
-      const rxA = rx.toFixed(2);
-      const ryA = ry.toFixed(2);
       const dash = ink.dash("dashed").map((d) => d.toFixed(2)).join(" ");
-      body += `<path d="M${xR},${yMid} A${rxA},${ryA} 0 0 1 ${xL},${yMid}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" stroke-linecap="round" />\n`;
-      body += `<path d="M${xL},${yMid} A${rxA},${ryA} 0 0 1 ${xR},${yMid}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" stroke-linecap="butt" stroke-dasharray="${dash}" />\n`;
+      body += `<path d="M${xR},${yMid} A${rxA},${ryA} 0 0 1 ${xL},${yMid}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" stroke-linecap="round"${svgDataAttrs(el)} />\n`;
+      body += `<path d="M${xL},${yMid} A${rxA},${ryA} 0 0 1 ${xR},${yMid}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" stroke-linecap="butt" stroke-dasharray="${dash}"${svgDataAttrs(el)} />\n`;
     } else {
-      body += `<ellipse cx="${sc.x.toFixed(2)}" cy="${sc.y.toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" />\n`;
+      // style solid | dashed | dotted strokes the whole ring (front and back).
+      const dash = ink.dash(style);
+      const da = dash.length
+        ? ` stroke-dasharray="${dash.map((d) => d.toFixed(2)).join(" ")}"`
+        : "";
+      const cap = style === "solid" ? "round" : "butt";
+      body += `<path d="M${xR},${yMid} A${rxA},${ryA} 0 0 1 ${xL},${yMid}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" stroke-linecap="${cap}"${da}${svgDataAttrs(el)} />\n`;
+      body += `<path d="M${xL},${yMid} A${rxA},${ryA} 0 0 1 ${xR},${yMid}" fill="none" stroke="${strokeOf(el)}" stroke-width="${sw}" stroke-linecap="${cap}"${da}${svgDataAttrs(el)} />\n`;
     }
   }
 
+  const drawableSegs = [];
   for (const seg of doc.segments || []) {
     if (!shown(seg)) continue;
     const a = pts.get(seg.a);
     const bpt = pts.get(seg.b);
     if (!a || !bpt) continue;
-    const sa = toS(a.x, a.y);
-    const sb = toS(bpt.x, bpt.y);
-    const dash = ink.dash(seg.style);
+    drawableSegs.push({
+      id: seg.id,
+      x1: a.x,
+      y1: a.y,
+      x2: bpt.x,
+      y2: bpt.y,
+      style: seg.style || "solid",
+      role: seg.role || "",
+      color: seg.color || "",
+      seg,
+    });
+  }
+  // Draw-only. doc.segments stays intact so equal marks and hit-testing keep their ids.
+  const mergedSegs = mergeCollinearSegments(drawableSegs);
+  for (const s of mergedSegs.strokes) {
+    const sa = toS(s.x1, s.y1);
+    const sb = toS(s.x2, s.y2);
+    const dash = ink.dash(s.style);
     const da = dash.length
       ? ` stroke-dasharray="${dash.map((d) => d.toFixed(2)).join(" ")}"`
       : "";
-    const segTokens = [seg.id, seg.a && seg.b ? `${seg.a}${seg.b}` : "", seg.b && seg.a ? `${seg.b}${seg.a}` : "", seg.a, seg.b];
-    body += `<line x1="${sa.x.toFixed(2)}" y1="${sa.y.toFixed(2)}" x2="${sb.x.toFixed(2)}" y2="${sb.y.toFixed(2)}" stroke="${strokeOf(seg)}" stroke-width="${sw}" stroke-linecap="round"${da}${markAttr(seg, segTokens)} />\n`;
+    body += `<line x1="${sa.x.toFixed(2)}" y1="${sa.y.toFixed(2)}" x2="${sb.x.toFixed(2)}" y2="${sb.y.toFixed(2)}" stroke="${strokeOf(s.seg)}" stroke-width="${sw}" stroke-linecap="round"${da}${svgDataAttrs(s.seg)} />\n`;
   }
 
   for (const raw of doc.boxWhiskers || []) {
@@ -737,15 +1257,34 @@ export function documentToSvg(doc, opts = {}) {
     const ry = Math.min(tl.y, br.y);
     const rw = Math.abs(br.x - tl.x);
     const rh = Math.abs(br.y - tl.y);
+    const boxDashAttr = (style) => {
+      const dash = boxWhiskerDash(style);
+      return dash.length ? ` stroke-dasharray="${dash.join(" ")}"` : "";
+    };
+    for (const s of parts.tickGrids || []) {
+      const style = s.tickGridStyle || "dotted";
+      const a = toS(s.x1, s.y1);
+      const b = toS(s.x2, s.y2);
+      body += `<line x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}" stroke="#111" stroke-width="${sw}" stroke-linecap="butt"${boxDashAttr(style)} />\n`;
+    }
     body += `<rect x="${rx.toFixed(2)}" y="${ry.toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" fill="none" stroke="#111" stroke-width="${sw}" />\n`;
     body += line(parts.median);
     for (const s of parts.whiskers) body += line(s);
     for (const s of parts.caps) body += line(s);
+    for (const s of parts.guides || []) {
+      const style = s.guideStyle || "dashed";
+      if (style === "none") continue;
+      const a = toS(s.x1, s.y1);
+      const b = toS(s.x2, s.y2);
+      // Guide dash is its own style. A dotted tick grid must not clear it to solid.
+      body += `<line x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}" stroke="#111" stroke-width="${sw}" stroke-linecap="butt"${boxDashAttr(style)} />\n`;
+    }
     if (parts.axis) body += line(parts.axis);
+    for (const s of parts.arrows || []) body += line(s);
     for (const s of parts.tickMarks) body += line(s);
     /* Match BarChart tick size (14) + white paper halo */
-    const tickFs = ink.fontForSize(14);
-    const tickHalo = Math.max(3.5, ink.mm(0.35), tickFs * 0.28);
+    const tickFs = ink.fontForSize(defaultFont);
+    const tickHalo = paperTextHalo(tickFs, ink);
     const tickFam =
       'font-family="STIX Two Text, Times New Roman, serif" font-style="italic"';
     for (const t of parts.tickLabels || []) {
@@ -757,7 +1296,21 @@ export function documentToSvg(doc, opts = {}) {
           : t.baseline === "auto"
             ? "auto"
             : "middle";
-      body += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#111" stroke="#ffffff" stroke-width="${tickHalo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill" ${tickFam} font-size="${tickFs.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="${baseline}">${escapeXml(t.text)}</text>\n`;
+      if (parseMathRuns(t.text)) {
+        body += svgPaintedText({
+          text: t.text,
+          x: p.x,
+          y: p.y,
+          fontPx: tickFs,
+          italicIfPlain: true,
+          anchor,
+          baseline,
+          fill: "#111",
+          halo: tickHalo,
+        });
+      } else {
+        body += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#111" stroke="#ffffff" stroke-width="${tickHalo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill" ${tickFam} font-size="${tickFs.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="${baseline}">${escapeXml(t.text)}</text>\n`;
+      }
     }
     if (parts.axisLabel) {
       const t = parts.axisLabel;
@@ -767,7 +1320,7 @@ export function documentToSvg(doc, opts = {}) {
         t.baseline === "hanging" ? "hanging" : t.baseline === "middle" ? "middle" : "auto";
       body += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#111" stroke="#ffffff" stroke-width="${tickHalo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill" ${tickFam} font-size="${tickFs.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="${baseline}">${escapeXml(t.text)}</text>\n`;
     }
-    const or = ink.mm(0.55);
+    const or = ink.oneToOne ? ink.pointRadius : ink.mm(0.55);
     for (const o of parts.outliers) {
       const s = toS(o.x, o.y);
       body += `<circle cx="${s.x.toFixed(2)}" cy="${s.y.toFixed(2)}" r="${or.toFixed(2)}" fill="none" stroke="#111" stroke-width="${sw}" />\n`;
@@ -775,6 +1328,15 @@ export function documentToSvg(doc, opts = {}) {
   }
 
   for (const raw of doc.barCharts || []) {
+    if (!shown(raw)) continue;
+    if (raw && (raw.kind === "ogive" || raw.kind === "histogram" || raw.kind === "dots" || raw.kind === "stemLeaf")) {
+      try {
+        body += svgStatChart(raw, toS, { stroke: ink.stroke, layers, scale });
+      } catch {
+        /* skip corrupt */
+      }
+      continue;
+    }
     let bc;
     try {
       bc = normalizeBarChart(raw);
@@ -807,8 +1369,9 @@ export function documentToSvg(doc, opts = {}) {
       body += line(parts.axisX, false);
       body += line(parts.axisY, false);
     }
+    for (const s of parts.frameSides || []) body += line(s, false);
     for (const s of parts.tickMarks) body += line(s, false);
-    const fs = ink.fontForSize(14);
+    const fs = ink.fontForSize(defaultFont);
     const fam =
       'font-family="STIX Two Text, Times New Roman, serif" font-style="italic"';
     for (const t of parts.tickLabels) {
@@ -822,6 +1385,10 @@ export function documentToSvg(doc, opts = {}) {
     if (parts.xLabel) {
       const p = toS(parts.xLabel.x, parts.xLabel.y);
       body += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#111" ${fam} font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="hanging">${escapeXml(parts.xLabel.text)}</text>\n`;
+    }
+    if (parts.title) {
+      const p = toS(parts.title.x, parts.title.y);
+      body += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#111" ${fam} font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${escapeXml(parts.title.text)}</text>\n`;
     }
     if (parts.yLabel) {
       const p = toS(parts.yLabel.x, parts.yLabel.y);
@@ -841,12 +1408,19 @@ export function documentToSvg(doc, opts = {}) {
 
   for (const cp of doc.coordPlots || []) {
     if (!cp || typeof cp !== "object") continue;
-    const curves = (cp.curves || []).filter((c) => shown(c));
-    const plot = curves.length === (cp.curves || []).length ? cp : { ...cp, curves };
+    // Omitted curves still draw both axes, their open arrows, and axis names.
+    const rawCurves = Array.isArray(cp.curves) ? cp.curves : [];
+    const curves = rawCurves.filter((c) => shown(c));
+    const plot = !Array.isArray(cp.curves)
+      ? { ...cp, curves: [] }
+      : curves.length === rawCurves.length
+        ? cp
+        : { ...cp, curves };
     body += svgCoordPlot(plot, toS, {
       stroke: ink.stroke,
-      fontPx: ink.fontForSize(14),
+      fontPx: ink.fontForSize(defaultFont),
       markStroke: ink.markStroke,
+      oneToOne: !!ink.oneToOne,
     });
   }
 
@@ -864,7 +1438,8 @@ export function documentToSvg(doc, opts = {}) {
       const mode3d = ra.mode === "3d" || ra.skew === true;
       if (mode3d) {
         // World-unit parallelogram along the two arms (not the paper-mm square).
-        const size = ra.size != null && Number.isFinite(Number(ra.size)) ? Number(ra.size) : 10;
+        const size =
+          ra.size != null && Number.isFinite(Number(ra.size)) ? Number(ra.size) : 10 * textScale;
         let u1x = a1.x - v.x;
         let u1y = a1.y - v.y;
         let u2x = a2.x - v.x;
@@ -896,9 +1471,10 @@ export function documentToSvg(doc, opts = {}) {
         dy1 /= n1;
         dx2 /= n2;
         dy2 /= n2;
-        // size 10 → ~2.6mm on paper; scales with attribute.
-        const sizeAttr = ra.size != null ? Number(ra.size) : 10;
-        const sizeUu = ink.mm(Math.max(2.2, (sizeAttr / 10) * 2.6));
+        // Canvas pixels. Omitted size is 10, times textScale only when autoScaleText is true.
+        const sizeAttr =
+          ra.size != null && Number.isFinite(Number(ra.size)) ? Number(ra.size) : 10 * textScale;
+        const sizeUu = sizeAttr * scale;
         p1 = { x: sv.x + dx1 * sizeUu, y: sv.y + dy1 * sizeUu };
         p2 = {
           x: sv.x + dx1 * sizeUu + dx2 * sizeUu,
@@ -907,7 +1483,7 @@ export function documentToSvg(doc, opts = {}) {
         p3 = { x: sv.x + dx2 * sizeUu, y: sv.y + dy2 * sizeUu };
       }
       const raInk = strokeOf(ra);
-      body += `<polyline points="${p1.x.toFixed(2)},${p1.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)} ${p3.x.toFixed(2)},${p3.y.toFixed(2)}" fill="none" stroke="${raInk}" stroke-width="${markLw}"${markAttr(ra, [ra.vertex])} />\n`;
+      body += `<polyline points="${p1.x.toFixed(2)},${p1.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)} ${p3.x.toFixed(2)},${p3.y.toFixed(2)}" fill="none" stroke="${raInk}" stroke-width="${markLw}"${svgDataAttrs(ra)} />\n`;
     }
     for (const aa of doc.angleArcs || []) {
       if (!shown(aa)) continue;
@@ -919,6 +1495,8 @@ export function documentToSvg(doc, opts = {}) {
       const count = aa.group ? 2 : 1;
       const arcInk = strokeOf(aa);
       const sv = toS(v.x, v.y);
+      const arcAttrs = svgDataAttrs(aa);
+      if (arcAttrs) body += `<g${arcAttrs}>\n`;
       for (let i = 0; i < count; i++) {
         const rad = (geom.effectiveR + i * 5) * scale;
         const t0 = geom.a0;
@@ -933,9 +1511,7 @@ export function documentToSvg(doc, opts = {}) {
           x: sv.x + Math.cos(t1) * rad,
           y: sv.y + Math.sin(t1) * rad,
         };
-        const angleName = `${aa.arm1 || ""}${aa.vertex || ""}${aa.arm2 || ""}`;
-        const angleBack = `${aa.arm2 || ""}${aa.vertex || ""}${aa.arm1 || ""}`;
-        body += `<path d="M${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${rad.toFixed(2)},${rad.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)}" fill="none" stroke="${arcInk}" stroke-width="${markLw}"${markAttr(aa, [angleName, angleBack, aa.vertex, aa.text])} />\n`;
+        body += `<path d="M${p0.x.toFixed(2)},${p0.y.toFixed(2)} A${rad.toFixed(2)},${rad.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)},${p1.y.toFixed(2)}" fill="none" stroke="${arcInk}" stroke-width="${markLw}" />\n`;
       }
       if (geom.hasText) {
         const mid = geom.a0 + geom.delta / 2;
@@ -951,11 +1527,26 @@ export function documentToSvg(doc, opts = {}) {
             : 0;
         const tx = sv.x + Math.cos(mid) * tr + ox;
         const ty = sv.y + Math.sin(mid) * tr + oy;
-        const halo = Math.max(3.5, ink.mm(0.35), fs * 0.28);
-        const common =
-          `x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" font-family="STIX Two Text, Times New Roman, serif" font-style="italic" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"`;
-        body += `<text ${common} fill="${arcInk}" stroke="#ffffff" stroke-width="${halo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill">${escapeXml(aa.text)}</text>\n`;
+        const halo = paperTextHalo(fs, ink);
+        if (parseMathRuns(aa.text)) {
+          body += svgPaintedText({
+            text: aa.text,
+            x: tx,
+            y: ty,
+            fontPx: fs,
+            italicIfPlain: true,
+            anchor: "middle",
+            baseline: "middle",
+            fill: arcInk,
+            halo,
+          });
+        } else {
+          const common =
+            `x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" font-family="STIX Two Text, Times New Roman, serif" font-style="italic" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"`;
+          body += `<text ${common} fill="${arcInk}" stroke="#ffffff" stroke-width="${halo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill">${escapeXml(aa.text)}</text>\n`;
+        }
       }
+      if (arcAttrs) body += `</g>\n`;
     }
     for (const pm of doc.parallelMarks || []) {
       if (!shown(pm)) continue;
@@ -1003,16 +1594,26 @@ export function documentToSvg(doc, opts = {}) {
     }
     for (const ll of doc.lengthLabels || []) {
       if (!shown(ll)) continue;
-      body += svgLengthLabel(ll, doc, pts, toS, ink, strokeOf(ll));
+      body += svgLengthLabel(ll, doc, pts, toS, ink, strokeOf(ll), scale);
     }
   }
 
-  if (!hidePoints) {
-    for (const p of pts.values()) {
-      if (p.hidden === true || !shown(p)) continue;
-      const s = toS(p.x, p.y);
-      const pr = ink.mm(0.55).toFixed(2);
-      body += `<circle cx="${s.x.toFixed(2)}" cy="${s.y.toFixed(2)}" r="${pr}" fill="${strokeOf(p)}"${markAttr(p, [p.id])} />\n`;
+  for (const p of pts.values()) {
+    if (p.hidden === true || !shown(p)) continue;
+    // hideExportPoints / hidePoints drops the default dot only.
+    // A visible point with marker "x" or "foot" still draws the cross.
+    const cross = p.marker === "x" || p.marker === "foot";
+    // showDot:true is an explicit dot and survives hideExportPoints.
+    const explicitDot = p.showDot === true;
+    if (!cross && !explicitDot && (hidePoints || p.showDot === false || p.marker === "none")) continue;
+    const s = toS(p.x, p.y);
+    if (cross) {
+      const r = 5 * scale * 0.7;
+      const swx = Number(ink.markStroke).toFixed(3);
+      body += `<path d="M${(s.x - r).toFixed(2)},${(s.y - r).toFixed(2)} L${(s.x + r).toFixed(2)},${(s.y + r).toFixed(2)} M${(s.x + r).toFixed(2)},${(s.y - r).toFixed(2)} L${(s.x - r).toFixed(2)},${(s.y + r).toFixed(2)}" fill="none" stroke="${strokeOf(p)}" stroke-width="${swx}"${svgDataAttrs(p)} />\n`;
+    } else {
+      const pr = (ink.oneToOne ? ink.pointRadius : ink.mm(0.55)).toFixed(2);
+      body += `<circle cx="${s.x.toFixed(2)}" cy="${s.y.toFixed(2)}" r="${pr}" fill="${strokeOf(p)}"${svgDataAttrs(p)} />\n`;
     }
   }
 
@@ -1023,29 +1624,63 @@ export function documentToSvg(doc, opts = {}) {
       if (!p) continue;
       const s = toS(p.x + (lab.ox || 0), p.y + (lab.oy || 0));
       const fs = ink.fontForSize(lab.size);
-      const halo = Math.max(3.5, ink.mm(0.35), fs * 0.28);
-      const rich = svgTextInner(lab.text, true);
-      const common = `x="${s.x.toFixed(2)}" y="${s.y.toFixed(2)}" font-family="STIX Two Text, Times New Roman, serif" font-style="${rich.fontStyle}" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"`;
-      body += `<text ${common} fill="${strokeOf(lab)}" stroke="#ffffff" stroke-width="${halo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill">${rich.inner}</text>\n`;
+      const halo = paperTextHalo(fs, ink);
+      const anchor = lab.anchor === "end" ? "end" : lab.anchor === "start" ? "start" : "middle";
+      body += svgPaintedText({
+        text: lab.text,
+        x: s.x,
+        y: s.y,
+        fontPx: fs,
+        italicIfPlain: true,
+        anchor,
+        baseline: "middle",
+        fill: strokeOf(lab),
+        halo,
+        extra: svgDataAttrs(lab).trim(),
+      });
     }
     for (const tx of doc.texts || []) {
       if (!tx || typeof tx !== "object" || !shown(tx)) continue;
       const s = toS(Number(tx.x), Number(tx.y));
       const fs = ink.fontForSize(tx.size);
-      const halo = Math.max(3.5, ink.mm(0.35), fs * 0.28);
+      const halo = paperTextHalo(fs, ink);
       let align = String(tx.align || "center").toLowerCase();
       if (align !== "left" && align !== "right") align = "center";
       const anchor = align === "left" ? "start" : align === "right" ? "end" : "middle";
-      const weight = tx.bold ? ' font-weight="bold"' : "";
-      const rich = svgTextInner(tx.text || "", false);
-      const common = `x="${s.x.toFixed(2)}" y="${s.y.toFixed(2)}" font-family="STIX Two Text, Times New Roman, serif" font-style="${rich.fontStyle}"${weight} font-size="${fs.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"`;
-      body += `<text ${common} fill="${strokeOf(tx)}" stroke="#ffffff" stroke-width="${halo.toFixed(2)}" stroke-linejoin="round" paint-order="stroke fill">${rich.inner}</text>\n`;
+      // One transform covers both the plain string and every math run.
+      const deg = Number(tx.rotate);
+      const rotAttr =
+        Number.isFinite(deg) && deg !== 0
+          ? `transform="rotate(${formatRotateDeg(deg)}, ${s.x.toFixed(2)}, ${s.y.toFixed(2)})"`
+          : "";
+      const extra = [rotAttr, svgDataAttrs(tx).trim()].filter(Boolean).join(" ");
+      body += svgPaintedText({
+        text: tx.text || "",
+        x: s.x,
+        y: s.y,
+        fontPx: fs,
+        italicIfPlain: false,
+        bold: !!tx.bold,
+        anchor,
+        baseline: "middle",
+        fill: strokeOf(tx),
+        halo,
+        extra,
+      });
     }
   }
 
+  const pixelW = finitePixel(opts.pixelWidth, w);
+  const pixelH = finitePixel(opts.pixelHeight, h);
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(w)}" height="${Math.ceil(h)}" viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}">
+<svg xmlns="http://www.w3.org/2000/svg" width="${pixelW}" height="${pixelH}" viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}">
 <rect width="100%" height="100%" fill="#ffffff"/>
-${body}</svg>
+${defs ? `<defs>\n${defs}</defs>\n` : ""}${body}</svg>
 `;
+}
+
+function finitePixel(value, fallback) {
+  const n = Number(value);
+  if (Number.isFinite(n) && n > 0) return Math.ceil(n);
+  return Math.ceil(fallback);
 }

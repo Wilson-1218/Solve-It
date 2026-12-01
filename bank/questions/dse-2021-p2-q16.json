@@ -116,5 +116,21 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "3\\pi r^{2}+3\\pi R^{2}=351\\pi,\\ r:R=2:3\\Rightarrow r=6,\\ R=9"
+      },
+      {
+        "latex": "\\dfrac{2}{3}\\pi(9^{3}-6^{3})=342\\pi"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

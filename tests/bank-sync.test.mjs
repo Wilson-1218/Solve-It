@@ -58,10 +58,10 @@ test("2012 P1, 2021 P1 and 2021 P2 each have a full solveIt", () => {
 });
 
 test("2021 P1 Q18 and P2 Q34 share a viewBox and draw solution marks", () => {
+  const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
   for (const id of ["dse-2021-p1-q18", "dse-2021-p2-q34"]) {
-    const incoming = JSON.parse(fs.readFileSync(`../Simple-Paper/bank/questions/${id}.json`, "utf8"));
-    const authored = JSON.parse(fs.readFileSync(`content/bank-overlays/${id}.json`, "utf8"));
-    const pair = prerenderPair({ ...incoming, solveIt: authored.solveIt });
+    const question = bank.find((item) => item.id === id);
+    const pair = prerenderPair(question);
     assert.ok(pair, id);
     assert.equal(viewBoxOf(pair.questionSvg), pair.viewBox);
     assert.match(pair.locateSvg, /#dc2626/);

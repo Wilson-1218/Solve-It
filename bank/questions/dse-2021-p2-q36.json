@@ -109,5 +109,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{For }p,pk,pk^{2},pk^{3},\\ ps=qr."
+      },
+      {
+        "latex": "p+s=q+r\\text{ and }p<q<r<s\\text{ need not hold.}"
+      },
+      {
+        "latex": "\\text{I only}"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

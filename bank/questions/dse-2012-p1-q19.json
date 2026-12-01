@@ -23,7 +23,30 @@
           "stem": "Find $a$ and $b$. Hence find the weight of the goods handled by $X$ in the 4th year since the start of its operation.",
           "marks": null,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$a=210000,\\ b=1.1,\\ 450153.6501\\text{ tonnes}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "ab^{2}=254100,\\quad ab^{2(2)}=307461"
+              },
+              {
+                "latex": "b=1.1,\\quad a=210000",
+                "markCode": "1A+1A"
+              },
+              {
+                "latex": "A(4)=ab^{2(4)}=(210000)(1.21^{4})"
+              },
+              {
+                "latex": "=450153.6501"
+              },
+              {
+                "latex": "\\text{The weight in the 4th year is }450153.6501\\text{ tonnes.}",
+                "markCode": "1A"
+              }
+            ]
+          }
         },
         {
           "id": "q19aii",
@@ -31,7 +54,28 @@
           "stem": "Express, in terms of $n$, the total weight of the goods handled by $X$ in the first $n$ years since the start of its operation.",
           "marks": 6,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$1210000(1.21^{n}-1)\\text{ tonnes}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\sum_{i=1}^{n}A(i)",
+                "markCode": "1M"
+              },
+              {
+                "latex": "=\\dfrac{ab^{2}(b^{2n}-1)}{b^{2}-1}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "=\\dfrac{(210000)(1.21)(1.21^{n}-1)}{1.21-1}"
+              },
+              {
+                "latex": "=1210000(1.21^{n}-1)\\text{ tonnes}",
+                "markCode": "1A"
+              }
+            ]
+          }
         }
       ]
     },
@@ -48,7 +92,31 @@
           "stem": "The manager of the airport claims that after $Y$ has been operated, the weight of the goods handled by $Y$ is less than that handled by $X$ in each year. Do you agree? Explain your answer.",
           "marks": null,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$\\text{disagree}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\dfrac{A(n)}{B(m)}=\\dfrac{ab^{2n}}{2ab^{m}}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "=\\dfrac{b^{2n}}{2b^{n-4}}",
+                "markCode": "1A"
+              },
+              {
+                "latex": "=\\dfrac{1}{2}(1.1)^{n+4}"
+              },
+              {
+                "latex": "\\le 1\\text{ for }n\\le\\log_{1.1}2-4\\approx 3.27"
+              },
+              {
+                "latex": "\\text{For the first 3 years, the weight handled by }Y\\text{ is larger than that by }X.",
+                "markCode": "1A f.t."
+              }
+            ]
+          }
         },
         {
           "id": "q19bii",
@@ -56,7 +124,44 @@
           "stem": "The supervisor of the airport thinks that when the total weight of the goods handled by $X$ and $Y$ since the start of the operation of $X$ exceeds $20\\,000\\,000$ tonnes, new facilities should be installed to maintain the efficiency of the air cargo terminals. According to the supervisor, in which year since the start of the operation of $X$ should the new facilities be installed?",
           "marks": 7,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$\\text{the 13th year}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\sum_{i=1}^{n}ab^{2i}+\\sum_{i=1}^{n-4}2ab^{i}",
+                "markCode": "1A"
+              },
+              {
+                "latex": "=1210000(1.21^{n}-1)+\\dfrac{2(210000)(1.1)(1.1^{n-4}-1)}{1.1-1}"
+              },
+              {
+                "latex": "=1210000(1.1^{2n})+\\dfrac{4200000}{1.331}(1.1^{n})-5830000"
+              },
+              {
+                "latex": "1210000x^{2}+\\dfrac{4200000}{1.331}x-5830000>20000000",
+                "markCode": "1M"
+              },
+              {
+                "latex": "1610510x^{2}+4200000x-34379730>0"
+              },
+              {
+                "latex": "x>3.496831134\\quad(x=1.1^{n})",
+                "markCode": "1A"
+              },
+              {
+                "latex": "1.1^{n}>3.496831134"
+              },
+              {
+                "latex": "n>13.13455888"
+              },
+              {
+                "latex": "\\text{The new facility should be installed in the 13th year.}",
+                "markCode": "1A"
+              }
+            ]
+          }
         }
       ]
     }
@@ -164,5 +269,6 @@
       "geometric-sequence",
       "logarithm"
     ]
-  }
+  },
+  "refined": true
 }

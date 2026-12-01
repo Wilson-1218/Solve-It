@@ -16,7 +16,27 @@
       "stem": "Find the length of $AP$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$23.3\\,\\mathrm{cm}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{PA}{\\sin\\angle PBA}=\\dfrac{AB}{\\sin\\angle APB}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\dfrac{PA}{\\sin 60^{\\circ}}=\\dfrac{20}{\\sin(180^{\\circ}-72^{\\circ}-60^{\\circ})}"
+          },
+          {
+            "latex": "PA\\approx 23.30704256"
+          },
+          {
+            "latex": "PA\\approx 23.3",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q18b",
@@ -31,7 +51,44 @@
           "stem": "Find $\\alpha$.",
           "marks": null,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$58.6^{\\circ}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\dfrac{AF}{PA}=\\cos\\angle PAB"
+              },
+              {
+                "latex": "AF\\approx 7.20227224"
+              },
+              {
+                "latex": "AE\\approx\\dfrac{7.20227224}{\\cos 45^{\\circ}}\\approx 10.18555108"
+              },
+              {
+                "latex": "PE=\\sqrt{PA^{2}-AE^{2}}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "PE\\approx 20.96360613"
+              },
+              {
+                "latex": "EG=FB=AB-AF\\approx 12.79772776",
+                "markCode": "1M"
+              },
+              {
+                "latex": "\\tan\\alpha=\\tan\\angle PGE=\\dfrac{PE}{EG}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "\\alpha\\approx 58.59703733^{\\circ}"
+              },
+              {
+                "latex": "\\alpha\\approx 58.6^{\\circ}",
+                "markCode": "1A"
+              }
+            ]
+          }
         },
         {
           "id": "q18bii",
@@ -39,7 +96,27 @@
           "stem": "Let $\\beta$ be the angle between $PB$ and the base $ABCD$. Which one of $\\alpha$ and $\\beta$ is greater? Explain your answer.",
           "marks": 6,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$\\alpha$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\tan\\beta=\\tan\\angle PBE=\\dfrac{PE}{EB}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "EB>EG\\Rightarrow \\dfrac{PE}{EB}<\\dfrac{PE}{EG}"
+              },
+              {
+                "latex": "\\tan\\beta<\\tan\\alpha"
+              },
+              {
+                "latex": "\\beta<\\alpha",
+                "markCode": "1A f.t."
+              }
+            ]
+          }
         }
       ]
     }
@@ -50,180 +127,8 @@
     "id": "q18-pyramids",
     "ops": [
       {
-        "op": "add3DPolyhedron",
-        "origin": [
-          150,
-          200
-        ],
-        "scale": 46,
-        "yawDeg": 42,
-        "pitchDeg": 18,
-        "idPrefix": "L",
-        "vertices": {
-          "A": [
-            0,
-            0,
-            2
-          ],
-          "B": [
-            2,
-            0,
-            2
-          ],
-          "C": [
-            2,
-            0,
-            0
-          ],
-          "D": [
-            0,
-            0,
-            0
-          ],
-          "V": [
-            1,
-            2.5,
-            1
-          ]
-        },
-        "faces": [
-          [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          [
-            "A",
-            "B",
-            "V"
-          ],
-          [
-            "B",
-            "C",
-            "V"
-          ],
-          [
-            "C",
-            "D",
-            "V"
-          ],
-          [
-            "D",
-            "A",
-            "V"
-          ]
-        ]
-      },
-      {
-        "op": "addText",
-        "x": 200,
-        "y": 270,
-        "text": "Figure 5(a)"
-      },
-      {
-        "op": "add3DPolyhedron",
-        "origin": [
-          430,
-          200
-        ],
-        "scale": 46,
-        "yawDeg": 42,
-        "pitchDeg": 18,
-        "idPrefix": "R",
-        "vertices": {
-          "A": [
-            0,
-            0,
-            2
-          ],
-          "B": [
-            2,
-            0,
-            2
-          ],
-          "C": [
-            2,
-            0,
-            0
-          ],
-          "D": [
-            0,
-            0,
-            0
-          ],
-          "V": [
-            1,
-            2.5,
-            1
-          ],
-          "P": [
-            0.42,
-            1.05,
-            1.58
-          ],
-          "Q": [
-            0.42,
-            1.05,
-            0.42
-          ]
-        },
-        "faces": [
-          [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          [
-            "A",
-            "B",
-            "P"
-          ],
-          [
-            "P",
-            "B",
-            "V"
-          ],
-          [
-            "B",
-            "C",
-            "V"
-          ],
-          [
-            "C",
-            "D",
-            "Q"
-          ],
-          [
-            "C",
-            "Q",
-            "V"
-          ],
-          [
-            "A",
-            "P",
-            "Q",
-            "D"
-          ],
-          [
-            "P",
-            "V",
-            "Q"
-          ],
-          [
-            "P",
-            "B",
-            "C",
-            "Q"
-          ]
-        ]
-      },
-      {
-        "op": "addText",
-        "x": 470,
-        "y": 270,
-        "text": "Figure 5(b)"
+        "op": "insertTemplate",
+        "id": "2012-P1-Q18"
       }
     ],
     "svgPath": "bank/figures/dse-2012-p1-q18.svg"
@@ -339,9 +244,5 @@
       "dihedral-angle"
     ]
   },
-  "figureRender": {
-    "viewBox": "0 0 629.90 237.23",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"630\" height=\"238\" viewBox=\"0 0 629.90 237.23\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"114.18\" y1=\"209.23\" x2=\"209.90\" y2=\"182.59\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls0 LALB LBLA LA LB\" />\n<line x1=\"209.90\" y1=\"182.59\" x2=\"123.72\" y2=\"153.01\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Ls1 LBLC LCLB LB LC\" />\n<line x1=\"123.72\" y1=\"153.01\" x2=\"28.00\" y2=\"179.65\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Ls2 LCLD LDLC LC LD\" />\n<line x1=\"28.00\" y1=\"179.65\" x2=\"114.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls3 LDLA LALD LD LA\" />\n<line x1=\"209.90\" y1=\"182.59\" x2=\"118.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls4 LBLV LVLB LB LV\" />\n<line x1=\"118.95\" y1=\"28.00\" x2=\"114.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls5 LVLA LALV LV LA\" />\n<line x1=\"123.72\" y1=\"153.01\" x2=\"118.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Ls6 LCLV LVLC LC LV\" />\n<line x1=\"28.00\" y1=\"179.65\" x2=\"118.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls7 LDLV LVLD LD LV\" />\n<line x1=\"506.18\" y1=\"209.23\" x2=\"601.90\" y2=\"182.59\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs0 RARB RBRA RA RB\" />\n<line x1=\"601.90\" y1=\"182.59\" x2=\"515.72\" y2=\"153.01\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs1 RBRC RCRB RB RC\" />\n<line x1=\"515.72\" y1=\"153.01\" x2=\"420.00\" y2=\"179.65\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs2 RCRD RDRC RC RD\" />\n<line x1=\"420.00\" y1=\"179.65\" x2=\"506.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs3 RDRA RARD RD RA\" />\n<line x1=\"601.90\" y1=\"182.59\" x2=\"508.19\" y2=\"133.11\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs4 RBRP RPRB RB RP\" />\n<line x1=\"508.19\" y1=\"133.11\" x2=\"506.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs5 RPRA RARP RP RA\" />\n<line x1=\"601.90\" y1=\"182.59\" x2=\"510.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs6 RBRV RVRB RB RV\" />\n<line x1=\"510.95\" y1=\"28.00\" x2=\"508.19\" y2=\"133.11\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs7 RVRP RPRV RV RP\" />\n<line x1=\"515.72\" y1=\"153.01\" x2=\"510.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs8 RCRV RVRC RC RV\" />\n<line x1=\"420.00\" y1=\"179.65\" x2=\"458.20\" y2=\"115.96\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs9 RDRQ RQRD RD RQ\" />\n<line x1=\"458.20\" y1=\"115.96\" x2=\"515.72\" y2=\"153.01\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs10 RQRC RCRQ RQ RC\" />\n<line x1=\"458.20\" y1=\"115.96\" x2=\"510.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs11 RQRV RVRQ RQ RV\" />\n<line x1=\"508.19\" y1=\"133.11\" x2=\"458.20\" y2=\"115.96\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs12 RPRQ RQRP RP RQ\" />\n<text x=\"112.37\" y=\"231.55\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"231.02\" y=\"190.05\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"143.52\" y=\"163.48\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"6.67\" y=\"186.48\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"118.95\" y=\"5.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">V</text>\n<text x=\"507.25\" y=\"231.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"622.70\" y=\"190.91\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"533.36\" y=\"166.82\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"399.50\" y=\"188.68\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"512.49\" y=\"5.65\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">V</text>\n<text x=\"518.49\" y=\"113.22\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">P</text>\n<text x=\"439.03\" y=\"104.36\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Q</text>\n<text x=\"98.00\" y=\"277.65\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 5(a)</text>\n<text x=\"476.00\" y=\"277.65\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 5(b)</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"630\" height=\"238\" viewBox=\"0 0 629.90 237.23\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"114.18\" y1=\"209.23\" x2=\"209.90\" y2=\"182.59\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls0 LALB LBLA LA LB\" />\n<line x1=\"209.90\" y1=\"182.59\" x2=\"123.72\" y2=\"153.01\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Ls1 LBLC LCLB LB LC\" />\n<line x1=\"123.72\" y1=\"153.01\" x2=\"28.00\" y2=\"179.65\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Ls2 LCLD LDLC LC LD\" />\n<line x1=\"28.00\" y1=\"179.65\" x2=\"114.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls3 LDLA LALD LD LA\" />\n<line x1=\"209.90\" y1=\"182.59\" x2=\"118.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls4 LBLV LVLB LB LV\" />\n<line x1=\"118.95\" y1=\"28.00\" x2=\"114.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls5 LVLA LALV LV LA\" />\n<line x1=\"123.72\" y1=\"153.01\" x2=\"118.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Ls6 LCLV LVLC LC LV\" />\n<line x1=\"28.00\" y1=\"179.65\" x2=\"118.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Ls7 LDLV LVLD LD LV\" />\n<line x1=\"506.18\" y1=\"209.23\" x2=\"601.90\" y2=\"182.59\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs0 RARB RBRA RA RB\" />\n<line x1=\"601.90\" y1=\"182.59\" x2=\"515.72\" y2=\"153.01\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs1 RBRC RCRB RB RC\" />\n<line x1=\"515.72\" y1=\"153.01\" x2=\"420.00\" y2=\"179.65\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs2 RCRD RDRC RC RD\" />\n<line x1=\"420.00\" y1=\"179.65\" x2=\"506.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs3 RDRA RARD RD RA\" />\n<line x1=\"601.90\" y1=\"182.59\" x2=\"508.19\" y2=\"133.11\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs4 RBRP RPRB RB RP\" />\n<line x1=\"508.19\" y1=\"133.11\" x2=\"506.18\" y2=\"209.23\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs5 RPRA RARP RP RA\" />\n<line x1=\"601.90\" y1=\"182.59\" x2=\"510.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs6 RBRV RVRB RB RV\" />\n<line x1=\"510.95\" y1=\"28.00\" x2=\"508.19\" y2=\"133.11\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs7 RVRP RPRV RV RP\" />\n<line x1=\"515.72\" y1=\"153.01\" x2=\"510.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs8 RCRV RVRC RC RV\" />\n<line x1=\"420.00\" y1=\"179.65\" x2=\"458.20\" y2=\"115.96\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs9 RDRQ RQRD RD RQ\" />\n<line x1=\"458.20\" y1=\"115.96\" x2=\"515.72\" y2=\"153.01\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" stroke-dasharray=\"21.00 15.75\" data-mark=\"Rs10 RQRC RCRQ RQ RC\" />\n<line x1=\"458.20\" y1=\"115.96\" x2=\"510.95\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs11 RQRV RVRQ RQ RV\" />\n<line x1=\"508.19\" y1=\"133.11\" x2=\"458.20\" y2=\"115.96\" stroke=\"#111\" stroke-width=\"4.67\" stroke-linecap=\"round\" data-mark=\"Rs12 RPRQ RQRP RP RQ\" />\n<text x=\"112.37\" y=\"231.55\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"231.02\" y=\"190.05\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"143.52\" y=\"163.48\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"6.67\" y=\"186.48\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"118.95\" y=\"5.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">V</text>\n<text x=\"507.25\" y=\"231.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"622.70\" y=\"190.91\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"533.36\" y=\"166.82\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"399.50\" y=\"188.68\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"512.49\" y=\"5.65\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">V</text>\n<text x=\"518.49\" y=\"113.22\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">P</text>\n<text x=\"439.03\" y=\"104.36\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Q</text>\n<text x=\"98.00\" y=\"277.65\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 5(a)</text>\n<text x=\"476.00\" y=\"277.65\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 5(b)</text>\n<text x=\"-131.60\" y=\"-61.15\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"32.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"9.22\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">locate</text>\n</svg>\n"
-  }
+  "refined": true
 }

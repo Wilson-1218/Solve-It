@@ -16,7 +16,34 @@
       "stem": "It is given that $R$ represents the solution of a system of inequalities. Find the system of inequalities.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The slope of }L_{1}=\\dfrac{6-3}{2-0}=\\dfrac{3}{2}"
+          },
+          {
+            "latex": "\\text{The equation of }L_{1}\\text{ is }y-3=\\dfrac{3}{2}(x-0)"
+          },
+          {
+            "latex": "3x-2y+6=0",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{The equation of }L_{2}\\text{ is }y-6=\\dfrac{-2}{3}(x-2)"
+          },
+          {
+            "latex": "2x+3y-22=0",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\text{Thus, the system of inequalities is }3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0.",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q16b",
@@ -24,7 +51,30 @@
       "stem": "Find the least value of $8x-5y$, where $(x,y)$ is a point lying in $R$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$-16$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The vertices of }R\\text{ are }(-2,0),\\ (2,6)\\text{ and }(11,0)."
+          },
+          {
+            "latex": "\\text{When }x=-2\\text{ and }y=0,\\ 8x-5y=-16.",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{When }x=2\\text{ and }y=6,\\ 8x-5y=-14."
+          },
+          {
+            "latex": "\\text{When }x=11\\text{ and }y=0,\\ 8x-5y=88."
+          },
+          {
+            "latex": "\\text{Thus, the least value of }8x-5y\\text{ is }-16.",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -181,6 +231,7 @@
       "feasible-region"
     ]
   },
+  "refined": true,
   "figureRender": {
     "viewBox": "0 0 530.32 333.20",
     "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"531\" height=\"334\" viewBox=\"0 0 530.32 333.20\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"11.20\" y1=\"280.56\" x2=\"535.92\" y2=\"280.56\" stroke=\"#111\" stroke-width=\"3.93\" stroke-linecap=\"round\" />\n<line x1=\"126.56\" y1=\"322.00\" x2=\"126.56\" y2=\"-5.60\" stroke=\"#111\" stroke-width=\"3.93\" stroke-linecap=\"round\" />\n<path d=\"M535.92,280.56 L525.30,287.30 M535.92,280.56 L525.30,273.82\" stroke=\"#111\" stroke-width=\"3.93\" stroke-linecap=\"round\" fill=\"none\" />\n<path d=\"M126.56,-5.60 L133.30,5.02 M126.56,-5.60 L119.82,5.02\" stroke=\"#111\" stroke-width=\"3.93\" stroke-linecap=\"round\" fill=\"none\" />\n<line x1=\"64.96\" y1=\"271.91\" x2=\"64.96\" y2=\"289.21\" stroke=\"#111\" stroke-width=\"3.93\" />\n<text x=\"64.96\" y=\"290.21\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.80\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">-2</text>\n<line x1=\"188.16\" y1=\"271.91\" x2=\"188.16\" y2=\"289.21\" stroke=\"#111\" stroke-width=\"3.93\" />\n<text x=\"188.16\" y=\"290.21\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.80\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">2</text>\n<line x1=\"465.36\" y1=\"271.91\" x2=\"465.36\" y2=\"289.21\" stroke=\"#111\" stroke-width=\"3.93\" />\n<text x=\"465.36\" y=\"290.21\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.80\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"middle\" dominant-baseline=\"hanging\">11</text>\n<line x1=\"117.91\" y1=\"188.16\" x2=\"135.21\" y2=\"188.16\" stroke=\"#111\" stroke-width=\"3.93\" />\n<text x=\"115.91\" y=\"188.16\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.80\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"end\" dominant-baseline=\"middle\">3</text>\n<line x1=\"117.91\" y1=\"95.76\" x2=\"135.21\" y2=\"95.76\" stroke=\"#111\" stroke-width=\"3.93\" />\n<text x=\"115.91\" y=\"95.76\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.80\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"end\" dominant-baseline=\"middle\">6</text>\n<text x=\"122.56\" y=\"283.56\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"end\" dominant-baseline=\"hanging\">O</text>\n<text x=\"539.92\" y=\"282.56\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"start\" dominant-baseline=\"hanging\">x</text>\n<text x=\"130.56\" y=\"-7.60\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.3\" text-anchor=\"start\" dominant-baseline=\"auto\">y</text>\n</svg>\n",

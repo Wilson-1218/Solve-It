@@ -16,7 +16,24 @@
       "stem": "Find the volume of the circular cone in terms of $\\pi$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$0.073728\\pi\\,\\mathrm{m}^{3}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{1}{3}\\pi r^{2}h",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=\\dfrac{1}{3}\\pi\\cdot 0.48^{2}\\cdot 0.96"
+          },
+          {
+            "latex": "=0.073728\\pi\\,\\mathrm{m}^{3}",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q12b",
@@ -31,7 +48,24 @@
           "stem": "Find the volume of the milk in the vessel in terms of $\\pi$.",
           "marks": null,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$0.144\\pi\\,\\mathrm{m}^{3}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\dfrac{1}{2}\\cdot\\dfrac{4}{3}\\pi r^{3}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "=\\dfrac{2}{3}\\pi\\cdot 0.6^{3}"
+              },
+              {
+                "latex": "=0.144\\pi\\,\\mathrm{m}^{3}",
+                "markCode": "1A"
+              }
+            ]
+          }
         },
         {
           "id": "q12bii",
@@ -39,7 +73,37 @@
           "stem": "The circular cone is now held vertically in the vessel as shown in Figure 3(b). A craftsman claims that the volume of the milk remaining in the vessel is greater than $0.3\\,\\mathrm{m}^{3}$. Do you agree? Explain your answer.",
           "marks": 5,
           "figure": null,
-          "parts": []
+          "parts": [],
+          "answer": "$\\text{agree}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\sqrt{0.6^{2}-0.48^{2}}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "=0.36\\,\\mathrm{m}"
+              },
+              {
+                "latex": "(0.073728\\pi)\\left[1-\\left(\\dfrac{0.96-0.36}{0.96}\\right)^{2}\\right]",
+                "markCode": "1M"
+              },
+              {
+                "latex": "=0.044928\\pi\\,\\mathrm{m}^{3}"
+              },
+              {
+                "latex": "0.144\\pi-0.044928\\pi"
+              },
+              {
+                "latex": "=0.311\\,\\mathrm{m}^{3}"
+              },
+              {
+                "latex": "\\text{The remaining volume is larger than }0.3\\,\\mathrm{m}^{3}.",
+                "markCode": "1A f.t."
+              }
+            ]
+          }
         }
       ]
     }
@@ -50,168 +114,8 @@
     "id": "q12-cones",
     "ops": [
       {
-        "op": "addShape",
-        "kind": "cone",
-        "x": 40,
-        "y": 24,
-        "w": 160,
-        "h": 210,
-        "includeBaseCenter": true,
-        "drawHeight": true,
-        "idPrefix": "A",
-        "labels": false
-      },
-      {
-        "op": "addRightAngle",
-        "vertex": "AO",
-        "arm1": "AV",
-        "arm2": "A1"
-      },
-      {
-        "op": "addText",
-        "x": 78,
-        "y": 16,
-        "text": "96 cm"
-      },
-      {
-        "op": "addText",
-        "x": 88,
-        "y": 122,
-        "text": "48 cm"
-      },
-      {
-        "op": "addText",
-        "x": 118,
-        "y": 300,
-        "text": "Figure 3(a)"
-      },
-      {
-        "op": "addPoint",
-        "id": "Hc",
-        "x": 470,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Hx",
-        "x": 610,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Hy",
-        "x": 470,
-        "y": 190,
-        "hidden": true
-      },
-      {
-        "op": "addEllipse",
-        "centerId": "Hc",
-        "rxId": "Hx",
-        "ryId": "Hy",
-        "backDashed": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Hl",
-        "x": 330,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Hr",
-        "x": 610,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Hb",
-        "x": 470,
-        "y": 300,
-        "hidden": true
-      },
-      {
-        "op": "addSector",
-        "centerId": "Hc",
-        "startId": "Hl",
-        "endId": "Hb",
-        "mode": "arc"
-      },
-      {
-        "op": "addSector",
-        "centerId": "Hc",
-        "startId": "Hb",
-        "endId": "Hr",
-        "mode": "arc"
-      },
-      {
-        "op": "addPoint",
-        "id": "Va",
-        "x": 470,
-        "y": 28,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Bl",
-        "x": 390,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Br",
-        "x": 550,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addSegment",
-        "a": "Va",
-        "b": "Bl"
-      },
-      {
-        "op": "addSegment",
-        "a": "Va",
-        "b": "Br"
-      },
-      {
-        "op": "addPoint",
-        "id": "Bc",
-        "x": 470,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "Bx",
-        "x": 550,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "By",
-        "x": 470,
-        "y": 186,
-        "hidden": true
-      },
-      {
-        "op": "addEllipse",
-        "centerId": "Bc",
-        "rxId": "Bx",
-        "ryId": "By",
-        "backDashed": true
-      },
-      {
-        "op": "addText",
-        "x": 470,
-        "y": 330,
-        "text": "Figure 3(b)"
+        "op": "insertTemplate",
+        "id": "2012-P1-Q12"
       }
     ],
     "svgPath": "bank/figures/dse-2012-p1-q12.svg"
@@ -309,9 +213,5 @@
       "sphere"
     ]
   },
-  "figureRender": {
-    "viewBox": "0 0 966.00 589.40",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"966\" height=\"590\" viewBox=\"0 0 966.00 589.40\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<path d=\"M546.00,376.60 A196.00,196.00 0 0 0 742.00,561.40\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M742.00,561.40 A184.80,184.80 0 0 0 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M252.00,285.25 A112.00,36.75 0 0 1 28.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M28.00,285.25 A112.00,36.75 0 0 1 252.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M938.00,376.60 A196.00,30.80 0 0 1 546.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M546.00,376.60 A196.00,30.80 0 0 1 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M854.00,376.60 A112.00,25.20 0 0 1 630.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M630.00,376.60 A112.00,25.20 0 0 1 854.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"252.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As0 A4A1 A1A4 A4 A1\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"28.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As1 A4A3 A3A4 A4 A3\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"140.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"As2 A4A0 A0A4 A4 A0\" />\n<line x1=\"140.00\" y1=\"285.25\" x2=\"140.00\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"AsOV AOA4 A4AO AO A4\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"630.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0009 VaBl BlVa Va Bl\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"854.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0010 VaBr BrVa Va Br\" />\n<polyline points=\"140.00,238.74 186.51,238.74 186.51,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.80\" data-mark=\"AO ra_0002\" />\n<text x=\"193.20\" y=\"163.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">96 cm</text>\n<text x=\"207.20\" y=\"312.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">48 cm</text>\n<text x=\"249.20\" y=\"561.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(a)</text>\n<text x=\"742.00\" y=\"603.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(b)</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"966\" height=\"590\" viewBox=\"0 0 966.00 589.40\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<path d=\"M546.00,376.60 A196.00,196.00 0 0 0 742.00,561.40\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M742.00,561.40 A184.80,184.80 0 0 0 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M252.00,285.25 A112.00,36.75 0 0 1 28.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M28.00,285.25 A112.00,36.75 0 0 1 252.00,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M938.00,376.60 A196.00,30.80 0 0 1 546.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M546.00,376.60 A196.00,30.80 0 0 1 938.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<path d=\"M854.00,376.60 A112.00,25.20 0 0 1 630.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" />\n<path d=\"M630.00,376.60 A112.00,25.20 0 0 1 854.00,376.60\" fill=\"none\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"butt\" stroke-dasharray=\"32.20 24.15\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"252.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As0 A4A1 A1A4 A4 A1\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"28.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"As1 A4A3 A3A4 A4 A3\" />\n<line x1=\"140.00\" y1=\"28.00\" x2=\"140.00\" y2=\"285.25\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"As2 A4A0 A0A4 A4 A0\" />\n<line x1=\"140.00\" y1=\"285.25\" x2=\"140.00\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" stroke-dasharray=\"6.26 15.21\" data-mark=\"AsOV AOA4 A4AO AO A4\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"630.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0009 VaBl BlVa Va Bl\" />\n<line x1=\"742.00\" y1=\"180.60\" x2=\"854.00\" y2=\"376.60\" stroke=\"#111\" stroke-width=\"7.16\" stroke-linecap=\"round\" data-mark=\"s_0010 VaBr BrVa Va Br\" />\n<polyline points=\"140.00,238.74 186.51,238.74 186.51,285.25\" fill=\"none\" stroke=\"#111\" stroke-width=\"6.80\" data-mark=\"AO ra_0002\" />\n<text x=\"193.20\" y=\"163.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">96 cm</text>\n<text x=\"207.20\" y=\"312.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">48 cm</text>\n<text x=\"249.20\" y=\"561.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(a)</text>\n<text x=\"742.00\" y=\"603.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Figure 3(b)</text>\n<text x=\"134.40\" y=\"180.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"50.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"14.14\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">locate</text>\n</svg>\n"
-  }
+  "refined": true
 }

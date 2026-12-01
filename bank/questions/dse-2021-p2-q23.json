@@ -109,5 +109,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "Q=(-7,-5)"
+      },
+      {
+        "latex": "\\text{Clockwise rotation by }90^{\\circ}\\text{ sends }(x,y)\\text{ to }(y,-x)."
+      },
+      {
+        "latex": "R=(-5,7),\\text{ so the }x\\text{-coordinate is }-5."
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

@@ -16,7 +16,20 @@
       "stem": "$6x^{2}+xy-2y^{2}$,",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(2x-y)(3x+2y)$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "6x^{2}+xy-2y^{2}"
+          },
+          {
+            "latex": "=(2x-y)(3x+2y)",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q3b",
@@ -24,7 +37,27 @@
       "stem": "$8x-4y-6x^{2}-xy+2y^{2}$.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(2x-y)(4-3x-2y)$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "8x-4y-6x^{2}-xy+2y^{2}"
+          },
+          {
+            "latex": "=8x-4y-(2x-y)(3x+2y)",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=4(2x-y)-(2x-y)(3x+2y)"
+          },
+          {
+            "latex": "=(2x-y)(4-3x-2y)",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -103,5 +136,6 @@
     "methods": [
       "factorisation"
     ]
-  }
+  },
+  "refined": true
 }

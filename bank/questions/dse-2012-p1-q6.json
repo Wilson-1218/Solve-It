@@ -16,7 +16,37 @@
       "stem": "Find the range of values of $x$ which satisfy both $\\dfrac{4x+6}{7}>2(x-3)$ and $2x-10\\leq 0$.",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$x<4.8$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{4x+6}{7}>2(x-3)"
+          },
+          {
+            "latex": "4x+6>14x-42"
+          },
+          {
+            "latex": "-10x>-48",
+            "markCode": "1M"
+          },
+          {
+            "latex": "10x<48"
+          },
+          {
+            "latex": "x<4.8",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\text{For }2x-10\\le 0,\\ x\\le 5."
+          },
+          {
+            "latex": "\\text{The solution is }x<4.8.",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q6b",
@@ -24,7 +54,17 @@
       "stem": "How many positive integers satisfy both the inequalities in (a)?",
       "marks": 4,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$4$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The positive integers are }1,2,3\\text{ and }4,\\text{ so the number is }4.",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -126,5 +166,6 @@
     "methods": [
       "inequalities"
     ]
-  }
+  },
+  "refined": true
 }

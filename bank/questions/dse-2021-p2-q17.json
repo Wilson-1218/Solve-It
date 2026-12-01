@@ -117,5 +117,27 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{90}{360}\\pi r^{2}=\\pi\\Rightarrow r=2,\\text{ so I is true.}"
+      },
+      {
+        "latex": "\\text{Perimeter}=4+\\pi\\ne\\pi,\\text{ so II is false.}"
+      },
+      {
+        "latex": "\\text{The circumcircle of }OAB\\text{ has radius }\\sqrt{2},\\text{ area }2\\pi,\\text{ so III is true.}"
+      },
+      {
+        "latex": "\\text{I and III only}"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

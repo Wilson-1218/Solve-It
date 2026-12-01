@@ -16,7 +16,20 @@
       "stem": "$x^{2}-6xy+9y^{2}$,",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(x-3y)^{2}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "x^{2}-6xy+9y^{2}"
+          },
+          {
+            "latex": "=(x-3y)^{2}",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q3b",
@@ -24,7 +37,27 @@
       "stem": "$x^{2}-6xy+9y^{2}+7x-21y$.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(x-3y)(x-3y+7)$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "x^{2}-6xy+9y^{2}+7x-21y"
+          },
+          {
+            "latex": "=(x-3y)^{2}+7x-21y",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=(x-3y)^{2}+7(x-3y)"
+          },
+          {
+            "latex": "=(x-3y)(x-3y+7)",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -104,5 +137,6 @@
     "methods": [
       "factorisation"
     ]
-  }
+  },
+  "refined": true
 }

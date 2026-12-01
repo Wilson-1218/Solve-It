@@ -1,5 +1,6 @@
 import { emptyDiagram, cloneDoc } from "./empty-doc.mjs";
-import { createIdFactory } from "./ids.mjs";
+import { collectIds, createIdFactory } from "./ids.mjs";
+import { remapTemplateOpsIds } from "./template-scope.mjs";
 import {
   applyBuiltinTemplate,
   BUILTIN_TEMPLATE_IDS,
@@ -14,7 +15,12 @@ import { normalizeBoxWhisker } from "./box-whisker.mjs";
 import { normalizeBarChart } from "./bar-chart.mjs";
 import { normalizeFillPattern } from "./hatch.mjs";
 import { normalizeLengthSide } from "./length-mark.mjs";
-import { coordAxisShowsTickLabel, coordWorldFromAxis, normalizeCoordTicks } from "./coord-plot.mjs";
+import {
+  coordAxisShowsTickLabel,
+  coordWorldFromAxis,
+  curveLabelTExplicit,
+  normalizeCoordTicks,
+} from "./coord-plot.mjs";
 import { parseInequality, polygonAreaAndCentroid, solveFeasibleRegion } from "./feasible-region.mjs";
 import {
   adjacentClosedIntervals,
@@ -26,6 +32,9 @@ import { buildPolyhedron } from "./polyhedron.mjs";
 import { applyBearing, applyPieChart, applyTriangleCenter } from "./exam-ops.mjs";
 import { appearanceFields, elementRole, stampAppearance } from "./appearance.mjs";
 import { DEFAULT_ARC_SIZE } from "./angle-arc.mjs";
+import { normalizeStatChart } from "./stat-charts.mjs";
+import { perpendicularFoot, tangentEndpoints } from "./constructions.mjs";
+import { findDseTemplate } from "./dse-templates.mjs";
 
 const LINE_STYLES = new Set(["solid", "dashed", "dotted", "dashdot"]);
 
@@ -96,7 +105,31 @@ function resolvePointId(doc, id) {
       return target;
     }
   }
-  return inferVertexAlias(doc, id);
+  return inferVertexAlias(doc, id) || inferPieAlias(doc, id);
+}
+
+/**
+ * Pie aliases survive a dropped alias map when the pie used its own ids:
+ * `{prefix}O` → hidden `{prefix}C`, `{prefix}{i}` → hidden `{prefix}r{i}`.
+ * A real point and a letter label still win. Empty prefix does not match.
+ */
+function inferPieAlias(doc, id) {
+  if (typeof id !== "string" || !Array.isArray(doc.points)) return null;
+  const hidden = (pid) => {
+    const p = doc.points.find((q) => q && q.id === pid);
+    return p && p.hidden === true ? p.id : null;
+  };
+  const center = /^(.*)O$/.exec(id);
+  if (center && center[1]) {
+    const hit = hidden(`${center[1]}C`);
+    if (hit) return hit;
+  }
+  const rim = /^(.*?)(\d+)$/.exec(id);
+  if (rim && rim[1]) {
+    const hit = hidden(`${rim[1]}r${rim[2]}`);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 function inferVertexAlias(doc, key) {
@@ -176,6 +209,28 @@ function circleGeom(doc, circleId, ctx) {
   return { cir, c, r };
 }
 
+/**
+ * `showDot: false` or `marker: "none"` stores marker "none" (no dot, not hidden).
+ * `marker: false` or `""` clears a special marker. Omitted marker uses `fallback`.
+ */
+function resolvePointMarker(op, fallback) {
+  if (op && (op.showDot === false || op.marker === "none")) return "none";
+  if (op && (op.marker === false || op.marker === "")) return undefined;
+  if (!op || op.marker == null) return fallback;
+  return op.marker;
+}
+
+/**
+ * Tangent ends aId/bId. Omitted showDot/marker stores "none" (no black dot).
+ * showDot:true keeps the default dot and is stored so export still draws it
+ * when hideExportPoints is on. marker "x" / "foot" wins.
+ */
+function tangentEndpointMarker(op) {
+  if (op && (op.marker === "x" || op.marker === "foot")) return op.marker;
+  if (op && op.showDot === true && op.marker !== "none") return undefined;
+  return resolvePointMarker(op, "none");
+}
+
 function pushPoint(doc, nextId, x, y, idHint, marker, hidden, appearance) {
   const id = idHint
     ? resolveId({ id: idHint }, nextId, "p")
@@ -187,6 +242,40 @@ function pushPoint(doc, nextId, x, y, idHint, marker, hidden, appearance) {
   if (appearance) stampAppearance(p, appearance);
   doc.points.push(p);
   return p;
+}
+
+/**
+ * Point on an existing circle. Canvas y is down: 0° is east, positive
+ * degrees are page-clockwise (sin in world y). Missing circle warns and skips.
+ * @returns {{x:number,y:number}|null}
+ */
+function pointOnNamedCircle(doc, circleId, op, ctx) {
+  const cir = (doc.circles || []).find((c) => c.id === circleId);
+  if (!cir) {
+    console.warn(`${ctx}: circle not found; skipped`, { circleId: String(circleId) });
+    return null;
+  }
+  const c = pointById(doc, cir.centerId);
+  const thr = pointById(doc, cir.throughId);
+  if (!c || !thr) {
+    console.warn(`${ctx}: circle points missing; skipped`, { circleId: String(circleId) });
+    return null;
+  }
+  const r = Math.hypot(thr.x - c.x, thr.y - c.y);
+  if (!(r > 1e-9)) {
+    console.warn(`${ctx}: circle radius too small; skipped`, { circleId: String(circleId) });
+    return null;
+  }
+  let theta = 0;
+  if (op.angle != null && op.angle !== "") {
+    theta = Number(op.angle);
+    if (!Number.isFinite(theta)) throw new Error(`${ctx}: angle must be finite`);
+  } else if (op.deg != null && op.deg !== "") {
+    const deg = Number(op.deg);
+    if (!Number.isFinite(deg)) throw new Error(`${ctx}: deg must be finite`);
+    theta = (deg * Math.PI) / 180;
+  }
+  return pointOnCircle(c, r, theta);
 }
 
 function pushSegment(doc, nextId, a, b, style, idHint, appearance) {
@@ -347,6 +436,51 @@ function resolveOfGeom(doc, of, ctx) {
   throw new Error(`${ctx}: of id not a segment or circle: ${id}`);
 }
 
+function storeIntersectionOf(doc, of) {
+  if (of && typeof of === "object") {
+    return {
+      kind: "line",
+      a: requirePoint(doc, of.a, "addIntersection"),
+      b: requirePoint(doc, of.b, "addIntersection"),
+    };
+  }
+  return { kind: "ref", id: String(of) };
+}
+
+function pushHiddenPoint(doc, nextId, x, y) {
+  return pushPoint(doc, nextId, x, y, undefined, undefined, true);
+}
+
+/** Horizontal ellipse. ry is the foreshortened vertical radius. backDashed defaults true. */
+function pushHorizontalEllipse(doc, nextId, center, rxPoint, ry, backDashed) {
+  const ryPoint = pushHiddenPoint(doc, nextId, center.x, center.y + ry);
+  doc.ellipses.push({
+    id: nextId("ell"),
+    centerId: center.id,
+    rxId: rxPoint.id,
+    ryId: ryPoint.id,
+    style: "solid",
+    backDashed: backDashed !== false,
+  });
+}
+
+function labelShapeLetter(doc, nextId, point, text, op) {
+  if (!op || op.labels === false || op.label === false) return;
+  HANDLERS.addLabel(
+    doc,
+    { pointId: point.id, text, ox: 8, oy: -14, ...appearanceFields(op) },
+    nextId
+  );
+}
+
+/** Hemisphere and sphere accept role / solutionStep. Other addShape kinds do not. */
+function stampShapeLook(row, op) {
+  if (!row) return row;
+  const look = appearanceFields(op);
+  if (!look.role && !look.color && look.solutionStep == null) return row;
+  return stampAppearance(row, op);
+}
+
 function tOnSegment(t, extendLines) {
   if (extendLines) return true;
   return t >= -1e-9 && t <= 1 + 1e-9;
@@ -464,7 +598,7 @@ const DEFAULT_LAYERS = {
   coordsShow: true,
   coordsLock: false,
   helpersShow: true,
-  helpersLock: true,
+  helpersLock: false,
   solutionShow: true,
 };
 
@@ -473,6 +607,13 @@ function normalizeLayers(raw) {
   if (!raw || typeof raw !== "object") return base;
   for (const k of Object.keys(DEFAULT_LAYERS)) {
     if (raw[k] != null) base[k] = !!raw[k];
+  }
+  if (Object.prototype.hasOwnProperty.call(raw, "solutionMaxStep")) {
+    const v = raw.solutionMaxStep;
+    if (v != null && v !== "") {
+      const n = Number(v);
+      if (Number.isInteger(n) && n > 0) base.solutionMaxStep = n;
+    }
   }
   return base;
 }
@@ -502,7 +643,6 @@ function curveExtras(c) {
   if (c.color != null && String(c.color).trim() !== "") {
     extra.color = String(c.color).trim();
   }
-  if (c.role === "solution") extra.role = "solution";
   if (c.domain != null) {
     if (!Array.isArray(c.domain) || c.domain.length < 2) {
       throw new Error("curve domain must be [uMin, uMax]");
@@ -557,7 +697,8 @@ function placePlotPoint(doc, op, nextId, ctx) {
   const id = resolveId(op, nextId, "p");
   if (doc.points.some((p) => p.id === id)) throw new Error(`${ctx}: duplicate id ${id}`);
   const p = { id, x: w.x, y: w.y };
-  if (op.marker) p.marker = op.marker;
+  const marker = resolvePointMarker(op, undefined);
+  if (marker) p.marker = marker;
   if (op.hidden === true) p.hidden = true;
   stampAppearance(p, op);
   doc.points.push(p);
@@ -592,10 +733,12 @@ function addAxisProjection(doc, nextId, plot, point, axis, math, style, tickLabe
     id: nextId("lab"),
     pointId: foot.id,
     text: String(tickLabel),
-    ox: axis === "y" ? -18 : 0,
+    ox: axis === "y" ? -8 : 0,
     oy: axis === "x" ? 16 : 0,
     size: doc.labelFontSize || 16,
   };
+  // Right edge on the y axis sits at ox-8, clear of the tick and the intercept.
+  if (axis === "y") lab.anchor = "end";
   if (appearance) stampAppearance(lab, appearance);
   doc.labels.push(lab);
 }
@@ -634,14 +777,19 @@ function defaultCurveLabel(lab) {
   else if (lab.kind === "custom" || customText.trim() !== "") kind = "custom";
   const show =
     lab.show != null ? !!lab.show : kind === "custom" && customText.trim() !== "";
-  return {
+  const tGiven = curveLabelTExplicit(lab && lab.t);
+  const out = {
     show,
     kind,
     formulaMode: lab.formulaMode === "numeric" ? "numeric" : "algebraic",
     customText,
-    t: Number.isFinite(Number(lab.t)) ? Math.min(1, Math.max(0, Number(lab.t))) : d.t,
     n: Number.isFinite(Number(lab.n)) ? Math.min(6, Math.max(-6, Number(lab.n))) : d.n,
   };
+  // Shown labels with no t are placed away from the axes. Hidden labels keep
+  // the historical stored default so an omitted label object stays the same.
+  if (tGiven) out.t = Math.min(1, Math.max(0, Number(lab.t)));
+  else if (!show) out.t = d.t;
+  return out;
 }
 
 function materializeCurve(raw) {
@@ -1242,6 +1390,7 @@ function examApi() {
     pushSegment,
     handlers: HANDLERS,
     inlinePointLabel: maybeInlineLabel,
+    resolvePointMarker,
   };
 }
 
@@ -1254,6 +1403,26 @@ function finiteOffset(v) {
   if (v == null || v === "") return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
+}
+
+/** labelOx wins over the ox alias. 0 is explicit. */
+function namedOffset(op, primary, alias) {
+  const named = finiteOffset(op[primary]);
+  if (named != null) return named;
+  return finiteOffset(op[alias]);
+}
+
+/**
+ * From the foot, continue past it along point → foot.
+ * That ray is perpendicular to the base and leaves the altitude
+ * (and the right-angle mark) on the other side. Distance is Euclidean.
+ */
+function footLabelOutward(from, foot, dist) {
+  const dx = foot.x - from.x;
+  const dy = foot.y - from.y;
+  const len = Math.hypot(dx, dy);
+  if (!(len > 1e-9)) return { ox: 0, oy: dist };
+  return { ox: (dx / len) * dist, oy: (dy / len) * dist };
 }
 
 function normAngle(a) {
@@ -1439,12 +1608,16 @@ function refreshAutoLabels(doc, onlyPointIds) {
  * `id2` intersections label only the point passed in.
  */
 function maybeInlineLabel(doc, op, nextId, point, opts = {}) {
-  if (!point || point.hidden === true) return;
+  if (!point) return;
   let text = null;
   if (op.label === true) text = point.id;
   else if (typeof op.label === "string" && op.label !== "") text = op.label;
   else if (opts.stringify && op.label != null && String(op.label) !== "") text = String(op.label);
   else return;
+  // Hidden dots stay unlabeled unless the caller passed a non-empty string.
+  // label:true, false, and omitted keep the old "no label" behavior.
+  // mathPoints and feasible-region corners never reach here.
+  if (point.hidden === true && !(typeof op.label === "string" && op.label !== "")) return;
   const lab = { pointId: point.id, text };
   const prefixOx = finiteOffset(op.labelOx);
   const prefixOy = finiteOffset(op.labelOy);
@@ -1459,12 +1632,74 @@ function maybeInlineLabel(doc, op, nextId, point, opts = {}) {
   HANDLERS.addLabel(doc, lab, nextId);
 }
 
+/** undefined/null → fallback. false, blank, and whitespace → "" (hidden). */
+function storedCoordAxisLabel(value, fallback) {
+  if (value == null) return fallback;
+  if (value === false) return "";
+  return String(value).trim();
+}
+
 function resolveId(op, nextId, prefix) {
   if (op.id != null && op.id !== "") {
     if (typeof op.id !== "string") throw new Error("id must be a string");
     return nextId.claim(op.id);
   }
   return nextId(prefix);
+}
+
+const DSE_WORLD_XY_OPS = new Set([
+  "addPoint",
+  "addText",
+  "addCaption",
+  "addPieChart",
+  "addPie",
+  "addStemLeaf",
+  "addStemAndLeaf",
+  "addBarChart",
+  "addBar",
+  "addDotPattern",
+  "addShape",
+  "addCumulativeFrequency",
+  "addHistogram",
+  "addOgive",
+]);
+
+/** Shift world coordinates of one DSE template op. Label offsets stay put. */
+export function translateDseOp(op, dx, dy) {
+  const o = structuredClone(op);
+  const name = o.op;
+  if (DSE_WORLD_XY_OPS.has(name)) {
+    if (Number.isFinite(Number(o.x))) o.x = Number(o.x) + dx;
+    if (Number.isFinite(Number(o.y))) o.y = Number(o.y) + dy;
+  }
+  if (name === "addCoordPlot") {
+    if (Number.isFinite(Number(o.ox))) o.ox = Number(o.ox) + dx;
+    if (Number.isFinite(Number(o.oy))) o.oy = Number(o.oy) + dy;
+  }
+  if (name === "addBoxWhisker" || name === "addBoxPlot") {
+    for (const key of ["y", "axisY"]) {
+      if (Number.isFinite(Number(o[key]))) o[key] = Number(o[key]) + dy;
+    }
+    for (const key of ["min", "q1", "median", "q3", "max", "axisMin", "axisMax"]) {
+      if (Number.isFinite(Number(o[key]))) o[key] = Number(o[key]) + dx;
+    }
+    if (Array.isArray(o.ticks)) {
+      o.ticks = o.ticks.map((tick) => {
+        if (typeof tick === "number" && Number.isFinite(tick)) return tick + dx;
+        if (tick && typeof tick === "object" && Number.isFinite(Number(tick.pos))) {
+          return { ...tick, pos: Number(tick.pos) + dx };
+        }
+        return tick;
+      });
+    }
+    // Horizontal grids are vertical lines, so the top is a y.
+    // Vertical grids (orientation "v") are horizontal lines, so the top is an x.
+    // "vertical" is the same orientation the box normalizer stores as "v".
+    const gridDelta = o.orientation === "v" || o.orientation === "vertical" ? dx : dy;
+    if (typeof o.tickGridTop === "number") o.tickGridTop += gridDelta;
+    if (typeof o.tickGridBottom === "number") o.tickGridBottom += gridDelta;
+  }
+  return o;
 }
 
 /** @type {Record<string, function>} */
@@ -1475,13 +1710,29 @@ const HANDLERS = {
     }
     const id = resolveId(op, nextId, "p");
     if (doc.points.some((p) => p.id === id)) throw new Error(`addPoint: duplicate id ${id}`);
-    const x = Number(op.x);
-    const y = Number(op.y);
-    if (!Number.isFinite(x) || !Number.isFinite(y)) {
-      throw new Error("addPoint: x,y must be finite numbers");
+    const circleRef =
+      op.circleId != null && op.circleId !== ""
+        ? op.circleId
+        : op.onCircle != null && op.onCircle !== ""
+          ? op.onCircle
+          : null;
+    let x;
+    let y;
+    if (circleRef != null) {
+      const placed = pointOnNamedCircle(doc, circleRef, op, "addPoint");
+      if (!placed) return doc;
+      x = placed.x;
+      y = placed.y;
+    } else {
+      x = Number(op.x);
+      y = Number(op.y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        throw new Error("addPoint: x,y must be finite numbers");
+      }
     }
     const p = { id, x, y };
-    if (op.marker) p.marker = op.marker;
+    const marker = resolvePointMarker(op, undefined);
+    if (marker) p.marker = marker;
     if (op.hidden === true) p.hidden = true;
     stampAppearance(p, op);
     doc.points.push(p);
@@ -1550,7 +1801,8 @@ const HANDLERS = {
 
   /**
    * Free-floating caption (not bound to a point).
-   * Required: x, y, text. Optional: id, size, align (center|left|right), bold.
+   * Required: x, y, text. Optional: id, size, align (center|left|right), bold,
+   * rotate (degrees, clockwise positive). Omit or 0 keeps horizontal text.
    */
   addText(doc, op, nextId) {
     const id = resolveId(op, nextId, "txt");
@@ -1567,6 +1819,10 @@ const HANDLERS = {
     const bold = !!op.bold;
     if (!Array.isArray(doc.texts)) doc.texts = [];
     const row = { id, x, y, text, size, align, bold };
+    if (op.rotate != null && op.rotate !== "") {
+      const deg = Number(op.rotate);
+      if (Number.isFinite(deg) && deg !== 0) row.rotate = deg;
+    }
     stampAppearance(row, op);
     doc.texts.push(row);
     return doc;
@@ -1582,8 +1838,12 @@ const HANDLERS = {
       vertex,
       arm1,
       arm2,
-      size: op.size != null ? Number(op.size) : doc.rightAngleSize || 10,
     };
+    if (op.size != null && op.size !== "" && Number.isFinite(Number(op.size))) {
+      row.size = Number(op.size);
+    } else if (doc.rightAngleSize != null && Number(doc.rightAngleSize) !== 10) {
+      row.size = Number(doc.rightAngleSize);
+    }
     // Omitted mode stays the paper-sized 2D mark (today's geometry).
     if (rightAngleMode(op) === "3d") row.mode = "3d";
     stampAppearance(row, op);
@@ -1675,6 +1935,42 @@ const HANDLERS = {
     return doc;
   },
 
+  /**
+   * Cumulative-frequency curve. Alias addOgive.
+   * (x, y) is the lower-left of the plot, same as addBarChart.
+   */
+  addCumulativeFrequency(doc, op, nextId) {
+    return pushStatChart(doc, op, nextId, "ogive");
+  },
+
+  /** Touching bars. boundaries length is values+1, or centers/boundaries length matches values. */
+  addHistogram(doc, op, nextId) {
+    return pushStatChart(doc, op, nextId, "histogram");
+  },
+
+  /**
+   * Dot patterns: coordinate lists, row counts, or triangular/square/hexagonal counts.
+   * Optional arrowGap (default 20, floor 18) is the ink-to-arrow pad on each side.
+   * Optional arrowWidth (default 27). trailingArrow defaults true: one arrow between
+   * the last stage and the ellipsis, never past the ellipsis. false keeps v13.5.54.
+   * verticalAlign "bottom" seats arrows at baseY - 0.25 * dotGap unless arrowAlign
+   * is "middle". arrowYOffset is added to that y. Omitted verticalAlign stays on midY.
+   * verticalAlign "middle" (or "center" with centerRows:true) drops each group's
+   * top row by (maxRows - groupRows) / 2 so centers, arrows, and the ellipsis share midY.
+   * "top", "bottom", and equal-row "center" keep v13.5.62 coordinates.
+   */
+  addDotPattern(doc, op, nextId) {
+    return pushStatChart(doc, op, nextId, "dots");
+  },
+
+  /**
+   * Stem-and-leaf table. Stored on barCharts as kind "stemLeaf".
+   * Alias addStemAndLeaf.
+   */
+  addStemLeaf(doc, op, nextId) {
+    return pushStatChart(doc, op, nextId, "stemLeaf");
+  },
+
   addEqualMark(doc, op, nextId) {
     const id = resolveId(op, nextId, "em");
     requireSegment(doc, op.segmentId, "addEqualMark");
@@ -1746,6 +2042,9 @@ const HANDLERS = {
    * Foot of perpendicular: project pointId onto the line through a segment
    * (segmentId) or through endpoints a/b. Creates foot point (marker "foot")
    * and optional altitude segment (drawSegment default true).
+   * label / labelText creates one addLabel. labelOx / labelOy (aliases ox / oy)
+   * are passed through; one numeric axis freezes the other the way addLabel does.
+   * With neither offset, the label sits distance 16 past the foot, away from the altitude.
    */
   addFoot(doc, op, nextId) {
     const fromId = requirePoint(doc, op.pointId, "addFoot");
@@ -1766,26 +2065,32 @@ const HANDLERS = {
       b = pointById(doc, bId);
     }
     if (!a || !b) throw new Error("addFoot: line endpoints missing");
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const len2 = dx * dx + dy * dy;
-    if (!(len2 > 1e-18)) throw new Error("addFoot: line is degenerate");
-    const t = ((from.x - a.x) * dx + (from.y - a.y) * dy) / len2;
-    const fx = a.x + t * dx;
-    const fy = a.y + t * dy;
+    const proj = perpendicularFoot(from, a, b);
+    if (!proj) throw new Error("addFoot: line is degenerate");
+    const fx = proj.x;
+    const fy = proj.y;
     if (Math.hypot(from.x - fx, from.y - fy) < 1e-9) {
       throw new Error("addFoot: point already lies on the line");
     }
     const footHint = op.footId != null ? op.footId : op.id;
-    const marker = op.marker === false || op.marker === "" ? undefined : op.marker || "foot";
+    const marker = resolvePointMarker(op, "foot");
     const foot = pushPoint(doc, nextId, fx, fy, footHint || undefined, marker, undefined, op);
+    foot.construction = { kind: "foot", from: fromId, a: a.id, b: b.id };
     if (op.label || op.labelText) {
       const text = op.labelText != null ? String(op.labelText) : String(op.label === true ? "H" : op.label);
-      HANDLERS.addLabel(
-        doc,
-        { pointId: foot.id, text, ox: -10, oy: -12, ...appearanceFields(op) },
-        nextId
-      );
+      const labelOp = { pointId: foot.id, text, ...appearanceFields(op) };
+      const ox = namedOffset(op, "labelOx", "ox");
+      const oy = namedOffset(op, "labelOy", "oy");
+      if (ox != null || oy != null) {
+        // One number freezes the missing axis inside addLabel (ox → 0, oy → -14).
+        if (ox != null) labelOp.ox = ox;
+        if (oy != null) labelOp.oy = oy;
+      } else {
+        const off = footLabelOutward(from, foot, 16);
+        labelOp.ox = off.ox;
+        labelOp.oy = off.oy;
+      }
+      HANDLERS.addLabel(doc, labelOp, nextId);
     }
     const drawSeg = op.drawSegment !== false && op.segment !== false;
     if (drawSeg) {
@@ -1809,8 +2114,7 @@ const HANDLERS = {
     const { aId, bId, a, b } = resolveEndpoints(doc, op, "addMidpoint");
     const mx = (a.x + b.x) / 2;
     const my = (a.y + b.y) / 2;
-    const marker =
-      op.marker === false || op.marker === "" ? undefined : op.marker || undefined;
+    const marker = resolvePointMarker(op, undefined);
     const mid = pushPoint(
       doc,
       nextId,
@@ -1821,6 +2125,7 @@ const HANDLERS = {
       op.hidden === true,
       op
     );
+    mid.construction = { kind: "midpoint", a: aId, b: bId };
     maybeInlineLabel(doc, op, nextId, mid);
     if (op.markEqual) {
       const group = op.equalGroup != null ? op.equalGroup : 0;
@@ -1862,8 +2167,7 @@ const HANDLERS = {
     }
     const x = a.x + t * (b.x - a.x);
     const y = a.y + t * (b.y - a.y);
-    const marker =
-      op.marker === false || op.marker === "" ? undefined : op.marker || undefined;
+    const marker = resolvePointMarker(op, undefined);
     const p = pushPoint(
       doc,
       nextId,
@@ -1874,6 +2178,7 @@ const HANDLERS = {
       op.hidden === true,
       op
     );
+    p.construction = { kind: "ratio", a: a.id, b: b.id, t };
     maybeInlineLabel(doc, op, nextId, p);
     return doc;
   },
@@ -1902,14 +2207,24 @@ const HANDLERS = {
       });
       return doc;
     }
-    const marker =
-      op.marker === false || op.marker === "" ? undefined : op.marker || undefined;
+    const marker = resolvePointMarker(op, undefined);
     const hidden = op.hidden === true;
     const sorted = sortHitsStable(hits);
     const wantBoth = op.id2 != null && op.id2 !== "" && sorted.length >= 2;
+    const stored = {
+      kind: "intersection",
+      of1: storeIntersectionOf(doc, op.of1),
+      of2: storeIntersectionOf(doc, op.of2),
+      extendLines,
+    };
+    if (op.avoidPointId) stored.avoidPointId = requirePoint(doc, op.avoidPointId, "addIntersection");
+    if (op.nearPointId) stored.nearPointId = requirePoint(doc, op.nearPointId, "addIntersection");
+    if (op.pick != null && op.pick !== "") stored.pick = String(op.pick);
     if (wantBoth) {
       const first = pushPoint(doc, nextId, sorted[0].x, sorted[0].y, op.id, marker, hidden, op);
-      pushPoint(doc, nextId, sorted[1].x, sorted[1].y, op.id2, marker, hidden, op);
+      const second = pushPoint(doc, nextId, sorted[1].x, sorted[1].y, op.id2, marker, hidden, op);
+      first.construction = { ...stored, slot: 0 };
+      second.construction = { ...stored, slot: 1 };
       maybeInlineLabel(doc, op, nextId, first);
       return doc;
     }
@@ -1929,6 +2244,7 @@ const HANDLERS = {
       hidden,
       op
     );
+    hit.construction = { ...stored };
     maybeInlineLabel(doc, op, nextId, hit);
     return doc;
   },
@@ -2285,6 +2601,66 @@ const HANDLERS = {
       return doc;
     }
 
+    // Circle radius is w (through-point at x+w). Sphere and hemisphere use that
+    // same radius, with the centre at (x, y). Ellipse ry/rx matches the cylinder rim (1/4).
+    if (kind === "sphere" || kind === "hemisphere") {
+      const R = w;
+      const cx = x0;
+      const cy = y0;
+      const openingDown =
+        kind === "hemisphere" &&
+        (String(op.opening || "").toLowerCase() === "down" ||
+          String(op.opening || "").toLowerCase() === "dome");
+      const showCenter = kind === "sphere" || op.includeBaseCenter === true;
+      const center = showCenter
+        ? pushPoint(doc, nextId, cx, cy, prefix ? `${prefix}O` : "O", undefined, undefined, op)
+        : pushPoint(doc, nextId, cx, cy, undefined, undefined, true);
+      if (showCenter) labelShapeLetter(doc, nextId, center, "O", op);
+      const right = pushHiddenPoint(doc, nextId, cx + R, cy);
+      const left = pushHiddenPoint(doc, nextId, cx - R, cy);
+      const rimRy = R * 0.25;
+      const ellBefore = doc.ellipses.length;
+      if (kind === "sphere") {
+        const cir = {
+          id: resolveId(op, nextId, "cir"),
+          centerId: center.id,
+          throughId: right.id,
+          style,
+        };
+        stampShapeLook(cir, op);
+        doc.circles.push(cir);
+        pushHorizontalEllipse(doc, nextId, center, right, rimRy, op.backDashed !== false);
+        for (let i = ellBefore; i < doc.ellipses.length; i++) stampShapeLook(doc.ellipses[i], op);
+        return doc;
+      }
+      const start = openingDown ? left : right;
+      const end = openingDown ? right : left;
+      const sec = {
+        id: resolveId(op, nextId, "sec"),
+        centerId: center.id,
+        startId: start.id,
+        endId: end.id,
+        style,
+        mode: "arc",
+      };
+      stampShapeLook(sec, op);
+      doc.sectors.push(sec);
+      pushHorizontalEllipse(doc, nextId, center, right, rimRy, true);
+      const level = Number(op.waterLevel);
+      if (Number.isFinite(level) && level > 0 && level < 1) {
+        const dist = openingDown ? level * R : (1 - level) * R;
+        const sectionY = openingDown ? cy - level * R : cy + (1 - level) * R;
+        const rho = Math.sqrt(Math.max(0, R * R - dist * dist));
+        if (rho > 0.5) {
+          const wc = pushHiddenPoint(doc, nextId, cx, sectionY);
+          const wrx = pushHiddenPoint(doc, nextId, cx + rho, sectionY);
+          pushHorizontalEllipse(doc, nextId, wc, wrx, rho * 0.25, true);
+        }
+      }
+      for (let i = ellBefore; i < doc.ellipses.length; i++) stampShapeLook(doc.ellipses[i], op);
+      return doc;
+    }
+
     const pts = [];
     if (kind === "square" || kind === "rect") {
       const hh = kind === "square" ? w : h;
@@ -2324,7 +2700,7 @@ const HANDLERS = {
       }
     } else {
       throw new Error(
-        `addShape: unknown kind "${kind}" (plane kinds or solid: cube|cuboid|rectPrism|frustum|tetra|pyramid|triPrism|cylinder|cone)`
+        `addShape: unknown kind "${kind}" (plane kinds, hemisphere, sphere, or solid: cube|cuboid|rectPrism|frustum|tetra|pyramid|triPrism|cylinder|cone)`
       );
     }
     const ids = [];
@@ -2367,28 +2743,25 @@ const HANDLERS = {
     }
     const half = Math.abs(Number(op.halfLen != null ? op.halfLen : op.length != null ? Number(op.length) / 2 : 40));
     if (!(half > 1e-6)) throw new Error("addTangent: halfLen/length must be > 0");
-    const tx = -Math.sin(ang);
-    const ty = Math.cos(ang);
-    let ax = touch.x - half * tx;
-    let ay = touch.y - half * ty;
-    let bx = touch.x + half * tx;
-    let by = touch.y + half * ty;
     const order = String(op.order || "leftToRight").trim().toLowerCase();
-    if (order !== "ccw") {
-      // leftToRight (default): smaller x → aId; nearly vertical → smaller y → aId
-      const swap =
-        Math.abs(ax - bx) > 1e-3 ? ax > bx : ay > by;
-      if (swap) {
-        const tx0 = ax;
-        const ty0 = ay;
-        ax = bx;
-        ay = by;
-        bx = tx0;
-        by = ty0;
-      }
+    const placed = tangentEndpoints(geom.c, touch, half, order);
+    const endMarker = tangentEndpointMarker(op);
+    const endHidden = op.hidden === true ? true : undefined;
+    const a = pushPoint(doc, nextId, placed.a.x, placed.a.y, op.aId, endMarker, endHidden, op);
+    const b = pushPoint(doc, nextId, placed.b.x, placed.b.y, op.bId, endMarker, endHidden, op);
+    if (op.showDot === true && endMarker == null) {
+      a.showDot = true;
+      b.showDot = true;
     }
-    const a = pushPoint(doc, nextId, ax, ay, op.aId, undefined, undefined, op);
-    const b = pushPoint(doc, nextId, bx, by, op.bId, undefined, undefined, op);
+    const tangentRec = {
+      kind: "tangent",
+      circleId: geom.cir.id,
+      touchId,
+      halfLen: half,
+      order,
+    };
+    a.construction = { ...tangentRec, end: "a" };
+    b.construction = { ...tangentRec, end: "b" };
     pushSegment(doc, nextId, a.id, b.id, op.style, op.id, op);
     return doc;
   },
@@ -2556,8 +2929,8 @@ const HANDLERS = {
       xmax: op.xmax != null ? Number(op.xmax) : 6,
       ymin: op.ymin != null ? Number(op.ymin) : -2,
       ymax: op.ymax != null ? Number(op.ymax) : 6,
-      axisLabelX: op.axisLabelX != null ? String(op.axisLabelX) : "x",
-      axisLabelY: op.axisLabelY != null ? String(op.axisLabelY) : "y",
+      axisLabelX: storedCoordAxisLabel(op.axisLabelX, "x"),
+      axisLabelY: storedCoordAxisLabel(op.axisLabelY, "y"),
       showOrigin: op.showOrigin !== false,
       showTicks: op.showTicks !== false,
       showTickLabels: op.showTickLabels !== false,
@@ -2577,6 +2950,9 @@ const HANDLERS = {
     if (yStep != null) plot.yStep = yStep;
     if (xUnitPx != null) plot.xUnitPx = xUnitPx;
     if (yUnitPx != null) plot.yUnitPx = yUnitPx;
+    if (op.axisLabelXPos != null && String(op.axisLabelXPos).trim().toLowerCase() === "right") {
+      plot.axisLabelXPos = "right";
+    }
     if (Array.isArray(op.curves)) {
       for (const c of op.curves) {
         const ctype = c.type === "log10" ? "log" : c.type || "line";
@@ -2709,6 +3085,7 @@ const HANDLERS = {
       "nextLetter",
       "labelFontSize",
       "rightAngleSize",
+      "autoScaleText",
       "gridSnap",
       "gridMode",
       "hideExportPoints",
@@ -2737,6 +3114,7 @@ const HANDLERS = {
     for (const k of Object.keys(DEFAULT_LAYERS)) {
       if (op[k] !== undefined) patch[k] = op[k];
     }
+    if (op.solutionMaxStep !== undefined) patch.solutionMaxStep = op.solutionMaxStep;
     doc.layers = normalizeLayers({ ...(doc.layers || {}), ...patch });
     return doc;
   },
@@ -2801,6 +3179,24 @@ const HANDLERS = {
         `insertTemplate: id required (one of ${BUILTIN_TEMPLATE_IDS.join(", ")})`
       );
     }
+    const dse = findDseTemplate(tid);
+    if (dse) {
+      const dx = op.dx == null || op.dx === "" ? 0 : Number(op.dx) || 0;
+      const dy = op.dy == null || op.dy === "" ? 0 : Number(op.dy) || 0;
+      const explicitPrefix =
+        op.idPrefix == null || op.idPrefix === "" ? "" : String(op.idPrefix);
+      const existing =
+        nextId && typeof nextId.takenIds === "function" ? nextId.takenIds() : collectIds(doc);
+      const scoped = remapTemplateOpsIds(dse.ops, existing, explicitPrefix);
+      for (const sub0 of scoped) {
+        const sub = translateDseOp(sub0, dx, dy);
+        const name = sub.op || sub.type || sub.action;
+        const fn = HANDLERS[name];
+        if (!fn) throw new Error(`insertTemplate ${dse.id}: unknown op ${name}`);
+        fn(doc, sub, nextId);
+      }
+      return doc;
+    }
     applyBuiltinTemplate(doc, tid, {
       dx: op.dx,
       dy: op.dy,
@@ -2861,6 +3257,19 @@ HANDLERS.addCompass = HANDLERS.addBearing;
 HANDLERS.addPie = HANDLERS.addPieChart;
 HANDLERS.addPlotIntersection = (doc, op, nextId) =>
   applyCurveIntersection(doc, op, nextId, "addPlotIntersection");
+HANDLERS.addOgive = HANDLERS.addCumulativeFrequency;
+HANDLERS.addStemAndLeaf = HANDLERS.addStemLeaf;
+
+function pushStatChart(doc, op, nextId, kind) {
+  const id = resolveId(op, nextId, "bc");
+  const chart = normalizeStatChart({ ...op, id, kind });
+  stampAppearance(chart, op);
+  if (doc.barCharts.some((x) => x.id === id)) {
+    throw new Error(`${kind}: duplicate id ${id}`);
+  }
+  doc.barCharts.push(chart);
+  return doc;
+}
 
 export const OP_NAMES = Object.keys(HANDLERS).sort();
 

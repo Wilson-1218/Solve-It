@@ -16,7 +16,27 @@
       "stem": "Using the method of completing the square, express, in terms of $k$, the coordinates of $Q$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(6k+7,\\ 5k+4)$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "f(x)=x^{2}-12kx-14x+36k^{2}+89k+53"
+          },
+          {
+            "latex": "=x^{2}-2(6k+7)x+(6k+7)^{2}-(6k+7)^{2}+36k^{2}+89k+53",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=(x-6k-7)^{2}+5k+4"
+          },
+          {
+            "latex": "\\text{Thus, the coordinates of }Q\\text{ are }(6k+7,\\ 5k+4).",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q19b",
@@ -24,15 +44,146 @@
       "stem": "Write down, in terms of $k$, the coordinates of $R$.",
       "marks": 1,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$(7-6k,\\ 5k+4)$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "(7-6k,\\ 5k+4)",
+            "markCode": "1M"
+          }
+        ]
+      }
     },
     {
       "id": "q19c",
       "label": "(c)",
-      "stem": "The coordinates of the point $S$ are $(7, 4-3k)$. Denote the inscribed circle of $\\triangle QRS$ by $C$.\n\n(i) Express, in terms of $k$, the equation of the straight line which passes through $Q$ and $S$.\n\n(ii) Express, in terms of $k$, the equation of $C$.\n\n(iii) Suppose that $QS$ is the tangent to $C$ at the point $T$. Let $U$ be the centre of $C$. It is given that the coordinates of the point $V$ are $(-29,-14)$. Is it possible that $STUV$ is a rectangle? Explain your answer.",
-      "marks": 9,
+      "stem": "The coordinates of the point $S$ are $(7, 4-3k)$. Denote the inscribed circle of $\\triangle QRS$ by $C$.",
+      "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [
+        {
+          "id": "q19ci",
+          "label": "(i)",
+          "stem": "Express, in terms of $k$, the equation of the straight line which passes through $Q$ and $S$.",
+          "marks": null,
+          "figure": null,
+          "parts": [],
+          "answer": "$4x-3y-9k-16=0$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\text{The slope of }QS=\\dfrac{5k+4-(4-3k)}{6k+7-7}=\\dfrac{4}{3}"
+              },
+              {
+                "latex": "\\dfrac{y-(4-3k)}{x-7}=\\dfrac{4}{3}",
+                "markCode": "1M"
+              },
+              {
+                "latex": "4x-3y-9k-16=0",
+                "markCode": "1A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q19cii",
+          "label": "(ii)",
+          "stem": "Express, in terms of $k$, the equation of $C$.",
+          "marks": null,
+          "figure": null,
+          "parts": [],
+          "answer": "$(x-7)^{2}+(y-2k-4)^{2}=9k^{2}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\text{Let }r\\text{ be the radius of }C.\\text{ Note that }QS=RS."
+              },
+              {
+                "latex": "\\text{The coordinates of the centre of }C\\text{ are }(7,\\ 5k+4-r).",
+                "markCode": "1M"
+              },
+              {
+                "latex": "\\text{The equation of }C\\text{ is }(x-7)^{2}+(y-5k-4+r)^{2}=r^{2}."
+              },
+              {
+                "latex": "\\text{Putting }y=\\dfrac{4x-16}{3}-3k,",
+                "markCode": "1M"
+              },
+              {
+                "latex": "(x-7)^{2}+\\left(\\dfrac{4x-16}{3}-3k-5k-4+r\\right)^{2}=r^{2}"
+              },
+              {
+                "latex": "25x^{2}+(24r-192k-350)x+576k^{2}-144kr+1344k-168r+1225=0"
+              },
+              {
+                "latex": "\\text{Since }QS\\text{ is a tangent to }C,\\ (24r-192k-350)^{2}-4(25)(576k^{2}-144kr+1344k-168r+1225)=0",
+                "markCode": "1M"
+              },
+              {
+                "latex": "r^{2}+9kr-36k^{2}=0"
+              },
+              {
+                "latex": "r=3k\\text{ or }r=-12k\\ (\\text{rejected})"
+              },
+              {
+                "latex": "(x-7)^{2}+(y-5k-4+3k)^{2}=(3k)^{2}"
+              },
+              {
+                "latex": "(x-7)^{2}+(y-2k-4)^{2}=9k^{2}",
+                "markCode": "1A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q19ciii",
+          "label": "(iii)",
+          "stem": "Suppose that $QS$ is the tangent to $C$ at the point $T$. Let $U$ be the centre of $C$. It is given that the coordinates of the point $V$ are $(-29,-14)$. Is it possible that $STUV$ is a rectangle? Explain your answer.",
+          "marks": 9,
+          "figure": null,
+          "parts": [],
+          "answer": "$\\text{yes}$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "\\text{For }ST\\parallel VU,\\text{ the slope of }UV\\text{ is equal to the slope of }QS.",
+                "markCode": "1M"
+              },
+              {
+                "latex": "\\dfrac{-14-(2k+4)}{-29-7}=\\dfrac{4}{3}"
+              },
+              {
+                "latex": "k=15",
+                "markCode": "1A"
+              },
+              {
+                "latex": "\\text{The coordinates of }S\\text{ and }U\\text{ are }(7,-41)\\text{ and }(7,34)\\text{ respectively.}"
+              },
+              {
+                "latex": "\\text{The slope of }SV=\\dfrac{-14+41}{-29-7}=-\\dfrac{3}{4}"
+              },
+              {
+                "latex": "\\text{The product of the slopes of }QS\\text{ and }SV\\text{ is }-1,\\text{ so }ST\\perp SV."
+              },
+              {
+                "latex": "\\text{Since }ST\\perp TU,\\text{ we have }SV\\parallel TU."
+              },
+              {
+                "latex": "\\text{When }k=15,\\ ST\\parallel VU,\\ SV=TU\\text{ and }ST\\perp TU."
+              },
+              {
+                "latex": "\\text{Thus, it is possible that }STUV\\text{ is a rectangle.}",
+                "markCode": "1A f.t."
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "choices": [],
@@ -252,6 +403,7 @@
       }
     }
   },
+  "refined": true,
   "figureRender": {
     "viewBox": "0 0 341.60 274.40",
     "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"342\" height=\"275\" viewBox=\"0 0 341.60 274.40\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"263.20\" y1=\"78.40\" x2=\"61.60\" y2=\"78.40\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" data-mark=\"QR RQ Q R\" />\n<line x1=\"263.20\" y1=\"78.40\" x2=\"162.40\" y2=\"212.80\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" data-mark=\"QS SQ Q S\" />\n<line x1=\"61.60\" y1=\"78.40\" x2=\"162.40\" y2=\"212.80\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" data-mark=\"RS SR R S\" />\n<line x1=\"11.20\" y1=\"229.60\" x2=\"347.20\" y2=\"229.60\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" />\n<line x1=\"44.80\" y1=\"263.20\" x2=\"44.80\" y2=\"-5.60\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" />\n<path d=\"M347.20,229.60 L339.80,234.30 M347.20,229.60 L339.80,224.90\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" fill=\"none\" />\n<path d=\"M44.80,-5.60 L49.50,1.80 M44.80,-5.60 L40.10,1.80\" stroke=\"#111\" stroke-width=\"2.74\" stroke-linecap=\"round\" fill=\"none\" />\n<line x1=\"28.00\" y1=\"223.57\" x2=\"28.00\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"28.00\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">-1</text>\n<line x1=\"61.60\" y1=\"223.57\" x2=\"61.60\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"61.60\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">1</text>\n<line x1=\"78.40\" y1=\"223.57\" x2=\"78.40\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"78.40\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">2</text>\n<line x1=\"95.20\" y1=\"223.57\" x2=\"95.20\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"95.20\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">3</text>\n<line x1=\"112.00\" y1=\"223.57\" x2=\"112.00\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"112.00\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">4</text>\n<line x1=\"128.80\" y1=\"223.57\" x2=\"128.80\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"128.80\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">5</text>\n<line x1=\"145.60\" y1=\"223.57\" x2=\"145.60\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"145.60\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">6</text>\n<line x1=\"162.40\" y1=\"223.57\" x2=\"162.40\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"162.40\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">7</text>\n<line x1=\"179.20\" y1=\"223.57\" x2=\"179.20\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"179.20\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">8</text>\n<line x1=\"196.00\" y1=\"223.57\" x2=\"196.00\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"196.00\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">9</text>\n<line x1=\"212.80\" y1=\"223.57\" x2=\"212.80\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"212.80\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">10</text>\n<line x1=\"229.60\" y1=\"223.57\" x2=\"229.60\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"229.60\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">11</text>\n<line x1=\"246.40\" y1=\"223.57\" x2=\"246.40\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"246.40\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">12</text>\n<line x1=\"263.20\" y1=\"223.57\" x2=\"263.20\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"263.20\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">13</text>\n<line x1=\"280.00\" y1=\"223.57\" x2=\"280.00\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"280.00\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">14</text>\n<line x1=\"296.80\" y1=\"223.57\" x2=\"296.80\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"296.80\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">15</text>\n<line x1=\"313.60\" y1=\"223.57\" x2=\"313.60\" y2=\"235.63\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"313.60\" y=\"236.63\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"middle\" dominant-baseline=\"hanging\">16</text>\n<line x1=\"38.77\" y1=\"246.40\" x2=\"50.83\" y2=\"246.40\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"246.40\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">-1</text>\n<line x1=\"38.77\" y1=\"212.80\" x2=\"50.83\" y2=\"212.80\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"212.80\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">1</text>\n<line x1=\"38.77\" y1=\"196.00\" x2=\"50.83\" y2=\"196.00\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"196.00\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">2</text>\n<line x1=\"38.77\" y1=\"179.20\" x2=\"50.83\" y2=\"179.20\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"179.20\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">3</text>\n<line x1=\"38.77\" y1=\"162.40\" x2=\"50.83\" y2=\"162.40\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"162.40\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">4</text>\n<line x1=\"38.77\" y1=\"145.60\" x2=\"50.83\" y2=\"145.60\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"145.60\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">5</text>\n<line x1=\"38.77\" y1=\"128.80\" x2=\"50.83\" y2=\"128.80\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"128.80\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">6</text>\n<line x1=\"38.77\" y1=\"112.00\" x2=\"50.83\" y2=\"112.00\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"112.00\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">7</text>\n<line x1=\"38.77\" y1=\"95.20\" x2=\"50.83\" y2=\"95.20\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"95.20\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">8</text>\n<line x1=\"38.77\" y1=\"78.40\" x2=\"50.83\" y2=\"78.40\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"78.40\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">9</text>\n<line x1=\"38.77\" y1=\"61.60\" x2=\"50.83\" y2=\"61.60\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"61.60\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">10</text>\n<line x1=\"38.77\" y1=\"44.80\" x2=\"50.83\" y2=\"44.80\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"44.80\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">11</text>\n<line x1=\"38.77\" y1=\"28.00\" x2=\"50.83\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"2.74\" />\n<text x=\"36.77\" y=\"28.00\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"4.73\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"middle\">12</text>\n<text x=\"40.80\" y=\"232.60\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"end\" dominant-baseline=\"hanging\">O</text>\n<text x=\"351.20\" y=\"231.60\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"start\" dominant-baseline=\"hanging\">x</text>\n<text x=\"48.80\" y=\"-7.60\" fill=\"#111\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"16.9\" text-anchor=\"start\" dominant-baseline=\"auto\">y</text>\n<text x=\"282.80\" y=\"68.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"19.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"5.42\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">Q</text>\n<text x=\"42.00\" y=\"68.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"19.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"5.42\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">R</text>\n<text x=\"162.40\" y=\"235.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"19.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"5.42\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">S</text>\n</svg>\n",

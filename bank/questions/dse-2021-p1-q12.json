@@ -16,7 +16,31 @@
       "stem": "Find $c$.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$-67$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{Let }p(x)=(x^{2}+x+1)(2x^{2}-37)+cx+c-1.",
+            "markCode": "1M"
+          },
+          {
+            "latex": "p(5)=0",
+            "markCode": "1M"
+          },
+          {
+            "latex": "(5^{2}+5+1)(2(5^{2})-37)+5c+c-1=0"
+          },
+          {
+            "latex": "6c+402=0"
+          },
+          {
+            "latex": "c=-67",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q12b",
@@ -24,7 +48,26 @@
       "stem": "Prove that $x+3$ is a factor of $p(x)$.",
       "marks": 1,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{proved}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "p(x)=(x^{2}+x+1)(2x^{2}-37)-67x-68"
+          },
+          {
+            "latex": "=2x^{4}+2x^{3}-35x^{2}-104x-105"
+          },
+          {
+            "latex": "p(-3)=2(-3)^{4}+2(-3)^{3}-35(-3)^{2}-104(-3)-105=0"
+          },
+          {
+            "latex": "\\text{Thus, }x+3\\text{ is a factor of }p(x).",
+            "markCode": "1"
+          }
+        ]
+      }
     },
     {
       "id": "q12c",
@@ -32,7 +75,34 @@
       "stem": "Someone claims that all the roots of the equation $p(x)=0$ are real numbers. Is the claim correct? Explain your answer.",
       "marks": 3,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{not correct}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{By (b), }p(x)=2x^{4}+2x^{3}-35x^{2}-104x-105."
+          },
+          {
+            "latex": "p(x)=(x+3)(x-5)(2x^{2}+6x+7)",
+            "markCode": "1M"
+          },
+          {
+            "latex": "p(x)=0\\Rightarrow x=-3,\\ x=5\\text{ or }2x^{2}+6x+7=0"
+          },
+          {
+            "latex": "6^{2}-4(2)(7)=-20<0",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{So, the roots of the equation }2x^{2}+6x+7=0\\text{ are not real numbers.}"
+          },
+          {
+            "latex": "\\text{Thus, the claim is not correct.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -128,5 +198,6 @@
       "remainder-theorem",
       "discriminant"
     ]
-  }
+  },
+  "refined": true
 }

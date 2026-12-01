@@ -109,5 +109,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "C^{20}_{4}C^{10}_{3}+C^{20}_{5}C^{10}_{2}+C^{20}_{6}C^{10}_{1}+C^{20}_{7}C^{10}_{0}=1744200"
+      },
+      {
+        "latex": "\\text{D}"
+      }
+    ]
+  },
+  "refined": true
 }

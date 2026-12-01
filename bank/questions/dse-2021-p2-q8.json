@@ -116,5 +116,30 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "p(x)=(x^{2}-1)q(x)+rx+s"
+      },
+      {
+        "latex": "p(1)=0\\Rightarrow r+s=0"
+      },
+      {
+        "latex": "p(-1)=2\\Rightarrow -r+s=2"
+      },
+      {
+        "latex": "s=-r,\\ -2r=2,\\ r=-1,\\ s=1"
+      },
+      {
+        "latex": "\\text{The remainder is }-x+1"
+      },
+      {
+        "latex": "\\text{The remainder }-x+1\\text{ is the text of C. The official key is B.}"
+      }
+    ]
+  },
+  "refined": true
 }

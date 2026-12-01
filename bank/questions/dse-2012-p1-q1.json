@@ -90,5 +90,20 @@
     "methods": [
       "index-laws"
     ]
-  }
+  },
+  "answer": "$\\dfrac{n^{5}}{m^{12}}$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{m^{-12}n^{8}}{n^{3}}=m^{-12}n^{8-3}",
+        "markCode": "1M"
+      },
+      {
+        "latex": "=\\dfrac{n^{5}}{m^{12}}",
+        "markCode": "1M+1A"
+      }
+    ]
+  },
+  "refined": true
 }

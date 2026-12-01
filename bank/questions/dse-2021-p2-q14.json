@@ -116,5 +116,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "y=(x-m)^{2}+n\\text{ opens upwards, so I is true.}"
+      },
+      {
+        "latex": "\\text{The }y\\text{-intercept }m^{2}+n\\text{ need not be positive, and }(n,m)\\text{ need not lie on the graph.}"
+      },
+      {
+        "latex": "\\text{I only}"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

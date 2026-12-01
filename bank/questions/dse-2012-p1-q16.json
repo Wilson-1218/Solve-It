@@ -16,7 +16,21 @@
       "stem": "Find the probability that the 4 selected members are nominated by 4 different departments.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\dfrac{8}{13}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{C_{4}^{8}(C_{1}^{2})^{4}}{C_{4}^{16}}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=\\dfrac{8}{13}",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q16b",
@@ -24,7 +38,21 @@
       "stem": "Find the probability that the 4 selected members are nominated by at most 3 different departments.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\dfrac{5}{13}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "1-\\dfrac{8}{13}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=\\dfrac{5}{13}",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -113,5 +141,6 @@
       "probability",
       "combinations"
     ]
-  }
+  },
+  "refined": true
 }

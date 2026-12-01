@@ -109,5 +109,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "D",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "(u+v)(u-v)(u-1)=(u^{2}-v^{2})(u-1)=u^{3}-u^{2}-uv^{2}+v^{2}"
+      },
+      {
+        "latex": "\\text{The expansion is the text of C. The official key is D.}"
+      }
+    ]
+  },
+  "refined": true
 }

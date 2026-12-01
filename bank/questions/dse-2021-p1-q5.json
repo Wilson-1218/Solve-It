@@ -82,5 +82,33 @@
     "methods": [
       "linear-equation"
     ]
-  }
+  },
+  "answer": "$48$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\text{Let }x\\text{ be the number of stickers owned by the girl.}"
+      },
+      {
+        "latex": "\\text{Then, the number of stickers owned by the boy is }3x.",
+        "markCode": "1A"
+      },
+      {
+        "latex": "2(3x-20)=x+20",
+        "markCode": "1M+1A"
+      },
+      {
+        "latex": "6x-40=x+20"
+      },
+      {
+        "latex": "x=12"
+      },
+      {
+        "latex": "\\text{Thus, the total number of stickers owned by the boy and the girl is }48.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

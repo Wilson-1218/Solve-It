@@ -16,7 +16,27 @@
       "stem": "Find $A(1)$.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$6$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{Let }d\\text{ be the common difference of the arithmetic sequence.}"
+          },
+          {
+            "latex": "A(1)+4d=26\\text{ and }A(1)+11d=61",
+            "markCode": "1M"
+          },
+          {
+            "latex": "d=5"
+          },
+          {
+            "latex": "A(1)=6",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q17b",
@@ -24,7 +44,45 @@
       "stem": "Suppose that $\\log_2 G(n)=A(n)$ for any positive integer $n$. Find the greatest value of $k$ such that $\\log_8\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)<999$.",
       "marks": 5,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$33$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\log_{8}\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)<999"
+          },
+          {
+            "latex": "\\dfrac{\\log_{2}\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)}{\\log_{2}8}<999",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\log_{2}G(1)+\\log_{2}G(2)+\\cdots+\\log_{2}G(k)<2997",
+            "markCode": "1M"
+          },
+          {
+            "latex": "A(1)+A(2)+\\cdots+A(k)<2997"
+          },
+          {
+            "latex": "\\dfrac{k}{2}\\bigl(2(6)+(k-1)(5)\\bigr)<2997",
+            "markCode": "1M"
+          },
+          {
+            "latex": "5k^{2}+7k-5994<0"
+          },
+          {
+            "latex": "\\dfrac{-7-\\sqrt{7^{2}-4(5)(-5994)}}{2(5)}<k<\\dfrac{-7+\\sqrt{7^{2}-4(5)(-5994)}}{2(5)}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "-35.33076667<k<33.93076667"
+          },
+          {
+            "latex": "\\text{Thus, the greatest value of }k\\text{ is }33.",
+            "markCode": "1A"
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -121,5 +179,6 @@
       "arithmetic-sequence",
       "logarithm"
     ]
-  }
+  },
+  "refined": true
 }

@@ -109,5 +109,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "w=\\dfrac{kx^{2}}{y^{3}}\\Rightarrow \\dfrac{x^{2}}{wy^{3}}=\\dfrac{1}{k}"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

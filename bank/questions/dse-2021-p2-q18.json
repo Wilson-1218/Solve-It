@@ -33,110 +33,8 @@
     "id": "q18f",
     "ops": [
       {
-        "op": "addPoint",
-        "id": "A",
-        "x": 90,
-        "y": 310
-      },
-      {
-        "op": "addPoint",
-        "id": "B",
-        "x": 211.6,
-        "y": 145.8
-      },
-      {
-        "op": "addPoint",
-        "id": "C",
-        "x": 300,
-        "y": 330
-      },
-      {
-        "op": "addPoint",
-        "id": "D",
-        "x": 387.5,
-        "y": 211.8
-      },
-      {
-        "op": "addSegment",
-        "id": "AB",
-        "a": "A",
-        "b": "B"
-      },
-      {
-        "op": "addSegment",
-        "id": "BC",
-        "a": "B",
-        "b": "C"
-      },
-      {
-        "op": "addSegment",
-        "id": "AC",
-        "a": "A",
-        "b": "C"
-      },
-      {
-        "op": "addSegment",
-        "id": "AD",
-        "a": "A",
-        "b": "D"
-      },
-      {
-        "op": "addSegment",
-        "id": "CD",
-        "a": "C",
-        "b": "D"
-      },
-      {
-        "op": "addIntersection",
-        "id": "E",
-        "of1": "AD",
-        "of2": "BC"
-      },
-      {
-        "op": "addAngleArc",
-        "vertex": "A",
-        "arm1": "C",
-        "arm2": "D"
-      },
-      {
-        "op": "addLabel",
-        "pointId": "A",
-        "text": "A",
-        "ox": -16,
-        "oy": 12,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "B",
-        "text": "B",
-        "ox": 0,
-        "oy": -16,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "C",
-        "text": "C",
-        "ox": 14,
-        "oy": 10,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "D",
-        "text": "D",
-        "ox": 14,
-        "oy": -8,
-        "size": 16
-      },
-      {
-        "op": "addLabel",
-        "pointId": "E",
-        "text": "E",
-        "ox": 12,
-        "oy": -8,
-        "size": 16
+        "op": "insertTemplate",
+        "id": "2021-P2-Q18"
       }
     ],
     "svgPath": "bank/figures/dse-2021-p2-q18.svg"
@@ -226,9 +124,26 @@
       }
     }
   },
-  "figureRender": {
-    "viewBox": "0 0 472.50 313.88",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"473\" height=\"314\" viewBox=\"0 0 472.50 313.88\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"28.00\" y1=\"257.88\" x2=\"198.24\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"198.24\" y1=\"28.00\" x2=\"322.00\" y2=\"285.88\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"BC CB B C\" />\n<line x1=\"28.00\" y1=\"257.88\" x2=\"322.00\" y2=\"285.88\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"28.00\" y1=\"257.88\" x2=\"444.50\" y2=\"120.40\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"AD DA A D\" />\n<line x1=\"322.00\" y1=\"285.88\" x2=\"444.50\" y2=\"120.40\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<path d=\"M53.09,260.27 A25.20,25.20 0 0 0 51.93,249.98\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.32\" data-mark=\"CAD DAC A arc_0001\" />\n<text x=\"5.60\" y=\"274.68\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"198.24\" y=\"5.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"341.60\" y=\"299.88\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"464.10\" y=\"109.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"287.00\" y=\"166.74\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"473\" height=\"314\" viewBox=\"0 0 472.50 313.88\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<line x1=\"28.00\" y1=\"257.88\" x2=\"198.24\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"198.24\" y1=\"28.00\" x2=\"322.00\" y2=\"285.88\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"BC CB B C\" />\n<line x1=\"28.00\" y1=\"257.88\" x2=\"322.00\" y2=\"285.88\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"28.00\" y1=\"257.88\" x2=\"444.50\" y2=\"120.40\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"AD DA A D\" />\n<line x1=\"322.00\" y1=\"285.88\" x2=\"444.50\" y2=\"120.40\" stroke=\"#111\" stroke-width=\"3.50\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<path d=\"M53.09,260.27 A25.20,25.20 0 0 0 51.93,249.98\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.32\" data-mark=\"CAD DAC A arc_0001\" />\n<path d=\"M53.09,260.27 A25.20,25.20 0 0 0 51.93,249.98\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.32\" data-mark=\"CAD DAC A 33° cad\" data-role=\"solution\" />\n<text x=\"95.73\" y=\"250.27\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"20.1\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"5.62\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">33°</text>\n<text x=\"5.60\" y=\"274.68\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"198.24\" y=\"5.60\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"341.60\" y=\"299.88\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"464.10\" y=\"109.20\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"287.00\" y=\"166.74\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.7\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.91\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n"
-  }
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "AB=BC,\\text{ so the base angles of }\\triangle ABC\\text{ are equal. Let }\\angle BAC=\\alpha\\text{ and }\\angle CAD=\\theta."
+      },
+      {
+        "latex": "AB\\parallel CD\\Rightarrow \\angle BAD=\\angle ADC=28^{\\circ},\\text{ so }\\alpha-\\theta=28^{\\circ}."
+      },
+      {
+        "latex": "\\text{In }\\triangle AEB,\\ (\\alpha-\\theta)+(180^{\\circ}-2\\alpha)+94^{\\circ}=180^{\\circ}\\Rightarrow \\alpha+\\theta=94^{\\circ}."
+      },
+      {
+        "latex": "\\theta=33^{\\circ}"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

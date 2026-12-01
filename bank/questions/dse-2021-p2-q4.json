@@ -116,5 +116,18 @@
         }
       }
     }
-  }
+  },
+  "answer": "B",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{6}{n-6}-\\dfrac{7}{n-7}=\\dfrac{6(n-7)-7(n-6)}{(n-6)(n-7)}=\\dfrac{-n}{(n-6)(n-7)}=\\dfrac{n}{(n-6)(7-n)}"
+      },
+      {
+        "latex": "\\text{B}"
+      }
+    ]
+  },
+  "refined": true
 }

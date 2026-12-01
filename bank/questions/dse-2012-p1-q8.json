@@ -16,7 +16,28 @@
       "stem": "Write down a pair of similar triangles in Figure 1. Also find $AE$.",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\triangle AED\\sim\\triangle BEC,\\ AE=6\\,\\mathrm{cm}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\triangle AED\\sim\\triangle BEC",
+            "markCode": "1A"
+          },
+          {
+            "latex": "\\dfrac{AE}{BE}=\\dfrac{DE}{CE}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "AE=8\\cdot\\dfrac{15}{20}"
+          },
+          {
+            "latex": "=6",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q8b",
@@ -24,7 +45,27 @@
       "stem": "Suppose that $AB=10\\,\\mathrm{cm}$. Are $AC$ and $BD$ perpendicular to each other? Explain your answer.",
       "marks": 5,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{yes}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "AE^{2}+BE^{2}=6^{2}+8^{2}"
+          },
+          {
+            "latex": "=100"
+          },
+          {
+            "latex": "=AB^{2}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{Thus }\\triangle AEB\\text{ is right-angled, so }AC\\perp BD.",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -33,98 +74,8 @@
     "id": "q8-circle",
     "ops": [
       {
-        "op": "addPoint",
-        "id": "O",
-        "x": 210,
-        "y": 168,
-        "hidden": true
-      },
-      {
-        "op": "addPoint",
-        "id": "A",
-        "x": 107.3,
-        "y": 134.6,
-        "label": "A",
-        "labelOx": -14,
-        "labelOy": -2
-      },
-      {
-        "op": "addPoint",
-        "id": "B",
-        "x": 210,
-        "y": 60,
-        "label": "B",
-        "labelOx": 0,
-        "labelOy": -14
-      },
-      {
-        "op": "addPoint",
-        "id": "C",
-        "x": 315.6,
-        "y": 190.5,
-        "label": "C",
-        "labelOx": 12,
-        "labelOy": 0
-      },
-      {
-        "op": "addPoint",
-        "id": "D",
-        "x": 176.6,
-        "y": 270.7,
-        "label": "D",
-        "labelOx": -4,
-        "labelOy": 14
-      },
-      {
-        "op": "addCircle",
-        "id": "circle",
-        "centerId": "O",
-        "throughId": "A"
-      },
-      {
-        "op": "addSegment",
-        "id": "AB",
-        "a": "A",
-        "b": "B"
-      },
-      {
-        "op": "addSegment",
-        "id": "BC",
-        "a": "B",
-        "b": "C"
-      },
-      {
-        "op": "addSegment",
-        "id": "CD",
-        "a": "C",
-        "b": "D"
-      },
-      {
-        "op": "addSegment",
-        "id": "DA",
-        "a": "D",
-        "b": "A"
-      },
-      {
-        "op": "addSegment",
-        "id": "AC",
-        "a": "A",
-        "b": "C"
-      },
-      {
-        "op": "addSegment",
-        "id": "BD",
-        "a": "B",
-        "b": "D"
-      },
-      {
-        "op": "addIntersection",
-        "id": "E",
-        "of1": "AC",
-        "of2": "BD",
-        "label": "E",
-        "labelOx": 12,
-        "labelOy": -6
+        "op": "insertTemplate",
+        "id": "2012-P1-Q8"
       }
     ],
     "svgPath": "bank/figures/dse-2012-p1-q8.svg"
@@ -237,9 +188,5 @@
       "intersecting-chords"
     ]
   },
-  "figureRender": {
-    "viewBox": "0 0 347.62 350.98",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"348\" height=\"351\" viewBox=\"0 0 347.62 350.98\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<circle cx=\"171.78\" cy=\"179.20\" r=\"151.19\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.51\" />\n<line x1=\"28.00\" y1=\"132.44\" x2=\"171.78\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"171.78\" y1=\"28.00\" x2=\"319.62\" y2=\"210.70\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"BC CB B C\" />\n<line x1=\"319.62\" y1=\"210.70\" x2=\"125.02\" y2=\"322.98\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<line x1=\"125.02\" y1=\"322.98\" x2=\"28.00\" y2=\"132.44\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"DA AD D A\" />\n<line x1=\"28.00\" y1=\"132.44\" x2=\"319.62\" y2=\"210.70\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"171.78\" y1=\"28.00\" x2=\"125.02\" y2=\"322.98\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"BD DB B D\" />\n<text x=\"8.40\" y=\"129.64\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"171.78\" y=\"8.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"336.42\" y=\"210.70\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"119.42\" y=\"342.58\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"166.83\" y=\"156.79\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"348\" height=\"351\" viewBox=\"0 0 347.62 350.98\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<circle cx=\"171.78\" cy=\"179.20\" r=\"151.19\" fill=\"none\" stroke=\"#111\" stroke-width=\"3.51\" />\n<line x1=\"28.00\" y1=\"132.44\" x2=\"171.78\" y2=\"28.00\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"AB BA A B\" />\n<line x1=\"171.78\" y1=\"28.00\" x2=\"319.62\" y2=\"210.70\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"BC CB B C\" />\n<line x1=\"319.62\" y1=\"210.70\" x2=\"125.02\" y2=\"322.98\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"CD DC C D\" />\n<line x1=\"125.02\" y1=\"322.98\" x2=\"28.00\" y2=\"132.44\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"DA AD D A\" />\n<line x1=\"28.00\" y1=\"132.44\" x2=\"319.62\" y2=\"210.70\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"AC CA A C\" />\n<line x1=\"171.78\" y1=\"28.00\" x2=\"125.02\" y2=\"322.98\" stroke=\"#111\" stroke-width=\"3.51\" stroke-linecap=\"round\" data-mark=\"BD DB B D\" />\n<text x=\"8.40\" y=\"129.64\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">A</text>\n<text x=\"171.78\" y=\"8.40\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">B</text>\n<text x=\"336.42\" y=\"210.70\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">C</text>\n<text x=\"119.42\" y=\"342.58\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">D</text>\n<text x=\"166.83\" y=\"156.79\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">E</text>\n<text x=\"-71.82\" y=\"-16.80\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"24.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"6.93\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">locate</text>\n</svg>\n"
-  }
+  "refined": true
 }

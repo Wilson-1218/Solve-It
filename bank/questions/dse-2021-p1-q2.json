@@ -82,5 +82,27 @@
     "methods": [
       "change-of-subject"
     ]
-  }
+  },
+  "answer": "$a=\\dfrac{4-5b}{3}$",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "\\dfrac{4-3a}{b}=5"
+      },
+      {
+        "latex": "4-3a=5b",
+        "markCode": "1M"
+      },
+      {
+        "latex": "-3a=5b-4",
+        "markCode": "1M"
+      },
+      {
+        "latex": "a=\\dfrac{4-5b}{3}",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "refined": true
 }

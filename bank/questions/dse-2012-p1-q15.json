@@ -16,7 +16,20 @@
       "stem": "Find the standard deviation of the test scores after the score adjustment.",
       "marks": 1,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$12$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "10\\times(1+20\\%)"
+          },
+          {
+            "latex": "=12",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q15b",
@@ -24,7 +37,27 @@
       "stem": "Is there any change in the standard score of each student due to the score adjustment? Explain your answer.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{no}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\dfrac{(1.2x_{i}+5)-(1.2\\mu+5)}{12}",
+            "markCode": "1A"
+          },
+          {
+            "latex": "=\\dfrac{1.2(x_{i}-\\mu)}{12}"
+          },
+          {
+            "latex": "=\\dfrac{x_{i}-\\mu}{10}"
+          },
+          {
+            "latex": "\\text{The standard score of each student remains unchanged.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -97,5 +130,6 @@
       "standard-deviation",
       "standard-score"
     ]
-  }
+  },
+  "refined": true
 }

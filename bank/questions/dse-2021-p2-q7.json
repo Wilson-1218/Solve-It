@@ -124,5 +124,24 @@
         }
       }
     }
-  }
+  },
+  "answer": "A",
+  "markingScheme": {
+    "source": "official",
+    "steps": [
+      {
+        "latex": "f(0)=-3h+k=1,\\quad f(8)=5(8+h)+k=1"
+      },
+      {
+        "latex": "5h+k=-39"
+      },
+      {
+        "latex": "-8h=40,\\ h=-5,\\ k=1+3(-5)=-14"
+      },
+      {
+        "latex": "\\text{A}"
+      }
+    ]
+  },
+  "refined": true
 }

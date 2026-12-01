@@ -16,7 +16,21 @@
       "stem": "Find the mean of the distribution.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$3$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The mean}=\\dfrac{1(15)+2(9)+3(2)+4(5)+5(4)+6(2)+7(5)}{15+9+2+5+4+2+5}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "=\\dfrac{126}{42}=3",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q11b",
@@ -24,15 +38,84 @@
       "stem": "Are the median and the mode of the distribution equal? Explain your answer.",
       "marks": 2,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{no}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "\\text{The median and the mode are }2\\text{ and }1\\text{ respectively.}",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{Thus, the median and the mode of the distribution are not equal.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     },
     {
       "id": "q11c",
       "label": "(c)",
-      "stem": "If $n$ more children play the game and each of them gets 5 tokens, write down\n\n(i) the value of $n$ such that the mean of the distribution is increased by 1;\n\n(ii) the least value of $n$ such that the median of the distribution is increased by 2;\n\n(iii) the greatest value of $n$ such that the mode of the distribution remains unchanged.",
-      "marks": 3,
+      "stem": "If $n$ more children play the game and each of them gets 5 tokens, write down",
+      "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [
+        {
+          "id": "q11ci",
+          "label": "(i)",
+          "stem": "the value of $n$ such that the mean of the distribution is increased by 1;",
+          "marks": null,
+          "figure": null,
+          "parts": [],
+          "answer": "$42$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "42",
+                "markCode": "1A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q11cii",
+          "label": "(ii)",
+          "stem": "the least value of $n$ such that the median of the distribution is increased by 2;",
+          "marks": null,
+          "figure": null,
+          "parts": [],
+          "answer": "$11$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "11",
+                "markCode": "1A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q11ciii",
+          "label": "(iii)",
+          "stem": "the greatest value of $n$ such that the mode of the distribution remains unchanged.",
+          "marks": 3,
+          "figure": null,
+          "parts": [],
+          "answer": "$10$",
+          "markingScheme": {
+            "source": "official",
+            "steps": [
+              {
+                "latex": "10",
+                "markCode": "1A"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "choices": [],
@@ -156,5 +239,6 @@
       "median",
       "mode"
     ]
-  }
+  },
+  "refined": true
 }

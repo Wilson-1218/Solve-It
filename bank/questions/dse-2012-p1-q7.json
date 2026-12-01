@@ -16,7 +16,27 @@
       "stem": "Find $a$ and $b$.",
       "marks": null,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$a=11.3,\\ b=15.3$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "18.1-a=6.8"
+          },
+          {
+            "latex": "a=11.3",
+            "markCode": "1A"
+          },
+          {
+            "latex": "b-12.1=3.2"
+          },
+          {
+            "latex": "b=15.3",
+            "markCode": "1A"
+          }
+        ]
+      }
     },
     {
       "id": "q7b",
@@ -24,7 +44,24 @@
       "stem": "The students join a training program. It is found that the longest time taken by the students to finish a 100 m race after the training is 2.9 s less than that before the training. The trainer claims that at least 25% of the students show improvement in the time taken to finish a 100 m race after the training. Do you agree? Explain your answer.",
       "marks": 4,
       "figure": null,
-      "parts": []
+      "parts": [],
+      "answer": "$\\text{agree}$",
+      "markingScheme": {
+        "source": "official",
+        "steps": [
+          {
+            "latex": "c=18.1-2.9"
+          },
+          {
+            "latex": "=15.2",
+            "markCode": "1M"
+          },
+          {
+            "latex": "\\text{Since }c<b,\\text{ at least }25\\%\\text{ of the students have improved.}",
+            "markCode": "1A f.t."
+          }
+        ]
+      }
     }
   ],
   "choices": [],
@@ -33,36 +70,8 @@
     "id": "q7-box",
     "ops": [
       {
-        "op": "addBoxWhisker",
-        "y": 120,
-        "min": 90,
-        "q1": 122,
-        "median": 165,
-        "q3": 249,
-        "max": 360,
-        "axisLabel": "Time (s)",
-        "ticks": [
-          {
-            "pos": 90,
-            "label": "a"
-          },
-          {
-            "pos": 122,
-            "label": "12.1"
-          },
-          {
-            "pos": 165,
-            "label": "13.2"
-          },
-          {
-            "pos": 249,
-            "label": "b"
-          },
-          {
-            "pos": 360,
-            "label": "18.1"
-          }
-        ]
+        "op": "insertTemplate",
+        "id": "2012-P1-Q7"
       }
     ],
     "svgPath": "bank/figures/dse-2012-p1-q7.svg"
@@ -173,9 +182,5 @@
       "box-plot"
     ]
   },
-  "figureRender": {
-    "viewBox": "0 0 733.65 248.70",
-    "questionSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"734\" height=\"249\" viewBox=\"0 0 733.65 248.70\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<rect x=\"148.40\" y=\"131.60\" width=\"177.80\" height=\"50.40\" fill=\"none\" stroke=\"#111\" stroke-width=\"5.43\" />\n<line x1=\"208.60\" y1=\"131.60\" x2=\"208.60\" y2=\"182.00\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"156.80\" x2=\"148.40\" y2=\"156.80\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"326.20\" y1=\"156.80\" x2=\"481.60\" y2=\"156.80\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"139.16\" x2=\"103.60\" y2=\"174.44\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"481.60\" y1=\"139.16\" x2=\"481.60\" y2=\"174.44\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"199.64\" x2=\"506.80\" y2=\"199.64\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"194.10\" x2=\"103.60\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"148.40\" y1=\"194.10\" x2=\"148.40\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"208.60\" y1=\"194.10\" x2=\"208.60\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"326.20\" y1=\"194.10\" x2=\"326.20\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"481.60\" y1=\"194.10\" x2=\"481.60\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<text x=\"103.60\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">a</text>\n<text x=\"148.40\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">12.1</text>\n<text x=\"208.60\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">13.2</text>\n<text x=\"326.20\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">b</text>\n<text x=\"481.60\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">18.1</text>\n<text x=\"509.60\" y=\"199.64\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"start\" dominant-baseline=\"middle\">Time (s)</text>\n</svg>\n",
-    "locateSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"734\" height=\"249\" viewBox=\"0 0 733.65 248.70\">\n<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n<rect x=\"148.40\" y=\"131.60\" width=\"177.80\" height=\"50.40\" fill=\"none\" stroke=\"#111\" stroke-width=\"5.43\" />\n<line x1=\"208.60\" y1=\"131.60\" x2=\"208.60\" y2=\"182.00\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"156.80\" x2=\"148.40\" y2=\"156.80\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"326.20\" y1=\"156.80\" x2=\"481.60\" y2=\"156.80\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"139.16\" x2=\"103.60\" y2=\"174.44\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"481.60\" y1=\"139.16\" x2=\"481.60\" y2=\"174.44\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"199.64\" x2=\"506.80\" y2=\"199.64\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"103.60\" y1=\"194.10\" x2=\"103.60\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"148.40\" y1=\"194.10\" x2=\"148.40\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"208.60\" y1=\"194.10\" x2=\"208.60\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"326.20\" y1=\"194.10\" x2=\"326.20\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<line x1=\"481.60\" y1=\"194.10\" x2=\"481.60\" y2=\"205.18\" stroke=\"#111\" stroke-width=\"5.43\" stroke-linecap=\"round\" />\n<text x=\"103.60\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">a</text>\n<text x=\"148.40\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">12.1</text>\n<text x=\"208.60\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">13.2</text>\n<text x=\"326.20\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">b</text>\n<text x=\"481.60\" y=\"211.28\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"middle\" dominant-baseline=\"hanging\">18.1</text>\n<text x=\"509.60\" y=\"199.64\" fill=\"#111\" stroke=\"#ffffff\" stroke-width=\"9.39\" stroke-linejoin=\"round\" paint-order=\"stroke fill\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"italic\" font-size=\"33.6\" text-anchor=\"start\" dominant-baseline=\"middle\">Time (s)</text>\n<text x=\"28.00\" y=\"28.00\" font-family=\"STIX Two Text, Times New Roman, serif\" font-style=\"normal\" font-size=\"38.3\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"10.74\" stroke-linejoin=\"round\" paint-order=\"stroke fill\">locate</text>\n</svg>\n"
-  }
+  "refined": true
 }

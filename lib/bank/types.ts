@@ -39,7 +39,11 @@ export type BankQuestion = {
   topics: { primaryTopic: string; topicIds: string[]; strand?: string };
   answer?: string;
   markingScheme?: MarkingScheme | null;
-  /** Hand-written locate / calculate / trap / distractor, kept across the 961-paper import. */
+  /** False for every official paper item. True only after a Solution Schema v2 write-up is approved. */
+  isRefined?: boolean;
+  diagramOps?: unknown[];
+  solveItSolution?: import("@/lib/solution/schema").SolveItSolution | null;
+  /** @deprecated Phase 1 field. Official items no longer carry it. */
   refined?: boolean;
   solveIt?: {
     methods?: string[];

@@ -46,83 +46,6 @@
     ],
     "strand": "Measures, Shape and Space"
   },
-  "solveIt": {
-    "methods": [
-      "circle-theorem"
-    ],
-    "locate": {
-      "prompt": {
-        "zh-HK": "∠AED = 96° 是圓周角，對着的弧 AD（經過 B）是 192°。AC = BD 表示兩段弧相等。",
-        "en": "Angle AED = 96° is an inscribed angle, so arc AD through B is 192°. AC = BD means those two arcs are equal."
-      },
-      "hint": {
-        "zh-HK": "等弦對等弧時，弧 AC 和弧 BD 都走較短的那段，才會得到 AB = CD。",
-        "en": "Equal chords give equal arcs. Take the minor arcs AC and BD, which forces AB = CD."
-      },
-      "solutionOps": [
-        {
-          "op": "addAngleArc",
-          "id": "cad",
-          "vertex": "A",
-          "arm1": "C",
-          "arm2": "D",
-          "text": "41°"
-        }
-      ],
-      "trigger": {
-        "zh-HK": "圓周角 96° → 先求所對的弧",
-        "en": "An inscribed angle of 96° → find the arc it stands on"
-      }
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "把弧分成 AB、BC、CD。",
-        "en": "Split the arc into AB, BC and CD."
-      },
-      "reason": {
-        "zh-HK": "∠BDC = 14° 給出弧 BC = 28°。弧 AB + 弧 CD + 28° = 192°，而且弧 AB = 弧 CD。",
-        "en": "Angle BDC = 14° gives arc BC = 28°. Arc AB + arc CD + 28° = 192°, and arc AB = arc CD."
-      },
-      "steps": [
-        {
-          "tex": "\\overset{\\frown}{CD}=82^{\\circ},\\ \\angle CAD=41^{\\circ}",
-          "note": {
-            "zh-HK": "答案 A。",
-            "en": "Answer A."
-          },
-          "chip": {
-            "zh-HK": "圓周角",
-            "en": "inscribed angle"
-          }
-        }
-      ],
-      "result": {
-        "zh-HK": "∠CAD = 41°，選 A。",
-        "en": "Angle CAD = 41°. Choose A."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 A。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is A. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "mc": {
-      "answer": "A",
-      "why": {
-        "B": {
-          "zh-HK": "選 B 很常見，因為「$44^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “$44^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「$49^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “$49^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「$55^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “$55^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "A",
   "markingScheme": {
     "source": "official",
@@ -144,5 +67,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

@@ -4,7 +4,6 @@ import test from "node:test";
 import { renderRichMathHtml, renderTexFieldHtml } from "../lib/math/rich-math.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
-const twins = JSON.parse(fs.readFileSync("lib/catalogue/practice-twins.json", "utf8"));
 const forbidden = /\$|\\dfrac|\\angle|\\sin|\\parallel|\^\{|\^3/;
 
 function prose(htmls, label, value) {
@@ -73,9 +72,8 @@ function assertClean(questions, expected) {
   assert.deepEqual(hits, []);
 }
 
-test("past papers and twin practices render without raw TeX delimiters", () => {
+test("past papers render without raw TeX delimiters", () => {
   assertClean(bank, 961);
-  assertClean(twins, 40);
 });
 
 function textOverflows(svg) {
@@ -104,21 +102,6 @@ function textOverflows(svg) {
   return clipped;
 }
 
-test("twin figures keep given data and red construction inside the viewBox", () => {
-  const drawn = twins.filter((question) => question.figure?.ops?.length || question.solveIt?.locate?.solutionOps?.length);
-  assert.ok(drawn.length >= 20);
-  for (const question of drawn) {
-    assert.doesNotMatch(question.figureRender.questionSvg, /NaN/);
-    assert.doesNotMatch(question.figureRender.locateSvg, /NaN/);
-    assert.equal(textOverflows(question.figureRender.questionSvg).join("|"), "", question.id);
-    assert.equal(textOverflows(question.figureRender.locateSvg).join("|"), "", `${question.id} locate`);
-    assert.match(question.figureRender.locateSvg, /#dc2626/);
-    assert.doesNotMatch(question.figureRender.questionSvg, /#dc2626/);
-  }
-  const triangle = twins.find((question) => question.id === "practice-cp-14-a");
-  assert.match(triangle.figureRender.questionSvg, /40°/);
-  assert.match(triangle.figureRender.questionSvg, /65°/);
-  assert.match(triangle.figureRender.questionSvg, /8 cm/);
-  assert.match(triangle.figureRender.locateSvg, /AC = \?/);
-  assert.doesNotMatch(triangle.figureRender.locateSvg, /Sine rule|>rule</);
+test("official figures have no baked solution SVG", () => {
+  assert.equal(bank.some((question) => question.figureRender), false);
 });

@@ -46,84 +46,6 @@
     ],
     "strand": "Measures, Shape and Space"
   },
-  "solveIt": {
-    "methods": [
-      "area-formula",
-      "pythagoras"
-    ],
-    "locate": {
-      "prompt": {
-        "zh-HK": "設 BE = t，則 AE = 3t，AB = 4t。直角在 E，所以向量 ED 與 EF 的數量積是 0。",
-        "en": "Let BE = t, so AE = 3t and AB = 4t. The right angle is at E, so the dot product of ED and EF is 0."
-      },
-      "hint": {
-        "zh-HK": "不要把 △DEF 的面積 25 當成正方形面積的一部分去估。先求 t²。",
-        "en": "Do not estimate the square from the area 25. Find t² first."
-      },
-      "solutionOps": [
-        {
-          "op": "addText",
-          "id": "area",
-          "x": 250,
-          "y": 40,
-          "text": "52 cm²",
-          "size": 16
-        }
-      ],
-      "trigger": {
-        "zh-HK": "AE = 3 BE → 設 BE = t",
-        "en": "AE = 3 BE → let BE = t"
-      }
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "坐標：A 在左下，E 在 AB 上靠近 B，F 在 BC 上。",
-        "en": "Coordinates: A at the lower left, E on AB nearer B, F on BC."
-      },
-      "reason": {
-        "zh-HK": "ED·EF = 0 得到 BF = 3t/4。△CDF 的兩直角邊是 4t 和 13t/4。",
-        "en": "ED·EF = 0 gives BF = 3t/4. The legs of triangle CDF are 4t and 13t/4."
-      },
-      "steps": [
-        {
-          "tex": "\\tfrac12\\cdot4t\\cdot\\tfrac{13t}{4}=52",
-          "note": {
-            "zh-HK": "t² = 8，面積 52 cm²。答案 C。",
-            "en": "t² = 8, so the area is 52 cm². Answer C."
-          },
-          "chip": {
-            "zh-HK": "面積",
-            "en": "area"
-          }
-        }
-      ],
-      "result": {
-        "zh-HK": "△CDF 的面積是 52 cm²，選 C。",
-        "en": "The area of triangle CDF is 52 cm². Choose C."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is C. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "mc": {
-      "answer": "C",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「48 $cm^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “48 $cm^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「50 $cm^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “50 $cm^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「75 $cm^{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “75 $cm^{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "C",
   "markingScheme": {
     "source": "official",
@@ -142,5 +64,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

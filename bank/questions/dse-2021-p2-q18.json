@@ -46,84 +46,6 @@
     ],
     "strand": "Measures, Shape and Space"
   },
-  "solveIt": {
-    "methods": [
-      "parallel-lines",
-      "included-angle"
-    ],
-    "locate": {
-      "prompt": {
-        "zh-HK": "E 是 AD 與 BC 的交點。先在 △CDE 用 28° 和對頂角 94°。",
-        "en": "E is where AD meets BC. Start in triangle CDE with 28° and the vertically opposite 94°."
-      },
-      "hint": {
-        "zh-HK": "AB ∥ CD 時，△ABE 在 B 的角等於 △CDE 在 C 的角，不是把它們相加。",
-        "en": "With AB ∥ CD, the angle at B in triangle ABE equals the angle at C in triangle CDE. Do not add them."
-      },
-      "solutionOps": [
-        {
-          "op": "addAngleArc",
-          "id": "cad",
-          "vertex": "A",
-          "arm1": "C",
-          "arm2": "D",
-          "text": "33°"
-        }
-      ],
-      "trigger": {
-        "zh-HK": "AB ∥ CD 且 AB = BC → 先求 △CDE 的角",
-        "en": "AB ∥ CD and AB = BC → find the angles in △CDE"
-      }
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "由平行線和等腰三角形追角。",
-        "en": "Chase the angles from the parallel lines and the isosceles triangle."
-      },
-      "reason": {
-        "zh-HK": "△ABE 在 A 的角是 28°，△ABC 的底角是 61°，兩者的差就是 ∠CAD。",
-        "en": "The angle at A in triangle ABE is 28°, and each base angle of triangle ABC is 61°. Their difference is angle CAD."
-      },
-      "steps": [
-        {
-          "tex": "\\angle DCE=58^{\\circ},\\ \\angle BAC=61^{\\circ},\\ \\angle CAD=33^{\\circ}",
-          "note": {
-            "zh-HK": "答案 B。",
-            "en": "Answer B."
-          },
-          "chip": {
-            "zh-HK": "平行線",
-            "en": "parallel lines"
-          }
-        }
-      ],
-      "result": {
-        "zh-HK": "∠CAD = 33°，選 B。",
-        "en": "Angle CAD = 33°. Choose B."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 B。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is B. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "mc": {
-      "answer": "B",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「$30^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “$30^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「$36^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “$36^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「$39^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “$39^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "B",
   "markingScheme": {
     "source": "official",
@@ -145,5 +67,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

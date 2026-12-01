@@ -37,79 +37,6 @@
     ],
     "strand": "Number and Algebra"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "含 a 的兩項 → 把 a 集中到一邊",
-        "en": "Two terms in a → collect a on one side"
-      },
-      "prompt": {
-        "zh-HK": "m(m−a) = a(1−m)。展開後 a 的係數會和 m 的項消掉一部分。",
-        "en": "m(m−a) = a(1−m). After expanding, part of the coefficient of a cancels."
-      },
-      "hint": {
-        "zh-HK": "右邊 a(1−m) = a − am。",
-        "en": "The right-hand side is a(1−m) = a − am."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 C。",
-        "en": "Option C."
-      },
-      "reason": {
-        "zh-HK": "把式子化到和某個選項完全相同，再停。",
-        "en": "Rewrite the expression until it matches one option, then stop."
-      },
-      "steps": [
-        {
-          "tex": "m^{2}-ma=a-am",
-          "note": {
-            "zh-HK": "展開兩邊。",
-            "en": "Expand both sides."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "m^{2}=a",
-          "note": {
-            "zh-HK": "−ma 和 −am 相消。",
-            "en": "−ma and −am cancel."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 C：$m^{2}$。",
-        "en": "The answer is C: $m^{2}$."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is C. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "change-of-subject"
-    ],
-    "mc": {
-      "answer": "C",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「m.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “m.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「2m.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “2m.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「$\\dfrac{m^{2}+m}{2}$.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “$\\dfrac{m^{2}+m}{2}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "C",
   "markingScheme": {
     "source": "official",
@@ -128,5 +55,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

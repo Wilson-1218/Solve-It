@@ -39,86 +39,6 @@
     ],
     "strand": "Number and Algebra"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "恆等 → 比較 x 的係數和常數項",
-        "en": "Identity → compare the coefficient of x and the constant"
-      },
-      "prompt": {
-        "zh-HK": "a(x+3) + b(3x+1) ≡ c(x+2)。",
-        "en": "a(x+3) + b(3x+1) ≡ c(x+2)."
-      },
-      "hint": {
-        "zh-HK": "x 的係數：a + 3b = c。常數：3a + b = 2c。",
-        "en": "Coefficient of x: a + 3b = c. Constant: 3a + b = 2c."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 D。",
-        "en": "Option D."
-      },
-      "reason": {
-        "zh-HK": "把式子化到和某個選項完全相同，再停。",
-        "en": "Rewrite the expression until it matches one option, then stop."
-      },
-      "steps": [
-        {
-          "tex": "a+3b=c,\\ 3a+b=2c",
-          "note": {
-            "zh-HK": "比較係數。",
-            "en": "Compare coefficients."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "3a+b=2a+6b",
-          "note": {
-            "zh-HK": "把 c 代入第二式。",
-            "en": "Substitute c into the second equation."
-          }
-        },
-        {
-          "tex": "a=5b,\\ a:b=5:1",
-          "note": {
-            "zh-HK": "a − 2a = 6b − b。",
-            "en": "a − 2a = 6b − b."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 D：5:1。",
-        "en": "The answer is D: 5:1."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 D。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is D. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "identity"
-    ],
-    "mc": {
-      "answer": "D",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「1:3.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “1:3.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「1:5.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “1:5.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「3:1.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “3:1.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "D",
   "markingScheme": {
     "source": "official",
@@ -140,5 +60,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

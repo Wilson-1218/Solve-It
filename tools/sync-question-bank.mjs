@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { prerenderPair } from "./bank-figures.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dest = path.join(root, "bank");
@@ -58,20 +57,13 @@ function loadOverlays() {
   return overlays;
 }
 
-export function mergeQuestion(incoming, local, overlay) {
+export function mergeQuestion(incoming) {
   const next = structuredClone(incoming);
-  if (hasLocalSolveIt(local)) {
-    next.solveIt = structuredClone(local.solveIt);
-    if (overlay?.methods && !next.solveIt.methods) next.solveIt.methods = structuredClone(overlay.methods);
-  }
-  else if (overlay) next.solveIt = structuredClone(overlay);
-  else if (!next.solveIt) next.solveIt = { locate: null, calculate: null };
-  const pair = prerenderPair(next);
-  if (pair) {
-    next.figureRender = { viewBox: pair.viewBox, questionSvg: pair.questionSvg, locateSvg: pair.locateSvg };
-  } else if (local?.figureRender && hasLocalSolveIt(local)) {
-    next.figureRender = local.figureRender;
-  }
+  next.isRefined = false;
+  delete next.refined;
+  delete next.solveIt;
+  delete next.figureRender;
+  delete next.solveItSolution;
   return next;
 }
 

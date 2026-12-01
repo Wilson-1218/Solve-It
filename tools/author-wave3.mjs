@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { prerenderPair } from "./bank-figures.mjs";
 
+throw new Error("Phase 2 removed the 40 twin practices. Do not regenerate them.");
+
 const root = path.resolve(import.meta.dirname, "..");
 const bi = (zh, en) => ({ "zh-HK": zh, en });
 

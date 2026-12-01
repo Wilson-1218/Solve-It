@@ -37,27 +37,13 @@ function deriveCalculate(marking, answer) {
   };
 }
 
-export function mergePaperQuestion(incoming, local) {
+export function mergePaperQuestion(incoming) {
   const next = structuredClone(incoming);
-  if (local && isRefined(local)) {
-    next.refined = true;
-    next.solveIt = structuredClone(local.solveIt);
-    if (!hasFigureOps(next)) {
-      if (local.figure) next.figure = structuredClone(local.figure);
-      if (local.figureRender) next.figureRender = structuredClone(local.figureRender);
-    } else {
-      delete next.figureRender;
-    }
-    return next;
-  }
-  const calculate = deriveCalculate(next.markingScheme, next.answer);
-  const mc =
-    next.paper === "P2" && typeof next.answer === "string" && /^[A-D]$/.test(next.answer)
-      ? { answer: next.answer }
-      : undefined;
-  next.refined = false;
-  next.solveIt = { locate: null, calculate, ...(mc ? { mc } : {}) };
+  next.isRefined = false;
+  delete next.refined;
+  delete next.solveIt;
   delete next.figureRender;
+  delete next.solveItSolution;
   return next;
 }
 
@@ -79,17 +65,7 @@ function main() {
   merged.sort((a, b) => a.year - b.year || a.paper.localeCompare(b.paper) || a.qNo - b.qNo);
   fs.writeFileSync(path.join(root, "lib/bank/all-questions.json"), `${JSON.stringify(merged)}\n`);
 
-  const questionsDir = path.join(root, "bank/questions");
-  for (const question of merged.filter((item) => item.refined)) {
-    const file = path.join(questionsDir, `${question.id}.json`);
-    if (!fs.existsSync(file)) continue;
-    const previous = JSON.parse(fs.readFileSync(file, "utf8"));
-    const stored = { ...question, solveIt: previous.solveIt };
-    if (!hasFigureOps(question) && previous.figureRender) stored.figureRender = previous.figureRender;
-    fs.writeFileSync(file, `${JSON.stringify(stored, null, 2)}\n`);
-  }
-  const refined = merged.filter((question) => question.refined).length;
-  console.log(JSON.stringify({ questions: merged.length, refined }));
+  console.log(JSON.stringify({ questions: merged.length, isRefined: merged.filter((question) => question.isRefined).length }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

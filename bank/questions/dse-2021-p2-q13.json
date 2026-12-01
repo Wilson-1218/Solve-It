@@ -46,88 +46,6 @@
     ],
     "strand": "Number and Algebra"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "第 1 個有 3 點 → 由第 n 個加到第 8 個",
-        "en": "The first has 3 dots → add on from pattern n up to the 8th"
-      },
-      "prompt": {
-        "zh-HK": "每一步加上 (2n+3) 點，n 從 1 加到 7。",
-        "en": "Each step adds (2n+3) dots, with n running from 1 to 7."
-      },
-      "hint": {
-        "zh-HK": "求和公式：Σn = n(n+1)/2，Σ 常數 = 項數乘常數。",
-        "en": "Σn = n(n+1)/2, and a constant adds once per step."
-      },
-      "solutionOps": [
-        {
-          "op": "addText",
-          "x": 36,
-          "y": 28,
-          "text": "locate",
-          "role": "solution",
-          "size": 16
-        }
-      ]
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 C。",
-        "en": "Option C."
-      },
-      "reason": {
-        "zh-HK": "把式子化到和某個選項完全相同，再停。",
-        "en": "Rewrite the expression until it matches one option, then stop."
-      },
-      "steps": [
-        {
-          "tex": "a_{8}=3+\\sum_{n=1}^{7}(2n+3)",
-          "note": {
-            "zh-HK": "共加 7 次。",
-            "en": "There are 7 additions."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "=3+2\\cdot\\dfrac{7\\cdot 8}{2}+3\\cdot 7=3+56+21=80",
-          "note": {
-            "zh-HK": "80 點。",
-            "en": "80 dots."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 C：80。",
-        "en": "The answer is C: 80."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is C. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "sequence"
-    ],
-    "mc": {
-      "answer": "C",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「63」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “63” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「75」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “75” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「99」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “99” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "C",
   "markingScheme": {
     "source": "official",
@@ -140,5 +58,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

@@ -38,79 +38,6 @@
     ],
     "strand": "Measures, Shape and Space"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "弦的中點 → 圓心到中點垂直於弦",
-        "en": "Midpoint of a chord → the line from the centre is perpendicular to the chord"
-      },
-      "prompt": {
-        "zh-HK": "圓 $x^2+y^2$−18x−20y+96 = 0，圓心 (9, 10)。弦的斜率是 4。",
-        "en": "The circle is $x^2+y^2$−18x−20y+96 = 0, so the centre is (9, 10). The chord has slope 4."
-      },
-      "hint": {
-        "zh-HK": "垂直斜率是 −1/4。",
-        "en": "The perpendicular slope is −1/4."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 C。",
-        "en": "Option C."
-      },
-      "reason": {
-        "zh-HK": "化到與一個選項相同就停。",
-        "en": "Stop when the expression matches one option."
-      },
-      "steps": [
-        {
-          "tex": "\\dfrac{t-10}{s-9}=-\\dfrac14",
-          "note": {
-            "zh-HK": "圓心到 (s, t) 的斜率。",
-            "en": "Slope from the centre to (s, t)."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "s+4t-49=0",
-          "note": {
-            "zh-HK": "4(t−10) = −(s−9)。",
-            "en": "4(t−10) = −(s−9)."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 C：s+4t−49=0。",
-        "en": "The answer is C: s+4t−49=0."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is C. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "circle"
-    ],
-    "mc": {
-      "answer": "C",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「s-4t-49=0」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “s-4t-49=0” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「s-4t+31=0」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “s-4t+31=0” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「s+4t+31=0」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “s+4t+31=0” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "C",
   "markingScheme": {
     "source": "official",
@@ -129,5 +56,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

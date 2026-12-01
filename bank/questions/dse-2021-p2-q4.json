@@ -37,86 +37,6 @@
     ],
     "strand": "Number and Algebra"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "兩個分式 → 通分 (n−6)(n−7)",
-        "en": "Two fractions → common denominator (n−6)(n−7)"
-      },
-      "prompt": {
-        "zh-HK": "分子是 6(n−7) − 7(n−6)。",
-        "en": "The numerator is 6(n−7) − 7(n−6)."
-      },
-      "hint": {
-        "zh-HK": "常數項 −42 和 +42 會消去。",
-        "en": "The constants −42 and +42 cancel."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 B。",
-        "en": "Option B."
-      },
-      "reason": {
-        "zh-HK": "把式子化到和某個選項完全相同，再停。",
-        "en": "Rewrite the expression until it matches one option, then stop."
-      },
-      "steps": [
-        {
-          "tex": "\\dfrac{6(n-7)-7(n-6)}{(n-6)(n-7)}",
-          "note": {
-            "zh-HK": "通分。",
-            "en": "Common denominator."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "=\\dfrac{6n-42-7n+42}{(n-6)(n-7)}=\\dfrac{-n}{(n-6)(n-7)}",
-          "note": {
-            "zh-HK": "分子是 −n。",
-            "en": "The numerator is −n."
-          }
-        },
-        {
-          "tex": "=\\dfrac{n}{(n-6)(7-n)}",
-          "note": {
-            "zh-HK": "把分母的 (n−7) 寫成 −(7−n)。",
-            "en": "Write (n−7) as −(7−n)."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 B：n/[(n−6)(7−n)]。",
-        "en": "The answer is B: n/[(n−6)(7−n)]."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 B。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is B. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "algebraic-fraction"
-    ],
-    "mc": {
-      "answer": "B",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「$\\dfrac{n}{(n-6)(n-7)}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “$\\dfrac{n}{(n-6)(n-7)}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「$\\dfrac{n+84}{(n-6)(n-7)}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “$\\dfrac{n+84}{(n-6)(n-7)}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「$\\dfrac{n+84}{(n-6)(7-n)}$.」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “$\\dfrac{n+84}{(n-6)(7-n)}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "B",
   "markingScheme": {
     "source": "official",
@@ -129,5 +49,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

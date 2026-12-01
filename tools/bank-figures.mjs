@@ -179,7 +179,8 @@ function render(ops, solutionShow, crop, solutionMaxStep) {
 /** Number solution strokes 1, 2, 3… and drop the legacy `given` role the v13.5.86 engine rejects. */
 export function numberSolutionOps(question) {
   let step = 1;
-  return (question?.solveIt?.locate?.solutionOps || []).map((op) => {
+  const source = question?.solveItSolution?.solutionOps || question?.solveIt?.locate?.solutionOps || [];
+  return source.map((op) => {
     const next = { ...op };
     if (next.role === "given") {
       delete next.role;

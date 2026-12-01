@@ -38,86 +38,6 @@
     ],
     "strand": "Number and Algebra"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "或 → 兩個解集取聯集",
-        "en": "Or → take the union of the two solution sets"
-      },
-      "prompt": {
-        "zh-HK": "9x+8 ≤ 4(x−3)，或者 6−7x > 20。",
-        "en": "9x+8 ≤ 4(x−3), or 6−7x > 20."
-      },
-      "hint": {
-        "zh-HK": "除以負數 −7 時要改不等號方向。",
-        "en": "Dividing by −7 reverses the inequality."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 C。",
-        "en": "Option C."
-      },
-      "reason": {
-        "zh-HK": "把式子化到和某個選項完全相同，再停。",
-        "en": "Rewrite the expression until it matches one option, then stop."
-      },
-      "steps": [
-        {
-          "tex": "5x\\le -20,\\ x\\le -4",
-          "note": {
-            "zh-HK": "第一式。",
-            "en": "The first inequality."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "-7x>14,\\ x<-2",
-          "note": {
-            "zh-HK": "第二式。",
-            "en": "The second inequality."
-          }
-        },
-        {
-          "tex": "x<-2",
-          "note": {
-            "zh-HK": "聯集是 x < −2。",
-            "en": "The union is x < −2."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 C：x < −2。",
-        "en": "The answer is C: x < −2."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 C。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is C. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "inequalities"
-    ],
-    "mc": {
-      "answer": "C",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「x$\\leq -4.$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “x$\\leq -4.$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「x$\\geq -4.$」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “x$\\geq -4.$” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「x>-2.」像是只做了一半。回到定位，核對題目要的是選項 C 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “x>-2.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option C, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "C",
   "markingScheme": {
     "source": "official",
@@ -136,5 +56,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

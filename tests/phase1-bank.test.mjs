@@ -6,7 +6,6 @@ import { DSE_TEMPLATES } from "../vendor/simple-diagram/dse-templates.mjs";
 import { renderRichMathHtml, renderTexFieldHtml } from "../lib/math/rich-math.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
-const twins = JSON.parse(fs.readFileSync("lib/catalogue/practice-twins.json", "utf8"));
 
 function leaves(question) {
   let count = 0;
@@ -19,10 +18,11 @@ function leaves(question) {
   return count;
 }
 
-test("fifteen years of papers total 961 questions and 40 twins", () => {
+test("fifteen years of papers total 961 official questions", () => {
   assert.equal(bank.length, 961);
-  assert.equal(twins.length, 40);
-  assert.equal(bank.filter((question) => question.refined).length, 83);
+  assert.equal(fs.existsSync("lib/catalogue/practice-twins.json"), false);
+  assert.equal(bank.filter((question) => question.isRefined).length, 0);
+  assert.equal(bank.filter((question) => question.solveIt || question.figureRender || question.refined).length, 0);
   const p1 = bank.filter((question) => question.paper === "P1");
   const p2 = bank.filter((question) => question.paper === "P2");
   assert.equal(p1.length, 286);
@@ -44,20 +44,31 @@ test("all 260 certified templates render an SVG", () => {
   }
 });
 
-test("the 83 refined locate, calculate, trap and distractor fields stay intact", () => {
+test("part figures stay on their own node and old write-ups are gone", () => {
   const files = fs.readdirSync("bank/questions").filter((name) => name.endsWith(".json"));
   assert.equal(files.length, 83);
   for (const name of files) {
     const stored = JSON.parse(fs.readFileSync(`bank/questions/${name}`, "utf8"));
-    const live = bank.find((question) => question.id === stored.id);
-    assert.ok(live?.refined, stored.id);
-    assert.deepEqual(live.solveIt.locate, stored.solveIt.locate);
-    assert.deepEqual(live.solveIt.calculate, stored.solveIt.calculate);
-    assert.deepEqual(live.solveIt.mc?.why, stored.solveIt.mc?.why);
-    assert.ok(live.solveIt.locate?.prompt?.["zh-HK"], stored.id);
-    assert.ok(live.solveIt.calculate?.steps?.length, stored.id);
-    assert.ok(live.solveIt.calculate?.trap?.["zh-HK"], stored.id);
+    assert.equal(stored.isRefined, false);
+    assert.equal(stored.solveIt, undefined);
+    assert.equal(stored.figureRender, undefined);
   }
+  const q12 = bank.find((question) => question.id === "dse-2025-p1-q12");
+  assert.equal(q12.figure.ops[0].id, "2025-P1-Q12a");
+  assert.equal(q12.parts.find((part) => part.label === "(b)").figure.ops[0].id, "2025-P1-Q12b");
+  assert.equal(q12.parts.find((part) => part.label === "(a)").figure, null);
+  const placed = {
+    "dse-2012-p1-q12": (question) => question.figure.ops[0].id === "2012-P1-Q12",
+    "dse-2013-p1-q10": (question) => question.parts.find((part) => part.label === "(b)").figure.ops[0].id === "2013-P1-Q10b",
+    "dse-2018-p1-q17": (question) =>
+      question.parts.find((part) => part.label === "(a)").figure.ops[0].id === "2018-P1-Q17a" &&
+      question.parts.find((part) => part.label === "(b)").figure.ops[0].id === "2018-P1-Q17b",
+    "dse-2024-p1-q18": (question) => question.parts.find((part) => part.label === "(b)").figure.ops[0].id === "2024-P1-Q18",
+  };
+  for (const [id, check] of Object.entries(placed)) {
+    assert.equal(check(bank.find((question) => question.id === id)), true, id);
+  }
+  assert.equal(JSON.stringify(bank).includes("評卷參考"), false);
 });
 
 test("answers and marking steps render with no raw dollars and no KaTeX error", () => {

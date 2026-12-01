@@ -37,87 +37,6 @@
     ],
     "strand": "Measures, Shape and Space"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "扇形面積 π、圓心角 90° → 先求半徑",
-        "en": "Sector area π and 90° → find the radius first"
-      },
-      "prompt": {
-        "zh-HK": "I 看半徑，II 看周界，III 看通過 O、A、B 的圓。",
-        "en": "I is the radius, II is the perimeter, and III is the circle through O, A and B."
-      },
-      "hint": {
-        "zh-HK": "∠AOB = 90°，所以 AB 是那個圓的直徑。",
-        "en": "∠AOB = 90°, so AB is the diameter of that circle."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 B。",
-        "en": "Option B."
-      },
-      "reason": {
-        "zh-HK": "把式子化到和某個選項完全相同，再停。",
-        "en": "Rewrite the expression until it matches one option, then stop."
-      },
-      "steps": [
-        {
-          "tex": "\\dfrac{90}{360}\\pi r^{2}=\\pi,\\ r=2",
-          "note": {
-            "zh-HK": "I 成立。",
-            "en": "I is true."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "2r+\\dfrac14\\cdot 2\\pi r=4+\\pi\\ne\\pi",
-          "note": {
-            "zh-HK": "II 不成立。",
-            "en": "II is false."
-          }
-        },
-        {
-          "tex": "AB=2\\sqrt{2},\\ \\pi\\left(\\sqrt{2}\\right)^{2}=2\\pi",
-          "note": {
-            "zh-HK": "半徑是 AB/2 = √2，III 成立。",
-            "en": "The radius is AB/2 = √2, so III is true."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 B：I and III only。",
-        "en": "The answer is B: I and III only."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 B。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is B. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "sector",
-      "circle"
-    ],
-    "mc": {
-      "answer": "B",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「I and II only」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “I and II only” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「II and III only」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “II and III only” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「I, II and III」像是只做了一半。回到定位，核對題目要的是選項 B 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “I, II and III” looks like a halfway result. Go back to Locate: the question asks for the complete result in option B, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "B",
   "markingScheme": {
     "source": "official",
@@ -139,5 +58,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

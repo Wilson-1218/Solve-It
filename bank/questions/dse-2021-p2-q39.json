@@ -46,85 +46,6 @@
     ],
     "strand": "Measures, Shape and Space"
   },
-  "solveIt": {
-    "methods": [
-      "circle-theorem",
-      "tangent",
-      "parallel-lines"
-    ],
-    "locate": {
-      "prompt": {
-        "zh-HK": "AC 是直徑，所以圓周角 ∠ADC 和 ∠ABC 都是 90°。切線與弦 CD 的夾角等於交錯弓形的圓周角。",
-        "en": "AC is a diameter, so the angles at D and B in the semicircle are 90°. The angle between the tangent and chord CD equals the angle in the alternate segment."
-      },
-      "hint": {
-        "zh-HK": "E、D、F 在同一條切線上，∠EDC 和 ∠CDF 互補，不是相等。",
-        "en": "E, D and F lie on the same tangent, so angle EDC and angle CDF are supplementary, not equal."
-      },
-      "solutionOps": [
-        {
-          "op": "addAngleArc",
-          "id": "acb",
-          "vertex": "C",
-          "arm1": "A",
-          "arm2": "B",
-          "text": "67°"
-        }
-      ],
-      "trigger": {
-        "zh-HK": "直徑上的圓周角 → 先標 90°",
-        "en": "Angle in a semicircle → mark 90° first"
-      }
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "切線弦角給出 ∠DAC = 49°，再在 △CED 求 18°。",
-        "en": "The tangent-chord angle gives angle DAC = 49°. Triangle CED then gives 18°."
-      },
-      "reason": {
-        "zh-HK": "AB ∥ EC，所以 ∠BAC = ∠ACE。∠ACD = ∠DCE + ∠ACE。",
-        "en": "AB ∥ EC, so angle BAC = angle ACE. Angle ACD = angle DCE + angle ACE."
-      },
-      "steps": [
-        {
-          "tex": "\\angle ACD=41^{\\circ}=18^{\\circ}+(90^{\\circ}-\\angle ACB)",
-          "note": {
-            "zh-HK": "所以 ∠ACB = 67°。答案 D。",
-            "en": "So angle ACB = 67°. Answer D."
-          },
-          "chip": {
-            "zh-HK": "切線弦角",
-            "en": "tangent-chord"
-          }
-        }
-      ],
-      "result": {
-        "zh-HK": "∠ACB = 67°，選 D。",
-        "en": "Angle ACB = 67°. Choose D."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 D。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is D. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "mc": {
-      "answer": "D",
-      "why": {
-        "A": {
-          "zh-HK": "選 A 很常見，因為「$49^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option A is tempting because “$49^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
-        },
-        "B": {
-          "zh-HK": "選 B 很常見，因為「$57^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “$57^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「$59^{\\circ}$.」像是只做了一半。回到定位，核對題目要的是選項 D 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “$59^{\\circ}$.” looks like a halfway result. Go back to Locate: the question asks for the complete result in option D, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "D",
   "markingScheme": {
     "source": "official",
@@ -146,5 +67,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

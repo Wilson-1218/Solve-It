@@ -53,7 +53,7 @@ export function BankBlock({ questions, initialYear = "all" }: { questions: BankQ
     if (paper !== "all" && question.paper !== paper) return false;
     if (!sectionMatches(question, section)) return false;
     if (topic !== "all" && question.topics?.primaryTopic !== topic && !question.topics?.topicIds?.includes(topic)) return false;
-    if (scope === "refined" && !question.refined) return false;
+    if (scope === "refined" && !question.isRefined) return false;
     return true;
   });
   if (!questions.length) return null;
@@ -115,7 +115,7 @@ export function BankBlock({ questions, initialYear = "all" }: { questions: BankQ
               {locale === "zh-HK" ? "全部 961" : "All 961"}
             </button>
             <button type="button" className={cn("border px-2 py-1", scope === "refined" && "bg-[#111827] text-white")} onClick={() => setScope("refined")}>
-              {locale === "zh-HK" ? "精修 83" : "Refined 83"}
+              {locale === "zh-HK" ? "已精修" : "Refined"}
             </button>
           </div>
         </div>

@@ -37,86 +37,6 @@
     ],
     "strand": "Number and Algebra"
   },
-  "solveIt": {
-    "locate": {
-      "trigger": {
-        "zh-HK": "|(α+i)| = |(α−i)| → w 的模是 1",
-        "en": "|(α+i)| = |(α−i)| → the modulus of w is 1"
-      },
-      "prompt": {
-        "zh-HK": "w = (α+i)/(α−i)。u = w+1/w，v = w−1/w。",
-        "en": "w = (α+i)/(α−i). Then u = w+1/w and v = w−1/w."
-      },
-      "hint": {
-        "zh-HK": "模是 1 時，1/w 是 w 的共軛。",
-        "en": "When the modulus is 1, 1/w is the conjugate of w."
-      },
-      "solutionOps": []
-    },
-    "calculate": {
-      "chosen": {
-        "zh-HK": "選項 A。",
-        "en": "Option A."
-      },
-      "reason": {
-        "zh-HK": "化到與一個選項相同就停。",
-        "en": "Stop when the expression matches one option."
-      },
-      "steps": [
-        {
-          "tex": "\\dfrac{1}{w}=\\bar w",
-          "note": {
-            "zh-HK": "所以 u = 2 Re(w)，是實數。I 成立。",
-            "en": "So u = 2 Re(w), which is real. I is true."
-          },
-          "mark": "1M"
-        },
-        {
-          "tex": "v=2i\\,\\operatorname{Im}(w)",
-          "note": {
-            "zh-HK": "v 的實部是 0。II 成立。",
-            "en": "The real part of v is 0. II is true."
-          }
-        },
-        {
-          "tex": "\\operatorname{Im}(2w)=2\\operatorname{Im}(w)",
-          "note": {
-            "zh-HK": "III 只有虛部是 0 才成立，所以不是必然。",
-            "en": "III holds only when the imaginary part is 0, so it is not always true."
-          },
-          "mark": "1A"
-        }
-      ],
-      "result": {
-        "zh-HK": "答案是 A：I and II only。",
-        "en": "The answer is A: I and II only."
-      },
-      "trap": {
-        "zh-HK": "干擾項通常只差一個符號、一個指數或少做一次因式分解。正確是 A。選了相鄰的式子又沒有回到定位核對，整題失分。",
-        "en": "A distractor usually differs by one sign, one index, or a missed factorisation. The answer is A. Choosing the neighbour and not checking it against Locate loses the question."
-      }
-    },
-    "methods": [
-      "complex-number"
-    ],
-    "mc": {
-      "answer": "A",
-      "why": {
-        "B": {
-          "zh-HK": "選 B 很常見，因為「I and III only」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option B is tempting because “I and III only” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
-        },
-        "C": {
-          "zh-HK": "選 C 很常見，因為「II and III only」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option C is tempting because “II and III only” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
-        },
-        "D": {
-          "zh-HK": "選 D 很常見，因為「I, II and III」像是只做了一半。回到定位，核對題目要的是選項 A 的完整結果，停在這裡會失整題。",
-          "en": "Option D is tempting because “I, II and III” looks like a halfway result. Go back to Locate: the question asks for the complete result in option A, and stopping here loses the question."
-        }
-      }
-    }
-  },
   "answer": "A",
   "markingScheme": {
     "source": "official",
@@ -138,5 +58,5 @@
       }
     ]
   },
-  "refined": true
+  "isRefined": false
 }

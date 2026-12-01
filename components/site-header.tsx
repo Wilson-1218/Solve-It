@@ -27,8 +27,20 @@ export function SiteHeader() {
           </span>
         </Link>
         <HeaderTrail />
-        <nav className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <nav className="ml-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
           <QuickJump />
+          <Link
+            href="/solve"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+          >
+            ✨ 貼上解題 JSON（AI 解題器）
+          </Link>
+          <Link
+            href="/aisolve.html"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+          >
+            aisolve.html
+          </Link>
           <Link
             href="/papers"
             className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"

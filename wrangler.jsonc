@@ -9,6 +9,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "STAGING",
+      "id": "09c20b213a604d9f8886dbdf23594bd5"
+    }
+  ],
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",

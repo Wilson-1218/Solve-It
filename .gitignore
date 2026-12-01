@@ -49,4 +49,5 @@ next-env.d.ts
 
 # pasted solutions waiting for review
 /data/staging.json
+/data/approved.json
 /data/approved-patch.json

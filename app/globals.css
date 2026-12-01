@@ -126,6 +126,30 @@
   color: inherit;
 }
 
+.step-line {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+}
+
+.step-line .katex-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .step-line {
+    overflow-wrap: anywhere;
+  }
+  .step-line .katex {
+    font-size: 0.92em;
+  }
+}
+
 header,
 footer {
   background-color: var(--background);

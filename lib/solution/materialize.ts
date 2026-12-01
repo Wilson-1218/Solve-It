@@ -1,6 +1,7 @@
 import type { BankQuestion } from "@/lib/bank/types";
 import { loadBankQuestions } from "@/lib/bank/load";
 import type { SolveItSolution } from "@/lib/solution/schema";
+import { mergeParts, treeHasSolution } from "@/lib/solution/merge.mjs";
 
 type Op = { op?: string; role?: string; id?: string };
 
@@ -16,6 +17,9 @@ export function materializeQuestion(raw: Record<string, unknown>): BankQuestion 
   const figure = questionOps.length
     ? { id: "pasted", ops: questionOps }
     : ((raw.figure as BankQuestion["figure"]) || base?.figure || null);
+  const incomingParts = Array.isArray(raw.parts) ? (raw.parts as BankQuestion["parts"]) : [];
+  const parts = base ? mergeParts(base.parts, incomingParts) : incomingParts;
+  const refined = Boolean(solution || treeHasSolution(parts));
   return {
     ...(base || {
       id,
@@ -35,10 +39,10 @@ export function materializeQuestion(raw: Record<string, unknown>): BankQuestion 
     ...raw,
     id,
     stem: String(raw.stem || base?.stem || ""),
-    parts: (raw.parts as BankQuestion["parts"]) || base?.parts || [],
+    parts,
     choices: (raw.choices as BankQuestion["choices"]) || base?.choices || [],
     figure,
-    isRefined: Boolean(solution),
+    isRefined: refined,
     solveItSolution: solution,
     diagramOps,
   } as BankQuestion;

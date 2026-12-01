@@ -10,6 +10,7 @@
     "lint": "eslint",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "bank:sync": "node tools/sync-question-bank.mjs",
+    "apply-patch": "node tools/apply-patch.mjs",
     "audit:visual": "node tools/export-visual-audit.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",

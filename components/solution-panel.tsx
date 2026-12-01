@@ -4,6 +4,12 @@ import { RichMathText } from "@/components/rich-math-text";
 import type { SolveItSolution } from "@/lib/solution/schema";
 import { cn } from "@/lib/utils";
 
+const stepLineStyle = {
+  overflowX: "auto" as const,
+  maxWidth: "100%",
+  WebkitOverflowScrolling: "touch" as const,
+};
+
 export function SolutionPanel({
   solution,
   openStep,
@@ -18,8 +24,8 @@ export function SolutionPanel({
       <section className="border border-[#fecaca] bg-[#fef2f2] p-3">
         <h3 className="font-heading text-xl text-[#dc2626]">定位</h3>
         <ol className="mt-2 space-y-2">
-          {solution.locate.map((beat, index) => (
-            <li key={index} className="leading-7">
+          {(solution.locate || []).map((beat, index) => (
+            <li key={index} className="step-line leading-7" style={stepLineStyle}>
               <span className="rounded-full bg-white px-2 py-0.5">看到：<RichMathText text={beat.see} /></span>
               <span className="mx-1">→</span>
               <span className="rounded-full bg-white px-2 py-0.5">先做：<RichMathText text={beat.do} /></span>
@@ -30,11 +36,12 @@ export function SolutionPanel({
       <section className="border border-[#bfdbfe] bg-[#eff6ff] p-3">
         <h3 className="font-heading text-xl text-[#2563eb]">計算</h3>
         <ol className="mt-2 space-y-2">
-          {solution.steps.map((step) => (
+          {(solution.steps || []).map((step) => (
             <li key={step.step}>
               <button
                 type="button"
-                className={cn("w-full rounded px-2 py-1 text-left", openStep === step.step && "bg-white ring-1 ring-[#dc2626]")}
+                className={cn("step-line w-full rounded px-2 py-1 text-left", openStep === step.step && "bg-white ring-1 ring-[#dc2626]")}
+                style={stepLineStyle}
                 onClick={() => onOpenStep(step.step)}
               >
                 <span className="mr-2 rounded bg-[#2563eb] px-1.5 py-0.5 text-xs text-white">{step.markCode}</span>

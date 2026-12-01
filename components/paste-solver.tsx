@@ -49,15 +49,20 @@ export function PasteSolver() {
       setMessage(body.error || "沒有批准。");
       return;
     }
-    const blob = new Blob([JSON.stringify(body.patch, null, 2)], { type: "application/json" });
+    setMessage(`已寫入線上題庫：${body.id}`);
+    await loadQueue();
+  }
+
+  async function exportApproved() {
+    const response = await fetch("/api/approved");
+    const body = await response.json();
+    const blob = new Blob([JSON.stringify(body.questions || [], null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${id}.approved.json`;
+    link.download = "approved-patch.json";
     link.click();
     URL.revokeObjectURL(url);
-    setMessage("已批准，並下載入庫補丁。");
-    await loadQueue();
   }
 
   const refinements = pending.filter((item) => item.kind === "refinement");
@@ -88,9 +93,14 @@ export function PasteSolver() {
           送進待批
         </button>
         {admin ? (
-          <button type="button" className="border px-3 py-1" onClick={loadQueue}>
-            開啟待批抽屜
-          </button>
+          <>
+            <button type="button" className="border px-3 py-1" onClick={loadQueue}>
+              開啟待批抽屜
+            </button>
+            <button type="button" className="border px-3 py-1" onClick={exportApproved}>
+              📦 匯出全部已批准 Patch JSON
+            </button>
+          </>
         ) : null}
       </div>
       {message ? <p className="mt-3 text-sm">{message}</p> : null}

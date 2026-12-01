@@ -198,20 +198,31 @@ function renderOps(ops, solutionShow, solutionMaxStep) {
   return svg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "");
 }
 
+/** Solution strokes on this figure, plus strokes from child parts that have no figure of their own. */
+function solutionOn(node) {
+  const own = numberSolutionOps(node);
+  const nested = [];
+  for (const part of node?.parts || []) {
+    if (part?.figure?.ops?.length) continue;
+    nested.push(...solutionOn(part));
+  }
+  return [...own, ...nested];
+}
+
 /**
- * One SVG per printed figure. Solution strokes overlay the root figure only,
- * and `solutionMaxStep` hides later red steps.
+ * One SVG per printed figure. Each figure gets the solution strokes that belong
+ * to it. `solutionMaxStep` hides later red steps.
  */
 export function renderLiveFigures(question, { solutionShow = false, solutionMaxStep = null } = {}) {
-  const solutionOps = numberSolutionOps(question);
   const figures = [];
-  const visit = (node, overlay) => {
+  const visit = (node) => {
     const ops = node?.figure?.ops;
     if (Array.isArray(ops) && ops.length) {
-      const withSolution = overlay && solutionOps.length ? [...ops, ...solutionOps] : ops;
+      const solutionOps = solutionOn(node);
+      const withSolution = solutionOps.length ? [...ops, ...solutionOps] : ops;
       let svg;
       try {
-        svg = renderOps(withSolution, overlay && solutionShow, overlay ? solutionMaxStep : null);
+        svg = renderOps(withSolution, solutionShow && solutionOps.length > 0, solutionOps.length ? solutionMaxStep : null);
       } catch {
         svg = renderOps(ops, false, null);
       }
@@ -221,9 +232,9 @@ export function renderLiveFigures(question, { solutionShow = false, solutionMaxS
         svg,
       });
     }
-    for (const part of node?.parts || []) visit(part, false);
+    for (const part of node?.parts || []) visit(part);
   };
-  visit(question, true);
+  visit(question);
   return figures;
 }
 

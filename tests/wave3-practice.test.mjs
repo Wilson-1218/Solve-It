@@ -34,7 +34,7 @@ function pasted(raw) {
 test("the forty twin practices and the old overlays are gone", () => {
   assert.equal(fs.existsSync("lib/catalogue/practice-twins.json"), false);
   assert.equal(fs.existsSync("lib/catalogue/practice-twins.ts"), false);
-  assert.equal(fs.readdirSync("content/bank-overlays").length, 0);
+  assert.equal(fs.readdirSync("content/bank-overlays").filter((name) => !name.startsWith(".")).length, 0);
 });
 
 test("a pasted refinement draws red construction on the official template", () => {

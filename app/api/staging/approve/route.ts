@@ -14,7 +14,8 @@ export async function POST(request: Request) {
   if (!item) return NextResponse.json({ error: "找不到這一題。" }, { status: 404 });
   return NextResponse.json({
     ok: true,
-    patch: item.question,
-    note: "把這份 JSON 交回倉庫提交，才會寫進下一版題庫。",
+    live: true,
+    id: item.id,
+    patch: item,
   });
 }

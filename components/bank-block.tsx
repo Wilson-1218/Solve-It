@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BankQuestionCard } from "@/components/bank-question";
 import { useLocale } from "@/components/locale-provider";
 import { allTopics } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
 import type { BankQuestion } from "@/lib/bank/types";
+import { mergeApproved } from "@/lib/solution/merge.mjs";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -43,12 +44,29 @@ export function BankBlock({ questions, initialYear = "all" }: { questions: BankQ
     }
     return [...ids].sort();
   }, [questions]);
+  const [approved, setApproved] = useState<BankQuestion[]>([]);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/approved")
+      .then((response) => response.json())
+      .then((body) => {
+        if (live) setApproved(body.questions || []);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  const source = useMemo(
+    () => (approved.length ? (mergeApproved(questions, approved) as BankQuestion[]) : questions),
+    [questions, approved],
+  );
   const [paper, setPaper] = useState<(typeof papers)[number]["id"]>("all");
   const [section, setSection] = useState<(typeof sections)[number]["id"]>("all");
   const [year, setYear] = useState(initialYear);
   const [topic, setTopic] = useState("all");
   const [scope, setScope] = useState<"all" | "refined">("all");
-  const filtered = questions.filter((question) => {
+  const filtered = source.filter((question) => {
     if (year !== "all" && String(question.year) !== year) return false;
     if (paper !== "all" && question.paper !== paper) return false;
     if (!sectionMatches(question, section)) return false;

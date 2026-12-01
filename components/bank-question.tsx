@@ -8,6 +8,13 @@ import { SolutionPanel } from "@/components/solution-panel";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankPart, BankQuestion, Bilingual } from "@/lib/bank/types";
+import { treeHasSolution } from "@/lib/solution/merge.mjs";
+
+const stepLineStyle = {
+  overflowX: "auto" as const,
+  maxWidth: "100%",
+  WebkitOverflowScrolling: "touch" as const,
+};
 import { readMastery, topicIdsOf, writeMastery } from "@/lib/mastery";
 import { cn } from "@/lib/utils";
 
@@ -59,7 +66,7 @@ function MarkingList({ steps }: { steps: Array<{ latex: string; markCode?: strin
   return (
     <ol className="mt-2 space-y-1 border-l-2 border-[#bfdbfe] pl-3">
       {steps.map((step, index) => (
-        <li key={index} className="leading-7">
+        <li key={index} className="step-line leading-7" style={stepLineStyle}>
           {step.markCode ? (
             <span className="mr-2 rounded bg-[#2563eb] px-1.5 py-0.5 text-xs text-white">{step.markCode}</span>
           ) : null}
@@ -74,64 +81,84 @@ function Parts({
   parts,
   depth,
   marksLabel,
-  solutionOps,
-  showWork,
-  maxStep,
-  onShowWork,
-  onMaxStep,
+  onBubble,
 }: {
   parts: BankPart[];
   depth: number;
   marksLabel: string;
-  solutionOps: unknown[];
-  showWork: boolean;
-  maxStep: number;
-  onShowWork: (value: boolean) => void;
-  onMaxStep: (step: number) => void;
+  onBubble: (id: string, step: number | null, ops: unknown[]) => void;
 }) {
   return (
-    <ol className="m-0 list-none space-y-3 p-0" style={{ listStyle: "none", paddingLeft: 0 }}>
+    <ol className="m-0 min-w-0 list-none space-y-3 p-0" style={{ listStyle: "none", paddingLeft: 0 }}>
       {parts.map((part) => (
-        <li key={part.id} className="grid grid-cols-[3.2rem_minmax(0,1fr)_auto] gap-x-2" style={{ marginLeft: depth * 16 }}>
-          <span className="pt-0.5 font-medium text-[#111827]">{part.label}</span>
-          <div>
-            {part.stem ? <PaperStem text={part.stem} /> : null}
-            {part.figure?.ops?.length ? (
-              <FigureStage
-                ops={part.figure.ops}
-                solutionOps={solutionOps}
-                showWork={showWork}
-                maxStep={maxStep}
-                onShowWork={onShowWork}
-                onMaxStep={onMaxStep}
-              />
-            ) : null}
-            {part.answer ? (
-              <p className="mt-2 leading-7">
-                <span className="font-medium">答案 </span>
-                <RichMathText text={part.answer} />
-              </p>
-            ) : null}
-            <MarkingList steps={part.markingScheme?.steps || []} />
-            {part.parts?.length ? (
-              <div className="mt-2">
-                <Parts
-                  parts={part.parts}
-                  depth={depth + 1}
-                  marksLabel={marksLabel}
-                  solutionOps={solutionOps}
-                  showWork={showWork}
-                  maxStep={maxStep}
-                  onShowWork={onShowWork}
-                  onMaxStep={onMaxStep}
-                />
-              </div>
-            ) : null}
-          </div>
-          <MarkTag marks={part.marks} label={marksLabel} />
-        </li>
+        <PartView key={part.id} part={part} depth={depth} marksLabel={marksLabel} onBubble={onBubble} />
       ))}
     </ol>
+  );
+}
+
+function PartView({
+  part,
+  depth,
+  marksLabel,
+  onBubble,
+}: {
+  part: BankPart;
+  depth: number;
+  marksLabel: string;
+  onBubble: (id: string, step: number | null, ops: unknown[]) => void;
+}) {
+  const own = part.solveItSolution || null;
+  const ownOps = (own?.solutionOps || []) as unknown[];
+  const [showWork, setShowWork] = useState(false);
+  const [maxStep, setMaxStep] = useState(1);
+  const hasFigure = Boolean(part.figure?.ops?.length);
+
+  function openStep(step: number) {
+    setShowWork(true);
+    setMaxStep(step);
+    if (!hasFigure) onBubble(part.id, step, ownOps);
+  }
+
+  return (
+    <li className="min-w-0 sm:grid sm:grid-cols-[3.2rem_minmax(0,1fr)_auto] sm:gap-x-2" style={{ marginLeft: depth * 12 }}>
+      <div className="mb-1 flex items-baseline justify-between gap-2 sm:contents">
+        <span className="pt-0.5 font-medium text-[#111827]">{part.label}</span>
+        <span className="sm:hidden"><MarkTag marks={part.marks} label={marksLabel} /></span>
+      </div>
+      <div className="min-w-0">
+        {part.stem ? <PaperStem text={part.stem} /> : null}
+        {hasFigure ? (
+          <FigureStage
+            ops={part.figure?.ops || []}
+            solutionOps={ownOps}
+            showWork={showWork}
+            maxStep={maxStep}
+            onShowWork={(value) => {
+              setShowWork(value);
+              if (!value) onBubble(part.id, null, []);
+            }}
+            onMaxStep={(step) => openStep(step)}
+          />
+        ) : null}
+        {own ? (
+          <SolutionPanel solution={own} openStep={showWork ? maxStep : null} onOpenStep={openStep} />
+        ) : null}
+        {part.answer ? (
+          <p className="mt-2 leading-7">
+            <span className="font-medium">答案 </span>
+            <RichMathText text={part.answer} />
+          </p>
+        ) : null}
+        <MarkingList steps={part.markingScheme?.steps || []} />
+        {part.parts?.length ? (
+          <div className="mt-2 min-w-0">
+            <Parts parts={part.parts} depth={depth + 1} marksLabel={marksLabel} onBubble={onBubble} />
+          </div>
+        ) : null}
+      </div>
+      <div className="hidden sm:block"><MarkTag marks={part.marks} label={marksLabel} /></div>
+    </li>
   );
 }
 
@@ -151,12 +178,16 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   const figureRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const [maxStep, setMaxStep] = useState(1);
+  const [bubbles, setBubbles] = useState<Record<string, { step: number; ops: unknown[] }>>({});
   const locate = question.solveIt?.locate;
   const calculate = question.solveIt?.calculate;
   const hasLocate = Boolean(textOf(locate?.prompt, "zh-HK") || textOf(locate?.prompt, "en"));
   const hasCalc = Boolean(calculate?.steps?.length);
   const solutionOps = (question.solveItSolution?.solutionOps || []) as unknown[];
-  const refined = Boolean(question.isRefined && question.solveItSolution);
+  const refined = Boolean(question.isRefined && (question.solveItSolution || treeHasSolution(question.parts)));
+  const pinnedOps = Object.values(bubbles).flatMap((item) =>
+    item.ops.filter((op) => Number((op as { solutionStep?: number }).solutionStep ?? 1) <= item.step),
+  );
   const guide = mode === "guide";
   const trigger = textOf(locate?.trigger, locale).trim();
   const prompt = textOf(locate?.prompt, locale).trim();
@@ -336,7 +367,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                   <li
                     key={index}
                     ref={(node) => { stepRefs.current[index] = node; }}
-                    className={cn("rounded px-1", flash === index && "step-flash")}
+                    className={cn("step-line rounded px-1", flash === index && "step-flash")}
+                    style={stepLineStyle}
                     onMouseEnter={() => { setShowWork(true); setSolutionHot(false); setHot([...tokensForStep(step)]); }}
                     onMouseLeave={() => setHot([])}
                     onClick={() => { setShowWork(true); setSolutionHot(false); setHot([...tokensForStep(step)]); }}
@@ -405,7 +437,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
   );
 
   return (
-    <article id={question.id} className="sketch scroll-mt-24 px-4 py-5 text-[#111827]">
+    <article id={question.id} className="sketch min-w-0 max-w-full scroll-mt-24 px-4 py-5 text-[#111827]">
       <header className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
         <p>
           {practice
@@ -416,12 +448,13 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
         </p>
         <MarkTag marks={question.marks} label={copy.marks[locale]} />
       </header>
-      <div className="mt-3">
+      <div className="mt-3 min-w-0">
         <PaperStem text={textOf(question.stemI18n, locale) || question.stem} />
         {question.figure?.ops?.length ? (
           <FigureStage
             ops={question.figure.ops}
             solutionOps={solutionOps}
+            pinnedOps={pinnedOps}
             showWork={showWork}
             maxStep={maxStep}
             onShowWork={setShowWork}
@@ -451,11 +484,14 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
                 parts={question.parts}
                 depth={0}
                 marksLabel={copy.marks[locale]}
-                solutionOps={solutionOps}
-                showWork={showWork}
-                maxStep={maxStep}
-                onShowWork={setShowWork}
-                onMaxStep={setMaxStep}
+                onBubble={(id, step, ops) => {
+                  setBubbles((current) => {
+                    const next = { ...current };
+                    if (step == null) delete next[id];
+                    else next[id] = { step, ops };
+                    return next;
+                  });
+                }}
               />
             </div>
           ) : null}

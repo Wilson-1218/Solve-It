@@ -13,6 +13,7 @@ export type BankPart = {
   parts: BankPart[];
   answer?: string;
   markingScheme?: MarkingScheme | null;
+  solveItSolution?: import("@/lib/solution/schema").SolveItSolution | null;
 };
 
 export type BankFigure = {

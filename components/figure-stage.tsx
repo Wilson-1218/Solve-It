@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 export function FigureStage({
   ops,
   solutionOps = [],
+  pinnedOps = [],
   showWork,
   maxStep,
   onShowWork,
@@ -14,6 +15,7 @@ export function FigureStage({
 }: {
   ops: unknown[];
   solutionOps?: unknown[];
+  pinnedOps?: unknown[];
   showWork: boolean;
   maxStep: number;
   onShowWork: (value: boolean) => void;
@@ -21,16 +23,18 @@ export function FigureStage({
 }) {
   const count = solutionOps.length;
   const svg = useMemo(() => {
+    const pinned = pinnedOps.map((op) => ({ ...(op as object), role: "solution", solutionStep: 1 }));
     const question = {
       figure: { id: "live", ops },
       parts: [],
-      solveItSolution: { solutionOps },
+      solveItSolution: { solutionOps: [...(showWork ? solutionOps : []), ...pinned] },
     };
+    const draw = showWork || pinned.length > 0;
     return renderLiveFigures(question, {
-      solutionShow: showWork,
-      solutionMaxStep: showWork ? maxStep : null,
+      solutionShow: draw,
+      solutionMaxStep: showWork ? Math.max(maxStep, pinned.length ? 1 : 0) : pinned.length ? 1 : null,
     })[0]?.svg || "";
-  }, [ops, solutionOps, showWork, maxStep]);
+  }, [ops, solutionOps, pinnedOps, showWork, maxStep]);
   if (!svg) return null;
 
   return (

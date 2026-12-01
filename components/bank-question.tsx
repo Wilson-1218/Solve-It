@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { RichMathText } from "@/components/rich-math-text";
 import { MarkTag, PaperStem } from "@/components/bank-stem";
 import { FigureStage } from "@/components/figure-stage";
@@ -113,7 +113,7 @@ function PartView({
   );
 }
 
-export function BankQuestionCard({ question }: { question: BankQuestion }) {
+export function BankQuestionCard({ question, pager = null }: { question: BankQuestion; pager?: ReactNode }) {
   const { locale } = useLocale();
   const copy = messages.bank;
   const [showWork, setShowWork] = useState(false);
@@ -161,7 +161,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
 
   return (
     <article id={question.id} className="sketch min-w-0 max-w-full scroll-mt-24 px-4 py-5 text-[#111827]">
-      <header className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+      <header className="flex min-w-0 flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
         <p>
           {practice
             ? question.section === "B"
@@ -171,6 +172,8 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
         </p>
         <MarkTag marks={question.marks} label={copy.marks[locale]} />
       </header>
+      {pager ? <div className="ml-auto">{pager}</div> : null}
+      </div>
       <div className="mt-3 min-w-0 max-w-full">
         <PaperStem text={textOf(question.stemI18n, locale) || question.stem} />
         {question.figure?.ops?.length ? (
@@ -277,6 +280,7 @@ export function BankQuestionCard({ question }: { question: BankQuestion }) {
           />
         ) : null}
       </div>
+      {pager ? <div className="mt-4 flex justify-end border-t border-[#e5e7eb] pt-3">{pager}</div> : null}
     </article>
   );
 }

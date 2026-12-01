@@ -14,46 +14,43 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-transparent bg-white">
-      <div className="flex items-center gap-3 px-4 py-3">
-        <Link href="/" className="flex min-w-0 items-center gap-3 lg:hidden">
+      <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+        <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
           <Mark />
-          <span className="min-w-0">
-            <span className="font-heading block text-[1.35rem] leading-none font-medium tracking-tight">
-              {messages.brand.name}
-            </span>
-            <span className="mt-1 block truncate text-xs text-muted-foreground">
-              {messages.brand.subtitle[locale]}
-            </span>
+          <span className="font-heading whitespace-nowrap text-lg leading-none font-medium tracking-tight">
+            {messages.brand.name}
           </span>
         </Link>
         <HeaderTrail />
-        <nav className="ml-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+        <nav className="ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1">
           <QuickJump />
           <Link
             href="/solve"
-            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+            className="shrink-0 whitespace-nowrap rounded-lg px-1.5 py-1 text-xs font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
           >
-            ✨ 貼上解題 JSON（AI 解題器）
+            <span className="sm:hidden">✨ AI 解題</span>
+            <span className="hidden sm:inline">✨ 貼上解題 JSON（AI 解題器）</span>
           </Link>
           <Link
             href="/aisolve.html"
-            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+            className="shrink-0 whitespace-nowrap rounded-lg px-1.5 py-1 text-xs font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
           >
-            aisolve.html
+            <span className="sm:hidden">AI 指引</span>
+            <span className="hidden sm:inline">aisolve.html</span>
           </Link>
           <Link
             href="/papers"
-            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+            className="hidden shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted sm:inline"
           >
             {messages.nav.papers[locale]}
           </Link>
           <Link
             href="/topics"
-            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+            className="hidden shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground hover:bg-muted sm:inline"
           >
             {messages.nav.topics[locale]}
           </Link>
-          <div role="group" aria-label={messages.locale.label[locale]} className="flex items-baseline gap-2 text-sm">
+          <div role="group" aria-label={messages.locale.label[locale]} className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap text-xs sm:gap-2 sm:text-sm">
             <button
               type="button"
               aria-pressed={locale === "zh-HK"}

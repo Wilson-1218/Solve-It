@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BankQuestionCard } from "@/components/bank-question";
 import { useLocale } from "@/components/locale-provider";
-import { allTopics } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
 import type { BankQuestion } from "@/lib/bank/types";
 import { mergeApproved } from "@/lib/solution/merge.mjs";
@@ -19,9 +18,9 @@ const sections = [
 ] as const;
 
 const papers = [
-  { id: "all", zh: "卷一＋卷二", en: "Paper 1 + 2" },
-  { id: "P1", zh: "卷一", en: "Paper 1" },
-  { id: "P2", zh: "卷二", en: "Paper 2" },
+  { id: "all", zh: "卷一＋卷二", en: "Paper 1+2" },
+  { id: "P1", zh: "卷一 P1", en: "P1" },
+  { id: "P2", zh: "卷二 P2", en: "P2" },
 ] as const;
 
 function sectionMatches(question: BankQuestion, section: (typeof sections)[number]["id"]) {
@@ -32,19 +31,27 @@ function sectionMatches(question: BankQuestion, section: (typeof sections)[numbe
   return question.section === section;
 }
 
-export function BankBlock({ questions, initialYear = "all" }: { questions: BankQuestion[]; initialYear?: string }) {
+export function BankBlock({
+  questions,
+  initialYear = "all",
+  capsule = "topic",
+}: {
+  questions: BankQuestion[];
+  initialYear?: string;
+  capsule?: "topic" | "paper";
+}) {
   const { locale } = useLocale();
   const copy = messages.bank;
   const years = useMemo(() => [...new Set(questions.map((question) => question.year))].sort(), [questions]);
-  const topicIds = useMemo(() => {
-    const ids = new Set<string>();
-    for (const question of questions) {
-      if (question.topics?.primaryTopic) ids.add(question.topics.primaryTopic);
-      for (const id of question.topics?.topicIds || []) ids.add(id);
-    }
-    return [...ids].sort();
-  }, [questions]);
   const [approved, setApproved] = useState<BankQuestion[]>([]);
+  const [paper, setPaper] = useState<(typeof papers)[number]["id"]>("all");
+  const [section, setSection] = useState<(typeof sections)[number]["id"]>("all");
+  const [year, setYear] = useState(initialYear);
+  const [scope, setScope] = useState<"all" | "refined">("all");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [indexOpen, setIndexOpen] = useState(true);
+  const focusRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     let live = true;
     fetch("/api/approved")
@@ -57,58 +64,77 @@ export function BankBlock({ questions, initialYear = "all" }: { questions: BankQ
       live = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 639px)").matches) setIndexOpen(false);
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (id) setSelectedId(id);
+  }, []);
+
   const source = useMemo(
     () => (approved.length ? (mergeApproved(questions, approved) as BankQuestion[]) : questions),
     [questions, approved],
   );
-  const [paper, setPaper] = useState<(typeof papers)[number]["id"]>("all");
-  const [section, setSection] = useState<(typeof sections)[number]["id"]>("all");
-  const [year, setYear] = useState(initialYear);
-  const [topic, setTopic] = useState("all");
-  const [scope, setScope] = useState<"all" | "refined">("all");
   const filtered = source.filter((question) => {
     if (year !== "all" && String(question.year) !== year) return false;
     if (paper !== "all" && question.paper !== paper) return false;
     if (!sectionMatches(question, section)) return false;
-    if (topic !== "all" && question.topics?.primaryTopic !== topic && !question.topics?.topicIds?.includes(topic)) return false;
     if (scope === "refined" && !question.isRefined) return false;
     return true;
   });
+  const currentIndex = Math.max(0, filtered.findIndex((question) => question.id === selectedId));
+  const current = filtered[currentIndex] || null;
+
+  function choose(index: number) {
+    const next = filtered[index];
+    if (!next) return;
+    setSelectedId(next.id);
+    const url = `${window.location.pathname}${window.location.search}#${next.id}`;
+    window.history.replaceState(null, "", url);
+    focusRef.current?.scrollIntoView({ block: "start" });
+  }
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+      if (typing || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+      event.preventDefault();
+      const index = filtered.findIndex((question) => question.id === (current?.id || ""));
+      if (event.key === "ArrowLeft" && index > 0) choose(index - 1);
+      if (event.key === "ArrowRight" && index >= 0 && index < filtered.length - 1) choose(index + 1);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   if (!questions.length) return null;
-  const topicName = (id: string) => allTopics.find((item) => item.id === id)?.name[locale] || id;
+
+  const pager = current ? (
+    <QuestionPager index={currentIndex} total={filtered.length} onPrev={() => choose(currentIndex - 1)} onNext={() => choose(currentIndex + 1)} />
+  ) : null;
 
   return (
-    <section id="bank" className="mt-8 scroll-mt-24">
-      <h2 className="font-heading text-3xl font-medium">{copy.title[locale]}</h2>
-      <div className="mt-4 flex flex-col gap-3 text-sm">
-        <div className="flex flex-wrap gap-2">
+    <section id="bank" className="mt-6 scroll-mt-24">
+      <div className="flex flex-col gap-2 text-sm">
+        <div className="flex flex-wrap gap-1.5">
           {papers.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={cn("border px-2 py-1", paper === item.id && "bg-[#111827] text-white")}
-              onClick={() => setPaper(item.id)}
-            >
+            <FilterChip key={item.id} active={paper === item.id} onClick={() => { setPaper(item.id); setSelectedId(null); }}>
               {locale === "zh-HK" ? item.zh : item.en}
-            </button>
+            </FilterChip>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {sections.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={cn("border px-2 py-1", section === item.id && "bg-[#111827] text-white")}
-              onClick={() => setSection(item.id)}
-            >
+            <FilterChip key={item.id} active={section === item.id} onClick={() => { setSection(item.id); setSelectedId(null); }}>
               {locale === "zh-HK" ? item.zh : item.en}
-            </button>
+            </FilterChip>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <label>
             {copy.year[locale]}
-            <select className="ml-2 border bg-transparent px-2 py-1" value={year} onChange={(event) => setYear(event.target.value)}>
+            <select className="ml-2 border bg-transparent px-2 py-1" value={year} onChange={(event) => { setYear(event.target.value); setSelectedId(null); }}>
               <option value="all">{copy.all[locale]}</option>
               {Array.from({ length: 2026 - 2012 + 1 }, (_, index) => 2012 + index).map((value) => (
                 <option key={value} value={value} disabled={!years.includes(value)}>
@@ -117,36 +143,74 @@ export function BankBlock({ questions, initialYear = "all" }: { questions: BankQ
               ))}
             </select>
           </label>
-          <label>
-            {locale === "zh-HK" ? "課題" : "Topic"}
-            <select className="ml-2 max-w-56 border bg-transparent px-2 py-1" value={topic} onChange={(event) => setTopic(event.target.value)}>
-              <option value="all">{copy.all[locale]}</option>
-              {topicIds.map((id) => (
-                <option key={id} value={id}>
-                  {id} {topicName(id)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="flex gap-2">
-            <button type="button" className={cn("border px-2 py-1", scope === "all" && "bg-[#111827] text-white")} onClick={() => setScope("all")}>
-              {locale === "zh-HK" ? "全部 961" : "All 961"}
-            </button>
-            <button type="button" className={cn("border px-2 py-1", scope === "refined" && "bg-[#111827] text-white")} onClick={() => setScope("refined")}>
-              {locale === "zh-HK" ? "已精修" : "Refined"}
-            </button>
-          </div>
+          <FilterChip active={scope === "all"} onClick={() => { setScope("all"); setSelectedId(null); }}>
+            {locale === "zh-HK" ? "全部" : "All"}
+          </FilterChip>
+          <FilterChip active={scope === "refined"} onClick={() => { setScope("refined"); setSelectedId(null); }}>
+            {locale === "zh-HK" ? "已精修" : "Refined"}
+          </FilterChip>
+          <span className="text-muted-foreground">{filtered.length} / {questions.length}</span>
         </div>
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">
-        {filtered.length} / {questions.length}
-      </p>
+      <button type="button" className="mt-3 text-sm underline" onClick={() => setIndexOpen((open) => !open)}>
+        {indexOpen ? "收合題號索引" : "展開題號索引"}
+      </button>
+      {indexOpen ? (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {filtered.map((question, index) => (
+            <button
+              key={question.id}
+              type="button"
+              className={cn(
+                "rounded-full border px-2 py-0.5 text-xs",
+                question.id === current?.id ? "border-[#111827] bg-[#111827] text-white" : "border-[#d1d5db] bg-white",
+              )}
+              onClick={() => choose(index)}
+            >
+              {capsule === "paper" ? `Q${question.qNo}` : `${question.year} ${question.paper} Q${question.qNo}`}
+              {question.isRefined ? <span className="ml-1 inline-block size-1.5 rounded-full bg-emerald-400 align-middle" aria-label="已精修" /> : null}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {filtered.length === 0 ? <p className="mt-4 text-muted-foreground">{copy.empty[locale]}</p> : null}
-      <div className="mt-5 space-y-5">
-        {filtered.map((question) => (
-          <BankQuestionCard key={question.id} question={question} />
-        ))}
-      </div>
+      {current ? (
+        <div ref={focusRef} className="mt-4 scroll-mt-24">
+          <BankQuestionCard key={current.id} question={current} pager={pager} />
+        </div>
+      ) : null}
     </section>
+  );
+}
+
+function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" className={cn("border px-2 py-1 text-sm", active && "bg-[#111827] text-white")} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
+
+function QuestionPager({
+  index,
+  total,
+  onPrev,
+  onNext,
+}: {
+  index: number;
+  total: number;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
+      <button type="button" className="border px-2 py-1 disabled:opacity-40" disabled={index <= 0} onClick={onPrev}>
+        ← 上一題 (Prev)
+      </button>
+      <span className="tabular-nums">第 {index + 1} / {total} 題</span>
+      <button type="button" className="border px-2 py-1 disabled:opacity-40" disabled={index >= total - 1} onClick={onNext}>
+        下一題 (Next Question) →
+      </button>
+    </div>
   );
 }

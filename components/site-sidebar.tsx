@@ -12,8 +12,7 @@ import {
   subjects,
 } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
-import { readMastery, type MasteryMap } from "@/lib/mastery";
-import counts from "@/lib/catalogue/topic-item-counts.json";
+import dseCounts from "@/lib/catalogue/dse-topic-counts.json";
 import { cn } from "@/lib/utils";
 
 export function SiteSidebar() {
@@ -22,15 +21,27 @@ export function SiteSidebar() {
   const open = openPath === pathname;
   const setOpen = (next: boolean) => setOpenPath(next ? pathname : null);
   const { locale } = useLocale();
-  const [mastery, setMastery] = useState<MasteryMap>({});
+  const [refined, setRefined] = useState<Record<string, number>>({});
   useEffect(() => {
-    const load = () => setMastery(readMastery());
-    load();
-    window.addEventListener("solve-it-mastery", load);
-    window.addEventListener("storage", load);
+    let live = true;
+    fetch("/api/approved")
+      .then((response) => response.json())
+      .then((body) => {
+        if (!live) return;
+        const next: Record<string, number> = {};
+        for (const question of body.questions || []) {
+          if (!question.isRefined) continue;
+          const ids = new Set<string>([question.topics?.primaryTopic, ...(question.topics?.topicIds || [])].filter(Boolean));
+          for (const id of ids) {
+            const site = id.startsWith("jr-") ? `j-${id.slice(3)}` : id;
+            next[site] = (next[site] || 0) + 1;
+          }
+        }
+        setRefined(next);
+      })
+      .catch(() => {});
     return () => {
-      window.removeEventListener("solve-it-mastery", load);
-      window.removeEventListener("storage", load);
+      live = false;
     };
   }, []);
   const copy = messages.sidebar;
@@ -62,7 +73,7 @@ export function SiteSidebar() {
                   anchor
                   current={topic.id === currentTopicId}
                   locale={locale}
-                  mastery={mastery}
+                  refined={refined[topic.id] || 0}
                 />
               ))}
             </details>
@@ -72,7 +83,7 @@ export function SiteSidebar() {
 
       <Section title={copy.junior[locale]} open={currentTopicId?.startsWith("j-") ?? false}>
         {juniorTopics.map((topic) => (
-          <TopicLink key={topic.id} topicId={topic.id} anchor current={topic.id === currentTopicId} locale={locale} mastery={mastery} />
+          <TopicLink key={topic.id} topicId={topic.id} anchor current={topic.id === currentTopicId} locale={locale} refined={refined[topic.id] || 0} />
         ))}
       </Section>
 
@@ -143,20 +154,19 @@ function TopicLink({
   current,
   locale,
   anchor = false,
-  mastery,
+  refined = 0,
 }: {
   topicId: string;
   label?: string;
   current: boolean;
   locale: "zh-HK" | "en";
   anchor?: boolean;
-  mastery: MasteryMap;
+  refined?: number;
 }) {
   const topic = getTopic(topicId);
   if (!topic) return null;
   const title = label ?? topic.name[locale];
-  const total = (counts as Record<string, number>)[topicId] || 0;
-  const done = Object.values(mastery).filter((record) => record.solved && record.topicIds?.includes(topicId)).length;
+  const total = (dseCounts as Record<string, number>)[topicId] || 0;
   return (
     <Link
       id={anchor && current ? `side-cat-${topicId}` : undefined}
@@ -164,6 +174,7 @@ function TopicLink({
       aria-current={current ? "page" : undefined}
       className={cn(
         "flex items-baseline justify-between gap-2 rounded-md px-2 py-1 leading-5",
+        total === 0 && "opacity-40",
         current ? "bg-accent font-semibold text-primary" : "text-foreground/85 hover:bg-muted",
       )}
     >
@@ -173,7 +184,7 @@ function TopicLink({
       </span>
       {total > 0 ? (
         <span className="shrink-0 text-xs font-normal text-muted-foreground tabular-nums" data-testid={`progress-${topicId}`}>
-          {done}/{total}
+          {refined > 0 ? `${refined}/${total}` : total}
         </span>
       ) : null}
     </Link>

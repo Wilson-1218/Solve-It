@@ -244,15 +244,17 @@ function roundCoord(value) {
   return Math.round(number * 10) / 10;
 }
 
-/** Vertex ids and world coordinates baked into an insertTemplate figure. */
+const emptyFigureFacts = { points: [], circles: [], segments: [], coordPlots: [], texts: [], labels: [] };
+
+/** Vertex ids, coordinates, plots, and captions baked into an insertTemplate figure. */
 export function describeFigure(ops) {
   const base = (Array.isArray(ops) ? ops : []).filter((op) => op && op.role !== "solution");
-  if (!base.length) return { points: [], circles: [], segments: [] };
+  if (!base.length) return emptyFigureFacts;
   let doc;
   try {
     doc = applyOps(emptyDiagram(), base);
   } catch {
-    return { points: [], circles: [], segments: [] };
+    return emptyFigureFacts;
   }
   const points = (doc.points || []).map((point) => {
     const label = (doc.labels || []).find((item) => item.pointId === point.id);
@@ -271,7 +273,35 @@ export function describeFigure(ops) {
     };
   });
   const segments = (doc.segments || []).map((segment) => ({ id: segment.id, a: segment.a, b: segment.b }));
-  return { points, circles, segments };
+  const coordPlots = (doc.coordPlots || []).map((plot) => ({
+    id: plot.id,
+    ox: roundCoord(plot.ox),
+    oy: roundCoord(plot.oy),
+    unitPx: roundCoord(plot.unitPx),
+    xUnitPx: roundCoord(plot.xUnitPx),
+    yUnitPx: roundCoord(plot.yUnitPx),
+    window: [roundCoord(plot.xmin), roundCoord(plot.xmax), roundCoord(plot.ymin), roundCoord(plot.ymax)],
+    curves: (plot.curves || []).map((curve) => ({
+      id: curve.id,
+      type: curve.type,
+      params: curve.params || null,
+      domain: curve.domain || null,
+    })),
+  }));
+  const texts = (doc.texts || []).map((item) => ({
+    id: item.id,
+    text: item.text || "",
+    x: roundCoord(item.x),
+    y: roundCoord(item.y),
+  }));
+  const labels = (doc.labels || []).map((item) => ({
+    id: item.id,
+    pointId: item.pointId,
+    text: item.text || "",
+    ox: roundCoord(item.ox),
+    oy: roundCoord(item.oy),
+  }));
+  return { points, circles, segments, coordPlots, texts, labels };
 }
 
 export function viewBoxOf(svg) {

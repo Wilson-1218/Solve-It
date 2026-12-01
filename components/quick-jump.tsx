@@ -55,7 +55,7 @@ export function QuickJump() {
 
   if (!open) {
     return (
-      <button type="button" className="rounded-lg px-2 py-1 text-sm text-muted-foreground hover:bg-muted" onClick={() => setOpen(true)}>
+      <button type="button" className="shrink-0 whitespace-nowrap rounded-lg px-1.5 py-1 text-xs text-muted-foreground hover:bg-muted sm:px-2 sm:text-sm" onClick={() => setOpen(true)}>
         {locale === "zh-HK" ? "搜尋 /" : "Search /"}
       </button>
     );

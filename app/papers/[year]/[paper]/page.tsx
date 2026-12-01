@@ -36,7 +36,7 @@ export default async function PaperPage({
       <h1 className="font-heading text-4xl font-medium">
         {year} {code}
       </h1>
-      <BankBlock questions={questions} />
+      <BankBlock questions={questions} capsule="paper" initialYear={String(yearNumber)} />
     </article>
   );
 }

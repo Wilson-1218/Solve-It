@@ -70,7 +70,14 @@ function FigureFacts({
   copyPayload?: unknown;
 }) {
   const [copied, setCopied] = useState(false);
-  const empty = facts.points.length + facts.circles.length + facts.segments.length === 0;
+  const empty =
+    facts.points.length +
+      facts.circles.length +
+      facts.segments.length +
+      facts.coordPlots.length +
+      facts.texts.length +
+      facts.labels.length ===
+    0;
 
   async function copyAll() {
     const text = JSON.stringify({ question: copyPayload ?? null, vertices: facts }, null, 2);
@@ -125,6 +132,56 @@ function FigureFacts({
             {facts.segments.map((segment) => (
               <li key={segment.id}>
                 {segment.id} · {segment.a}–{segment.b}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {facts.coordPlots.length ? (
+        <section className="mt-2">
+          <h3 className="font-medium">coordPlots</h3>
+          <ul className="mt-1 space-y-2 font-mono text-xs">
+            {facts.coordPlots.map((plot) => (
+              <li key={plot.id}>
+                <p>
+                  {plot.id} · ox {plot.ox} · oy {plot.oy}
+                  {plot.unitPx != null ? ` · unitPx ${plot.unitPx}` : ""}
+                  {plot.xUnitPx != null ? ` · xUnitPx ${plot.xUnitPx}` : ""}
+                  {plot.yUnitPx != null ? ` · yUnitPx ${plot.yUnitPx}` : ""}
+                </p>
+                <p>window [{plot.window.join(", ")}]</p>
+                <ul className="mt-1 space-y-1">
+                  {plot.curves.map((curve) => (
+                    <li key={curve.id}>
+                      curve {curve.id} · {curve.type} · {JSON.stringify(curve.params)}
+                      {curve.domain ? ` · domain ${JSON.stringify(curve.domain)}` : ""}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {facts.labels.length ? (
+        <section className="mt-2">
+          <h3 className="font-medium">Labels</h3>
+          <ul className="mt-1 space-y-1 font-mono text-xs">
+            {facts.labels.map((label) => (
+              <li key={label.id}>
+                {label.id} · {label.pointId} · {label.text} · offset ({label.ox}, {label.oy})
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {facts.texts.length ? (
+        <section className="mt-2">
+          <h3 className="font-medium">Texts</h3>
+          <ul className="mt-1 space-y-1 font-mono text-xs">
+            {facts.texts.map((item) => (
+              <li key={item.id}>
+                {item.id} · {item.text} · ({item.x}, {item.y})
               </li>
             ))}
           </ul>

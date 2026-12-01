@@ -238,6 +238,42 @@ export function renderLiveFigures(question, { solutionShow = false, solutionMaxS
   return figures;
 }
 
+function roundCoord(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return null;
+  return Math.round(number * 10) / 10;
+}
+
+/** Vertex ids and world coordinates baked into an insertTemplate figure. */
+export function describeFigure(ops) {
+  const base = (Array.isArray(ops) ? ops : []).filter((op) => op && op.role !== "solution");
+  if (!base.length) return { points: [], circles: [], segments: [] };
+  let doc;
+  try {
+    doc = applyOps(emptyDiagram(), base);
+  } catch {
+    return { points: [], circles: [], segments: [] };
+  }
+  const points = (doc.points || []).map((point) => {
+    const label = (doc.labels || []).find((item) => item.pointId === point.id);
+    return { id: point.id, x: roundCoord(point.x), y: roundCoord(point.y), label: label?.text || null };
+  });
+  const byId = new Map(points.map((point) => [point.id, point]));
+  const circles = (doc.circles || []).map((circle) => {
+    const center = byId.get(circle.centerId);
+    const through = byId.get(circle.throughId);
+    const radius = center && through ? Math.hypot(through.x - center.x, through.y - center.y) : null;
+    return {
+      id: circle.id,
+      centerId: circle.centerId || null,
+      throughId: circle.throughId || null,
+      r: radius == null ? null : roundCoord(radius),
+    };
+  });
+  const segments = (doc.segments || []).map((segment) => ({ id: segment.id, a: segment.a, b: segment.b }));
+  return { points, circles, segments };
+}
+
 export function viewBoxOf(svg) {
   const match = String(svg).match(/viewBox="([^"]+)"/);
   return match ? match[1] : "";

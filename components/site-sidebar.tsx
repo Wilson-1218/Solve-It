@@ -4,12 +4,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
-import { useSequence } from "@/components/sequence-provider";
 import {
   compulsoryTopics,
   getTopic,
   juniorTopics,
-  sequences,
   strands,
   subjects,
 } from "@/lib/catalogue";
@@ -35,7 +33,6 @@ export function SiteSidebar() {
       window.removeEventListener("storage", load);
     };
   }, []);
-  const { sequenceId, sequence, setSequenceId } = useSequence();
   const copy = messages.sidebar;
   const currentTopicId = pathname.match(/^\/topics\/([^/]+)/)?.[1];
 
@@ -43,7 +40,7 @@ export function SiteSidebar() {
     if (!currentTopicId) return;
     const node = document.getElementById(`side-cat-${currentTopicId}`);
     node?.scrollIntoView({ block: "nearest" });
-  }, [currentTopicId, sequenceId]);
+  }, [currentTopicId]);
 
   const panel = (
     <nav aria-label={copy.label[locale]} className="flex flex-col gap-5 bg-white px-3 py-4 text-sm">
@@ -51,54 +48,6 @@ export function SiteSidebar() {
         <span className="font-heading block text-xl leading-none font-medium">{messages.brand.name}</span>
         <span className="mt-1 block text-xs text-muted-foreground">{messages.brand.subtitle[locale]}</span>
       </Link>
-      <div>
-        <p className="px-2 text-xs font-semibold tracking-wide text-muted-foreground">{copy.sequences[locale]}</p>
-        <div className="mt-1 flex flex-col">
-          {sequences.map((item) => {
-            const selected = sequenceId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-testid={`side-sequence-${item.id.replaceAll(".", "-")}`}
-                className={cn(
-                  "rounded-md px-2 py-1.5 text-left",
-                  selected ? "font-semibold text-primary underline decoration-primary/40 underline-offset-4" : "text-foreground/80 hover:bg-muted",
-                )}
-                onClick={() => setSequenceId(item.id)}
-              >
-                {item.shortName[locale]}
-              </button>
-            );
-          })}
-        </div>
-        <Link href="/methods" className={cn("mt-2 block rounded-md px-2 py-1.5", pathname.startsWith("/methods") ? "bg-accent font-semibold text-primary" : "hover:bg-muted")}>
-          {messages.nav.methods[locale]}
-        </Link>
-      </div>
-
-      {sequence.id !== "official" ? (
-        <Section title={copy.thisOrder[locale]} open>
-          {sequence.phases?.map((phase) => (
-            <div key={phase.id} className="mt-2">
-              <p className="px-2 text-xs text-muted-foreground">{phase.name[locale]}</p>
-              {sequence.entries
-                .filter((entry) => entry.phaseId === phase.id)
-                .map((entry, index) => (
-                  <TopicLink
-                    key={`${phase.id}-${index}-${entry.topicId}`}
-                    topicId={entry.topicId}
-                    label={entry.label?.[locale]}
-                    current={entry.topicId === currentTopicId}
-                    locale={locale}
-                    mastery={mastery}
-                  />
-                ))}
-            </div>
-          ))}
-        </Section>
-      ) : null}
-
       <Section title={copy.compulsory[locale]} open>
         {strands.map((strand) => {
           const topics = compulsoryTopics.filter((topic) => topic.strandId === strand.id);

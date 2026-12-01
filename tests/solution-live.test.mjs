@@ -3,8 +3,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { markingLatexToProse } from "../lib/math/rich-math.ts";
 import { applySolution, mergeApproved } from "../lib/solution/merge.mjs";
-import { renderLiveFigures } from "../tools/bank-figures.mjs";
+import { describeFigure, renderLiveFigures } from "../tools/bank-figures.mjs";
 import { applyPatchFile } from "../tools/apply-patch.mjs";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
@@ -100,6 +101,25 @@ test("a question solution and a part solution can both draw on 2026 P1 Q17", () 
   assert.match(partLevel.stem, /Figure 2/);
   const partSvg = renderLiveFigures(partLevel, { solutionShow: true, solutionMaxStep: 1 })[0].svg;
   assert.match(partSvg, /#dc2626/);
+});
+
+test("English marking lines leave the display math block", () => {
+  const formula = markingLatexToProse(String.raw`\text{The inter-quartile range}=42-25=17\,\mathrm{kg}`);
+  assert.match(formula, /^The inter-quartile range /);
+  assert.match(formula, /\$=42-25=17/);
+  assert.equal(formula.includes("\\text"), false);
+  const sentence = markingLatexToProse(String.raw`\text{The range after the training is less than that before the training.}`);
+  assert.equal(sentence.includes("$"), false);
+  assert.match(sentence, /less than that before the training/);
+});
+
+test("a template lists its vertex ids and world coordinates", () => {
+  const facts = describeFigure([{ op: "insertTemplate", id: "2026-P1-Q17" }]);
+  const point = facts.points.find((item) => item.id === "D");
+  assert.equal(point.label, "D");
+  assert.equal(point.x, 345);
+  assert.equal(point.y, 100);
+  assert.ok(facts.segments.length > 0);
 });
 
 test("apply-patch writes isRefined back into a bank file", () => {

@@ -37,7 +37,7 @@ export const pyramidSolution: SolveItSolution = {
     { op: "addFoot", pointId: "D", a: "A", b: "B", footId: "E", drawSegment: true, role: "solution", solutionStep: 1, style: "dotted", label: "E" },
     { op: "addFoot", pointId: "D", a: "V", b: "A", footId: "H", drawSegment: true, role: "solution", solutionStep: 2, style: "dotted", label: "H" },
     { op: "addSegment", a: "E", b: "H", role: "solution", solutionStep: 3, style: "dashed" },
-    { op: "addRightAngle", vertex: "H", arm1: "D", arm2: "E", role: "solution", solutionStep: 3 },
+    { op: "addRightAngle", vertex: "H", arm1: "D", arm2: "E", mode: "3d", role: "solution", solutionStep: 3 },
   ],
   commonTrap: "把斜棱 $VD$ 當成垂直於地面的高。",
 };
@@ -75,10 +75,71 @@ export const schoolSolution: SolveItSolution = {
   ],
 };
 
+const partAi: SolveItSolution = {
+  locate: [
+    { see: "三角形 $ACD$ 中，$AD=70\\,\\mathrm{cm}$，$CD=100\\,\\mathrm{cm}$，$\\angle ADC=55^\\circ$。", do: "對 $AC$ 用餘弦定理。" },
+  ],
+  steps: [
+    {
+      step: 1,
+      title: "餘弦定理",
+      explanation: "所求的是 $AC$，夾角是 $\\angle ADC$。",
+      latex: "AC^{2}=70^{2}+100^{2}-2(70)(100)\\cos 55^{\\circ}",
+      reason: "餘弦定理 / Cosine Formula",
+      markCode: "1M",
+    },
+    {
+      step: 2,
+      title: "距離",
+      explanation: "開方後取正，補正至三位有效數字。",
+      latex: "AC\\approx 82.9\\,\\mathrm{cm}",
+      reason: "餘弦定理 / Cosine Formula",
+      markCode: "1A",
+    },
+  ],
+  solutionOps: [{ op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 }],
+  commonTrap: "把 $70$ 與 $100$ 直接相加。",
+};
+
+const partAii: SolveItSolution = {
+  locate: [
+    { see: "已求得 $AC$，四邊形內角和是 $360^\\circ$。", do: "先用正弦定理求 $\\angle ACD$ 與 $\\angle ABC$，再求 $\\angle BAD$。" },
+  ],
+  steps: [
+    {
+      step: 1,
+      title: "正弦定理",
+      explanation: "在三角形 $ACD$ 對 $AD$ 與 $AC$ 用正弦定理，捨去鈍角。",
+      latex: "\\dfrac{\\sin\\angle ACD}{70}=\\dfrac{\\sin 55^{\\circ}}{AC}",
+      reason: "正弦定理 / Sine Formula",
+      markCode: "1M",
+    },
+    {
+      step: 2,
+      title: "角 BAD",
+      explanation: "四邊形內角和減去其餘三角。",
+      latex: "\\angle BAD\\approx 108^{\\circ}",
+      reason: "正弦定理 / Sine Formula",
+      markCode: "1A",
+    },
+  ],
+  solutionOps: [{ op: "addAngleArc", vertex: "A", arm1: "B", arm2: "D", text: "108°", role: "solution", solutionStep: 1 }],
+  commonTrap: "正弦定理得到的鈍角沒有捨去。",
+};
+
 export const goldRefinement = {
   id: "dse-2026-p1-q17",
   isRefined: true,
-  solveItSolution: pyramidSolution,
+  parts: [
+    {
+      label: "(a)",
+      parts: [
+        { label: "(i)", solveItSolution: partAi },
+        { label: "(ii)", solveItSolution: partAii },
+      ],
+    },
+    { label: "(b)", solveItSolution: pyramidSolution },
+  ],
 };
 
 export const goldSchool = {

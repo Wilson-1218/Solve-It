@@ -88,6 +88,42 @@ export function renderRichMathHtml(text: string) {
   return parts.join("");
 }
 
+/** Turn a marking line into prose plus inline math so English can wrap. */
+export function markingLatexToProse(tex: string) {
+  const source = tex.trim();
+  if (!source) return "";
+  const pieces: Array<{ kind: "text" | "math"; body: string }> = [];
+  let math = "";
+  const flush = () => {
+    const body = math.replace(/\s+/g, " ").trim();
+    math = "";
+    if (body) pieces.push({ kind: "math", body });
+  };
+  let index = 0;
+  while (index < source.length) {
+    if (source.startsWith("\\text{", index)) {
+      flush();
+      const end = consumeBrace(source, index + 5);
+      pieces.push({ kind: "text", body: source.slice(index + 6, Math.max(end - 1, index + 6)) });
+      index = end;
+      continue;
+    }
+    math += source[index];
+    index += 1;
+  }
+  flush();
+  return pieces
+    .map((piece) => (piece.kind === "text" ? piece.body : `$${piece.body}$`))
+    .join(" ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
+/** A worked line: English wraps, and the remaining formula stays inline. */
+export function renderStepProseHtml(tex: string) {
+  return renderRichMathHtml(markingLatexToProse(tex));
+}
+
 /** A whole calculation line is already TeX, with or without delimiters. */
 export function renderTexFieldHtml(tex: string) {
   const trimmed = tex.trim();

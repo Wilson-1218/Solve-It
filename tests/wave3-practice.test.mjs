@@ -46,6 +46,11 @@ test("a pasted refinement draws red construction on the official template", () =
   assert.match(worked, /#dc2626/);
   assert.match(worked, />E</);
   assert.match(worked, />H</);
+  const partB = question.parts.find((part) => part.label === "(b)");
+  const mark = partB.solveItSolution.solutionOps.find((op) => op.op === "addRightAngle");
+  assert.equal(mark.mode, "3d");
+  const ai = question.parts.find((part) => part.label === "(a)").parts.find((part) => part.label === "(i)");
+  assert.equal(ai.solveItSolution.steps[0].reason.includes("餘弦定理"), true);
 });
 
 test("a new school item keeps question strokes and solution strokes apart", () => {

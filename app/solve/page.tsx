@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PasteSolver } from "@/components/paste-solver";
 
-export const metadata: Metadata = { title: "貼上解題 JSON｜Solve It" };
+export const metadata: Metadata = { title: "AI 解題器｜Solve It" };
 
 export default function SolvePage() {
   return (

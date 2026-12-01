@@ -50,7 +50,9 @@ test("a pasted refinement draws red construction on the official template", () =
   const mark = partB.solveItSolution.solutionOps.find((op) => op.op === "addRightAngle");
   assert.equal(mark.mode, "3d");
   const ai = question.parts.find((part) => part.label === "(a)").parts.find((part) => part.label === "(i)");
-  assert.equal(ai.solveItSolution.steps[0].reason.includes("餘弦定理"), true);
+  assert.equal(ai.solveItSolution.steps[0].title.includes("標記已知"), true);
+  assert.equal(ai.solveItSolution.steps.some((step) => step.reason.includes("餘弦定理")), true);
+  assert.equal(ai.solveItSolution.solutionOps.some((op) => op.solutionStep === 1), true);
 });
 
 test("a new school item keeps question strokes and solution strokes apart", () => {
@@ -58,7 +60,7 @@ test("a new school item keeps question strokes and solution strokes apart", () =
   assert.equal(question.answer, "B");
   assert.equal(question.solveItSolution.distractors.length, 3);
   const plain = renderLiveFigures(question, { solutionShow: false })[0].svg;
-  const worked = renderLiveFigures(question, { solutionShow: true, solutionMaxStep: 2 })[0].svg;
+  const worked = renderLiveFigures(question, { solutionShow: true, solutionMaxStep: 3 })[0].svg;
   assert.doesNotMatch(plain, /#dc2626/);
   assert.match(worked, /#dc2626/);
   assert.match(plain, /3/);

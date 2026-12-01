@@ -12,7 +12,7 @@ a { color: #111827; }
 </head>
 <body>
 <h1>Solution Schema v2</h1>
-<p>這頁給人讀，也給外面的 AI 讀。互動預覽在 <a href="/solve">貼上解題 JSON</a>。</p>
+<p>這頁給人讀，也給外面的 AI 讀。互動預覽在 <a href="/solve">AI 解題器</a>。</p>
 <h2>必修部分不可以寫</h2>
 <ul>
 <li>微積分導數</li>
@@ -22,10 +22,13 @@ a { color: #111827; }
 </ul>
 <p>理由用考評局的雙語說法，例如 <code>同位角 / corr. ∠s, AB // CD</code>、<code>內錯角 / alt. ∠s</code>、<code>交錯弓形的圓周角 / ∠ in alt. segment</code>、<code>圓內接四邊形外角 / ext. ∠, cyclic quad.</code>、<code>配方法 / completing the square</code>、<code>正弦定理 / Sine Formula</code>、<code>餘弦定理 / Cosine Formula</code>。</p>
 <h2>solveItSolution</h2>
+<p><code>locate</code> 選填，不要再把定位和計算拆成兩段給學生看。已知條件併入 <code>steps</code>。Step 1 必須教學生把題目文字給出、原圖尚未標出的已知資訊（平行線 &gt;&gt;、已知角度、已知邊長）先標到圖上，對應 <code>solutionStep: 1</code> 的 <code>solutionOps</code>。Step 2 起再添輔助線與列式，直到最後一步得出答案。</p>
 <pre>{
-  "locate": [{ "see": "看到什麼", "do": "先做什麼" }],
-  "steps": [{ "step": 1, "title": "", "explanation": "", "latex": "", "reason": "餘弦定理 / Cosine Formula", "markCode": "1M" }],
-  "solutionOps": [{ "op": "addSegment", "a": "A", "b": "E", "role": "solution", "solutionStep": 1 }],
+  "steps": [
+    { "step": 1, "title": "標記已知條件與題眼", "explanation": "先把題幹給出、原圖還沒標的已知邊和角標到圖上。", "latex": "", "reason": "已知條件 / given", "markCode": "1M" },
+    { "step": 2, "title": "", "explanation": "", "latex": "", "reason": "餘弦定理 / Cosine Formula", "markCode": "1M" }
+  ],
+  "solutionOps": [{ "op": "addSegment", "a": "A", "b": "E", "role": "solution", "solutionStep": 2 }],
   "commonTrap": "",
   "distractors": [{ "choice": "A", "why": "", "check": "" }]
 }</pre>
@@ -101,7 +104,7 @@ a { color: #111827; }
 <li><code>setView</code> x?, y?, scale?。</li>
 </ol>
 <h2>範例一：精修現有題 dse-2026-p1-q17</h2>
-<p>整題可以拆開精修。<code>(a)(i)</code>、<code>(a)(ii)</code>、<code>(b)</code> 各自帶 <code>solveItSolution</code>。立體圖的直角用 <code>"mode": "3d"</code>。</p>
+<p>整題可以拆開精修。<code>(a)(i)</code>、<code>(a)(ii)</code>、<code>(b)</code> 各自帶 <code>solveItSolution</code>。每部分的 Step 1 都是把已知標到圖上，Step 2 起才添輔助線和列式。立體圖的直角用 <code>"mode": "3d"</code>。</p>
 <pre>{
   "id": "dse-2026-p1-q17",
   "isRefined": true,
@@ -112,15 +115,17 @@ a { color: #111827; }
         {
           "label": "(i)",
           "solveItSolution": {
-            "locate": [
-              {
-                "see": "三角形 $ACD$ 中，$AD=70\\,\\mathrm{cm}$，$CD=100\\,\\mathrm{cm}$，$\\angle ADC=55^\\circ$。",
-                "do": "對 $AC$ 用餘弦定理。"
-              }
-            ],
             "steps": [
               {
                 "step": 1,
+                "title": "標記已知條件與題眼",
+                "explanation": "三角形 $ACD$ 中，題幹給出 $AD=70\\,\\mathrm{cm}$、$CD=100\\,\\mathrm{cm}$、$\\angle ADC=55^\\circ$。原圖只有字母，先把已知邊長和角標上。",
+                "latex": "AD=70\\,\\mathrm{cm},\\ CD=100\\,\\mathrm{cm},\\ \\angle ADC=55^{\\circ}",
+                "reason": "已知條件 / given",
+                "markCode": "1M"
+              },
+              {
+                "step": 2,
                 "title": "餘弦定理",
                 "explanation": "所求的是 $AC$，夾角是 $\\angle ADC$。",
                 "latex": "AC^{2}=70^{2}+100^{2}-2(70)(100)\\cos 55^{\\circ}",
@@ -128,7 +133,7 @@ a { color: #111827; }
                 "markCode": "1M"
               },
               {
-                "step": 2,
+                "step": 3,
                 "title": "距離",
                 "explanation": "開方後取正，補正至三位有效數字。",
                 "latex": "AC\\approx 82.9\\,\\mathrm{cm}",
@@ -138,11 +143,38 @@ a { color: #111827; }
             ],
             "solutionOps": [
               {
+                "op": "addText",
+                "x": 370,
+                "y": 220,
+                "text": "70 cm",
+                "role": "solution",
+                "solutionStep": 1,
+                "color": "#dc2626"
+              },
+              {
+                "op": "addText",
+                "x": 490,
+                "y": 130,
+                "text": "100 cm",
+                "role": "solution",
+                "solutionStep": 1,
+                "color": "#dc2626"
+              },
+              {
+                "op": "addAngleArc",
+                "vertex": "D",
+                "arm1": "A",
+                "arm2": "C",
+                "text": "55°",
+                "role": "solution",
+                "solutionStep": 1
+              },
+              {
                 "op": "addSegment",
                 "a": "A",
                 "b": "C",
                 "role": "solution",
-                "solutionStep": 1
+                "solutionStep": 2
               }
             ],
             "commonTrap": "把 $70$ 與 $100$ 直接相加。"
@@ -151,15 +183,17 @@ a { color: #111827; }
         {
           "label": "(ii)",
           "solveItSolution": {
-            "locate": [
-              {
-                "see": "已求得 $AC$，四邊形內角和是 $360^\\circ$。",
-                "do": "先用正弦定理求 $\\angle ACD$ 與 $\\angle ABC$，再求 $\\angle BAD$。"
-              }
-            ],
             "steps": [
               {
                 "step": 1,
+                "title": "標記已知條件與題眼",
+                "explanation": "已求得 $AC$，四邊形內角和是 $360^\\circ$。先標出要求的 $\\angle BAD$。",
+                "latex": "\\angle BAD+\\angle ABC+\\angle BCD+\\angle ADC=360^{\\circ}",
+                "reason": "已知條件 / given",
+                "markCode": "1M"
+              },
+              {
+                "step": 2,
                 "title": "正弦定理",
                 "explanation": "在三角形 $ACD$ 對 $AD$ 與 $AC$ 用正弦定理，捨去鈍角。",
                 "latex": "\\dfrac{\\sin\\angle ACD}{70}=\\dfrac{\\sin 55^{\\circ}}{AC}",
@@ -167,7 +201,7 @@ a { color: #111827; }
                 "markCode": "1M"
               },
               {
-                "step": 2,
+                "step": 3,
                 "title": "角 BAD",
                 "explanation": "四邊形內角和減去其餘三角。",
                 "latex": "\\angle BAD\\approx 108^{\\circ}",
@@ -183,7 +217,7 @@ a { color: #111827; }
                 "arm2": "D",
                 "text": "108°",
                 "role": "solution",
-                "solutionStep": 1
+                "solutionStep": 3
               }
             ],
             "commonTrap": "正弦定理得到的鈍角沒有捨去。"
@@ -194,15 +228,17 @@ a { color: #111827; }
     {
       "label": "(b)",
       "solveItSolution": {
-        "locate": [
-          {
-            "see": "側面 $VAB$ 貼在水平地面，底是 $ABCD$，頂點是 $A,B,C,D,V$。",
-            "do": "由 $D$ 向地面棱 $AB$ 作垂足 $E$，再在地面取足 $H$，標 $\\angle DHE=90^\\circ$。"
-          }
-        ],
         "steps": [
           {
             "step": 1,
+            "title": "標記已知條件與題眼",
+            "explanation": "側面 $VAB$ 貼在水平地面，底是 $ABCD$，頂點是 $A,B,C,D,V$。原圖還沒有垂足，先標出地面。",
+            "latex": "VAB \\subset \\text{水平地面}",
+            "reason": "已知條件 / given",
+            "markCode": "1M"
+          },
+          {
+            "step": 2,
             "title": "地面棱上的紅足",
             "explanation": "由 $D$ 向 $AB$ 作垂線，足為 $E$。",
             "latex": "DE \\perp AB",
@@ -210,7 +246,7 @@ a { color: #111827; }
             "markCode": "1M"
           },
           {
-            "step": 2,
+            "step": 3,
             "title": "平面上的足",
             "explanation": "在地面取足 $H$，連 $DH$。",
             "latex": "DH \\perp \\text{plane }VAB",
@@ -218,7 +254,7 @@ a { color: #111827; }
             "markCode": "1M"
           },
           {
-            "step": 3,
+            "step": 4,
             "title": "直角",
             "explanation": "$H$ 在地面，$\\angle DHE$ 是直角。",
             "latex": "\\angle DHE=90^{\\circ}",
@@ -228,6 +264,15 @@ a { color: #111827; }
         ],
         "solutionOps": [
           {
+            "op": "addText",
+            "x": 500,
+            "y": 360,
+            "text": "地面",
+            "role": "solution",
+            "solutionStep": 1,
+            "color": "#dc2626"
+          },
+          {
             "op": "addFoot",
             "pointId": "D",
             "a": "A",
@@ -235,7 +280,7 @@ a { color: #111827; }
             "footId": "E",
             "drawSegment": true,
             "role": "solution",
-            "solutionStep": 1,
+            "solutionStep": 2,
             "style": "dotted",
             "label": "E"
           },
@@ -247,7 +292,7 @@ a { color: #111827; }
             "footId": "H",
             "drawSegment": true,
             "role": "solution",
-            "solutionStep": 2,
+            "solutionStep": 3,
             "style": "dotted",
             "label": "H"
           },
@@ -256,7 +301,7 @@ a { color: #111827; }
             "a": "E",
             "b": "H",
             "role": "solution",
-            "solutionStep": 3,
+            "solutionStep": 4,
             "style": "dashed"
           },
           {
@@ -266,7 +311,7 @@ a { color: #111827; }
             "arm2": "E",
             "mode": "3d",
             "role": "solution",
-            "solutionStep": 3
+            "solutionStep": 4
           }
         ],
         "commonTrap": "把斜棱 $VD$ 當成垂直於地面的高。"

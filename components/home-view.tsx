@@ -12,8 +12,8 @@ const cards = [
   {
     zhTitle: "一頁一題，防劇透漸進解題",
     enTitle: "One question at a time, with no spoilers",
-    zh: "每次只打開一道題。先看題幹和原題圖，答案與 1M／1A 留到你自己要看。可以先看題眼定位，再逐步推導，或一次展開完整詳解。",
-    en: "One question is open at a time. You see the stem and the original figure first. The answer and the 1M/1A lines stay hidden until you ask. Start with the locate cue, step through the working, or open the full solution.",
+    zh: "每次只打開一道題。先看題幹和原題圖，答案與 1M／1A 留到你自己要看。可以逐步推導，或一次展開完整詳解。",
+    en: "One question is open at a time. You see the stem and the original figure first. The answer and the 1M/1A lines stay hidden until you ask. Step through the working, or open the full solution.",
   },
   {
     zhTitle: "260 幅互動向量圖，朱紅步進線",
@@ -24,8 +24,8 @@ const cards = [
   {
     zhTitle: "AI 解題器，社群共創題庫",
     enTitle: "AI Solver, a bank built with the community",
-    zh: "把題號交給 AI，按 Solution Schema v2 生成 JSON。貼回本站即可看到題眼、步進和朱紅線，並送入暫存題庫供審核。",
-    en: "Give an AI the question id and ask for Solution Schema v2 JSON. Paste it here to see the locate cues, the steps, and the red lines, then send it to the staging bank for review.",
+    zh: "把題號交給 AI，按 Solution Schema v2 生成 JSON。貼回本站即可逐步看到推導和朱紅線，並送入暫存題庫供審核。",
+    en: "Give an AI the question id and ask for Solution Schema v2 JSON. Paste it here to step through the working and the red lines, then send it to the staging bank for review.",
   },
 ];
 

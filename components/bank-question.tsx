@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { RichMathText } from "@/components/rich-math-text";
 import { MarkTag, PaperStem } from "@/components/bank-stem";
 import { FigureStage } from "@/components/figure-stage";
-import { SolutionDock, type RevealProgress } from "@/components/solution-dock";
+import { SolutionDock, type RevealProgress, type SolveActive } from "@/components/solution-dock";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankPart, BankQuestion, Bilingual } from "@/lib/bank/types";
@@ -29,17 +29,36 @@ function Parts({
   marksLabel,
   question,
   onBubble,
+  active,
+  onActive,
+  onBeside,
+  portalTarget,
 }: {
   parts: BankPart[];
   depth: number;
   marksLabel: string;
   question: BankQuestion;
   onBubble: (id: string, progress: RevealProgress | null, ops: unknown[]) => void;
+  active: SolveActive;
+  onActive: (next: SolveActive) => void;
+  onBeside: (on: boolean) => void;
+  portalTarget: HTMLElement | null;
 }) {
   return (
     <ol className="m-0 min-w-0 list-none space-y-3 p-0">
       {parts.map((part) => (
-        <PartView key={part.id} part={part} depth={depth} marksLabel={marksLabel} question={question} onBubble={onBubble} />
+        <PartView
+          key={part.id}
+          part={part}
+          depth={depth}
+          marksLabel={marksLabel}
+          question={question}
+          onBubble={onBubble}
+          active={active}
+          onActive={onActive}
+          onBeside={onBeside}
+          portalTarget={portalTarget}
+        />
       ))}
     </ol>
   );
@@ -51,12 +70,20 @@ function PartView({
   marksLabel,
   question,
   onBubble,
+  active,
+  onActive,
+  onBeside,
+  portalTarget,
 }: {
   part: BankPart;
   depth: number;
   marksLabel: string;
   question: BankQuestion;
   onBubble: (id: string, progress: RevealProgress | null, ops: unknown[]) => void;
+  active: SolveActive;
+  onActive: (next: SolveActive) => void;
+  onBeside: (on: boolean) => void;
+  portalTarget: HTMLElement | null;
 }) {
   const own = part.solveItSolution || null;
   const ownOps = (own?.solutionOps || []) as unknown[];
@@ -72,7 +99,7 @@ function PartView({
       setMaxStep(progress.maxStep);
       return;
     }
-    if (ownOps.length) onBubble(part.id, progress.showWork ? progress : null, ownOps);
+    onBubble(part.id, progress.showWork ? progress : null, ownOps);
   }
 
   return (
@@ -83,28 +110,47 @@ function PartView({
       </div>
       <div className="min-w-0 max-w-full">
         {part.stem ? <PaperStem text={part.stem} /> : null}
-        {hasFigure ? (
-          <FigureStage
-            ops={part.figure?.ops || []}
-            solutionOps={ownOps}
-            showWork={showWork}
-            maxStep={maxStep}
-            onShowWork={setShowWork}
-            onMaxStep={setMaxStep}
-            copyPayload={question}
-          />
-        ) : null}
         {dock ? (
           <SolutionDock
+            id={part.id}
             solution={own}
             officialSteps={part.markingScheme?.steps || []}
             answer={part.answer}
+            question={{ id: question.id, stem: question.stem, markingScheme: question.markingScheme }}
+            part={{ label: part.label, stem: part.stem, markingScheme: part.markingScheme }}
+            figure={
+              hasFigure ? (
+                <FigureStage
+                  ops={part.figure?.ops || []}
+                  solutionOps={ownOps}
+                  showWork={showWork}
+                  maxStep={maxStep}
+                  onShowWork={setShowWork}
+                  onMaxStep={setMaxStep}
+                  copyPayload={question}
+                />
+              ) : undefined
+            }
+            portalTarget={hasFigure ? null : portalTarget}
+            active={active}
+            onActive={onActive}
+            onBeside={onBeside}
             onProgress={onProgress}
           />
         ) : null}
         {part.parts?.length ? (
           <div className="mt-2 min-w-0">
-            <Parts parts={part.parts} depth={depth + 1} marksLabel={marksLabel} question={question} onBubble={onBubble} />
+            <Parts
+              parts={part.parts}
+              depth={depth + 1}
+              marksLabel={marksLabel}
+              question={question}
+              onBubble={onBubble}
+              active={active}
+              onActive={onActive}
+              onBeside={onBeside}
+              portalTarget={portalTarget}
+            />
           </div>
         ) : null}
       </div>
@@ -119,13 +165,18 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
   const [showWork, setShowWork] = useState(false);
   const [maxStep, setMaxStep] = useState(1);
   const [picked, setPicked] = useState<string | null>(null);
+  const [active, setActive] = useState<SolveActive>({ id: "", mode: "closed", index: 0 });
+  const [beside, setBeside] = useState(false);
+  const [figureSlot, setFigureSlot] = useState<HTMLDivElement | null>(null);
   const [bubbles, setBubbles] = useState<Record<string, { step: number; ops: unknown[] }>>({});
   const solution = question.solveItSolution || null;
   const solutionOps = (solution?.solutionOps || []) as unknown[];
   const pinnedOps = Object.values(bubbles).flatMap((item) =>
     item.ops.filter((op) => Number((op as { solutionStep?: number }).solutionStep ?? 1) <= item.step),
   );
-  const partWorking = Object.values(bubbles).some((item) => item.step > 0);
+  const bubbleSteps = Object.values(bubbles).map((item) => item.step);
+  const partWorking = bubbleSteps.length > 0;
+  const partStep = partWorking ? Math.max(...bubbleSteps) : maxStep;
   const officialMc = question.type === "mc" ? question.answer || "" : "";
   const answerLetter = officialMc.replace(/[^A-D]/gi, "").toUpperCase();
   const scoredMc = Boolean(answerLetter && question.choices?.length);
@@ -134,6 +185,11 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
 
   useEffect(() => {
     setPicked(readMastery()[question.id]?.pick || null);
+    setActive({ id: "", mode: "closed", index: 0 });
+    setBeside(false);
+    setShowWork(false);
+    setMaxStep(1);
+    setBubbles({});
   }, [question.id]);
 
   function pickChoice(label: string) {
@@ -177,16 +233,21 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
       <div className="mt-3 min-w-0 max-w-full">
         <PaperStem text={textOf(question.stemI18n, locale) || question.stem} />
         {question.figure?.ops?.length ? (
-          <FigureStage
-            ops={question.figure.ops}
-            solutionOps={solutionOps}
-            pinnedOps={pinnedOps}
-            showWork={showWork || partWorking}
-            maxStep={partWorking ? Math.max(maxStep, ...Object.values(bubbles).map((item) => item.step)) : maxStep}
-            onShowWork={setShowWork}
-            onMaxStep={setMaxStep}
-            copyPayload={question}
-          />
+          <div className={beside ? "grid grid-cols-1 items-start gap-3 md:grid-cols-12" : undefined}>
+            <div className={beside ? "min-w-0 md:col-span-7" : undefined}>
+              <FigureStage
+                ops={question.figure.ops}
+                solutionOps={solutionOps}
+                pinnedOps={pinnedOps}
+                showWork={showWork || partWorking}
+                maxStep={partStep}
+                onShowWork={setShowWork}
+                onMaxStep={setMaxStep}
+                copyPayload={question}
+              />
+            </div>
+            <div ref={setFigureSlot} className={beside ? "min-w-0 md:col-span-5" : "hidden"} />
+          </div>
         ) : null}
         {question.table?.rows?.length ? (
           <div className="mt-4 overflow-x-auto">
@@ -212,12 +273,20 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
               depth={0}
               marksLabel={copy.marks[locale]}
               question={question}
+              active={active}
+              onActive={setActive}
+              onBeside={setBeside}
+              portalTarget={figureSlot}
               onBubble={(id, progress, ops) => {
                 setBubbles((current) => {
-                  const next = { ...current };
-                  if (!progress?.showWork) delete next[id];
-                  else next[id] = { step: progress.maxStep, ops };
-                  return next;
+                  if (!progress?.showWork) {
+                    if (!(id in current)) return current;
+                    const next = { ...current };
+                    delete next[id];
+                    return next;
+                  }
+                  if (current[id]?.step === progress.maxStep) return current;
+                  return { ...current, [id]: { step: progress.maxStep, ops } };
                 });
               }}
             />
@@ -265,17 +334,29 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
         ) : null}
         {question.paper === "P2" && question.choices?.length ? (
           <SolutionDock
+            id={question.id}
             solution={solution}
             officialSteps={question.markingScheme?.steps || []}
             answer={question.answer}
+            question={{ id: question.id, stem: question.stem, markingScheme: question.markingScheme }}
+            portalTarget={figureSlot}
+            active={active}
+            onActive={setActive}
+            onBeside={setBeside}
             onProgress={onQuestionProgress}
           />
         ) : null}
         {question.paper !== "P2" && questionDock ? (
           <SolutionDock
+            id={`${question.id}-root`}
             solution={solution}
             officialSteps={question.markingScheme?.steps || []}
             answer={question.parts?.length ? null : question.answer}
+            question={{ id: question.id, stem: question.stem, markingScheme: question.markingScheme }}
+            portalTarget={figureSlot}
+            active={active}
+            onActive={setActive}
+            onBeside={setBeside}
             onProgress={onQuestionProgress}
           />
         ) : null}

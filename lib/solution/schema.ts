@@ -14,7 +14,8 @@ export type SolutionStep = {
 export type Distractor = { choice: string; why: string; check?: string };
 
 export type SolveItSolution = {
-  locate: LocateBeat[];
+  /** Optional. Prefer folding the given marks into steps[0]. */
+  locate?: LocateBeat[];
   steps: SolutionStep[];
   solutionOps: Array<Record<string, unknown>>;
   commonTrap?: string;

@@ -1,15 +1,17 @@
 import type { SolveItSolution } from "@/lib/solution/schema";
 
 export const pyramidSolution: SolveItSolution = {
-  locate: [
-    {
-      see: "側面 $VAB$ 貼在水平地面，底是 $ABCD$，頂點是 $A,B,C,D,V$。",
-      do: "由 $D$ 向地面棱 $AB$ 作垂足 $E$，再在地面取足 $H$，標 $\\angle DHE=90^\\circ$。",
-    },
-  ],
   steps: [
     {
       step: 1,
+      title: "標記已知條件與題眼",
+      explanation: "側面 $VAB$ 貼在水平地面，底是 $ABCD$，頂點是 $A,B,C,D,V$。原圖還沒有垂足，先標出地面。",
+      latex: "VAB \\subset \\text{水平地面}",
+      reason: "已知條件 / given",
+      markCode: "1M",
+    },
+    {
+      step: 2,
       title: "地面棱上的紅足",
       explanation: "由 $D$ 向 $AB$ 作垂線，足為 $E$。",
       latex: "DE \\perp AB",
@@ -17,7 +19,7 @@ export const pyramidSolution: SolveItSolution = {
       markCode: "1M",
     },
     {
-      step: 2,
+      step: 3,
       title: "平面上的足",
       explanation: "在地面取足 $H$，連 $DH$。",
       latex: "DH \\perp \\text{plane }VAB",
@@ -25,7 +27,7 @@ export const pyramidSolution: SolveItSolution = {
       markCode: "1M",
     },
     {
-      step: 3,
+      step: 4,
       title: "直角",
       explanation: "$H$ 在地面，$\\angle DHE$ 是直角。",
       latex: "\\angle DHE=90^{\\circ}",
@@ -34,21 +36,27 @@ export const pyramidSolution: SolveItSolution = {
     },
   ],
   solutionOps: [
-    { op: "addFoot", pointId: "D", a: "A", b: "B", footId: "E", drawSegment: true, role: "solution", solutionStep: 1, style: "dotted", label: "E" },
-    { op: "addFoot", pointId: "D", a: "V", b: "A", footId: "H", drawSegment: true, role: "solution", solutionStep: 2, style: "dotted", label: "H" },
-    { op: "addSegment", a: "E", b: "H", role: "solution", solutionStep: 3, style: "dashed" },
-    { op: "addRightAngle", vertex: "H", arm1: "D", arm2: "E", mode: "3d", role: "solution", solutionStep: 3 },
+    { op: "addText", x: 500, y: 360, text: "地面", role: "solution", solutionStep: 1, color: "#dc2626" },
+    { op: "addFoot", pointId: "D", a: "A", b: "B", footId: "E", drawSegment: true, role: "solution", solutionStep: 2, style: "dotted", label: "E" },
+    { op: "addFoot", pointId: "D", a: "V", b: "A", footId: "H", drawSegment: true, role: "solution", solutionStep: 3, style: "dotted", label: "H" },
+    { op: "addSegment", a: "E", b: "H", role: "solution", solutionStep: 4, style: "dashed" },
+    { op: "addRightAngle", vertex: "H", arm1: "D", arm2: "E", mode: "3d", role: "solution", solutionStep: 4 },
   ],
   commonTrap: "把斜棱 $VD$ 當成垂直於地面的高。",
 };
 
 export const schoolSolution: SolveItSolution = {
-  locate: [
-    { see: "$\\angle C=90^\\circ$，$AC=3$，$BC=4$。", do: "先標直角，再對 $AB$ 用餘弦定理。" },
-  ],
   steps: [
     {
       step: 1,
+      title: "標記已知條件與題眼",
+      explanation: "題幹給出 $\\angle C=90^\\circ$、$AC=3$、$BC=4$。先在圖上確認直角和兩條直角邊。",
+      latex: "\\angle C=90^{\\circ},\\ AC=3,\\ BC=4",
+      reason: "已知條件 / given",
+      markCode: "1M",
+    },
+    {
+      step: 2,
       title: "餘弦定理",
       explanation: "直角在 $C$，$\\cos 90^\\circ=0$。",
       latex: "AB^{2}=AC^{2}+BC^{2}-2(AC)(BC)\\cos 90^{\\circ}=3^{2}+4^{2}",
@@ -56,7 +64,7 @@ export const schoolSolution: SolveItSolution = {
       markCode: "1M",
     },
     {
-      step: 2,
+      step: 3,
       title: "邊長",
       explanation: "開方取正。",
       latex: "AB=5",
@@ -65,7 +73,7 @@ export const schoolSolution: SolveItSolution = {
     },
   ],
   solutionOps: [
-    { op: "addLengthLabel", segmentId: "AB", text: "5", role: "solution", solutionStep: 2, side: "above" },
+    { op: "addLengthLabel", segmentId: "AB", text: "5", role: "solution", solutionStep: 3, side: "above" },
   ],
   commonTrap: "把 $3+4$ 直接當成斜邊。",
   distractors: [
@@ -76,12 +84,17 @@ export const schoolSolution: SolveItSolution = {
 };
 
 const partAi: SolveItSolution = {
-  locate: [
-    { see: "三角形 $ACD$ 中，$AD=70\\,\\mathrm{cm}$，$CD=100\\,\\mathrm{cm}$，$\\angle ADC=55^\\circ$。", do: "對 $AC$ 用餘弦定理。" },
-  ],
   steps: [
     {
       step: 1,
+      title: "標記已知條件與題眼",
+      explanation: "三角形 $ACD$ 中，題幹給出 $AD=70\\,\\mathrm{cm}$、$CD=100\\,\\mathrm{cm}$、$\\angle ADC=55^\\circ$。原圖只有字母，先把已知邊長和角標上。",
+      latex: "AD=70\\,\\mathrm{cm},\\ CD=100\\,\\mathrm{cm},\\ \\angle ADC=55^{\\circ}",
+      reason: "已知條件 / given",
+      markCode: "1M",
+    },
+    {
+      step: 2,
       title: "餘弦定理",
       explanation: "所求的是 $AC$，夾角是 $\\angle ADC$。",
       latex: "AC^{2}=70^{2}+100^{2}-2(70)(100)\\cos 55^{\\circ}",
@@ -89,7 +102,7 @@ const partAi: SolveItSolution = {
       markCode: "1M",
     },
     {
-      step: 2,
+      step: 3,
       title: "距離",
       explanation: "開方後取正，補正至三位有效數字。",
       latex: "AC\\approx 82.9\\,\\mathrm{cm}",
@@ -97,17 +110,27 @@ const partAi: SolveItSolution = {
       markCode: "1A",
     },
   ],
-  solutionOps: [{ op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 }],
+  solutionOps: [
+    { op: "addText", x: 370, y: 220, text: "70 cm", role: "solution", solutionStep: 1, color: "#dc2626" },
+    { op: "addText", x: 490, y: 130, text: "100 cm", role: "solution", solutionStep: 1, color: "#dc2626" },
+    { op: "addAngleArc", vertex: "D", arm1: "A", arm2: "C", text: "55°", role: "solution", solutionStep: 1 },
+    { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 2 },
+  ],
   commonTrap: "把 $70$ 與 $100$ 直接相加。",
 };
 
 const partAii: SolveItSolution = {
-  locate: [
-    { see: "已求得 $AC$，四邊形內角和是 $360^\\circ$。", do: "先用正弦定理求 $\\angle ACD$ 與 $\\angle ABC$，再求 $\\angle BAD$。" },
-  ],
   steps: [
     {
       step: 1,
+      title: "標記已知條件與題眼",
+      explanation: "已求得 $AC$，四邊形內角和是 $360^\\circ$。先標出要求的 $\\angle BAD$。",
+      latex: "\\angle BAD+\\angle ABC+\\angle BCD+\\angle ADC=360^{\\circ}",
+      reason: "已知條件 / given",
+      markCode: "1M",
+    },
+    {
+      step: 2,
       title: "正弦定理",
       explanation: "在三角形 $ACD$ 對 $AD$ 與 $AC$ 用正弦定理，捨去鈍角。",
       latex: "\\dfrac{\\sin\\angle ACD}{70}=\\dfrac{\\sin 55^{\\circ}}{AC}",
@@ -115,7 +138,7 @@ const partAii: SolveItSolution = {
       markCode: "1M",
     },
     {
-      step: 2,
+      step: 3,
       title: "角 BAD",
       explanation: "四邊形內角和減去其餘三角。",
       latex: "\\angle BAD\\approx 108^{\\circ}",
@@ -123,7 +146,7 @@ const partAii: SolveItSolution = {
       markCode: "1A",
     },
   ],
-  solutionOps: [{ op: "addAngleArc", vertex: "A", arm1: "B", arm2: "D", text: "108°", role: "solution", solutionStep: 1 }],
+  solutionOps: [{ op: "addAngleArc", vertex: "A", arm1: "B", arm2: "D", text: "108°", role: "solution", solutionStep: 3 }],
   commonTrap: "正弦定理得到的鈍角沒有捨去。",
 };
 
@@ -171,7 +194,7 @@ export const goldSchool = {
     { op: "addRightAngle", vertex: "C", arm1: "B", arm2: "A", role: "question" },
     { op: "addLengthLabel", segmentId: "CB", text: "4", side: "below", role: "question" },
     { op: "addLengthLabel", segmentId: "CA", text: "3", side: "left", role: "question" },
-    { op: "addLengthLabel", segmentId: "AB", text: "5", role: "solution", solutionStep: 2, side: "above" },
+    { op: "addLengthLabel", segmentId: "AB", text: "5", role: "solution", solutionStep: 3, side: "above" },
   ],
   solveItSolution: schoolSolution,
 };

@@ -44,6 +44,9 @@ test("a pasted refinement draws red construction on the official template", () =
   const worked = renderLiveFigures(question, { solutionShow: true, solutionMaxStep: 3 })[0].svg;
   assert.doesNotMatch(plain, /#dc2626/);
   assert.match(worked, /#dc2626/);
+  const stepped = renderLiveFigures(question, { solutionShow: true, solutionMaxStep: 2, solutionCurrentStep: 2 })[0].svg;
+  assert.match(stepped, /#dc2626/);
+  assert.match(stepped, /#2563eb/);
   assert.match(worked, />E</);
   assert.match(worked, />H</);
   const partB = question.parts.find((part) => part.label === "(b)");

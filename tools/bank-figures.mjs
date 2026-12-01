@@ -166,12 +166,13 @@ function fitSharedViewBox(questionSvg, locateSvg) {
   };
 }
 
-function render(ops, solutionShow, crop, solutionMaxStep) {
+function render(ops, solutionShow, crop, solutionMaxStep, solutionCurrentStep) {
   let doc = emptyDiagram();
   doc = applyOps(doc, ops);
   if (crop) doc.exportCrop = crop;
   const layers = { ...(doc.layers || {}), solutionShow: !!solutionShow };
   if (solutionMaxStep != null && solutionMaxStep !== "") layers.solutionMaxStep = solutionMaxStep;
+  if (solutionCurrentStep != null && solutionCurrentStep !== "") layers.solutionCurrentStep = solutionCurrentStep;
   doc.layers = layers;
   return documentToSvg(doc, { scale: 1.4, pad: 40, autoScaleText: false, hidePoints: true });
 }
@@ -193,8 +194,8 @@ export function numberSolutionOps(question) {
   });
 }
 
-function renderOps(ops, solutionShow, solutionMaxStep) {
-  const svg = render(ops, solutionShow, null, solutionMaxStep);
+function renderOps(ops, solutionShow, solutionMaxStep, solutionCurrentStep) {
+  const svg = render(ops, solutionShow, null, solutionMaxStep, solutionCurrentStep);
   return svg.replace(/^\uFEFF?\s*<\?xml[^>]*>\s*/i, "");
 }
 
@@ -211,9 +212,10 @@ function solutionOn(node) {
 
 /**
  * One SVG per printed figure. Each figure gets the solution strokes that belong
- * to it. `solutionMaxStep` hides later red steps.
+ * to it. `solutionMaxStep` hides later steps. `solutionCurrentStep` paints that step red
+ * and every earlier solution mark blue.
  */
-export function renderLiveFigures(question, { solutionShow = false, solutionMaxStep = null } = {}) {
+export function renderLiveFigures(question, { solutionShow = false, solutionMaxStep = null, solutionCurrentStep = null } = {}) {
   const figures = [];
   const visit = (node) => {
     const ops = node?.figure?.ops;
@@ -222,7 +224,12 @@ export function renderLiveFigures(question, { solutionShow = false, solutionMaxS
       const withSolution = solutionOps.length ? [...ops, ...solutionOps] : ops;
       let svg;
       try {
-        svg = renderOps(withSolution, solutionShow && solutionOps.length > 0, solutionOps.length ? solutionMaxStep : null);
+        svg = renderOps(
+          withSolution,
+          solutionShow && solutionOps.length > 0,
+          solutionOps.length ? solutionMaxStep : null,
+          solutionOps.length ? solutionCurrentStep : null,
+        );
       } catch {
         svg = renderOps(ops, false, null);
       }

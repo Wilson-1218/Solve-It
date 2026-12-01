@@ -12,7 +12,7 @@ export type RevealProgress = { showWork: boolean; maxStep: number };
 
 type OfficialStep = { latex: string; markCode?: string };
 
-export type SolveActive = { id: string; mode: "closed" | "steps" | "full"; index: number };
+export type SolveActive = { id: string; steps: boolean; full: boolean; index: number };
 
 function StepCard({
   steps,
@@ -130,7 +130,7 @@ export function SolutionDock({
 }) {
   const { locale } = useLocale();
   const zh = locale === "zh-HK";
-  const mine = active.id === id ? active : { id, mode: "closed" as const, index: 0 };
+  const mine = active.id === id ? active : { id, steps: false, full: false, index: 0 };
   const steps = useMemo(
     () => playableSteps(solution, officialSteps, locale),
     [solution, officialSteps, locale],
@@ -150,33 +150,37 @@ export function SolutionDock({
   useEffect(() => {
     const step = steps[index];
     report.current({
-      showWork: mine.mode === "steps" && steps.length > 0,
+      showWork: mine.steps && steps.length > 0,
       maxStep: step ? step.figureStep : 1,
     });
-  }, [mine.mode, index, steps]);
+  }, [mine.steps, index, steps]);
 
   function openSteps() {
-    const opening = !(active.id === id && active.mode === "steps");
-    onActive({ id, mode: opening ? "steps" : "closed", index: 0 });
-    onBeside(opening && !figure);
+    const mineNow = active.id === id;
+    const stepsOpen = !(mineNow && active.steps);
+    const full = mineNow && active.full;
+    onActive({ id, steps: stepsOpen, full, index: stepsOpen ? 0 : mineNow ? active.index : 0 });
+    onBeside(stepsOpen && !figure);
   }
 
   function openFull() {
-    const opening = !(active.id === id && active.mode === "full");
-    onActive({ id, mode: opening ? "full" : "closed", index: 0 });
-    onBeside(false);
+    const mineNow = active.id === id;
+    const full = !(mineNow && active.full);
+    const stepsOpen = mineNow && active.steps;
+    onActive({ id, steps: stepsOpen, full, index: mineNow ? active.index : 0 });
+    onBeside(stepsOpen && !figure);
   }
 
   const card =
-    mine.mode === "steps" && steps.length ? (
+    mine.steps && steps.length ? (
       <StepCard
         steps={steps}
         index={index}
         answer={answer}
         commonTrap={solution?.commonTrap}
         distractors={solution?.distractors}
-        onPrev={() => onActive({ id, mode: "steps", index: Math.max(0, index - 1) })}
-        onNext={() => onActive({ id, mode: "steps", index: Math.min(steps.length - 1, index + 1) })}
+        onPrev={() => onActive({ id, steps: true, full: mine.full, index: Math.max(0, index - 1) })}
+        onNext={() => onActive({ id, steps: true, full: mine.full, index: Math.min(steps.length - 1, index + 1) })}
       />
     ) : null;
 
@@ -184,7 +188,7 @@ export function SolutionDock({
 
   return (
     <div className="mt-3 min-w-0 max-w-full space-y-3">
-      {figure && mine.mode === "steps" && card ? (
+      {figure && mine.steps && card ? (
         <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-12">
           <div className="min-w-0 md:col-span-7">{figure}</div>
           <div className="min-w-0 md:col-span-5">{card}</div>
@@ -202,10 +206,10 @@ export function SolutionDock({
       </div>
       {portaled && portalTarget ? createPortal(card, portalTarget) : null}
       {!figure && !portaled ? card : null}
-      {mine.mode === "steps" && steps.length === 0 ? (
+      {mine.steps && steps.length === 0 ? (
         <p className="text-sm text-muted-foreground">這題沒有可展開的步驟。</p>
       ) : null}
-      {mine.mode === "full" ? (
+      {mine.full ? (
         officialSteps.length ? (
           <div className="space-y-2">
             {officialSteps.map((step, stepNumber) => (

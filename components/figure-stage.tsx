@@ -37,6 +37,7 @@ export function FigureStage({
     return renderLiveFigures(question, {
       solutionShow: extras.length > 0,
       solutionMaxStep: extras.length > 0 ? maxStep : null,
+      solutionCurrentStep: extras.length > 0 ? maxStep : null,
     })[0]?.svg || "";
   }, [ops, solutionOps, pinnedOps, showWork, maxStep]);
   if (!svg) return null;
@@ -57,6 +58,7 @@ export function FigureStage({
         >
           🔴 在圖上動手
         </button>
+        {showWork ? <span className="self-center text-xs text-neutral-600">🔴 本步新增 · 🔵 前步已標</span> : null}
       </div>
       <ZoomViewport svg={svg} />
       <FigureFacts facts={facts} copyPayload={copyPayload} />

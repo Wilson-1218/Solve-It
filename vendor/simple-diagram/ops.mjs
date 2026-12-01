@@ -608,11 +608,12 @@ function normalizeLayers(raw) {
   for (const k of Object.keys(DEFAULT_LAYERS)) {
     if (raw[k] != null) base[k] = !!raw[k];
   }
-  if (Object.prototype.hasOwnProperty.call(raw, "solutionMaxStep")) {
-    const v = raw.solutionMaxStep;
+  for (const key of ["solutionMaxStep", "solutionCurrentStep"]) {
+    if (!Object.prototype.hasOwnProperty.call(raw, key)) continue;
+    const v = raw[key];
     if (v != null && v !== "") {
       const n = Number(v);
-      if (Number.isInteger(n) && n > 0) base.solutionMaxStep = n;
+      if (Number.isInteger(n) && n > 0) base[key] = n;
     }
   }
   return base;
@@ -3115,6 +3116,7 @@ const HANDLERS = {
       if (op[k] !== undefined) patch[k] = op[k];
     }
     if (op.solutionMaxStep !== undefined) patch.solutionMaxStep = op.solutionMaxStep;
+    if (op.solutionCurrentStep !== undefined) patch.solutionCurrentStep = op.solutionCurrentStep;
     doc.layers = normalizeLayers({ ...(doc.layers || {}), ...patch });
     return doc;
   },
@@ -3235,6 +3237,7 @@ const HANDLERS = {
 /** Aliases for AI-friendly names */
 HANDLERS.addParallel = HANDLERS.addParallelMark;
 HANDLERS.addEqual = HANDLERS.addEqualMark;
+HANDLERS.addTickMark = HANDLERS.addEqualMark;
 HANDLERS.addLength = HANDLERS.addLengthLabel;
 HANDLERS.addArc = HANDLERS.addAngleArc;
 HANDLERS.addTemplate = HANDLERS.insertTemplate;

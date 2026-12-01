@@ -1,5 +1,7 @@
 /** Question / solution appearance shared by ops, canvas, and SVG export. */
 
+import { solutionStepInk } from "./render.mjs";
+
 export const SOLUTION_INK = "#dc2626";
 export const SOLUTION_INK_DARK = "#f87171";
 /** Solid solution fills with no explicit color. Hatch stays opaque red strokes. */
@@ -110,10 +112,12 @@ export function elementShown(el, layers) {
 
 /**
  * @param {object|null|undefined} el
- * @param {{ dark?: boolean, fallback?: string }} [opts]
+ * @param {{ dark?: boolean, fallback?: string, layers?: object }} [opts]
  */
 export function elementStroke(el, opts = {}) {
   const fallback = opts.fallback != null ? opts.fallback : "#111";
+  const stepped = solutionStepInk(el, opts.layers);
+  if (stepped) return stepped;
   if (el && el.color != null && String(el.color).trim() !== "") return String(el.color).trim();
   if (el && el.role === "solution") return opts.dark ? SOLUTION_INK_DARK : SOLUTION_INK;
   return fallback;

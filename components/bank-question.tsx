@@ -165,7 +165,7 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
   const [showWork, setShowWork] = useState(false);
   const [maxStep, setMaxStep] = useState(1);
   const [picked, setPicked] = useState<string | null>(null);
-  const [active, setActive] = useState<SolveActive>({ id: "", mode: "closed", index: 0 });
+  const [active, setActive] = useState<SolveActive>({ id: "", steps: false, full: false, index: 0 });
   const [beside, setBeside] = useState(false);
   const [figureSlot, setFigureSlot] = useState<HTMLDivElement | null>(null);
   const [bubbles, setBubbles] = useState<Record<string, { step: number; ops: unknown[] }>>({});
@@ -185,7 +185,7 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
 
   useEffect(() => {
     setPicked(readMastery()[question.id]?.pick || null);
-    setActive({ id: "", mode: "closed", index: 0 });
+    setActive({ id: "", steps: false, full: false, index: 0 });
     setBeside(false);
     setShowWork(false);
     setMaxStep(1);

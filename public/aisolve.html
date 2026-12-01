@@ -22,19 +22,26 @@ a { color: #111827; }
 </ul>
 <p>理由用考評局的雙語說法，例如 <code>同位角 / corr. ∠s, AB // CD</code>、<code>內錯角 / alt. ∠s</code>、<code>交錯弓形的圓周角 / ∠ in alt. segment</code>、<code>圓內接四邊形外角 / ext. ∠, cyclic quad.</code>、<code>配方法 / completing the square</code>、<code>正弦定理 / Sine Formula</code>、<code>餘弦定理 / Cosine Formula</code>。</p>
 <h2>solveItSolution</h2>
-<p><code>locate</code> 選填，不要再把定位和計算拆成兩段給學生看。已知條件併入 <code>steps</code>。Step 1 必須教學生把題目文字給出、原圖尚未標出的已知資訊（平行線 &gt;&gt;、已知角度、已知邊長）先標到圖上，對應 <code>solutionStep: 1</code> 的 <code>solutionOps</code>。Step 2 起再添輔助線與列式，直到最後一步得出答案。</p>
+<p><code>locate</code> 選填，不要再把定位和計算拆成兩段給學生看。已知條件併入 <code>steps</code>。幾何 Step 1 必須標齊題幹已給、原圖未標的記號：平行用 <code>addParallelMark</code>（如 AB ∥ TC 標 &gt;），等邊用 <code>addTickMark</code>，已知角或邊長用 <code>addAngleArc</code> 或 <code>addText</code>。這些 op 都帶 <code>"role": "solution"</code> 和 <code>"solutionStep": 1</code>。Step 2 起再添輔助線與列式，<code>solutionStep</code> 用 2、3、…，直到最後一步得出答案。</p>
 <pre>{
   "steps": [
-    { "step": 1, "title": "標記已知條件與題眼", "explanation": "先把題幹給出、原圖還沒標的已知邊和角標到圖上。", "latex": "", "reason": "已知條件 / given", "markCode": "1M" },
-    { "step": 2, "title": "", "explanation": "", "latex": "", "reason": "餘弦定理 / Cosine Formula", "markCode": "1M" }
+    { "step": 1, "title": "標記已知條件與題眼", "explanation": "先把題幹給出、原圖還沒標的平行、等邊、已知角和邊長標到圖上。", "latex": "", "reason": "已知條件 / given", "markCode": "1M" },
+    { "step": 2, "title": "", "explanation": "", "latex": "", "reason": "同位角 / corr. ∠s, AB // TC", "markCode": "1M" }
   ],
-  "solutionOps": [{ "op": "addSegment", "a": "A", "b": "E", "role": "solution", "solutionStep": 2 }],
+  "solutionOps": [
+    { "op": "addParallelMark", "segmentId": "AB", "role": "solution", "solutionStep": 1 },
+    { "op": "addParallelMark", "segmentId": "TC", "role": "solution", "solutionStep": 1 },
+    { "op": "addTickMark", "segmentId": "AC", "role": "solution", "solutionStep": 1 },
+    { "op": "addAngleArc", "vertex": "C", "arm1": "A", "arm2": "B", "text": "55°", "role": "solution", "solutionStep": 1 },
+    { "op": "addText", "x": 120, "y": 40, "text": "70 cm", "role": "solution", "solutionStep": 1 },
+    { "op": "addSegment", "a": "A", "b": "E", "role": "solution", "solutionStep": 2 }
+  ],
   "commonTrap": "",
   "distractors": [{ "choice": "A", "why": "", "check": "" }]
 }</pre>
-<p><code>markCode</code> 只可以是 <code>1M</code>、<code>1A</code> 或 <code>1A f.t.</code>。打開第 k 步時，頁面把 <code>solutionMaxStep</code> 設成 k，只畫 <code>solutionStep &lt;= k</code> 的紅色 <code>#dc2626</code> 線。</p>
-<h2>怎麼在 260 個模板上加紅線</h2>
-<p>官方題的底圖是 <code>{ "op": "insertTemplate", "id": "2026-P1-Q17" }</code>。不要重畫底圖。紅線用模板裡已經有的頂點 id，並加上 <code>"role": "solution"</code> 和 <code>"solutionStep": k</code>。</p>
+<p>引擎已自動雙色。AI 只需 <code>role: "solution"</code> 與 <code>solutionStep</code> 1、2、3…，不要自己填 <code>color</code>。打開第 k 步時，頁面傳入 <code>solutionCurrentStep: k</code> 與 <code>solutionMaxStep: k</code>：<code>solutionStep === k</code> 畫 <code>#dc2626</code>（本步新增），<code>solutionStep &lt; k</code> 的線、角弧、平行記號、文字畫 <code>#2563eb</code>（前步已標）。<code>markCode</code> 只可以是 <code>1M</code>、<code>1A</code> 或 <code>1A f.t.</code>。</p>
+<h2>怎麼在 260 個模板上加線</h2>
+<p>官方題的底圖是 <code>{ "op": "insertTemplate", "id": "2026-P1-Q17" }</code>。不要重畫底圖。解題線用模板裡已經有的頂點 id，並加上 <code>"role": "solution"</code> 和 <code>"solutionStep": k</code>。顏色由引擎按目前這一步自動分成朱紅與靛藍。</p>
 <p>查頂點：在 <code>vendor/simple-diagram/dse-templates.mjs</code> 搜尋模板 id，看 <code>addPoint</code> 的 <code>id</code> 和 <code>label</code>。2026 P1 Q17 的頂點是 <code>A B C D V</code>。2026 P2 Q38 的頂點是 <code>A B C D</code>，交點 <code>E</code>，切線端點 <code>T</code>。</p>
 <h2>64 個 op</h2>
 <ol>
@@ -60,7 +67,7 @@ a { color: #111827; }
 <li><code>addDotPattern</code> x, y, patterns, dotGap?, patternGap?, dotRadius?, showArrows?, labels?, verticalAlign?, centerRows?, arrowAlign?, arrowGap?, arrowWidth?, arrowYOffset?, trailingArrow?, arrowStyle?, dotFill?, dotStroke?。patterns: [[col,row]|[col,row,role]] or {rows,align} or {kind:triangular|square|hexagonal,count,solution?}. rows[0] is the top row of that group. verticalAlign bottom|center|top|middle. Omit or center keeps v13.5.62 top-row align and midY arrows; equal-row center does not move. middle shifts each group's first row down by (maxRows-groupRows)/2 so centers, arrows, and the ellipsis share midY. centerRows:true does that shift when verticalAlign is center. bottom arrowY = baseY - 0.25*dotGap unless arrowAlign middle. arrowGap default 20 (ink pad each side, at least 18). arrowWidth default 27. trailingArrow default true (arrow before the ellipsis only). arrowStyle line|block. Stored as barCharts kind dots</li>
 <li><code>addEllipse</code> centerId, rxId, ryId, style?, backDashed?。style solid|dashed|dotted strokes the whole ellipse. backDashed with solid (or omitted style) keeps the 3D front-solid/back-dashed rim</li>
 <li><code>addEqual</code> 見 ai.html。</li>
-<li><code>addEqualMark</code> segmentId, group?, side?。</li>
+<li><code>addEqualMark</code> segmentId, group?, side?。等邊刻痕。別名 addEqual、addTickMark</li>
 <li><code>addFeasibleRegion</code> inequalities, plotId?, pattern?, hatchSpacing?, color?, opacity?, label?, drawBoundaries?, domainClip?。half-planes → hatch polygon (default) on the last coord plot; generated corners are hidden; missing plot warns and skips; strict &lt; > is a dashed boundary</li>
 <li><code>addFill</code> kind?, pattern?, pointIds? | centerId+startId+endId | polyArc | pathFill edges | inequalities+plotId? | betweenCurves, color?, opacity?, hatchSpacing?。kind polygon|sector|segment|polyArc|pathFill|betweenCurves; pattern solid|hatch (slanted strokes). inequalities → feasible region (default hatch), same as addFeasibleRegion; betweenCurves → addAreaBetweenCurves; mathPoints and feasible-region corners are hidden points</li>
 <li><code>addFoot</code> pointId, segmentId | a+b, footId?, drawSegment?, style?, label?, labelText?, labelOx?, labelOy?, ox?, oy?, marker?。orthogonal projection onto line; marker foot; altitude segment by default. label true, a non-empty string, or labelText creates one addLabel. labelOx/labelOy (aliases ox/oy): one numeric axis freezes the other (missing ox→0, oy→-14) and is not recomputed. Neither offset places the label distance 16 past the foot, from pointId through footId, on the other side of the base from the altitude</li>
@@ -92,6 +99,7 @@ a { color: #111827; }
 <li><code>addTangent</code> circleId, touchId|angle|deg, halfLen|length, style?, showDot?, marker?, hidden?。aId/bId omit showDot and marker → marker none (no black dot). showDot:true draws the dot even when hideExportPoints is on. marker x|foot still draws ×. Coordinates of a/b are unchanged</li>
 <li><code>addTemplate</code> id, dx?, dy?, scale?, idPrefix?。Alias of insertTemplate</li>
 <li><code>addText</code> x, y, text, id?, size?, align?, bold?, rotate?。Free-floating caption (not bound to point); align center|left|right (default center); bold default false; rotate degrees clockwise (omit or 0 stays horizontal and is not stored; -90 is bottom-to-top). Plain text and math text both rotate about (x, y); the turned box is included in the auto viewBox. Alias addCaption</li>
+<li><code>addTickMark</code> segmentId, group?, side?。等邊刻痕，與 addEqualMark 相同。</li>
 <li><code>addTriangleCenter</code> a, b, c, kind, id?, hidden?, label?, ox?, oy?, drawCircle?, circleId?, circleStyle?, markTouchPoints?, touchIds?, marker?, showDot?。kind incentre|incenter|circumcentre|circumcenter|centroid|orthocentre|orthocenter. Letter aliases from addShape resolve. Degenerate triangle warns and skips. drawCircle default false. marker x|foot|none and showDot are written on the center point only; omit keeps the dot. Coordinates do not move</li>
 <li><code>alignPoints</code> pointIds, axis。left|center|right|top|middle|bottom</li>
 <li><code>distributePoints</code> pointIds (≥3), axis x|y。</li>
@@ -104,7 +112,7 @@ a { color: #111827; }
 <li><code>setView</code> x?, y?, scale?。</li>
 </ol>
 <h2>範例一：精修現有題 dse-2026-p1-q17</h2>
-<p>整題可以拆開精修。<code>(a)(i)</code>、<code>(a)(ii)</code>、<code>(b)</code> 各自帶 <code>solveItSolution</code>。每部分的 Step 1 都是把已知標到圖上，Step 2 起才添輔助線和列式。立體圖的直角用 <code>"mode": "3d"</code>。</p>
+<p>整題可以拆開精修。<code>(a)(i)</code>、<code>(a)(ii)</code>、<code>(b)</code> 各自帶 <code>solveItSolution</code>。每部分的 Step 1 都是把已知標到圖上：這題用 <code>addText</code> 和 <code>addAngleArc</code>；題幹另有平行或等邊時改用 <code>addParallelMark</code>、<code>addTickMark</code>。Step 2 起才添輔助線和列式。不要填 <code>color</code>，引擎按 <code>solutionStep</code> 把本步畫成 <code>#dc2626</code>、前步畫成 <code>#2563eb</code>。立體圖的直角用 <code>"mode": "3d"</code>。</p>
 <pre>{
   "id": "dse-2026-p1-q17",
   "isRefined": true,
@@ -148,8 +156,7 @@ a { color: #111827; }
                 "y": 220,
                 "text": "70 cm",
                 "role": "solution",
-                "solutionStep": 1,
-                "color": "#dc2626"
+                "solutionStep": 1
               },
               {
                 "op": "addText",
@@ -157,8 +164,7 @@ a { color: #111827; }
                 "y": 130,
                 "text": "100 cm",
                 "role": "solution",
-                "solutionStep": 1,
-                "color": "#dc2626"
+                "solutionStep": 1
               },
               {
                 "op": "addAngleArc",
@@ -269,8 +275,7 @@ a { color: #111827; }
             "y": 360,
             "text": "地面",
             "role": "solution",
-            "solutionStep": 1,
-            "color": "#dc2626"
+            "solutionStep": 1
           },
           {
             "op": "addFoot",

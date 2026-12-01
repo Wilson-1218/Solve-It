@@ -915,7 +915,7 @@ export function documentToSvg(doc, opts = {}) {
   const layers = doc.layers || {};
   const helpersShow = layers.helpersShow !== false;
   const shown = (el) => elementShown(el, layers);
-  const strokeOf = (el, fallback = "#111") => elementStroke(el, { fallback });
+  const strokeOf = (el, fallback = "#111") => elementStroke(el, { fallback, layers });
   const sw = spanBoost > 1 ? ink.stroke.toFixed(2) : ink.stroke.toFixed(3);
   const markLw = ink.markStroke.toFixed(3);
 

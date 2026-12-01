@@ -36,7 +36,7 @@ export const pyramidSolution: SolveItSolution = {
     },
   ],
   solutionOps: [
-    { op: "addText", x: 500, y: 360, text: "地面", role: "solution", solutionStep: 1, color: "#dc2626" },
+    { op: "addText", x: 500, y: 360, text: "地面", role: "solution", solutionStep: 1 },
     { op: "addFoot", pointId: "D", a: "A", b: "B", footId: "E", drawSegment: true, role: "solution", solutionStep: 2, style: "dotted", label: "E" },
     { op: "addFoot", pointId: "D", a: "V", b: "A", footId: "H", drawSegment: true, role: "solution", solutionStep: 3, style: "dotted", label: "H" },
     { op: "addSegment", a: "E", b: "H", role: "solution", solutionStep: 4, style: "dashed" },
@@ -111,8 +111,8 @@ const partAi: SolveItSolution = {
     },
   ],
   solutionOps: [
-    { op: "addText", x: 370, y: 220, text: "70 cm", role: "solution", solutionStep: 1, color: "#dc2626" },
-    { op: "addText", x: 490, y: 130, text: "100 cm", role: "solution", solutionStep: 1, color: "#dc2626" },
+    { op: "addText", x: 370, y: 220, text: "70 cm", role: "solution", solutionStep: 1 },
+    { op: "addText", x: 490, y: 130, text: "100 cm", role: "solution", solutionStep: 1 },
     { op: "addAngleArc", vertex: "D", arm1: "A", arm2: "C", text: "55°", role: "solution", solutionStep: 1 },
     { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 2 },
   ],

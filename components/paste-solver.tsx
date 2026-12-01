@@ -135,7 +135,7 @@ export function PasteSolver() {
   const fresh = pending.filter((item) => item.kind === "new");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className="w-full px-4 py-8">
       <div className="flex items-start justify-between gap-3">
         <h1 className="font-heading text-4xl font-medium">{zh ? "AI 解題器" : "AI Solver"}</h1>
         <a href="/aisolve" target="_blank" rel="noopener" className="shrink-0 pt-2 text-sm underline">

@@ -1555,7 +1555,7 @@ export function documentToSvg(doc, opts = {}) {
       const basis = segmentDrawBasis(
         seg,
         pts,
-        markTAlong(doc, "parallel", pm.segmentId, pm.group),
+        pm.pos != null ? Number(pm.pos) : markTAlong(doc, "parallel", pm.segmentId, pm.group),
         toS
       );
       if (!basis) continue;
@@ -1567,7 +1567,7 @@ export function documentToSvg(doc, opts = {}) {
         ink.mm(1.8)
       );
       for (const tri of chevrons) {
-        body += `<polyline points="${tri[0].x.toFixed(2)},${tri[0].y.toFixed(2)} ${tri[1].x.toFixed(2)},${tri[1].y.toFixed(2)} ${tri[2].x.toFixed(2)},${tri[2].y.toFixed(2)}" fill="none" stroke="${strokeOf(pm)}" stroke-width="${markLw}" stroke-linecap="round" stroke-linejoin="round" />\n`;
+        body += `<polyline points="${tri[0].x.toFixed(2)},${tri[0].y.toFixed(2)} ${tri[1].x.toFixed(2)},${tri[1].y.toFixed(2)} ${tri[2].x.toFixed(2)},${tri[2].y.toFixed(2)}" fill="none" stroke="${strokeOf(pm)}" stroke-width="${pm.role === "solution" ? "2" : markLw}" stroke-linecap="round" stroke-linejoin="round" />\n`;
       }
     }
     for (const em of doc.equalMarks || []) {
@@ -1577,7 +1577,7 @@ export function documentToSvg(doc, opts = {}) {
       const basis = segmentDrawBasis(
         seg,
         pts,
-        markTAlong(doc, "equal", em.segmentId, em.group),
+        em.pos != null ? Number(em.pos) : markTAlong(doc, "equal", em.segmentId, em.group),
         toS
       );
       if (!basis) continue;
@@ -1589,7 +1589,7 @@ export function documentToSvg(doc, opts = {}) {
         ink.mm(0.95)
       );
       for (const s of strokes) {
-        body += `<line x1="${s.x0.toFixed(2)}" y1="${s.y0.toFixed(2)}" x2="${s.x1.toFixed(2)}" y2="${s.y1.toFixed(2)}" stroke="${strokeOf(em)}" stroke-width="${markLw}" stroke-linecap="round" />\n`;
+        body += `<line x1="${s.x0.toFixed(2)}" y1="${s.y0.toFixed(2)}" x2="${s.x1.toFixed(2)}" y2="${s.y1.toFixed(2)}" stroke="${strokeOf(em)}" stroke-width="${em.role === "solution" ? "2" : markLw}" stroke-linecap="round" />\n`;
       }
     }
     for (const ll of doc.lengthLabels || []) {

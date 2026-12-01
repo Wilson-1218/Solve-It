@@ -4,7 +4,7 @@ export type PlayStep = {
   step: number;
   title: string;
   explanation: string;
-  latex: string;
+  latex: string | string[];
   reason: string;
   markCode: string;
   /** solutionStep values up to this number are drawn. 0 draws none. */

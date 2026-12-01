@@ -1,6 +1,6 @@
 "use client";
 
-import { RichMathText } from "@/components/rich-math-text";
+import { RichMathText, StepProse } from "@/components/rich-math-text";
 import type { SolveItSolution } from "@/lib/solution/schema";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +47,7 @@ export function SolutionPanel({
                 <span className="mr-2 rounded bg-[#2563eb] px-1.5 py-0.5 text-xs text-white">{step.markCode}</span>
                 <span className="font-medium">{step.step}. {step.title}</span>
                 <span className="mt-1 block leading-7"><RichMathText text={step.explanation} /></span>
-                <span className="mt-1 block"><RichMathText tex={step.latex} /></span>
+                <span className="mt-1 block"><StepProse tex={step.latex} /></span>
                 <span className="mt-1 block text-sm text-muted-foreground">{step.reason}</span>
               </button>
             </li>

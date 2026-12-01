@@ -6,7 +6,7 @@ export type SolutionStep = {
   step: number;
   title: string;
   explanation: string;
-  latex: string;
+  latex: string | string[];
   reason: string;
   markCode: MarkCode;
 };

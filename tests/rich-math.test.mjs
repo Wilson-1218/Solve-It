@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { renderRichMathHtml, renderTexFieldHtml } from "../lib/math/rich-math.ts";
+import { renderRichMathHtml, renderStepProseHtml, renderTexFieldHtml, stepLines } from "../lib/math/rich-math.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 const forbidden = /\$|\\dfrac|\\angle|\\sin|\\parallel|\^\{|\^3/;
@@ -74,6 +74,46 @@ function assertClean(questions, expected) {
 
 test("past papers render without raw TeX delimiters", () => {
   assertClean(bank, 961);
+});
+
+test("every marking line renders with no naked dollars or commands", () => {
+  assert.equal(bank.length, 961);
+  const leaked = /\$|\\angle|\\frac|\\sqrt|\\circ/;
+  const hits = [];
+  const visit = (id, steps) => {
+    for (const step of steps || []) {
+      if (!step?.latex) continue;
+      const html = renderStepProseHtml(step.latex).replace(/&#36;/g, "");
+      if (leaked.test(html)) hits.push(`${id} ${String(step.latex).slice(0, 80)}`);
+    }
+  };
+  for (const question of bank) {
+    visit(question.id, question.markingScheme?.steps);
+    const walk = (parts) => {
+      for (const part of parts || []) {
+        visit(question.id, part.markingScheme?.steps);
+        walk(part.parts);
+      }
+    };
+    walk(question.parts);
+  }
+  assert.deepEqual(hits, []);
+});
+
+test("2026 P2 Q38 splits Let and Then out of the formula", () => {
+  const question = bank.find((item) => item.id === "dse-2026-p2-q38");
+  const html = renderStepProseHtml(question.markingScheme.steps[1].latex);
+  assert.match(html, /Let/);
+  assert.match(html, /Then/);
+  assert.match(html, /and/);
+  assert.equal((html.match(/\$/g) || []).length, 0);
+  assert.equal(html.includes("\\angle"), false);
+  assert.equal(html.includes("\\circ"), false);
+});
+
+test("a step field with newlines or a list renders one line at a time", () => {
+  assert.deepEqual(stepLines("第一行\n第二行"), ["第一行", "第二行"]);
+  assert.deepEqual(stepLines(["AB \\parallel TC", "\\angle ADE = 56^\\circ"]), ["AB \\parallel TC", "\\angle ADE = 56^\\circ"]);
 });
 
 function textOverflows(svg) {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { InkRule } from "@/components/ink-rule";
 import { QuickJump } from "@/components/quick-jump";
+import { SidebarToggle } from "@/components/site-sidebar";
 import { useLocale } from "@/components/locale-provider";
 import { getTopic } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
@@ -15,6 +16,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-transparent bg-white">
       <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+        <SidebarToggle />
         <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
           <Mark />
           <span className="font-heading whitespace-nowrap text-base leading-none font-medium tracking-tight sm:text-lg">

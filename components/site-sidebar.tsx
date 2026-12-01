@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
@@ -15,11 +15,31 @@ import { messages } from "@/lib/i18n/messages";
 import dseCounts from "@/lib/catalogue/dse-topic-counts.json";
 import { cn } from "@/lib/utils";
 
+const DrawerContext = createContext<{ open: boolean; setOpen: (next: boolean) => void } | null>(null);
+
+export function SidebarRoot({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return <DrawerContext.Provider value={{ open, setOpen }}>{children}</DrawerContext.Provider>;
+}
+
+export function SidebarToggle() {
+  const drawer = useContext(DrawerContext);
+  return (
+    <button
+      type="button"
+      className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
+      onClick={() => drawer?.setOpen(!drawer.open)}
+    >
+      ☰ 課題
+    </button>
+  );
+}
+
 export function SiteSidebar() {
+  const drawer = useContext(DrawerContext);
+  const open = drawer?.open ?? false;
+  const setOpen = drawer?.setOpen ?? (() => {});
   const pathname = usePathname();
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
-  const setOpen = (next: boolean) => setOpenPath(next ? pathname : null);
   const { locale } = useLocale();
   const [refined, setRefined] = useState<Record<string, number>>({});
   useEffect(() => {
@@ -74,6 +94,7 @@ export function SiteSidebar() {
                   current={topic.id === currentTopicId}
                   locale={locale}
                   refined={refined[topic.id] || 0}
+                  onPick={() => setOpen(false)}
                 />
               ))}
             </details>
@@ -83,7 +104,7 @@ export function SiteSidebar() {
 
       <Section title={copy.junior[locale]} open={currentTopicId?.startsWith("j-") ?? false}>
         {juniorTopics.map((topic) => (
-          <TopicLink key={topic.id} topicId={topic.id} anchor current={topic.id === currentTopicId} locale={locale} refined={refined[topic.id] || 0} />
+          <TopicLink key={topic.id} topicId={topic.id} anchor current={topic.id === currentTopicId} locale={locale} refined={refined[topic.id] || 0} onPick={() => setOpen(false)} />
         ))}
       </Section>
 
@@ -98,6 +119,7 @@ export function SiteSidebar() {
                 key={subject.id}
                 href={href}
                 aria-current={current ? "page" : undefined}
+                onClick={() => setOpen(false)}
                 className={cn(
                   "block rounded-md px-2 py-1.5",
                   current ? "bg-accent font-semibold text-primary" : "hover:bg-muted",
@@ -114,27 +136,17 @@ export function SiteSidebar() {
 
   return (
     <>
-      <div className="sticky top-14 z-20 border-b border-border bg-background/95 px-4 py-2 lg:hidden">
-        <button type="button" className="text-sm font-semibold" onClick={() => setOpen(true)}>
-          {copy.open[locale]}
-        </button>
-      </div>
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[260px] shrink-0 overflow-y-auto border-r border-border bg-white lg:block">
+      <div className="fixed top-12 bottom-0 left-0 z-30 w-5" onMouseEnter={() => setOpen(true)} />
+      <aside
+        aria-hidden={!open}
+        className={cn(
+          "fixed top-12 bottom-0 left-0 z-40 w-[260px] overflow-y-auto bg-white shadow-xl transition-transform duration-200",
+          open ? "translate-x-0" : "pointer-events-none -translate-x-full",
+        )}
+        onMouseLeave={() => setOpen(false)}
+      >
         {panel}
       </aside>
-      {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button type="button" className="absolute inset-0 bg-[#111827]/70" aria-label={copy.close[locale]} onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-full overflow-y-auto border-r border-[#e5e7eb] bg-white shadow-xl sm:w-[min(20rem,88vw)]">
-            <div className="flex justify-end px-3 pt-3">
-              <button type="button" className="text-sm text-muted-foreground" onClick={() => setOpen(false)}>
-                {copy.close[locale]}
-              </button>
-            </div>
-            {panel}
-          </div>
-        </div>
-      ) : null}
     </>
   );
 }
@@ -155,6 +167,7 @@ function TopicLink({
   locale,
   anchor = false,
   refined = 0,
+  onPick,
 }: {
   topicId: string;
   label?: string;
@@ -162,6 +175,7 @@ function TopicLink({
   locale: "zh-HK" | "en";
   anchor?: boolean;
   refined?: number;
+  onPick?: () => void;
 }) {
   const topic = getTopic(topicId);
   if (!topic) return null;
@@ -172,6 +186,7 @@ function TopicLink({
       id={anchor && current ? `side-cat-${topicId}` : undefined}
       href={`/topics/${topicId}`}
       aria-current={current ? "page" : undefined}
+      onClick={onPick}
       className={cn(
         "flex items-baseline justify-between gap-2 rounded-md px-2 py-1 leading-5",
         total === 0 && "opacity-40",

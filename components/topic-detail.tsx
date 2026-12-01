@@ -13,7 +13,7 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
   const otherName = locale === "zh-HK" ? topic.name.en : topic.name["zh-HK"];
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-6">
+    <article className="w-full px-4 py-6">
       <p className="text-sm text-muted-foreground">
         {topic.stage === "junior" ? messages.topics.juniorMark[locale] : messages.sidebar.compulsory[locale]}
         {" ▸ "}

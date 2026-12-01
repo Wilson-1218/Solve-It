@@ -68,6 +68,60 @@ test("a question op with bad parameters still aborts", () => {
   );
 });
 
+test("segId matches either endpoint order, pos places the mark, and solution ink is two pixels", () => {
+  const doc = applyOps(emptyDiagram(), [
+    ...template,
+    { op: "addParallelMark", segId: "BA", count: 1, pos: 0.2, role: "solution", solutionStep: 1 },
+    { op: "addParallelMark", segId: "s_0009", count: 1, pos: 0, role: "solution", solutionStep: 1 },
+    { op: "addTickMark", a: "A", b: "B", count: 1, pos: 1, role: "solution", solutionStep: 2 },
+    {
+      op: "addAngleArc",
+      vertex: "E",
+      arm1: "A",
+      arm2: "D",
+      text: "85°",
+      labelOffset: [14, -18],
+      role: "solution",
+      solutionStep: 2,
+    },
+    {
+      op: "addAngleArc",
+      vertex: "D",
+      arm1: "A",
+      arm2: "E",
+      text: "56°",
+      labelOffset: [-16, 12],
+      role: "solution",
+      solutionStep: 1,
+    },
+  ]);
+  assert.equal(doc.parallelMarks.length, 2);
+  assert.equal(doc.parallelMarks[0].segmentId, "s_0009");
+  assert.equal(doc.parallelMarks[1].segmentId, "s_0009");
+  assert.equal(doc.parallelMarks[0].pos, 0.2);
+  assert.equal(doc.equalMarks[0].pos, 1);
+  assert.equal(doc.segments.filter((seg) => joins(doc, seg, "A", "B")).length, 1);
+  const shifted = doc.angleArcs.filter((arc) => arc.text === "85°")[0];
+  assert.equal(shifted.textOx, 14);
+  assert.equal(shifted.textOy, -18);
+  const colored = renderLiveFigures(
+    {
+      figure: {
+        id: "q38",
+        ops: [
+          ...template,
+          { op: "addParallelMark", segId: "BA", pos: 0.35, role: "solution", solutionStep: 1 },
+          { op: "addTickMark", a: "C", b: "T", pos: 0.7, role: "solution", solutionStep: 2 },
+        ],
+      },
+    },
+    { solutionShow: true, solutionMaxStep: 2, solutionCurrentStep: 2 },
+  )[0].svg;
+  assert.match(colored, /#dc2626/);
+  assert.match(colored, /#2563eb/);
+  assert.match(colored, /stroke-width="2"/);
+});
+
 test("step 1 is red, step 5 is red and blue, and Infinity draws every solution op", () => {
   const question = { figure: { id: "q38", ops: [...template, ...solutionOps] } };
   const step1 = renderLiveFigures(question, {

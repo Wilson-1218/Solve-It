@@ -247,6 +247,13 @@ function markGroup(op) {
   return op && op.group ? 1 : 0;
 }
 
+function markPos(op) {
+  if (!op || op.pos == null || op.pos === "") return null;
+  const n = Number(op.pos);
+  if (!Number.isFinite(n)) return null;
+  return Math.max(0, Math.min(1, n));
+}
+
 function requireCircle(doc, id, ctx) {
   const cir = doc.circles.find((c) => c.id === id);
   if (!cir) throw new Error(`${ctx}: circle not found: ${id}`);
@@ -1937,6 +1944,12 @@ const HANDLERS = {
     if (op.textRadiusOffset != null && Number.isFinite(Number(op.textRadiusOffset))) {
       row.textRadiusOffset = Number(op.textRadiusOffset);
     }
+    if (Array.isArray(op.labelOffset) && op.labelOffset.length >= 2) {
+      const dx = Number(op.labelOffset[0]);
+      const dy = Number(op.labelOffset[1]);
+      if (Number.isFinite(dx)) row.textOx = dx;
+      if (Number.isFinite(dy)) row.textOy = dy;
+    }
     if (op.textOx != null && Number.isFinite(Number(op.textOx))) {
       row.textOx = Number(op.textOx);
     }
@@ -1962,6 +1975,8 @@ const HANDLERS = {
       group: markGroup(op),
       side: op.side === -1 ? -1 : 1,
     };
+    const pos = markPos(op);
+    if (pos != null) row.pos = pos;
     stampAppearance(row, op);
     doc.parallelMarks.push(row);
     return doc;
@@ -2041,6 +2056,8 @@ const HANDLERS = {
       group: markGroup(op),
       side: op.side === -1 ? -1 : 1,
     };
+    const pos = markPos(op);
+    if (pos != null) row.pos = pos;
     stampAppearance(row, op);
     doc.equalMarks.push(row);
     return doc;

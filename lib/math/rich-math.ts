@@ -88,40 +88,137 @@ export function renderRichMathHtml(text: string) {
   return parts.join("");
 }
 
-/** Turn a marking line into prose plus inline math so English can wrap. */
-export function markingLatexToProse(tex: string) {
-  const source = tex.trim();
-  if (!source) return "";
-  const pieces: Array<{ kind: "text" | "math"; body: string }> = [];
-  let math = "";
-  const flush = () => {
-    const body = math.replace(/\s+/g, " ").trim();
-    math = "";
-    if (body) pieces.push({ kind: "math", body });
-  };
-  let index = 0;
-  while (index < source.length) {
-    if (source.startsWith("\\text{", index)) {
-      flush();
-      const end = consumeBrace(source, index + 5);
-      pieces.push({ kind: "text", body: source.slice(index + 6, Math.max(end - 1, index + 6)) });
-      index = end;
-      continue;
-    }
-    math += source[index];
-    index += 1;
-  }
-  flush();
-  return pieces
-    .map((piece) => (piece.kind === "text" ? piece.body : `$${piece.body}$`))
-    .join(" ")
-    .replace(/[ \t]{2,}/g, " ")
+const PROSE_BREAKS = ["Therefore, ", "Thus, ", ". Then ", ", so ", " and ", "Let "];
+
+export type MarkingPiece = { type: "text" | "math"; body: string };
+
+function cleanSpacing(body: string) {
+  return body
+    .replace(/\\(?=\s)/g, " ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\\+$/g, "")
     .trim();
 }
 
-/** A worked line: English wraps, and the remaining formula stays inline. */
+function pushChunk(chunk: string, out: MarkingPiece[]) {
+  const bits = chunk.split(/\\\$/);
+  bits.forEach((bit, index) => {
+    if (index > 0) out.push({ type: "text", body: "$" });
+    const body = bit.trim();
+    if (!body) return;
+    if (/\\|\^|_|=/.test(body)) out.push({ type: "math", body });
+    else out.push({ type: "text", body });
+  });
+}
+
+function splitProse(body: string, out: MarkingPiece[]) {
+  let rest = body;
+  while (rest) {
+    let at = -1;
+    let phrase = "";
+    for (const candidate of PROSE_BREAKS) {
+      let from = 0;
+      while (from < rest.length) {
+        const found = rest.indexOf(candidate, from);
+        if (found < 0) break;
+        if (found > 0 && rest[found - 1] === "\\") {
+          from = found + 1;
+          continue;
+        }
+        if (at < 0 || found < at) {
+          at = found;
+          phrase = candidate;
+        }
+        break;
+      }
+    }
+    if (at < 0) {
+      pushChunk(rest, out);
+      return;
+    }
+    if (at > 0) pushChunk(rest.slice(0, at), out);
+    out.push({ type: "text", body: phrase });
+    rest = rest.slice(at + phrase.length);
+  }
+}
+
+/**
+ * A marking line with no `$` delimiters. Top-level `\text{}` and the prose
+ * words Let / . Then / and / , so / Thus, / Therefore, become text. The
+ * formula between them is math. Nested `\text` stays inside the formula.
+ */
+export function segmentMarkingLine(tex: string): MarkingPiece[] {
+  const source = tex.trim();
+  if (!source) return [];
+  const rough: Array<{ type: "text" | "raw"; body: string }> = [];
+  let math = "";
+  let depth = 0;
+  const flush = () => {
+    if (math) rough.push({ type: "raw", body: math });
+    math = "";
+  };
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    const escaped = index > 0 && source[index - 1] === "\\";
+    if (depth === 0 && source.startsWith("\\text{", index)) {
+      flush();
+      const end = consumeBrace(source, index + 5);
+      rough.push({ type: "text", body: source.slice(index + 6, Math.max(end - 1, index + 6)) });
+      index = end;
+      continue;
+    }
+    if (char === "{" && !escaped) depth += 1;
+    else if (char === "}" && !escaped) depth = Math.max(0, depth - 1);
+    math += char;
+    index += 1;
+  }
+  flush();
+  const pieces: MarkingPiece[] = [];
+  for (const part of rough) {
+    if (part.type === "text") {
+      if (part.body) pieces.push({ type: "text", body: part.body });
+      continue;
+    }
+    splitProse(cleanSpacing(part.body), pieces);
+  }
+  return pieces;
+}
+
+function joinPieces(pieces: MarkingPiece[], mathOf: (body: string) => string) {
+  let out = "";
+  for (const piece of pieces) {
+    const body = piece.type === "text" ? piece.body : mathOf(piece.body);
+    if (!body) continue;
+    if (out && !/\s$/.test(out) && !/^\s/.test(body)) out += " ";
+    out += body;
+  }
+  return out.replace(/[ \t]{2,}/g, " ").trim();
+}
+
+/** Turn a marking line into prose plus inline math so English can wrap. */
+export function markingLatexToProse(tex: string) {
+  return joinPieces(segmentMarkingLine(tex), (body) => `$${body}$`);
+}
+
+/** A worked line: each prose piece and each formula is rendered on its own, never nested in `$`. */
 export function renderStepProseHtml(tex: string) {
-  return renderRichMathHtml(markingLatexToProse(tex));
+  const pieces = segmentMarkingLine(tex);
+  let html = "";
+  for (const piece of pieces) {
+    const body = piece.type === "text" ? escapeText(piece.body).replace(/\$/g, "&#36;") : renderTex(piece.body, false);
+    if (!body) continue;
+    if (html && !/\s$/.test(html) && !/^\s/.test(body)) html += " ";
+    html += body;
+  }
+  return html.replace(/\$/g, "&#36;");
+}
+
+/** One visual line per newline, or each entry when the field is already a list. */
+export function stepLines(value: string | string[] | null | undefined) {
+  if (value == null || value === "") return [];
+  const list = Array.isArray(value) ? value : String(value).split("\n");
+  return list.map((line) => line.trim()).filter(Boolean);
 }
 
 /** A whole calculation line is already TeX, with or without delimiters. */

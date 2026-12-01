@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { StepProse, RichMathText } from "@/components/rich-math-text";
 import { useLocale } from "@/components/locale-provider";
 import { askAiAboutStep } from "@/lib/ai/ask-step";
+import { stepLines } from "@/lib/math/rich-math";
 import { playableSteps, type PlayStep } from "@/lib/solution/play-steps";
 import type { Distractor, SolveItSolution } from "@/lib/solution/schema";
 
@@ -38,15 +39,19 @@ function StepCard({
     <article className="border border-[#bfdbfe] bg-[#eff6ff] p-3">
       <p className="text-sm text-muted-foreground">步驟 {step.step} / {steps.length}</p>
       <h3 className="font-heading mt-1 text-xl font-medium">{step.title}</h3>
-      {step.explanation ? (
-        <p className="step-prose mt-2 leading-7">
-          <RichMathText text={step.explanation} />
-        </p>
+      {stepLines(step.explanation).length ? (
+        <div className="step-prose mt-2 space-y-1 leading-7">
+          {stepLines(step.explanation).map((line, index) => (
+            <p key={index}>
+              <RichMathText text={line} />
+            </p>
+          ))}
+        </div>
       ) : null}
-      {step.latex ? (
-        <p className="step-prose mt-2 leading-7">
+      {stepLines(step.latex).length ? (
+        <div className="step-prose mt-2 space-y-1 leading-7">
           <StepProse tex={step.latex} />
-        </p>
+        </div>
       ) : null}
       {step.reason ? <p className="mt-2 text-sm text-muted-foreground">{step.reason}</p> : null}
       {step.markCode ? (

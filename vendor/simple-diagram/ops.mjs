@@ -189,6 +189,64 @@ function requireSegment(doc, id, ctx) {
   }
 }
 
+function segmentJoins(doc, seg, a, b) {
+  const ra = resolvePointId(doc, a);
+  const rb = resolvePointId(doc, b);
+  const sa = resolvePointId(doc, seg.a) || seg.a;
+  const sb = resolvePointId(doc, seg.b) || seg.b;
+  if (!ra || !rb) return false;
+  return (sa === ra && sb === rb) || (sa === rb && sb === ra);
+}
+
+/** a/b, or a two-letter segId such as "AB", when those points exist. */
+function markEndpoints(doc, op) {
+  if (op && op.a != null && op.a !== "" && op.b != null && op.b !== "") return [op.a, op.b];
+  const raw = op && (op.segmentId || op.segId);
+  if (typeof raw === "string" && raw.length === 2 && findPoint(doc, raw[0]) && findPoint(doc, raw[1])) {
+    return [raw[0], raw[1]];
+  }
+  return null;
+}
+
+/**
+ * Use the named segment, else the segment already joining a and b,
+ * else draw that segment and use it.
+ */
+function resolveMarkSegment(doc, op, nextId, ctx) {
+  const raw = op && (op.segmentId || op.segId);
+  if (raw && doc.segments.some((s) => s.id === raw)) return raw;
+  const ends = markEndpoints(doc, op);
+  if (ends) {
+    const found = doc.segments.find((s) => segmentJoins(doc, s, ends[0], ends[1]));
+    if (found) return found.id;
+    const before = new Set(doc.segments.map((s) => s.id));
+    HANDLERS.addSegment(
+      doc,
+      {
+        op: "addSegment",
+        a: ends[0],
+        b: ends[1],
+        role: op.role,
+        solutionStep: op.solutionStep,
+        color: op.color,
+      },
+      nextId,
+    );
+    const created = doc.segments.find((s) => !before.has(s.id));
+    if (!created) throw new Error(`${ctx}: could not draw ${ends[0]}${ends[1]}`);
+    return created.id;
+  }
+  throw new Error(`${ctx}: segment not found: ${raw || "(missing)"}`);
+}
+
+function markGroup(op) {
+  if (op && op.count != null && op.count !== "") {
+    const n = Number(op.count);
+    if (Number.isFinite(n)) return n > 1 ? 1 : 0;
+  }
+  return op && op.group ? 1 : 0;
+}
+
 function requireCircle(doc, id, ctx) {
   const cir = doc.circles.find((c) => c.id === id);
   if (!cir) throw new Error(`${ctx}: circle not found: ${id}`);
@@ -611,7 +669,9 @@ function normalizeLayers(raw) {
   for (const key of ["solutionMaxStep", "solutionCurrentStep"]) {
     if (!Object.prototype.hasOwnProperty.call(raw, key)) continue;
     const v = raw[key];
-    if (v != null && v !== "") {
+    if (v === Infinity) {
+      base[key] = Infinity;
+    } else if (v != null && v !== "") {
       const n = Number(v);
       if (Number.isInteger(n) && n > 0) base[key] = n;
     }
@@ -1895,11 +1955,11 @@ const HANDLERS = {
 
   addParallelMark(doc, op, nextId) {
     const id = resolveId(op, nextId, "pm");
-    requireSegment(doc, op.segmentId, "addParallelMark");
+    const segmentId = resolveMarkSegment(doc, op, nextId, "addParallelMark");
     const row = {
       id,
-      segmentId: op.segmentId,
-      group: op.group ? 1 : 0,
+      segmentId,
+      group: markGroup(op),
       side: op.side === -1 ? -1 : 1,
     };
     stampAppearance(row, op);
@@ -1974,11 +2034,11 @@ const HANDLERS = {
 
   addEqualMark(doc, op, nextId) {
     const id = resolveId(op, nextId, "em");
-    requireSegment(doc, op.segmentId, "addEqualMark");
+    const segmentId = resolveMarkSegment(doc, op, nextId, "addEqualMark");
     const row = {
       id,
-      segmentId: op.segmentId,
-      group: op.group ? 1 : 0,
+      segmentId,
+      group: markGroup(op),
       side: op.side === -1 ? -1 : 1,
     };
     stampAppearance(row, op);
@@ -3299,22 +3359,22 @@ export function applyOps(doc, ops) {
 
   for (let i = 0; i < ops.length; i++) {
     const op = ops[i];
-    if (!op || typeof op !== "object") {
-      throw new Error(`ops[${i}]: must be an object`);
-    }
-    const name = op.op || op.type || op.action;
-    if (!name || typeof name !== "string") {
-      throw new Error(`ops[${i}]: missing op name (use "op": "addPoint", …)`);
-    }
-    const handler = HANDLERS[name];
-    if (!handler) {
-      throw new Error(`ops[${i}]: unknown op "${name}". Known: ${OP_NAMES.join(", ")}`);
-    }
+    let name = "";
     try {
+      if (!op || typeof op !== "object") throw new Error("must be an object");
+      name = op.op || op.type || op.action || "";
+      if (!name || typeof name !== "string") throw new Error('missing op name (use "op": "addPoint", …)');
+      const handler = HANDLERS[name];
+      if (!handler) throw new Error(`unknown op "${name}". Known: ${OP_NAMES.join(", ")}`);
       out = handler(out, op, nextId);
     } catch (err) {
       const msg = err && err.message ? err.message : String(err);
-      throw new Error(`ops[${i}] (${name}): ${msg}`);
+      const role = op && op.role != null ? String(op.role).trim().toLowerCase() : "";
+      if (role === "solution") {
+        console.warn(`ops[${i}] (${name || "?"}): ${msg}`);
+        continue;
+      }
+      throw new Error(`ops[${i}] (${name || "?"}): ${msg}`);
     }
   }
   refreshAutoLabels(out);

@@ -10,6 +10,7 @@ export function FigureStage({
   pinnedOps = [],
   showWork,
   maxStep,
+  revealAll = false,
   onShowWork,
   onMaxStep,
   copyPayload,
@@ -19,27 +20,29 @@ export function FigureStage({
   pinnedOps?: unknown[];
   showWork: boolean;
   maxStep: number;
+  /** Draw every solution op. Used by「在圖上動手」and「直接看完整詳解」outside step mode. */
+  revealAll?: boolean;
   onShowWork: (value: boolean) => void;
   onMaxStep: (step: number) => void;
   copyPayload?: unknown;
 }) {
   const facts = useMemo(() => describeFigure(ops), [ops]);
   const svg = useMemo(() => {
-    const extras = (showWork && maxStep >= 1 ? [...solutionOps, ...pinnedOps] : []).map((op) => ({
+    const extras = (showWork && (revealAll || maxStep >= 1) ? [...solutionOps, ...pinnedOps] : []).map((op) => ({
       ...(op as object),
-      role: "solution",
+      role: "solution" as const,
     }));
+    const limit = revealAll ? Number.POSITIVE_INFINITY : maxStep;
     const question = {
-      figure: { id: "live", ops },
+      figure: { id: "live", ops: [...ops, ...extras] },
       parts: [],
-      solveItSolution: { solutionOps: extras },
     };
     return renderLiveFigures(question, {
       solutionShow: extras.length > 0,
-      solutionMaxStep: extras.length > 0 ? maxStep : null,
-      solutionCurrentStep: extras.length > 0 ? maxStep : null,
+      solutionMaxStep: extras.length > 0 ? limit : null,
+      solutionCurrentStep: extras.length > 0 ? limit : null,
     })[0]?.svg || "";
-  }, [ops, solutionOps, pinnedOps, showWork, maxStep]);
+  }, [ops, solutionOps, pinnedOps, showWork, maxStep, revealAll]);
   if (!svg) return null;
 
   return (
@@ -58,7 +61,7 @@ export function FigureStage({
         >
           🔴 在圖上動手
         </button>
-        {showWork ? <span className="self-center text-xs text-neutral-600">🔴 本步新增 · 🔵 前步已標</span> : null}
+        {showWork && !revealAll ? <span className="self-center text-xs text-neutral-600">🔴 本步新增 · 🔵 前步已標</span> : null}
       </div>
       <ZoomViewport svg={svg} />
       <FigureFacts facts={facts} copyPayload={copyPayload} />

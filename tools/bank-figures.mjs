@@ -220,19 +220,16 @@ export function renderLiveFigures(question, { solutionShow = false, solutionMaxS
   const visit = (node) => {
     const ops = node?.figure?.ops;
     if (Array.isArray(ops) && ops.length) {
-      const solutionOps = solutionOn(node);
-      const withSolution = solutionOps.length ? [...ops, ...solutionOps] : ops;
-      let svg;
-      try {
-        svg = renderOps(
-          withSolution,
-          solutionShow && solutionOps.length > 0,
-          solutionOps.length ? solutionMaxStep : null,
-          solutionOps.length ? solutionCurrentStep : null,
-        );
-      } catch {
-        svg = renderOps(ops, false, null);
-      }
+      const embedded = ops.filter((op) => op && String(op.role || "").toLowerCase() === "solution");
+      const template = ops.filter((op) => !(op && String(op.role || "").toLowerCase() === "solution"));
+      const solutionOps = [...embedded, ...solutionOn(node)];
+      const withSolution = solutionOps.length ? [...template, ...solutionOps] : ops;
+      const svg = renderOps(
+        withSolution,
+        solutionShow && solutionOps.length > 0,
+        solutionOps.length ? solutionMaxStep : null,
+        solutionOps.length ? solutionCurrentStep : null,
+      );
       figures.push({
         id: node.figure.id || node.id || `figure-${figures.length + 1}`,
         label: node.label || "",

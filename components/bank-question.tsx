@@ -17,6 +17,17 @@ function textOf(value: Bilingual | string | undefined, locale: "zh-HK" | "en") {
   return value[locale] || value.en || value["zh-HK"];
 }
 
+function collectSolutionOps(node: {
+  solveItSolution?: { solutionOps?: unknown[] } | null;
+  parts?: BankPart[];
+}): unknown[] {
+  const own = node.solveItSolution?.solutionOps || [];
+  const nested = (node.parts || []).flatMap((part) =>
+    part.figure?.ops?.length ? [] : collectSolutionOps(part),
+  );
+  return [...own, ...nested];
+}
+
 function partIndent(depth: number) {
   if (depth <= 0) return "";
   if (depth === 1) return "pl-2 sm:pl-3";
@@ -123,8 +134,9 @@ function PartView({
                 <FigureStage
                   ops={part.figure?.ops || []}
                   solutionOps={ownOps}
-                  showWork={showWork}
+                  showWork={showWork || (active.full && active.id === part.id)}
                   maxStep={maxStep}
+                  revealAll={!(active.steps && active.id === part.id) && (showWork || (active.full && active.id === part.id))}
                   onShowWork={setShowWork}
                   onMaxStep={setMaxStep}
                   copyPayload={question}
@@ -170,13 +182,13 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
   const [figureSlot, setFigureSlot] = useState<HTMLDivElement | null>(null);
   const [bubbles, setBubbles] = useState<Record<string, { step: number; ops: unknown[] }>>({});
   const solution = question.solveItSolution || null;
-  const solutionOps = (solution?.solutionOps || []) as unknown[];
-  const pinnedOps = Object.values(bubbles).flatMap((item) =>
-    item.ops.filter((op) => Number((op as { solutionStep?: number }).solutionStep ?? 1) <= item.step),
-  );
+  const solutionOps = collectSolutionOps(question);
   const bubbleSteps = Object.values(bubbles).map((item) => item.step);
   const partWorking = bubbleSteps.length > 0;
   const partStep = partWorking ? Math.max(...bubbleSteps) : maxStep;
+  const questionDockId = question.paper === "P2" ? question.id : `${question.id}-root`;
+  const stepping = partWorking || (active.steps && active.id === questionDockId);
+  const revealAll = !stepping && (showWork || active.full);
   const officialMc = question.type === "mc" ? question.answer || "" : "";
   const answerLetter = officialMc.replace(/[^A-D]/gi, "").toUpperCase();
   const scoredMc = Boolean(answerLetter && question.choices?.length);
@@ -238,9 +250,9 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
               <FigureStage
                 ops={question.figure.ops}
                 solutionOps={solutionOps}
-                pinnedOps={pinnedOps}
-                showWork={showWork || partWorking}
+                showWork={stepping || showWork || active.full}
                 maxStep={partStep}
+                revealAll={revealAll}
                 onShowWork={setShowWork}
                 onMaxStep={setMaxStep}
                 copyPayload={question}

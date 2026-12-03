@@ -41,6 +41,7 @@ import { addCoordPlotBounds, svgCoordPlot, COORD_PLOT_VIEW_PAD } from "./coord-p
 import { parseMathRuns, svgPaintedText } from "./math-text.mjs";
 import { arcDraw } from "./angle-arc.mjs";
 import { elementShown, elementStroke, resolveFillPaint } from "./appearance.mjs";
+import { drawsSegmentStroke } from "./render.mjs";
 import { addStatChartBounds, svgStatChart, svgDataAttrs } from "./stat-charts.mjs";
 import { approxTextWidth } from "./length-mark.mjs";
 
@@ -1210,7 +1211,7 @@ export function documentToSvg(doc, opts = {}) {
 
   const drawableSegs = [];
   for (const seg of doc.segments || []) {
-    if (!shown(seg)) continue;
+    if (!drawsSegmentStroke(seg) || !shown(seg)) continue;
     const a = pts.get(seg.a);
     const bpt = pts.get(seg.b);
     if (!a || !bpt) continue;

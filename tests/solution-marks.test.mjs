@@ -35,13 +35,14 @@ test("addParallelMark with a, b and count finds the existing chord", () => {
 test("addTickMark draws the missing segment and hangs the tick on it", () => {
   const doc = applyOps(emptyDiagram(), [
     ...template,
-    { op: "addTickMark", a: "B", b: "E", count: 2, role: "solution", solutionStep: 2 },
+    { op: "addTickMark", a: "B", b: "C", count: 2, role: "solution", solutionStep: 2 },
   ]);
   assert.equal(doc.equalMarks.length, 1);
   const marked = doc.segments.find((seg) => seg.id === doc.equalMarks[0].segmentId);
   assert.ok(marked);
-  assert.ok(joins(doc, marked, "B", "E"));
+  assert.ok(joins(doc, marked, "B", "C"));
   assert.equal(marked.role, "solution");
+  assert.equal(marked.markHost, undefined);
   assert.equal(doc.equalMarks[0].group, 1);
 });
 
@@ -120,6 +121,54 @@ test("segId matches either endpoint order, pos places the mark, and solution ink
   assert.match(colored, /#dc2626/);
   assert.match(colored, /#2563eb/);
   assert.match(colored, /stroke-width="2"/);
+});
+
+test("a and b on an existing edge keep the black line and color only the mark", () => {
+  const q8 = [{ op: "insertTemplate", id: "2026-P1-Q8" }];
+  const doc = applyOps(emptyDiagram(), [
+    ...q8,
+    { op: "addParallelMark", a: "B", b: "D", count: 1, role: "solution", solutionStep: 1 },
+    { op: "addTickMark", a: "B", b: "C", count: 2, role: "solution", solutionStep: 2 },
+  ]);
+  const parallel = doc.segments.find((seg) => joins(doc, seg, "B", "D"));
+  const tick = doc.segments.find((seg) => joins(doc, seg, "B", "C"));
+  assert.ok(parallel);
+  assert.equal(parallel.markHost, true);
+  assert.notEqual(parallel.role, "solution");
+  assert.ok(tick);
+  assert.equal(tick.markHost, true);
+  assert.notEqual(tick.role, "solution");
+  assert.equal(doc.parallelMarks.length, 1);
+  assert.equal(doc.equalMarks.length, 1);
+  const svg = renderLiveFigures(
+    {
+      figure: {
+        id: "q8",
+        ops: [...q8, { op: "addParallelMark", a: "B", b: "D", count: 1, role: "solution", solutionStep: 1 }],
+      },
+    },
+    { solutionShow: true, solutionMaxStep: 1, solutionCurrentStep: 1 },
+  )[0].svg;
+  assert.match(svg, /<polyline[^>]*stroke="#dc2626"/);
+  assert.doesNotMatch(svg, /<line[^>]*stroke="#dc2626"/);
+  const prior = renderLiveFigures(
+    {
+      figure: {
+        id: "q8",
+        ops: [
+          ...q8,
+          { op: "addParallelMark", a: "B", b: "D", count: 1, role: "solution", solutionStep: 1 },
+          { op: "addTickMark", a: "B", b: "C", count: 2, role: "solution", solutionStep: 2 },
+        ],
+      },
+    },
+    { solutionShow: true, solutionMaxStep: 2, solutionCurrentStep: 2 },
+  )[0].svg;
+  assert.match(prior, /stroke="#2563eb"/);
+  assert.match(prior, /stroke="#dc2626"/);
+  const coloredLines = [...prior.matchAll(/<line\b[^>]*>/g)].map((match) => match[0]).filter((line) => /#dc2626|#2563eb/.test(line));
+  assert.ok(coloredLines.length > 0);
+  assert.ok(coloredLines.every((line) => line.includes('stroke-width="2"')));
 });
 
 test("step 1 is red, step 5 is red and blue, and Infinity draws every solution op", () => {

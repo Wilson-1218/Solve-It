@@ -208,9 +208,32 @@ function markEndpoints(doc, op) {
   return null;
 }
 
+function pointOnSegment(doc, pointId, seg) {
+  const p = findPoint(doc, pointId);
+  const a = findPoint(doc, seg.a);
+  const b = findPoint(doc, seg.b);
+  if (!p || !a || !b) return false;
+  const abx = b.x - a.x;
+  const aby = b.y - a.y;
+  const len = Math.hypot(abx, aby);
+  if (len < 1e-6) return false;
+  const cross = Math.abs(abx * (p.y - a.y) - aby * (p.x - a.x)) / len;
+  if (cross > 0.75) return false;
+  const t = ((p.x - a.x) * abx + (p.y - a.y) * aby) / (len * len);
+  return t >= -0.01 && t <= 1.01;
+}
+
+/** True when a and b already lie on a drawn edge, so a new stroke would cover it. */
+function lineAlreadyDrawn(doc, a, b) {
+  return doc.segments.some(
+    (seg) => seg.markHost !== true && pointOnSegment(doc, a, seg) && pointOnSegment(doc, b, seg),
+  );
+}
+
 /**
  * Use the named segment, else the segment already joining a and b,
- * else draw that segment and use it.
+ * else draw that segment and use it. A subsegment of an existing edge
+ * is kept only as a mark host: the arrow or tick is the visible ink.
  */
 function resolveMarkSegment(doc, op, nextId, ctx) {
   const raw = op && (op.segmentId || op.segId);
@@ -219,6 +242,7 @@ function resolveMarkSegment(doc, op, nextId, ctx) {
   if (ends) {
     const found = doc.segments.find((s) => segmentJoins(doc, s, ends[0], ends[1]));
     if (found) return found.id;
+    const covered = lineAlreadyDrawn(doc, ends[0], ends[1]);
     const before = new Set(doc.segments.map((s) => s.id));
     HANDLERS.addSegment(
       doc,
@@ -226,14 +250,13 @@ function resolveMarkSegment(doc, op, nextId, ctx) {
         op: "addSegment",
         a: ends[0],
         b: ends[1],
-        role: op.role,
-        solutionStep: op.solutionStep,
-        color: op.color,
+        ...(covered ? {} : { role: op.role, solutionStep: op.solutionStep, color: op.color }),
       },
       nextId,
     );
     const created = doc.segments.find((s) => !before.has(s.id));
     if (!created) throw new Error(`${ctx}: could not draw ${ends[0]}${ends[1]}`);
+    if (covered) created.markHost = true;
     return created.id;
   }
   throw new Error(`${ctx}: segment not found: ${raw || "(missing)"}`);

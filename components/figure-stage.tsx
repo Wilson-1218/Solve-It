@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { describeFigure, renderLiveFigures } from "@/tools/bank-figures.mjs";
+import { solutionOpsForPart } from "@/lib/figure/part-ops.mjs";
 import { cn } from "@/lib/utils";
 
 export function FigureStage({
   ops,
   solutionOps = [],
   pinnedOps = [],
+  activePartId = "",
   showWork,
   maxStep,
   revealAll = false,
@@ -18,6 +20,8 @@ export function FigureStage({
   ops: unknown[];
   solutionOps?: unknown[];
   pinnedOps?: unknown[];
+  /** When set, only this part's bubbled solutionOps are drawn on a shared figure. */
+  activePartId?: string;
   showWork: boolean;
   maxStep: number;
   /** Draw every solution op. Used by「在圖上動手」and「直接看完整詳解」outside step mode. */
@@ -28,7 +32,8 @@ export function FigureStage({
 }) {
   const facts = useMemo(() => describeFigure(ops), [ops]);
   const svg = useMemo(() => {
-    const extras = (showWork && (revealAll || maxStep >= 1) ? [...solutionOps, ...pinnedOps] : []).map((op) => ({
+    const visible = solutionOpsForPart(solutionOps, activePartId);
+    const extras = (showWork && (revealAll || maxStep >= 1) ? [...visible, ...pinnedOps] : []).map((op) => ({
       ...(op as object),
       role: "solution" as const,
     }));
@@ -42,7 +47,7 @@ export function FigureStage({
       solutionMaxStep: extras.length > 0 ? limit : null,
       solutionCurrentStep: extras.length > 0 ? limit : null,
     })[0]?.svg || "";
-  }, [ops, solutionOps, pinnedOps, showWork, maxStep, revealAll]);
+  }, [ops, solutionOps, pinnedOps, activePartId, showWork, maxStep, revealAll]);
   if (!svg) return null;
 
   return (

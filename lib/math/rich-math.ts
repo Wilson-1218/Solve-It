@@ -1,11 +1,17 @@
 import katex from "katex";
-import { normalizeMarkingTex } from "./marking-tex.mjs";
+import { normalizeMarkingTex, unglueWords } from "./marking-tex.mjs";
+
+function escapedAt(text: string, index: number) {
+  let slashes = 0;
+  for (let k = index - 1; k >= 0 && text[k] === "\\"; k -= 1) slashes += 1;
+  return slashes % 2 === 1;
+}
 
 function mathSpans(text: string) {
   const spans: Array<{ start: number; end: number; token: string }> = [];
   let i = 0;
   while (i < text.length) {
-    if (text.startsWith("$$", i)) {
+    if (text.startsWith("$$", i) && !escapedAt(text, i)) {
       const end = text.indexOf("$$", i + 2);
       if (end < 0) break;
       spans.push({ start: i, end: end + 2, token: text.slice(i, end + 2) });
@@ -21,20 +27,24 @@ function mathSpans(text: string) {
       continue;
     }
     if (text[i] === "$") {
+      if (escapedAt(text, i)) {
+        i += 1;
+        continue;
+      }
       let j = i + 1;
       while (j < text.length) {
         if (text[j] === "\\" && text[j + 1] === "$") {
           j += 2;
           continue;
         }
-        if (text[j] === "$") {
+        if (text[j] === "$" && !escapedAt(text, j)) {
           j += 1;
           break;
         }
         if (text[j] === "\n") break;
         j += 1;
       }
-      if (text[j - 1] === "$" && j > i + 1) {
+      if (text[j - 1] === "$" && !escapedAt(text, j - 1) && j > i + 1) {
         spans.push({ start: i, end: j, token: text.slice(i, j) });
         i = j;
         continue;
@@ -216,7 +226,7 @@ export function markingLatexToProse(tex: string) {
  * stays inside the formula. The HTML never keeps a raw `$` or a raw command.
  */
 export function renderStepProseHtml(tex: string) {
-  const trimmed = tex.trim();
+  const trimmed = unglueWords(tex.trim());
   if (!trimmed) return "";
   const mixed = isMixedStep(trimmed) || /(?<!\\)\$/.test(trimmed);
   if (!mixed) return renderTex(trimmed.replace(/\s*\/\/\s*/g, " \\parallel "), false);
@@ -238,7 +248,7 @@ export function stepLines(value: string | string[] | null | undefined) {
 
 /** A whole calculation line is already TeX, with or without delimiters. */
 export function renderTexFieldHtml(tex: string) {
-  const trimmed = tex.trim();
+  const trimmed = unglueWords(tex.trim());
   if (isMixedStep(trimmed) || /(?<!\\)\$/.test(trimmed)) return renderStepProseHtml(trimmed);
   const body =
     trimmed.startsWith("$$") && trimmed.endsWith("$$")

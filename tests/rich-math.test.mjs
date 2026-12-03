@@ -98,6 +98,26 @@ test("every marking line renders with no naked dollars or commands", () => {
     walk(question.parts);
   }
   assert.deepEqual(hits, []);
+  const glued = [];
+  const visitText = (id, value) => {
+    if (typeof value !== "string" || !value) return;
+    const html = renderStepProseHtml(value);
+    const plain = html.replace(/<[^>]+>/g, "");
+    if (html.includes("$") || /xand\\angle|xand∠/.test(plain)) glued.push(id);
+  };
+  const walkNode = (id, node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      for (const item of node) walkNode(id, item);
+      return;
+    }
+    for (const [key, value] of Object.entries(node)) {
+      if (key === "stem" || key === "answer" || key === "latex" || key === "text") visitText(id, value);
+      else if (value && typeof value === "object") walkNode(id, value);
+    }
+  };
+  for (const question of bank) walkNode(question.id, question);
+  assert.deepEqual(glued, []);
 });
 
 test("mixed marking words stay outside the formula", () => {
@@ -107,6 +127,9 @@ test("mixed marking words stay outside the formula", () => {
     String.raw`$\ell=\dfrac{11}{4}$ or $\ell=-\dfrac{54}{5}$ (rejected)`,
     String.raw`Thus $\triangle AEB$ is right-angled, so $AC\perp BD$.`,
     String.raw`Let $\$x$ be the cost of the fan.`,
+    String.raw`Let $\$x$ be the price of a pear and $\$y$ be the price of an orange.`,
+    String.raw`The wage is \$480 and then $x=2$.`,
+    String.raw`xand\angle BAD=20^{\circ}`,
     String.raw`$1.25z=\dfrac{kx_{\text{new}}}{\sqrt{0.36y}}$`,
   ];
   for (const line of cases) {
@@ -126,6 +149,20 @@ test("mixed marking words stay outside the formula", () => {
   const thus = renderStepProseHtml(cases[3]);
   assert.match(thus, /Thus/);
   assert.match(thus, /so/);
+  const price = renderStepProseHtml(cases[5]);
+  const priceOutside = price.replace(/<span class="katex">[\s\S]*?<\/span><\/span>/g, "§");
+  assert.match(priceOutside, /Let /);
+  assert.match(priceOutside, / be the price of a pear and /);
+  assert.match(priceOutside, / be the price of an orange/);
+  const wage = renderStepProseHtml(cases[6]);
+  const wageOutside = wage.replace(/<span class="katex">[\s\S]*?<\/span><\/span>/g, "§");
+  assert.match(wageOutside, /The wage is/);
+  assert.match(wageOutside, /and then/);
+  assert.doesNotMatch(wageOutside, /x=/);
+  const glued = renderStepProseHtml(cases[7]);
+  const gluedOutside = glued.replace(/<span class="katex">[\s\S]*?<\/span><\/span>/g, "");
+  assert.match(gluedOutside, /x and/);
+  assert.equal(glued.includes("xand"), false);
 });
 
 test("2026 P2 Q38 splits Let and Then out of the formula", () => {

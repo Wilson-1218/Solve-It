@@ -15,8 +15,13 @@ function positiveStep(value) {
  * @param {{ solutionCurrentStep?: number }} [layers]
  * @returns {"#dc2626"|"#2563eb"|null}
  */
+/** A segment created only so a parallel arrow or tick has somewhere to sit. It is not ink. */
+export function drawsSegmentStroke(el) {
+  return !(el && el.markHost === true);
+}
+
 export function solutionStepInk(el, layers) {
-  if (!el || el.role !== "solution" || !layers) return null;
+  if (!el || el.markHost === true || el.role !== "solution" || !layers) return null;
   const current = positiveStep(layers.solutionCurrentStep);
   const step = positiveStep(el.solutionStep);
   if (current == null || step == null) return null;

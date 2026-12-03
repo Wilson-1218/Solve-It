@@ -9,23 +9,13 @@ import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankPart, BankQuestion, Bilingual } from "@/lib/bank/types";
 import { readMastery, topicIdsOf, writeMastery } from "@/lib/mastery";
+import { solutionOpsForFigure } from "@/lib/figure/part-ops.mjs";
 import { cn } from "@/lib/utils";
 
 function textOf(value: Bilingual | string | undefined, locale: "zh-HK" | "en") {
   if (!value) return "";
   if (typeof value === "string") return value;
   return value[locale] || value.en || value["zh-HK"];
-}
-
-function collectSolutionOps(node: {
-  solveItSolution?: { solutionOps?: unknown[] } | null;
-  parts?: BankPart[];
-}): unknown[] {
-  const own = node.solveItSolution?.solutionOps || [];
-  const nested = (node.parts || []).flatMap((part) =>
-    part.figure?.ops?.length ? [] : collectSolutionOps(part),
-  );
-  return [...own, ...nested];
 }
 
 function partIndent(depth: number) {
@@ -182,10 +172,11 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
   const [figureSlot, setFigureSlot] = useState<HTMLDivElement | null>(null);
   const [bubbles, setBubbles] = useState<Record<string, { step: number; ops: unknown[] }>>({});
   const solution = question.solveItSolution || null;
-  const solutionOps = collectSolutionOps(question);
+  const solutionOps = solutionOpsForFigure(question);
   const bubbleSteps = Object.values(bubbles).map((item) => item.step);
   const partWorking = bubbleSteps.length > 0;
-  const partStep = partWorking ? Math.max(...bubbleSteps) : maxStep;
+  const focused = bubbles[active.id];
+  const partStep = focused ? focused.step : partWorking ? Math.max(...bubbleSteps) : maxStep;
   const questionDockId = question.paper === "P2" ? question.id : `${question.id}-root`;
   const stepping = partWorking || (active.steps && active.id === questionDockId);
   const revealAll = !stepping && (showWork || active.full);
@@ -250,6 +241,7 @@ export function BankQuestionCard({ question, pager = null }: { question: BankQue
               <FigureStage
                 ops={question.figure.ops}
                 solutionOps={solutionOps}
+                activePartId={active.id}
                 showWork={stepping || showWork || active.full}
                 maxStep={partStep}
                 revealAll={revealAll}

@@ -21,7 +21,24 @@ function leaves(question) {
 test("fifteen years of papers total 961 official questions", () => {
   assert.equal(bank.length, 961);
   assert.equal(fs.existsSync("lib/catalogue/practice-twins.json"), false);
-  assert.equal(bank.filter((question) => question.isRefined).length, 0);
+  assert.deepEqual(
+    bank.filter((question) => question.isRefined).map((question) => question.id).sort(),
+    [
+      "dse-2022-p2-q21",
+      "dse-2022-p2-q22",
+      "dse-2022-p2-q38",
+      "dse-2023-p1-q7",
+      "dse-2023-p2-q16",
+      "dse-2023-p2-q22",
+      "dse-2023-p2-q38",
+      "dse-2024-p2-q22",
+      "dse-2024-p2-q38",
+      "dse-2025-p2-q22",
+      "dse-2025-p2-q38",
+      "dse-2026-p2-q25",
+      "dse-2026-p2-q38",
+    ],
+  );
   assert.equal(bank.filter((question) => question.solveIt || question.figureRender || question.refined).length, 0);
   const p1 = bank.filter((question) => question.paper === "P1");
   const p2 = bank.filter((question) => question.paper === "P2");

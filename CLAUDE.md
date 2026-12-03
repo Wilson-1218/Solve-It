@@ -1,1 +1,1 @@
-每次任務完成並通過測試後，`git push origin main`，並部署 Cloudflare Workers `jietifang`。
+每次任務完成並通過測試後，用環境變數推送：`git push origin main`。遠端認證走環境變數 `GITHUB_TOKEN`（指令裡只寫 `${GITHUB_TOKEN}` 這個字面佔位，不要把明文 token 寫進 remote、repo、git config 或文件）。同時部署 Cloudflare Workers `jietifang`，使 GitHub Wilson-1218/Solve-It 與線上同步。

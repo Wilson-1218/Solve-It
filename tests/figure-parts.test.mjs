@@ -40,3 +40,28 @@ test("a shared figure draws only the open part", () => {
     ["addText"],
   );
 });
+
+test("a shared figure with no root ops shows the first part before one is opened", () => {
+  const question = {
+    id: "dse-2026-p1-q8",
+    parts: [
+      {
+        id: "q8a",
+        solveItSolution: { solutionOps: [{ op: "addParallelMark", a: "B", b: "D" }] },
+      },
+      {
+        id: "q8b",
+        solveItSolution: { solutionOps: [{ op: "addTickMark", a: "A", b: "B" }] },
+      },
+    ],
+  };
+  const ops = solutionOpsForFigure(question);
+  assert.deepEqual(
+    solutionOpsForPart(ops, "").map((op) => op.op + ":" + op.sourcePart),
+    ["addParallelMark:q8a"],
+  );
+  assert.deepEqual(
+    solutionOpsForPart(ops, "q8b").map((op) => op.op),
+    ["addTickMark"],
+  );
+});

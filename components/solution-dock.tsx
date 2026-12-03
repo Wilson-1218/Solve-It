@@ -53,7 +53,11 @@ function StepCard({
           <StepProse tex={step.latex} />
         </div>
       ) : null}
-      {step.reason ? <p className="mt-2 text-sm text-muted-foreground">{step.reason}</p> : null}
+      {step.reason ? (
+        <p className="mt-2 text-sm text-muted-foreground">
+          <RichMathText text={step.reason} />
+        </p>
+      ) : null}
       {step.markCode ? (
         <p className="mt-2">
           <span className="rounded bg-[#2563eb] px-1.5 py-0.5 text-xs text-white">{step.markCode}</span>

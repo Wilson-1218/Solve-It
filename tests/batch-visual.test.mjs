@@ -8,6 +8,7 @@ import { syllabusWarnings } from "../lib/solution/schema.ts";
 import { batch1a } from "../lib/solution/batch-1a.mjs";
 import { batch1b } from "../lib/solution/batch-1b.mjs";
 import { batch1c } from "../lib/solution/batch-1c.mjs";
+import { batch2a } from "../lib/solution/batch-2a.mjs";
 import { renderLiveFigures } from "../tools/bank-figures.mjs";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
@@ -24,7 +25,7 @@ function leavesOf(question) {
 }
 
 function paperOf(id) {
-  return batch1b[id] || batch1c[id];
+  return batch1b[id] || batch1c[id] || batch2a[id];
 }
 
 function units(question) {
@@ -51,13 +52,18 @@ function dollarsEven(text) {
   return count % 2 === 0;
 }
 
-test("42 refined figures keep the five ink rules", () => {
+test("57 refined figures keep the five ink rules", () => {
   const warnings = [];
   const original = console.warn;
   console.warn = (...args) => warnings.push(args.join(" "));
   try {
-    const ids = [...Object.keys(batch1a), ...Object.keys(batch1b), ...Object.keys(batch1c)].sort();
-    assert.equal(ids.length, 42);
+    const ids = [
+      ...Object.keys(batch1a),
+      ...Object.keys(batch1b),
+      ...Object.keys(batch1c),
+      ...Object.keys(batch2a),
+    ].sort();
+    assert.equal(ids.length, 57);
     assert.deepEqual(
       bank.filter((question) => question.isRefined).map((question) => question.id).sort(),
       ids,

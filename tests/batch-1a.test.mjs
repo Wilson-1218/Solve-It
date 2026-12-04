@@ -6,6 +6,7 @@ import { syllabusWarnings } from "../lib/solution/schema.ts";
 import { batch1a } from "../lib/solution/batch-1a.mjs";
 import { batch1b } from "../lib/solution/batch-1b.mjs";
 import { batch1c } from "../lib/solution/batch-1c.mjs";
+import { batch2a } from "../lib/solution/batch-2a.mjs";
 import { renderLiveFigures } from "../tools/bank-figures.mjs";
 import { applyOps, emptyDiagram } from "../vendor/simple-diagram/ops.mjs";
 
@@ -44,7 +45,7 @@ function lineKey(tag) {
 test("batch 1A writes thirteen refined solutions and leaves the other questions", () => {
   assert.equal(ids.length, 13);
   assert.equal(bank.length, 961);
-  const later = new Set([...Object.keys(batch1b), ...Object.keys(batch1c)]);
+  const later = new Set([...Object.keys(batch1b), ...Object.keys(batch1c), ...Object.keys(batch2a)]);
   for (const question of bank) {
     if (!ids.includes(question.id)) {
       if (!later.has(question.id)) {

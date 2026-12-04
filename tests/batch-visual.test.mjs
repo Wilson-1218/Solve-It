@@ -7,6 +7,7 @@ import { renderRichMathHtml, renderTexFieldHtml } from "../lib/math/rich-math.ts
 import { syllabusWarnings } from "../lib/solution/schema.ts";
 import { batch1a } from "../lib/solution/batch-1a.mjs";
 import { batch1b } from "../lib/solution/batch-1b.mjs";
+import { batch1c } from "../lib/solution/batch-1c.mjs";
 import { renderLiveFigures } from "../tools/bank-figures.mjs";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
@@ -22,8 +23,12 @@ function leavesOf(question) {
   return leaves;
 }
 
+function paperOf(id) {
+  return batch1b[id] || batch1c[id];
+}
+
 function units(question) {
-  const paper = batch1b[question.id];
+  const paper = paperOf(question.id);
   if (paper?.leaves) {
     return Object.entries(paper.leaves).map(([id, solution]) => ({
       id,
@@ -46,20 +51,20 @@ function dollarsEven(text) {
   return count % 2 === 0;
 }
 
-test("27 refined figures keep the five ink rules", () => {
+test("42 refined figures keep the five ink rules", () => {
   const warnings = [];
   const original = console.warn;
   console.warn = (...args) => warnings.push(args.join(" "));
   try {
-    const ids = [...Object.keys(batch1a), ...Object.keys(batch1b)].sort();
-    assert.equal(ids.length, 27);
+    const ids = [...Object.keys(batch1a), ...Object.keys(batch1b), ...Object.keys(batch1c)].sort();
+    assert.equal(ids.length, 42);
     assert.deepEqual(
       bank.filter((question) => question.isRefined).map((question) => question.id).sort(),
       ids,
     );
     for (const id of ids) {
       const question = bank.find((item) => item.id === id);
-      const paper = batch1b[id];
+      const paper = paperOf(id);
       if (paper?.leaves) {
         assert.equal(question.solveItSolution, undefined, id);
         const bubbled = solutionOpsForFigure(question);

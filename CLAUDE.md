@@ -1,1 +1,2 @@
 每次任務完成並通過測試後，用環境變數推送：`git push origin main`。遠端認證走環境變數 `GITHUB_TOKEN`（指令裡只寫 `${GITHUB_TOKEN}` 這個字面佔位，不要把明文 token 寫進 remote、repo、git config 或文件）。同時部署 Cloudflare Workers `jietifang`，使 GitHub Wilson-1218/Solve-It 與線上同步。
+每次任務或新波題目完成後，必須執行 Playwright 真實瀏覽器端到端自驗（本地建置跑 `npm run verify:e2e`，部署 Cloudflare Workers `jietifang` 後再跑 `npm run verify:e2e -- --url=https://jietifang.liwuishing.workers.dev`），確認無 console/page 錯誤、無 KaTeX/SVG 異常、四階段高亮與疊圖正常且雙語切換無誤。

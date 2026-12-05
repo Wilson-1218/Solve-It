@@ -39,6 +39,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/papers"
+            prefetch={false}
             className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
           >
             {messages.nav.papers[locale]}

@@ -54,7 +54,7 @@ export function SiteSidebar() {
 
   const panel = (
     <nav aria-label={copy.label[locale]} className="flex flex-col gap-5 bg-white px-3 py-4 text-sm">
-      <Link href="/" className="px-2">
+      <Link href="/" prefetch={false} className="px-2">
         <span className="font-heading block text-xl leading-none font-medium">{messages.brand.name}</span>
         <span className="mt-1 block text-xs text-muted-foreground">{messages.brand.subtitle[locale]}</span>
       </Link>
@@ -97,6 +97,7 @@ export function SiteSidebar() {
               <Link
                 key={subject.id}
                 href={href}
+                prefetch={false}
                 aria-current={current ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={cn(
@@ -164,6 +165,7 @@ function TopicLink({
     <Link
       id={anchor && current ? `side-cat-${topicId}` : undefined}
       href={`/topics/${topicId}`}
+      prefetch={false}
       aria-current={current ? "page" : undefined}
       onClick={onPick}
       className={cn(

@@ -1,0 +1,542 @@
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import net from "node:net";
+import path from "node:path";
+import process from "node:process";
+import { chromium } from "playwright-core";
+
+const WAVE1_LABELS = [
+  "2026 P2 Q38",
+  "2026 P2 Q18",
+  "2026 P2 Q25",
+  "2026 P2 Q20",
+  "2025 P2 Q38",
+  "2025 P2 Q22",
+  "2025 P2 Q21",
+  "2025 P2 Q18",
+];
+
+const SCREENSHOT_SLUGS = new Map([
+  ["2026 P2 Q38", "2026-p2-q38"],
+  ["2025 P2 Q21", "2025-p2-q21"],
+  ["2025 P2 Q38", "2025-p2-q38"],
+]);
+
+function parseArgs(argv) {
+  let targetUrl = process.env.VERIFY_URL || "";
+  let screenshotDir = "";
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg.startsWith("--url=")) {
+      targetUrl = arg.slice("--url=".length).trim();
+    } else if (arg === "--url" && argv[i + 1]) {
+      targetUrl = argv[++i].trim();
+    } else if (arg.startsWith("--screenshots=")) {
+      screenshotDir = arg.slice("--screenshots=".length).trim();
+    } else if (arg === "--screenshots" && argv[i + 1]) {
+      screenshotDir = argv[++i].trim();
+    }
+  }
+  return {
+    targetUrl: targetUrl.replace(/\/+$/, ""),
+    screenshotDir,
+  };
+}
+
+function resolveExecutablePath() {
+  const candidates = [
+    process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.on("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const address = server.address();
+      const port = typeof address === "object" && address ? address.port : 0;
+      server.close((err) => {
+        if (err) reject(err);
+        else resolve(port);
+      });
+    });
+  });
+}
+
+function httpGetStatus(url) {
+  return new Promise((resolve, reject) => {
+    const req = http.get(url, (res) => {
+      res.resume();
+      resolve(res.statusCode || 0);
+    });
+    req.on("error", reject);
+    req.setTimeout(2000, () => {
+      req.destroy(new Error("timeout"));
+    });
+  });
+}
+
+async function waitForServer(url, proc, timeoutMs = 30000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (proc.exitCode !== null) {
+      throw new Error(`Local Next.js server exited early with code ${proc.exitCode}`);
+    }
+    try {
+      const status = await httpGetStatus(url);
+      if (status === 200) return;
+    } catch {
+      // Server still booting
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  throw new Error(`Timed out waiting ${timeoutMs}ms for ${url}`);
+}
+
+function startLocalServer(port) {
+  const nextBin = path.join(process.cwd(), "node_modules", "next", "dist", "bin", "next");
+  const useNode = fs.existsSync(nextBin);
+  const cmd = useNode ? process.execPath : "npx";
+  const args = useNode
+    ? [nextBin, "start", "-H", "127.0.0.1", "-p", String(port)]
+    : ["next", "start", "-H", "127.0.0.1", "-p", String(port)];
+
+  const proc = spawn(cmd, args, {
+    cwd: process.cwd(),
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
+    env: { ...process.env, NODE_ENV: "production" },
+  });
+  let stderr = "";
+  proc.stderr.on("data", (chunk) => {
+    stderr += chunk.toString();
+  });
+  proc.stdout.resume();
+  return { proc, getStderr: () => stderr };
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+async function maybeScreenshot(page, screenshotDir, filename) {
+  if (!screenshotDir) return;
+  fs.mkdirSync(screenshotDir, { recursive: true });
+  await page.screenshot({ path: path.join(screenshotDir, filename), fullPage: false });
+}
+
+async function assertPageHealth(page, label) {
+  const diagnostics = await page.evaluate(() => {
+    const katexErrors = document.querySelectorAll(".katex-error").length;
+    const bodyText = document.body?.innerText || "";
+    const hasBannedTerm = bodyText.includes("弦切角");
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (
+          parent.closest(
+            ".katex-mathml, .katex, script, style, noscript, svg, textarea, code, pre",
+          )
+        ) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let visibleProse = "";
+    let current = walker.nextNode();
+    while (current) {
+      visibleProse += `${current.nodeValue || ""} `;
+      current = walker.nextNode();
+    }
+    const rawLatexMatch = visibleProse.match(
+      /(?:\\angle|\\triangle|\\dfrac|\\frac|\\circ|\\sqrt|\\parallel|\\perp)/,
+    );
+
+    const overflow = document.documentElement.scrollWidth - window.innerWidth;
+
+    const attrs = ["d", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "points"];
+    const svgNanHits = [];
+    for (const el of document.querySelectorAll("svg, svg *")) {
+      for (const attr of attrs) {
+        const val = el.getAttribute(attr);
+        if (val && /\bNaN\b/i.test(val)) {
+          svgNanHits.push(`<${el.tagName} ${attr}="${val}">`);
+        }
+      }
+    }
+
+    return {
+      katexErrors,
+      hasBannedTerm,
+      rawLatex: rawLatexMatch ? rawLatexMatch[0] : null,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      overflow,
+      svgNanHits,
+    };
+  });
+
+  assert(
+    diagnostics.katexErrors === 0,
+    `[${label}] Found ${diagnostics.katexErrors} .katex-error element(s)`,
+  );
+  assert(!diagnostics.hasBannedTerm, `[${label}] Found forbidden term "弦切角" in page text`);
+  assert(
+    !diagnostics.rawLatex,
+    `[${label}] Found raw leaked LaTeX command "${diagnostics.rawLatex}" in visible prose`,
+  );
+  assert(
+    diagnostics.overflow <= 2,
+    `[${label}] Horizontal overflow detected: scrollWidth=${diagnostics.scrollWidth}, innerWidth=${diagnostics.innerWidth}`,
+  );
+  assert(
+    diagnostics.svgNanHits.length === 0,
+    `[${label}] SVG NaN attributes found: ${diagnostics.svgNanHits.slice(0, 5).join(", ")}`,
+  );
+}
+
+async function runSuite(baseUrl, screenshotDir) {
+  const results = [];
+  const pageErrors = [];
+  const consoleErrors = [];
+  const badResponses = [];
+  let allowNext404Url = "";
+
+  const executablePath = resolveExecutablePath();
+  const browser = await chromium.launch({
+    ...(executablePath ? { executablePath } : {}),
+    headless: true,
+    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+  });
+
+  try {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(15000);
+
+    page.on("pageerror", (err) => {
+      pageErrors.push(`${page.url()}: ${err.message}`);
+    });
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        if (
+          allowNext404Url &&
+          msg.text().includes("404") &&
+          (!msg.location()?.url || msg.location().url === allowNext404Url)
+        ) {
+          return;
+        }
+        consoleErrors.push(`${page.url()}: ${msg.text()}`);
+      }
+    });
+    page.on("response", (res) => {
+      const status = res.status();
+      const url = res.url();
+      if (status >= 400) {
+        if (allowNext404Url && url === allowNext404Url && status === 404) {
+          return;
+        }
+        badResponses.push(`${status} ${url}`);
+      }
+    });
+
+    async function recordCheck(name, fn) {
+      await fn();
+      results.push({ name, status: "PASS" });
+      console.log(`✓ ${name}`);
+    }
+
+    await recordCheck("Home / & locale toggle & header integrity", async () => {
+      await page.goto(`${baseUrl}/`, { waitUntil: "load" });
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1/ }).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/ (zh-HK)");
+      assert((await page.locator('a[href="/solve"]').count()) === 0, "Unexpected /solve link found");
+      assert((await page.locator("footer").count()) === 0, "Unexpected <footer> found");
+
+      await page.getByTestId("locale-en").click();
+      await page
+        .getByRole("link", { name: /Guided Walkthroughs\s*·\s*Wave 1/ })
+        .waitFor({ state: "visible" });
+      await assertPageHealth(page, "/ (en)");
+
+      await page.getByTestId("locale-zh").click();
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1/ }).waitFor({ state: "visible" });
+    });
+
+    await recordCheck("Removed /solve route returns 404", async () => {
+      const solveUrl = `${baseUrl}/solve`;
+      allowNext404Url = solveUrl;
+      try {
+        const response = await page.goto(solveUrl, { waitUntil: "domcontentloaded" });
+        assert(
+          response && response.status() === 404,
+          `Expected /solve status 404, got ${response?.status()}`,
+        );
+      } finally {
+        allowNext404Url = "";
+      }
+    });
+
+    await recordCheck("/lab year filters & all 8 Wave 1 questions × 4 stages", async () => {
+      await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
+      await page.getByRole("button", { name: "全部 (8)" }).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/lab initial");
+
+      const selectorButtons = page.locator("header .mt-4.grid button");
+      await page.getByRole("button", { name: "2026 (4)" }).click();
+      assert((await selectorButtons.count()) === 4, "2026 filter should show 4 selector buttons");
+
+      await page.getByRole("button", { name: "2025 (4)" }).click();
+      assert((await selectorButtons.count()) === 4, "2025 filter should show 4 selector buttons");
+
+      await page.getByRole("button", { name: "全部 (8)" }).click();
+      assert((await selectorButtons.count()) === 8, "All filter should show 8 selector buttons");
+
+      let altSegmentSeen = false;
+
+      for (const label of WAVE1_LABELS) {
+        const selectBtn = selectorButtons.filter({ hasText: label });
+        assert((await selectBtn.count()) === 1, `Selector button for ${label} not found`);
+        await selectBtn.click();
+
+        const baseSvg = page.locator(".lab-base-svg svg");
+        await baseSvg.waitFor({ state: "visible" });
+        const box = await baseSvg.boundingBox();
+        assert(box && box.width > 200 && box.height > 120, `[${label}] Invalid SVG box: ${JSON.stringify(box)}`);
+
+        // Stage 1: Mark direct data
+        const stage1Cards = page.locator("section.space-y-4 section.space-y-3 article");
+        assert((await stage1Cards.count()) > 0, `[${label}] Missing Stage 1 cards`);
+        await stage1Cards.first().hover();
+        assert(
+          (await page.locator(".lab-hl-layer > *").count()) > 0,
+          `[${label}] Hovering Stage 1 card did not render .lab-hl-layer`,
+        );
+
+        await page.getByRole("button", { name: "一鍵全部標上圖" }).click();
+        assert(
+          (await page.locator(".lab-persistent-layer > g").count()) > 0,
+          `[${label}] Marking all direct data left 0 persistent groups`,
+        );
+        assert(
+          (await page.getByRole("button", { name: /＋ 標到圖上/ }).count()) === 0,
+          `[${label}] Unmarked direct buttons still remain after Mark All`,
+        );
+        await assertPageHealth(page, `${label} Stage 1`);
+
+        // Stage 2: Translate cues
+        await page.getByRole("tab", { name: /② 審題翻譯/ }).click();
+        assert(
+          (await page.locator(".lab-persistent-layer > g").count()) > 0,
+          `[${label}] Persistent direct marks disappeared in Stage 2`,
+        );
+        const stage2Chip = page.locator("section.space-y-4 section.space-y-3 article button").first();
+        await stage2Chip.waitFor({ state: "visible" });
+        await stage2Chip.hover();
+        assert(
+          (await page.locator(".lab-hl-layer > *").count()) > 0,
+          `[${label}] Hovering Stage 2 chip did not render .lab-hl-layer`,
+        );
+        await assertPageHealth(page, `${label} Stage 2`);
+
+        // Stage 3: Work backwards layer by layer
+        await page.getByRole("tab", { name: /③ 從所求倒推/ }).click();
+        for (let step = 0; step < 10; step += 1) {
+          const nextLayerBtn = page.getByRole("button", { name: /再倒推一層/ }).first();
+          if ((await nextLayerBtn.count()) === 0) break;
+          await nextLayerBtn.click();
+        }
+        const goForwardBtn = page.getByRole("button", { name: /進入 ④ 順向計算與滿分步驟/ });
+        await goForwardBtn.waitFor({ state: "visible" });
+        await assertPageHealth(page, `${label} Stage 3`);
+
+        // Stage 4: Forward calculation & cumulative pinning
+        await goForwardBtn.click();
+        await page.mouse.move(10, 10);
+        const pinButtons = page.getByRole("button", { name: /^訂選數值$/ });
+        await pinButtons.first().waitFor({ state: "visible" });
+        const totalPinButtons = await pinButtons.count();
+        assert(totalPinButtons >= 2, `[${label}] Expected >= 2 pin buttons in Stage 4, got ${totalPinButtons}`);
+
+        const beforeCount = await page.locator(".lab-persistent-layer > g").count();
+        await pinButtons.first().click();
+        await page.mouse.move(10, 10);
+        assert(
+          (await page.getByRole("button", { name: /✓ 已留數值/ }).count()) === 1,
+          `[${label}] Expected 1 pinned step after first click`,
+        );
+        const afterStep1 = await page.locator(".lab-persistent-layer > g").count();
+        assert(
+          afterStep1 > beforeCount,
+          `[${label}] Expected persistent layer count to grow (${afterStep1} > ${beforeCount})`,
+        );
+
+        await page.getByRole("button", { name: /^訂選數值$/ }).first().click();
+        await page.mouse.move(10, 10);
+        assert(
+          (await page.getByRole("button", { name: /✓ 已留數值/ }).count()) === 2,
+          `[${label}] Expected 2 cumulatively pinned steps`,
+        );
+        const afterStep2 = await page.locator(".lab-persistent-layer > g").count();
+        assert(
+          afterStep2 > afterStep1,
+          `[${label}] Expected persistent layer count to grow cumulatively (${afterStep2} > ${afterStep1})`,
+        );
+        await page.getByRole("button", { name: /清除全部訂選/ }).waitFor({ state: "visible" });
+        await assertPageHealth(page, `${label} Stage 4`);
+
+        const slug = SCREENSHOT_SLUGS.get(label);
+        if (slug) {
+          await maybeScreenshot(page, screenshotDir, `pw-lab-${slug}-forward.png`);
+        }
+
+        if (label === "2026 P2 Q38" || label === "2025 P2 Q38") {
+          const labText = await page.locator("body").innerText();
+          if (labText.includes("交錯弓形的圓周角")) altSegmentSeen = true;
+
+          await page.getByRole("button", { name: /查看答案與評卷參考/ }).click();
+          await page.getByText(/官方答案：/).waitFor({ state: "visible" });
+          await assertPageHealth(page, `${label} official marking`);
+          await page.getByRole("button", { name: /收起答案與評卷參考/ }).click();
+        }
+      }
+
+      assert(altSegmentSeen, `Expected "交錯弓形的圓周角" in /lab walkthroughs`);
+    });
+
+    await recordCheck("/papers/2026/p2 & /papers/2025/p2 bilingual bank + guided", async () => {
+      await page.goto(`${baseUrl}/papers/2026/p2#dse-2026-p2-q38`, { waitUntil: "load" });
+      const guided2026 = page.locator("article#dse-2026-p2-q38.lab-wide-page");
+      await guided2026.waitFor({ state: "visible" });
+      await guided2026.locator(".lab-base-svg svg").waitFor({ state: "visible" });
+      for (const tabName of [/① 標出資料/, /② 審題翻譯/, /③ 從所求倒推/, /④ 順向計算/]) {
+        await guided2026.getByRole("tab", { name: tabName }).waitFor({ state: "visible" });
+      }
+      await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q38");
+
+      const q1Button = page.locator("#bank button", { hasText: /^Q1$/ });
+      await q1Button.click();
+      const q1Article = page.locator("article#dse-2026-p2-q1");
+      await q1Article.waitFor({ state: "visible" });
+      const zhText = (await q1Article.innerText()).trim();
+      assert(/[\u4e00-\u9fff]/.test(zhText), `Expected Chinese stem for dse-2026-p2-q1, got: ${zhText}`);
+      await maybeScreenshot(page, screenshotDir, "pw-papers-2026-p2-q1-zh.png");
+
+      await page.getByTestId("locale-en").click();
+      await page.waitForFunction(
+        (prev) => {
+          const el = document.querySelector("article#dse-2026-p2-q1");
+          return Boolean(el && el.textContent && el.textContent.trim() !== prev && /[A-Za-z]{3,}/.test(el.textContent));
+        },
+        zhText,
+      );
+      await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q1 (en)");
+
+      await page.getByTestId("locale-zh").click();
+      await q1Article.getByRole("button", { name: /查看答案與評卷參考/ }).click();
+      await q1Article.getByText(/官方答案：/).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q1 official marking");
+
+      await page.goto(`${baseUrl}/papers/2025/p2#dse-2025-p2-q38`, { waitUntil: "load" });
+      const guided2025 = page.locator("article#dse-2025-p2-q38.lab-wide-page");
+      await guided2025.waitFor({ state: "visible" });
+      await guided2025.getByRole("button", { name: /查看答案與評卷參考/ }).click();
+      await guided2025.getByText(/官方答案：/).waitFor({ state: "visible" });
+      const q38Text = await guided2025.innerText();
+      assert(
+        q38Text.includes("交錯弓形的圓周角"),
+        `Expected "交錯弓形的圓周角" in dse-2025-p2-q38 marking scheme`,
+      );
+      assert(!q38Text.includes("弦切角"), `Unexpected "弦切角" in dse-2025-p2-q38`);
+      await assertPageHealth(page, "/papers/2025/p2#dse-2025-p2-q38");
+    });
+
+    await recordCheck("/topics/cp-11 guided filter & rendering", async () => {
+      await page.goto(`${baseUrl}/topics/cp-11`, { waitUntil: "load" });
+      const guidedFilter = page.locator("#bank button", { hasText: /^互動精講$/ });
+      await guidedFilter.waitFor({ state: "visible" });
+      await assertPageHealth(page, "/topics/cp-11");
+
+      await guidedFilter.click();
+      await page.locator("#bank").getByText(/\b4\s*\//).waitFor({ state: "visible" });
+      const guidedCard = page.locator("#bank article.lab-wide-page");
+      await guidedCard.waitFor({ state: "visible" });
+      await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });
+      await assertPageHealth(page, "/topics/cp-11 (guided filtered)");
+      await maybeScreenshot(page, screenshotDir, "pw-topic-cp11-guided.png");
+    });
+
+    const failures = [];
+    if (pageErrors.length > 0) failures.push(`Uncaught page errors:\n${pageErrors.join("\n")}`);
+    if (badResponses.length > 0) failures.push(`Unexpected HTTP >= 400 responses:\n${badResponses.join("\n")}`);
+    if (consoleErrors.length > 0) failures.push(`Console errors:\n${consoleErrors.join("\n")}`);
+    assert(failures.length === 0, failures.join("\n\n"));
+
+    console.log(`\nPlaywright verification passed (${results.length}/${results.length} suites, 0 errors).`);
+  } finally {
+    await browser.close();
+  }
+}
+
+async function main() {
+  const { targetUrl, screenshotDir } = parseArgs(process.argv.slice(2));
+  let serverInfo = null;
+  let effectiveUrl = targetUrl;
+
+  try {
+    if (!effectiveUrl) {
+      const port = await getFreePort();
+      effectiveUrl = `http://127.0.0.1:${port}`;
+      console.log(`Starting local Next.js server at ${effectiveUrl} ...`);
+      serverInfo = startLocalServer(port);
+      try {
+        await waitForServer(effectiveUrl, serverInfo.proc);
+      } catch (err) {
+        const stderr = serverInfo.getStderr();
+        throw new Error(`${err.message}${stderr ? `\nServer stderr:\n${stderr}` : ""}`);
+      }
+    } else {
+      console.log(`Running Playwright verification against ${effectiveUrl} ...`);
+    }
+
+    await runSuite(effectiveUrl, screenshotDir);
+  } finally {
+    const proc = serverInfo?.proc;
+    if (proc) {
+      try {
+        if (proc.pid && proc.exitCode === null) {
+          process.kill(-proc.pid, "SIGTERM");
+          await new Promise((r) => setTimeout(r, 400));
+          if (proc.exitCode === null) {
+            process.kill(-proc.pid, "SIGKILL");
+          }
+        }
+      } catch {
+        // Process already exited
+      }
+      proc.stdout?.destroy();
+      proc.stderr?.destroy();
+      proc.unref();
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error(`\nPlaywright verification FAILED:\n${err.stack || err.message}`);
+  process.exit(1);
+});

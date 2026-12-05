@@ -56,7 +56,7 @@ export function HomeView() {
               {zh ? "8 題 2025–2026 平面幾何與圓形" : "8 × 2025–2026 Geometry & Circles"}
             </span>
           </Link>
-          <Link href="/papers" className={cn(entryClass, "bg-white text-foreground border hover:bg-muted")}>
+          <Link href="/papers" prefetch={false} className={cn(entryClass, "bg-white text-foreground border hover:bg-muted")}>
             {zh ? "按年份刷卷" : "Browse by year"}
             <span className="mt-0.5 block text-xs font-normal text-muted-foreground">2012–2026 Papers</span>
           </Link>
@@ -90,7 +90,7 @@ export function HomeView() {
           {strands.map((strand) => {
             const first = compulsoryTopics.find((topic) => topic.strandId === strand.id);
             return (
-              <Link key={strand.id} href={first ? `/topics/${first.id}` : "/topics"} className="sketch block px-3 py-3 hover:bg-accent/50">
+              <Link key={strand.id} href={first ? `/topics/${first.id}` : "/topics"} prefetch={false} className="sketch block px-3 py-3 hover:bg-accent/50">
                 <p className="text-base font-semibold">{strand.name["zh-HK"]}</p>
                 <p className="text-sm text-muted-foreground">{strand.name.en}</p>
               </Link>
@@ -105,10 +105,10 @@ export function HomeView() {
           {years.map((year) => (
             <li key={year} className="flex items-center gap-1 rounded-full border px-2 py-1 text-sm">
               <span className="font-semibold tabular-nums">{year}</span>
-              <Link href={`/papers/${year}/p1`} className="underline decoration-border underline-offset-4">
+              <Link href={`/papers/${year}/p1`} prefetch={false} className="underline decoration-border underline-offset-4">
                 {zh ? "卷一" : "P1"}
               </Link>
-              <Link href={`/papers/${year}/p2`} className="underline decoration-border underline-offset-4">
+              <Link href={`/papers/${year}/p2`} prefetch={false} className="underline decoration-border underline-offset-4">
                 {zh ? "卷二" : "P2"}
               </Link>
             </li>

@@ -118,17 +118,20 @@ export function LabWorkspace({
 
   const activeDirectIds = stage === "mark" ? markedDirectIds : allDirectIds;
 
-  const allPossibleMarkOps = useMemo(() => {
-    const dOps = prototype.directMarks.flatMap((item) => item.markOps);
-    const auxOps = prototype.backwardNodes.flatMap((node) => node.unlockAuxOps || []);
-    return [...dOps, ...auxOps];
-  }, [prototype]);
+  const allPossibleMarkOps = useMemo(
+    () => prototype.backwardNodes.flatMap((node) => node.unlockAuxOps || []),
+    [prototype],
+  );
 
-  const directOps = useMemo(
+  const persistentItems = useMemo(
     () =>
       prototype.directMarks
         .filter((item) => activeDirectIds.includes(item.id))
-        .flatMap((item) => item.markOps),
+        .map((item) => ({
+          id: item.id,
+          highlightId: item.highlightId,
+          overlay: item.persistentOverlay,
+        })),
     [prototype, activeDirectIds],
   );
 
@@ -142,11 +145,6 @@ export function LabWorkspace({
       )
       .flatMap((node) => node.unlockAuxOps || []);
   }, [prototype, stage, revealedLayer]);
-
-  const activeMarkOps = useMemo(
-    () => [...directOps, ...auxOps],
-    [directOps, auxOps],
-  );
 
   const effectiveHighlightId = chipHoverId ?? pinnedHighlightId ?? cardHoverId;
   const activeHighlight = effectiveHighlightId
@@ -267,8 +265,9 @@ export function LabWorkspace({
             key={prototype.id}
             templateOps={question.figure?.ops || []}
             allPossibleMarkOps={allPossibleMarkOps}
-            activeMarkOps={activeMarkOps}
-            directMarkCount={directOps.length}
+            activeMarkOps={auxOps}
+            persistentItems={persistentItems}
+            directMarkCount={persistentItems.length}
             auxLineCount={auxOps.length}
             activeHighlight={activeHighlight}
             isPinned={Boolean(pinnedHighlightId)}

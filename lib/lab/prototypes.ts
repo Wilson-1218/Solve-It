@@ -58,11 +58,13 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "在弦 $AB$ 與切線 $CT$ 上標單箭號（//）",
           en: "Mark single parallel arrows on $AB$ and $CT$",
         },
-        highlightId: "h-parallel",
-        markOps: [
-          { op: "addParallelMark", a: "A", b: "B", count: 1, pos: 0.45, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "C", b: "T", count: 1, pos: 0.55, role: "solution", solutionStep: 1 },
-        ],
+        highlightId: "h-given-parallel",
+        persistentOverlay: {
+          segments: [
+            { a: "B", b: "A", tone: "primary", parallelCount: 1, strokeHidden: true },
+            { a: "C", b: "T", tone: "primary", parallelCount: 1, strokeHidden: true },
+          ],
+        },
       },
       {
         id: "dm-q38-aed",
@@ -70,14 +72,15 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         kindLabel: { "zh-HK": "角度數值", en: "Given angle" },
         stemFact: { "zh-HK": "$\\angle AED = 85^{\\circ}$", en: "$\\angle AED = 85^{\\circ}$" },
         markNote: {
-          "zh-HK": "在交點 $E$ 標出角弧與 $85^{\\circ}$",
-          en: "Draw angle arc and mark $85^{\\circ}$ at intersection $E$",
+          "zh-HK": "在交點 $E$ 標出藍色角扇與 $85^{\\circ}$",
+          en: "Mark blue angle wedge and $85^{\\circ}$ at intersection $E$",
         },
         highlightId: "h-given-aed",
-        markOps: [
-          { op: "addAngleArc", vertex: "E", arm1: "A", arm2: "D", text: "", size: 18, role: "solution", solutionStep: 1 },
-          { op: "addText", x: 344, y: 223, text: "85°", role: "solution", solutionStep: 1 },
-        ],
+        persistentOverlay: {
+          angles: [
+            { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 24, label: "85°", labelOffset: [-8, -6] },
+          ],
+        },
       },
       {
         id: "dm-q38-cte",
@@ -85,14 +88,15 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         kindLabel: { "zh-HK": "角度數值", en: "Given angle" },
         stemFact: { "zh-HK": "$\\angle CTE = 23^{\\circ}$", en: "$\\angle CTE = 23^{\\circ}$" },
         markNote: {
-          "zh-HK": "在點 $T$ 標出尖角弧與 $23^{\\circ}$",
-          en: "Draw angle arc and mark $23^{\\circ}$ at vertex $T$",
+          "zh-HK": "在點 $T$ 標出藍色角扇與 $23^{\\circ}$",
+          en: "Mark blue angle wedge and $23^{\\circ}$ at vertex $T$",
         },
         highlightId: "h-given-cte",
-        markOps: [
-          { op: "addAngleArc", vertex: "T", arm1: "C", arm2: "E", text: "", size: 16, role: "solution", solutionStep: 1 },
-          { op: "addText", x: 472, y: 273, text: "23°", role: "solution", solutionStep: 1 },
-        ],
+        persistentOverlay: {
+          angles: [
+            { vertex: "T", arm1: "C", arm2: "E", tone: "primary", radius: 46, label: "23°" },
+          ],
+        },
       },
       {
         id: "dm-q38-target",
@@ -100,13 +104,15 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         kindLabel: { "zh-HK": "所求目標", en: "Target" },
         stemFact: { "zh-HK": "求 $\\angle ADE$", en: "Find $\\angle ADE$" },
         markNote: {
-          "zh-HK": "在原圖頂點 $D$ 的角弧旁標上「?」，一眼鎖定目標",
-          en: "Label '?' beside the existing arc at $D$ to anchor the goal",
+          "zh-HK": "在頂點 $D$ 標出紅色角扇與「?」，一眼鎖定目標",
+          en: "Mark target angle wedge and '?' at vertex $D$",
         },
         highlightId: "h-target",
-        markOps: [
-          { op: "addText", x: 358, y: 243, text: "?", role: "solution", solutionStep: 1 },
-        ],
+        persistentOverlay: {
+          angles: [
+            { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "?", labelOffset: [12, 6] },
+          ],
+        },
       },
     ],
     translations: [
@@ -121,14 +127,14 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Angles in the same segment are equal; target $\\angle ADE$ subtends arc $AB$, so it can move to vertex $C$.",
         },
         figureAction: {
-          "zh-HK": "認出弧 $AB$ 與圓周角 $\\angle ADE$",
-          en: "Spot arc $AB$ and inscribed angle $\\angle ADE$",
+          "zh-HK": "認出弧 $AB$，連輔助弦 $BC$ 即可把 $\\angle ADE$ 搬到同弧圓周角 $\\angle ACB$",
+          en: "Spot arc $AB$ and draw chord $BC$ to shift $\\angle ADE$ to $\\angle ACB$",
         },
         highlightId: "h-circle",
         reasonChips: [
           {
             id: "rc-t-circle",
-            label: { "zh-HK": "看圖：弧 AB 與四點共圓", en: "Figure: arc AB & cyclic vertices" },
+            label: { "zh-HK": "看圖：補連 BC 與同弧圓周角 ∠ACB", en: "Figure: chord BC & ∠ACB on arc AB" },
             highlightId: "h-circle",
           },
         ],
@@ -144,14 +150,14 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "A tangent at $C$ meeting chord $AC$ triggers the alternate segment theorem: once $BC$ is drawn, $\\angle TCE = \\angle ABC$.",
         },
         figureAction: {
-          "zh-HK": "把切線 $TC$ 與弦 $AC$ 綁在一起看",
-          en: "Pair tangent $TC$ with chord $AC$",
+          "zh-HK": "連輔助弦 $BC$，把切線 $TC$ 與弦 $AC$ 夾出的 $\\angle TCE$ 對準圓周角 $\\angle ABC$",
+          en: "Draw chord $BC$ to pair tangent-chord angle $\\angle TCE$ with $\\angle ABC$",
         },
         highlightId: "h-tangent",
         reasonChips: [
           {
             id: "rc-t-tangent",
-            label: { "zh-HK": "交錯弓形的圓周角 / ∠ in alt. segment", en: "∠ in alt. segment (TC & AC)" },
+            label: { "zh-HK": "補連 BC 與弦切角 ∠TCE = ∠ABC", en: "Chord BC & alt. segment (∠TCE = ∠ABC)" },
             highlightId: "h-tangent",
           },
         ],
@@ -167,14 +173,14 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Parallel lines create Z-shaped alternate angles: transversal $AC$ gives $\\angle BAC = \\angle TCE$, and $BT$ gives $\\angle ABD = \\angle CTE = 23^{\\circ}$.",
         },
         figureAction: {
-          "zh-HK": "順着左圖已標好的 // 符號，掃視斜截線 $AC$",
-          en: "Follow the marked // arrows along transversal $AC$",
+          "zh-HK": "順着左圖 // 符號，看截線 $AC$（雙弧 $\\angle BAC = \\angle TCE$）與截線 $BT$（單弧 $23^{\\circ}$）",
+          en: "Follow // arrows along $AC$ (double-arc $\\angle BAC = \\angle TCE$) and $BT$ (single-arc $23^{\\circ}$)",
         },
         highlightId: "h-parallel",
         reasonChips: [
           {
             id: "rc-t-parallel",
-            label: { "zh-HK": "平行線內錯角 / alt. ∠s, AB // TC", en: "alt. ∠s, AB // TC" },
+            label: { "zh-HK": "兩組內錯角 / two pairs of alt. ∠s", en: "Two pairs of alt. ∠s (AB // TC)" },
             highlightId: "h-parallel",
           },
         ],
@@ -190,14 +196,14 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Because $A,E,C$ is a straight line, $\\angle AED=85^{\\circ}$ gives adjacent $\\angle CET=95^{\\circ}$, filling two angles of $\\triangle CET$!",
         },
         figureAction: {
-          "zh-HK": "對照左圖的 $85^{\\circ}$ 與 $23^{\\circ}$，把 $85^{\\circ}$ 翻進 $\\triangle CET$",
-          en: "Use the marked $85^{\\circ}$ and $23^{\\circ}$ to fill $\\triangle CET$",
+          "zh-HK": "由直線 $AEC$ 直接補出鄰補角 $\\angle CET=95^{\\circ}$，連同 $23^{\\circ}$ 湊齊 $\\triangle CET$ 兩角",
+          en: "Straight line $AEC$ immediately adds $\\angle CET=95^{\\circ}$ next to $85^{\\circ}$ inside $\\triangle CET$",
         },
         highlightId: "h-given-angles",
         reasonChips: [
           {
             id: "rc-t-angles",
-            label: { "zh-HK": "已知角與共線交點 $E$", en: "Given angles & straight line AEC" },
+            label: { "zh-HK": "補出鄰補角 ∠CET = 95°", en: "Adjacent ∠CET = 95° & 23°" },
             highlightId: "h-given-angles",
           },
         ],
@@ -531,20 +537,25 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "D", b: "E", tone: "target" },
         ],
         angles: [
-          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 28, label: "∠ADE = ?" },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "∠ADE = ?", labelOffset: [26, -24] },
         ],
       },
       "h-circle": {
         id: "h-circle",
         caption: {
-          "zh-HK": "圓周上 $A,B,C,D$ 共圓：$\\angle ADE$ 對着弧 $AB$",
-          en: "Cyclic vertices $A,B,C,D$: $\\angle ADE$ subtends minor arc $AB$",
+          "zh-HK": "圓周上 $A,B,C,D$ 共圓：同對弧 $AB$，連 $BC$ 後可把 $\\angle ADE$ 搬到 $\\angle ACB$",
+          en: "Cyclic $A,B,C,D$: drawing $BC$ moves $\\angle ADE$ to equal inscribed angle $\\angle ACB$ on arc $AB$",
         },
         circleArcs: [
           { centerId: "O", from: "A", to: "B", tone: "secondary", label: "弧 AB" },
         ],
+        segments: [
+          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
+          { a: "A", b: "C", tone: "primary" },
+        ],
         angles: [
-          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE" },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "∠ADE", labelOffset: [20, -24] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "primary", radius: 28, label: "∠ACB" },
         ],
         points: [
           { id: "A", tone: "primary" },
@@ -556,29 +567,51 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
       "h-tangent": {
         id: "h-tangent",
         caption: {
-          "zh-HK": "切線 $TC$ 於 $C$ 點接出弦 $AC$ → 弦切角 $\\angle TCE = \\angle ABC$",
-          en: "Tangent $TC$ at $C$ with chord $AC$ → alternate segment angle $\\angle TCE = \\angle ABC$",
+          "zh-HK": "切線 $TC$ 於 $C$ 點接出弦 $AC$，連 $BC$ 即見弦切角 $\\angle TCE = \\angle ABC$",
+          en: "Tangent $TC$ at $C$ with chord $AC$; drawing $BC$ shows $\\angle TCE = \\angle ABC$",
         },
         segments: [
           { a: "C", b: "T", tone: "primary", label: "切線 TC" },
-          { a: "A", b: "C", tone: "secondary" },
+          { a: "A", b: "C", tone: "primary" },
+          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
+          { a: "A", b: "B", tone: "secondary" },
         ],
         angles: [
           { vertex: "C", arm1: "T", arm2: "E", tone: "primary", radius: 28, label: "∠TCE" },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 28, label: "∠ABC", labelOffset: [8, 0] },
         ],
         points: [
           { id: "C", tone: "primary" },
         ],
       },
+      "h-given-parallel": {
+        id: "h-given-parallel",
+        caption: {
+          "zh-HK": "題幹直接資料：平行線 $AB \\parallel TC$（單箭號同向）",
+          en: "Direct stem data: parallel lines $AB \\parallel TC$",
+        },
+        segments: [
+          { a: "B", b: "A", tone: "primary", parallelCount: 1, label: "AB", labelOffset: [-14, -14] },
+          { a: "C", b: "T", tone: "primary", parallelCount: 1, label: "CT", labelOffset: [16, 16] },
+        ],
+      },
       "h-parallel": {
         id: "h-parallel",
         caption: {
-          "zh-HK": "平行線 $AB \\parallel TC$：單箭號對齊，斜截線 $AC$ 準備出內錯角",
-          en: "Parallel lines $AB \\parallel TC$: ready for alternate angles along transversal $AC$",
+          "zh-HK": "平行線 $AB \\parallel TC$ 出兩組相等內錯角：$\\angle BAC = \\angle TCE$（雙弧）與 $\\angle ABD = \\angle CTE = 23^{\\circ}$（單弧）",
+          en: "$AB \\parallel TC$ gives two alternate-angle pairs: $\\angle BAC = \\angle TCE$ (double arc) and $\\angle ABD = \\angle CTE = 23^{\\circ}$ (single arc)",
         },
         segments: [
-          { a: "A", b: "B", tone: "primary", parallelCount: 1, label: "AB" },
-          { a: "C", b: "T", tone: "primary", parallelCount: 1, label: "CT" },
+          { a: "B", b: "A", tone: "primary", parallelCount: 1, label: "AB", labelOffset: [-14, -14] },
+          { a: "C", b: "T", tone: "primary", parallelCount: 1, label: "CT", labelOffset: [16, 16] },
+          { a: "A", b: "C", tone: "secondary", dashed: true },
+          { a: "B", b: "T", tone: "primary", dashed: true },
+        ],
+        angles: [
+          { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 26, doubleArc: true, label: "∠BAC" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "secondary", radius: 28, doubleArc: true, label: "∠TCE" },
+          { vertex: "B", arm1: "A", arm2: "D", tone: "primary", radius: 38, label: "23°", labelOffset: [10, -4] },
+          { vertex: "T", arm1: "C", arm2: "E", tone: "primary", radius: 46, label: "23°" },
         ],
       },
       "h-given-aed": {
@@ -592,7 +625,7 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "E", b: "D", tone: "primary" },
         ],
         angles: [
-          { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "85°" },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 24, label: "85°", labelOffset: [-8, -6] },
         ],
       },
       "h-given-cte": {
@@ -612,15 +645,16 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
       "h-given-angles": {
         id: "h-given-angles",
         caption: {
-          "zh-HK": "已知條件：$\\angle AED=85^{\\circ}$，$\\angle CTE=23^{\\circ}$（交點 $E$ 在直線 $AC$ 上）",
-          en: "Given: $\\angle AED=85^{\\circ}$ and $\\angle CTE=23^{\\circ}$ (with straight line $AEC$)",
+          "zh-HK": "直線 $AEC$ 得鄰補角 $\\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}$，連同 $\\angle CTE = 23^{\\circ}$ 湊齊 $\\triangle CET$ 兩角",
+          en: "Straight line $AEC$ gives $\\angle CET = 95^{\\circ}$, filling two angles of $\\triangle CET$ alongside $23^{\\circ}$",
         },
         segments: [
           { a: "A", b: "C", tone: "secondary" },
-          { a: "D", b: "T", tone: "secondary" },
+          { a: "E", b: "T", tone: "secondary" },
         ],
         angles: [
-          { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "85°" },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 24, label: "85°", labelOffset: [-8, -6] },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "target", radius: 26, label: "95°" },
           { vertex: "T", arm1: "C", arm2: "E", tone: "primary", radius: 46, label: "23°" },
         ],
       },
@@ -640,7 +674,7 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "D", b: "B", tone: "target" },
         ],
         angles: [
-          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE" },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "∠ADE", labelOffset: [20, -24] },
           { vertex: "C", arm1: "A", arm2: "B", tone: "primary", radius: 28, label: "∠ACB" },
         ],
       },
@@ -669,7 +703,7 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Alternate angles (Z-shape): $AB \\parallel TC$ cut by $AC \\implies \\angle BAC = \\angle TCE$",
         },
         segments: [
-          { a: "A", b: "B", tone: "primary", parallelCount: 1 },
+          { a: "B", b: "A", tone: "primary", parallelCount: 1 },
           { a: "A", b: "C", tone: "primary" },
           { a: "C", b: "T", tone: "primary", parallelCount: 1 },
         ],
@@ -709,7 +743,7 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "E", b: "T", tone: "primary" },
         ],
         angles: [
-          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 24, label: "85°" },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 24, label: "85°", labelOffset: [-8, -6] },
           { vertex: "E", arm1: "C", arm2: "T", tone: "target", radius: 26, label: "95°" },
         ],
       },
@@ -784,16 +818,16 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         kindLabel: { "zh-HK": "平行與底邊比", en: "Parallel & ratio" },
         stemFact: { "zh-HK": "$AB \\parallel DC$ 且 $AB:CD = 3:5$", en: "$AB \\parallel DC$ and $AB:CD = 3:5$" },
         markNote: {
-          "zh-HK": "在 $AB, DC$ 標單箭號（//），並分別標上比例 $3$ 與 $5$",
-          en: "Mark parallel arrows (//) on $AB, DC$ and label ratio $3 : 5$",
+          "zh-HK": "在 $AB, DC$ 標藍色單箭號（//），並分別標上比例 $3$ 與 $5$",
+          en: "Mark blue parallel arrows (//) on $AB, DC$ and label ratio $3 : 5$",
         },
-        highlightId: "h-trapezium-ratio",
-        markOps: [
-          { op: "addParallelMark", a: "A", b: "B", count: 1, pos: 0.4, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "D", b: "C", count: 1, pos: 0.45, role: "solution", solutionStep: 1 },
-          { op: "addText", x: 335, y: 88, text: "3", role: "solution", solutionStep: 1 },
-          { op: "addText", x: 335, y: 348, text: "5", role: "solution", solutionStep: 1 },
-        ],
+        highlightId: "h-given-trap",
+        persistentOverlay: {
+          segments: [
+            { a: "A", b: "B", tone: "primary", parallelCount: 1, strokeHidden: true, label: "3", labelOffset: [0, -18] },
+            { a: "D", b: "C", tone: "primary", parallelCount: 1, strokeHidden: true, label: "5", labelOffset: [0, 18] },
+          ],
+        },
       },
       {
         id: "dm-q18-bd",
@@ -805,10 +839,12 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Label $2$ and $3$ along segments $BE$ and $ED$",
         },
         highlightId: "h-bd-ratio",
-        markOps: [
-          { op: "addText", x: 335, y: 131, text: "2", role: "solution", solutionStep: 1 },
-          { op: "addText", x: 200, y: 244, text: "3", role: "solution", solutionStep: 1 },
-        ],
+        persistentOverlay: {
+          segments: [
+            { a: "B", b: "E", tone: "secondary", strokeHidden: true, label: "2", labelOffset: [-16, -12] },
+            { a: "E", b: "D", tone: "primary", strokeHidden: true, label: "3", labelOffset: [-16, -12] },
+          ],
+        },
       },
       {
         id: "dm-q18-parallels",
@@ -819,12 +855,14 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "在 $EF$ 標單箭號（與 $AB$ 同組），在 $AD, BF$ 標雙箭號（// //）",
           en: "Mark single arrow on $EF$ and double arrows on $AD, BF$",
         },
-        highlightId: "h-two-parallels",
-        markOps: [
-          { op: "addParallelMark", a: "E", b: "F", count: 1, pos: 0.5, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "A", b: "D", count: 2, pos: 0.45, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "B", b: "F", count: 2, pos: 0.45, role: "solution", solutionStep: 1 },
-        ],
+        highlightId: "h-given-parallels",
+        persistentOverlay: {
+          segments: [
+            { a: "E", b: "F", tone: "primary", parallelCount: 1, strokeHidden: true },
+            { a: "A", b: "D", tone: "secondary", parallelCount: 2, strokeHidden: true },
+            { a: "B", b: "F", tone: "secondary", parallelCount: 2, strokeHidden: true },
+          ],
+        },
       },
       {
         id: "dm-q18-area",
@@ -835,13 +873,15 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "$\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
         },
         markNote: {
-          "zh-HK": "在 $\\triangle ABD$ 區域中央標上數值 $225$",
-          en: "Label $225$ inside $\\triangle ABD$",
+          "zh-HK": "在 $\\triangle ABD$ 區域中央標上數值 $225\\text{ cm}^2$",
+          en: "Label $225\\text{ cm}^2$ inside $\\triangle ABD$",
         },
         highlightId: "h-area-abd",
-        markOps: [
-          { op: "addText", x: 250, y: 175, text: "225", role: "solution", solutionStep: 1 },
-        ],
+        persistentOverlay: {
+          polygons: [
+            { points: ["A", "B", "D"], tone: "primary", strokeHidden: true, fillHidden: true, label: "225 cm²" },
+          ],
+        },
       },
     ],
     translations: [
@@ -1244,6 +1284,17 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { points: ["C", "D", "E", "F"], tone: "target", label: "CDEF = ?" },
         ],
       },
+      "h-given-trap": {
+        id: "h-given-trap",
+        caption: {
+          "zh-HK": "題幹直接資料：$AB \\parallel DC$ 且 $AB:CD = 3:5$",
+          en: "Direct stem data: $AB \\parallel DC$ and $AB:CD = 3:5$",
+        },
+        segments: [
+          { a: "A", b: "B", tone: "primary", parallelCount: 1, label: "3", labelOffset: [0, -18] },
+          { a: "D", b: "C", tone: "primary", parallelCount: 1, label: "5", labelOffset: [0, 18] },
+        ],
+      },
       "h-trapezium-ratio": {
         id: "h-trapezium-ratio",
         caption: {
@@ -1255,8 +1306,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { points: ["B", "C", "D"], tone: "primary", label: "5 份" },
         ],
         segments: [
-          { a: "A", b: "B", tone: "secondary", parallelCount: 1, label: "3" },
-          { a: "D", b: "C", tone: "primary", parallelCount: 1, label: "5" },
+          { a: "A", b: "B", tone: "secondary", parallelCount: 1, label: "3", labelOffset: [0, -18] },
+          { a: "D", b: "C", tone: "primary", parallelCount: 1, label: "5", labelOffset: [0, 18] },
         ],
       },
       "h-bd-ratio": {
@@ -1273,17 +1324,37 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { id: "E", tone: "target" },
         ],
       },
-      "h-two-parallels": {
-        id: "h-two-parallels",
+      "h-given-parallels": {
+        id: "h-given-parallels",
         caption: {
-          "zh-HK": "兩組平行線：$AB \\parallel EF$（單箭號）與 $AD \\parallel BF$（雙箭號）",
-          en: "Two parallel pairs: $AB \\parallel EF$ (single) and $AD \\parallel BF$ (double)",
+          "zh-HK": "題幹直接資料：平行線 $AB \\parallel EF$（單箭號）與 $AD \\parallel BF$（雙箭號）",
+          en: "Direct stem data: parallel pairs $AB \\parallel EF$ and $AD \\parallel BF$",
         },
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
           { a: "E", b: "F", tone: "primary", parallelCount: 1 },
           { a: "A", b: "D", tone: "secondary", parallelCount: 2 },
           { a: "B", b: "F", tone: "secondary", parallelCount: 2 },
+        ],
+      },
+      "h-two-parallels": {
+        id: "h-two-parallels",
+        caption: {
+          "zh-HK": "兩組平行線：$AB \\parallel EF$（單箭號）與 $AD \\parallel BF$（雙箭號），沿截線 $BD$ 出兩對相等內錯角",
+          en: "Two parallel pairs $AB \\parallel EF$ and $AD \\parallel BF$ along transversal $BD$ yield two pairs of equal alternate angles",
+        },
+        segments: [
+          { a: "A", b: "B", tone: "primary", parallelCount: 1 },
+          { a: "E", b: "F", tone: "primary", parallelCount: 1 },
+          { a: "A", b: "D", tone: "secondary", parallelCount: 2 },
+          { a: "B", b: "F", tone: "secondary", parallelCount: 2 },
+          { a: "B", b: "D", tone: "auxiliary", dashed: true },
+        ],
+        angles: [
+          { vertex: "E", arm1: "B", arm2: "F", tone: "primary", radius: 18 },
+          { vertex: "B", arm1: "D", arm2: "A", tone: "primary", radius: 22 },
+          { vertex: "B", arm1: "E", arm2: "F", tone: "secondary", radius: 24, doubleArc: true },
+          { vertex: "D", arm1: "B", arm2: "A", tone: "secondary", radius: 24, doubleArc: true },
         ],
       },
       "h-area-abd": {
@@ -1380,7 +1451,7 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
       "h-corr-sides": {
         id: "h-corr-sides",
         caption: {
-          "zh-HK": "對應邊比例：$\u25b3 EBF \\sim \\triangle BDA \\implies \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$",
+          "zh-HK": "對應邊比例：$\\triangle EBF \\sim \\triangle BDA \\implies \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$",
           en: "Corresponding sides: $\\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$",
         },
         polygons: [

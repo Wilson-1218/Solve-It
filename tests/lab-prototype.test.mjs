@@ -34,6 +34,61 @@ test("both /lab prototypes map to real 2026 P2 MC questions with 4 choices and f
   }
 });
 
+function assertOverlaySpecValid(protoId, label, spec, pts) {
+  for (const poly of spec.polygons || []) {
+    assert.ok(poly.points.length >= 3, `${protoId} ${label}: polygon needs >=3 pts`);
+    const resolved = poly.points.map((id) => {
+      assert.ok(pts[id], `${protoId} ${label}: unknown polygon vertex ${id}`);
+      return pts[id];
+    });
+    const c = polygonCentroid(resolved);
+    assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y));
+  }
+
+  for (const seg of spec.segments || []) {
+    assert.ok(pts[seg.a], `${protoId} ${label}: unknown segment vertex ${seg.a}`);
+    assert.ok(pts[seg.b], `${protoId} ${label}: unknown segment vertex ${seg.b}`);
+    const mid = segmentMidpoint(pts[seg.a], pts[seg.b], seg.labelOffset);
+    assert.ok(Number.isFinite(mid.x) && Number.isFinite(mid.y));
+    if (seg.parallelCount) {
+      const chevrons = parallelChevronPaths(pts[seg.a], pts[seg.b], seg.parallelCount);
+      assert.equal(chevrons.length, seg.parallelCount);
+      for (const d of chevrons) assert.ok(!/NaN|Infinity/.test(d));
+    }
+  }
+
+  for (const ang of spec.angles || []) {
+    assert.ok(pts[ang.vertex], `${protoId} ${label}: unknown angle vertex ${ang.vertex}`);
+    assert.ok(pts[ang.arm1], `${protoId} ${label}: unknown angle arm1 ${ang.arm1}`);
+    assert.ok(pts[ang.arm2], `${protoId} ${label}: unknown angle arm2 ${ang.arm2}`);
+    const geom = angleWedgeGeometry(
+      pts[ang.vertex],
+      pts[ang.arm1],
+      pts[ang.arm2],
+      ang.radius ?? 28,
+      20,
+      Boolean(ang.reflex),
+    );
+    assert.ok(!/NaN|Infinity/.test(geom.wedgePath), `${protoId} ${label}: invalid wedgePath`);
+    assert.ok(!/NaN|Infinity/.test(geom.arcPath), `${protoId} ${label}: invalid arcPath`);
+    assert.ok(!/NaN|Infinity/.test(geom.doubleArcPath), `${protoId} ${label}: invalid doubleArcPath`);
+    assert.ok(Number.isFinite(geom.labelX) && Number.isFinite(geom.labelY));
+  }
+
+  for (const arc of spec.circleArcs || []) {
+    assert.ok(pts[arc.centerId], `${protoId} ${label}: unknown arc center ${arc.centerId}`);
+    assert.ok(pts[arc.from], `${protoId} ${label}: unknown arc from ${arc.from}`);
+    assert.ok(pts[arc.to], `${protoId} ${label}: unknown arc to ${arc.to}`);
+    const geom = circleArcPath(pts[arc.centerId], pts[arc.from], pts[arc.to], Boolean(arc.major));
+    assert.ok(!/NaN|Infinity/.test(geom.path), `${protoId} ${label}: invalid circle arc path`);
+    assert.ok(Number.isFinite(geom.midX) && Number.isFinite(geom.midY));
+  }
+
+  for (const pt of spec.points || []) {
+    assert.ok(pts[pt.id], `${protoId} ${label}: unknown point ${pt.id}`);
+  }
+}
+
 test("every direct mark, highlight reference, and vertex id in /lab prototypes is valid", () => {
   for (const proto of LAB_PROTOTYPES) {
     const q = bank.find((item) => item.id === proto.questionId);
@@ -41,17 +96,24 @@ test("every direct mark, highlight reference, and vertex id in /lab prototypes i
 
     for (const dm of proto.directMarks) {
       assert.ok(proto.highlights[dm.highlightId], `${proto.id} ${dm.id}: missing highlight`);
-      assert.ok(Array.isArray(dm.markOps) && dm.markOps.length > 0, `${proto.id} ${dm.id}: needs markOps`);
-      for (const op of dm.markOps) {
-        assert.equal(op.role, "solution", `${proto.id} ${dm.id}: op missing role solution`);
-        assert.equal(op.solutionStep, 1, `${proto.id} ${dm.id}: direct mark op should be solutionStep 1`);
+      const ov = dm.persistentOverlay;
+      assert.ok(ov && typeof ov === "object", `${proto.id} ${dm.id}: needs persistentOverlay`);
+      const primitiveCount =
+        (ov.angles?.length ?? 0) +
+        (ov.segments?.length ?? 0) +
+        (ov.polygons?.length ?? 0) +
+        (ov.circleArcs?.length ?? 0) +
+        (ov.points?.length ?? 0);
+      assert.ok(primitiveCount > 0, `${proto.id} ${dm.id}: persistentOverlay must contain primitives`);
+      for (const seg of ov.segments || []) {
+        assert.equal(seg.strokeHidden, true, `${proto.id} ${dm.id}: persistent segment ${seg.a}-${seg.b} must hide edge stroke`);
+      }
+      for (const poly of ov.polygons || []) {
+        assert.equal(poly.strokeHidden, true, `${proto.id} ${dm.id}: persistent polygon must hide edge stroke`);
       }
     }
 
-    const allMarks = proto.directMarks.flatMap((dm) => dm.markOps);
     const allAux = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
-    const allOps = [...allMarks, ...allAux];
-
     assert.ok(proto.highlights[proto.targetHighlightId], `${proto.id}: missing targetHighlightId`);
 
     for (const t of proto.translations) {
@@ -84,92 +146,77 @@ test("every direct mark, highlight reference, and vertex id in /lab prototypes i
       }
     }
 
-    const crop = computeLabCrop(q.figure.ops, allOps);
-    const model = buildLabFigureModel(q.figure.ops, allOps, crop);
+    const crop = computeLabCrop(q.figure.ops, allAux);
+    const model = buildLabFigureModel(q.figure.ops, allAux, crop);
     const pts = model.pointsById;
 
+    for (const dm of proto.directMarks) {
+      assertOverlaySpecValid(proto.id, dm.id, dm.persistentOverlay, pts);
+    }
+
     for (const [hlId, spec] of Object.entries(proto.highlights)) {
-      for (const poly of spec.polygons || []) {
-        assert.ok(poly.points.length >= 3, `${proto.id} ${hlId}: polygon needs >=3 pts`);
-        const resolved = poly.points.map((id) => {
-          assert.ok(pts[id], `${proto.id} ${hlId}: unknown polygon vertex ${id}`);
-          return pts[id];
-        });
-        const c = polygonCentroid(resolved);
-        assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y));
-      }
-
-      for (const seg of spec.segments || []) {
-        assert.ok(pts[seg.a], `${proto.id} ${hlId}: unknown segment vertex ${seg.a}`);
-        assert.ok(pts[seg.b], `${proto.id} ${hlId}: unknown segment vertex ${seg.b}`);
-        const mid = segmentMidpoint(pts[seg.a], pts[seg.b], seg.labelOffset);
-        assert.ok(Number.isFinite(mid.x) && Number.isFinite(mid.y));
-        if (seg.parallelCount) {
-          const chevrons = parallelChevronPaths(pts[seg.a], pts[seg.b], seg.parallelCount);
-          assert.equal(chevrons.length, seg.parallelCount);
-          for (const d of chevrons) assert.ok(!/NaN|Infinity/.test(d));
-        }
-      }
-
-      for (const ang of spec.angles || []) {
-        assert.ok(pts[ang.vertex], `${proto.id} ${hlId}: unknown angle vertex ${ang.vertex}`);
-        assert.ok(pts[ang.arm1], `${proto.id} ${hlId}: unknown angle arm1 ${ang.arm1}`);
-        assert.ok(pts[ang.arm2], `${proto.id} ${hlId}: unknown angle arm2 ${ang.arm2}`);
-        const geom = angleWedgeGeometry(
-          pts[ang.vertex],
-          pts[ang.arm1],
-          pts[ang.arm2],
-          ang.radius ?? 28,
-          20,
-          Boolean(ang.reflex),
-        );
-        assert.ok(!/NaN|Infinity/.test(geom.wedgePath), `${proto.id} ${hlId}: invalid wedgePath`);
-        assert.ok(!/NaN|Infinity/.test(geom.arcPath), `${proto.id} ${hlId}: invalid arcPath`);
-        assert.ok(!/NaN|Infinity/.test(geom.doubleArcPath), `${proto.id} ${hlId}: invalid doubleArcPath`);
-        assert.ok(Number.isFinite(geom.labelX) && Number.isFinite(geom.labelY));
-      }
-
-      for (const arc of spec.circleArcs || []) {
-        assert.ok(pts[arc.centerId], `${proto.id} ${hlId}: unknown arc center ${arc.centerId}`);
-        assert.ok(pts[arc.from], `${proto.id} ${hlId}: unknown arc from ${arc.from}`);
-        assert.ok(pts[arc.to], `${proto.id} ${hlId}: unknown arc to ${arc.to}`);
-        const geom = circleArcPath(pts[arc.centerId], pts[arc.from], pts[arc.to], Boolean(arc.major));
-        assert.ok(!/NaN|Infinity/.test(geom.path), `${proto.id} ${hlId}: invalid circle arc path`);
-        assert.ok(Number.isFinite(geom.midX) && Number.isFinite(geom.midY));
-      }
-
-      for (const pt of spec.points || []) {
-        assert.ok(pts[pt.id], `${proto.id} ${hlId}: unknown point ${pt.id}`);
-      }
+      assertOverlaySpecValid(proto.id, hlId, spec, pts);
     }
   }
 });
 
-test("computeLabCrop locks the exact same viewBox across clean, direct-marked, and auxiliary stages", () => {
+test("Q38 Stage 2 translation highlights directly visualize BC, angles ACB/ABC, both alternate angle pairs, and CET=95", () => {
+  const q38 = LAB_PROTOTYPES.find((p) => p.id === "dse-2026-p2-q38");
+  assert.ok(q38);
+
+  const hasSeg = (spec, x, y, dashed) =>
+    (spec.segments || []).some(
+      (s) =>
+        ((s.a === x && s.b === y) || (s.a === y && s.b === x)) &&
+        (dashed === undefined || Boolean(s.dashed) === dashed),
+    );
+  const hasAngle = (spec, v, a1, a2) =>
+    (spec.angles || []).some(
+      (a) =>
+        a.vertex === v &&
+        ((a.arm1 === a1 && a.arm2 === a2) || (a.arm1 === a2 && a.arm2 === a1)),
+    );
+
+  const hCircle = q38.highlights["h-circle"];
+  assert.ok(hasSeg(hCircle, "B", "C", true), "h-circle needs dashed BC");
+  assert.ok(hasAngle(hCircle, "C", "A", "B"), "h-circle needs ∠ACB");
+
+  const hTangent = q38.highlights["h-tangent"];
+  assert.ok(hasSeg(hTangent, "B", "C", true), "h-tangent needs dashed BC");
+  assert.ok(hasAngle(hTangent, "B", "A", "C"), "h-tangent needs ∠ABC");
+
+  const hParallel = q38.highlights["h-parallel"];
+  assert.ok(hasAngle(hParallel, "A", "B", "C"), "h-parallel needs ∠BAC");
+  assert.ok(hasAngle(hParallel, "C", "T", "E"), "h-parallel needs ∠TCE");
+  assert.ok(hasAngle(hParallel, "B", "A", "D"), "h-parallel needs ∠ABD");
+  assert.ok(hasAngle(hParallel, "T", "C", "E"), "h-parallel needs ∠CTE");
+
+  const hAngles = q38.highlights["h-given-angles"];
+  const cetAngle = (hAngles.angles || []).find(
+    (a) => a.vertex === "E" && ((a.arm1 === "C" && a.arm2 === "T") || (a.arm1 === "T" && a.arm2 === "C")),
+  );
+  assert.ok(cetAngle && cetAngle.label === "95°", "h-given-angles needs ∠CET = 95°");
+});
+
+test("computeLabCrop locks the exact same viewBox across clean and auxiliary-line stages", () => {
   for (const proto of LAB_PROTOTYPES) {
     const q = bank.find((item) => item.id === proto.questionId);
-    const stage1Marks = proto.directMarks.flatMap((dm) => dm.markOps);
     const stage3Aux = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
-    const allOps = [...stage1Marks, ...stage3Aux];
-    const fixedCrop = computeLabCrop(q.figure.ops, allOps);
+    assert.ok(stage3Aux.length > 0, `${proto.id}: expects auxiliary op`);
+    const fixedCrop = computeLabCrop(q.figure.ops, stage3Aux);
 
     const clean = buildLabFigureModel(q.figure.ops, [], fixedCrop);
-    const marked = buildLabFigureModel(q.figure.ops, stage1Marks, fixedCrop);
-    const withAux = buildLabFigureModel(q.figure.ops, allOps, fixedCrop);
+    const withAux = buildLabFigureModel(q.figure.ops, stage3Aux, fixedCrop);
 
-    assert.equal(clean.viewBox, marked.viewBox);
-    assert.equal(marked.viewBox, withAux.viewBox);
+    assert.equal(clean.viewBox, withAux.viewBox);
 
-    for (const model of [clean, marked, withAux]) {
+    for (const model of [clean, withAux]) {
       assert.match(model.svg, /^<svg\b/);
       const attr = model.svg.match(/viewBox="([^"]+)"/)?.[1];
       assert.equal(attr, model.viewBox);
     }
 
-    // Stage 1 alone renders crimson (#dc2626); adding step-2 aux turns step-1 blue (#2563eb) and step-2 crimson (#dc2626).
-    assert.match(marked.svg, /#dc2626/);
     assert.match(withAux.svg, /#dc2626/);
-    assert.match(withAux.svg, /#2563eb/);
   }
 });
 

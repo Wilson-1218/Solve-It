@@ -9,6 +9,8 @@ export type HighlightPolygon = {
   points: string[];
   tone: HighlightTone;
   dashed?: boolean;
+  strokeHidden?: boolean;
+  fillHidden?: boolean;
   label?: string;
 };
 
@@ -17,6 +19,7 @@ export type HighlightSegment = {
   b: string;
   tone: HighlightTone;
   dashed?: boolean;
+  strokeHidden?: boolean;
   parallelCount?: 1 | 2;
   label?: string;
   labelOffset?: [number, number];
@@ -60,6 +63,8 @@ export type HighlightSpec = {
   points?: HighlightPoint[];
 };
 
+export type LabOverlaySpec = Omit<HighlightSpec, "id" | "caption">;
+
 export type LabReasonChip = {
   id: string;
   label: LabLocaleText;
@@ -89,7 +94,7 @@ export type LabDirectMark = {
   stemFact: LabLocaleText;
   markNote: LabLocaleText;
   highlightId: string;
-  markOps: Array<Record<string, unknown>>;
+  persistentOverlay: LabOverlaySpec;
 };
 
 export type LabTranslationItem = {

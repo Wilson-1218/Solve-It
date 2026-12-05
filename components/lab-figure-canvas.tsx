@@ -8,12 +8,19 @@ import {
   buildLabFigureModel,
   circleArcPath,
   computeLabCrop,
+  type LabPoint2D,
   parallelChevronPaths,
   polygonCentroid,
   segmentMidpoint,
 } from "@/lib/lab/figure-render.mjs";
-import type { HighlightSpec, HighlightTone } from "@/lib/lab/types";
+import type { HighlightSpec, HighlightTone, LabOverlaySpec } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
+
+export type PersistentOverlayItem = {
+  id: string;
+  highlightId: string;
+  overlay: LabOverlaySpec;
+};
 
 const TONE_STYLE: Record<
   HighlightTone,
@@ -57,10 +64,329 @@ function estimatePillWidth(label: string) {
   return Math.max(30, units + 14);
 }
 
+function angleKey(vertex: string, arm1: string, arm2: string) {
+  return `${vertex}:${[arm1, arm2].sort().join("-")}`;
+}
+
+function segmentKey(a: string, b: string) {
+  return [a, b].sort().join("-");
+}
+
+function polygonKey(points: string[]) {
+  return [...points].sort().join("-");
+}
+
+function OverlayElements({
+  spec,
+  pts,
+  keyPrefix,
+}: {
+  spec: LabOverlaySpec;
+  pts: Record<string, LabPoint2D | undefined>;
+  keyPrefix: string;
+}) {
+  return (
+    <>
+      {(spec.polygons || []).map((poly, index) => {
+        const polyPts = poly.points
+          .map((id) => pts[id])
+          .filter((p): p is LabPoint2D => Boolean(p));
+        if (polyPts.length < 3) return null;
+        const style = TONE_STYLE[poly.tone];
+        const pointsAttr = polyPts
+          .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
+          .join(" ");
+        const center = polygonCentroid(polyPts);
+        const pillW = poly.label ? estimatePillWidth(poly.label) : 0;
+        const hideShape = Boolean(poly.strokeHidden && poly.fillHidden);
+        return (
+          <g key={`${keyPrefix}-poly-${index}`}>
+            {!hideShape ? (
+              <polygon
+                points={pointsAttr}
+                fill={poly.fillHidden ? "none" : style.fill}
+                stroke={poly.strokeHidden ? "none" : style.ink}
+                strokeWidth={poly.strokeHidden ? 0 : 2.8}
+                strokeLinejoin="round"
+                strokeDasharray={poly.dashed ? "7 5" : undefined}
+              />
+            ) : null}
+            {poly.label ? (
+              <g transform={`translate(${center.x.toFixed(2)}, ${center.y.toFixed(2)})`}>
+                <rect
+                  x={-pillW / 2}
+                  y={-11}
+                  width={pillW}
+                  height={22}
+                  rx={6}
+                  fill="#ffffff"
+                  fillOpacity={0.94}
+                  stroke={style.ink}
+                  strokeWidth={1.3}
+                />
+                <text
+                  x={0}
+                  y={1}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  fontSize={12.5}
+                  fontWeight={700}
+                >
+                  {poly.label}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+
+      {(spec.circleArcs || []).map((arc, index) => {
+        const center = pts[arc.centerId];
+        const from = pts[arc.from];
+        const to = pts[arc.to];
+        if (!center || !from || !to) return null;
+        const style = TONE_STYLE[arc.tone];
+        const geom = circleArcPath(center, from, to, Boolean(arc.major));
+        const dx = geom.midX - center.x;
+        const dy = geom.midY - center.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const lx = geom.midX + (dx / len) * 18 + (arc.labelOffset?.[0] || 0);
+        const ly = geom.midY + (dy / len) * 18 + (arc.labelOffset?.[1] || 0);
+        const pillW = arc.label ? estimatePillWidth(arc.label) : 0;
+        return (
+          <g key={`${keyPrefix}-carc-${index}`}>
+            <path
+              d={geom.path}
+              fill="none"
+              stroke={style.glow}
+              strokeWidth={8}
+              strokeLinecap="round"
+            />
+            <path
+              d={geom.path}
+              fill="none"
+              stroke={style.ink}
+              strokeWidth={3.6}
+              strokeLinecap="round"
+            />
+            {arc.label ? (
+              <g transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}>
+                <rect
+                  x={-pillW / 2}
+                  y={-11}
+                  width={pillW}
+                  height={22}
+                  rx={6}
+                  fill="#ffffff"
+                  fillOpacity={0.95}
+                  stroke={style.ink}
+                  strokeWidth={1.3}
+                />
+                <text
+                  x={0}
+                  y={1}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  fontSize={12}
+                  fontWeight={700}
+                >
+                  {arc.label}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+
+      {(spec.segments || []).map((seg, index) => {
+        const a = pts[seg.a];
+        const b = pts[seg.b];
+        if (!a || !b) return null;
+        const style = TONE_STYLE[seg.tone];
+        const chevrons = seg.parallelCount
+          ? parallelChevronPaths(a, b, seg.parallelCount, 9)
+          : [];
+        const mid = segmentMidpoint(a, b, seg.labelOffset);
+        const pillW = seg.label ? estimatePillWidth(seg.label) : 0;
+        return (
+          <g key={`${keyPrefix}-seg-${index}`}>
+            {!seg.strokeHidden ? (
+              <>
+                <line
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={style.glow}
+                  strokeWidth={8}
+                  strokeLinecap="round"
+                />
+                <line
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={style.ink}
+                  strokeWidth={3.5}
+                  strokeLinecap="round"
+                  strokeDasharray={seg.dashed ? "8 5" : undefined}
+                  className={seg.dashed ? "lab-hl-dash" : undefined}
+                />
+              </>
+            ) : null}
+            {chevrons.map((d, ci) => (
+              <g key={ci}>
+                {seg.strokeHidden ? (
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth={5.2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                ) : null}
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={style.ink}
+                  strokeWidth={seg.strokeHidden ? 2.8 : 2.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
+            ))}
+            {seg.label ? (
+              <g transform={`translate(${mid.x.toFixed(2)}, ${mid.y.toFixed(2)})`}>
+                <rect
+                  x={-pillW / 2}
+                  y={-11}
+                  width={pillW}
+                  height={22}
+                  rx={6}
+                  fill="#ffffff"
+                  fillOpacity={0.95}
+                  stroke={style.ink}
+                  strokeWidth={1.3}
+                />
+                <text
+                  x={0}
+                  y={1}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  fontSize={12}
+                  fontWeight={700}
+                >
+                  {seg.label}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+
+      {(spec.angles || []).map((ang, index) => {
+        const v = pts[ang.vertex];
+        const a1 = pts[ang.arm1];
+        const a2 = pts[ang.arm2];
+        if (!v || !a1 || !a2) return null;
+        const style = TONE_STYLE[ang.tone];
+        const geom = angleWedgeGeometry(
+          v,
+          a1,
+          a2,
+          ang.radius ?? 28,
+          20,
+          Boolean(ang.reflex),
+        );
+        const lx = geom.labelX + (ang.labelOffset?.[0] || 0);
+        const ly = geom.labelY + (ang.labelOffset?.[1] || 0);
+        return (
+          <g key={`${keyPrefix}-ang-${index}`}>
+            <path d={geom.wedgePath} fill={style.fill} stroke="none" />
+            <path
+              d={geom.arcPath}
+              fill="none"
+              stroke={style.ink}
+              strokeWidth={2.8}
+              strokeLinecap="round"
+            />
+            {ang.doubleArc ? (
+              <path
+                d={geom.doubleArcPath}
+                fill="none"
+                stroke={style.ink}
+                strokeWidth={2.2}
+                strokeLinecap="round"
+              />
+            ) : null}
+            {ang.label ? (
+              <text
+                x={lx}
+                y={ly}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill={style.badgeText}
+                stroke="#ffffff"
+                strokeWidth={4.8}
+                strokeLinejoin="round"
+                paintOrder="stroke fill"
+                fontSize={13.5}
+                fontWeight={700}
+              >
+                {ang.label}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+
+      {(spec.points || []).map((pt, index) => {
+        const coord = pts[pt.id];
+        if (!coord) return null;
+        const style = TONE_STYLE[pt.tone];
+        return (
+          <g key={`${keyPrefix}-pt-${index}`}>
+            <circle
+              cx={coord.x}
+              cy={coord.y}
+              r={11}
+              fill={style.fill}
+              stroke={style.ink}
+              strokeWidth={2}
+              className="lab-hl-ring"
+            />
+            <circle cx={coord.x} cy={coord.y} r={4.2} fill={style.ink} />
+            {pt.label ? (
+              <text
+                x={coord.x}
+                y={coord.y - 16}
+                textAnchor="middle"
+                fill={style.badgeText}
+                stroke="#ffffff"
+                strokeWidth={4}
+                paintOrder="stroke fill"
+                fontSize={12.5}
+                fontWeight={700}
+              >
+                {pt.label}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 export function LabFigureCanvas({
   templateOps,
   allPossibleMarkOps,
   activeMarkOps,
+  persistentItems = [],
   directMarkCount = 0,
   auxLineCount = 0,
   activeHighlight,
@@ -71,6 +397,7 @@ export function LabFigureCanvas({
   templateOps: unknown[];
   allPossibleMarkOps: Array<Record<string, unknown>>;
   activeMarkOps: Array<Record<string, unknown>>;
+  persistentItems?: PersistentOverlayItem[];
   directMarkCount?: number;
   auxLineCount?: number;
   activeHighlight: HighlightSpec | null;
@@ -80,7 +407,8 @@ export function LabFigureCanvas({
 }) {
   const zh = locale === "zh-HK";
   const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(null);
-  const showMarks = activeMarkOps.length > 0 && hiddenAtCount !== activeMarkOps.length;
+  const totalMarkCount = persistentItems.length + activeMarkOps.length;
+  const showMarks = totalMarkCount > 0 && hiddenAtCount !== totalMarkCount;
 
   const fixedCrop = useMemo(
     () => computeLabCrop(templateOps, allPossibleMarkOps),
@@ -91,6 +419,75 @@ export function LabFigureCanvas({
     () => buildLabFigureModel(templateOps, showMarks ? activeMarkOps : [], fixedCrop),
     [templateOps, activeMarkOps, showMarks, fixedCrop],
   );
+
+  const filteredPersistent = useMemo(() => {
+    if (!activeHighlight) return persistentItems;
+    const activeAngleKeys = new Set(
+      (activeHighlight.angles || []).map((a) => angleKey(a.vertex, a.arm1, a.arm2)),
+    );
+    const activeSegChevronKeys = new Set(
+      (activeHighlight.segments || [])
+        .filter((s) => Boolean(s.parallelCount))
+        .map((s) => segmentKey(s.a, s.b)),
+    );
+    const activeSegLabelKeys = new Set(
+      (activeHighlight.segments || [])
+        .filter((s) => Boolean(s.label))
+        .map((s) => segmentKey(s.a, s.b)),
+    );
+    const activePolyLabelKeys = new Set(
+      (activeHighlight.polygons || [])
+        .filter((p) => Boolean(p.label))
+        .map((p) => polygonKey(p.points)),
+    );
+
+    const out: PersistentOverlayItem[] = [];
+    for (const item of persistentItems) {
+      if (item.highlightId === activeHighlight.id) continue;
+
+      const angles = (item.overlay.angles || []).filter(
+        (a) => !activeAngleKeys.has(angleKey(a.vertex, a.arm1, a.arm2)),
+      );
+      const segments = (item.overlay.segments || [])
+        .map((s) => {
+          const sk = segmentKey(s.a, s.b);
+          return {
+            ...s,
+            parallelCount: activeSegChevronKeys.has(sk) ? undefined : s.parallelCount,
+            label: activeSegLabelKeys.has(sk) ? undefined : s.label,
+          };
+        })
+        .filter((s) => !(s.strokeHidden && !s.parallelCount && !s.label));
+      const polygons = (item.overlay.polygons || [])
+        .map((p) => {
+          const pk = polygonKey(p.points);
+          return {
+            ...p,
+            label: activePolyLabelKeys.has(pk) ? undefined : p.label,
+          };
+        })
+        .filter((p) => !(p.strokeHidden && p.fillHidden && !p.label));
+
+      const hasAny =
+        angles.length > 0 ||
+        segments.length > 0 ||
+        polygons.length > 0 ||
+        (item.overlay.circleArcs?.length ?? 0) > 0 ||
+        (item.overlay.points?.length ?? 0) > 0;
+      if (!hasAny) continue;
+
+      out.push({
+        ...item,
+        overlay: {
+          ...item.overlay,
+          angles,
+          segments,
+          polygons,
+        },
+      });
+    }
+    return out;
+  }, [persistentItems, activeHighlight]);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
@@ -201,8 +598,8 @@ export function LabFigureCanvas({
         ? `已標資料 ＋ 輔助線 (${auxLineCount})`
         : `Marked + Aux (${auxLineCount})`
       : zh
-        ? `已標直接資料 (${directMarkCount || activeMarkOps.length})`
-        : `Marked Givens (${directMarkCount || activeMarkOps.length})`;
+        ? `已標直接資料 (${directMarkCount || persistentItems.length})`
+        : `Marked Givens (${directMarkCount || persistentItems.length})`;
 
   return (
     <div className="lab-figure-stage sketch flex flex-col gap-3 p-3 sm:p-4">
@@ -216,14 +613,14 @@ export function LabFigureCanvas({
                 ? "border-[#111827] bg-[#111827] text-white"
                 : "border-border bg-white text-foreground hover:bg-muted",
             )}
-            onClick={() => setHiddenAtCount(activeMarkOps.length)}
+            onClick={() => setHiddenAtCount(totalMarkCount)}
           >
             <Eye className="size-3.5" aria-hidden="true" />
             {zh ? "原題圖" : "Original"}
           </button>
           <button
             type="button"
-            disabled={activeMarkOps.length === 0}
+            disabled={totalMarkCount === 0}
             className={cn(
               "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
               showMarks
@@ -296,279 +693,22 @@ export function LabFigureCanvas({
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               aria-hidden="true"
             >
+              {showMarks && filteredPersistent.length > 0 ? (
+                <g
+                  className="lab-persistent-layer transition-opacity duration-150"
+                  style={activeHighlight ? { opacity: 0.85 } : undefined}
+                >
+                  {filteredPersistent.map((item) => (
+                    <g key={item.id}>
+                      <OverlayElements spec={item.overlay} pts={pts} keyPrefix={item.id} />
+                    </g>
+                  ))}
+                </g>
+              ) : null}
+
               {activeHighlight ? (
                 <g key={activeHighlight.id} className="lab-hl-layer">
-                  {(activeHighlight.polygons || []).map((poly, index) => {
-                    const polyPts = poly.points.map((id) => pts[id]).filter(Boolean);
-                    if (polyPts.length < 3) return null;
-                    const style = TONE_STYLE[poly.tone];
-                    const pointsAttr = polyPts
-                      .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
-                      .join(" ");
-                    const center = polygonCentroid(polyPts);
-                    const pillW = poly.label ? estimatePillWidth(poly.label) : 0;
-                    return (
-                      <g key={`poly-${index}`}>
-                        <polygon
-                          points={pointsAttr}
-                          fill={style.fill}
-                          stroke={style.ink}
-                          strokeWidth={2.8}
-                          strokeLinejoin="round"
-                          strokeDasharray={poly.dashed ? "7 5" : undefined}
-                        />
-                        {poly.label ? (
-                          <g transform={`translate(${center.x.toFixed(2)}, ${center.y.toFixed(2)})`}>
-                            <rect
-                              x={-pillW / 2}
-                              y={-11}
-                              width={pillW}
-                              height={22}
-                              rx={6}
-                              fill="#ffffff"
-                              fillOpacity={0.94}
-                              stroke={style.ink}
-                              strokeWidth={1.3}
-                            />
-                            <text
-                              x={0}
-                              y={1}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                              fill={style.badgeText}
-                              fontSize={12.5}
-                              fontWeight={700}
-                            >
-                              {poly.label}
-                            </text>
-                          </g>
-                        ) : null}
-                      </g>
-                    );
-                  })}
-
-                  {(activeHighlight.circleArcs || []).map((arc, index) => {
-                    const center = pts[arc.centerId];
-                    const from = pts[arc.from];
-                    const to = pts[arc.to];
-                    if (!center || !from || !to) return null;
-                    const style = TONE_STYLE[arc.tone];
-                    const geom = circleArcPath(center, from, to, Boolean(arc.major));
-                    const dx = geom.midX - center.x;
-                    const dy = geom.midY - center.y;
-                    const len = Math.hypot(dx, dy) || 1;
-                    const lx = geom.midX + (dx / len) * 18 + (arc.labelOffset?.[0] || 0);
-                    const ly = geom.midY + (dy / len) * 18 + (arc.labelOffset?.[1] || 0);
-                    const pillW = arc.label ? estimatePillWidth(arc.label) : 0;
-                    return (
-                      <g key={`carc-${index}`}>
-                        <path
-                          d={geom.path}
-                          fill="none"
-                          stroke={style.glow}
-                          strokeWidth={8}
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d={geom.path}
-                          fill="none"
-                          stroke={style.ink}
-                          strokeWidth={3.6}
-                          strokeLinecap="round"
-                        />
-                        {arc.label ? (
-                          <g transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}>
-                            <rect
-                              x={-pillW / 2}
-                              y={-11}
-                              width={pillW}
-                              height={22}
-                              rx={6}
-                              fill="#ffffff"
-                              fillOpacity={0.95}
-                              stroke={style.ink}
-                              strokeWidth={1.3}
-                            />
-                            <text
-                              x={0}
-                              y={1}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                              fill={style.badgeText}
-                              fontSize={12}
-                              fontWeight={700}
-                            >
-                              {arc.label}
-                            </text>
-                          </g>
-                        ) : null}
-                      </g>
-                    );
-                  })}
-
-                  {(activeHighlight.segments || []).map((seg, index) => {
-                    const a = pts[seg.a];
-                    const b = pts[seg.b];
-                    if (!a || !b) return null;
-                    const style = TONE_STYLE[seg.tone];
-                    const chevrons = seg.parallelCount
-                      ? parallelChevronPaths(a, b, seg.parallelCount, 9)
-                      : [];
-                    const mid = segmentMidpoint(a, b, seg.labelOffset);
-                    const pillW = seg.label ? estimatePillWidth(seg.label) : 0;
-                    return (
-                      <g key={`seg-${index}`}>
-                        <line
-                          x1={a.x}
-                          y1={a.y}
-                          x2={b.x}
-                          y2={b.y}
-                          stroke={style.glow}
-                          strokeWidth={8}
-                          strokeLinecap="round"
-                        />
-                        <line
-                          x1={a.x}
-                          y1={a.y}
-                          x2={b.x}
-                          y2={b.y}
-                          stroke={style.ink}
-                          strokeWidth={3.5}
-                          strokeLinecap="round"
-                          strokeDasharray={seg.dashed ? "8 5" : undefined}
-                          className={seg.dashed ? "lab-hl-dash" : undefined}
-                        />
-                        {chevrons.map((d, ci) => (
-                          <path
-                            key={ci}
-                            d={d}
-                            fill="none"
-                            stroke={style.ink}
-                            strokeWidth={2.6}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        ))}
-                        {seg.label ? (
-                          <g transform={`translate(${mid.x.toFixed(2)}, ${mid.y.toFixed(2)})`}>
-                            <rect
-                              x={-pillW / 2}
-                              y={-11}
-                              width={pillW}
-                              height={22}
-                              rx={6}
-                              fill="#ffffff"
-                              fillOpacity={0.95}
-                              stroke={style.ink}
-                              strokeWidth={1.3}
-                            />
-                            <text
-                              x={0}
-                              y={1}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                              fill={style.badgeText}
-                              fontSize={12}
-                              fontWeight={700}
-                            >
-                              {seg.label}
-                            </text>
-                          </g>
-                        ) : null}
-                      </g>
-                    );
-                  })}
-
-                  {(activeHighlight.angles || []).map((ang, index) => {
-                    const v = pts[ang.vertex];
-                    const a1 = pts[ang.arm1];
-                    const a2 = pts[ang.arm2];
-                    if (!v || !a1 || !a2) return null;
-                    const style = TONE_STYLE[ang.tone];
-                    const geom = angleWedgeGeometry(
-                      v,
-                      a1,
-                      a2,
-                      ang.radius ?? 28,
-                      20,
-                      Boolean(ang.reflex),
-                    );
-                    const lx = geom.labelX + (ang.labelOffset?.[0] || 0);
-                    const ly = geom.labelY + (ang.labelOffset?.[1] || 0);
-                    return (
-                      <g key={`ang-${index}`}>
-                        <path d={geom.wedgePath} fill={style.fill} stroke="none" />
-                        <path
-                          d={geom.arcPath}
-                          fill="none"
-                          stroke={style.ink}
-                          strokeWidth={2.8}
-                          strokeLinecap="round"
-                        />
-                        {ang.doubleArc ? (
-                          <path
-                            d={geom.doubleArcPath}
-                            fill="none"
-                            stroke={style.ink}
-                            strokeWidth={2.2}
-                            strokeLinecap="round"
-                          />
-                        ) : null}
-                        {ang.label ? (
-                          <text
-                            x={lx}
-                            y={ly}
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            fill={style.badgeText}
-                            stroke="#ffffff"
-                            strokeWidth={4.8}
-                            strokeLinejoin="round"
-                            paintOrder="stroke fill"
-                            fontSize={13.5}
-                            fontWeight={700}
-                          >
-                            {ang.label}
-                          </text>
-                        ) : null}
-                      </g>
-                    );
-                  })}
-
-                  {(activeHighlight.points || []).map((pt, index) => {
-                    const coord = pts[pt.id];
-                    if (!coord) return null;
-                    const style = TONE_STYLE[pt.tone];
-                    return (
-                      <g key={`pt-${index}`}>
-                        <circle
-                          cx={coord.x}
-                          cy={coord.y}
-                          r={11}
-                          fill={style.fill}
-                          stroke={style.ink}
-                          strokeWidth={2}
-                          className="lab-hl-ring"
-                        />
-                        <circle cx={coord.x} cy={coord.y} r={4.2} fill={style.ink} />
-                        {pt.label ? (
-                          <text
-                            x={coord.x}
-                            y={coord.y - 16}
-                            textAnchor="middle"
-                            fill={style.badgeText}
-                            stroke="#ffffff"
-                            strokeWidth={4}
-                            paintOrder="stroke fill"
-                            fontSize={12.5}
-                            fontWeight={700}
-                          >
-                            {pt.label}
-                          </text>
-                        ) : null}
-                      </g>
-                    );
-                  })}
+                  <OverlayElements spec={activeHighlight} pts={pts} keyPrefix="hl" />
                 </g>
               ) : null}
             </svg>

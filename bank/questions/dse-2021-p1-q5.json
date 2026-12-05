@@ -25,10 +25,10 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{Let }x\\text{ be the number of stickers owned by the girl.}"
+        "latex": "Let $x$ be the number of stickers owned by the girl."
       },
       {
-        "latex": "\\text{Then, the number of stickers owned by the boy is }3x.",
+        "latex": "Then, the number of stickers owned by the boy is $3x$.",
         "markCode": "1A"
       },
       {
@@ -42,7 +42,46 @@
         "latex": "x=12"
       },
       {
-        "latex": "\\text{Thus, the total number of stickers owned by the boy and the girl is }48.",
+        "latex": "Thus, the total number of stickers owned by the boy and the girl is $48$.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "stemZh": "某男孩擁有的貼紙數目是某女孩擁有的3倍。若該男孩把20張貼紙給該女孩，則該女孩擁有的貼紙數目是該男孩擁有的2倍。求該男孩與該女孩擁有的貼紙總數。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$48$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "設$x$為該女孩擁有的貼紙數目。",
+        "latex": "Let $x$ be the number of stickers owned by the girl.",
+        "markCode": ""
+      },
+      {
+        "textZh": "則該男孩擁有的貼紙數目為$3x$。",
+        "latex": "Then, the number of stickers owned by the boy is $3x$.",
+        "markCode": "1A"
+      },
+      {
+        "textZh": "$2(3x-20)=x+20$",
+        "latex": "2(3x-20)=x+20",
+        "markCode": "1M+1A"
+      },
+      {
+        "textZh": "$6x-40=x+20$",
+        "latex": "6x-40=x+20",
+        "markCode": ""
+      },
+      {
+        "textZh": "$x=12$",
+        "latex": "x=12",
+        "markCode": ""
+      },
+      {
+        "textZh": "因此，該男孩與該女孩擁有的貼紙總數為$48$。",
+        "latex": "Thus, the total number of stickers owned by the boy and the girl is $48$.",
         "markCode": "1A"
       }
     ]

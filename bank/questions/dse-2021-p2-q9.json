@@ -51,7 +51,54 @@
         "latex": "x=15"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "某校有$33\\%$的學生超重。已知該校$60\\%$的學生是女生，且$45\\%$的女生超重。若該校$x\\%$的男生超重，則$x=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$15$。"
+    },
+    {
+      "label": "B.",
+      "text": "$18$。"
+    },
+    {
+      "label": "C.",
+      "text": "$25$。"
+    },
+    {
+      "label": "D.",
+      "text": "$55$。"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "0.45(0.60)+(x/100)(0.40)=0.33",
+        "latex": "0.45(0.60)+(x/100)(0.40)=0.33",
+        "markCode": ""
+      },
+      {
+        "textZh": "0.27+0.004x=0.33",
+        "latex": "0.27+0.004x=0.33",
+        "markCode": ""
+      },
+      {
+        "textZh": "x=15",
+        "latex": "x=15",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

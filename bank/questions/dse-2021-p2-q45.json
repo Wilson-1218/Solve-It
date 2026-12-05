@@ -43,16 +43,63 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{The medians are }T(25)\\text{ and }T(75),\\text{ so I need not hold.}"
+        "latex": "The medians are $T(25)$ and $T(75)$, so I need not hold."
       },
       {
-        "latex": "\\text{Both groups have }49\\text{ terms of the same common difference, so the ranges are equal and the variances are equal.}"
+        "latex": "Both groups have $49$ terms of the same common difference, so the ranges are equal and the variances are equal."
       },
       {
-        "latex": "\\text{II only}"
+        "latex": "II only"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "已知$\\mathrm{T}(n)$是一等差數列的第$n$項。設$x_{1}$、$y_{1}$及$z_{1}$分別為數組$\\{\\mathrm{T}(1),\\mathrm{T}(2),\\mathrm{T}(3),\\ldots,\\mathrm{T}(49)\\}$的中位數、分佈域及方差，而$x_{2}$、$y_{2}$及$z_{2}$分別為數組$\\{\\mathrm{T}(51),\\mathrm{T}(52),\\mathrm{T}(53),\\ldots,\\mathrm{T}(99)\\}$的中位數、分佈域及方差。下列何者必須正確？\n\nI. $x_{1}<x_{2}$\n\nII. $y_{1}=y_{2}$\n\nIII. $z_{1}>z_{2}$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I"
+    },
+    {
+      "label": "B.",
+      "text": "只有 II"
+    },
+    {
+      "label": "C.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "只有 II 及 III"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "中位數是$T(25)$及$T(75)$，故I不一定成立。",
+        "latex": "The medians are $T(25)$ and $T(75)$, so I need not hold.",
+        "markCode": ""
+      },
+      {
+        "textZh": "兩組均有$49$項，且公差相同，故分佈域相等，方差亦相等。",
+        "latex": "Both groups have $49$ terms of the same common difference, so the ranges are equal and the variances are equal.",
+        "markCode": ""
+      },
+      {
+        "textZh": "只有 II",
+        "latex": "II only",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

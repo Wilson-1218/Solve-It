@@ -36,7 +36,36 @@
         "latex": "x=4"
       },
       {
-        "latex": "\\text{The total number of male security guards is }24.",
+        "latex": "The total number of male security guards is $24$.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "stemZh": "某展覽中心有132名警衛，該中心由6個區域組成。每個區域的警衛人數相同。在每個區域中，女警衛較男警衛多4人。求該展覽中心的男警衛人數。",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$24$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$$\\begin{cases}6(x+y)=132\\\\ y-x=4\\end{cases}$$",
+        "latex": "\\begin{cases}6(x+y)=132\\\\ y-x=4\\end{cases}",
+        "markCode": "1A+1A"
+      },
+      {
+        "textZh": "6(2x+4)=132",
+        "latex": "6(2x+4)=132",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "x=4",
+        "latex": "x=4",
+        "markCode": ""
+      },
+      {
+        "textZh": "男警衛的總人數為 $24$。",
+        "latex": "The total number of male security guards is $24$.",
         "markCode": "1A"
       }
     ]

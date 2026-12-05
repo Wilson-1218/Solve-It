@@ -34,15 +34,8 @@ export function SiteHeader() {
               pathname.startsWith("/lab") ? "bg-accent text-primary" : "text-foreground",
             )}
           >
-            <span className="sm:hidden">{locale === "zh-HK" ? "實驗" : "Lab"}</span>
-            <span className="hidden sm:inline">{locale === "zh-HK" ? "教學實驗" : "Lab"}</span>
-          </Link>
-          <Link
-            href="/solve"
-            className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
-          >
-            <span className="sm:hidden">{locale === "zh-HK" ? "解題" : "Solver"}</span>
-            <span className="hidden sm:inline">{locale === "zh-HK" ? "AI 解題器" : "AI Solver"}</span>
+            <span className="sm:hidden">{locale === "zh-HK" ? "精講" : "Guided"}</span>
+            <span className="hidden sm:inline">{locale === "zh-HK" ? "互動精講" : "Guided"}</span>
           </Link>
           <Link
             href="/papers"

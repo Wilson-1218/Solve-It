@@ -51,24 +51,81 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{With }AD=a\\text{ and }AB=b,\\ BE\\perp AC\\text{ and }CF=AD\\text{ give }E\\text{ as the mid-point of }BF,\\text{ and }BC=CF."
+        "latex": "With $AD=a$ and $AB=b,\\ BE\\perp AC$ and $CF=AD$ give $E$ as the mid-point of $BF$, and $BC=CF$."
       },
       {
-        "latex": "\\triangle BCE\\cong\\triangle FCE\\ (\\mathrm{SSS}),\\text{ so III is true.}"
+        "latex": "$\\triangle BCE\\cong\\triangle FCE\\ (\\mathrm{SSS})$, so III is true."
       },
       {
-        "latex": "\\angle DAE=\\angle DGF=\\arctan(b/a),\\text{ so I is true.}"
+        "latex": "$\\angle DAE=\\angle DGF=\\arctan(b/a)$, so I is true."
       },
       {
-        "latex": "\\triangle BCE\\text{ and }\\triangle CGE\\text{ are both right-angled with the same acute angles, so II is true.}"
+        "latex": "$\\triangle BCE$ and $\\triangle CGE$ are both right-angled with the same acute angles, so II is true."
       },
       {
-        "latex": "\\text{I, II and III}"
+        "latex": "I, II and III"
       },
       {
-        "latex": "\\text{D}"
+        "latex": "D"
       }
     ]
   },
+  "stemZh": "圖中，$ABCD$是一矩形。設$E$為$AC$上的一點，使$BE$垂直於$AC$。把$BE$延長至點$F$，使$CF=AD$。把$BF$與$CD$的交點記為$G$。下列何者正確？\n\nI. $\\angle DAE=\\angle DGF$\n\nII. $\\triangle BCE\\sim\\triangle CGE$\n\nIII. $\\triangle BCE\\cong\\triangle FCE$",
+  "answerZh": "D",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I 及 II"
+    },
+    {
+      "label": "B.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "C.",
+      "text": "只有 II 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "I、II 及 III"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "設$AD=a$及$AB=b,\\ BE\\perp AC$且$CF=AD$，則$E$為$BF$的中點，且$BC=CF$。",
+        "latex": "With $AD=a$ and $AB=b,\\ BE\\perp AC$ and $CF=AD$ give $E$ as the mid-point of $BF$, and $BC=CF$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$\\triangle BCE\\cong\\triangle FCE\\ (\\mathrm{SSS})$，故III正確。",
+        "latex": "$\\triangle BCE\\cong\\triangle FCE\\ (\\mathrm{SSS})$, so III is true.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$\\angle DAE=\\angle DGF=\\arctan(b/a)$，故I正確。",
+        "latex": "$\\angle DAE=\\angle DGF=\\arctan(b/a)$, so I is true.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$\\triangle BCE$與$\\triangle CGE$均為直角三角形，且銳角相同，故II正確。",
+        "latex": "$\\triangle BCE$ and $\\triangle CGE$ are both right-angled with the same acute angles, so II is true.",
+        "markCode": ""
+      },
+      {
+        "textZh": "I、II 及 III",
+        "latex": "I, II and III",
+        "markCode": ""
+      },
+      {
+        "textZh": "D",
+        "latex": "D",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

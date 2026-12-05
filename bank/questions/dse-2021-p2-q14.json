@@ -42,16 +42,63 @@
     "source": "official",
     "steps": [
       {
-        "latex": "y=(x-m)^{2}+n\\text{ opens upwards, so I is true.}"
+        "latex": "$y=(x-m)^{2}+n$ opens upwards, so I is true."
       },
       {
-        "latex": "\\text{The }y\\text{-intercept }m^{2}+n\\text{ need not be positive, and }(n,m)\\text{ need not lie on the graph.}"
+        "latex": "The $y$-intercept $m^{2}+n$ need not be positive, and $(n,m)$ need not lie on the graph."
       },
       {
-        "latex": "\\text{I only}"
+        "latex": "I only"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "設$m$及$n$為實常數。關於$y=(m-x)^{2}+n$的圖像，下列何者必須正確？\n\nI. 該圖像開口向上。\n\nII. 該圖像的$y$截距為正。\n\nIII. 該圖像經過點$(n,m)$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I"
+    },
+    {
+      "label": "B.",
+      "text": "只有 II"
+    },
+    {
+      "label": "C.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "只有 II 及 III"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$y=(x-m)^{2}+n$開口向上，故I正確。",
+        "latex": "$y=(x-m)^{2}+n$ opens upwards, so I is true.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$y$截距$m^{2}+n$不一定為正，且$(n,m)$不一定在該圖像上。",
+        "latex": "The $y$-intercept $m^{2}+n$ need not be positive, and $(n,m)$ need not lie on the graph.",
+        "markCode": ""
+      },
+      {
+        "textZh": "只有 I",
+        "latex": "I only",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

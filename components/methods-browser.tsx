@@ -9,7 +9,7 @@ export function MethodsBrowser() {
   const params = useSearchParams();
   const tag = params.get("tag") || "";
   const [query, setQuery] = useState("");
-  const list = methodList();
+  const list = useMemo(() => methodList(), []);
   const selected = list.some((method) => method.id === tag) ? tag : "";
   const hits = selected ? hitsForMethod(selected) : [];
   const current = list.find((method) => method.id === selected);

@@ -3,5 +3,20 @@
   "name": "Congruent triangles",
   "level": "junior",
   "strand": "Measures, Shape and Space",
-  "questionIds": []
+  "questionIds": [
+    "dse-2013-p1-q7",
+    "dse-2016-p1-q13",
+    "dse-2016-p2-q15",
+    "dse-2016-p2-q17",
+    "dse-2017-p1-q10",
+    "dse-2017-p2-q20",
+    "dse-2017-p2-q41",
+    "dse-2018-p2-q19",
+    "dse-2019-p1-q14",
+    "dse-2019-p2-q17",
+    "dse-2019-p2-q38",
+    "dse-2020-p1-q8",
+    "dse-2020-p2-q20",
+    "dse-2024-p1-q8"
+  ]
 }

@@ -22,7 +22,7 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{Let }p(x)=(x^{2}+x+1)(2x^{2}-37)+cx+c-1.",
+            "latex": "Let $p(x)=(x^{2}+x+1)(2x^{2}-37)+cx+c-1$.",
             "markCode": "1M"
           },
           {
@@ -40,6 +40,38 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求$c$。",
+      "answerZh": "$-67$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "令$p(x)=(x^{2}+x+1)(2x^{2}-37)+cx+c-1$。",
+            "latex": "Let $p(x)=(x^{2}+x+1)(2x^{2}-37)+cx+c-1$.",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$p(5)=0$",
+            "latex": "p(5)=0",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$(5^{2}+5+1)(2(5^{2})-37)+5c+c-1=0$",
+            "latex": "(5^{2}+5+1)(2(5^{2})-37)+5c+c-1=0",
+            "markCode": ""
+          },
+          {
+            "textZh": "$6c+402=0$",
+            "latex": "6c+402=0",
+            "markCode": ""
+          },
+          {
+            "textZh": "$c=-67$",
+            "latex": "c=-67",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -49,7 +81,7 @@
       "marks": 1,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{proved}$",
+      "answer": "proved",
       "markingScheme": {
         "source": "official",
         "steps": [
@@ -63,7 +95,34 @@
             "latex": "p(-3)=2(-3)^{4}+2(-3)^{3}-35(-3)^{2}-104(-3)-105=0"
           },
           {
-            "latex": "\\text{Thus, }x+3\\text{ is a factor of }p(x).",
+            "latex": "Thus, $x+3$ is a factor of $p(x)$.",
+            "markCode": "1"
+          }
+        ]
+      },
+      "stemZh": "證明$x+3$為$p(x)$的因式。",
+      "answerZh": "已證",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$p(x)=(x^{2}+x+1)(2x^{2}-37)-67x-68$",
+            "latex": "p(x)=(x^{2}+x+1)(2x^{2}-37)-67x-68",
+            "markCode": ""
+          },
+          {
+            "textZh": "$=2x^{4}+2x^{3}-35x^{2}-104x-105$",
+            "latex": "=2x^{4}+2x^{3}-35x^{2}-104x-105",
+            "markCode": ""
+          },
+          {
+            "textZh": "$p(-3)=2(-3)^{4}+2(-3)^{3}-35(-3)^{2}-104(-3)-105=0$",
+            "latex": "p(-3)=2(-3)^{4}+2(-3)^{3}-35(-3)^{2}-104(-3)-105=0",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$x+3$為$p(x)$的因式。",
+            "latex": "Thus, $x+3$ is a factor of $p(x)$.",
             "markCode": "1"
           }
         ]
@@ -76,29 +135,66 @@
       "marks": 3,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{not correct}$",
+      "answer": "not correct",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{By (b), }p(x)=2x^{4}+2x^{3}-35x^{2}-104x-105."
+            "latex": "By (b), $p(x)=2x^{4}+2x^{3}-35x^{2}-104x-105$."
           },
           {
             "latex": "p(x)=(x+3)(x-5)(2x^{2}+6x+7)",
             "markCode": "1M"
           },
           {
-            "latex": "p(x)=0\\Rightarrow x=-3,\\ x=5\\text{ or }2x^{2}+6x+7=0"
+            "latex": "$p(x)=0\\Rightarrow x=-3,\\ x=5$ or $2x^{2}+6x+7=0$"
           },
           {
             "latex": "6^{2}-4(2)(7)=-20<0",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{So, the roots of the equation }2x^{2}+6x+7=0\\text{ are not real numbers.}"
+            "latex": "So, the roots of the equation $2x^{2}+6x+7=0$ are not real numbers."
           },
           {
-            "latex": "\\text{Thus, the claim is not correct.}",
+            "latex": "Thus, the claim is not correct.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "某人聲稱方程$p(x)=0$的所有根均為實數。該聲稱是否正確？試解釋你的答案。",
+      "answerZh": "該聲稱不正確",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "由(b)，$p(x)=2x^{4}+2x^{3}-35x^{2}-104x-105$。",
+            "latex": "By (b), $p(x)=2x^{4}+2x^{3}-35x^{2}-104x-105$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$p(x)=(x+3)(x-5)(2x^{2}+6x+7)$",
+            "latex": "p(x)=(x+3)(x-5)(2x^{2}+6x+7)",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$p(x)=0\\Rightarrow x=-3,\\ x=5$或$2x^{2}+6x+7=0$。",
+            "latex": "$p(x)=0\\Rightarrow x=-3,\\ x=5$ or $2x^{2}+6x+7=0$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$6^{2}-4(2)(7)=-20<0$",
+            "latex": "6^{2}-4(2)(7)=-20<0",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "故方程$2x^{2}+6x+7=0$的根並非實數。",
+            "latex": "So, the roots of the equation $2x^{2}+6x+7=0$ are not real numbers.",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，該聲稱不正確。",
+            "latex": "Thus, the claim is not correct.",
             "markCode": "1A f.t."
           }
         ]
@@ -114,6 +210,14 @@
       "cp-04"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "多項式$p(x)$可被$x-5$整除。當$p(x)$除以$x^{2}+x+1$時，商及餘式分別為$2x^{2}-37$及$cx+c-1$，其中$c$為常數。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

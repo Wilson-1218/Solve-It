@@ -45,7 +45,44 @@
         "latex": "\\dfrac{70(32)-30(24)}{40}=38"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "$70$個整數的平均數是$32$。若其中$30$個（在這$70$個整數之中）的平均數是$24$，則餘下$40$個整數的平均數是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$38$。"
+    },
+    {
+      "label": "B.",
+      "text": "$40$。"
+    },
+    {
+      "label": "C.",
+      "text": "$43$。"
+    },
+    {
+      "label": "D.",
+      "text": "$74$。"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "\\dfrac{70(32)-30(24)}{40}=38",
+        "latex": "\\dfrac{70(32)-30(24)}{40}=38",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

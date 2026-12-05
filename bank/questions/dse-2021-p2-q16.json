@@ -48,7 +48,49 @@
         "latex": "\\dfrac{2}{3}\\pi(9^{3}-6^{3})=342\\pi"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "兩個實心半球的總表面面積之和為$351\\pi$ cm$^{2}$。若較小半球的半徑與較大半球的半徑之比為$2:3$，則這兩個半球的體積之差是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$342\\pi$ cm$^{3}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$630\\pi$ cm$^{3}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$684\\pi$ cm$^{3}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$1260\\pi$ cm$^{3}$。"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "3\\pi r^{2}+3\\pi R^{2}=351\\pi,\\ r:R=2:3\\Rightarrow r=6,\\ R=9",
+        "latex": "3\\pi r^{2}+3\\pi R^{2}=351\\pi,\\ r:R=2:3\\Rightarrow r=6,\\ R=9",
+        "markCode": ""
+      },
+      {
+        "textZh": "\\dfrac{2}{3}\\pi(9^{3}-6^{3})=342\\pi",
+        "latex": "\\dfrac{2}{3}\\pi(9^{3}-6^{3})=342\\pi",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

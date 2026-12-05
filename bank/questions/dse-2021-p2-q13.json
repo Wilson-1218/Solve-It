@@ -51,10 +51,47 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{The number of dots in the 8th pattern}=3+\\sum_{n=1}^{7}(2n+3)=3+77=80"
+        "latex": "The number of dots in the 8th pattern $=3+\\sum_{n=1}^{7}(2n+3)=3+77=80$"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "圖中，第1個圖案由3個點組成。對任何正整數$n$，第$(n+1)$個圖案是把$(2n+3)$個點加到第$n$個圖案而成。求第8個圖案的點的數目。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "63"
+    },
+    {
+      "label": "B.",
+      "text": "75"
+    },
+    {
+      "label": "C.",
+      "text": "80"
+    },
+    {
+      "label": "D.",
+      "text": "99"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "第8個圖案的點數$=3+\\sum_{n=1}^{7}(2n+3)=3+77=80$",
+        "latex": "The number of dots in the 8th pattern $=3+\\sum_{n=1}^{7}(2n+3)=3+77=80$",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

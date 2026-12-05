@@ -22,7 +22,7 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{Let }r\\,\\mathrm{cm}\\text{ be the base radius of }Y."
+            "latex": "Let $r\\,\\mathrm{cm}$ be the base radius of $Y$."
           },
           {
             "latex": "\\dfrac{24\\pi r^{2}}{3}=800\\pi",
@@ -32,7 +32,34 @@
             "latex": "r=10"
           },
           {
-            "latex": "\\text{Thus, the base radius of }Y\\text{ is }10\\,\\mathrm{cm}.",
+            "latex": "Thus, the base radius of $Y$ is $10\\,\\mathrm{cm}$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求$Y$的底半徑。",
+      "answerZh": "$10\\,\\mathrm{cm}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "設$r\\,\\mathrm{cm}$為$Y$的底半徑。",
+            "latex": "Let $r\\,\\mathrm{cm}$ be the base radius of $Y$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{24\\pi r^{2}}{3}=800\\pi$",
+            "latex": "\\dfrac{24\\pi r^{2}}{3}=800\\pi",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$r=10$",
+            "latex": "r=10",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$Y$的底半徑為$10\\,\\mathrm{cm}$。",
+            "latex": "Thus, the base radius of $Y$ is $10\\,\\mathrm{cm}$.",
             "markCode": "1A"
           }
         ]
@@ -45,25 +72,57 @@
       "marks": 3,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{no}$",
+      "answer": "no",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The volume of }Z=\\pi(10^{2})(20)+800\\pi=2800\\pi\\,\\mathrm{cm}^{3}",
+            "latex": "The volume of $Z=\\pi(10^{2})(20)+800\\pi=2800\\pi\\,\\mathrm{cm}^{3}$",
             "markCode": "1M"
           },
           {
-            "latex": "\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}=\\left(\\dfrac{1}{2}\\right)^{3}=\\dfrac{1}{8}"
+            "latex": "$\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}=\\left(\\dfrac{1}{2}\\right)^{3}=\\dfrac{1}{8}$"
           },
           {
-            "latex": "\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}=\\dfrac{800}{2800}=\\dfrac{2}{7}"
+            "latex": "$\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}=\\dfrac{800}{2800}=\\dfrac{2}{7}$"
           },
           {
-            "latex": "\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}\\ne\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}"
+            "latex": "$\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}\\ne\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}$"
           },
           {
-            "latex": "\\text{Thus, }Y\\text{ and }Z\\text{ are not similar.}",
+            "latex": "Thus, $Y$ and $Z$ are not similar.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "$Y$與$Z$是否相似？試解釋你的答案。",
+      "answerZh": "否",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$Z$的體積$=\\pi(10^{2})(20)+800\\pi=2800\\pi\\,\\mathrm{cm}^{3}$。",
+            "latex": "The volume of $Z=\\pi(10^{2})(20)+800\\pi=2800\\pi\\,\\mathrm{cm}^{3}$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}=\\left(\\dfrac{1}{2}\\right)^{3}=\\dfrac{1}{8}$",
+            "latex": "$\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}=\\left(\\dfrac{1}{2}\\right)^{3}=\\dfrac{1}{8}$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}=\\dfrac{800}{2800}=\\dfrac{2}{7}$",
+            "latex": "$\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}=\\dfrac{800}{2800}=\\dfrac{2}{7}$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}\\ne\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}$",
+            "latex": "$\\dfrac{\\text{The volume of }Y}{\\text{The volume of }Z}\\ne\\left(\\dfrac{\\text{The base radius of }Y}{\\text{The base radius of }Z}\\right)^{3}$",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$Y$與$Z$不相似。",
+            "latex": "Thus, $Y$ and $Z$ are not similar.",
             "markCode": "1A f.t."
           }
         ]
@@ -76,20 +135,20 @@
       "marks": 3,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{agreed}$",
+      "answer": "agreed",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The curved surface area of }X=2\\pi(10)(20)=400\\pi\\,\\mathrm{cm}^{2}",
+            "latex": "The curved surface area of $X=2\\pi(10)(20)=400\\pi\\,\\mathrm{cm}^{2}$",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{The curved surface area of }Y=\\pi(10)\\sqrt{10^{2}+24^{2}}=260\\pi\\,\\mathrm{cm}^{2}",
+            "latex": "The curved surface area of $Y=\\pi(10)\\sqrt{10^{2}+24^{2}}=260\\pi\\,\\mathrm{cm}^{2}$",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Let }h\\,\\mathrm{cm}\\text{ be the height of }Z."
+            "latex": "Let $h\\,\\mathrm{cm}$ be the height of $Z$."
           },
           {
             "latex": "\\dfrac{\\pi(20)^{2}(h)}{3}=2800\\pi"
@@ -98,13 +157,60 @@
             "latex": "h=21"
           },
           {
-            "latex": "\\text{The curved surface area of }Z=\\pi(20)\\sqrt{20^{2}+21^{2}}=580\\pi\\,\\mathrm{cm}^{2}"
+            "latex": "The curved surface area of $Z=\\pi(20)\\sqrt{20^{2}+21^{2}}=580\\pi\\,\\mathrm{cm}^{2}$"
           },
           {
-            "latex": "\\text{The sum of the curved surface areas of }X\\text{ and }Y=400\\pi+260\\pi=660\\pi>580\\pi"
+            "latex": "The sum of the curved surface areas of $X$ and $Y=400\\pi+260\\pi=660\\pi>580\\pi$"
           },
           {
-            "latex": "\\text{Thus, the claim is agreed.}",
+            "latex": "Thus, the claim is agreed.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "該工匠聲稱$X$的曲面面積與$Y$的曲面面積之和大於$Z$的曲面面積。你是否同意？試解釋你的答案。",
+      "answerZh": "同意",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$X$的曲面面積$=2\\pi(10)(20)=400\\pi\\,\\mathrm{cm}^{2}$。",
+            "latex": "The curved surface area of $X=2\\pi(10)(20)=400\\pi\\,\\mathrm{cm}^{2}$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$Y$的曲面面積$=\\pi(10)\\sqrt{10^{2}+24^{2}}=260\\pi\\,\\mathrm{cm}^{2}$。",
+            "latex": "The curved surface area of $Y=\\pi(10)\\sqrt{10^{2}+24^{2}}=260\\pi\\,\\mathrm{cm}^{2}$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "設$h\\,\\mathrm{cm}$為$Z$的高。",
+            "latex": "Let $h\\,\\mathrm{cm}$ be the height of $Z$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{\\pi(20)^{2}(h)}{3}=2800\\pi$",
+            "latex": "\\dfrac{\\pi(20)^{2}(h)}{3}=2800\\pi",
+            "markCode": ""
+          },
+          {
+            "textZh": "$h=21$",
+            "latex": "h=21",
+            "markCode": ""
+          },
+          {
+            "textZh": "$Z$的曲面面積$=\\pi(20)\\sqrt{20^{2}+21^{2}}=580\\pi\\,\\mathrm{cm}^{2}$。",
+            "latex": "The curved surface area of $Z=\\pi(20)\\sqrt{20^{2}+21^{2}}=580\\pi\\,\\mathrm{cm}^{2}$",
+            "markCode": ""
+          },
+          {
+            "textZh": "曲面面積之和為$X$與$Y=400\\pi+260\\pi=660\\pi>580\\pi$。",
+            "latex": "The sum of the curved surface areas of $X$ and $Y=400\\pi+260\\pi=660\\pi>580\\pi$",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，同意。",
+            "latex": "Thus, the claim is agreed.",
             "markCode": "1A f.t."
           }
         ]
@@ -120,6 +226,14 @@
       "jr-18"
     ],
     "strand": "Measures, Shape and Space"
+  },
+  "stemZh": "實心直立圓柱$X$的底半徑與實心直立圓錐$Y$的底半徑相等。$X$及$Y$的高分別是 20 cm 及 24 cm。實心直立圓錐$Z$的體積等於$X$的體積與$Y$的體積之和。$Z$的底半徑等於$X$的底直徑。某工匠發現$Y$的體積為$800\\pi$ cm$^{3}$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

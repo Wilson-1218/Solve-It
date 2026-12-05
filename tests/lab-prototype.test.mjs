@@ -7,31 +7,63 @@ import {
   buildLabFigureModel,
   circleArcPath,
   computeLabCrop,
+  computeLabPoints,
+  equalTickPaths,
   parallelChevronPaths,
   polygonCentroid,
+  rightAngleSquarePath,
   segmentMidpoint,
 } from "../lib/lab/figure-render.mjs";
-import { LAB_PROTOTYPES } from "../lib/lab/prototypes.ts";
-import { syllabusWarnings } from "../lib/solution/schema.ts";
+import {
+  GUIDED_BY_QUESTION_ID,
+  LAB_PROTOTYPES,
+  WAVE_CATALOG,
+  guidedCountsBySiteTopic,
+  hasGuidedSolution,
+} from "../lib/lab/prototypes.ts";
+import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 
-test("both /lab prototypes map to real 2026 P2 MC questions with 4 choices and figure ops", () => {
-  assert.equal(LAB_PROTOTYPES.length, 2);
+test("Wave 1 contains 8 real 2025–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
+  assert.equal(WAVE_CATALOG.length, 1);
+  assert.equal(WAVE_CATALOG[0].id, 1);
+  assert.equal(LAB_PROTOTYPES.length, 8);
   assert.deepEqual(
     LAB_PROTOTYPES.map((p) => p.questionId),
-    ["dse-2026-p2-q38", "dse-2026-p2-q18"],
+    [
+      "dse-2026-p2-q38",
+      "dse-2026-p2-q18",
+      "dse-2026-p2-q25",
+      "dse-2026-p2-q20",
+      "dse-2025-p2-q38",
+      "dse-2025-p2-q22",
+      "dse-2025-p2-q21",
+      "dse-2025-p2-q18",
+    ],
   );
 
   for (const proto of LAB_PROTOTYPES) {
+    assert.equal(proto.wave, 1, proto.id);
+    assert.ok(Array.isArray(proto.topicIds) && proto.topicIds.length > 0, proto.id);
+    assert.equal(hasGuidedSolution(proto.questionId), true);
+    assert.equal(GUIDED_BY_QUESTION_ID[proto.questionId]?.id, proto.id);
+
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(q, `missing question ${proto.questionId}`);
-    assert.equal(q.year, 2026);
+    assert.ok(q.year === 2025 || q.year === 2026, proto.id);
     assert.equal(q.paper, "P2");
     assert.equal(q.type, "mc");
     assert.equal(q.choices?.length, 4);
+    assert.equal(q.choicesZh?.length, 4);
+    assert.ok(Boolean(q.stemZh), `${proto.id} needs stemZh`);
     assert.ok(Array.isArray(q.figure?.ops) && q.figure.ops.length > 0);
   }
+
+  const counts = guidedCountsBySiteTopic();
+  assert.equal(counts["cp-11"], 4);
+  assert.ok(counts["j-19"] >= 3);
+  assert.ok(counts["j-23"] >= 2);
 });
 
 function assertOverlaySpecValid(protoId, label, spec, pts) {
@@ -55,24 +87,36 @@ function assertOverlaySpecValid(protoId, label, spec, pts) {
       assert.equal(chevrons.length, seg.parallelCount);
       for (const d of chevrons) assert.ok(!/NaN|Infinity/.test(d));
     }
+    if (seg.tickCount) {
+      const ticks = equalTickPaths(pts[seg.a], pts[seg.b], seg.tickCount);
+      assert.equal(ticks.length, seg.tickCount);
+      for (const d of ticks) assert.ok(!/NaN|Infinity/.test(d));
+    }
   }
 
   for (const ang of spec.angles || []) {
     assert.ok(pts[ang.vertex], `${protoId} ${label}: unknown angle vertex ${ang.vertex}`);
     assert.ok(pts[ang.arm1], `${protoId} ${label}: unknown angle arm1 ${ang.arm1}`);
     assert.ok(pts[ang.arm2], `${protoId} ${label}: unknown angle arm2 ${ang.arm2}`);
-    const geom = angleWedgeGeometry(
-      pts[ang.vertex],
-      pts[ang.arm1],
-      pts[ang.arm2],
-      ang.radius ?? 28,
-      20,
-      Boolean(ang.reflex),
-    );
-    assert.ok(!/NaN|Infinity/.test(geom.wedgePath), `${protoId} ${label}: invalid wedgePath`);
-    assert.ok(!/NaN|Infinity/.test(geom.arcPath), `${protoId} ${label}: invalid arcPath`);
-    assert.ok(!/NaN|Infinity/.test(geom.doubleArcPath), `${protoId} ${label}: invalid doubleArcPath`);
-    assert.ok(Number.isFinite(geom.labelX) && Number.isFinite(geom.labelY));
+    if (ang.rightAngle) {
+      const sq = rightAngleSquarePath(pts[ang.vertex], pts[ang.arm1], pts[ang.arm2], ang.radius ?? 14);
+      assert.ok(!/NaN|Infinity/.test(sq.squarePath), `${protoId} ${label}: invalid right angle square`);
+      assert.ok(!/NaN|Infinity/.test(sq.wedgePath), `${protoId} ${label}: invalid right angle wedge`);
+      assert.ok(Number.isFinite(sq.labelX) && Number.isFinite(sq.labelY));
+    } else {
+      const geom = angleWedgeGeometry(
+        pts[ang.vertex],
+        pts[ang.arm1],
+        pts[ang.arm2],
+        ang.radius ?? 28,
+        20,
+        Boolean(ang.reflex),
+      );
+      assert.ok(!/NaN|Infinity/.test(geom.wedgePath), `${protoId} ${label}: invalid wedgePath`);
+      assert.ok(!/NaN|Infinity/.test(geom.arcPath), `${protoId} ${label}: invalid arcPath`);
+      assert.ok(!/NaN|Infinity/.test(geom.doubleArcPath), `${protoId} ${label}: invalid doubleArcPath`);
+      assert.ok(Number.isFinite(geom.labelX) && Number.isFinite(geom.labelY));
+    }
   }
 
   for (const arc of spec.circleArcs || []) {
@@ -89,7 +133,7 @@ function assertOverlaySpecValid(protoId, label, spec, pts) {
   }
 }
 
-test("every direct mark, highlight reference, and vertex id in /lab prototypes is valid", () => {
+test("every direct mark, highlight reference, and vertex id in Wave 1 is valid", () => {
   for (const proto of LAB_PROTOTYPES) {
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(Array.isArray(proto.directMarks) && proto.directMarks.length > 0, `${proto.id}: needs directMarks`);
@@ -147,8 +191,7 @@ test("every direct mark, highlight reference, and vertex id in /lab prototypes i
     }
 
     const crop = computeLabCrop(q.figure.ops, allAux);
-    const model = buildLabFigureModel(q.figure.ops, allAux, crop);
-    const pts = model.pointsById;
+    const pts = computeLabPoints(q.figure.ops, allAux, crop);
 
     for (const dm of proto.directMarks) {
       assertOverlaySpecValid(proto.id, dm.id, dm.persistentOverlay, pts);
@@ -168,7 +211,7 @@ test("every direct mark, highlight reference, and vertex id in /lab prototypes i
   }
 });
 
-test("Stages 2-4 highlights and Stage 4 derivedOverlays avoid blue (primary), and Q38 Stage 4 labels are pure numeric", () => {
+test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, and angle-chasing Stage 4 labels are pure numeric", () => {
   const assertNoPrimary = (label, spec) => {
     for (const item of [
       ...(spec.polygons || []),
@@ -220,18 +263,20 @@ test("Stages 2-4 highlights and Stage 4 derivedOverlays avoid blue (primary), an
     }
   }
 
-  const q38 = LAB_PROTOTYPES.find((p) => p.id === "dse-2026-p2-q38");
-  assert.ok(q38);
-  for (const step of q38.forwardSteps) {
-    const specs = [
-      q38.highlights[step.highlightId],
-      ...step.reasonChips.flatMap((c) => [q38.highlights[c.highlightId], c.derivedOverlay].filter(Boolean)),
-    ];
-    for (const spec of specs) {
-      for (const ang of spec.angles || []) {
-        assert.ok(ang.label, `Q38 step ${step.step}: expected numeric angle label`);
-        assert.ok(!ang.label.includes("∠"), `Q38 step ${step.step}: label "${ang.label}" must not contain ∠`);
-        assert.match(ang.label, /^\d+°$/, `Q38 step ${step.step}: expected degree value label, got ${ang.label}`);
+  for (const angleId of ["dse-2026-p2-q38", "dse-2026-p2-q25", "dse-2025-p2-q38", "dse-2025-p2-q22"]) {
+    const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
+    assert.ok(proto);
+    for (const step of proto.forwardSteps) {
+      const specs = [
+        proto.highlights[step.highlightId],
+        ...step.reasonChips.flatMap((c) => [proto.highlights[c.highlightId], c.derivedOverlay].filter(Boolean)),
+      ];
+      for (const spec of specs) {
+        for (const ang of spec.angles || []) {
+          assert.ok(ang.label, `${angleId} step ${step.step}: expected numeric angle label`);
+          assert.ok(!ang.label.includes("∠"), `${angleId} step ${step.step}: label "${ang.label}" must not contain ∠`);
+          assert.match(ang.label, /^\d+°$/, `${angleId} step ${step.step}: expected degree value label, got ${ang.label}`);
+        }
       }
     }
   }
@@ -279,7 +324,6 @@ test("computeLabCrop locks the exact same viewBox across clean and auxiliary-lin
   for (const proto of LAB_PROTOTYPES) {
     const q = bank.find((item) => item.id === proto.questionId);
     const stage3Aux = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
-    assert.ok(stage3Aux.length > 0, `${proto.id}: expects auxiliary op`);
     const fixedCrop = computeLabCrop(q.figure.ops, stage3Aux);
 
     const clean = buildLabFigureModel(q.figure.ops, [], fixedCrop);
@@ -293,11 +337,13 @@ test("computeLabCrop locks the exact same viewBox across clean and auxiliary-lin
       assert.equal(attr, model.viewBox);
     }
 
-    assert.match(withAux.svg, /#dc2626/);
+    if (stage3Aux.length > 0) {
+      assert.match(withAux.svg, /#dc2626/);
+    }
   }
 });
 
-test("all bilingual prose and TeX lines in /lab prototypes render cleanly without raw TeX or KaTeX errors", () => {
+test("all bilingual prose and TeX lines in Wave 1 render cleanly without raw TeX, ** markdown, or KaTeX errors", () => {
   const leaked = /\$|\\dfrac|\\frac|\\angle|\\sqrt|\\circ|\\parallel|\\triangle/;
   const texts = [];
 
@@ -339,7 +385,7 @@ test("all bilingual prose and TeX lines in /lab prototypes render cleanly withou
       pushBilingual(`${proto.id}.step${s.step}.explanation`, s.explanation);
       for (const chip of s.reasonChips) pushBilingual(`${proto.id}.${chip.id}`, chip.label);
       for (const line of stepLines(s.latex)) {
-        const html = renderStepProseHtml(line).replace(/&#36;/g, "");
+        const html = renderStepProseHtml(line).replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
         assert.ok(!html.includes("katex-error"), `${proto.id} step ${s.step} KaTeX error: ${line}`);
         assert.equal(leaked.test(html), false, `${proto.id} step ${s.step} leaked TeX: ${line}`);
       }
@@ -354,12 +400,16 @@ test("all bilingual prose and TeX lines in /lab prototypes render cleanly withou
   }
 
   for (const [label, raw] of texts) {
-    const html = renderRichMathHtml(raw).replace(/&#36;/g, "");
+    assert.equal(/\*\*/.test(raw), false, `${label} must not contain raw markdown **`);
+    const html = renderRichMathHtml(raw).replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
     assert.ok(!html.includes("katex-error"), `${label} KaTeX error: ${raw}`);
     assert.equal(leaked.test(html), false, `${label} leaked TeX: ${raw}`);
   }
 });
 
-test("/lab prototypes respect Solve-It syllabus rules", () => {
+test("Wave 1 respects Solve-It syllabus rules and forbids 弦切角 terminology", () => {
   assert.deepEqual(syllabusWarnings(LAB_PROTOTYPES), []);
+  assert.deepEqual(terminologyWarnings(LAB_PROTOTYPES), []);
+  assert.ok(JSON.stringify(LAB_PROTOTYPES).includes("交錯弓形的圓周角"));
+  assert.ok(terminologyWarnings({ bad: "使用弦切角" }).length > 0);
 });

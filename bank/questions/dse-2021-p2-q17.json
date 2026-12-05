@@ -42,21 +42,73 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\dfrac{90}{360}\\pi r^{2}=\\pi\\Rightarrow r=2,\\text{ so I is true.}"
+        "latex": "$\\dfrac{90}{360}\\pi r^{2}=\\pi\\Rightarrow r=2$, so I is true."
       },
       {
-        "latex": "\\text{Perimeter}=4+\\pi\\ne\\pi,\\text{ so II is false.}"
+        "latex": "Perimeter $=4+\\pi\\ne\\pi$, so II is false."
       },
       {
-        "latex": "\\text{The circumcircle of }OAB\\text{ has radius }\\sqrt{2},\\text{ area }2\\pi,\\text{ so III is true.}"
+        "latex": "The circumcircle of $OAB$ has radius $\\sqrt{2}$, area $2\\pi$, so III is true."
       },
       {
-        "latex": "\\text{I and III only}"
+        "latex": "I and III only"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
       }
     ]
   },
+  "stemZh": "扇形$OAB$的面積為$\\pi$ cm$^{2}$，其中$O$是扇形$OAB$的圓心。若$\\angle AOB=90^{\\circ}$，下列何者正確？\n\nI. 扇形$OAB$的半徑為$2$ cm。\n\nII. 扇形$OAB$的周界為$\\pi$ cm。\n\nIII. 經過$O$、$A$及$B$的圓的面積為$2\\pi$ cm$^{2}$。",
+  "answerZh": "B",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I 及 II"
+    },
+    {
+      "label": "B.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "C.",
+      "text": "只有 II 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "I、II 及 III"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$\\dfrac{90}{360}\\pi r^{2}=\\pi\\Rightarrow r=2$，故I正確。",
+        "latex": "$\\dfrac{90}{360}\\pi r^{2}=\\pi\\Rightarrow r=2$, so I is true.",
+        "markCode": ""
+      },
+      {
+        "textZh": "周界$=4+\\pi\\ne\\pi$，故II不正確。",
+        "latex": "Perimeter $=4+\\pi\\ne\\pi$, so II is false.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$OAB$的外接圓的半徑為$\\sqrt{2}$，面積為$2\\pi$，故III正確。",
+        "latex": "The circumcircle of $OAB$ has radius $\\sqrt{2}$, area $2\\pi$, so III is true.",
+        "markCode": ""
+      },
+      {
+        "textZh": "只有 I 及 III",
+        "latex": "I and III only",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

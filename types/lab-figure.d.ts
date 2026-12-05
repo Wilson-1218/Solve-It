@@ -91,4 +91,29 @@ declare module "@/lib/lab/figure-render.mjs" {
     count?: number,
     size?: number,
   ): string[];
+
+  export function computeLabPoints(
+    templateOps: unknown[],
+    allExtraOps?: unknown[],
+    fixedCrop?: LabCrop | null,
+  ): Record<string, LabFigurePoint>;
+
+  export function rightAngleSquarePath(
+    v: LabPoint2D,
+    p1: LabPoint2D,
+    p2: LabPoint2D,
+    size?: number,
+  ): {
+    squarePath: string;
+    wedgePath: string;
+    labelX: number;
+    labelY: number;
+  };
+
+  export function equalTickPaths(
+    a: LabPoint2D,
+    b: LabPoint2D,
+    count?: number,
+    size?: number,
+  ): string[];
 }

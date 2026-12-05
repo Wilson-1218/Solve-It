@@ -42,13 +42,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{The H.C.F. forces the third expression to contain }x^{2}z,\\text{ and the L.C.M. forces }y^{4}."
+        "latex": "The H.C.F. forces the third expression to contain $x^{2}z$, and the L.C.M. forces $y^{4}$."
       },
       {
-        "latex": "\\text{The third expression is }x^{2}y^{4}z."
+        "latex": "The third expression is $x^{2}y^{4}z$."
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "三個代數式的最高公因式及最低公倍式分別是$x^{2}y^{2}z$及$x^{3}y^{4}z^{5}$。若第一個式及第二個式分別是$x^{3}y^{2}z^{2}$及$x^{3}y^{3}z^{5}$，則第三個式是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "answerZh": "A",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$x^{2}y^{4}z$。"
+    },
+    {
+      "label": "B.",
+      "text": "$x^{2}y^{4}z^{2}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$x^{3}y^{3}z$。"
+    },
+    {
+      "label": "D.",
+      "text": "$x^{3}y^{3}z^{2}$。"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "最高公因式要求第三個式含$x^{2}z$，最低公倍式要求含$y^{4}$。",
+        "latex": "The H.C.F. forces the third expression to contain $x^{2}z$, and the L.C.M. forces $y^{4}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "第三個式是$x^{2}y^{4}z$。",
+        "latex": "The third expression is $x^{2}y^{4}z$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

@@ -11,7 +11,7 @@ export const messages = {
     home: L("首頁", "Home"),
     subjects: L("科目", "Subjects"),
     methods: L("方法", "Methods"),
-    lab: L("實驗室", "Lab"),
+    lab: L("互動精講", "Guided"),
   },
   locale: {
     label: L("語言", "Language"),

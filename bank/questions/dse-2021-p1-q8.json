@@ -22,23 +22,60 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\angle CAE=\\angle BDE\\quad(\\text{given})"
+            "latex": "$\\angle CAE=\\angle BDE$ (given)"
           },
           {
-            "latex": "\\angle AEC=\\angle DEB\\quad(\\text{common }\\angle)"
+            "latex": "$\\angle AEC=\\angle DEB$ (common $\\angle$)"
           },
           {
-            "latex": "\\angle ACE=\\angle DBE\\quad(\\angle\\text{ sum of }\\triangle)"
+            "latex": "$\\angle ACE=\\angle DBE\\quad(\\angle$ sum of $\\triangle$)"
           },
           {
             "latex": "\\triangle ACE\\sim\\triangle DBE\\quad(\\mathrm{AAA})"
           },
           {
-            "latex": "\\text{Case 1: any correct proof with correct reasons.}",
+            "latex": "Case 1: any correct proof with correct reasons.",
             "markCode": "2"
           },
           {
-            "latex": "\\text{Case 2: any correct proof without reasons.}",
+            "latex": "Case 2: any correct proof without reasons.",
+            "markCode": "1"
+          }
+        ]
+      },
+      "stemZh": "證明$\\triangle ACE \\sim \\triangle DBE$。",
+      "answerZh": "$\\triangle ACE\\sim\\triangle DBE$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$\\angle CAE=\\angle BDE$（已知）",
+            "latex": "$\\angle CAE=\\angle BDE$ (given)",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\angle AEC=\\angle DEB$（公共$\\angle$）",
+            "latex": "$\\angle AEC=\\angle DEB$ (common $\\angle$)",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\angle ACE=\\angle DBE\\quad(\\angle$$\\triangle$內角和）",
+            "latex": "$\\angle ACE=\\angle DBE\\quad(\\angle$ sum of $\\triangle$)",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\triangle ACE\\sim\\triangle DBE\\quad(\\mathrm{AAA})$",
+            "latex": "\\triangle ACE\\sim\\triangle DBE\\quad(\\mathrm{AAA})",
+            "markCode": ""
+          },
+          {
+            "textZh": "情況1：任何附有正確理由的正確證明。",
+            "latex": "Case 1: any correct proof with correct reasons.",
+            "markCode": "2"
+          },
+          {
+            "textZh": "情況2：任何沒有理由的正確證明。",
+            "latex": "Case 2: any correct proof without reasons.",
             "markCode": "1"
           }
         ]
@@ -58,7 +95,7 @@
           "marks": null,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{yes}$",
+          "answer": "yes",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -66,7 +103,24 @@
                 "latex": "AC^{2}+AE^{2}=25^{2}+60^{2}=4225=65^{2}=CE^{2}"
               },
               {
-                "latex": "\\text{Thus, }\\triangle ACE\\text{ is a right-angled triangle.}",
+                "latex": "Thus, $\\triangle ACE$ is a right-angled triangle.",
+                "markCode": "1A f.t."
+              }
+            ]
+          },
+          "stemZh": "$\\triangle ACE$是否為直角三角形？試解釋你的答案。",
+          "answerZh": "是的",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$AC^{2}+AE^{2}=25^{2}+60^{2}=4225=65^{2}=CE^{2}$",
+                "latex": "AC^{2}+AE^{2}=25^{2}+60^{2}=4225=65^{2}=CE^{2}",
+                "markCode": ""
+              },
+              {
+                "textZh": "因此，$\\triangle ACE$為直角三角形。",
+                "latex": "Thus, $\\triangle ACE$ is a right-angled triangle.",
                 "markCode": "1A f.t."
               }
             ]
@@ -94,16 +148,54 @@
                 "latex": "DE=36\\,\\mathrm{cm}"
               },
               {
-                "latex": "\\text{Note that }\\angle BDE=90^{\\circ}."
+                "latex": "Note that $\\angle BDE=90^{\\circ}$."
               },
               {
-                "latex": "\\text{The area of }\\triangle BDE=\\dfrac{15(36)}{2}=270\\,\\mathrm{cm}^{2}",
+                "latex": "The area of $\\triangle BDE=\\dfrac{15(36)}{2}=270\\,\\mathrm{cm}^{2}$",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "求$\\triangle BDE$的面積。",
+          "answerZh": "$270\\,\\mathrm{cm}^{2}$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$\\dfrac{DE}{AE}=\\dfrac{BD}{AC}$",
+                "latex": "\\dfrac{DE}{AE}=\\dfrac{BD}{AC}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$\\dfrac{DE}{60}=\\dfrac{15}{25}$",
+                "latex": "\\dfrac{DE}{60}=\\dfrac{15}{25}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$DE=36\\,\\mathrm{cm}$",
+                "latex": "DE=36\\,\\mathrm{cm}",
+                "markCode": ""
+              },
+              {
+                "textZh": "注意$\\angle BDE=90^{\\circ}$。",
+                "latex": "Note that $\\angle BDE=90^{\\circ}$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "面積為$\\triangle BDE=\\dfrac{15(36)}{2}=270\\,\\mathrm{cm}^{2}$。",
+                "latex": "The area of $\\triangle BDE=\\dfrac{15(36)}{2}=270\\,\\mathrm{cm}^{2}$",
                 "markCode": "1A"
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "已知$AC=25$ cm，$AE=60$ cm，$CE=65$ cm及$BD=15$ cm。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -125,6 +217,14 @@
       "jr-25"
     ],
     "strand": "Measures, Shape and Space"
+  },
+  "stemZh": "在圖1中，$AB$的延線與$CD$的延線相交於點$E$。已知$\\angle CAE=\\angle BDE$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

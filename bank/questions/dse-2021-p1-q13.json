@@ -22,13 +22,35 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The coordinates of }G\\text{ are }(6,8)."
+            "latex": "The coordinates of $G$ are $(6,8)$."
           },
           {
             "latex": "OG=\\sqrt{(6-0)^{2}+(8-0)^{2}}",
             "markCode": "1M"
           },
           {
+            "latex": "=10",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求$OG$。",
+      "answerZh": "$10$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$G$的坐標為$(6,8)$。",
+            "latex": "The coordinates of $G$ are $(6,8)$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$OG=\\sqrt{(6-0)^{2}+(8-0)^{2}}$",
+            "latex": "OG=\\sqrt{(6-0)^{2}+(8-0)^{2}}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$=10$",
             "latex": "=10",
             "markCode": "1A"
           }
@@ -42,18 +64,40 @@
       "marks": 1,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{yes}$",
+      "answer": "yes",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The radius of }C=\\dfrac{1}{2}\\sqrt{(-12)^{2}+(-16)^{2}+4(69)}=13"
+            "latex": "The radius of $C=\\dfrac{1}{2}\\sqrt{(-12)^{2}+(-16)^{2}+4(69)}=13$"
           },
           {
             "latex": ">OG"
           },
           {
-            "latex": "\\text{Thus, }O\\text{ lies inside }C.",
+            "latex": "Thus, $O$ lies inside $C$.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "$O$是否位於$C$內？試解釋你的答案。",
+      "answerZh": "是的",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$C$的半徑$=\\dfrac{1}{2}\\sqrt{(-12)^{2}+(-16)^{2}+4(69)}=13$。",
+            "latex": "The radius of $C=\\dfrac{1}{2}\\sqrt{(-12)^{2}+(-16)^{2}+4(69)}=13$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$>OG$",
+            "latex": ">OG",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$O$位於$C$內。",
+            "latex": "Thus, $O$ lies inside $C$.",
             "markCode": "1A f.t."
           }
         ]
@@ -71,42 +115,109 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{By (b), }GM=13."
+            "latex": "By (b), $GM=13$."
           },
           {
-            "latex": "\\text{Let }Q\\text{ be the mid-point of }MN."
+            "latex": "Let $Q$ be the mid-point of $MN$."
           },
           {
-            "latex": "\\text{Note that }\\Gamma\\text{ is the perpendicular bisector of }OG."
+            "latex": "Note that $\\Gamma$ is the perpendicular bisector of $OG$."
           },
           {
-            "latex": "\\text{Since }Q\\text{ lies on }\\Gamma,\\ Q\\text{ is the mid-point of }OG."
+            "latex": "Since $Q$ lies on $\\Gamma,\\ Q$ is the mid-point of $OG$."
           },
           {
             "latex": "GQ=\\dfrac{1}{2}OG=5",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Also note that }\\angle GQM=90^{\\circ}."
+            "latex": "Also note that $\\angle GQM=90^{\\circ}$."
           },
           {
             "latex": "MQ=\\sqrt{GM^{2}-GQ^{2}}=\\sqrt{13^{2}-5^{2}}=12",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Since both }M\\text{ and }N\\text{ lie on }\\Gamma,\\ OM=GM\\text{ and }ON=GN."
+            "latex": "Since both $M$ and $N$ lie on $\\Gamma,\\ OM=GM$ and $ON=GN$."
           },
           {
-            "latex": "\\text{Further note that }GM=GN,\\text{ so }OM=GM=GN=ON."
+            "latex": "Further note that $GM=GN$, so $OM=GM=GN=ON$."
           },
           {
-            "latex": "\\text{Hence, the quadrilateral }OMGN\\text{ is a rhombus.}"
+            "latex": "Hence, the quadrilateral $OMGN$ is a rhombus."
           },
           {
-            "latex": "\\text{The area of the quadrilateral }OMGN=4\\left(\\dfrac{1}{2}(GQ)(MQ)\\right)",
+            "latex": "The area of the quadrilateral $OMGN=4\\left(\\dfrac{1}{2}(GQ)(MQ)\\right)$",
             "markCode": "1M"
           },
           {
+            "latex": "=4\\left(\\dfrac{1}{2}\\right)(5)(12)=120",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "設$P$為直角坐標平面上的一動點，使得$OP=GP$。把$P$的軌跡記為$\\Gamma$。設$\\Gamma$交$C$於點$M$及點$N$。求四邊形$OMGN$的面積。",
+      "answerZh": "$120$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "由(b)，$GM=13$。",
+            "latex": "By (b), $GM=13$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "設$Q$為$MN$的中點。",
+            "latex": "Let $Q$ be the mid-point of $MN$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "注意$\\Gamma$為$OG$的垂直平分線。",
+            "latex": "Note that $\\Gamma$ is the perpendicular bisector of $OG$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "由於$Q$位於$\\Gamma,\\ Q$為$OG$的中點。",
+            "latex": "Since $Q$ lies on $\\Gamma,\\ Q$ is the mid-point of $OG$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$GQ=\\dfrac{1}{2}OG=5$",
+            "latex": "GQ=\\dfrac{1}{2}OG=5",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "亦注意$\\angle GQM=90^{\\circ}$。",
+            "latex": "Also note that $\\angle GQM=90^{\\circ}$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$MQ=\\sqrt{GM^{2}-GQ^{2}}=\\sqrt{13^{2}-5^{2}}=12$",
+            "latex": "MQ=\\sqrt{GM^{2}-GQ^{2}}=\\sqrt{13^{2}-5^{2}}=12",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "由於$M$與$N$均位於$\\Gamma,\\ OM=GM$及$ON=GN$。",
+            "latex": "Since both $M$ and $N$ lie on $\\Gamma,\\ OM=GM$ and $ON=GN$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "再注意$GM=GN$，故$OM=GM=GN=ON$。",
+            "latex": "Further note that $GM=GN$, so $OM=GM=GN=ON$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，四邊形$OMGN$為菱形。",
+            "latex": "Hence, the quadrilateral $OMGN$ is a rhombus.",
+            "markCode": ""
+          },
+          {
+            "textZh": "四邊形$OMGN$的面積$=4\\left(\\dfrac{1}{2}(GQ)(MQ)\\right)$。",
+            "latex": "The area of the quadrilateral $OMGN=4\\left(\\dfrac{1}{2}(GQ)(MQ)\\right)$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$=4\\left(\\dfrac{1}{2}\\right)(5)(12)=120$",
             "latex": "=4\\left(\\dfrac{1}{2}\\right)(5)(12)=120",
             "markCode": "1A"
           }
@@ -124,6 +235,14 @@
       "cp-12"
     ],
     "strand": "Measures, Shape and Space"
+  },
+  "stemZh": "圓$C$的方程為$x^{2}+y^{2}-12x-16y-69=0$。設$G$為$C$的圓心。把原點記為$O$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

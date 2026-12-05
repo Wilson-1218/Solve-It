@@ -18,6 +18,7 @@ function prose(htmls, label, value) {
 function renderedFields(question) {
   const htmls = [];
   prose(htmls, "stem", question.stem);
+  prose(htmls, "stemZh", question.stemZh);
   prose(htmls, "stemI18n", question.stemI18n);
   const parts = [];
   const walkParts = (list) => {
@@ -28,36 +29,36 @@ function renderedFields(question) {
   };
   walkParts(question.parts);
   prose(htmls, "answer", question.answer);
+  prose(htmls, "answerZh", question.answerZh);
   for (const step of question.markingScheme?.steps || []) {
     if (step.latex) htmls.push(["marking", renderTexFieldHtml(step.latex)]);
   }
+  for (const step of question.markingSchemeZh?.steps || []) {
+    const src = step.textZh || step.latex || "";
+    if (src) htmls.push(["markingZh", renderStepProseHtml(src)]);
+  }
   for (const part of parts) {
     prose(htmls, "part", part.stem);
+    prose(htmls, "partZh", part.stemZh);
     prose(htmls, "partI18n", part.stemI18n);
     prose(htmls, "partAnswer", part.answer);
+    prose(htmls, "partAnswerZh", part.answerZh);
     for (const step of part.markingScheme?.steps || []) {
       if (step.latex) htmls.push(["partMarking", renderTexFieldHtml(step.latex)]);
     }
+    for (const step of part.markingSchemeZh?.steps || []) {
+      const src = step.textZh || step.latex || "";
+      if (src) htmls.push(["partMarkingZh", renderStepProseHtml(src)]);
+    }
   }
   for (const choice of question.choices || []) prose(htmls, `choice.${choice.label}`, choice.text);
+  for (const choice of question.choicesZh || []) prose(htmls, `choiceZh.${choice.label}`, choice.text);
   for (const row of question.table?.rows || []) {
     for (const cell of row) prose(htmls, "cell", cell);
   }
-  const locate = question.solveIt?.locate;
-  prose(htmls, "trigger", locate?.trigger);
-  prose(htmls, "prompt", locate?.prompt);
-  prose(htmls, "hint", locate?.hint);
-  const calculate = question.solveIt?.calculate;
-  prose(htmls, "chosen", calculate?.chosen);
-  prose(htmls, "reason", calculate?.reason);
-  prose(htmls, "result", calculate?.result);
-  prose(htmls, "trap", calculate?.trap);
-  for (const step of calculate?.steps || []) {
-    if (step.tex) htmls.push(["tex", renderTexFieldHtml(step.tex)]);
-    prose(htmls, "note", step.note);
-    prose(htmls, "chip", step.chip);
+  for (const row of question.tableZh?.rows || []) {
+    for (const cell of row) prose(htmls, "cellZh", cell);
   }
-  for (const [letter, why] of Object.entries(question.solveIt?.mc?.why || {})) prose(htmls, `why.${letter}`, why);
   return htmls;
 }
 
@@ -66,7 +67,9 @@ function assertClean(questions, expected) {
   const hits = [];
   for (const question of questions) {
     for (const [label, html] of renderedFields(question)) {
-      if (forbidden.test(html)) hits.push(`${question.id} ${label}`);
+      if (forbidden.test(html.replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, ""))) {
+        hits.push(`${question.id} ${label}`);
+      }
     }
   }
   assert.deepEqual(hits, []);
@@ -82,16 +85,19 @@ test("every marking line renders with no naked dollars or commands", () => {
   const hits = [];
   const visit = (id, steps) => {
     for (const step of steps || []) {
-      if (!step?.latex) continue;
-      const html = renderStepProseHtml(step.latex).replace(/&#36;/g, "");
-      if (leaked.test(html)) hits.push(`${id} ${String(step.latex).slice(0, 80)}`);
+      const src = step?.textZh || step?.latex;
+      if (!src) continue;
+      const html = renderStepProseHtml(src).replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+      if (leaked.test(html)) hits.push(`${id} ${String(src).slice(0, 80)}`);
     }
   };
   for (const question of bank) {
     visit(question.id, question.markingScheme?.steps);
+    visit(question.id, question.markingSchemeZh?.steps);
     const walk = (parts) => {
       for (const part of parts || []) {
         visit(question.id, part.markingScheme?.steps);
+        visit(question.id, part.markingSchemeZh?.steps);
         walk(part.parts);
       }
     };

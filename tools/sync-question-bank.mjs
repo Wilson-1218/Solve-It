@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dest = path.join(root, "bank");
-const overlayDir = path.join(root, "content", "bank-overlays");
 
 function resolveSource() {
   const candidates = [
@@ -46,53 +45,79 @@ function loadIncoming(source) {
     .map((line) => JSON.parse(line));
 }
 
-function loadOverlays() {
-  if (!fs.existsSync(overlayDir)) return new Map();
-  const overlays = new Map();
-  for (const name of fs.readdirSync(overlayDir)) {
-    if (!name.endsWith(".json")) continue;
-    const overlay = readJson(path.join(overlayDir, name));
-    overlays.set(overlay.id, overlay.solveIt);
-  }
-  return overlays;
+function normalizeZhTerms(value) {
+  return typeof value === "string" ? value.replace(/弦切角(定理)?/g, "交錯弓形的圓周角") : value;
 }
 
-export function mergeQuestion(incoming, local) {
+function normalizeZhDeep(value) {
+  if (typeof value === "string") return normalizeZhTerms(value);
+  if (Array.isArray(value)) return value.map((item) => normalizeZhDeep(item));
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [key, item] of Object.entries(value)) {
+      out[key] = normalizeZhDeep(item);
+    }
+    return out;
+  }
+  return value;
+}
+
+function cleanNode(node) {
+  if (!node || typeof node !== "object") return;
+  delete node.refined;
+  delete node.solveIt;
+  delete node.figureRender;
+  delete node.solveItSolution;
+  if (typeof node.stemZh === "string") node.stemZh = normalizeZhTerms(node.stemZh);
+  if (typeof node.answerZh === "string") node.answerZh = normalizeZhTerms(node.answerZh);
+  if (node.tableZh !== undefined && node.tableZh !== null) {
+    node.tableZh = normalizeZhDeep(node.tableZh);
+  }
+  if (Array.isArray(node.choicesZh)) {
+    for (const choice of node.choicesZh) {
+      if (choice && typeof choice.text === "string") {
+        choice.text = normalizeZhTerms(choice.text);
+      }
+    }
+  }
+  if (Array.isArray(node.markingSchemeZh?.steps)) {
+    for (const step of node.markingSchemeZh.steps) {
+      if (step && typeof step.textZh === "string") {
+        step.textZh = normalizeZhTerms(step.textZh);
+      }
+    }
+  }
+  if (Array.isArray(node.parts)) {
+    for (const part of node.parts) cleanNode(part);
+  }
+}
+
+export function mergeQuestion(incoming) {
   const next = structuredClone(incoming);
+  cleanNode(next);
   next.isRefined = false;
-  delete next.refined;
-  delete next.solveIt;
-  delete next.figureRender;
-  delete next.solveItSolution;
-  if (local?.solveItSolution) {
-    next.solveItSolution = local.solveItSolution;
-    next.isRefined = true;
-  }
   return next;
-}
-
-function hasLocalSolveIt(question) {
-  const locate = question?.solveIt?.locate;
-  const steps = question?.solveIt?.calculate?.steps;
-  return Boolean(locate?.prompt && locate?.hint && Array.isArray(steps) && steps.length);
 }
 
 function main() {
   const source = resolveSource();
   const incoming = loadIncoming(source);
-  const overlays = loadOverlays();
-  const previous = new Map();
   const questionsDir = path.join(dest, "questions");
-  if (fs.existsSync(questionsDir)) {
-    for (const name of fs.readdirSync(questionsDir)) {
-      if (!name.endsWith(".json")) continue;
-      const question = readJson(path.join(questionsDir, name));
-      previous.set(question.id, question);
+  const existingFiles = new Set(
+    fs.existsSync(questionsDir)
+      ? fs.readdirSync(questionsDir).filter((name) => name.endsWith(".json"))
+      : [],
+  );
+  const merged = incoming
+    .map((question) => mergeQuestion(question))
+    .sort((a, b) => a.year - b.year || a.paper.localeCompare(b.paper) || a.qNo - b.qNo);
+
+  for (const question of merged) {
+    const fileName = `${question.id}.json`;
+    if (existingFiles.has(fileName)) {
+      writeJson(path.join(questionsDir, fileName), question);
     }
   }
-  fs.mkdirSync(questionsDir, { recursive: true });
-  const merged = incoming.map((question) => mergeQuestion(question, previous.get(question.id), overlays.get(question.id)));
-  for (const question of merged) writeJson(path.join(questionsDir, `${question.id}.json`), question);
 
   const indexPath = path.join(source, "index.json");
   if (fs.existsSync(indexPath)) fs.copyFileSync(indexPath, path.join(dest, "index.json"));
@@ -103,17 +128,9 @@ function main() {
       if (name.endsWith(".json")) fs.copyFileSync(path.join(topicDir, name), path.join(dest, "by-topic", name));
     }
   }
-  const figureDir = path.join(source, "figures");
-  if (fs.existsSync(figureDir)) {
-    fs.mkdirSync(path.join(dest, "figures"), { recursive: true });
-    for (const name of fs.readdirSync(figureDir)) {
-      if (name.endsWith(".svg")) fs.copyFileSync(path.join(figureDir, name), path.join(dest, "figures", name));
-    }
-  }
-  const rendered = merged.filter((question) => question.figureRender).length;
   const bundled = path.join(root, "lib", "bank", "all-questions.json");
   fs.writeFileSync(bundled, JSON.stringify(merged));
-  console.log(`Synced ${merged.length} questions from ${source}. Rendered ${rendered} two-act figures.`);
+  console.log(`Synced ${merged.length} bilingual questions from ${source}.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

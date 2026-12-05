@@ -22,7 +22,19 @@
         "source": "derived",
         "steps": [
           {
-            "latex": "\\text{The probability of reading fewer than }26\\text{ books is }\\dfrac{7}{10}."
+            "latex": "The probability of reading fewer than $26$ books is $\\dfrac{7}{10}$."
+          }
+        ]
+      },
+      "stemZh": "若從該組隨機選出一名學生，則該被選學生在該年閱讀少於26本書的概率為$\\dfrac{7}{10}$。",
+      "answerZh": "$\\dfrac{7}{10}$",
+      "markingSchemeZh": {
+        "source": "derived",
+        "steps": [
+          {
+            "textZh": "閱讀少於$26$本書的概率為$\\dfrac{7}{10}$。",
+            "latex": "The probability of reading fewer than $26$ books is $\\dfrac{7}{10}$.",
+            "markCode": ""
           }
         ]
       }
@@ -47,6 +59,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求$k$。",
+      "answerZh": "$28$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$\\dfrac{12+k+16}{12+k+16+9+11+4}=\\dfrac{7}{10}$",
+            "latex": "\\dfrac{12+k+16}{12+k+16+9+11+4}=\\dfrac{7}{10}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$k=28$",
+            "latex": "k=28",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -56,20 +85,42 @@
       "marks": 5,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{range }5,\\ \\text{inter-quartile range }2,\\ \\text{standard deviation }1.43$",
+      "answer": "range $5$, inter-quartile range $2$, standard deviation $1.43$",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The range}=5",
+            "latex": "The range $=5$",
             "markCode": "1A"
           },
           {
-            "latex": "\\text{The inter-quartile range}=2",
+            "latex": "The inter-quartile range $=2$",
             "markCode": "1A"
           },
           {
-            "latex": "\\text{The standard deviation}\\approx 1.43",
+            "latex": "The standard deviation $\\approx 1.43$",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "寫出該分佈的分佈域、四分位數間距及標準差。",
+      "answerZh": "分佈域$5$，四分位數間距$2$，標準差$1.43$。",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "分佈域$=5$。",
+            "latex": "The range $=5$",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "四分位數間距$=2$。",
+            "latex": "The inter-quartile range $=2$",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "標準差$\\approx 1.43$。",
+            "latex": "The standard deviation $\\approx 1.43$",
             "markCode": "1A"
           }
         ]
@@ -94,6 +145,14 @@
       "cp-17"
     ],
     "strand": "Data Handling"
+  },
+  "stemZh": "以下棒形圖顯示一組學生在一年內閱讀的書本數目的分佈。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

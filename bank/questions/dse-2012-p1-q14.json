@@ -24,12 +24,24 @@
           "marks": null,
           "figure": null,
           "parts": [],
-          "answer": "$\\Gamma\\parallel L,\\ \\text{1 unit below }L$",
+          "answer": "$\\Gamma // L$, 1 unit below $L$",
           "markingScheme": {
             "source": "official",
             "steps": [
               {
-                "latex": "\\Gamma\\text{ and }L\\text{ are parallel, and }\\Gamma\\text{ lies below }L\\text{ by a vertical distance of }1.",
+                "latex": "$\\Gamma$ and $L$ are parallel, and $\\Gamma$ lies below $L$ by a vertical distance of $1$.",
+                "markCode": "1A+1A"
+              }
+            ]
+          },
+          "stemZh": "描述 $\\Gamma$ 與 $L$ 的幾何關係。",
+          "answerZh": "$\\Gamma // L$，且在 $L$ 下方1單位。",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$\\Gamma$ 與 $L$ 平行，且 $\\Gamma$ 在 $L$ 下方的鉛垂距離為 $1$。",
+                "latex": "$\\Gamma$ and $L$ are parallel, and $\\Gamma$ lies below $L$ by a vertical distance of $1$.",
                 "markCode": "1A+1A"
               }
             ]
@@ -62,9 +74,42 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "求 $\\Gamma$ 的方程。",
+          "answerZh": "$x-3y-6=0$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\dfrac{x}{3}+\\dfrac{y}{-1}=1",
+                "latex": "\\dfrac{x}{3}+\\dfrac{y}{-1}=1",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "y=\\dfrac{x}{3}-1",
+                "latex": "y=\\dfrac{x}{3}-1",
+                "markCode": ""
+              },
+              {
+                "textZh": "y=\\dfrac{x}{3}-1-1",
+                "latex": "y=\\dfrac{x}{3}-1-1",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "x-3y-6=0",
+                "latex": "x-3y-6=0",
+                "markCode": "1A"
+              }
+            ]
           }
         }
-      ]
+      ],
+      "stemZh": "",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     },
     {
       "id": "q14b",
@@ -80,7 +125,7 @@
           "marks": null,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{yes}$",
+          "answer": "yes",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -91,7 +136,29 @@
                 "latex": "6-3(0)-6=0"
               },
               {
-                "latex": "\\text{Thus }\\Gamma\\text{ passes through }Q.",
+                "latex": "Thus $\\Gamma$ passes through $Q$.",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "$\\Gamma$ 是否經過 $Q$？試解釋你的答案。",
+          "answerZh": "是的",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "Q=(6,0)",
+                "latex": "Q=(6,0)",
+                "markCode": ""
+              },
+              {
+                "textZh": "6-3(0)-6=0",
+                "latex": "6-3(0)-6=0",
+                "markCode": ""
+              },
+              {
+                "textZh": "因此 $\\Gamma$ 經過 $Q$。",
+                "latex": "Thus $\\Gamma$ passes through $Q$.",
                 "markCode": "1A"
               }
             ]
@@ -109,11 +176,11 @@
             "source": "official",
             "steps": [
               {
-                "latex": "HQ=KQ=\\text{radius of }C",
+                "latex": "$HQ=KQ=$ radius of $C$",
                 "markCode": "1M"
               },
               {
-                "latex": "AF=BG=\\text{perpendicular distance from }L\\text{ to }\\Gamma",
+                "latex": "$AF=BG=$ perpendicular distance from $L$ to $\\Gamma$",
                 "markCode": "1M"
               },
               {
@@ -124,9 +191,42 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "若 $L$ 與 $C$ 相交於 $A$ 及 $B$，而 $\\Gamma$ 與 $C$ 相交於 $H$ 及 $K$，求 $\\triangle AQH$ 的面積與 $\\triangle BQK$ 的面積之比。",
+          "answerZh": "$1:1$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$HQ=KQ=$ $C$ 的半徑。",
+                "latex": "$HQ=KQ=$ radius of $C$",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$AF=BG=$ 由 $L$ 至 $\\Gamma$ 的垂直距離。",
+                "latex": "$AF=BG=$ perpendicular distance from $L$ to $\\Gamma$",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "\\dfrac{1}{2}HQ\\cdot AF:\\dfrac{1}{2}KQ\\cdot BG",
+                "latex": "\\dfrac{1}{2}HQ\\cdot AF:\\dfrac{1}{2}KQ\\cdot BG",
+                "markCode": ""
+              },
+              {
+                "textZh": "=1:1",
+                "latex": "=1:1",
+                "markCode": "1A"
+              }
+            ]
           }
         }
-      ]
+      ],
+      "stemZh": "圓 $C$ 的方程是 $(x-6)^{2}+y^{2}=4$。把 $C$ 的圓心記為 $Q$。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -141,5 +241,13 @@
     ],
     "strand": "Measures, Shape and Space"
   },
+  "stemZh": "兩條平行直線 $L$ 及 $\\ell$ 的 $y$ 截距分別是 $-1$ 及 $-3$，而 $L$ 的 $x$ 截距是 $3$。$P$ 是直角坐標平面上的動點，使得 $P$ 至 $L$ 的垂直距離等於 $P$ 至 $\\ell$ 的垂直距離。把 $P$ 的軌跡記為 $\\Gamma$。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
   "isRefined": false
 }

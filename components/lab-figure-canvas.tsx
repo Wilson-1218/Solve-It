@@ -8,9 +8,12 @@ import {
   buildLabFigureModel,
   circleArcPath,
   computeLabCrop,
+  computeLabPoints,
+  equalTickPaths,
   type LabPoint2D,
   parallelChevronPaths,
   polygonCentroid,
+  rightAngleSquarePath,
   segmentMidpoint,
 } from "@/lib/lab/figure-render.mjs";
 import type { HighlightSpec, HighlightTone, LabOverlaySpec } from "@/lib/lab/types";
@@ -216,6 +219,9 @@ function OverlayElements({
         const chevrons = seg.parallelCount
           ? parallelChevronPaths(a, b, seg.parallelCount, 9)
           : [];
+        const ticks = seg.tickCount
+          ? equalTickPaths(a, b, seg.tickCount, 8)
+          : [];
         const mid = segmentMidpoint(a, b, seg.labelOffset);
         const pillW = seg.label ? estimatePillWidth(seg.label) : 0;
         return (
@@ -245,7 +251,29 @@ function OverlayElements({
               </>
             ) : null}
             {chevrons.map((d, ci) => (
-              <g key={ci}>
+              <g key={`ch-${ci}`}>
+                {seg.strokeHidden ? (
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth={5.2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                ) : null}
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={style.ink}
+                  strokeWidth={seg.strokeHidden ? 2.8 : 2.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
+            ))}
+            {ticks.map((d, ti) => (
+              <g key={`tk-${ti}`}>
                 {seg.strokeHidden ? (
                   <path
                     d={d}
@@ -302,6 +330,41 @@ function OverlayElements({
         const a2 = pts[ang.arm2];
         if (!v || !a1 || !a2) return null;
         const style = TONE_STYLE[ang.tone];
+        if (ang.rightAngle) {
+          const sq = rightAngleSquarePath(v, a1, a2, ang.radius ?? 14);
+          const lx = sq.labelX + (ang.labelOffset?.[0] || 0);
+          const ly = sq.labelY + (ang.labelOffset?.[1] || 0);
+          return (
+            <g key={`${keyPrefix}-ang-${index}`}>
+              <path d={sq.wedgePath} fill={style.fill} stroke="none" />
+              <path
+                d={sq.squarePath}
+                fill="none"
+                stroke={style.ink}
+                strokeWidth={2.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {ang.label ? (
+                <text
+                  x={lx}
+                  y={ly}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  stroke="#ffffff"
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                  paintOrder="stroke fill"
+                  fontSize={13.5}
+                  fontWeight={700}
+                >
+                  {ang.label}
+                </text>
+              ) : null}
+            </g>
+          );
+        }
         const geom = angleWedgeGeometry(
           v,
           a1,
@@ -428,9 +491,18 @@ export function LabFigureCanvas({
     [templateOps, activeMarkOps, showMarks, fixedCrop],
   );
 
+  const overlayPts = useMemo(
+    () =>
+      allPossibleMarkOps.length > 0
+        ? computeLabPoints(templateOps, allPossibleMarkOps, fixedCrop)
+        : model.pointsById,
+    [templateOps, allPossibleMarkOps, fixedCrop, model.pointsById],
+  );
+
   const filteredPersistent = useMemo(() => {
     const claimedAngles = new Set<string>();
     const claimedSegChevrons = new Set<string>();
+    const claimedSegTicks = new Set<string>();
     const claimedSegLabels = new Set<string>();
     const claimedPolyLabels = new Set<string>();
 
@@ -440,6 +512,7 @@ export function LabFigureCanvas({
       }
       for (const s of activeHighlight.segments || []) {
         if (s.parallelCount) claimedSegChevrons.add(segmentKey(s.a, s.b));
+        if (s.tickCount) claimedSegTicks.add(segmentKey(s.a, s.b));
         if (s.label) claimedSegLabels.add(segmentKey(s.a, s.b));
       }
       for (const p of activeHighlight.polygons || []) {
@@ -461,10 +534,11 @@ export function LabFigureCanvas({
           return {
             ...s,
             parallelCount: claimedSegChevrons.has(sk) ? undefined : s.parallelCount,
+            tickCount: claimedSegTicks.has(sk) ? undefined : s.tickCount,
             label: claimedSegLabels.has(sk) ? undefined : s.label,
           };
         })
-        .filter((s) => !(s.strokeHidden && !s.parallelCount && !s.label));
+        .filter((s) => !(s.strokeHidden && !s.parallelCount && !s.tickCount && !s.label));
       const polygons = (item.overlay.polygons || [])
         .map((p) => {
           const pk = polygonKey(p.points);
@@ -479,6 +553,7 @@ export function LabFigureCanvas({
       for (const s of segments) {
         const sk = segmentKey(s.a, s.b);
         if (s.parallelCount) claimedSegChevrons.add(sk);
+        if (s.tickCount) claimedSegTicks.add(sk);
         if (s.label) claimedSegLabels.add(sk);
       }
       for (const p of polygons) {
@@ -608,7 +683,7 @@ export function LabFigureCanvas({
     if (pointers.current.size < 2) pinch.current = null;
   }
 
-  const pts = model.pointsById;
+  const pts = overlayPts;
   const markedLabel =
     auxLineCount > 0
       ? zh

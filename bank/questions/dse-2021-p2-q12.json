@@ -45,7 +45,44 @@
         "latex": "w=\\dfrac{kx^{2}}{y^{3}}\\Rightarrow \\dfrac{x^{2}}{wy^{3}}=\\dfrac{1}{k}"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "若$w$正變於$x$的平方，且反變於$y$的立方，則下列何者必為常數？",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{x}{w^{2}y^{6}}$"
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{x^{2}}{wy^{3}}$"
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{w}{x^{2}y^{3}}$"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{w^{2}}{xy^{2}}$"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "w=\\dfrac{kx^{2}}{y^{3}}\\Rightarrow \\dfrac{x^{2}}{wy^{3}}=\\dfrac{1}{k}",
+        "latex": "w=\\dfrac{kx^{2}}{y^{3}}\\Rightarrow \\dfrac{x^{2}}{wy^{3}}=\\dfrac{1}{k}",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

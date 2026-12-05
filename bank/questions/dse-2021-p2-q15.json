@@ -43,13 +43,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{Base area}=96\\sqrt{3},\\text{ so the height}=\\sqrt{3}."
+        "latex": "Base area $=96\\sqrt{3}$, so the height $=\\sqrt{3}$."
       },
       {
-        "latex": "\\text{Total surface area}=240\\sqrt{3}\\approx 416\\,\\mathrm{cm}^{2}"
+        "latex": "Total surface area $=240\\sqrt{3}\\approx 416\\,\\mathrm{cm}^{2}$"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "某實心直立棱柱的底是正6邊形，邊長為$8$ cm。若該棱柱的體積為$288$ cm$^{3}$，求該棱柱的總表面面積，準確至最接近的cm$^{2}$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$166$ cm$^{2}$"
+    },
+    {
+      "label": "B.",
+      "text": "$249$ cm$^{2}$"
+    },
+    {
+      "label": "C.",
+      "text": "$416$ cm$^{2}$"
+    },
+    {
+      "label": "D.",
+      "text": "$748$ cm$^{2}$"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "底面積$=96\\sqrt{3}$，故高$=\\sqrt{3}$。",
+        "latex": "Base area $=96\\sqrt{3}$, so the height $=\\sqrt{3}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "總表面面積$=240\\sqrt{3}\\approx 416\\,\\mathrm{cm}^{2}$",
+        "latex": "Total surface area $=240\\sqrt{3}\\approx 416\\,\\mathrm{cm}^{2}$",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

@@ -22,24 +22,61 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The slope of }L_{1}=\\dfrac{6-3}{2-0}=\\dfrac{3}{2}"
+            "latex": "The slope of $L_{1}=\\dfrac{6-3}{2-0}=\\dfrac{3}{2}$"
           },
           {
-            "latex": "\\text{The equation of }L_{1}\\text{ is }y-3=\\dfrac{3}{2}(x-0)"
+            "latex": "The equation of $L_{1}$ is $y-3=\\dfrac{3}{2}(x-0)$"
           },
           {
             "latex": "3x-2y+6=0",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{The equation of }L_{2}\\text{ is }y-6=\\dfrac{-2}{3}(x-2)"
+            "latex": "The equation of $L_{2}$ is $y-6=\\dfrac{-2}{3}(x-2)$"
           },
           {
             "latex": "2x+3y-22=0",
             "markCode": "1A"
           },
           {
-            "latex": "\\text{Thus, the system of inequalities is }3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0.",
+            "latex": "Thus, the system of inequalities is $3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "已知$R$表示一不等式組的解。求該不等式組。",
+      "answerZh": "$3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$L_{1}$的斜率$=\\dfrac{6-3}{2-0}=\\dfrac{3}{2}$。",
+            "latex": "The slope of $L_{1}=\\dfrac{6-3}{2-0}=\\dfrac{3}{2}$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$L_{1}$的方程為$y-3=\\dfrac{3}{2}(x-0)$。",
+            "latex": "The equation of $L_{1}$ is $y-3=\\dfrac{3}{2}(x-0)$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$3x-2y+6=0$",
+            "latex": "3x-2y+6=0",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$L_{2}$的方程為$y-6=\\dfrac{-2}{3}(x-2)$。",
+            "latex": "The equation of $L_{2}$ is $y-6=\\dfrac{-2}{3}(x-2)$",
+            "markCode": ""
+          },
+          {
+            "textZh": "$2x+3y-22=0$",
+            "latex": "2x+3y-22=0",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "因此，該不等式組為$3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0$。",
+            "latex": "Thus, the system of inequalities is $3x-2y+6\\ge 0,\\ 2x+3y-22\\le 0,\\ y\\ge 0$.",
             "markCode": "1A"
           }
         ]
@@ -57,20 +94,52 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The vertices of }R\\text{ are }(-2,0),\\ (2,6)\\text{ and }(11,0)."
+            "latex": "The vertices of $R$ are $(-2,0),\\ (2,6)$ and $(11,0)$."
           },
           {
-            "latex": "\\text{When }x=-2\\text{ and }y=0,\\ 8x-5y=-16.",
+            "latex": "When $x=-2$ and $y=0,\\ 8x-5y=-16$.",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{When }x=2\\text{ and }y=6,\\ 8x-5y=-14."
+            "latex": "When $x=2$ and $y=6,\\ 8x-5y=-14$."
           },
           {
-            "latex": "\\text{When }x=11\\text{ and }y=0,\\ 8x-5y=88."
+            "latex": "When $x=11$ and $y=0,\\ 8x-5y=88$."
           },
           {
-            "latex": "\\text{Thus, the least value of }8x-5y\\text{ is }-16.",
+            "latex": "Thus, the least value of $8x-5y$ is $-16$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求$8x-5y$的最小值，其中$(x,y)$為位於$R$內的一點。",
+      "answerZh": "$-16$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$R$的頂點為$(-2,0),\\ (2,6)$及$(11,0)$。",
+            "latex": "The vertices of $R$ are $(-2,0),\\ (2,6)$ and $(11,0)$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "當$x=-2$及$y=0,\\ 8x-5y=-16$。",
+            "latex": "When $x=-2$ and $y=0,\\ 8x-5y=-16$.",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "當$x=2$及$y=6,\\ 8x-5y=-14$。",
+            "latex": "When $x=2$ and $y=6,\\ 8x-5y=-14$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "當$x=11$及$y=0,\\ 8x-5y=88$。",
+            "latex": "When $x=11$ and $y=0,\\ 8x-5y=88$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$8x-5y$的最小值為$-16$。",
+            "latex": "Thus, the least value of $8x-5y$ is $-16$.",
             "markCode": "1A"
           }
         ]
@@ -87,6 +156,14 @@
       "cp-10"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "直線$L_{1}$與$L_{2}$互相垂直。$L_{1}$的$y$截距為3。已知$L_{1}$與$L_{2}$相交於點$(2,6)$。設$R$為由$L_{1}$、$L_{2}$及$x$軸所圍成的區域（包括邊界）。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

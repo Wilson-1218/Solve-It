@@ -51,16 +51,63 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{Let the side be }s.\\ E=(3s/4,0)\\text{ and }\\angle DEF=90^{\\circ}\\Rightarrow F=(s,3s/16)."
+        "latex": "Let the side be $s.\\ E=(3s/4,0)$ and $\\angle DEF=90^{\\circ}\\Rightarrow F=(s,3s/16)$."
       },
       {
-        "latex": "\\text{Area of }\\triangle DEF=\\dfrac{25s^{2}}{128}=25\\Rightarrow s^{2}=128."
+        "latex": "Area of $\\triangle DEF=\\dfrac{25s^{2}}{128}=25\\Rightarrow s^{2}=128$."
       },
       {
-        "latex": "\\text{Area of }\\triangle CDF=\\dfrac{13s^{2}}{32}=52\\,\\mathrm{cm}^{2}"
+        "latex": "Area of $\\triangle CDF=\\dfrac{13s^{2}}{32}=52\\,\\mathrm{cm}^{2}$"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "圖中，$ABCD$是一正方形。設$E$及$F$分別為$AB$及$BC$上的點，使$AE=3BE$及$\\angle DEF=90^{\\circ}$。若$\\triangle DEF$的面積為$25$ cm$^{2}$，則$\\triangle CDF$的面積是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$48$ cm$^{2}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$50$ cm$^{2}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$52$ cm$^{2}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$75$ cm$^{2}$。"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "設邊長為$s.\\ E=(3s/4,0)$，且$\\angle DEF=90^{\\circ}\\Rightarrow F=(s,3s/16)$。",
+        "latex": "Let the side be $s.\\ E=(3s/4,0)$ and $\\angle DEF=90^{\\circ}\\Rightarrow F=(s,3s/16)$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$\\triangle DEF=\\dfrac{25s^{2}}{128}=25\\Rightarrow s^{2}=128$。",
+        "latex": "Area of $\\triangle DEF=\\dfrac{25s^{2}}{128}=25\\Rightarrow s^{2}=128$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$\\triangle CDF=\\dfrac{13s^{2}}{32}=52\\,\\mathrm{cm}^{2}$",
+        "latex": "Area of $\\triangle CDF=\\dfrac{13s^{2}}{32}=52\\,\\mathrm{cm}^{2}$",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

@@ -1,7 +1,7 @@
 import { lessons, questions } from "@/lib/catalogue";
 import { getMethod, methods } from "@/lib/catalogue/methods";
 import { loadBankQuestions } from "@/lib/bank/load";
-import type { Bilingual } from "@/lib/bank/types";
+import { GUIDED_BY_QUESTION_ID } from "@/lib/lab/prototypes";
 
 export type MethodHit = {
   href: string;
@@ -24,11 +24,6 @@ const aliases: Record<string, string> = {
   餘弦公式: "cosine-rule",
   三角形面積公式: "area-formula",
 };
-
-function textOf(value: Bilingual | string | undefined) {
-  if (!value) return "";
-  return typeof value === "string" ? value : value["zh-HK"];
-}
 
 export function methodList() {
   return Object.values(methods);
@@ -138,11 +133,16 @@ export function hitsForMethod(methodId: string): MethodHit[] {
     });
   }
   for (const question of loadBankQuestions()) {
-    const named = question.solveIt?.methods || [];
-    const chips = (question.solveIt?.calculate?.steps || []).map((step) => textOf(step.chip).trim());
+    const guided = GUIDED_BY_QUESTION_ID[question.id];
+    if (!guided) continue;
+    const chips = [
+      ...guided.translations.flatMap((t) => t.reasonChips),
+      ...guided.backwardNodes.flatMap((n) => n.reasonChips),
+      ...guided.forwardSteps.flatMap((s) => s.reasonChips),
+    ].map((chip) => chip.label["zh-HK"].trim());
     const chipIds = chips.map((chip) => aliases[chip]).filter(Boolean);
     const labelHit = chips.some((chip) => chip.includes(method.label["zh-HK"]));
-    if (!named.includes(methodId) && !chipIds.includes(methodId) && !labelHit) continue;
+    if (!chipIds.includes(methodId) && !labelHit) continue;
     hits.push({
       href: `/papers/${question.year}/${question.paper.toLowerCase()}#${question.id}`,
       title: `${question.year} ${question.paper} Q${question.qNo}`,

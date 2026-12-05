@@ -4,68 +4,57 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-function isRefined(question) {
-  const locate = question?.solveIt?.locate;
-  const steps = question?.solveIt?.calculate?.steps;
-  return Boolean(locate?.prompt && Array.isArray(steps) && steps.length);
+function normalizeZhTerms(value) {
+  return typeof value === "string" ? value.replace(/弦切角(定理)?/g, "交錯弓形的圓周角") : value;
 }
 
-function hasFigureOps(question) {
-  const visit = (node) => {
-    if (node?.figure?.ops?.length) return true;
-    return (node?.parts || []).some(visit);
-  };
-  return visit(question);
-}
-
-function deriveCalculate(marking, answer) {
-  const steps = (marking?.steps || [])
-    .filter((step) => step && typeof step.latex === "string" && step.latex.trim())
-    .map((step) => ({
-      tex: step.latex,
-      ...(step.markCode ? { mark: step.markCode } : {}),
-    }));
-  if (!steps.length && !answer) return null;
-  return {
-    chosen: { "zh-HK": "評卷參考", en: "Marking scheme" },
-    reason: {
-      "zh-HK": "按官方評卷參考，逐步寫出方法分與答案分。",
-      en: "Follow the official marking scheme, one method mark and answer mark at a time.",
-    },
-    steps: steps.length ? steps : [{ tex: String(answer).replace(/^\$/, "").replace(/\$$/, ""), mark: "1A" }],
-    ...(answer ? { result: { "zh-HK": answer, en: answer } } : {}),
-  };
-}
-
-function graftSolutions(incomingParts, localParts) {
-  return (incomingParts || []).map((part) => {
-    const match = (localParts || []).find((item) => item && (item.id === part.id || item.label === part.label));
-    const next = { ...part };
-    if (match?.solveItSolution) next.solveItSolution = match.solveItSolution;
-    if (part.parts || match?.parts) next.parts = graftSolutions(part.parts || [], match?.parts || []);
-    return next;
-  });
-}
-
-function hasSchemaSolution(question) {
-  if (!question) return false;
-  if (question.solveItSolution) return true;
-  const walk = (parts) => (parts || []).some((part) => part?.solveItSolution || walk(part.parts));
-  return walk(question.parts);
-}
-
-export function mergePaperQuestion(incoming, local) {
-  const next = structuredClone(incoming);
-  delete next.refined;
-  delete next.solveIt;
-  delete next.figureRender;
-  delete next.solveItSolution;
-  next.isRefined = false;
-  if (hasSchemaSolution(local)) {
-    if (local.solveItSolution) next.solveItSolution = local.solveItSolution;
-    next.parts = graftSolutions(next.parts || [], local.parts || []);
-    next.isRefined = Boolean(local.isRefined || hasSchemaSolution(next));
+function normalizeZhDeep(value) {
+  if (typeof value === "string") return normalizeZhTerms(value);
+  if (Array.isArray(value)) return value.map((item) => normalizeZhDeep(item));
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [key, item] of Object.entries(value)) {
+      out[key] = normalizeZhDeep(item);
+    }
+    return out;
   }
+  return value;
+}
+
+function cleanNode(node) {
+  if (!node || typeof node !== "object") return;
+  delete node.refined;
+  delete node.solveIt;
+  delete node.figureRender;
+  delete node.solveItSolution;
+  if (typeof node.stemZh === "string") node.stemZh = normalizeZhTerms(node.stemZh);
+  if (typeof node.answerZh === "string") node.answerZh = normalizeZhTerms(node.answerZh);
+  if (node.tableZh !== undefined && node.tableZh !== null) {
+    node.tableZh = normalizeZhDeep(node.tableZh);
+  }
+  if (Array.isArray(node.choicesZh)) {
+    for (const choice of node.choicesZh) {
+      if (choice && typeof choice.text === "string") {
+        choice.text = normalizeZhTerms(choice.text);
+      }
+    }
+  }
+  if (Array.isArray(node.markingSchemeZh?.steps)) {
+    for (const step of node.markingSchemeZh.steps) {
+      if (step && typeof step.textZh === "string") {
+        step.textZh = normalizeZhTerms(step.textZh);
+      }
+    }
+  }
+  if (Array.isArray(node.parts)) {
+    for (const part of node.parts) cleanNode(part);
+  }
+}
+
+export function mergePaperQuestion(incoming) {
+  const next = structuredClone(incoming);
+  cleanNode(next);
+  next.isRefined = false;
   return next;
 }
 

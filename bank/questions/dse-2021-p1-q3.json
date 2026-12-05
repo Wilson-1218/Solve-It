@@ -29,6 +29,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "$6x^{2}+xy-2y^{2}$，",
+      "answerZh": "$(2x-y)(3x+2y)$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$6x^{2}+xy-2y^{2}$",
+            "latex": "6x^{2}+xy-2y^{2}",
+            "markCode": ""
+          },
+          {
+            "textZh": "$=(2x-y)(3x+2y)$",
+            "latex": "=(2x-y)(3x+2y)",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -57,6 +74,33 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "$8x-4y-6x^{2}-xy+2y^{2}$。",
+      "answerZh": "$(2x-y)(4-3x-2y)$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$8x-4y-6x^{2}-xy+2y^{2}$",
+            "latex": "8x-4y-6x^{2}-xy+2y^{2}",
+            "markCode": ""
+          },
+          {
+            "textZh": "$=8x-4y-(2x-y)(3x+2y)$",
+            "latex": "=8x-4y-(2x-y)(3x+2y)",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$=4(2x-y)-(2x-y)(3x+2y)$",
+            "latex": "=4(2x-y)-(2x-y)(3x+2y)",
+            "markCode": ""
+          },
+          {
+            "textZh": "$=(2x-y)(4-3x-2y)$",
+            "latex": "=(2x-y)(4-3x-2y)",
+            "markCode": "1A"
+          }
+        ]
       }
     }
   ],
@@ -69,6 +113,14 @@
       "jr-11"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "因式分解。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

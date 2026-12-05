@@ -49,10 +49,57 @@
         "latex": "6-7x>20\\Rightarrow x<-2"
       },
       {
-        "latex": "\\text{The union is }x<-2"
+        "latex": "The union is $x<-2$"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "$9x+8\\leq 4(x-3)$或$6-7x>20$的解是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$x\\leq -4$。"
+    },
+    {
+      "label": "B.",
+      "text": "$x\\geq -4$。"
+    },
+    {
+      "label": "C.",
+      "text": "$x<-2$。"
+    },
+    {
+      "label": "D.",
+      "text": "$x>-2$。"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "9x+8\\le 4(x-3)\\Rightarrow x\\le -4",
+        "latex": "9x+8\\le 4(x-3)\\Rightarrow x\\le -4",
+        "markCode": ""
+      },
+      {
+        "textZh": "6-7x>20\\Rightarrow x<-2",
+        "latex": "6-7x>20\\Rightarrow x<-2",
+        "markCode": ""
+      },
+      {
+        "textZh": "聯集是$x<-2$",
+        "latex": "The union is $x<-2$",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

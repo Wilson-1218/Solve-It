@@ -29,6 +29,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "$x^{2}-6xy+9y^{2}$，",
+      "answerZh": "$(x-3y)^{2}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "x^{2}-6xy+9y^{2}",
+            "latex": "x^{2}-6xy+9y^{2}",
+            "markCode": ""
+          },
+          {
+            "textZh": "=(x-3y)^{2}",
+            "latex": "=(x-3y)^{2}",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -57,6 +74,33 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "$x^{2}-6xy+9y^{2}+7x-21y$。",
+      "answerZh": "$(x-3y)(x-3y+7)$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "x^{2}-6xy+9y^{2}+7x-21y",
+            "latex": "x^{2}-6xy+9y^{2}+7x-21y",
+            "markCode": ""
+          },
+          {
+            "textZh": "=(x-3y)^{2}+7x-21y",
+            "latex": "=(x-3y)^{2}+7x-21y",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=(x-3y)^{2}+7(x-3y)",
+            "latex": "=(x-3y)^{2}+7(x-3y)",
+            "markCode": ""
+          },
+          {
+            "textZh": "=(x-3y)(x-3y+7)",
+            "latex": "=(x-3y)(x-3y+7)",
+            "markCode": "1A"
+          }
+        ]
       }
     }
   ],
@@ -70,6 +114,14 @@
       "cp-01"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "因式分解：",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

@@ -30,6 +30,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求該4名被選出的成員由4個不同部門提名的概率。",
+      "answerZh": "$\\dfrac{8}{13}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\dfrac{C_{4}^{8}(C_{1}^{2})^{4}}{C_{4}^{16}}",
+            "latex": "\\dfrac{C_{4}^{8}(C_{1}^{2})^{4}}{C_{4}^{16}}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=\\dfrac{8}{13}",
+            "latex": "=\\dfrac{8}{13}",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -52,6 +69,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求該4名被選出的成員由至多3個不同部門提名的概率。",
+      "answerZh": "$\\dfrac{5}{13}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "1-\\dfrac{8}{13}",
+            "latex": "1-\\dfrac{8}{13}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=\\dfrac{5}{13}",
+            "latex": "=\\dfrac{5}{13}",
+            "markCode": "1A"
+          }
+        ]
       }
     }
   ],
@@ -66,5 +100,13 @@
     ],
     "strand": "Data Handling"
   },
+  "stemZh": "某公司有8個部門。為組成一個16人的工作小組，每個部門提名2名代表。從該工作小組中隨機選出4名成員。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
   "isRefined": false
 }

@@ -49,7 +49,49 @@
         "latex": "45+7(4)=73"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "某考試中，分數的平均數是45分。一名男生得25分，其標準分是$-5$。若一名女生的標準分是$7$，則她的分數是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "answerZh": "C",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "4分。"
+    },
+    {
+      "label": "B.",
+      "text": "53分。"
+    },
+    {
+      "label": "C.",
+      "text": "73分。"
+    },
+    {
+      "label": "D.",
+      "text": "80分。"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "\\dfrac{25-45}{\\sigma}=-5\\Rightarrow \\sigma=4",
+        "latex": "\\dfrac{25-45}{\\sigma}=-5\\Rightarrow \\sigma=4",
+        "markCode": ""
+      },
+      {
+        "textZh": "45+7(4)=73",
+        "latex": "45+7(4)=73",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

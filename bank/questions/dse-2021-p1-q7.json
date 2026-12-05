@@ -26,6 +26,18 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "$\\angle POQ$，",
+      "answerZh": "$60^{\\circ}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$\\angle POQ=140^{\\circ}-80^{\\circ}=60^{\\circ}$",
+            "latex": "\\angle POQ=140^{\\circ}-80^{\\circ}=60^{\\circ}",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -40,7 +52,19 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{Since }\\triangle OPQ\\text{ is an equilateral triangle, we have }r=21.",
+            "latex": "Since $\\triangle OPQ$ is an equilateral triangle, we have $r=21$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "$r$，",
+      "answerZh": "$21$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "由於$\\triangle OPQ$為等邊三角形，故$r=21$。",
+            "latex": "Since $\\triangle OPQ$ is an equilateral triangle, we have $r=21$.",
             "markCode": "1A"
           }
         ]
@@ -58,10 +82,27 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The perimeter of }\\triangle OPQ=3(21)",
+            "latex": "The perimeter of $\\triangle OPQ=3(21)$",
             "markCode": "1M"
           },
           {
+            "latex": "=63",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "$\\triangle OPQ$的周界。",
+      "answerZh": "$63$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "周界為$\\triangle OPQ=3(21)$。",
+            "latex": "The perimeter of $\\triangle OPQ=3(21)$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$=63$",
             "latex": "=63",
             "markCode": "1A"
           }
@@ -78,6 +119,14 @@
       "cp-14"
     ],
     "strand": "Measures, Shape and Space"
+  },
+  "stemZh": "在某極坐標系中，$O$為極點。點$P$及點$Q$的極坐標分別為$(r, 80^{\\circ})$及$(r, 140^{\\circ})$，其中$r$為正常數。已知$P$與$Q$之間的距離為21。求",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

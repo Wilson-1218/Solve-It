@@ -33,6 +33,28 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求 $k$ 的值，使得 $x-2$ 是 $kx^{3}-21x^{2}+24x-4$ 的因式。",
+      "answerZh": "$k=5$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "k(2^{3})-21(2^{2})+24(2)-4=0",
+            "latex": "k(2^{3})-21(2^{2})+24(2)-4=0",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "8k=40",
+            "latex": "8k=40",
+            "markCode": ""
+          },
+          {
+            "textZh": "k=5",
+            "latex": "k=5",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -74,6 +96,28 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "設 $P$ 的坐標為 $(m, 0)$。以 $m$ 表示矩形 $OPQR$ 的面積。",
+          "answerZh": "$15m^{3}-63m^{2}+72m$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "(0,\\ 15m^{2}-63m+72)",
+                "latex": "(0,\\ 15m^{2}-63m+72)",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "(m)(15m^{2}-63m+72)",
+                "latex": "(m)(15m^{2}-63m+72)",
+                "markCode": ""
+              },
+              {
+                "textZh": "=15m^{3}-63m^{2}+72m",
+                "latex": "=15m^{3}-63m^{2}+72m",
+                "markCode": "1A"
+              }
+            ]
           }
         },
         {
@@ -83,7 +127,7 @@
           "marks": 5,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{no}$",
+          "answer": "no",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -101,16 +145,59 @@
                 "latex": "(m-2)(5m-1)(m-2)=0"
               },
               {
-                "latex": "m=\\dfrac{1}{5}\\text{ or }m=2\\text{ (repeated)}"
+                "latex": "$m=\\dfrac{1}{5}$ or $m=2$ (repeated)"
               },
               {
-                "latex": "\\text{There are only 2 possible locations of }Q.",
+                "latex": "There are only 2 possible locations of $Q$.",
+                "markCode": "1A f.t."
+              }
+            ]
+          },
+          "stemZh": "是否有三個不同的 $Q$ 的位置，使得矩形 $OPQR$ 的面積為12？試解釋你的答案。",
+          "answerZh": "否",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "15m^{3}-63m^{2}+72m=12",
+                "latex": "15m^{3}-63m^{2}+72m=12",
+                "markCode": ""
+              },
+              {
+                "textZh": "5m^{3}-21m^{2}+24m-4=0",
+                "latex": "5m^{3}-21m^{2}+24m-4=0",
+                "markCode": ""
+              },
+              {
+                "textZh": "(m-2)(5m^{2}-11m+2)=0",
+                "latex": "(m-2)(5m^{2}-11m+2)=0",
+                "markCode": "1M+1A"
+              },
+              {
+                "textZh": "(m-2)(5m-1)(m-2)=0",
+                "latex": "(m-2)(5m-1)(m-2)=0",
+                "markCode": ""
+              },
+              {
+                "textZh": "$m=\\dfrac{1}{5}$ 或 $m=2$（重根）。",
+                "latex": "$m=\\dfrac{1}{5}$ or $m=2$ (repeated)",
+                "markCode": ""
+              },
+              {
+                "textZh": "$Q$ 只有2個可能的位置。",
+                "latex": "There are only 2 possible locations of $Q$.",
                 "markCode": "1A f.t."
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "圖4顯示 $y=15x^{2}-63x+72$ 的圖像。$Q$ 是該圖像在第一象限內的動點。$P$ 及 $R$ 分別是由 $Q$ 至 $x$ 軸及 $y$ 軸的垂足。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -125,5 +212,13 @@
     ],
     "strand": "Number and Algebra"
   },
+  "stemZh": "",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
   "isRefined": false
 }

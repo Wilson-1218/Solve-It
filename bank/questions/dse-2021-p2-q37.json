@@ -51,7 +51,54 @@
         "latex": "-4\\le k\\le 8"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "設$k$為常數。求$k$的取值範圍，使$x^{2}+kx+k+8\\geq 0$對任何實數$x$均成立。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$-8\\leq k\\leq 4$"
+    },
+    {
+      "label": "B.",
+      "text": "$-4\\leq k\\leq 8$"
+    },
+    {
+      "label": "C.",
+      "text": "$k\\leq -8$或$k\\geq 4$"
+    },
+    {
+      "label": "D.",
+      "text": "$k\\leq -4$或$k\\geq 8$"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "k^{2}-4(k+8)\\le 0",
+        "latex": "k^{2}-4(k+8)\\le 0",
+        "markCode": ""
+      },
+      {
+        "textZh": "(k-8)(k+4)\\le 0",
+        "latex": "(k-8)(k+4)\\le 0",
+        "markCode": ""
+      },
+      {
+        "textZh": "-4\\le k\\le 8",
+        "latex": "-4\\le k\\le 8",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

@@ -36,6 +36,33 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求 $AP$ 的長度。",
+      "answerZh": "$23.3\\,\\mathrm{cm}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\dfrac{PA}{\\sin\\angle PBA}=\\dfrac{AB}{\\sin\\angle APB}",
+            "latex": "\\dfrac{PA}{\\sin\\angle PBA}=\\dfrac{AB}{\\sin\\angle APB}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "\\dfrac{PA}{\\sin 60^{\\circ}}=\\dfrac{20}{\\sin(180^{\\circ}-72^{\\circ}-60^{\\circ})}",
+            "latex": "\\dfrac{PA}{\\sin 60^{\\circ}}=\\dfrac{20}{\\sin(180^{\\circ}-72^{\\circ}-60^{\\circ})}",
+            "markCode": ""
+          },
+          {
+            "textZh": "PA\\approx 23.30704256",
+            "latex": "PA\\approx 23.30704256",
+            "markCode": ""
+          },
+          {
+            "textZh": "PA\\approx 23.3",
+            "latex": "PA\\approx 23.3",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -88,6 +115,58 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "求 $\\alpha$。",
+          "answerZh": "$58.6^{\\circ}$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\dfrac{AF}{PA}=\\cos\\angle PAB",
+                "latex": "\\dfrac{AF}{PA}=\\cos\\angle PAB",
+                "markCode": ""
+              },
+              {
+                "textZh": "AF\\approx 7.20227224",
+                "latex": "AF\\approx 7.20227224",
+                "markCode": ""
+              },
+              {
+                "textZh": "AE\\approx\\dfrac{7.20227224}{\\cos 45^{\\circ}}\\approx 10.18555108",
+                "latex": "AE\\approx\\dfrac{7.20227224}{\\cos 45^{\\circ}}\\approx 10.18555108",
+                "markCode": ""
+              },
+              {
+                "textZh": "PE=\\sqrt{PA^{2}-AE^{2}}",
+                "latex": "PE=\\sqrt{PA^{2}-AE^{2}}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "PE\\approx 20.96360613",
+                "latex": "PE\\approx 20.96360613",
+                "markCode": ""
+              },
+              {
+                "textZh": "EG=FB=AB-AF\\approx 12.79772776",
+                "latex": "EG=FB=AB-AF\\approx 12.79772776",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "\\tan\\alpha=\\tan\\angle PGE=\\dfrac{PE}{EG}",
+                "latex": "\\tan\\alpha=\\tan\\angle PGE=\\dfrac{PE}{EG}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "\\alpha\\approx 58.59703733^{\\circ}",
+                "latex": "\\alpha\\approx 58.59703733^{\\circ}",
+                "markCode": ""
+              },
+              {
+                "textZh": "\\alpha\\approx 58.6^{\\circ}",
+                "latex": "\\alpha\\approx 58.6^{\\circ}",
+                "markCode": "1A"
+              }
+            ]
           }
         },
         {
@@ -116,9 +195,42 @@
                 "markCode": "1A f.t."
               }
             ]
+          },
+          "stemZh": "設 $\\beta$ 為 $PB$ 與底 $ABCD$ 的交角。$\\alpha$ 與 $\\beta$ 哪一個較大？試解釋你的答案。",
+          "answerZh": "$\\alpha$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\tan\\beta=\\tan\\angle PBE=\\dfrac{PE}{EB}",
+                "latex": "\\tan\\beta=\\tan\\angle PBE=\\dfrac{PE}{EB}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "EB>EG\\Rightarrow \\dfrac{PE}{EB}<\\dfrac{PE}{EG}",
+                "latex": "EB>EG\\Rightarrow \\dfrac{PE}{EB}<\\dfrac{PE}{EG}",
+                "markCode": ""
+              },
+              {
+                "textZh": "\\tan\\beta<\\tan\\alpha",
+                "latex": "\\tan\\beta<\\tan\\alpha",
+                "markCode": ""
+              },
+              {
+                "textZh": "\\beta<\\alpha",
+                "latex": "\\beta<\\alpha",
+                "markCode": "1A f.t."
+              }
+            ]
           }
         }
-      ]
+      ],
+      "stemZh": "設 $\\alpha$ 為平面 $PBCQ$ 與底 $ABCD$ 的交角。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -140,6 +252,14 @@
       "jr-17"
     ],
     "strand": "Measures, Shape and Space"
+  },
+  "stemZh": "圖5(a)顯示一個底為正方形的直立棱錐 $VABCD$，其中 $\\angle VAB=72^{\\circ}$。底的邊長是20 cm。設 $P$ 及 $Q$ 分別為 $VA$ 及 $VD$ 上的點，使得 $PQ$ 平行於 $BC$，且 $\\angle PBA=60^{\\circ}$。如圖5(b)所示，把棱錐 $VPBCQ$ 從 $VABCD$ 截去，製成一個幾何模型。",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

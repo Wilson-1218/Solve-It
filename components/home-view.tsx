@@ -10,22 +10,22 @@ const years = Array.from({ length: 15 }, (_, index) => 2026 - index);
 
 const cards = [
   {
-    zhTitle: "一頁一題，防劇透漸進解題",
-    enTitle: "One question at a time, with no spoilers",
-    zh: "每次只打開一道題。先看題幹和原題圖，答案與 1M／1A 留到你自己要看。可以逐步推導，或一次展開完整詳解。",
-    en: "One question is open at a time. You see the stem and the original figure first. The answer and the 1M/1A lines stay hidden until you ask. Step through the working, or open the full solution.",
+    zhTitle: "四階段思考流程：從標記到倒推",
+    enTitle: "Four-stage reasoning: from marking to backward thinking",
+    zh: "每道互動精講拆成 ① 標出直接資料 → ② 審題翻譯 → ③ 從所求倒推 → ④ 順向計算，逐層點擊即可看清為什麼要這樣添線與列式。",
+    en: "Each guided problem walks through ① Mark Direct Data → ② Translate Cues → ③ Work Backwards → ④ Solve Forwards, revealing why every construction line and equation fits.",
   },
   {
-    zhTitle: "260 幅互動向量圖，朱紅步進線",
-    enTitle: "260 interactive vector figures, with red step lines",
-    zh: "260 幅按試題 1:1 重繪的向量圖。逐步解題時，朱紅線跟著該步加到圖上。",
-    en: "260 vector figures are redrawn 1:1 from the papers. When you take the next step, the red construction lines for that step appear on the figure.",
+    zhTitle: "理由懸停高亮與累積疊圖",
+    enTitle: "Hoverable reason pills & accumulative overlays",
+    zh: "把滑鼠移到任何條件或定理膠囊，左圖即時高亮對應的角、邊、平行箭號與輔助線；在順向計算可同時訂選多步計出數值。",
+    en: "Hover any cue or theorem pill to highlight its exact angles, segments, parallel arrows, or auxiliary lines on the 1:1 SVG figure, and pin derived values cumulatively.",
   },
   {
-    zhTitle: "AI 解題器，社群共創題庫",
-    enTitle: "AI Solver, a bank built with the community",
-    zh: "把題號交給 AI，按 Solution Schema v2 生成 JSON。貼回本站即可逐步看到推導和朱紅線，並送入暫存題庫供審核。",
-    en: "Give an AI the question id and ask for Solution Schema v2 JSON. Paste it here to step through the working and the red lines, then send it to the staging bank for review.",
+    zhTitle: "2012–2026 中英雙語 DSE 完整題庫",
+    enTitle: "Full 2012–2026 bilingual HKDSE bank",
+    zh: "完整收錄 15 年共 961 道（卷一 286 ＋ 卷二 675）中英雙語題幹、選項與官方評卷參考，右上角「中文 | EN」一鍵切換。",
+    en: "All 15 years (961 questions: Paper 1: 286, Paper 2: 675) with bilingual Chinese/English stems, choices, and official marking schemes.",
   },
 ];
 
@@ -41,26 +41,30 @@ export function HomeView() {
         </h1>
         <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl">
           {zh
-            ? "香港 DSE 數學科（必修部分）一步一圖互動解題庫"
-            : "An interactive, one-step-at-a-time bank for HKDSE Mathematics (Compulsory Part)"}
+            ? "香港 DSE 數學科（必修部分）中英雙語互動解題平台"
+            : "A bilingual interactive study platform for HKDSE Mathematics (Compulsory Part)"}
         </p>
         <p className="mt-4 max-w-2xl leading-8 text-muted-foreground">
           {zh
-            ? "完整收錄 2012–2026 全 15 年共 961 道（卷一 286 ＋ 卷二 675）及 260 幅 1:1 向量重繪圖。不劇透，題眼定位 → 步進推導 → 圖上朱紅動態添線。"
-            : "All 15 years, 2012–2026: 961 questions (Paper 1: 286, Paper 2: 675) and 260 vector figures redrawn 1:1. Nothing is spoiled. Locate the cue, step through the working, then watch the red lines appear on the figure."}
+            ? "完整收錄 2012–2026 全 15 年共 961 道中英雙語試題及 260 幅 1:1 向量圖。標出資料 → 審題翻譯 → 從所求倒推 → 順向計算，帶你真正看懂每一步。"
+            : "All 15 years, 2012–2026: 961 bilingual questions and 260 1:1 vector figures. Mark givens, translate cues, work backwards from the target, then write forwards cleanly."}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Link href="/papers" className={entryClass}>
+          <Link href="/lab" className={entryClass}>
+            {zh ? "互動精講 · Wave 1" : "Guided Walkthroughs · Wave 1"}
+            <span className="mt-0.5 block text-xs font-normal opacity-80">
+              {zh ? "8 題 2025–2026 平面幾何與圓形" : "8 × 2025–2026 Geometry & Circles"}
+            </span>
+          </Link>
+          <Link href="/papers" className={cn(entryClass, "bg-white text-foreground border hover:bg-muted")}>
             {zh ? "按年份刷卷" : "Browse by year"}
-            <span className="mt-0.5 block text-xs font-normal opacity-80">2012–2026 Papers</span>
+            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">2012–2026 Papers</span>
           </Link>
-          <Link href="/topics" className={entryClass}>
+          <Link href="/topics" className={cn(entryClass, "bg-white text-foreground border hover:bg-muted")}>
             {zh ? "按課題攻堅" : "Work by topic"}
-            <span className="mt-0.5 block text-xs font-normal opacity-80">{zh ? "20 個必修單元" : "20 Compulsory units"} · Topics</span>
-          </Link>
-          <Link href="/solve" className={cn(entryClass, "bg-white text-foreground hover:bg-muted")}>
-            {zh ? "AI 解題器" : "AI Solver"}
-            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">AI Solver</span>
+            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+              {zh ? "20 個必修單元" : "20 Compulsory units"} · Topics
+            </span>
           </Link>
         </div>
       </section>

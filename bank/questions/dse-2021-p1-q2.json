@@ -41,5 +41,34 @@
       }
     ]
   },
+  "stemZh": "令$a$為公式$\\dfrac{4-3a}{b}=5$的主項。",
+  "answerZh": "$a=\\dfrac{4-5b}{3}$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$\\dfrac{4-3a}{b}=5$",
+        "latex": "\\dfrac{4-3a}{b}=5",
+        "markCode": ""
+      },
+      {
+        "textZh": "$4-3a=5b$",
+        "latex": "4-3a=5b",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$-3a=5b-4$",
+        "latex": "-3a=5b-4",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$a=\\dfrac{4-5b}{3}$",
+        "latex": "a=\\dfrac{4-5b}{3}",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
   "isRefined": false
 }

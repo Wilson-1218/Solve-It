@@ -43,13 +43,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{Let }Q=(a,b).\\text{ The altitude from }P\\text{ to }OQ\\text{ has slope }-3,\\text{ so }a=3b."
+        "latex": "Let $Q=(a,b)$. The altitude from $P$ to $OQ$ has slope $-3$, so $a=3b$."
       },
       {
-        "latex": "\\text{The altitude from }Q\\text{ to }OP\\text{ passes through }(21,-3),\\text{ so }b=10."
+        "latex": "The altitude from $Q$ to $OP$ passes through $(21,-3)$, so $b=10$."
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "設$O$為原點。點$P$的坐標是$(26,-18)$。若$\\triangle OPQ$的垂心的坐標是$(21,-3)$，則$Q$的$y$坐標是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$-30$。"
+    },
+    {
+      "label": "B.",
+      "text": "$-10$。"
+    },
+    {
+      "label": "C.",
+      "text": "$10$。"
+    },
+    {
+      "label": "D.",
+      "text": "$30$。"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "設$Q=(a,b)$。由$P$至$OQ$的高的斜率是$-3$，故$a=3b$。",
+        "latex": "Let $Q=(a,b)$. The altitude from $P$ to $OQ$ has slope $-3$, so $a=3b$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "由$Q$至$OP$的高經過$(21,-3)$，故$b=10$。",
+        "latex": "The altitude from $Q$ to $OP$ passes through $(21,-3)$, so $b=10$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

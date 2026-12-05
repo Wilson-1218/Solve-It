@@ -45,13 +45,60 @@
         "latex": "Q=(-7,-5)"
       },
       {
-        "latex": "\\text{Clockwise rotation by }90^{\\circ}\\text{ sends }(x,y)\\text{ to }(y,-x)."
+        "latex": "Clockwise rotation by $90^{\\circ}$ sends $(x,y)$ to $(y,-x)$."
       },
       {
-        "latex": "R=(-5,7),\\text{ so the }x\\text{-coordinate is }-5."
+        "latex": "$R=(-5,7)$, so the $x$-coordinate is $-5$."
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "點$P$的坐標是$(7,-5)$。把$P$對$y$軸反射至點$Q$。再把$Q$繞原點順時針旋轉$90^{\\circ}$至點$R$。求$R$的$x$坐標。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$-7$"
+    },
+    {
+      "label": "B.",
+      "text": "$-5$"
+    },
+    {
+      "label": "C.",
+      "text": "$5$"
+    },
+    {
+      "label": "D.",
+      "text": "$7$"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "Q=(-7,-5)",
+        "latex": "Q=(-7,-5)",
+        "markCode": ""
+      },
+      {
+        "textZh": "順時針旋轉$90^{\\circ}$把$(x,y)$變為$(y,-x)$。",
+        "latex": "Clockwise rotation by $90^{\\circ}$ sends $(x,y)$ to $(y,-x)$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$R=(-5,7)$，故$x$坐標是$-5$。",
+        "latex": "$R=(-5,7)$, so the $x$-coordinate is $-5$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

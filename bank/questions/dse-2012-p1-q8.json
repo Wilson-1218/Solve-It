@@ -37,6 +37,33 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "寫出圖1中的一對相似三角形，並求 $AE$。",
+      "answerZh": "$\\triangle AED\\sim\\triangle BEC,\\ AE=6\\,\\mathrm{cm}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\triangle AED\\sim\\triangle BEC",
+            "latex": "\\triangle AED\\sim\\triangle BEC",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "\\dfrac{AE}{BE}=\\dfrac{DE}{CE}",
+            "latex": "\\dfrac{AE}{BE}=\\dfrac{DE}{CE}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "AE=8\\cdot\\dfrac{15}{20}",
+            "latex": "AE=8\\cdot\\dfrac{15}{20}",
+            "markCode": ""
+          },
+          {
+            "textZh": "=6",
+            "latex": "=6",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -46,7 +73,7 @@
       "marks": 5,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{yes}$",
+      "answer": "yes",
       "markingScheme": {
         "source": "official",
         "steps": [
@@ -61,7 +88,34 @@
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Thus }\\triangle AEB\\text{ is right-angled, so }AC\\perp BD.",
+            "latex": "Thus $\\triangle AEB$ is right-angled, so $AC\\perp BD$.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "設 $AB=10\\,\\mathrm{cm}$。$AC$ 與 $BD$ 是否互相垂直？試解釋你的答案。",
+      "answerZh": "是的",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "AE^{2}+BE^{2}=6^{2}+8^{2}",
+            "latex": "AE^{2}+BE^{2}=6^{2}+8^{2}",
+            "markCode": ""
+          },
+          {
+            "textZh": "=100",
+            "latex": "=100",
+            "markCode": ""
+          },
+          {
+            "textZh": "=AB^{2}",
+            "latex": "=AB^{2}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "因此 $\\triangle AEB$ 為直角三角形，故 $AC\\perp BD$。",
+            "latex": "Thus $\\triangle AEB$ is right-angled, so $AC\\perp BD$.",
             "markCode": "1A f.t."
           }
         ]
@@ -88,5 +142,13 @@
     ],
     "strand": "Measures, Shape and Space"
   },
+  "stemZh": "圖1中，$AB$、$BC$、$CD$ 及 $AD$ 都是該圓的弦。$AC$ 與 $BD$ 相交於 $E$。已知 $BE=8\\,\\mathrm{cm}$，$CE=20\\,\\mathrm{cm}$ 及 $DE=15\\,\\mathrm{cm}$。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
   "isRefined": false
 }

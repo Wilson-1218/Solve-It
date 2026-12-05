@@ -53,13 +53,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{The }24\\text{ weights have lower quartile }62."
+        "latex": "The $24$ weights have lower quartile $62$."
       },
       {
-        "latex": "\\text{The number not less than }62\\text{ is }20,\\text{ so the probability is }\\dfrac{20}{24}=\\dfrac{5}{6}."
+        "latex": "The number not less than $62$ is $20$, so the probability is $\\dfrac{20}{24}=\\dfrac{5}{6}$."
       },
       {
-        "latex": "\\text{D}"
+        "latex": "D"
+      }
+    ]
+  },
+  "stemZh": "下面的莖葉圖顯示一組工人的體重（以kg為單位）的分佈。\n\n若從該組隨機選出一名工人，求所選工人的體重不小於該分佈的下四分位數的概率。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{1}{4}$"
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{1}{5}$"
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{1}{6}$"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{5}{6}$"
+    }
+  ],
+  "answerZh": "D",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "這$24$個體重的下四分位數是$62$。",
+        "latex": "The $24$ weights have lower quartile $62$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "不小於$62$的個數是$20$，故概率是$\\dfrac{20}{24}=\\dfrac{5}{6}$。",
+        "latex": "The number not less than $62$ is $20$, so the probability is $\\dfrac{20}{24}=\\dfrac{5}{6}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "D",
+        "latex": "D",
+        "markCode": ""
       }
     ]
   },

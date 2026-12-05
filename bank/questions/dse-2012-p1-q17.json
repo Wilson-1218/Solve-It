@@ -22,10 +22,27 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The radius of }C\\text{ is }10.",
+            "latex": "The radius of $C$ is $10$.",
             "markCode": "1A"
           },
           {
+            "latex": "(x-6)^{2}+(y-10)^{2}=10^{2}",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求 $C$ 的方程。",
+      "answerZh": "$(x-6)^{2}+(y-10)^{2}=10^{2}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$C$ 的半徑為 $10$。",
+            "latex": "The radius of $C$ is $10$.",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "(x-6)^{2}+(y-10)^{2}=10^{2}",
             "latex": "(x-6)^{2}+(y-10)^{2}=10^{2}",
             "markCode": "1A"
           }
@@ -65,6 +82,43 @@
             "latex": "\\left(\\dfrac{k}{2}-2,\\ \\dfrac{k}{2}+2\\right)"
           }
         ]
+      },
+      "stemZh": "直線 $L$ 的斜率及 $y$ 截距分別是 $-1$ 及 $k$。若 $L$ 與 $C$ 相交於 $A$ 及 $B$，以 $k$ 表示 $AB$ 的中點的坐標。",
+      "answerZh": "$\\left(\\dfrac{k}{2}-2,\\ \\dfrac{k}{2}+2\\right)$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "y=-x+k",
+            "latex": "y=-x+k",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "(x-6)^{2}+(-x+k-10)^{2}=10^{2}",
+            "latex": "(x-6)^{2}+(-x+k-10)^{2}=10^{2}",
+            "markCode": ""
+          },
+          {
+            "textZh": "2x^{2}-2(k-4)x+(k-10)^{2}-64=0",
+            "latex": "2x^{2}-2(k-4)x+(k-10)^{2}-64=0",
+            "markCode": ""
+          },
+          {
+            "textZh": "x_{0}=\\dfrac{k-4}{2}=\\dfrac{k}{2}-2",
+            "latex": "x_{0}=\\dfrac{k-4}{2}=\\dfrac{k}{2}-2",
+            "markCode": "1M+1A"
+          },
+          {
+            "textZh": "y_{0}=-\\left(\\dfrac{k}{2}-2\\right)+k=\\dfrac{k}{2}+2",
+            "latex": "y_{0}=-\\left(\\dfrac{k}{2}-2\\right)+k=\\dfrac{k}{2}+2",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "\\left(\\dfrac{k}{2}-2,\\ \\dfrac{k}{2}+2\\right)",
+            "latex": "\\left(\\dfrac{k}{2}-2,\\ \\dfrac{k}{2}+2\\right)",
+            "markCode": ""
+          }
+        ]
       }
     }
   ],
@@ -79,5 +133,13 @@
     ],
     "strand": "Measures, Shape and Space"
   },
+  "stemZh": "圓 $C$ 的圓心的坐標是 $(6, 10)$。已知 $x$ 軸是 $C$ 的切線。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
   "isRefined": false
 }

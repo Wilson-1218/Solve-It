@@ -43,13 +43,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "S=(b^{-a},0)\\text{ and }T=(1,0)"
+        "latex": "$S=(b^{-a},0)$ and $T=(1,0)$"
       },
       {
         "latex": "OT:OS=1:b^{-a}=b^{a}:1"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "設$a$、$b$及$c$為正常數。在同一直角坐標平面上，$y=a+\\log_{b}x$的圖像與$y=\\log_{c}x$的圖像分別與$x$軸相交於點$S$及點$T$。把原點記為$O$。求$OT:OS$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$1:b^{a}$"
+    },
+    {
+      "label": "B.",
+      "text": "$1:c^{a}$"
+    },
+    {
+      "label": "C.",
+      "text": "$b^{a}:1$"
+    },
+    {
+      "label": "D.",
+      "text": "$c^{a}:1$"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$S=(b^{-a},0)$且$T=(1,0)$",
+        "latex": "$S=(b^{-a},0)$ and $T=(1,0)$",
+        "markCode": ""
+      },
+      {
+        "textZh": "OT:OS=1:b^{-a}=b^{a}:1",
+        "latex": "OT:OS=1:b^{-a}=b^{a}:1",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

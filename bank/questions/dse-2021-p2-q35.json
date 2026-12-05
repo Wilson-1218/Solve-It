@@ -42,19 +42,71 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\left|\\dfrac{\\alpha+i}{\\alpha-i}\\right|=1,\\text{ so }\\dfrac{1}{w}=\\overline{w}."
+        "latex": "$\\left|\\dfrac{\\alpha+i}{\\alpha-i}\\right|=1$, so $\\dfrac{1}{w}=\\overline{w}$."
       },
       {
-        "latex": "u=w+\\overline{w}\\text{ is real, and }v=w-\\overline{w}\\text{ has real part }0."
+        "latex": "$u=w+\\overline{w}$ is real, and $v=w-\\overline{w}$ has real part $0$."
       },
       {
-        "latex": "\\operatorname{Im}(2w)=2\\operatorname{Im}(w)\\ne\\operatorname{Im}(w)\\text{ in general.}"
+        "latex": "$\\operatorname{Im}(2w)=2\\operatorname{Im}(w)\\ne\\operatorname{Im}(w)$ in general."
       },
       {
-        "latex": "\\text{I and II only}"
+        "latex": "I and II only"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "設$\\alpha$為實數。定義$u=w+\\dfrac{1}{w}$及$v=w-\\dfrac{1}{w}$，其中$w=\\dfrac{\\alpha+i}{\\alpha-i}$。下列何者必須正確？\n\nI. $u$是實數。\n\nII. $v$的實部等於$0$。\n\nIII. $w$的虛部等於$2w$的虛部。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I 及 II"
+    },
+    {
+      "label": "B.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "C.",
+      "text": "只有 II 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "I、II 及 III"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$\\left|\\dfrac{\\alpha+i}{\\alpha-i}\\right|=1$，故$\\dfrac{1}{w}=\\overline{w}$。",
+        "latex": "$\\left|\\dfrac{\\alpha+i}{\\alpha-i}\\right|=1$, so $\\dfrac{1}{w}=\\overline{w}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$u=w+\\overline{w}$是實數，且$v=w-\\overline{w}$的實部是$0$。",
+        "latex": "$u=w+\\overline{w}$ is real, and $v=w-\\overline{w}$ has real part $0$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "一般而言，$\\operatorname{Im}(2w)=2\\operatorname{Im}(w)\\ne\\operatorname{Im}(w)$。",
+        "latex": "$\\operatorname{Im}(2w)=2\\operatorname{Im}(w)\\ne\\operatorname{Im}(w)$ in general.",
+        "markCode": ""
+      },
+      {
+        "textZh": "只有 I 及 II",
+        "latex": "I and II only",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

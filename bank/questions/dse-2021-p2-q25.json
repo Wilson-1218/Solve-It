@@ -52,7 +52,54 @@
         "latex": "x^{2}+y^{2}-10x-14y+72=0"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "點$M$及點$N$的坐標分別是$(5,7)$及$(6,8)$。設$P$為直角坐標平面上的動點，使$PM=MN$。求$P$的軌跡方程。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$x-y+2=0$"
+    },
+    {
+      "label": "B.",
+      "text": "$x+y-13=0$"
+    },
+    {
+      "label": "C.",
+      "text": "$x^{2}+y^{2}-10x-14y+72=0$"
+    },
+    {
+      "label": "D.",
+      "text": "$x^{2}+y^{2}-12x-16y+98=0$"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "MN=\\sqrt{2}",
+        "latex": "MN=\\sqrt{2}",
+        "markCode": ""
+      },
+      {
+        "textZh": "(x-5)^{2}+(y-7)^{2}=2",
+        "latex": "(x-5)^{2}+(y-7)^{2}=2",
+        "markCode": ""
+      },
+      {
+        "textZh": "x^{2}+y^{2}-10x-14y+72=0",
+        "latex": "x^{2}+y^{2}-10x-14y+72=0",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

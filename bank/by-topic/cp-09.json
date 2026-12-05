@@ -4,6 +4,13 @@
   "level": "compulsory",
   "strand": "Number and Algebra",
   "questionIds": [
-    "dse-2012-p1-q13"
+    "dse-2012-p1-q13",
+    "dse-2012-p2-q38",
+    "dse-2012-p2-q39",
+    "dse-2016-p2-q37",
+    "dse-2016-p2-q38",
+    "dse-2018-p2-q31",
+    "dse-2019-p1-q19",
+    "dse-2020-p2-q34"
   ]
 }

@@ -43,7 +43,7 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{The centre is }(9,10).\\text{ The line from the centre to }(s,t)\\text{ is perpendicular to a chord of slope }4."
+        "latex": "The centre is $(9,10)$. The line from the centre to $(s,t)$ is perpendicular to a chord of slope $4$."
       },
       {
         "latex": "\\dfrac{t-10}{s-9}=-\\dfrac{1}{4}"
@@ -52,7 +52,54 @@
         "latex": "s+4t-49=0"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
+      }
+    ]
+  },
+  "stemZh": "直線$L$的斜率是$4$。已知$L$與圓$x^{2}+y^{2}-18x-20y+96=0$相交於點$P$及點$Q$。若$PQ$的中點的坐標是$(s,t)$，下列何者必須正確？",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$s-4t-49=0$"
+    },
+    {
+      "label": "B.",
+      "text": "$s-4t+31=0$"
+    },
+    {
+      "label": "C.",
+      "text": "$s+4t-49=0$"
+    },
+    {
+      "label": "D.",
+      "text": "$s+4t+31=0$"
+    }
+  ],
+  "answerZh": "C",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "圓心是$(9,10)$。由圓心至$(s,t)$的直線垂直於斜率為$4$的弦。",
+        "latex": "The centre is $(9,10)$. The line from the centre to $(s,t)$ is perpendicular to a chord of slope $4$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "\\dfrac{t-10}{s-9}=-\\dfrac{1}{4}",
+        "latex": "\\dfrac{t-10}{s-9}=-\\dfrac{1}{4}",
+        "markCode": ""
+      },
+      {
+        "textZh": "s+4t-49=0",
+        "latex": "s+4t-49=0",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
       }
     ]
   },

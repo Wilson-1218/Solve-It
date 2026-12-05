@@ -22,16 +22,43 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{Let }d\\text{ be the common difference of the arithmetic sequence.}"
+            "latex": "Let $d$ be the common difference of the arithmetic sequence."
           },
           {
-            "latex": "A(1)+4d=26\\text{ and }A(1)+11d=61",
+            "latex": "$A(1)+4d=26$ and $A(1)+11d=61$",
             "markCode": "1M"
           },
           {
             "latex": "d=5"
           },
           {
+            "latex": "A(1)=6",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求$A(1)$。",
+      "answerZh": "$6$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "設$d$為該等差數列的公差。",
+            "latex": "Let $d$ be the common difference of the arithmetic sequence.",
+            "markCode": ""
+          },
+          {
+            "textZh": "$A(1)+4d=26$及$A(1)+11d=61$。",
+            "latex": "$A(1)+4d=26$ and $A(1)+11d=61$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$d=5$",
+            "latex": "d=5",
+            "markCode": ""
+          },
+          {
+            "textZh": "$A(1)=6$",
             "latex": "A(1)=6",
             "markCode": "1A"
           }
@@ -78,7 +105,59 @@
             "latex": "-35.33076667<k<33.93076667"
           },
           {
-            "latex": "\\text{Thus, the greatest value of }k\\text{ is }33.",
+            "latex": "Thus, the greatest value of $k$ is $33$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "設$\\log_2 G(n)=A(n)$對任一正整數$n$成立。求最大的$k$，使得$\\log_8\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)<999$。",
+      "answerZh": "$33$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$\\log_{8}\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)<999$",
+            "latex": "\\log_{8}\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)<999",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{\\log_{2}\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)}{\\log_{2}8}<999$",
+            "latex": "\\dfrac{\\log_{2}\\bigl(G(1)G(2)G(3)\\cdots G(k)\\bigr)}{\\log_{2}8}<999",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$\\log_{2}G(1)+\\log_{2}G(2)+\\cdots+\\log_{2}G(k)<2997$",
+            "latex": "\\log_{2}G(1)+\\log_{2}G(2)+\\cdots+\\log_{2}G(k)<2997",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$A(1)+A(2)+\\cdots+A(k)<2997$",
+            "latex": "A(1)+A(2)+\\cdots+A(k)<2997",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{k}{2}\\bigl(2(6)+(k-1)(5)\\bigr)<2997$",
+            "latex": "\\dfrac{k}{2}\\bigl(2(6)+(k-1)(5)\\bigr)<2997",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$5k^{2}+7k-5994<0$",
+            "latex": "5k^{2}+7k-5994<0",
+            "markCode": ""
+          },
+          {
+            "textZh": "$\\dfrac{-7-\\sqrt{7^{2}-4(5)(-5994)}}{2(5)}<k<\\dfrac{-7+\\sqrt{7^{2}-4(5)(-5994)}}{2(5)}$",
+            "latex": "\\dfrac{-7-\\sqrt{7^{2}-4(5)(-5994)}}{2(5)}<k<\\dfrac{-7+\\sqrt{7^{2}-4(5)(-5994)}}{2(5)}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$-35.33076667<k<33.93076667$",
+            "latex": "-35.33076667<k<33.93076667",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$k$的最大值為$33$。",
+            "latex": "Thus, the greatest value of $k$ is $33$.",
             "markCode": "1A"
           }
         ]
@@ -95,6 +174,14 @@
       "cp-03"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "設$A(n)$為一等差數列的第$n$項。已知$A(5)=26$及$A(12)=61$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

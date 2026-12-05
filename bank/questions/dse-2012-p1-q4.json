@@ -30,6 +30,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求艾達的日薪。",
+      "answerZh": "$\\$576$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "480(1+20\\%)",
+            "latex": "480(1+20\\%)",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=\\$576",
+            "latex": "=\\$576",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -39,7 +56,7 @@
       "marks": 4,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{Christine}$",
+      "answer": "Christine",
       "markingScheme": {
         "source": "official",
         "steps": [
@@ -51,7 +68,29 @@
             "latex": "=\\$600"
           },
           {
-            "latex": "\\text{Christine has the highest daily wage.}",
+            "latex": "Christine has the highest daily wage.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "誰的日薪最高？試解釋你的答案。",
+      "answerZh": "克麗絲汀",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\dfrac{480}{1-20\\%}",
+            "latex": "\\dfrac{480}{1-20\\%}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=\\$600",
+            "latex": "=\\$600",
+            "markCode": ""
+          },
+          {
+            "textZh": "克麗絲汀的日薪最高。",
+            "latex": "Christine has the highest daily wage.",
             "markCode": "1A f.t."
           }
         ]
@@ -68,5 +107,13 @@
     ],
     "strand": "Number and Algebra"
   },
+  "stemZh": "艾達的日薪較比利的日薪高20%，而比利的日薪較克麗絲汀的日薪低20%。已知比利的日薪為\\$480。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
   "isRefined": false
 }

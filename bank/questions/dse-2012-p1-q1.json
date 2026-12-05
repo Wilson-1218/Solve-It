@@ -34,5 +34,24 @@
       }
     ]
   },
+  "stemZh": "化簡$\\dfrac{m^{-12}n^{8}}{n^{3}}$，並以正指數表示你的答案。",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$\\dfrac{n^{5}}{m^{12}}$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "\\dfrac{m^{-12}n^{8}}{n^{3}}=m^{-12}n^{8-3}",
+        "latex": "\\dfrac{m^{-12}n^{8}}{n^{3}}=m^{-12}n^{8-3}",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "=\\dfrac{n^{5}}{m^{12}}",
+        "latex": "=\\dfrac{n^{5}}{m^{12}}",
+        "markCode": "1M+1A"
+      }
+    ]
+  },
   "isRefined": false
 }

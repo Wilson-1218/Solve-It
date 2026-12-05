@@ -42,13 +42,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{In regular octagon }ABCDEFGH,\\ AG\\parallel BF,\\ BD=EG,\\text{ and }\\angle CAG=90^{\\circ}=2\\angle BDH."
+        "latex": "In regular octagon $ABCDEFGH,\\ AG // BF,\\ BD=EG$, and $\\angle CAG=90^{\\circ}=2\\angle BDH$."
       },
       {
-        "latex": "\\text{I, II and III}"
+        "latex": "I, II and III"
       },
       {
-        "latex": "\\text{D}"
+        "latex": "D"
+      }
+    ]
+  },
+  "stemZh": "若$ABCDEFGH$是正8邊形，下列何者正確？\n\nI. $AG//BF$\n\nII. $BD=EG$\n\nIII. $\\angle CAG=2\\angle BDH$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I 及 II"
+    },
+    {
+      "label": "B.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "C.",
+      "text": "只有 II 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "I、II 及 III"
+    }
+  ],
+  "answerZh": "D",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "在正八邊形中，$ABCDEFGH,\\ AG // BF,\\ BD=EG$，且$\\angle CAG=90^{\\circ}=2\\angle BDH$。",
+        "latex": "In regular octagon $ABCDEFGH,\\ AG // BF,\\ BD=EG$, and $\\angle CAG=90^{\\circ}=2\\angle BDH$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "I、II 及 III",
+        "latex": "I, II and III",
+        "markCode": ""
+      },
+      {
+        "textZh": "D",
+        "latex": "D",
+        "markCode": ""
       }
     ]
   },

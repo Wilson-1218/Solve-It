@@ -48,10 +48,57 @@
         "latex": "16^{2}+17=111_{16}"
       },
       {
-        "latex": "\\text{The sum is }F100000000000111_{16}."
+        "latex": "The sum is $F100000000000111_{16}$."
       },
       {
-        "latex": "\\text{That numeral is the text of B. The official key is D.}"
+        "latex": "That numeral is the text of B. The official key is D."
+      }
+    ]
+  },
+  "stemZh": "$14\\times 16^{15}+17\\times 16^{14}+16^{2}+17=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$E101000000000021_{16}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$F100000000000111_{16}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$E110000000000021_{16}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$F1000000000000111_{16}$。"
+    }
+  ],
+  "answerZh": "D",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "14\\cdot 16^{15}+17\\cdot 16^{14}=F\\cdot 16^{15}+1\\cdot 16^{14}",
+        "latex": "14\\cdot 16^{15}+17\\cdot 16^{14}=F\\cdot 16^{15}+1\\cdot 16^{14}",
+        "markCode": ""
+      },
+      {
+        "textZh": "16^{2}+17=111_{16}",
+        "latex": "16^{2}+17=111_{16}",
+        "markCode": ""
+      },
+      {
+        "textZh": "和是$F100000000000111_{16}$。",
+        "latex": "The sum is $F100000000000111_{16}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "該數是B的文字。正確答案是D。",
+        "latex": "That numeral is the text of B. The official key is D.",
+        "markCode": ""
       }
     ]
   },

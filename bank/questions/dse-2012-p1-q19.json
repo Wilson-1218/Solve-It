@@ -24,7 +24,7 @@
           "marks": null,
           "figure": null,
           "parts": [],
-          "answer": "$a=210000,\\ b=1.1,\\ 450153.6501\\text{ tonnes}$",
+          "answer": "$a=210000,\\ b=1.1,\\ 450153.6501$ tonnes",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -42,7 +42,39 @@
                 "latex": "=450153.6501"
               },
               {
-                "latex": "\\text{The weight in the 4th year is }450153.6501\\text{ tonnes.}",
+                "latex": "The weight in the 4th year is $450153.6501$ tonnes.",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "求 $a$ 及 $b$。由此求 $X$ 在開始運作後的第4年所處理的貨物重量。",
+          "answerZh": "$a=210000,\\ b=1.1,\\ 450153.6501$ 公噸。",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "ab^{2}=254100,\\quad ab^{2(2)}=307461",
+                "latex": "ab^{2}=254100,\\quad ab^{2(2)}=307461",
+                "markCode": ""
+              },
+              {
+                "textZh": "b=1.1,\\quad a=210000",
+                "latex": "b=1.1,\\quad a=210000",
+                "markCode": "1A+1A"
+              },
+              {
+                "textZh": "A(4)=ab^{2(4)}=(210000)(1.21^{4})",
+                "latex": "A(4)=ab^{2(4)}=(210000)(1.21^{4})",
+                "markCode": ""
+              },
+              {
+                "textZh": "=450153.6501",
+                "latex": "=450153.6501",
+                "markCode": ""
+              },
+              {
+                "textZh": "第4年的重量是 $450153.6501$ 公噸。",
+                "latex": "The weight in the 4th year is $450153.6501$ tonnes.",
                 "markCode": "1A"
               }
             ]
@@ -55,7 +87,7 @@
           "marks": 6,
           "figure": null,
           "parts": [],
-          "answer": "$1210000(1.21^{n}-1)\\text{ tonnes}$",
+          "answer": "$1210000(1.21^{n}-1)$ tonnes",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -71,13 +103,46 @@
                 "latex": "=\\dfrac{(210000)(1.21)(1.21^{n}-1)}{1.21-1}"
               },
               {
-                "latex": "=1210000(1.21^{n}-1)\\text{ tonnes}",
+                "latex": "$=1210000(1.21^{n}-1)$ tonnes",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "以 $n$ 表示 $X$ 在開始運作後的首 $n$ 年所處理的貨物總重量。",
+          "answerZh": "$1210000(1.21^{n}-1)$ 公噸。",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\sum_{i=1}^{n}A(i)",
+                "latex": "\\sum_{i=1}^{n}A(i)",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "=\\dfrac{ab^{2}(b^{2n}-1)}{b^{2}-1}",
+                "latex": "=\\dfrac{ab^{2}(b^{2n}-1)}{b^{2}-1}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "=\\dfrac{(210000)(1.21)(1.21^{n}-1)}{1.21-1}",
+                "latex": "=\\dfrac{(210000)(1.21)(1.21^{n}-1)}{1.21-1}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$=1210000(1.21^{n}-1)$ 公噸。",
+                "latex": "$=1210000(1.21^{n}-1)$ tonnes",
                 "markCode": "1A"
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     },
     {
       "id": "q19b",
@@ -93,7 +158,7 @@
           "marks": null,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{disagree}$",
+          "answer": "disagree",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -109,10 +174,42 @@
                 "latex": "=\\dfrac{1}{2}(1.1)^{n+4}"
               },
               {
-                "latex": "\\le 1\\text{ for }n\\le\\log_{1.1}2-4\\approx 3.27"
+                "latex": "$\\le 1$ for $n\\le\\log_{1.1}2-4\\approx 3.27$"
               },
               {
-                "latex": "\\text{For the first 3 years, the weight handled by }Y\\text{ is larger than that by }X.",
+                "latex": "For the first 3 years, the weight handled by $Y$ is larger than that by $X$.",
+                "markCode": "1A f.t."
+              }
+            ]
+          },
+          "stemZh": "該機場的經理聲稱，在 $Y$ 開始運作後，每年 $Y$ 所處理的貨物重量均少於 $X$ 所處理的貨物重量。你是否同意？試解釋你的答案。",
+          "answerZh": "不同意",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\dfrac{A(n)}{B(m)}=\\dfrac{ab^{2n}}{2ab^{m}}",
+                "latex": "\\dfrac{A(n)}{B(m)}=\\dfrac{ab^{2n}}{2ab^{m}}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "=\\dfrac{b^{2n}}{2b^{n-4}}",
+                "latex": "=\\dfrac{b^{2n}}{2b^{n-4}}",
+                "markCode": "1A"
+              },
+              {
+                "textZh": "=\\dfrac{1}{2}(1.1)^{n+4}",
+                "latex": "=\\dfrac{1}{2}(1.1)^{n+4}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\le 1$，其中 $n\\le\\log_{1.1}2-4\\approx 3.27$。",
+                "latex": "$\\le 1$ for $n\\le\\log_{1.1}2-4\\approx 3.27$",
+                "markCode": ""
+              },
+              {
+                "textZh": "在首3年，$Y$ 所處理的重量大於 $X$ 所處理的重量。",
+                "latex": "For the first 3 years, the weight handled by $Y$ is larger than that by $X$.",
                 "markCode": "1A f.t."
               }
             ]
@@ -125,7 +222,7 @@
           "marks": 7,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{the 13th year}$",
+          "answer": "the 13th year",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -157,13 +254,71 @@
                 "latex": "n>13.13455888"
               },
               {
-                "latex": "\\text{The new facility should be installed in the 13th year.}",
+                "latex": "The new facility should be installed in the 13th year.",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "該機場的主管認為，當 $X$ 及 $Y$ 自 $X$ 開始運作以來所處理的貨物總重量超過 $20\\,000\\,000$ 公噸時，便應安裝新設施，以維持各空運貨站的效率。按照該主管的說法，應在 $X$ 開始運作後的哪一年安裝該等新設施？",
+          "answerZh": "第13年。",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\sum_{i=1}^{n}ab^{2i}+\\sum_{i=1}^{n-4}2ab^{i}",
+                "latex": "\\sum_{i=1}^{n}ab^{2i}+\\sum_{i=1}^{n-4}2ab^{i}",
+                "markCode": "1A"
+              },
+              {
+                "textZh": "=1210000(1.21^{n}-1)+\\dfrac{2(210000)(1.1)(1.1^{n-4}-1)}{1.1-1}",
+                "latex": "=1210000(1.21^{n}-1)+\\dfrac{2(210000)(1.1)(1.1^{n-4}-1)}{1.1-1}",
+                "markCode": ""
+              },
+              {
+                "textZh": "=1210000(1.1^{2n})+\\dfrac{4200000}{1.331}(1.1^{n})-5830000",
+                "latex": "=1210000(1.1^{2n})+\\dfrac{4200000}{1.331}(1.1^{n})-5830000",
+                "markCode": ""
+              },
+              {
+                "textZh": "1210000x^{2}+\\dfrac{4200000}{1.331}x-5830000>20000000",
+                "latex": "1210000x^{2}+\\dfrac{4200000}{1.331}x-5830000>20000000",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "1610510x^{2}+4200000x-34379730>0",
+                "latex": "1610510x^{2}+4200000x-34379730>0",
+                "markCode": ""
+              },
+              {
+                "textZh": "x>3.496831134\\quad(x=1.1^{n})",
+                "latex": "x>3.496831134\\quad(x=1.1^{n})",
+                "markCode": "1A"
+              },
+              {
+                "textZh": "1.1^{n}>3.496831134",
+                "latex": "1.1^{n}>3.496831134",
+                "markCode": ""
+              },
+              {
+                "textZh": "n>13.13455888",
+                "latex": "n>13.13455888",
+                "markCode": ""
+              },
+              {
+                "textZh": "新設施應在第13年安裝。",
+                "latex": "The new facility should be installed in the 13th year.",
                 "markCode": "1A"
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "空運貨站 $Y$ 在 $X$ 已運作4年後開始運作。設 $Y$ 在開始運作後的第 $m$ 年所處理的貨物重量為 $B(m)$ 公噸，其中 $m$ 為正整數。已知 $B(m)=2ab^{m}$。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -176,6 +331,14 @@
       "cp-03"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "某城市某機場的空運貨站 $X$ 在開始運作後的第 $n$ 年處理重量為 $A(n)$ 公噸的貨物，其中 $n$ 為正整數。已知 $A(n)=ab^{2n}$，其中 $a$ 及 $b$ 為正常數。現知 $X$ 在開始運作後的第1年及第2年所處理的貨物重量分別是 $254\\,100$ 公噸及 $307\\,461$ 公噸。",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

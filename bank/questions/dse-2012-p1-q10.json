@@ -17,16 +17,33 @@
       "marks": 2,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{mean }=18,\\ \\text{median }=16$",
+      "answer": "mean $=18$, median $=16$",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{mean}=18",
+            "latex": "mean $=18$",
             "markCode": "1A"
           },
           {
-            "latex": "\\text{median}=16",
+            "latex": "median $=16$",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求該二十份問卷所記錄的時數的平均數及中位數。",
+      "answerZh": "平均數$=18$，中位數$=16$。",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "平均數$=18$。",
+            "latex": "mean $=18$",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "中位數$=16$。",
+            "latex": "median $=16$",
             "markCode": "1A"
           }
         ]
@@ -58,6 +75,23 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "寫出該二十四份問卷所記錄的時數的平均數。",
+          "answerZh": "$18$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\dfrac{18\\times 20+18\\times 4}{24}",
+                "latex": "\\dfrac{18\\times 20+18\\times 4}{24}",
+                "markCode": ""
+              },
+              {
+                "textZh": "=18",
+                "latex": "=18",
+                "markCode": "1A"
+              }
+            ]
           }
         },
         {
@@ -67,7 +101,7 @@
           "marks": 4,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{no}$",
+          "answer": "no",
           "markingScheme": {
             "source": "official",
             "steps": [
@@ -79,17 +113,50 @@
                 "markCode": "1M"
               },
               {
-                "latex": "\\text{Both would have to be at most }16,\\text{ so }a+b\\le 32.",
+                "latex": "Both would have to be at most $16$, so $a+b\\le 32$.",
                 "markCode": "1M"
               },
               {
-                "latex": "\\text{It is impossible for the new median to be the same.}",
+                "latex": "It is impossible for the new median to be the same.",
+                "markCode": "1A f.t."
+              }
+            ]
+          },
+          "stemZh": "該二十四份問卷所記錄的時數的中位數是否可能與(a)所求得的中位數相同？試解釋你的答案。",
+          "answerZh": "否",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "\\dfrac{a+b+19+20}{4}=18",
+                "latex": "\\dfrac{a+b+19+20}{4}=18",
+                "markCode": ""
+              },
+              {
+                "textZh": "a+b=33",
+                "latex": "a+b=33",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "兩者均須至多為$16$，因此$a+b\\le 32$。",
+                "latex": "Both would have to be at most $16$, so $a+b\\le 32$.",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "新的中位數不可能相同。",
+                "latex": "It is impossible for the new median to be the same.",
                 "markCode": "1A f.t."
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "湯姆再收到四份問卷。他發現這四份問卷所記錄的時數的平均數是18。已知這四份問卷中的兩份所記錄的時數是19及20。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -112,5 +179,13 @@
     ],
     "strand": "Data Handling"
   },
+  "stemZh": "湯姆就中學生一星期內花在做家課上的時數進行調查。問卷經發出，其中二十份被收回。以下的莖葉圖顯示該二十份問卷所記錄的時數：",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
   "isRefined": false
 }

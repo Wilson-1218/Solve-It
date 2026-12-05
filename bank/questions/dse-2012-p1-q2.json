@@ -44,5 +44,39 @@
       }
     ]
   },
+  "stemZh": "令 $a$ 成為公式 $\\dfrac{3a+b}{8}=b-1$ 的主項。",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$\\dfrac{7b-8}{3}$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "\\dfrac{3a+b}{8}=b-1",
+        "latex": "\\dfrac{3a+b}{8}=b-1",
+        "markCode": ""
+      },
+      {
+        "textZh": "3a+b=8(b-1)",
+        "latex": "3a+b=8(b-1)",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "3a+b=8b-8",
+        "latex": "3a+b=8b-8",
+        "markCode": ""
+      },
+      {
+        "textZh": "3a=8b-8-b",
+        "latex": "3a=8b-8-b",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "a=\\dfrac{7b-8}{3}",
+        "latex": "a=\\dfrac{7b-8}{3}",
+        "markCode": "1A"
+      }
+    ]
+  },
   "isRefined": false
 }

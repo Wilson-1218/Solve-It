@@ -32,7 +32,34 @@
             "latex": "=(x-6k-7)^{2}+5k+4"
           },
           {
-            "latex": "\\text{Thus, the coordinates of }Q\\text{ are }(6k+7,\\ 5k+4).",
+            "latex": "Thus, the coordinates of $Q$ are $(6k+7,\\ 5k+4)$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "利用配方法，以$k$表示$Q$的坐標。",
+      "answerZh": "$(6k+7,\\ 5k+4)$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$f(x)=x^{2}-12kx-14x+36k^{2}+89k+53$",
+            "latex": "f(x)=x^{2}-12kx-14x+36k^{2}+89k+53",
+            "markCode": ""
+          },
+          {
+            "textZh": "$=x^{2}-2(6k+7)x+(6k+7)^{2}-(6k+7)^{2}+36k^{2}+89k+53$",
+            "latex": "=x^{2}-2(6k+7)x+(6k+7)^{2}-(6k+7)^{2}+36k^{2}+89k+53",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$=(x-6k-7)^{2}+5k+4$",
+            "latex": "=(x-6k-7)^{2}+5k+4",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$Q$的坐標為$(6k+7,\\ 5k+4)$。",
+            "latex": "Thus, the coordinates of $Q$ are $(6k+7,\\ 5k+4)$.",
             "markCode": "1A"
           }
         ]
@@ -50,6 +77,18 @@
         "source": "official",
         "steps": [
           {
+            "latex": "(7-6k,\\ 5k+4)",
+            "markCode": "1M"
+          }
+        ]
+      },
+      "stemZh": "以$k$寫出$R$的坐標。",
+      "answerZh": "$(7-6k,\\ 5k+4)$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$(7-6k,\\ 5k+4)$",
             "latex": "(7-6k,\\ 5k+4)",
             "markCode": "1M"
           }
@@ -75,13 +114,35 @@
             "source": "official",
             "steps": [
               {
-                "latex": "\\text{The slope of }QS=\\dfrac{5k+4-(4-3k)}{6k+7-7}=\\dfrac{4}{3}"
+                "latex": "The slope of $QS=\\dfrac{5k+4-(4-3k)}{6k+7-7}=\\dfrac{4}{3}$"
               },
               {
                 "latex": "\\dfrac{y-(4-3k)}{x-7}=\\dfrac{4}{3}",
                 "markCode": "1M"
               },
               {
+                "latex": "4x-3y-9k-16=0",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "以$k$表示通過$Q$及$S$的直線方程。",
+          "answerZh": "$4x-3y-9k-16=0$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$QS$的斜率$=\\dfrac{5k+4-(4-3k)}{6k+7-7}=\\dfrac{4}{3}$。",
+                "latex": "The slope of $QS=\\dfrac{5k+4-(4-3k)}{6k+7-7}=\\dfrac{4}{3}$",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\dfrac{y-(4-3k)}{x-7}=\\dfrac{4}{3}$",
+                "latex": "\\dfrac{y-(4-3k)}{x-7}=\\dfrac{4}{3}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$4x-3y-9k-16=0$",
                 "latex": "4x-3y-9k-16=0",
                 "markCode": "1A"
               }
@@ -100,17 +161,17 @@
             "source": "official",
             "steps": [
               {
-                "latex": "\\text{Let }r\\text{ be the radius of }C.\\text{ Note that }QS=RS."
+                "latex": "Let $r$ be the radius of $C$. Note that $QS=RS$."
               },
               {
-                "latex": "\\text{The coordinates of the centre of }C\\text{ are }(7,\\ 5k+4-r).",
+                "latex": "The coordinates of the centre of $C$ are $(7,\\ 5k+4-r)$.",
                 "markCode": "1M"
               },
               {
-                "latex": "\\text{The equation of }C\\text{ is }(x-7)^{2}+(y-5k-4+r)^{2}=r^{2}."
+                "latex": "The equation of $C$ is $(x-7)^{2}+(y-5k-4+r)^{2}=r^{2}$."
               },
               {
-                "latex": "\\text{Putting }y=\\dfrac{4x-16}{3}-3k,",
+                "latex": "Putting $y=\\dfrac{4x-16}{3}-3k,$",
                 "markCode": "1M"
               },
               {
@@ -120,19 +181,81 @@
                 "latex": "25x^{2}+(24r-192k-350)x+576k^{2}-144kr+1344k-168r+1225=0"
               },
               {
-                "latex": "\\text{Since }QS\\text{ is a tangent to }C,\\ (24r-192k-350)^{2}-4(25)(576k^{2}-144kr+1344k-168r+1225)=0",
+                "latex": "Since $QS$ is a tangent to $C,\\ (24r-192k-350)^{2}-4(25)(576k^{2}-144kr+1344k-168r+1225)=0$",
                 "markCode": "1M"
               },
               {
                 "latex": "r^{2}+9kr-36k^{2}=0"
               },
               {
-                "latex": "r=3k\\text{ or }r=-12k\\ (\\text{rejected})"
+                "latex": "$r=3k$ or $r=-12k$ (rejected)"
               },
               {
                 "latex": "(x-7)^{2}+(y-5k-4+3k)^{2}=(3k)^{2}"
               },
               {
+                "latex": "(x-7)^{2}+(y-2k-4)^{2}=9k^{2}",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "以$k$表示$C$的方程。",
+          "answerZh": "$(x-7)^{2}+(y-2k-4)^{2}=9k^{2}$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "設$r$為$C$的半徑。注意$QS=RS$。",
+                "latex": "Let $r$ be the radius of $C$. Note that $QS=RS$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "$C$的圓心的坐標為$(7,\\ 5k+4-r)$。",
+                "latex": "The coordinates of the centre of $C$ are $(7,\\ 5k+4-r)$.",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$C$的方程為$(x-7)^{2}+(y-5k-4+r)^{2}=r^{2}$。",
+                "latex": "The equation of $C$ is $(x-7)^{2}+(y-5k-4+r)^{2}=r^{2}$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "代入$y=\\dfrac{4x-16}{3}-3k,$",
+                "latex": "Putting $y=\\dfrac{4x-16}{3}-3k,$",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$(x-7)^{2}+\\left(\\dfrac{4x-16}{3}-3k-5k-4+r\\right)^{2}=r^{2}$",
+                "latex": "(x-7)^{2}+\\left(\\dfrac{4x-16}{3}-3k-5k-4+r\\right)^{2}=r^{2}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$25x^{2}+(24r-192k-350)x+576k^{2}-144kr+1344k-168r+1225=0$",
+                "latex": "25x^{2}+(24r-192k-350)x+576k^{2}-144kr+1344k-168r+1225=0",
+                "markCode": ""
+              },
+              {
+                "textZh": "由於$QS$切於$C,\\ (24r-192k-350)^{2}-4(25)(576k^{2}-144kr+1344k-168r+1225)=0$。",
+                "latex": "Since $QS$ is a tangent to $C,\\ (24r-192k-350)^{2}-4(25)(576k^{2}-144kr+1344k-168r+1225)=0$",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$r^{2}+9kr-36k^{2}=0$",
+                "latex": "r^{2}+9kr-36k^{2}=0",
+                "markCode": ""
+              },
+              {
+                "textZh": "$r=3k$或$r=-12k$（捨去）",
+                "latex": "$r=3k$ or $r=-12k$ (rejected)",
+                "markCode": ""
+              },
+              {
+                "textZh": "$(x-7)^{2}+(y-5k-4+3k)^{2}=(3k)^{2}$",
+                "latex": "(x-7)^{2}+(y-5k-4+3k)^{2}=(3k)^{2}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$(x-7)^{2}+(y-2k-4)^{2}=9k^{2}$",
                 "latex": "(x-7)^{2}+(y-2k-4)^{2}=9k^{2}",
                 "markCode": "1A"
               }
@@ -146,12 +269,12 @@
           "marks": 9,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{yes}$",
+          "answer": "yes",
           "markingScheme": {
             "source": "official",
             "steps": [
               {
-                "latex": "\\text{For }ST\\parallel VU,\\text{ the slope of }UV\\text{ is equal to the slope of }QS.",
+                "latex": "For $ST // VU$, the slope of $UV$ is equal to the slope of $QS$.",
                 "markCode": "1M"
               },
               {
@@ -162,28 +285,86 @@
                 "markCode": "1A"
               },
               {
-                "latex": "\\text{The coordinates of }S\\text{ and }U\\text{ are }(7,-41)\\text{ and }(7,34)\\text{ respectively.}"
+                "latex": "The coordinates of $S$ and $U$ are $(7,-41)$ and $(7,34)$ respectively."
               },
               {
-                "latex": "\\text{The slope of }SV=\\dfrac{-14+41}{-29-7}=-\\dfrac{3}{4}"
+                "latex": "The slope of $SV=\\dfrac{-14+41}{-29-7}=-\\dfrac{3}{4}$"
               },
               {
-                "latex": "\\text{The product of the slopes of }QS\\text{ and }SV\\text{ is }-1,\\text{ so }ST\\perp SV."
+                "latex": "The product of the slopes of $QS$ and $SV$ is $-1$, so $ST\\perp SV$."
               },
               {
-                "latex": "\\text{Since }ST\\perp TU,\\text{ we have }SV\\parallel TU."
+                "latex": "Since $ST\\perp TU$, we have $SV // TU$."
               },
               {
-                "latex": "\\text{When }k=15,\\ ST\\parallel VU,\\ SV=TU\\text{ and }ST\\perp TU."
+                "latex": "When $k=15,\\ ST // VU,\\ SV=TU$ and $ST\\perp TU$."
               },
               {
-                "latex": "\\text{Thus, it is possible that }STUV\\text{ is a rectangle.}",
+                "latex": "Thus, it is possible that $STUV$ is a rectangle.",
+                "markCode": "1A f.t."
+              }
+            ]
+          },
+          "stemZh": "設$QS$為$C$在點$T$處的切線。設$U$為$C$的圓心。已知點$V$的坐標為$(-29,-14)$。$STUV$可否為矩形？試解釋你的答案。",
+          "answerZh": "是的",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "對於$ST // VU$，$UV$的斜率等於$QS$的斜率。",
+                "latex": "For $ST // VU$, the slope of $UV$ is equal to the slope of $QS$.",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$\\dfrac{-14-(2k+4)}{-29-7}=\\dfrac{4}{3}$",
+                "latex": "\\dfrac{-14-(2k+4)}{-29-7}=\\dfrac{4}{3}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$k=15$",
+                "latex": "k=15",
+                "markCode": "1A"
+              },
+              {
+                "textZh": "$S$及$U$的坐標分別為$(7,-41)$及$(7,34)$。",
+                "latex": "The coordinates of $S$ and $U$ are $(7,-41)$ and $(7,34)$ respectively.",
+                "markCode": ""
+              },
+              {
+                "textZh": "$SV$的斜率$=\\dfrac{-14+41}{-29-7}=-\\dfrac{3}{4}$。",
+                "latex": "The slope of $SV=\\dfrac{-14+41}{-29-7}=-\\dfrac{3}{4}$",
+                "markCode": ""
+              },
+              {
+                "textZh": "$QS$與$SV$的斜率之積為$-1$，故$ST\\perp SV$。",
+                "latex": "The product of the slopes of $QS$ and $SV$ is $-1$, so $ST\\perp SV$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "由於$ST\\perp TU$，故$SV // TU$。",
+                "latex": "Since $ST\\perp TU$, we have $SV // TU$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "當$k=15,\\ ST // VU,\\ SV=TU$及$ST\\perp TU$。",
+                "latex": "When $k=15,\\ ST // VU,\\ SV=TU$ and $ST\\perp TU$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "因此，$STUV$可以為矩形。",
+                "latex": "Thus, it is possible that $STUV$ is a rectangle.",
                 "markCode": "1A f.t."
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "點$S$的坐標為$(7, 4-3k)$。把$\\triangle QRS$的內切圓記為$C$。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -197,6 +378,14 @@
       "cp-02"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "設$f(x)=x^{2}-12kx-14x+36k^{2}+89k+53$，其中$k$為正常數。在同一直角坐標平面上，把$y=f(x)$的圖像的頂點與$y=f(14-x)$的圖像的頂點分別記為$Q$及$R$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

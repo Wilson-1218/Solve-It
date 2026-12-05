@@ -3,5 +3,8 @@
   "name": "Rational and irrational numbers",
   "level": "junior",
   "strand": "Number and Algebra",
-  "questionIds": []
+  "questionIds": [
+    "dse-2022-p1-q14",
+    "dse-2025-p1-q10"
+  ]
 }

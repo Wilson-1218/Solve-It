@@ -45,7 +45,44 @@
         "latex": "\\dfrac{6}{n-6}-\\dfrac{7}{n-7}=\\dfrac{6(n-7)-7(n-6)}{(n-6)(n-7)}=\\dfrac{-n}{(n-6)(n-7)}=\\dfrac{n}{(n-6)(7-n)}"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "$\\dfrac{6}{n-6}-\\dfrac{7}{n-7}=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$\\dfrac{n}{(n-6)(n-7)}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$\\dfrac{n}{(n-6)(7-n)}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$\\dfrac{n+84}{(n-6)(n-7)}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{n+84}{(n-6)(7-n)}$。"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "\\dfrac{6}{n-6}-\\dfrac{7}{n-7}=\\dfrac{6(n-7)-7(n-6)}{(n-6)(n-7)}=\\dfrac{-n}{(n-6)(n-7)}=\\dfrac{n}{(n-6)(7-n)}",
+        "latex": "\\dfrac{6}{n-6}-\\dfrac{7}{n-7}=\\dfrac{6(n-7)-7(n-6)}{(n-6)(n-7)}=\\dfrac{-n}{(n-6)(n-7)}=\\dfrac{n}{(n-6)(7-n)}",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

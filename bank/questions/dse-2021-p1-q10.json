@@ -22,18 +22,45 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{Let }f(x)=m(x+4)^{2}+n,\\text{ where }m\\text{ and }n\\text{ are non-zero constants.}",
+            "latex": "Let $f(x)=m(x+4)^{2}+n$, where $m$ and $n$ are non-zero constants.",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Since }f(-3)=0\\text{ and }f(2)=105,\\text{ we have }m+n=0\\text{ and }36m+n=105.",
+            "latex": "Since $f(-3)=0$ and $f(2)=105$, we have $m+n=0$ and $36m+n=105$.",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Solving, we have }m=3\\text{ and }n=-3."
+            "latex": "Solving, we have $m=3$ and $n=-3$."
           },
           {
-            "latex": "\\text{Thus, we have }f(0)=45.",
+            "latex": "Thus, we have $f(0)=45$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求$f(0)$。",
+      "answerZh": "$45$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "令$f(x)=m(x+4)^{2}+n$，其中$m$及$n$為非零常數。",
+            "latex": "Let $f(x)=m(x+4)^{2}+n$, where $m$ and $n$ are non-zero constants.",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "由於$f(-3)=0$及$f(2)=105$，故有$m+n=0$及$36m+n=105$。",
+            "latex": "Since $f(-3)=0$ and $f(2)=105$, we have $m+n=0$ and $36m+n=105$.",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "解得$m=3$及$n=-3$。",
+            "latex": "Solving, we have $m=3$ and $n=-3$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "因此，$f(0)=45$。",
+            "latex": "Thus, we have $f(0)=45$.",
             "markCode": "1A"
           }
         ]
@@ -62,6 +89,18 @@
                 "markCode": "1M"
               }
             ]
+          },
+          "stemZh": "寫出$G$的$y$截距。",
+          "answerZh": "$48$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$48$",
+                "latex": "48",
+                "markCode": "1M"
+              }
+            ]
           }
         },
         {
@@ -76,20 +115,48 @@
             "source": "official",
             "steps": [
               {
-                "latex": "\\text{For }f(x)+3=0,\\text{ we have }3(x+4)^{2}=0",
+                "latex": "For $f(x)+3=0$, we have $3(x+4)^{2}=0$",
                 "markCode": "1M"
               },
               {
                 "latex": "x=-4"
               },
               {
-                "latex": "\\text{Thus, the }x\\text{-intercept of }G\\text{ is }-4.",
+                "latex": "Thus, the $x$-intercept of $G$ is $-4$.",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "求$G$的$x$截距。",
+          "answerZh": "$-4$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "對於$f(x)+3=0$，有$3(x+4)^{2}=0$。",
+                "latex": "For $f(x)+3=0$, we have $3(x+4)^{2}=0$",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$x=-4$",
+                "latex": "x=-4",
+                "markCode": ""
+              },
+              {
+                "textZh": "因此，$G$的$x$截距為$-4$。",
+                "latex": "Thus, the $x$-intercept of $G$ is $-4$.",
                 "markCode": "1A"
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "把$y=f(x)+3$的圖像記為$G$。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -101,6 +168,14 @@
       "cp-06"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "已知$f(x)$部分為常數，部分正變於$(x+4)^{2}$。設$f(-3)=0$及$f(2)=105$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

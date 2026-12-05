@@ -42,16 +42,63 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{For }p,pk,pk^{2},pk^{3},\\ ps=qr."
+        "latex": "For $p,pk,pk^{2},pk^{3},\\ ps=qr$."
       },
       {
-        "latex": "p+s=q+r\\text{ and }p<q<r<s\\text{ need not hold.}"
+        "latex": "$p+s=q+r$ and $p<q<r<s$ need not hold."
       },
       {
-        "latex": "\\text{I only}"
+        "latex": "I only"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "若$p$、$q$、$r$、$s$成等比數列，下列何者必須正確？\n\nI. $ps=qr$\n\nII. $p+s=q+r$\n\nIII. $p<q<r<s$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "只有 I"
+    },
+    {
+      "label": "B.",
+      "text": "只有 II"
+    },
+    {
+      "label": "C.",
+      "text": "只有 I 及 III"
+    },
+    {
+      "label": "D.",
+      "text": "只有 II 及 III"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "對於$p,pk,pk^{2},pk^{3},\\ ps=qr$。",
+        "latex": "For $p,pk,pk^{2},pk^{3},\\ ps=qr$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$p+s=q+r$及$p<q<r<s$不一定成立。",
+        "latex": "$p+s=q+r$ and $p<q<r<s$ need not hold.",
+        "markCode": ""
+      },
+      {
+        "textZh": "只有 I",
+        "latex": "I only",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

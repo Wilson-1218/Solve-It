@@ -22,6 +22,7 @@ export type HighlightSegment = {
   dashed?: boolean;
   strokeHidden?: boolean;
   parallelCount?: 1 | 2;
+  tickCount?: 1 | 2;
   label?: string;
   labelOffset?: [number, number];
 };
@@ -33,6 +34,7 @@ export type HighlightAngle = {
   tone: HighlightTone;
   radius?: number;
   doubleArc?: boolean;
+  rightAngle?: boolean;
   label?: string;
   labelOffset?: [number, number];
   reflex?: boolean;
@@ -140,6 +142,8 @@ export type LabDistractor = {
 export type LabPrototype = {
   id: string;
   questionId: string;
+  wave?: number;
+  topicIds?: string[];
   badge: LabLocaleText;
   title: LabLocaleText;
   topicTag: LabLocaleText;

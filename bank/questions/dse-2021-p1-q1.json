@@ -41,5 +41,34 @@
       }
     ]
   },
+  "stemZh": "化簡$(\\alpha\\beta^{3})(\\alpha^{-2}\\beta^{4})^{5}$，並以正指數表示答案。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$\\dfrac{\\beta^{23}}{\\alpha^{9}}$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$(\\alpha\\beta^{3})(\\alpha^{-2}\\beta^{4})^{5}$",
+        "latex": "(\\alpha\\beta^{3})(\\alpha^{-2}\\beta^{4})^{5}",
+        "markCode": ""
+      },
+      {
+        "textZh": "$=(\\alpha\\beta^{3})(\\alpha^{-10}\\beta^{20})$",
+        "latex": "=(\\alpha\\beta^{3})(\\alpha^{-10}\\beta^{20})",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$=\\alpha^{-9}\\beta^{23}$",
+        "latex": "=\\alpha^{-9}\\beta^{23}",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$=\\dfrac{\\beta^{23}}{\\alpha^{9}}$",
+        "latex": "=\\dfrac{\\beta^{23}}{\\alpha^{9}}",
+        "markCode": "1A"
+      }
+    ]
+  },
   "isRefined": false
 }

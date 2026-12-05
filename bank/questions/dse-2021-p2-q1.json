@@ -46,7 +46,44 @@
         "latex": "\\dfrac{(2^{n})(8^{3n})}{64^{n}}=\\dfrac{2^{n}\\cdot(2^{3})^{3n}}{(2^{6})^{n}}=\\dfrac{2^{n+9n}}{2^{6n}}=2^{4n}=4^{2n}"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "$\\dfrac{(2^{n})(8^{3n})}{64^{n}}=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$4^{n}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$4^{2n}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$4^{-3n}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$4^{-4n}$。"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "\\dfrac{(2^{n})(8^{3n})}{64^{n}}=\\dfrac{2^{n}\\cdot(2^{3})^{3n}}{(2^{6})^{n}}=\\dfrac{2^{n+9n}}{2^{6n}}=2^{4n}=4^{2n}",
+        "latex": "\\dfrac{(2^{n})(8^{3n})}{64^{n}}=\\dfrac{2^{n}\\cdot(2^{3})^{3n}}{(2^{6})^{n}}=\\dfrac{2^{n+9n}}{2^{6n}}=2^{4n}=4^{2n}",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

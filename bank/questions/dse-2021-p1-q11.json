@@ -22,10 +22,27 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The mean}=\\dfrac{1(15)+2(9)+3(2)+4(5)+5(4)+6(2)+7(5)}{15+9+2+5+4+2+5}",
+            "latex": "The mean $=\\dfrac{1(15)+2(9)+3(2)+4(5)+5(4)+6(2)+7(5)}{15+9+2+5+4+2+5}$",
             "markCode": "1M"
           },
           {
+            "latex": "=\\dfrac{126}{42}=3",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求該分佈的平均數。",
+      "answerZh": "$3$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "平均數$=\\dfrac{1(15)+2(9)+3(2)+4(5)+5(4)+6(2)+7(5)}{15+9+2+5+4+2+5}$。",
+            "latex": "The mean $=\\dfrac{1(15)+2(9)+3(2)+4(5)+5(4)+6(2)+7(5)}{15+9+2+5+4+2+5}$",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "$=\\dfrac{126}{42}=3$",
             "latex": "=\\dfrac{126}{42}=3",
             "markCode": "1A"
           }
@@ -39,16 +56,33 @@
       "marks": 2,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{no}$",
+      "answer": "no",
       "markingScheme": {
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The median and the mode are }2\\text{ and }1\\text{ respectively.}",
+            "latex": "The median and the mode are $2$ and $1$ respectively.",
             "markCode": "1M"
           },
           {
-            "latex": "\\text{Thus, the median and the mode of the distribution are not equal.}",
+            "latex": "Thus, the median and the mode of the distribution are not equal.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "該分佈的中位數與眾數是否相等？試解釋你的答案。",
+      "answerZh": "否",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "中位數與眾數分別為$2$及$1$。",
+            "latex": "The median and the mode are $2$ and $1$ respectively.",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "因此，該分佈的中位數與眾數並不相等。",
+            "latex": "Thus, the median and the mode of the distribution are not equal.",
             "markCode": "1A f.t."
           }
         ]
@@ -77,6 +111,18 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "使該分佈的平均數增加 1 的$n$的值；",
+          "answerZh": "$42$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$42$",
+                "latex": "42",
+                "markCode": "1A"
+              }
+            ]
           }
         },
         {
@@ -91,6 +137,18 @@
             "source": "official",
             "steps": [
               {
+                "latex": "11",
+                "markCode": "1A"
+              }
+            ]
+          },
+          "stemZh": "使該分佈的中位數增加 2 的$n$的最小可能值；",
+          "answerZh": "$11$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$11$",
                 "latex": "11",
                 "markCode": "1A"
               }
@@ -113,9 +171,27 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "使該分佈的眾數保持不變的$n$的最大可能值。",
+          "answerZh": "$10$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$10$",
+                "latex": "10",
+                "markCode": "1A"
+              }
+            ]
           }
         }
-      ]
+      ],
+      "stemZh": "若再有$n$名兒童參加該遊戲，而他們每人得到5個代幣，試寫出：",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -150,6 +226,38 @@
       "jr-30"
     ],
     "strand": "Data Handling"
+  },
+  "stemZh": "下表顯示一組兒童在某遊戲中所得代幣數目的分佈。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "tableZh": {
+    "rows": [
+      [
+        "所得代幣數目",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      [
+        "兒童人數",
+        "15",
+        "9",
+        "2",
+        "5",
+        "4",
+        "2",
+        "5"
+      ]
+    ]
   },
   "isRefined": false
 }

@@ -3,5 +3,17 @@
   "name": "Errors in measurement",
   "level": "junior",
   "strand": "Measures, Shape and Space",
-  "questionIds": []
+  "questionIds": [
+    "dse-2012-p2-q14",
+    "dse-2013-p1-q8",
+    "dse-2014-p2-q11",
+    "dse-2015-p2-q4",
+    "dse-2015-p2-q14",
+    "dse-2016-p2-q4",
+    "dse-2017-p1-q9",
+    "dse-2017-p2-q4",
+    "dse-2018-p2-q14",
+    "dse-2020-p2-q14",
+    "dse-2023-p1-q3"
+  ]
 }

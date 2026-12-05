@@ -22,7 +22,19 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The required number}=P^{10}_{10}=3628800",
+            "latex": "The required number $=P^{10}_{10}=3628800$",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "可組成多少條不同的隊列？",
+      "answerZh": "$3628800$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "所求數目為$=P^{10}_{10}=3628800$。",
+            "latex": "The required number $=P^{10}_{10}=3628800$",
             "markCode": "1A"
           }
         ]
@@ -40,10 +52,27 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The required probability}=\\dfrac{7!\\,C^{8}_{3}\\,3!}{3628800}",
+            "latex": "The required probability $=\\dfrac{7!\\,C^{8}_{3}\\,3!}{3628800}$",
             "markCode": "1M+1M"
           },
           {
+            "latex": "=\\dfrac{1693440}{3628800}=\\dfrac{7}{15}",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求隊列中沒有學生彼此相鄰的概率。",
+      "answerZh": "$\\dfrac{7}{15}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "所求概率為$=\\dfrac{7!\\,C^{8}_{3}\\,3!}{3628800}$。",
+            "latex": "The required probability $=\\dfrac{7!\\,C^{8}_{3}\\,3!}{3628800}$",
+            "markCode": "1M+1M"
+          },
+          {
+            "textZh": "$=\\dfrac{1693440}{3628800}=\\dfrac{7}{15}$",
             "latex": "=\\dfrac{1693440}{3628800}=\\dfrac{7}{15}",
             "markCode": "1A"
           }
@@ -61,6 +90,14 @@
       "jr-31"
     ],
     "strand": "Data Handling"
+  },
+  "stemZh": "7名教師及3名學生隨機組成一隊列。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

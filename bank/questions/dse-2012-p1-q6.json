@@ -39,10 +39,52 @@
             "markCode": "1A"
           },
           {
-            "latex": "\\text{For }2x-10\\le 0,\\ x\\le 5."
+            "latex": "For $2x-10\\le 0,\\ x\\le 5$."
           },
           {
-            "latex": "\\text{The solution is }x<4.8.",
+            "latex": "The solution is $x<4.8$.",
+            "markCode": "1A"
+          }
+        ]
+      },
+      "stemZh": "求同時滿足 $\\dfrac{4x+6}{7}>2(x-3)$ 及 $2x-10\\leq 0$ 的 $x$ 的值的範圍。",
+      "answerZh": "$x<4.8$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\dfrac{4x+6}{7}>2(x-3)",
+            "latex": "\\dfrac{4x+6}{7}>2(x-3)",
+            "markCode": ""
+          },
+          {
+            "textZh": "4x+6>14x-42",
+            "latex": "4x+6>14x-42",
+            "markCode": ""
+          },
+          {
+            "textZh": "-10x>-48",
+            "latex": "-10x>-48",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "10x<48",
+            "latex": "10x<48",
+            "markCode": ""
+          },
+          {
+            "textZh": "x<4.8",
+            "latex": "x<4.8",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "對於 $2x-10\\le 0,\\ x\\le 5$。",
+            "latex": "For $2x-10\\le 0,\\ x\\le 5$.",
+            "markCode": ""
+          },
+          {
+            "textZh": "解為 $x<4.8$。",
+            "latex": "The solution is $x<4.8$.",
             "markCode": "1A"
           }
         ]
@@ -60,7 +102,19 @@
         "source": "official",
         "steps": [
           {
-            "latex": "\\text{The positive integers are }1,2,3\\text{ and }4,\\text{ so the number is }4.",
+            "latex": "The positive integers are $1,2,3$ and $4$, so the number is $4$.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "有多少個正整數同時滿足(a)中的兩條不等式？",
+      "answerZh": "$4$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "該等正整數為 $1,2,3$ 及 $4$，故個數為 $4$。",
+            "latex": "The positive integers are $1,2,3$ and $4$, so the number is $4$.",
             "markCode": "1A f.t."
           }
         ]
@@ -77,6 +131,14 @@
       "jr-14"
     ],
     "strand": "Number and Algebra"
+  },
+  "stemZh": "",
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
   },
   "isRefined": false
 }

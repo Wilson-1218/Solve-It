@@ -51,19 +51,71 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\angle ABC=90^{\\circ}\\text{ and }AB\\parallel EC,\\text{ so }\\angle ACE=90^{\\circ}-\\angle ACB."
+        "latex": "$\\angle ABC=90^{\\circ}$ and $AB // EC$, so $\\angle ACE=90^{\\circ}-\\angle ACB$."
       },
       {
-        "latex": "\\angle CDF=49^{\\circ}\\Rightarrow \\angle CDE=131^{\\circ},\\text{ hence }\\angle DCE=18^{\\circ}."
+        "latex": "$\\angle CDF=49^{\\circ}\\Rightarrow \\angle CDE=131^{\\circ}$, hence $\\angle DCE=18^{\\circ}$."
       },
       {
-        "latex": "\\text{The tangent-chord angle gives }D\\text{ at central angle }82^{\\circ}\\text{ from }A."
+        "latex": "The tangent-chord angle gives $D$ at central angle $82^{\\circ}$ from $A$."
       },
       {
         "latex": "\\angle ACB=67^{\\circ}"
       },
       {
-        "latex": "\\text{D}"
+        "latex": "D"
+      }
+    ]
+  },
+  "stemZh": "圖中，$AC$是圓$ABCD$的直徑。$EF$是該圓在$D$的切線，且$AB//EC$。若$\\angle CDF=49^{\\circ}$及$\\angle CED=31^{\\circ}$，則$\\angle ACB=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$49^{\\circ}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$57^{\\circ}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$59^{\\circ}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$67^{\\circ}$。"
+    }
+  ],
+  "answerZh": "D",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$\\angle ABC=90^{\\circ}$且$AB // EC$，故$\\angle ACE=90^{\\circ}-\\angle ACB$。",
+        "latex": "$\\angle ABC=90^{\\circ}$ and $AB // EC$, so $\\angle ACE=90^{\\circ}-\\angle ACB$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$\\angle CDF=49^{\\circ}\\Rightarrow \\angle CDE=131^{\\circ}$，故$\\angle DCE=18^{\\circ}$。",
+        "latex": "$\\angle CDF=49^{\\circ}\\Rightarrow \\angle CDE=131^{\\circ}$, hence $\\angle DCE=18^{\\circ}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "交錯弓形的圓周角給出$D$的圓心角$82^{\\circ}$，該角由$A$量起。",
+        "latex": "The tangent-chord angle gives $D$ at central angle $82^{\\circ}$ from $A$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "\\angle ACB=67^{\\circ}",
+        "latex": "\\angle ACB=67^{\\circ}",
+        "markCode": ""
+      },
+      {
+        "textZh": "D",
+        "latex": "D",
+        "markCode": ""
       }
     ]
   },

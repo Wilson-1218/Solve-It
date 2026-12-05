@@ -26,6 +26,18 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "有多少個正整數同時滿足(a)的兩個不等式？",
+      "answerZh": "$6$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "$6$",
+            "latex": "6",
+            "markCode": "1A"
+          }
+        ]
       }
     }
   ],
@@ -65,7 +77,51 @@
         "latex": "x\\ge -4"
       },
       {
-        "latex": "\\text{Thus, the required range is }-4\\le x<7.",
+        "latex": "Thus, the required range is $-4\\le x<7$.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "stemZh": "(a) 求同時滿足\n$$\\dfrac{7(x-2)}{5}+11>3(x-1)\\quad\\text{and}\\quad x+4\\geq 0.$$\n的$x$值的範圍。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$-4\\le x<7$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$\\dfrac{7(x-2)}{5}+11>3(x-1)$",
+        "latex": "\\dfrac{7(x-2)}{5}+11>3(x-1)",
+        "markCode": ""
+      },
+      {
+        "textZh": "$7x-14>15x-70$",
+        "latex": "7x-14>15x-70",
+        "markCode": ""
+      },
+      {
+        "textZh": "$-8x>-56$",
+        "latex": "-8x>-56",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$x<7$",
+        "latex": "x<7",
+        "markCode": "1A"
+      },
+      {
+        "textZh": "$x+4\\ge 0$",
+        "latex": "x+4\\ge 0",
+        "markCode": ""
+      },
+      {
+        "textZh": "$x\\ge -4$",
+        "latex": "x\\ge -4",
+        "markCode": ""
+      },
+      {
+        "textZh": "因此，所求範圍為$-4\\le x<7$。",
+        "latex": "Thus, the required range is $-4\\le x<7$.",
         "markCode": "1A"
       }
     ]

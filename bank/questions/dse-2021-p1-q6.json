@@ -25,14 +25,14 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{Let }\\$x\\text{ be the marked price of the shirt.}"
+        "latex": "Let $\\$x$ be the marked price of the shirt."
       },
       {
-        "latex": "\\text{The cost of the shirt}=\\$(x-80)",
+        "latex": "The cost of the shirt $=\\$(x-80)$",
         "markCode": "1M"
       },
       {
-        "latex": "\\text{The selling price of the shirt}=(90\\%)x=\\$0.9x",
+        "latex": "The selling price of the shirt $=(90\\%)x=\\$0.9x$",
         "markCode": "1M"
       },
       {
@@ -46,7 +46,51 @@
         "latex": "x=260"
       },
       {
-        "latex": "\\text{Thus, the marked price of the shirt is }\\$260.",
+        "latex": "Thus, the marked price of the shirt is $\\$260$.",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "stemZh": "某襯衫的標價較其成本高$\\$80$。該襯衫以標價的10%折扣售出。售出該襯衫後，盈利百分率為30%。求該襯衫的標價。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
+  "answerZh": "$\\$260$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "設$\\$x$為該襯衫的標價。",
+        "latex": "Let $\\$x$ be the marked price of the shirt.",
+        "markCode": ""
+      },
+      {
+        "textZh": "該襯衫的成本為$=\\$(x-80)$。",
+        "latex": "The cost of the shirt $=\\$(x-80)$",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "該襯衫的售價為$=(90\\%)x=\\$0.9x$。",
+        "latex": "The selling price of the shirt $=(90\\%)x=\\$0.9x$",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$0.9x=(x-80)(1+30\\%)$",
+        "latex": "0.9x=(x-80)(1+30\\%)",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$0.9x=1.3x-104$",
+        "latex": "0.9x=1.3x-104",
+        "markCode": ""
+      },
+      {
+        "textZh": "$x=260$",
+        "latex": "x=260",
+        "markCode": ""
+      },
+      {
+        "textZh": "因此，該襯衫的標價為$\\$260$。",
+        "latex": "Thus, the marked price of the shirt is $\\$260$.",
         "markCode": "1A"
       }
     ]

@@ -52,9 +52,56 @@
         "latex": "-8h=40,\\ h=-5,\\ k=1+3(-5)=-14"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
       }
     ]
   },
+  "stemZh": "設$f(x)=(x+h)(x-3)+k$，其中$h$及$k$為常數。若$f(0)=f(8)=1$，求$k$。",
+  "answerZh": "A",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$-14$"
+    },
+    {
+      "label": "B.",
+      "text": "$-5$"
+    },
+    {
+      "label": "C.",
+      "text": "$20$"
+    },
+    {
+      "label": "D.",
+      "text": "$31$"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "f(0)=-3h+k=1,\\quad f(8)=5(8+h)+k=1",
+        "latex": "f(0)=-3h+k=1,\\quad f(8)=5(8+h)+k=1",
+        "markCode": ""
+      },
+      {
+        "textZh": "5h+k=-39",
+        "latex": "5h+k=-39",
+        "markCode": ""
+      },
+      {
+        "textZh": "-8h=40,\\ h=-5,\\ k=1+3(-5)=-14",
+        "latex": "-8h=40,\\ h=-5,\\ k=1+3(-5)=-14",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

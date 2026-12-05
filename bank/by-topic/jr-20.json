@@ -4,7 +4,18 @@
   "level": "junior",
   "strand": "Measures, Shape and Space",
   "questionIds": [
+    "dse-2012-p2-q22",
+    "dse-2013-p2-q15",
+    "dse-2013-p2-q21",
+    "dse-2014-p2-q22",
+    "dse-2015-p2-q22",
+    "dse-2016-p1-q7",
+    "dse-2016-p2-q23",
+    "dse-2018-p2-q19",
+    "dse-2018-p2-q23",
     "dse-2021-p2-q15",
-    "dse-2021-p2-q21"
+    "dse-2021-p2-q21",
+    "dse-2023-p2-q20",
+    "dse-2024-p2-q20"
   ]
 }

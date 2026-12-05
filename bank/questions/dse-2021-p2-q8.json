@@ -54,12 +54,69 @@
         "latex": "s=-r,\\ -2r=2,\\ r=-1,\\ s=1"
       },
       {
-        "latex": "\\text{The remainder is }-x+1"
+        "latex": "The remainder is $-x+1$"
       },
       {
-        "latex": "\\text{The remainder }-x+1\\text{ is the text of C. The official key is B.}"
+        "latex": "The remainder $-x+1$ is the text of C. The official key is B."
       }
     ]
   },
+  "stemZh": "設$p(x)$為多項式。當$p(x)$除以$x+1$時，餘數是$2$。若$p(x)$可被$x-1$整除，求$p(x)$除以$x^{2}-1$時的餘式。",
+  "answerZh": "B",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$x+1$"
+    },
+    {
+      "label": "B.",
+      "text": "$x-1$"
+    },
+    {
+      "label": "C.",
+      "text": "$-x+1$"
+    },
+    {
+      "label": "D.",
+      "text": "$-x-1$"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "p(x)=(x^{2}-1)q(x)+rx+s",
+        "latex": "p(x)=(x^{2}-1)q(x)+rx+s",
+        "markCode": ""
+      },
+      {
+        "textZh": "p(1)=0\\Rightarrow r+s=0",
+        "latex": "p(1)=0\\Rightarrow r+s=0",
+        "markCode": ""
+      },
+      {
+        "textZh": "p(-1)=2\\Rightarrow -r+s=2",
+        "latex": "p(-1)=2\\Rightarrow -r+s=2",
+        "markCode": ""
+      },
+      {
+        "textZh": "s=-r,\\ -2r=2,\\ r=-1,\\ s=1",
+        "latex": "s=-r,\\ -2r=2,\\ r=-1,\\ s=1",
+        "markCode": ""
+      },
+      {
+        "textZh": "餘式是$-x+1$",
+        "latex": "The remainder is $-x+1$",
+        "markCode": ""
+      },
+      {
+        "textZh": "餘式$-x+1$是C的文字。正確答案是B。",
+        "latex": "The remainder $-x+1$ is the text of C. The official key is B.",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

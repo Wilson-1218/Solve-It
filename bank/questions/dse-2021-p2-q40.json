@@ -42,16 +42,63 @@
     "source": "official",
     "steps": [
       {
-        "latex": "y=\\dfrac{4x}{3}\\text{ meets the circle at }(3,4)\\text{ and }(9,12)."
+        "latex": "$y=\\dfrac{4x}{3}$ meets the circle at $(3,4)$ and $(9,12)$."
       },
       {
-        "latex": "\\text{The mid-point is }(6,8)\\text{ and half of }MN\\text{ is }5."
+        "latex": "The mid-point is $(6,8)$ and half of $MN$ is $5$."
       },
       {
         "latex": "(x-6)^{2}+(y-8)^{2}=25"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "若直線$4x=3y$與圓$x^{2}+y^{2}-4x-22y+75=0$相交於點$M$及點$N$，則以$MN$為直徑的圓的方程是",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$(x-6)^{2}+(y-8)^{2}=25$。"
+    },
+    {
+      "label": "B.",
+      "text": "$(x-8)^{2}+(y-6)^{2}=25$。"
+    },
+    {
+      "label": "C.",
+      "text": "$(x-6)^{2}+(y-8)^{2}=100$。"
+    },
+    {
+      "label": "D.",
+      "text": "$(x-8)^{2}+(y-6)^{2}=100$。"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$y=\\dfrac{4x}{3}$與該圓相交於$(3,4)$及$(9,12)$。",
+        "latex": "$y=\\dfrac{4x}{3}$ meets the circle at $(3,4)$ and $(9,12)$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "中點是$(6,8)$，而$MN$的一半是$5$。",
+        "latex": "The mid-point is $(6,8)$ and half of $MN$ is $5$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "(x-6)^{2}+(y-8)^{2}=25",
+        "latex": "(x-6)^{2}+(y-8)^{2}=25",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

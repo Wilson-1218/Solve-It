@@ -48,7 +48,7 @@
                 "markCode": "1M"
               },
               {
-                "latex": "\\text{Note that }\\angle ABC=90^{\\circ}."
+                "latex": "Note that $\\angle ABC=90^{\\circ}$."
               },
               {
                 "latex": "AC=\\sqrt{AB^{2}+BC^{2}}=\\sqrt{45^{2}+40^{2}}\\approx 60.20797289\\,\\mathrm{cm}"
@@ -68,6 +68,58 @@
                 "markCode": "1A"
               }
             ]
+          },
+          "stemZh": "求$\\angle CAD$。",
+          "answerZh": "$35.5^{\\circ}$",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "$AE=AB\\cos\\angle BAE=45\\cos 50^{\\circ}\\approx 28.92544244\\,\\mathrm{cm}$",
+                "latex": "AE=AB\\cos\\angle BAE=45\\cos 50^{\\circ}\\approx 28.92544244\\,\\mathrm{cm}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$DE=BC+CD\\cos\\angle CDE\\approx 40+36.68433611\\cos 70^{\\circ}\\approx 52.54678189\\,\\mathrm{cm}$",
+                "latex": "DE=BC+CD\\cos\\angle CDE\\approx 40+36.68433611\\cos 70^{\\circ}\\approx 52.54678189\\,\\mathrm{cm}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$AD=\\sqrt{AE^{2}+DE^{2}}\\approx 59.98204321\\,\\mathrm{cm}$",
+                "latex": "AD=\\sqrt{AE^{2}+DE^{2}}\\approx 59.98204321\\,\\mathrm{cm}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "注意$\\angle ABC=90^{\\circ}$。",
+                "latex": "Note that $\\angle ABC=90^{\\circ}$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "$AC=\\sqrt{AB^{2}+BC^{2}}=\\sqrt{45^{2}+40^{2}}\\approx 60.20797289\\,\\mathrm{cm}$",
+                "latex": "AC=\\sqrt{AB^{2}+BC^{2}}=\\sqrt{45^{2}+40^{2}}\\approx 60.20797289\\,\\mathrm{cm}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\cos\\angle CAD=\\dfrac{AC^{2}+AD^{2}-CD^{2}}{2(AC)(AD)}$",
+                "latex": "\\cos\\angle CAD=\\dfrac{AC^{2}+AD^{2}-CD^{2}}{2(AC)(AD)}",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$\\cos\\angle CAD\\approx\\dfrac{(60.20797289)^{2}+(59.98204321)^{2}-(36.68433611)^{2}}{2(60.20797289)(59.98204321)}$",
+                "latex": "\\cos\\angle CAD\\approx\\dfrac{(60.20797289)^{2}+(59.98204321)^{2}-(36.68433611)^{2}}{2(60.20797289)(59.98204321)}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\angle CAD\\approx 35.54210789^{\\circ}$",
+                "latex": "\\angle CAD\\approx 35.54210789^{\\circ}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\angle CAD\\approx 35.5^{\\circ}$",
+                "latex": "\\angle CAD\\approx 35.5^{\\circ}",
+                "markCode": "1A"
+              }
+            ]
           }
         },
         {
@@ -77,15 +129,15 @@
           "marks": 5,
           "figure": null,
           "parts": [],
-          "answer": "$\\text{yes}$",
+          "answer": "yes",
           "markingScheme": {
             "source": "official",
             "steps": [
               {
-                "latex": "\\text{Let }Q\\text{ be the foot of the perpendicular from }A\\text{ to }CD."
+                "latex": "Let $Q$ be the foot of the perpendicular from $A$ to $CD$."
               },
               {
-                "latex": "\\text{The angle between the plane }ACD\\text{ and the plane }BCDE\\text{ is }\\angle AQE.",
+                "latex": "The angle between the plane $ACD$ and the plane $BCDE$ is $\\angle AQE$.",
                 "markCode": "1M"
               },
               {
@@ -101,13 +153,61 @@
                 "latex": "\\angle AQE\\approx 30.36169732^{\\circ}"
               },
               {
-                "latex": "\\text{Since }\\angle AQE>30^{\\circ},\\text{ the angle between the plane }ACD\\text{ and the plane }BCDE\\text{ exceeds }30^{\\circ}.",
+                "latex": "Since $\\angle AQE>30^{\\circ}$, the angle between the plane $ACD$ and the plane $BCDE$ exceeds $30^{\\circ}$.",
+                "markCode": "1A f.t."
+              }
+            ]
+          },
+          "stemZh": "平面$ACD$與平面$BCDE$的交角是否大於$30^{\\circ}$？試解釋你的答案。",
+          "answerZh": "是的",
+          "markingSchemeZh": {
+            "source": "official",
+            "steps": [
+              {
+                "textZh": "設$Q$為由$A$至$CD$的垂足。",
+                "latex": "Let $Q$ be the foot of the perpendicular from $A$ to $CD$.",
+                "markCode": ""
+              },
+              {
+                "textZh": "平面$ACD$與平面$BCDE$的交角為$\\angle AQE$。",
+                "latex": "The angle between the plane $ACD$ and the plane $BCDE$ is $\\angle AQE$.",
+                "markCode": "1M"
+              },
+              {
+                "textZh": "$\\dfrac{(AQ)(CD)}{2}=\\dfrac{(AC)(AD)\\sin\\angle CAD}{2}$",
+                "latex": "\\dfrac{(AQ)(CD)}{2}=\\dfrac{(AC)(AD)\\sin\\angle CAD}{2}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$AQ\\approx 57.22631076\\,\\mathrm{cm}$",
+                "latex": "AQ\\approx 57.22631076\\,\\mathrm{cm}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\sin\\angle AQE=\\dfrac{AE}{AQ}\\approx\\dfrac{28.92544244}{57.22631076}$",
+                "latex": "\\sin\\angle AQE=\\dfrac{AE}{AQ}\\approx\\dfrac{28.92544244}{57.22631076}",
+                "markCode": ""
+              },
+              {
+                "textZh": "$\\angle AQE\\approx 30.36169732^{\\circ}$",
+                "latex": "\\angle AQE\\approx 30.36169732^{\\circ}",
+                "markCode": ""
+              },
+              {
+                "textZh": "由於$\\angle AQE>30^{\\circ}$，平面$ACD$與平面$BCDE$的交角大於$30^{\\circ}$。",
+                "latex": "Since $\\angle AQE>30^{\\circ}$, the angle between the plane $ACD$ and the plane $BCDE$ exceeds $30^{\\circ}$.",
                 "markCode": "1A f.t."
               }
             ]
           }
         }
-      ]
+      ],
+      "stemZh": "現有(a)所述的金屬片$ABCD$。設$E$為$AD$上的一點，使$BE$垂直於$AD$。沿$BE$摺起該金屬片，使$AE$垂直於平面$BCDE$。把三塊薄三角形金屬片加到此摺合的金屬片上，以構成一角錐（見圖2）。已知$BC=40$ cm。",
+      "answerZh": "",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": []
+      }
     }
   ],
   "choices": [],
@@ -126,10 +226,10 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{Let }P\\text{ be a point lying on }AD\\text{ such that }AB\\parallel PC."
+        "latex": "Let $P$ be a point lying on $AD$ such that $AB // PC$."
       },
       {
-        "latex": "\\text{By sine formula, }\\dfrac{CD}{\\sin\\angle CPD}=\\dfrac{CP}{\\sin\\angle CDP}",
+        "latex": "By sine formula, $\\dfrac{CD}{\\sin\\angle CPD}=\\dfrac{CP}{\\sin\\angle CDP}$",
         "markCode": "1M"
       },
       {
@@ -139,6 +239,40 @@
         "latex": "CD\\approx 36.68433611\\,\\mathrm{cm}"
       },
       {
+        "latex": "CD\\approx 36.7\\,\\mathrm{cm}",
+        "markCode": "1A"
+      }
+    ]
+  },
+  "stemZh": "(a) 一薄金屬片$ABCD$呈梯形，其中$AD \\parallel BC$。已知$AB=45$ cm，$\\angle ADC=70^{\\circ}$及$\\angle BAD=50^{\\circ}$。求$CD$。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
+  "answerZh": "$36.7\\,\\mathrm{cm}$",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "設$P$為$AD$上的一點，使得$AB // PC$。",
+        "latex": "Let $P$ be a point lying on $AD$ such that $AB // PC$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "由正弦公式，$\\dfrac{CD}{\\sin\\angle CPD}=\\dfrac{CP}{\\sin\\angle CDP}$。",
+        "latex": "By sine formula, $\\dfrac{CD}{\\sin\\angle CPD}=\\dfrac{CP}{\\sin\\angle CDP}$",
+        "markCode": "1M"
+      },
+      {
+        "textZh": "$\\dfrac{CD}{\\sin 50^{\\circ}}=\\dfrac{45}{\\sin 70^{\\circ}}$",
+        "latex": "\\dfrac{CD}{\\sin 50^{\\circ}}=\\dfrac{45}{\\sin 70^{\\circ}}",
+        "markCode": ""
+      },
+      {
+        "textZh": "$CD\\approx 36.68433611\\,\\mathrm{cm}$",
+        "latex": "CD\\approx 36.68433611\\,\\mathrm{cm}",
+        "markCode": ""
+      },
+      {
+        "textZh": "$CD\\approx 36.7\\,\\mathrm{cm}$",
         "latex": "CD\\approx 36.7\\,\\mathrm{cm}",
         "markCode": "1A"
       }

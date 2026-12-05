@@ -42,13 +42,55 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\text{The mid-point of }BC\\text{ is }(7,5)."
+        "latex": "The mid-point of $BC$ is $(7,5)$."
       },
       {
-        "latex": "\\text{The line through }(3,3)\\text{ and }(7,5)\\text{ is }x-2y+3=0."
+        "latex": "The line through $(3,3)$ and $(7,5)$ is $x-2y+3=0$."
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "點$A$、$B$及$C$的坐標分別是$(3,3)$、$(5,8)$及$(9,2)$。設$P$為一點，使$AP$為$\\triangle ABC$的中線。求通過$A$及$P$的直線方程。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$x-2y+3=0$"
+    },
+    {
+      "label": "B.",
+      "text": "$2x-3y+1=0$"
+    },
+    {
+      "label": "C.",
+      "text": "$2x-3y+3=0$"
+    },
+    {
+      "label": "D.",
+      "text": "$3x+2y-15=0$"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$BC$的中點是$(7,5)$。",
+        "latex": "The mid-point of $BC$ is $(7,5)$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "通過$(3,3)$及$(7,5)$的直線是$x-2y+3=0$。",
+        "latex": "The line through $(3,3)$ and $(7,5)$ is $x-2y+3=0$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

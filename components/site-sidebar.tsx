@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
@@ -13,6 +13,7 @@ import {
 } from "@/lib/catalogue";
 import { messages } from "@/lib/i18n/messages";
 import dseCounts from "@/lib/catalogue/dse-topic-counts.json";
+import { guidedCountsBySiteTopic } from "@/lib/lab/prototypes";
 import { cn } from "@/lib/utils";
 
 const DrawerContext = createContext<{ open: boolean; setOpen: (next: boolean) => void } | null>(null);
@@ -41,29 +42,7 @@ export function SiteSidebar() {
   const setOpen = drawer?.setOpen ?? (() => {});
   const pathname = usePathname();
   const { locale } = useLocale();
-  const [refined, setRefined] = useState<Record<string, number>>({});
-  useEffect(() => {
-    let live = true;
-    fetch("/api/approved")
-      .then((response) => response.json())
-      .then((body) => {
-        if (!live) return;
-        const next: Record<string, number> = {};
-        for (const question of body.questions || []) {
-          if (!question.isRefined) continue;
-          const ids = new Set<string>([question.topics?.primaryTopic, ...(question.topics?.topicIds || [])].filter(Boolean));
-          for (const id of ids) {
-            const site = id.startsWith("jr-") ? `j-${id.slice(3)}` : id;
-            next[site] = (next[site] || 0) + 1;
-          }
-        }
-        setRefined(next);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+  const refined = useMemo(() => guidedCountsBySiteTopic(), []);
   const copy = messages.sidebar;
   const currentTopicId = pathname.match(/^\/topics\/([^/]+)/)?.[1];
 

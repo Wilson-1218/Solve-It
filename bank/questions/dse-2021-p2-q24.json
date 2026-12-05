@@ -51,15 +51,57 @@
     "source": "official",
     "steps": [
       {
-        "latex": "AB=AC\\sin\\phi\\text{ and }CD=AC\\cot\\theta"
+        "latex": "$AB=AC\\sin\\phi$ and $CD=AC\\cot\\theta$"
       },
       {
         "latex": "\\dfrac{AB}{CD}=\\tan\\theta\\sin\\phi"
       },
       {
-        "latex": "\\text{D}"
+        "latex": "D"
       }
     ]
   },
+  "stemZh": "圖中，$\\dfrac{AB}{CD}=$",
+  "answerZh": "D",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$\\cos\\theta\\sin\\phi$。"
+    },
+    {
+      "label": "B.",
+      "text": "$\\sin\\theta\\cos\\phi$。"
+    },
+    {
+      "label": "C.",
+      "text": "$\\tan\\theta\\cos\\phi$。"
+    },
+    {
+      "label": "D.",
+      "text": "$\\tan\\theta\\sin\\phi$。"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$AB=AC\\sin\\phi$且$CD=AC\\cot\\theta$",
+        "latex": "$AB=AC\\sin\\phi$ and $CD=AC\\cot\\theta$",
+        "markCode": ""
+      },
+      {
+        "textZh": "\\dfrac{AB}{CD}=\\tan\\theta\\sin\\phi",
+        "latex": "\\dfrac{AB}{CD}=\\tan\\theta\\sin\\phi",
+        "markCode": ""
+      },
+      {
+        "textZh": "D",
+        "latex": "D",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

@@ -3,5 +3,8 @@
   "name": "Organisation of data",
   "level": "junior",
   "strand": "Data Handling",
-  "questionIds": []
+  "questionIds": [
+    "dse-2022-p1-q9",
+    "dse-2026-p1-q9"
+  ]
 }

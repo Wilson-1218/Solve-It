@@ -51,19 +51,71 @@
     "source": "official",
     "steps": [
       {
-        "latex": "\\angle AED=96^{\\circ}\\Rightarrow \\text{arc }ABCD=192^{\\circ},\\quad \\angle BDC=14^{\\circ}\\Rightarrow \\text{arc }BC=28^{\\circ}."
+        "latex": "$\\angle AED=96^{\\circ}\\Rightarrow$ arc $ABCD=192^{\\circ},\\quad \\angle BDC=14^{\\circ}\\Rightarrow$ arc $BC=28^{\\circ}$."
       },
       {
-        "latex": "AC=BD\\Rightarrow \\text{minor arc }AC=\\text{minor arc }BD."
+        "latex": "$AC=BD\\Rightarrow$ minor arc $AC=$ minor arc $BD$."
       },
       {
-        "latex": "192^{\\circ}-\\text{arc }CD=28^{\\circ}+\\text{arc }CD\\Rightarrow \\text{arc }CD=82^{\\circ}."
+        "latex": "$192^{\\circ}-$ arc $CD=28^{\\circ}+$ arc $CD\\Rightarrow$ arc $CD=82^{\\circ}$."
       },
       {
         "latex": "\\angle CAD=\\dfrac{1}{2}(82^{\\circ})=41^{\\circ}"
       },
       {
-        "latex": "\\text{A}"
+        "latex": "A"
+      }
+    ]
+  },
+  "stemZh": "圖中，$ABCDE$是一圓。若$AC=BD$、$\\angle AED=96^{\\circ}$及$\\angle BDC=14^{\\circ}$，則$\\angle CAD=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$41^{\\circ}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$44^{\\circ}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$49^{\\circ}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$55^{\\circ}$。"
+    }
+  ],
+  "answerZh": "A",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$\\angle AED=96^{\\circ}\\Rightarrow$弧$ABCD=192^{\\circ},\\quad \\angle BDC=14^{\\circ}\\Rightarrow$弧$BC=28^{\\circ}$。",
+        "latex": "$\\angle AED=96^{\\circ}\\Rightarrow$ arc $ABCD=192^{\\circ},\\quad \\angle BDC=14^{\\circ}\\Rightarrow$ arc $BC=28^{\\circ}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$AC=BD\\Rightarrow$劣弧$AC=$劣弧$BD$。",
+        "latex": "$AC=BD\\Rightarrow$ minor arc $AC=$ minor arc $BD$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$192^{\\circ}-$弧$CD=28^{\\circ}+$弧$CD\\Rightarrow$弧$CD=82^{\\circ}$。",
+        "latex": "$192^{\\circ}-$ arc $CD=28^{\\circ}+$ arc $CD\\Rightarrow$ arc $CD=82^{\\circ}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "\\angle CAD=\\dfrac{1}{2}(82^{\\circ})=41^{\\circ}",
+        "latex": "\\angle CAD=\\dfrac{1}{2}(82^{\\circ})=41^{\\circ}",
+        "markCode": ""
+      },
+      {
+        "textZh": "A",
+        "latex": "A",
+        "markCode": ""
       }
     ]
   },

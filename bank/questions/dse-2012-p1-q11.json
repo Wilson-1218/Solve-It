@@ -41,6 +41,38 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求粉飾一個表面面積為 $13\\,\\mathrm{m}^{2}$ 的罐的費用。",
+      "answerZh": "$\\$95$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "C=a+bA",
+            "latex": "C=a+bA",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "a+2b=62,\\quad a+6b=74",
+            "latex": "a+2b=62,\\quad a+6b=74",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "a=56,\\ b=3",
+            "latex": "a=56,\\ b=3",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "56+3(13)",
+            "latex": "56+3(13)",
+            "markCode": ""
+          },
+          {
+            "textZh": "=\\$95",
+            "latex": "=\\$95",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -69,6 +101,33 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "有一個較大的罐，與 (a) 所述的罐相似。若較大的罐的體積是 (a) 所述的罐的體積的 $8$ 倍，求粉飾該較大的罐的費用。",
+      "answerZh": "$\\$212$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "13\\times(\\sqrt[3]{8})^{2}",
+            "latex": "13\\times(\\sqrt[3]{8})^{2}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=52\\,\\mathrm{m}^{2}",
+            "latex": "=52\\,\\mathrm{m}^{2}",
+            "markCode": ""
+          },
+          {
+            "textZh": "56+3(52)",
+            "latex": "56+3(52)",
+            "markCode": ""
+          },
+          {
+            "textZh": "=\\$212",
+            "latex": "=\\$212",
+            "markCode": "1A"
+          }
+        ]
       }
     }
   ],
@@ -84,5 +143,13 @@
     ],
     "strand": "Number and Algebra"
   },
+  "stemZh": "設粉飾一個表面面積為 $A\\,\\mathrm{m}^{2}$ 的罐的費用為 $\\$C$。已知 $C$ 是兩部分之和，一部分是常數，另一部分隨 $A$ 而變。當 $A=2$ 時，$C=62$；當 $A=6$ 時，$C=74$。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(2)",
   "isRefined": false
 }

@@ -5,9 +5,9 @@ import type { BankQuestion } from "@/lib/bank/types";
 import { LAB_PROTOTYPES } from "@/lib/lab/prototypes";
 
 export const metadata: Metadata = {
-  title: "解題思維實驗室 /lab",
+  title: "互動精講 · Wave 1｜Solve It",
   description:
-    "Solve-It /lab 教學實驗原型：審題翻譯 → 從所求倒推 ＋ 幾何理由懸停高亮圖形。",
+    "Solve-It Wave 1 互動精講：標出直接資料 → 審題翻譯 → 從所求倒推 ＋ 順向推導（2025–2026 DSE 平面幾何與圓形）。",
 };
 
 export default function LabPage() {

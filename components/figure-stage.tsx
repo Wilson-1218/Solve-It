@@ -1,90 +1,50 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { describeFigure, renderLiveFigures } from "@/tools/bank-figures.mjs";
-import { solutionOpsForPart } from "@/lib/figure/part-ops.mjs";
-import { cn } from "@/lib/utils";
+import { renderLiveFigures } from "@/tools/bank-figures.mjs";
 
-export function FigureStage({
-  ops,
-  solutionOps = [],
-  pinnedOps = [],
-  activePartId = "",
-  showWork,
-  maxStep,
-  revealAll = false,
-  onShowWork,
-  onMaxStep,
-  copyPayload,
-}: {
-  ops: unknown[];
-  solutionOps?: unknown[];
-  pinnedOps?: unknown[];
-  /** When set, only this part's bubbled solutionOps are drawn on a shared figure. */
-  activePartId?: string;
-  showWork: boolean;
-  maxStep: number;
-  /** Draw every solution op. Used by「在圖上動手」and「直接看完整詳解」outside step mode. */
-  revealAll?: boolean;
-  onShowWork: (value: boolean) => void;
-  onMaxStep: (step: number) => void;
-  copyPayload?: unknown;
-}) {
-  const facts = useMemo(() => describeFigure(ops), [ops]);
+function clampScale(value: number) {
+  return Math.min(4, Math.max(0.5, value));
+}
+
+export function FigureStage({ ops }: { ops: unknown[] }) {
   const svg = useMemo(() => {
-    const visible = solutionOpsForPart(solutionOps, activePartId);
-    const extras = (showWork && (revealAll || maxStep >= 1) ? [...visible, ...pinnedOps] : []).map((op) => ({
-      ...(op as object),
-      role: "solution" as const,
-    }));
-    const limit = revealAll ? Number.POSITIVE_INFINITY : maxStep;
     const question = {
-      figure: { id: "live", ops: [...ops, ...extras] },
+      figure: { id: "live", ops },
       parts: [],
     };
-    return renderLiveFigures(question, {
-      solutionShow: extras.length > 0,
-      solutionMaxStep: extras.length > 0 ? limit : null,
-      solutionCurrentStep: extras.length > 0 ? limit : null,
-    })[0]?.svg || "";
-  }, [ops, solutionOps, pinnedOps, activePartId, showWork, maxStep, revealAll]);
+    return (
+      renderLiveFigures(question, {
+        solutionShow: false,
+      })[0]?.svg || ""
+    );
+  }, [ops]);
+
   if (!svg) return null;
 
   return (
     <figure className="question-figure my-3 min-w-0">
-      <div className="mb-2 flex flex-wrap gap-2">
-        <button type="button" className={cn("border px-2 py-1 text-sm", !showWork && "bg-[#111827] text-white")} onClick={() => onShowWork(false)}>
-          ⚫ 原題圖
-        </button>
-        <button
-          type="button"
-          className={cn("border border-[#fecaca] px-2 py-1 text-sm", showWork && "bg-[#dc2626] text-white")}
-          onClick={() => {
-            onShowWork(true);
-            onMaxStep(Math.max(maxStep, 1));
-          }}
-        >
-          🔴 在圖上動手
-        </button>
-        {showWork && !revealAll ? <span className="self-center text-xs text-neutral-600">🔴 本步新增 · 🔵 前步已標</span> : null}
-      </div>
       <ZoomViewport svg={svg} />
-      <FigureFacts facts={facts} copyPayload={copyPayload} />
     </figure>
   );
-}
-
-function clampScale(value: number) {
-  return Math.min(4, Math.max(0.5, value));
 }
 
 function ZoomViewport({ svg }: { svg: string }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const viewRef = useRef(view);
-  viewRef.current = view;
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinch = useRef<{ dist: number; scale: number; x: number; y: number; mx: number; my: number } | null>(null);
+  const pinch = useRef<{
+    dist: number;
+    scale: number;
+    x: number;
+    y: number;
+    mx: number;
+    my: number;
+  } | null>(null);
 
   useEffect(() => {
     const node = viewport.current;
@@ -190,137 +150,5 @@ function ZoomViewport({ svg }: { svg: string }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function FigureFacts({
-  facts,
-  copyPayload,
-}: {
-  facts: ReturnType<typeof describeFigure>;
-  copyPayload?: unknown;
-}) {
-  const [copied, setCopied] = useState(false);
-  const empty =
-    facts.points.length +
-      facts.circles.length +
-      facts.segments.length +
-      facts.coordPlots.length +
-      facts.texts.length +
-      facts.labels.length ===
-    0;
-
-  async function copyAll() {
-    const text = JSON.stringify({ question: copyPayload ?? null, vertices: facts }, null, 2);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-    }
-    setCopied(true);
-  }
-
-  return (
-    <details className="mt-2 border border-[#e5e7eb] bg-white p-2 text-sm">
-      <summary className="cursor-pointer">🤖 AI 圖形頂點與題目資訊</summary>
-      {empty ? <p className="mt-2 text-muted-foreground">這個模板沒有具名的點、圓或線段。</p> : null}
-      {facts.points.length ? (
-        <section className="mt-2">
-          <h3 className="font-medium">Points</h3>
-          <ul className="mt-1 space-y-1 font-mono text-xs">
-            {facts.points.map((point) => (
-              <li key={point.id}>
-                {point.id}
-                {point.label ? ` (${point.label})` : ""} · ({point.x}, {point.y})
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {facts.circles.length ? (
-        <section className="mt-2">
-          <h3 className="font-medium">Circles</h3>
-          <ul className="mt-1 space-y-1 font-mono text-xs">
-            {facts.circles.map((circle) => (
-              <li key={circle.id}>
-                {circle.id} · center {circle.centerId || "—"}
-                {circle.throughId ? ` through ${circle.throughId}` : ""}
-                {circle.r != null ? ` · r ${circle.r}` : ""}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {facts.segments.length ? (
-        <section className="mt-2">
-          <h3 className="font-medium">Segments</h3>
-          <ul className="mt-1 space-y-1 font-mono text-xs">
-            {facts.segments.map((segment) => (
-              <li key={segment.id}>
-                {segment.id} · {segment.a}–{segment.b}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {facts.coordPlots.length ? (
-        <section className="mt-2">
-          <h3 className="font-medium">coordPlots</h3>
-          <ul className="mt-1 space-y-2 font-mono text-xs">
-            {facts.coordPlots.map((plot) => (
-              <li key={plot.id}>
-                <p>
-                  {plot.id} · ox {plot.ox} · oy {plot.oy}
-                  {plot.unitPx != null ? ` · unitPx ${plot.unitPx}` : ""}
-                  {plot.xUnitPx != null ? ` · xUnitPx ${plot.xUnitPx}` : ""}
-                  {plot.yUnitPx != null ? ` · yUnitPx ${plot.yUnitPx}` : ""}
-                </p>
-                <p>window [{plot.window.join(", ")}]</p>
-                <ul className="mt-1 space-y-1">
-                  {plot.curves.map((curve) => (
-                    <li key={curve.id}>
-                      curve {curve.id} · {curve.type} · {JSON.stringify(curve.params)}
-                      {curve.domain ? ` · domain ${JSON.stringify(curve.domain)}` : ""}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {facts.labels.length ? (
-        <section className="mt-2">
-          <h3 className="font-medium">Labels</h3>
-          <ul className="mt-1 space-y-1 font-mono text-xs">
-            {facts.labels.map((label) => (
-              <li key={label.id}>
-                {label.id} · {label.pointId} · {label.text} · offset ({label.ox}, {label.oy})
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {facts.texts.length ? (
-        <section className="mt-2">
-          <h3 className="font-medium">Texts</h3>
-          <ul className="mt-1 space-y-1 font-mono text-xs">
-            {facts.texts.map((item) => (
-              <li key={item.id}>
-                {item.id} · {item.text} · ({item.x}, {item.y})
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      <button type="button" className="mt-3 border px-2 py-1" onClick={copyAll}>
-        {copied ? "已複製" : "複製題目 JSON 與頂點座標"}
-      </button>
-    </details>
   );
 }

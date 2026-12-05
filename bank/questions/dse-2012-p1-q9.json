@@ -33,6 +33,28 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "$AD$ 的長度，",
+      "answerZh": "$11\\,\\mathrm{cm}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\dfrac{BC+AD}{2}\\cdot AB\\cdot DE=1020",
+            "latex": "\\dfrac{BC+AD}{2}\\cdot AB\\cdot DE=1020",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "\\dfrac{6+AD}{2}\\cdot 12\\cdot 10=1020",
+            "latex": "\\dfrac{6+AD}{2}\\cdot 12\\cdot 10=1020",
+            "markCode": ""
+          },
+          {
+            "textZh": "AD=11\\,\\mathrm{cm}",
+            "latex": "AD=11\\,\\mathrm{cm}",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -68,6 +90,43 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "棱柱 $ABCDEFGH$ 的總表面面積。",
+      "answerZh": "$624\\,\\mathrm{cm}^{2}$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "CD=\\sqrt{AB^{2}+(AD-BC)^{2}}",
+            "latex": "CD=\\sqrt{AB^{2}+(AD-BC)^{2}}",
+            "markCode": "1M"
+          },
+          {
+            "textZh": "=\\sqrt{12^{2}+(11-6)^{2}}",
+            "latex": "=\\sqrt{12^{2}+(11-6)^{2}}",
+            "markCode": ""
+          },
+          {
+            "textZh": "=\\sqrt{169}",
+            "latex": "=\\sqrt{169}",
+            "markCode": ""
+          },
+          {
+            "textZh": "=13\\,\\mathrm{cm}",
+            "latex": "=13\\,\\mathrm{cm}",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "2\\cdot\\dfrac{6+11}{2}\\cdot 12+10\\cdot(12+6+13+11)",
+            "latex": "2\\cdot\\dfrac{6+11}{2}\\cdot 12+10\\cdot(12+6+13+11)",
+            "markCode": ""
+          },
+          {
+            "textZh": "=624\\,\\mathrm{cm}^{2}",
+            "latex": "=624\\,\\mathrm{cm}^{2}",
+            "markCode": "1A"
+          }
+        ]
       }
     }
   ],
@@ -92,5 +151,13 @@
     ],
     "strand": "Measures, Shape and Space"
   },
+  "stemZh": "圖2中，實心直立棱柱 $ABCDEFGH$ 的體積為 $1020\\,\\mathrm{cm}^{3}$。該棱柱的底 $ABCD$ 是一梯形，其中 $AD$ 平行於 $BC$。已知 $\\angle BAD=90^{\\circ}$，$AB=12\\,\\mathrm{cm}$，$BC=6\\,\\mathrm{cm}$ 及 $DE=10\\,\\mathrm{cm}$。求",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "甲部(1)",
   "isRefined": false
 }

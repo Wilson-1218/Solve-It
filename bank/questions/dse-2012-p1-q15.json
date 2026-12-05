@@ -29,6 +29,23 @@
             "markCode": "1A"
           }
         ]
+      },
+      "stemZh": "求分數調整後測驗分數的標準差。",
+      "answerZh": "$12$",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "10\\times(1+20\\%)",
+            "latex": "10\\times(1+20\\%)",
+            "markCode": ""
+          },
+          {
+            "textZh": "=12",
+            "latex": "=12",
+            "markCode": "1A"
+          }
+        ]
       }
     },
     {
@@ -38,7 +55,7 @@
       "marks": 2,
       "figure": null,
       "parts": [],
-      "answer": "$\\text{no}$",
+      "answer": "no",
       "markingScheme": {
         "source": "official",
         "steps": [
@@ -53,7 +70,34 @@
             "latex": "=\\dfrac{x_{i}-\\mu}{10}"
           },
           {
-            "latex": "\\text{The standard score of each student remains unchanged.}",
+            "latex": "The standard score of each student remains unchanged.",
+            "markCode": "1A f.t."
+          }
+        ]
+      },
+      "stemZh": "該分數調整有否改變每名學生的標準分？試解釋你的答案。",
+      "answerZh": "否",
+      "markingSchemeZh": {
+        "source": "official",
+        "steps": [
+          {
+            "textZh": "\\dfrac{(1.2x_{i}+5)-(1.2\\mu+5)}{12}",
+            "latex": "\\dfrac{(1.2x_{i}+5)-(1.2\\mu+5)}{12}",
+            "markCode": "1A"
+          },
+          {
+            "textZh": "=\\dfrac{1.2(x_{i}-\\mu)}{12}",
+            "latex": "=\\dfrac{1.2(x_{i}-\\mu)}{12}",
+            "markCode": ""
+          },
+          {
+            "textZh": "=\\dfrac{x_{i}-\\mu}{10}",
+            "latex": "=\\dfrac{x_{i}-\\mu}{10}",
+            "markCode": ""
+          },
+          {
+            "textZh": "每名學生的標準分維持不變。",
+            "latex": "The standard score of each student remains unchanged.",
             "markCode": "1A f.t."
           }
         ]
@@ -70,5 +114,13 @@
     ],
     "strand": "Data Handling"
   },
+  "stemZh": "某班學生在一次數學測驗中所得分數的標準差是10分。所有學生在該測驗中均不及格，因此每名學生的分數均予調整，使每個分數增加20%，然後再加5分。",
+  "answerZh": "",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": []
+  },
+  "paperTitleZh": "2012 年香港中學文憑考試 數學 必修部分 試卷一",
+  "sectionZh": "乙部",
   "isRefined": false
 }

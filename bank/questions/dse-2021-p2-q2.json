@@ -51,9 +51,56 @@
         "latex": "a=m^{2}"
       },
       {
-        "latex": "\\text{C}"
+        "latex": "C"
       }
     ]
   },
+  "stemZh": "若$m(m-a)=a(1-m)$，則$a=$",
+  "answerZh": "C",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$m$。"
+    },
+    {
+      "label": "B.",
+      "text": "$2m$。"
+    },
+    {
+      "label": "C.",
+      "text": "$m^{2}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$\\dfrac{m^{2}+m}{2}$。"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "m(m-a)=a(1-m)",
+        "latex": "m(m-a)=a(1-m)",
+        "markCode": ""
+      },
+      {
+        "textZh": "m^{2}-ma=a-ma",
+        "latex": "m^{2}-ma=a-ma",
+        "markCode": ""
+      },
+      {
+        "textZh": "a=m^{2}",
+        "latex": "a=m^{2}",
+        "markCode": ""
+      },
+      {
+        "textZh": "C",
+        "latex": "C",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

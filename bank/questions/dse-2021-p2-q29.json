@@ -54,10 +54,52 @@
         "latex": "Q_{1}=26,\\ Q_{3}=36"
       },
       {
-        "latex": "\\text{Inter-quartile range}=10"
+        "latex": "Inter-quartile range $=10$"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "下面的箱形圖顯示一組研究員的年齡分佈。求該分佈的四分位數間距。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "5"
+    },
+    {
+      "label": "B.",
+      "text": "10"
+    },
+    {
+      "label": "C.",
+      "text": "20"
+    },
+    {
+      "label": "D.",
+      "text": "34"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "Q_{1}=26,\\ Q_{3}=36",
+        "latex": "Q_{1}=26,\\ Q_{3}=36",
+        "markCode": ""
+      },
+      {
+        "textZh": "四分位數間距$=10$",
+        "latex": "Inter-quartile range $=10$",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

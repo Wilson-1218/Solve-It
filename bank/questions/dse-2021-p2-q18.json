@@ -51,21 +51,73 @@
     "source": "official",
     "steps": [
       {
-        "latex": "AB=BC,\\text{ so the base angles of }\\triangle ABC\\text{ are equal. Let }\\angle BAC=\\alpha\\text{ and }\\angle CAD=\\theta."
+        "latex": "$AB=BC$, so the base angles of $\\triangle ABC$ are equal. Let $\\angle BAC=\\alpha$ and $\\angle CAD=\\theta$."
       },
       {
-        "latex": "AB\\parallel CD\\Rightarrow \\angle BAD=\\angle ADC=28^{\\circ},\\text{ so }\\alpha-\\theta=28^{\\circ}."
+        "latex": "$AB // CD\\Rightarrow \\angle BAD=\\angle ADC=28^{\\circ}$, so $\\alpha-\\theta=28^{\\circ}$."
       },
       {
-        "latex": "\\text{In }\\triangle AEB,\\ (\\alpha-\\theta)+(180^{\\circ}-2\\alpha)+94^{\\circ}=180^{\\circ}\\Rightarrow \\alpha+\\theta=94^{\\circ}."
+        "latex": "In $\\triangle AEB,\\ (\\alpha-\\theta)+(180^{\\circ}-2\\alpha)+94^{\\circ}=180^{\\circ}\\Rightarrow \\alpha+\\theta=94^{\\circ}$."
       },
       {
         "latex": "\\theta=33^{\\circ}"
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
       }
     ]
   },
+  "stemZh": "圖中，$AB=BC$且$AB//CD$。設$E$為$AD$與$BC$的交點。若$\\angle ADC=28^{\\circ}$及$\\angle AEB=94^{\\circ}$，則$\\angle CAD=$",
+  "answerZh": "B",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$30^{\\circ}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$33^{\\circ}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$36^{\\circ}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$39^{\\circ}$。"
+    }
+  ],
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "$AB=BC$，故$\\triangle ABC$的兩底角相等。設$\\angle BAC=\\alpha$及$\\angle CAD=\\theta$。",
+        "latex": "$AB=BC$, so the base angles of $\\triangle ABC$ are equal. Let $\\angle BAC=\\alpha$ and $\\angle CAD=\\theta$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "$AB // CD\\Rightarrow \\angle BAD=\\angle ADC=28^{\\circ}$，故$\\alpha-\\theta=28^{\\circ}$。",
+        "latex": "$AB // CD\\Rightarrow \\angle BAD=\\angle ADC=28^{\\circ}$, so $\\alpha-\\theta=28^{\\circ}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "在$\\triangle AEB,\\ (\\alpha-\\theta)+(180^{\\circ}-2\\alpha)+94^{\\circ}=180^{\\circ}\\Rightarrow \\alpha+\\theta=94^{\\circ}$。",
+        "latex": "In $\\triangle AEB,\\ (\\alpha-\\theta)+(180^{\\circ}-2\\alpha)+94^{\\circ}=180^{\\circ}\\Rightarrow \\alpha+\\theta=94^{\\circ}$.",
+        "markCode": ""
+      },
+      {
+        "textZh": "\\theta=33^{\\circ}",
+        "latex": "\\theta=33^{\\circ}",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
+      }
+    ]
+  },
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
   "isRefined": false
 }

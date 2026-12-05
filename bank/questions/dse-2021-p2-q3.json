@@ -45,7 +45,44 @@
         "latex": "(u+v)(u-v)(u-1)=(u^{2}-v^{2})(u-1)=u^{3}-u^{2}-uv^{2}+v^{2}"
       },
       {
-        "latex": "\\text{The expansion is the text of C. The official key is D.}"
+        "latex": "The expansion is the text of C. The official key is D."
+      }
+    ]
+  },
+  "stemZh": "$(u+v)(u-v)(u-1)=$",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "甲部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$u^{3}+u^{2}+uv^{2}+v^{2}$。"
+    },
+    {
+      "label": "B.",
+      "text": "$u^{3}+u^{2}-uv^{2}+v^{2}$。"
+    },
+    {
+      "label": "C.",
+      "text": "$u^{3}-u^{2}-uv^{2}+v^{2}$。"
+    },
+    {
+      "label": "D.",
+      "text": "$u^{3}-u^{2}-uv^{2}-v^{2}$。"
+    }
+  ],
+  "answerZh": "D",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "(u+v)(u-v)(u-1)=(u^{2}-v^{2})(u-1)=u^{3}-u^{2}-uv^{2}+v^{2}",
+        "latex": "(u+v)(u-v)(u-1)=(u^{2}-v^{2})(u-1)=u^{3}-u^{2}-uv^{2}+v^{2}",
+        "markCode": ""
+      },
+      {
+        "textZh": "展開式是C的文字。正確答案是D。",
+        "latex": "The expansion is the text of C. The official key is D.",
+        "markCode": ""
       }
     ]
   },

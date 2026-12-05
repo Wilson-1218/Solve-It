@@ -54,13 +54,60 @@
         "latex": "A(0,597),\\ E(638,597),\\ F(960,317),\\ G(480,0)"
       },
       {
-        "latex": "AF\\text{ and }EG\\text{ meet at }H\\approx(592.281,424.251)"
+        "latex": "$AF$ and $EG$ meet at $H\\approx(592.281,424.251)$"
       },
       {
-        "latex": "DH\\approx 728.55,\\text{ which is }729\\,\\mathrm{cm}\\text{ to the nearest cm.}"
+        "latex": "$DH\\approx 728.55$, which is $729\\,\\mathrm{cm}$ to the nearest cm."
       },
       {
-        "latex": "\\text{B}"
+        "latex": "B"
+      }
+    ]
+  },
+  "stemZh": "圖中顯示矩形$ABCD$，其中$AB=960$ cm及$BC=597$ cm。設$E$、$F$及$G$分別為$AB$、$BC$及$CD$上的點，使$AE=638$ cm、$BF=280$ cm及$CG=480$ cm。把$AF$與$EG$的交點記為$H$。求$DH$，準確至最接近的cm。",
+  "paperTitleZh": "2021 年香港中學文憑考試 數學 必修部分 試卷二",
+  "sectionZh": "乙部",
+  "choicesZh": [
+    {
+      "label": "A.",
+      "text": "$728$ cm"
+    },
+    {
+      "label": "B.",
+      "text": "$729$ cm"
+    },
+    {
+      "label": "C.",
+      "text": "$741$ cm"
+    },
+    {
+      "label": "D.",
+      "text": "$742$ cm"
+    }
+  ],
+  "answerZh": "B",
+  "markingSchemeZh": {
+    "source": "official",
+    "steps": [
+      {
+        "textZh": "A(0,597),\\ E(638,597),\\ F(960,317),\\ G(480,0)",
+        "latex": "A(0,597),\\ E(638,597),\\ F(960,317),\\ G(480,0)",
+        "markCode": ""
+      },
+      {
+        "textZh": "$AF$與$EG$相交於$H\\approx(592.281,424.251)$",
+        "latex": "$AF$ and $EG$ meet at $H\\approx(592.281,424.251)$",
+        "markCode": ""
+      },
+      {
+        "textZh": "$DH\\approx 728.55$，即準確至最接近的cm為$729\\,\\mathrm{cm}$。",
+        "latex": "$DH\\approx 728.55$, which is $729\\,\\mathrm{cm}$ to the nearest cm.",
+        "markCode": ""
+      },
+      {
+        "textZh": "B",
+        "latex": "B",
+        "markCode": ""
       }
     ]
   },

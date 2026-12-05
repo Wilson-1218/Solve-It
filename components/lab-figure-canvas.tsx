@@ -61,6 +61,8 @@ export function LabFigureCanvas({
   templateOps,
   allPossibleMarkOps,
   activeMarkOps,
+  directMarkCount = 0,
+  auxLineCount = 0,
   activeHighlight,
   isPinned,
   onClearPin,
@@ -69,6 +71,8 @@ export function LabFigureCanvas({
   templateOps: unknown[];
   allPossibleMarkOps: Array<Record<string, unknown>>;
   activeMarkOps: Array<Record<string, unknown>>;
+  directMarkCount?: number;
+  auxLineCount?: number;
   activeHighlight: HighlightSpec | null;
   isPinned: boolean;
   onClearPin: () => void;
@@ -191,6 +195,14 @@ export function LabFigureCanvas({
   }
 
   const pts = model.pointsById;
+  const markedLabel =
+    auxLineCount > 0
+      ? zh
+        ? `已標資料 ＋ 輔助線 (${auxLineCount})`
+        : `Marked + Aux (${auxLineCount})`
+      : zh
+        ? `已標直接資料 (${directMarkCount || activeMarkOps.length})`
+        : `Marked Givens (${directMarkCount || activeMarkOps.length})`;
 
   return (
     <div className="lab-figure-stage sketch flex flex-col gap-3 p-3 sm:p-4">
@@ -215,16 +227,21 @@ export function LabFigureCanvas({
             className={cn(
               "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
               showMarks
-                ? "border-[#dc2626] bg-[#dc2626] text-white"
+                ? auxLineCount > 0
+                  ? "border-[#dc2626] bg-[#dc2626] text-white"
+                  : "border-[#2563eb] bg-[#2563eb] text-white"
                 : "border-[#fecaca] bg-white text-[#b91c1c] hover:bg-[#fef2f2]",
             )}
             onClick={() => setHiddenAtCount(null)}
           >
             <Layers className="size-3.5" aria-hidden="true" />
-            {zh
-              ? `標記與輔助線 (${activeMarkOps.length})`
-              : `Marks & Aux (${activeMarkOps.length})`}
+            {markedLabel}
           </button>
+          {showMarks && auxLineCount > 0 ? (
+            <span className="hidden text-[11px] text-muted-foreground sm:inline">
+              {zh ? "🔵 直接資料 · 🔴 新添輔助線" : "🔵 Givens · 🔴 New aux"}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1">

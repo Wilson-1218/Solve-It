@@ -34,10 +34,21 @@ test("both /lab prototypes map to real 2026 P2 MC questions with 4 choices and f
   }
 });
 
-test("every highlight reference and vertex id in /lab prototypes is valid", () => {
+test("every direct mark, highlight reference, and vertex id in /lab prototypes is valid", () => {
   for (const proto of LAB_PROTOTYPES) {
     const q = bank.find((item) => item.id === proto.questionId);
-    const allMarks = proto.translations.flatMap((t) => t.markOps || []);
+    assert.ok(Array.isArray(proto.directMarks) && proto.directMarks.length > 0, `${proto.id}: needs directMarks`);
+
+    for (const dm of proto.directMarks) {
+      assert.ok(proto.highlights[dm.highlightId], `${proto.id} ${dm.id}: missing highlight`);
+      assert.ok(Array.isArray(dm.markOps) && dm.markOps.length > 0, `${proto.id} ${dm.id}: needs markOps`);
+      for (const op of dm.markOps) {
+        assert.equal(op.role, "solution", `${proto.id} ${dm.id}: op missing role solution`);
+        assert.equal(op.solutionStep, 1, `${proto.id} ${dm.id}: direct mark op should be solutionStep 1`);
+      }
+    }
+
+    const allMarks = proto.directMarks.flatMap((dm) => dm.markOps);
     const allAux = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
     const allOps = [...allMarks, ...allAux];
 
@@ -134,12 +145,12 @@ test("every highlight reference and vertex id in /lab prototypes is valid", () =
   }
 });
 
-test("computeLabCrop locks the exact same viewBox across clean, marked, and auxiliary stages", () => {
+test("computeLabCrop locks the exact same viewBox across clean, direct-marked, and auxiliary stages", () => {
   for (const proto of LAB_PROTOTYPES) {
     const q = bank.find((item) => item.id === proto.questionId);
-    const stage1Marks = proto.translations.flatMap((t) => t.markOps || []);
-    const stage2Aux = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
-    const allOps = [...stage1Marks, ...stage2Aux];
+    const stage1Marks = proto.directMarks.flatMap((dm) => dm.markOps);
+    const stage3Aux = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
+    const allOps = [...stage1Marks, ...stage3Aux];
     const fixedCrop = computeLabCrop(q.figure.ops, allOps);
 
     const clean = buildLabFigureModel(q.figure.ops, [], fixedCrop);
@@ -181,6 +192,11 @@ test("all bilingual prose and TeX lines in /lab prototypes render cleanly withou
     pushBilingual(`${proto.id}.commonTrap`, proto.commonTrap);
 
     for (const seg of proto.stemSegments) pushBilingual(`${proto.id}.stem`, seg.text);
+    for (const dm of proto.directMarks) {
+      pushBilingual(`${proto.id}.${dm.id}.kindLabel`, dm.kindLabel);
+      pushBilingual(`${proto.id}.${dm.id}.stemFact`, dm.stemFact);
+      pushBilingual(`${proto.id}.${dm.id}.markNote`, dm.markNote);
+    }
     for (const t of proto.translations) {
       pushBilingual(`${proto.id}.${t.id}.cue`, t.cue);
       pushBilingual(`${proto.id}.${t.id}.translation`, t.translation);

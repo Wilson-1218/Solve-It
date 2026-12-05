@@ -73,6 +73,25 @@ export type LabStemSegment = {
   isTarget?: boolean;
 };
 
+export type DirectMarkKind =
+  | "angle"
+  | "parallel"
+  | "ratio"
+  | "area"
+  | "rightAngle"
+  | "equal"
+  | "target";
+
+export type LabDirectMark = {
+  id: string;
+  kind: DirectMarkKind;
+  kindLabel: LabLocaleText;
+  stemFact: LabLocaleText;
+  markNote: LabLocaleText;
+  highlightId: string;
+  markOps: Array<Record<string, unknown>>;
+};
+
 export type LabTranslationItem = {
   id: string;
   cue: LabLocaleText;
@@ -80,7 +99,6 @@ export type LabTranslationItem = {
   figureAction: LabLocaleText;
   highlightId: string;
   reasonChips: LabReasonChip[];
-  markOps?: Array<Record<string, unknown>>;
 };
 
 export type LabBackwardNode = {
@@ -121,6 +139,7 @@ export type LabPrototype = {
   summary: LabLocaleText;
   stemSegments: LabStemSegment[];
   targetHighlightId: string;
+  directMarks: LabDirectMark[];
   translations: LabTranslationItem[];
   backwardNodes: LabBackwardNode[];
   forwardSteps: LabForwardStep[];

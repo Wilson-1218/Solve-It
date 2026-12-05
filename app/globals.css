@@ -263,6 +263,10 @@ article[id],
   100% { background: transparent; }
 }
 
+main:has(.lab-wide-page) {
+  max-width: min(1720px, 100%);
+}
+
 .lab-figure-stage {
   min-width: 0;
   max-width: 100%;

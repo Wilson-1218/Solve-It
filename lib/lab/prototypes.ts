@@ -48,6 +48,67 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
       },
     ],
     targetHighlightId: "h-target",
+    directMarks: [
+      {
+        id: "dm-q38-parallel",
+        kind: "parallel",
+        kindLabel: { "zh-HK": "平行標記", en: "Parallel" },
+        stemFact: { "zh-HK": "$AB \\parallel TC$", en: "$AB \\parallel TC$" },
+        markNote: {
+          "zh-HK": "在弦 $AB$ 與切線 $CT$ 上標單箭號（//）",
+          en: "Mark single parallel arrows on $AB$ and $CT$",
+        },
+        highlightId: "h-parallel",
+        markOps: [
+          { op: "addParallelMark", a: "A", b: "B", count: 1, pos: 0.45, role: "solution", solutionStep: 1 },
+          { op: "addParallelMark", a: "C", b: "T", count: 1, pos: 0.55, role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "dm-q38-aed",
+        kind: "angle",
+        kindLabel: { "zh-HK": "角度數值", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle AED = 85^{\\circ}$", en: "$\\angle AED = 85^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在交點 $E$ 標出角弧與 $85^{\\circ}$",
+          en: "Draw angle arc and mark $85^{\\circ}$ at intersection $E$",
+        },
+        highlightId: "h-given-aed",
+        markOps: [
+          { op: "addAngleArc", vertex: "E", arm1: "A", arm2: "D", text: "", size: 18, role: "solution", solutionStep: 1 },
+          { op: "addText", x: 344, y: 223, text: "85°", role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "dm-q38-cte",
+        kind: "angle",
+        kindLabel: { "zh-HK": "角度數值", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle CTE = 23^{\\circ}$", en: "$\\angle CTE = 23^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在點 $T$ 標出尖角弧與 $23^{\\circ}$",
+          en: "Draw angle arc and mark $23^{\\circ}$ at vertex $T$",
+        },
+        highlightId: "h-given-cte",
+        markOps: [
+          { op: "addAngleArc", vertex: "T", arm1: "C", arm2: "E", text: "", size: 16, role: "solution", solutionStep: 1 },
+          { op: "addText", x: 472, y: 273, text: "23°", role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "dm-q38-target",
+        kind: "target",
+        kindLabel: { "zh-HK": "所求目標", en: "Target" },
+        stemFact: { "zh-HK": "求 $\\angle ADE$", en: "Find $\\angle ADE$" },
+        markNote: {
+          "zh-HK": "在原圖頂點 $D$ 的角弧旁標上「?」，一眼鎖定目標",
+          en: "Label '?' beside the existing arc at $D$ to anchor the goal",
+        },
+        highlightId: "h-target",
+        markOps: [
+          { op: "addText", x: 358, y: 243, text: "?", role: "solution", solutionStep: 1 },
+        ],
+      },
+    ],
     translations: [
       {
         id: "t-circle",
@@ -106,8 +167,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Parallel lines create Z-shaped alternate angles: transversal $AC$ gives $\\angle BAC = \\angle TCE$, and $BT$ gives $\\angle ABD = \\angle CTE = 23^{\\circ}$.",
         },
         figureAction: {
-          "zh-HK": "在 $AB$ 與 $CT$ 上畫單箭號（//）",
-          en: "Mark single parallel arrows on $AB$ and $CT$",
+          "zh-HK": "順着左圖已標好的 // 符號，掃視斜截線 $AC$",
+          en: "Follow the marked // arrows along transversal $AC$",
         },
         highlightId: "h-parallel",
         reasonChips: [
@@ -116,10 +177,6 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             label: { "zh-HK": "平行線內錯角 / alt. ∠s, AB // TC", en: "alt. ∠s, AB // TC" },
             highlightId: "h-parallel",
           },
-        ],
-        markOps: [
-          { op: "addParallelMark", a: "A", b: "B", count: 1, pos: 0.45, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "C", b: "T", count: 1, pos: 0.55, role: "solution", solutionStep: 1 },
         ],
       },
       {
@@ -133,8 +190,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Because $A,E,C$ is a straight line, $\\angle AED=85^{\\circ}$ gives adjacent $\\angle CET=95^{\\circ}$, filling two angles of $\\triangle CET$!",
         },
         figureAction: {
-          "zh-HK": "在圖上標出 $85^{\\circ}$ 與 $23^{\\circ}$",
-          en: "Mark $85^{\\circ}$ and $23^{\\circ}$ on the figure",
+          "zh-HK": "對照左圖的 $85^{\\circ}$ 與 $23^{\\circ}$，把 $85^{\\circ}$ 翻進 $\\triangle CET$",
+          en: "Use the marked $85^{\\circ}$ and $23^{\\circ}$ to fill $\\triangle CET$",
         },
         highlightId: "h-given-angles",
         reasonChips: [
@@ -143,12 +200,6 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             label: { "zh-HK": "已知角與共線交點 $E$", en: "Given angles & straight line AEC" },
             highlightId: "h-given-angles",
           },
-        ],
-        markOps: [
-          { op: "addAngleArc", vertex: "E", arm1: "A", arm2: "D", text: "", size: 18, role: "solution", solutionStep: 1 },
-          { op: "addText", x: 344, y: 223, text: "85°", role: "solution", solutionStep: 1 },
-          { op: "addAngleArc", vertex: "T", arm1: "C", arm2: "E", text: "", size: 16, role: "solution", solutionStep: 1 },
-          { op: "addText", x: 472, y: 273, text: "23°", role: "solution", solutionStep: 1 },
         ],
       },
     ],
@@ -530,6 +581,34 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "C", b: "T", tone: "primary", parallelCount: 1, label: "CT" },
         ],
       },
+      "h-given-aed": {
+        id: "h-given-aed",
+        caption: {
+          "zh-HK": "題幹直接資料：$\\angle AED = 85^{\\circ}$",
+          en: "Direct stem data: $\\angle AED = 85^{\\circ}$",
+        },
+        segments: [
+          { a: "A", b: "E", tone: "primary" },
+          { a: "E", b: "D", tone: "primary" },
+        ],
+        angles: [
+          { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "85°" },
+        ],
+      },
+      "h-given-cte": {
+        id: "h-given-cte",
+        caption: {
+          "zh-HK": "題幹直接資料：$\\angle CTE = 23^{\\circ}$",
+          en: "Direct stem data: $\\angle CTE = 23^{\\circ}$",
+        },
+        segments: [
+          { a: "C", b: "T", tone: "primary" },
+          { a: "E", b: "T", tone: "primary" },
+        ],
+        angles: [
+          { vertex: "T", arm1: "C", arm2: "E", tone: "primary", radius: 46, label: "23°" },
+        ],
+      },
       "h-given-angles": {
         id: "h-given-angles",
         caption: {
@@ -698,6 +777,73 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
       },
     ],
     targetHighlightId: "h-target",
+    directMarks: [
+      {
+        id: "dm-q18-trap",
+        kind: "parallel",
+        kindLabel: { "zh-HK": "平行與底邊比", en: "Parallel & ratio" },
+        stemFact: { "zh-HK": "$AB \\parallel DC$ 且 $AB:CD = 3:5$", en: "$AB \\parallel DC$ and $AB:CD = 3:5$" },
+        markNote: {
+          "zh-HK": "在 $AB, DC$ 標單箭號（//），並分別標上比例 $3$ 與 $5$",
+          en: "Mark parallel arrows (//) on $AB, DC$ and label ratio $3 : 5$",
+        },
+        highlightId: "h-trapezium-ratio",
+        markOps: [
+          { op: "addParallelMark", a: "A", b: "B", count: 1, pos: 0.4, role: "solution", solutionStep: 1 },
+          { op: "addParallelMark", a: "D", b: "C", count: 1, pos: 0.45, role: "solution", solutionStep: 1 },
+          { op: "addText", x: 335, y: 88, text: "3", role: "solution", solutionStep: 1 },
+          { op: "addText", x: 335, y: 348, text: "5", role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "dm-q18-bd",
+        kind: "ratio",
+        kindLabel: { "zh-HK": "線段比例", en: "Segment ratio" },
+        stemFact: { "zh-HK": "$BE:ED = 2:3$", en: "$BE:ED = 2:3$" },
+        markNote: {
+          "zh-HK": "沿對角線 $BD$ 分段標上 $2$ 與 $3$",
+          en: "Label $2$ and $3$ along segments $BE$ and $ED$",
+        },
+        highlightId: "h-bd-ratio",
+        markOps: [
+          { op: "addText", x: 335, y: 131, text: "2", role: "solution", solutionStep: 1 },
+          { op: "addText", x: 200, y: 244, text: "3", role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "dm-q18-parallels",
+        kind: "parallel",
+        kindLabel: { "zh-HK": "兩組平行線", en: "Parallel pairs" },
+        stemFact: { "zh-HK": "$AB \\parallel EF$ 且 $AD \\parallel BF$", en: "$AB \\parallel EF$ and $AD \\parallel BF$" },
+        markNote: {
+          "zh-HK": "在 $EF$ 標單箭號（與 $AB$ 同組），在 $AD, BF$ 標雙箭號（// //）",
+          en: "Mark single arrow on $EF$ and double arrows on $AD, BF$",
+        },
+        highlightId: "h-two-parallels",
+        markOps: [
+          { op: "addParallelMark", a: "E", b: "F", count: 1, pos: 0.5, role: "solution", solutionStep: 1 },
+          { op: "addParallelMark", a: "A", b: "D", count: 2, pos: 0.45, role: "solution", solutionStep: 1 },
+          { op: "addParallelMark", a: "B", b: "F", count: 2, pos: 0.45, role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "dm-q18-area",
+        kind: "area",
+        kindLabel: { "zh-HK": "已知面積", en: "Given area" },
+        stemFact: {
+          "zh-HK": "$\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
+          en: "$\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
+        },
+        markNote: {
+          "zh-HK": "在 $\\triangle ABD$ 區域中央標上數值 $225$",
+          en: "Label $225$ inside $\\triangle ABD$",
+        },
+        highlightId: "h-area-abd",
+        markOps: [
+          { op: "addText", x: 250, y: 175, text: "225", role: "solution", solutionStep: 1 },
+        ],
+      },
+    ],
     translations: [
       {
         id: "t-trap",
@@ -710,8 +856,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "$\\triangle ABD$ and $\\triangle BCD$ sit between parallel lines $AB$ and $DC$, so they share the same height and their areas are in the base ratio $3:5$.",
         },
         figureAction: {
-          "zh-HK": "在 $AB$ 與 $DC$ 上標平行符號（//）",
-          en: "Mark parallel arrows on $AB$ and $DC$",
+          "zh-HK": "對照左圖上 $3$ 與 $5$ 的平行邊，立刻拉出等高面積比",
+          en: "Compare parallel bases $3$ and $5$ on the figure for equal-height area ratio",
         },
         highlightId: "h-trapezium-ratio",
         reasonChips: [
@@ -720,10 +866,6 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             label: { "zh-HK": "平行線間同高面積比 ($3:5$)", en: "Equal-height area ratio ($3:5$)" },
             highlightId: "h-trapezium-ratio",
           },
-        ],
-        markOps: [
-          { op: "addParallelMark", a: "A", b: "B", count: 1, pos: 0.5, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "D", b: "C", count: 1, pos: 0.55, role: "solution", solutionStep: 1 },
         ],
       },
       {
@@ -737,8 +879,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "The whole diagonal $BD$ has $2+3=5$ parts: $BE:BD=2:5$ for similar triangles, and $ED:BD=3:5$ for splitting areas from a shared vertex.",
         },
         figureAction: {
-          "zh-HK": "在對角線 $BD$ 標出 $2:3$ 分段",
-          en: "Label the $2:3$ split along diagonal $BD$",
+          "zh-HK": "把左圖對角線上的 $2$ 與 $3$ 合看成總份數 $5$",
+          en: "Combine $2$ and $3$ along $BD$ into $5$ total parts",
         },
         highlightId: "h-bd-ratio",
         reasonChips: [
@@ -747,10 +889,6 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             label: { "zh-HK": "斜邊分段比 $BE:ED=2:3$", en: "Diagonal ratio $BE:ED=2:3$" },
             highlightId: "h-bd-ratio",
           },
-        ],
-        markOps: [
-          { op: "addText", x: 335, y: 131, text: "2", role: "solution", solutionStep: 1 },
-          { op: "addText", x: 200, y: 244, text: "3", role: "solution", solutionStep: 1 },
         ],
       },
       {
@@ -764,8 +902,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Two pairs of parallel sides cut by $BD$ yield two pairs of equal alternate angles, giving $\\triangle EBF \\sim \\triangle BDA$ (AAA).",
         },
         figureAction: {
-          "zh-HK": "在 $EF$ 標單箭號，在 $AD, BF$ 標雙箭號",
-          en: "Mark single arrow on $EF$ and double arrows on $AD, BF$",
+          "zh-HK": "順着左圖單／雙箭號，對出相似三角形的對應頂點",
+          en: "Follow the single/double arrows to match vertices of $\\triangle EBF \\sim \\triangle BDA$",
         },
         highlightId: "h-two-parallels",
         reasonChips: [
@@ -774,11 +912,6 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             label: { "zh-HK": "兩組平行截出相似 (AAA)", en: "Two parallel pairs → AAA similarity" },
             highlightId: "h-two-parallels",
           },
-        ],
-        markOps: [
-          { op: "addParallelMark", a: "E", b: "F", count: 1, pos: 0.5, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "A", b: "D", count: 2, pos: 0.45, role: "solution", solutionStep: 1 },
-          { op: "addParallelMark", a: "B", b: "F", count: 2, pos: 0.45, role: "solution", solutionStep: 1 },
         ],
       },
       {
@@ -792,8 +925,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "This is the only concrete area in the whole problem—every other piece will convert to $\\text{cm}^2$ once linked back here.",
         },
         figureAction: {
-          "zh-HK": "在 $\\triangle ABD$ 內標記錨點 $225$",
-          en: "Mark anchor area $225$ inside $\\triangle ABD$",
+          "zh-HK": "記住左圖這塊已知的 $225$ 是全題換算基準",
+          en: "Keep the marked $225$ as the conversion anchor",
         },
         highlightId: "h-area-abd",
         reasonChips: [
@@ -802,9 +935,6 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             label: { "zh-HK": "已知錨點 $\\triangle ABD = 225$", en: "Anchor $\\mathrm{Area}(\\triangle ABD)=225$" },
             highlightId: "h-area-abd",
           },
-        ],
-        markOps: [
-          { op: "addText", x: 250, y: 175, text: "225", role: "solution", solutionStep: 1 },
         ],
       },
     ],

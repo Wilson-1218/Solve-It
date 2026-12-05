@@ -11,7 +11,6 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import { LocaleProvider } from "@/components/locale-provider";
 import { SequenceProvider } from "@/components/sequence-provider";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarRoot, SiteSidebar } from "@/components/site-sidebar";
 
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <SiteSidebar />
               <div className="flex min-w-0 flex-1 flex-col">
                 <main className="mx-auto w-full max-w-6xl flex-1">{children}</main>
-                <SiteFooter />
               </div>
             </SidebarRoot>
           </SequenceProvider>

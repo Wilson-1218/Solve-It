@@ -11,7 +11,10 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
-import { LabFigureCanvas } from "@/components/lab-figure-canvas";
+import {
+  LabFigureCanvas,
+  type PersistentOverlayItem,
+} from "@/components/lab-figure-canvas";
 import { PaperStem } from "@/components/bank-stem";
 import { useLocale } from "@/components/locale-provider";
 import { RichMathText, StepProse } from "@/components/rich-math-text";
@@ -20,6 +23,7 @@ import { LAB_PROTOTYPES } from "@/lib/lab/prototypes";
 import type {
   DirectMarkKind,
   LabBackwardNode,
+  LabForwardStep,
   LabPrototype,
   LabReasonChip,
 } from "@/lib/lab/types";
@@ -69,10 +73,10 @@ function ReasonChipButton({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all",
         isPinned
-          ? "border-[#dc2626] bg-[#dc2626] text-white shadow-xs"
+          ? "border-[#7c3aed] bg-[#7c3aed] text-white shadow-xs"
           : isActive
-            ? "border-[#2563eb] bg-[#eff6ff] text-[#1d4ed8] ring-1 ring-[#2563eb]/40"
-            : "border-[#cbd5e1] bg-white text-foreground hover:border-[#2563eb] hover:bg-[#eff6ff]/70",
+            ? "border-[#7c3aed] bg-[#f5f3ff] text-[#6d28d9] ring-1 ring-[#7c3aed]/40"
+            : "border-[#cbd5e1] bg-white text-foreground hover:border-[#7c3aed] hover:bg-[#f5f3ff]/70",
       )}
     >
       {isPinned ? (
@@ -100,6 +104,7 @@ export function LabWorkspace({
   const [chipHoverId, setChipHoverId] = useState<string | null>(null);
   const [cardHoverId, setCardHoverId] = useState<string | null>(null);
   const [pinnedHighlightId, setPinnedHighlightId] = useState<string | null>(null);
+  const [pinnedForwardChipIds, setPinnedForwardChipIds] = useState<string[]>([]);
   const [hoveredTranslationId, setHoveredTranslationId] = useState<string | null>(null);
   const [pickedChoice, setPickedChoice] = useState<string | null>(null);
 
@@ -135,6 +140,28 @@ export function LabWorkspace({
     [prototype, activeDirectIds],
   );
 
+  const forwardPersistentItems = useMemo(() => {
+    if (stage !== "forward") return [];
+    const out: PersistentOverlayItem[] = [];
+    for (const step of prototype.forwardSteps) {
+      for (const chip of step.reasonChips) {
+        if (pinnedForwardChipIds.includes(chip.id) && chip.derivedOverlay) {
+          out.push({
+            id: `fwd-${chip.id}`,
+            highlightId: chip.highlightId,
+            overlay: chip.derivedOverlay,
+          });
+        }
+      }
+    }
+    return out;
+  }, [prototype, stage, pinnedForwardChipIds]);
+
+  const allPersistentItems = useMemo(
+    () => [...persistentItems, ...forwardPersistentItems],
+    [persistentItems, forwardPersistentItems],
+  );
+
   const auxOps = useMemo(() => {
     if (stage !== "backward" && stage !== "forward") return [];
     return prototype.backwardNodes
@@ -146,7 +173,10 @@ export function LabWorkspace({
       .flatMap((node) => node.unlockAuxOps || []);
   }, [prototype, stage, revealedLayer]);
 
-  const effectiveHighlightId = chipHoverId ?? pinnedHighlightId ?? cardHoverId;
+  const effectiveHighlightId =
+    stage === "forward"
+      ? chipHoverId ?? cardHoverId
+      : chipHoverId ?? pinnedHighlightId ?? cardHoverId;
   const activeHighlight = effectiveHighlightId
     ? prototype.highlights[effectiveHighlightId] || null
     : null;
@@ -170,6 +200,7 @@ export function LabWorkspace({
     setChipHoverId(null);
     setCardHoverId(null);
     setPinnedHighlightId(null);
+    setPinnedForwardChipIds([]);
     setHoveredTranslationId(null);
     setPickedChoice(null);
   }
@@ -184,9 +215,36 @@ export function LabWorkspace({
     setPinnedHighlightId((current) => (current === highlightId ? null : highlightId));
   }
 
+  function toggleForwardChipPin(chipId: string) {
+    setPinnedForwardChipIds((current) =>
+      current.includes(chipId)
+        ? current.filter((item) => item !== chipId)
+        : [...current, chipId],
+    );
+  }
+
+  function toggleForwardStepPin(step: LabForwardStep) {
+    const chipIds = step.reasonChips
+      .filter((chip) => Boolean(chip.derivedOverlay))
+      .map((chip) => chip.id);
+    if (chipIds.length === 0) return;
+    setPinnedForwardChipIds((current) => {
+      const allPinned = chipIds.every((id) => current.includes(id));
+      if (allPinned) {
+        return current.filter((id) => !chipIds.includes(id));
+      }
+      const next = [...current];
+      for (const id of chipIds) {
+        if (!next.includes(id)) next.push(id);
+      }
+      return next;
+    });
+  }
+
   function enterStage(next: Stage) {
     setChipHoverId(null);
     setCardHoverId(null);
+    setPinnedHighlightId(null);
     if (next !== "mark") {
       setMarkedDirectIds(allDirectIds);
     }
@@ -266,12 +324,22 @@ export function LabWorkspace({
             templateOps={question.figure?.ops || []}
             allPossibleMarkOps={allPossibleMarkOps}
             activeMarkOps={auxOps}
-            persistentItems={persistentItems}
-            directMarkCount={persistentItems.length}
+            persistentItems={allPersistentItems}
+            directMarkCount={allPersistentItems.length}
             auxLineCount={auxOps.length}
             activeHighlight={activeHighlight}
-            isPinned={Boolean(pinnedHighlightId)}
-            onClearPin={() => setPinnedHighlightId(null)}
+            isPinned={
+              stage === "forward"
+                ? pinnedForwardChipIds.length > 0
+                : Boolean(pinnedHighlightId)
+            }
+            onClearPin={() => {
+              if (stage === "forward") {
+                setPinnedForwardChipIds([]);
+              } else {
+                setPinnedHighlightId(null);
+              }
+            }}
             locale={locale}
           />
           <p className="mt-2 px-1 text-xs leading-5 text-muted-foreground">
@@ -331,8 +399,8 @@ export function LabWorkspace({
                         ? "bg-[#fef2f2] font-semibold text-[#b91c1c] underline decoration-[#dc2626]/60 decoration-wavy underline-offset-4"
                         : hoveredTranslationId === seg.translationId ||
                             pinnedHighlightId === hlId
-                          ? "bg-[#dbeafe] text-[#1e40af]"
-                          : "bg-[#eff6ff] underline decoration-[#2563eb]/45 decoration-dotted underline-offset-4 hover:bg-[#dbeafe]",
+                          ? "bg-[#ede9fe] text-[#5b21b6]"
+                          : "bg-[#f5f3ff] underline decoration-[#7c3aed]/45 decoration-dotted underline-offset-4 hover:bg-[#ede9fe]",
                     )}
                   >
                     <RichMathText text={seg.text[locale]} />
@@ -565,11 +633,11 @@ export function LabWorkspace({
                     className={cn(
                       "rounded-lg border bg-white p-3.5 transition-all",
                       isLinkedHover
-                        ? "border-[#2563eb] ring-2 ring-[#2563eb]/25"
-                        : "border-border/80 hover:border-[#2563eb]/60",
+                        ? "border-[#7c3aed] ring-2 ring-[#7c3aed]/25"
+                        : "border-border/80 hover:border-[#7c3aed]/60",
                     )}
                   >
-                    <span className="text-xs font-semibold text-primary">
+                    <span className="text-xs font-semibold text-[#6d28d9]">
                       {zh ? `線索 ${idx + 1}` : `Cue ${idx + 1}`}
                     </span>
 
@@ -577,7 +645,7 @@ export function LabWorkspace({
                       <RichMathText text={item.cue[locale]} />
                     </p>
                     <p className="mt-1.5 text-sm leading-6 text-foreground/90">
-                      <span className="mr-1.5 rounded bg-[#eff6ff] px-1.5 py-0.5 text-xs font-semibold text-[#1d4ed8]">
+                      <span className="mr-1.5 rounded bg-[#f5f3ff] px-1.5 py-0.5 text-xs font-semibold text-[#6d28d9]">
                         {zh ? "翻譯" : "Means"}
                       </span>
                       <RichMathText text={item.translation[locale]} />
@@ -704,7 +772,7 @@ export function LabWorkspace({
                                   ? "border-[#fecaca] bg-[#fef2f2]"
                                   : isGiven
                                     ? "border-emerald-300 bg-emerald-50/70"
-                                    : "border-[#bfdbfe] bg-white hover:border-[#2563eb]",
+                                    : "border-[#ddd6fe] bg-white hover:border-[#7c3aed]",
                               )}
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -715,7 +783,7 @@ export function LabWorkspace({
                                       ? "bg-[#dc2626] text-white"
                                       : isGiven
                                         ? "bg-emerald-600 text-white"
-                                        : "bg-[#2563eb] text-white",
+                                        : "bg-[#7c3aed] text-white",
                                   )}
                                 >
                                   {isGoal
@@ -832,59 +900,117 @@ export function LabWorkspace({
 
           {stage === "forward" ? (
             <section className="space-y-4">
-              <div className="rounded-lg border border-[#bfdbfe] bg-[#eff6ff] p-3.5 text-xs leading-6 text-[#1e3a8a]">
-                <p className="font-semibold">
-                  {zh
-                    ? "從已知到所求：把剛才倒推的路徑反過來落筆"
-                    : "From Givens to Goal: Reverse the Backward Path"}
-                </p>
-                <p className="mt-0.5">
-                  {zh
-                    ? "左圖保留了直接資料（藍）與關鍵輔助線（紅）；懸停或點擊理由膠囊即可核對每一步。"
-                    : "Direct marks (blue) and auxiliary lines (red) stay on the figure; hover or pin any pill to verify."}
-                </p>
+              <div className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-[#ddd6fe] bg-[#f5f3ff] p-3.5 text-xs leading-6 text-[#4c1d95]">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">
+                    {zh
+                      ? "從已知到所求：把剛才倒推的路徑反過來落筆"
+                      : "From Givens to Goal: Reverse the Backward Path"}
+                  </p>
+                  <p className="mt-0.5">
+                    {zh
+                      ? "左圖保留直接資料（藍）與輔助線（紅）；訂選任何一步或理由膠囊，會把計出的數值（紫）持續疊留在圖上，不會取消上一步。"
+                      : "Direct marks stay blue and aux lines stay red; pinning any step or pill keeps all computed values (purple) together on the figure."}
+                  </p>
+                </div>
+                {pinnedForwardChipIds.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setPinnedForwardChipIds([])}
+                    className="shrink-0 rounded border border-[#ddd6fe] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#6d28d9] hover:bg-[#ede9fe]"
+                  >
+                    {zh
+                      ? `清除全部訂選 (${pinnedForwardChipIds.length})`
+                      : `Clear All (${pinnedForwardChipIds.length})`}
+                  </button>
+                ) : null}
               </div>
 
-              {prototype.forwardSteps.map((step) => (
-                <article
-                  key={step.step}
-                  onMouseEnter={() => setCardHoverId(step.highlightId)}
-                  onMouseLeave={() => setCardHoverId(null)}
-                  className="rounded-lg border border-border bg-white p-4 transition-colors hover:border-[#2563eb]"
-                >
-                  <div className="flex items-baseline gap-2">
-                    <span className="rounded bg-[#2563eb] px-2 py-0.5 text-xs font-semibold text-white">
-                      {zh ? `第 ${step.step} 步` : `Step ${step.step}`}
-                    </span>
-                    <h3 className="font-heading text-lg font-medium text-foreground">
-                      <RichMathText text={step.title[locale]} />
-                    </h3>
-                  </div>
+              {prototype.forwardSteps.map((step) => {
+                const stepChipIds = step.reasonChips
+                  .filter((chip) => Boolean(chip.derivedOverlay))
+                  .map((chip) => chip.id);
+                const hasPinnedInStep = stepChipIds.some((id) =>
+                  pinnedForwardChipIds.includes(id),
+                );
+                const allPinnedInStep =
+                  stepChipIds.length > 0 &&
+                  stepChipIds.every((id) => pinnedForwardChipIds.includes(id));
 
-                  <div className="step-prose mt-2.5 rounded border border-border/60 bg-muted/30 px-3 py-2 text-sm leading-7">
-                    <StepProse tex={step.latex} />
-                  </div>
+                return (
+                  <article
+                    key={step.step}
+                    onMouseEnter={() => setCardHoverId(step.highlightId)}
+                    onMouseLeave={() => setCardHoverId(null)}
+                    className={cn(
+                      "rounded-lg border p-4 transition-colors",
+                      hasPinnedInStep
+                        ? "border-[#7c3aed] bg-[#f5f3ff]/35"
+                        : "border-border bg-white hover:border-[#7c3aed]",
+                    )}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex items-baseline gap-2">
+                        <span className="rounded bg-[#7c3aed] px-2 py-0.5 text-xs font-semibold text-white">
+                          {zh ? `第 ${step.step} 步` : `Step ${step.step}`}
+                        </span>
+                        <h3 className="font-heading text-lg font-medium text-foreground">
+                          <RichMathText text={step.title[locale]} />
+                        </h3>
+                      </div>
 
-                  <p className="mt-2 text-sm leading-6 text-foreground/90">
-                    <RichMathText text={step.explanation[locale]} />
-                  </p>
+                      {stepChipIds.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            toggleForwardStepPin(step);
+                          }}
+                          aria-pressed={allPinnedInStep}
+                          className={cn(
+                            "inline-flex shrink-0 items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold transition-colors",
+                            allPinnedInStep
+                              ? "border-[#7c3aed] bg-[#7c3aed] text-white"
+                              : "border-[#ddd6fe] bg-[#f5f3ff] text-[#6d28d9] hover:bg-[#ede9fe]",
+                          )}
+                        >
+                          <Pin className="size-3" aria-hidden="true" />
+                          {allPinnedInStep
+                            ? zh
+                              ? "✓ 已留數值"
+                              : "✓ Pinned"
+                            : zh
+                              ? "訂選數值"
+                              : "Pin Values"}
+                        </button>
+                      ) : null}
+                    </div>
 
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {step.reasonChips.map((chip) => (
-                      <ReasonChipButton
-                        key={chip.id}
-                        chip={chip}
-                        locale={locale}
-                        isActive={effectiveHighlightId === chip.highlightId}
-                        isPinned={pinnedHighlightId === chip.highlightId}
-                        onHover={() => setChipHoverId(chip.highlightId)}
-                        onLeave={() => setChipHoverId(null)}
-                        onTogglePin={() => togglePin(chip.highlightId)}
-                      />
-                    ))}
-                  </div>
-                </article>
-              ))}
+                    <div className="step-prose mt-2.5 rounded border border-border/60 bg-muted/30 px-3 py-2 text-sm leading-7">
+                      <StepProse tex={step.latex} />
+                    </div>
+
+                    <p className="mt-2 text-sm leading-6 text-foreground/90">
+                      <RichMathText text={step.explanation[locale]} />
+                    </p>
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {step.reasonChips.map((chip) => (
+                        <ReasonChipButton
+                          key={chip.id}
+                          chip={chip}
+                          locale={locale}
+                          isActive={effectiveHighlightId === chip.highlightId}
+                          isPinned={pinnedForwardChipIds.includes(chip.id)}
+                          onHover={() => setChipHoverId(chip.highlightId)}
+                          onLeave={() => setChipHoverId(null)}
+                          onTogglePin={() => toggleForwardChipPin(chip.id)}
+                        />
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
 
               <div className="rounded-lg border border-emerald-300 bg-emerald-50/70 p-3.5 text-sm leading-6">
                 <p className="flex items-center gap-1.5 font-semibold text-emerald-950">

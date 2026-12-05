@@ -154,8 +154,85 @@ test("every direct mark, highlight reference, and vertex id in /lab prototypes i
       assertOverlaySpecValid(proto.id, dm.id, dm.persistentOverlay, pts);
     }
 
+    for (const step of proto.forwardSteps) {
+      for (const chip of step.reasonChips) {
+        if (chip.derivedOverlay) {
+          assertOverlaySpecValid(proto.id, chip.id, chip.derivedOverlay, pts);
+        }
+      }
+    }
+
     for (const [hlId, spec] of Object.entries(proto.highlights)) {
       assertOverlaySpecValid(proto.id, hlId, spec, pts);
+    }
+  }
+});
+
+test("Stages 2-4 highlights and Stage 4 derivedOverlays avoid blue (primary), and Q38 Stage 4 labels are pure numeric", () => {
+  const assertNoPrimary = (label, spec) => {
+    for (const item of [
+      ...(spec.polygons || []),
+      ...(spec.segments || []),
+      ...(spec.angles || []),
+      ...(spec.circleArcs || []),
+      ...(spec.points || []),
+    ]) {
+      assert.notEqual(item.tone, "primary", `${label}: Stages 2-4 must not use primary blue`);
+    }
+  };
+
+  for (const proto of LAB_PROTOTYPES) {
+    for (const t of proto.translations) {
+      assertNoPrimary(`${proto.id}.${t.highlightId}`, proto.highlights[t.highlightId]);
+      for (const chip of t.reasonChips) {
+        assertNoPrimary(`${proto.id}.${chip.highlightId}`, proto.highlights[chip.highlightId]);
+      }
+    }
+
+    for (const node of proto.backwardNodes) {
+      assertNoPrimary(`${proto.id}.${node.highlightId}`, proto.highlights[node.highlightId]);
+      for (const chip of node.reasonChips) {
+        assertNoPrimary(`${proto.id}.${chip.highlightId}`, proto.highlights[chip.highlightId]);
+      }
+    }
+
+    for (const step of proto.forwardSteps) {
+      assertNoPrimary(`${proto.id}.${step.highlightId}`, proto.highlights[step.highlightId]);
+      for (const chip of step.reasonChips) {
+        assertNoPrimary(`${proto.id}.${chip.highlightId}`, proto.highlights[chip.highlightId]);
+        const ov = chip.derivedOverlay;
+        assert.ok(ov && typeof ov === "object", `${proto.id} ${chip.id}: needs derivedOverlay`);
+        const count =
+          (ov.angles?.length ?? 0) +
+          (ov.segments?.length ?? 0) +
+          (ov.polygons?.length ?? 0) +
+          (ov.circleArcs?.length ?? 0) +
+          (ov.points?.length ?? 0);
+        assert.ok(count > 0, `${proto.id} ${chip.id}: derivedOverlay needs >=1 primitive`);
+        for (const seg of ov.segments || []) {
+          assert.equal(seg.strokeHidden, true, `${proto.id} ${chip.id}: derivedOverlay segment must hide stroke`);
+        }
+        for (const poly of ov.polygons || []) {
+          assert.equal(poly.strokeHidden, true, `${proto.id} ${chip.id}: derivedOverlay polygon must hide stroke`);
+        }
+        assertNoPrimary(`${proto.id}.${chip.id}.derivedOverlay`, ov);
+      }
+    }
+  }
+
+  const q38 = LAB_PROTOTYPES.find((p) => p.id === "dse-2026-p2-q38");
+  assert.ok(q38);
+  for (const step of q38.forwardSteps) {
+    const specs = [
+      q38.highlights[step.highlightId],
+      ...step.reasonChips.flatMap((c) => [q38.highlights[c.highlightId], c.derivedOverlay].filter(Boolean)),
+    ];
+    for (const spec of specs) {
+      for (const ang of spec.angles || []) {
+        assert.ok(ang.label, `Q38 step ${step.step}: expected numeric angle label`);
+        assert.ok(!ang.label.includes("∠"), `Q38 step ${step.step}: label "${ang.label}" must not contain ∠`);
+        assert.match(ang.label, /^\d+°$/, `Q38 step ${step.step}: expected degree value label, got ${ang.label}`);
+      }
     }
   }
 });

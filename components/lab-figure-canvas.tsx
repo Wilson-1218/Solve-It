@@ -38,6 +38,12 @@ const TONE_STYLE: Record<
     glow: "rgba(37, 99, 235, 0.25)",
     badgeText: "#1d4ed8",
   },
+  derived: {
+    ink: "#7c3aed",
+    fill: "rgba(124, 58, 237, 0.14)",
+    glow: "rgba(124, 58, 237, 0.25)",
+    badgeText: "#6d28d9",
+  },
   secondary: {
     ink: "#d97706",
     fill: "rgba(217, 119, 6, 0.15)",
@@ -97,6 +103,8 @@ function OverlayElements({
           .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
           .join(" ");
         const center = polygonCentroid(polyPts);
+        const lx = center.x + (poly.labelOffset?.[0] || 0);
+        const ly = center.y + (poly.labelOffset?.[1] || 0);
         const pillW = poly.label ? estimatePillWidth(poly.label) : 0;
         const hideShape = Boolean(poly.strokeHidden && poly.fillHidden);
         return (
@@ -112,7 +120,7 @@ function OverlayElements({
               />
             ) : null}
             {poly.label ? (
-              <g transform={`translate(${center.x.toFixed(2)}, ${center.y.toFixed(2)})`}>
+              <g transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}>
                 <rect
                   x={-pillW / 2}
                   y={-11}
@@ -421,40 +429,39 @@ export function LabFigureCanvas({
   );
 
   const filteredPersistent = useMemo(() => {
-    if (!activeHighlight) return persistentItems;
-    const activeAngleKeys = new Set(
-      (activeHighlight.angles || []).map((a) => angleKey(a.vertex, a.arm1, a.arm2)),
-    );
-    const activeSegChevronKeys = new Set(
-      (activeHighlight.segments || [])
-        .filter((s) => Boolean(s.parallelCount))
-        .map((s) => segmentKey(s.a, s.b)),
-    );
-    const activeSegLabelKeys = new Set(
-      (activeHighlight.segments || [])
-        .filter((s) => Boolean(s.label))
-        .map((s) => segmentKey(s.a, s.b)),
-    );
-    const activePolyLabelKeys = new Set(
-      (activeHighlight.polygons || [])
-        .filter((p) => Boolean(p.label))
-        .map((p) => polygonKey(p.points)),
-    );
+    const claimedAngles = new Set<string>();
+    const claimedSegChevrons = new Set<string>();
+    const claimedSegLabels = new Set<string>();
+    const claimedPolyLabels = new Set<string>();
 
-    const out: PersistentOverlayItem[] = [];
-    for (const item of persistentItems) {
-      if (item.highlightId === activeHighlight.id) continue;
+    if (activeHighlight) {
+      for (const a of activeHighlight.angles || []) {
+        claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2));
+      }
+      for (const s of activeHighlight.segments || []) {
+        if (s.parallelCount) claimedSegChevrons.add(segmentKey(s.a, s.b));
+        if (s.label) claimedSegLabels.add(segmentKey(s.a, s.b));
+      }
+      for (const p of activeHighlight.polygons || []) {
+        if (p.label) claimedPolyLabels.add(polygonKey(p.points));
+      }
+    }
+
+    const revOut: PersistentOverlayItem[] = [];
+    for (let i = persistentItems.length - 1; i >= 0; i -= 1) {
+      const item = persistentItems[i];
+      if (activeHighlight && item.highlightId === activeHighlight.id) continue;
 
       const angles = (item.overlay.angles || []).filter(
-        (a) => !activeAngleKeys.has(angleKey(a.vertex, a.arm1, a.arm2)),
+        (a) => !claimedAngles.has(angleKey(a.vertex, a.arm1, a.arm2)),
       );
       const segments = (item.overlay.segments || [])
         .map((s) => {
           const sk = segmentKey(s.a, s.b);
           return {
             ...s,
-            parallelCount: activeSegChevronKeys.has(sk) ? undefined : s.parallelCount,
-            label: activeSegLabelKeys.has(sk) ? undefined : s.label,
+            parallelCount: claimedSegChevrons.has(sk) ? undefined : s.parallelCount,
+            label: claimedSegLabels.has(sk) ? undefined : s.label,
           };
         })
         .filter((s) => !(s.strokeHidden && !s.parallelCount && !s.label));
@@ -463,10 +470,20 @@ export function LabFigureCanvas({
           const pk = polygonKey(p.points);
           return {
             ...p,
-            label: activePolyLabelKeys.has(pk) ? undefined : p.label,
+            label: claimedPolyLabels.has(pk) ? undefined : p.label,
           };
         })
         .filter((p) => !(p.strokeHidden && p.fillHidden && !p.label));
+
+      for (const a of angles) claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2));
+      for (const s of segments) {
+        const sk = segmentKey(s.a, s.b);
+        if (s.parallelCount) claimedSegChevrons.add(sk);
+        if (s.label) claimedSegLabels.add(sk);
+      }
+      for (const p of polygons) {
+        if (p.label) claimedPolyLabels.add(polygonKey(p.points));
+      }
 
       const hasAny =
         angles.length > 0 ||
@@ -476,7 +493,7 @@ export function LabFigureCanvas({
         (item.overlay.points?.length ?? 0) > 0;
       if (!hasAny) continue;
 
-      out.push({
+      revOut.push({
         ...item,
         overlay: {
           ...item.overlay,
@@ -486,7 +503,7 @@ export function LabFigureCanvas({
         },
       });
     }
-    return out;
+    return revOut.reverse();
   }, [persistentItems, activeHighlight]);
 
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -636,7 +653,13 @@ export function LabFigureCanvas({
           </button>
           {showMarks && auxLineCount > 0 ? (
             <span className="hidden text-[11px] text-muted-foreground sm:inline">
-              {zh ? "🔵 直接資料 · 🔴 新添輔助線" : "🔵 Givens · 🔴 New aux"}
+              {persistentItems.some((item) => item.id.startsWith("fwd-"))
+                ? zh
+                  ? "🔵 直接資料 · 🟣 訂選推導 · 🔴 新添輔助線"
+                  : "🔵 Givens · 🟣 Pinned derived · 🔴 New aux"
+                : zh
+                  ? "🔵 直接資料 · 🔴 新添輔助線"
+                  : "🔵 Givens · 🔴 New aux"}
             </span>
           ) : null}
         </div>
@@ -727,7 +750,7 @@ export function LabFigureCanvas({
         {activeHighlight ? (
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <span className="mr-1.5 inline-block size-2 rounded-full bg-[#dc2626] align-middle" />
+              <span className="mr-1.5 inline-block size-2 rounded-full bg-[#7c3aed] align-middle" />
               <RichMathText text={activeHighlight.caption[locale]} />
             </div>
             {isPinned ? (
@@ -742,21 +765,33 @@ export function LabFigureCanvas({
             ) : null}
           </div>
         ) : (
-          <p>
-            {zh
-              ? "把滑鼠移到右方任何「審題條件」或「幾何理由」膠囊，左側圖形會即時高亮對應部分；點擊膠囊可釘選。"
-              : "Hover any translation cue or geometric-reason pill on the right to highlight its geometry here; click to pin."}
-          </p>
+          <div className="flex items-start justify-between gap-2">
+            <p className="min-w-0 flex-1">
+              {zh
+                ? "把滑鼠移到右方任何條件或理由膠囊，左側圖形會即時高亮對應部分；在「順向計算」訂選步驟可累積保留算出的數值。"
+                : "Hover any cue or reason pill on the right to highlight it here; pinning steps in Forward Solve accumulates their computed values."}
+            </p>
+            {isPinned ? (
+              <button
+                type="button"
+                onClick={onClearPin}
+                className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-muted"
+              >
+                <PinOff className="size-3" aria-hidden="true" />
+                {zh ? "清除訂選" : "Clear pins"}
+              </button>
+            ) : null}
+          </div>
         )}
 
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/50 pt-1.5 text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#dc2626]" />
-            {zh ? "所求目標" : "Target"}
+            <span className="size-2 rounded-full bg-[#2563eb]" />
+            {zh ? "題幹資料" : "Givens"}
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#2563eb]" />
-            {zh ? "主關係" : "Primary"}
+            <span className="size-2 rounded-full bg-[#7c3aed]" />
+            {zh ? "推導／計出" : "Derived"}
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="size-2 rounded-full bg-[#d97706]" />
@@ -765,6 +800,10 @@ export function LabFigureCanvas({
           <span className="inline-flex items-center gap-1">
             <span className="size-2 rounded-full bg-[#059669]" />
             {zh ? "輔助線" : "Auxiliary"}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="size-2 rounded-full bg-[#dc2626]" />
+            {zh ? "所求目標" : "Target"}
           </span>
         </div>
       </div>

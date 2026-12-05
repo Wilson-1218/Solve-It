@@ -3,7 +3,7 @@ export type LabLocaleText = {
   en: string;
 };
 
-export type HighlightTone = "target" | "primary" | "secondary" | "auxiliary";
+export type HighlightTone = "target" | "primary" | "derived" | "secondary" | "auxiliary";
 
 export type HighlightPolygon = {
   points: string[];
@@ -12,6 +12,7 @@ export type HighlightPolygon = {
   strokeHidden?: boolean;
   fillHidden?: boolean;
   label?: string;
+  labelOffset?: [number, number];
 };
 
 export type HighlightSegment = {
@@ -70,6 +71,7 @@ export type LabReasonChip = {
   label: LabLocaleText;
   highlightId: string;
   tone?: HighlightTone;
+  derivedOverlay?: LabOverlaySpec;
 };
 
 export type LabStemSegment = {

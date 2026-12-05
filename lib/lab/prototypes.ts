@@ -397,12 +397,17 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "$A,E,C$ 共線，把已知的 $\\angle AED=85^{\\circ}$ 送進 $\\triangle CET$。",
           en: "$A,E,C$ is a straight line, bringing the given $85^{\\circ}$ into $\\triangle CET$.",
         },
-        highlightId: "h-adj-line",
+        highlightId: "h-fwd-q38-adj",
         reasonChips: [
           {
             id: "rc-q38-f1",
             label: { "zh-HK": "直線上的鄰角 / adj. ∠s on st. line", en: "adj. ∠s on st. line" },
-            highlightId: "h-adj-line",
+            highlightId: "h-fwd-q38-adj",
+            derivedOverlay: {
+              angles: [
+                { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 26, label: "95°" },
+              ],
+            },
           },
         ],
       },
@@ -414,12 +419,17 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "合用剛剛的 $95^{\\circ}$ 與已知 $\\angle CTE=23^{\\circ}$，一次求得核心橋樑角。",
           en: "Combine $95^{\\circ}$ with the given $\\angle CTE=23^{\\circ}$ to get the bridge angle.",
         },
-        highlightId: "h-tri-cet",
+        highlightId: "h-fwd-q38-cet",
         reasonChips: [
           {
             id: "rc-q38-f2",
             label: { "zh-HK": "三角形內角和 / ∠ sum of △CET", en: "∠ sum of △CET" },
-            highlightId: "h-tri-cet",
+            highlightId: "h-fwd-q38-cet",
+            derivedOverlay: {
+              angles: [
+                { vertex: "C", arm1: "T", arm2: "E", tone: "derived", radius: 28, label: "62°" },
+              ],
+            },
           },
         ],
       },
@@ -434,22 +444,37 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "平行線內錯角給出 $\\angle BAC=62^{\\circ}$，弦切角給出 $\\angle ABC=62^{\\circ}$，所以 $\\triangle ABC$ 等腰。",
           en: "Alternate angles give $\\angle BAC=62^{\\circ}$ and alternate segment gives $\\angle ABC=62^{\\circ}$, making $\\triangle ABC$ isosceles.",
         },
-        highlightId: "h-tri-abc",
+        highlightId: "h-fwd-q38-abc",
         reasonChips: [
           {
             id: "rc-q38-f3a",
             label: { "zh-HK": "平行線內錯角 / alt. ∠s", en: "alt. ∠s, AB // TC" },
-            highlightId: "h-alt-angles-ac",
+            highlightId: "h-fwd-q38-alt",
+            derivedOverlay: {
+              angles: [
+                { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 26, label: "62°" },
+              ],
+            },
           },
           {
             id: "rc-q38-f3b",
             label: { "zh-HK": "弦切角 / ∠ in alt. segment", en: "∠ in alt. segment" },
-            highlightId: "h-alt-segment",
+            highlightId: "h-fwd-q38-seg",
+            derivedOverlay: {
+              angles: [
+                { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 26, label: "62°" },
+              ],
+            },
           },
           {
             id: "rc-q38-f3c",
             label: { "zh-HK": "三角形內角和 / ∠ sum of △", en: "∠ sum of △ABC" },
-            highlightId: "h-tri-abc",
+            highlightId: "h-fwd-q38-abc",
+            derivedOverlay: {
+              angles: [
+                { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 28, label: "56°" },
+              ],
+            },
           },
         ],
       },
@@ -461,12 +486,17 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "$\\angle ADE$ 與 $\\angle ACB$ 同對着弧 $AB$，大小相等，答案是 $56^{\\circ}$。",
           en: "$\\angle ADE$ and $\\angle ACB$ stand on the same arc $AB$, so $\\angle ADE = 56^{\\circ}$ (Option B).",
         },
-        highlightId: "h-same-segment",
+        highlightId: "h-fwd-q38-same-seg",
         reasonChips: [
           {
             id: "rc-q38-f4",
             label: { "zh-HK": "同弧圓周角 / ∠s in the same segment", en: "∠s in the same segment" },
-            highlightId: "h-same-segment",
+            highlightId: "h-fwd-q38-same-seg",
+            derivedOverlay: {
+              angles: [
+                { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "56°", labelOffset: [14, 4] },
+              ],
+            },
           },
         ],
       },
@@ -551,16 +581,16 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         ],
         segments: [
           { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
-          { a: "A", b: "C", tone: "primary" },
+          { a: "A", b: "C", tone: "derived" },
         ],
         angles: [
           { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "∠ADE", labelOffset: [20, -24] },
-          { vertex: "C", arm1: "A", arm2: "B", tone: "primary", radius: 28, label: "∠ACB" },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 28, label: "∠ACB" },
         ],
         points: [
-          { id: "A", tone: "primary" },
-          { id: "B", tone: "primary" },
-          { id: "C", tone: "primary" },
+          { id: "A", tone: "derived" },
+          { id: "B", tone: "derived" },
+          { id: "C", tone: "derived" },
           { id: "D", tone: "target" },
         ],
       },
@@ -571,17 +601,17 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Tangent $TC$ at $C$ with chord $AC$; drawing $BC$ shows $\\angle TCE = \\angle ABC$",
         },
         segments: [
-          { a: "C", b: "T", tone: "primary", label: "切線 TC" },
-          { a: "A", b: "C", tone: "primary" },
+          { a: "C", b: "T", tone: "derived", label: "切線 TC" },
+          { a: "A", b: "C", tone: "derived" },
           { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
           { a: "A", b: "B", tone: "secondary" },
         ],
         angles: [
-          { vertex: "C", arm1: "T", arm2: "E", tone: "primary", radius: 28, label: "∠TCE" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "derived", radius: 28, label: "∠TCE" },
           { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 28, label: "∠ABC", labelOffset: [8, 0] },
         ],
         points: [
-          { id: "C", tone: "primary" },
+          { id: "C", tone: "derived" },
         ],
       },
       "h-given-parallel": {
@@ -602,16 +632,16 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "$AB \\parallel TC$ gives two alternate-angle pairs: $\\angle BAC = \\angle TCE$ (double arc) and $\\angle ABD = \\angle CTE = 23^{\\circ}$ (single arc)",
         },
         segments: [
-          { a: "B", b: "A", tone: "primary", parallelCount: 1, label: "AB", labelOffset: [-14, -14] },
-          { a: "C", b: "T", tone: "primary", parallelCount: 1, label: "CT", labelOffset: [16, 16] },
+          { a: "B", b: "A", tone: "derived", parallelCount: 1, label: "AB", labelOffset: [-14, -14] },
+          { a: "C", b: "T", tone: "derived", parallelCount: 1, label: "CT", labelOffset: [16, 16] },
           { a: "A", b: "C", tone: "secondary", dashed: true },
-          { a: "B", b: "T", tone: "primary", dashed: true },
+          { a: "B", b: "T", tone: "derived", dashed: true },
         ],
         angles: [
           { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 26, doubleArc: true, label: "∠BAC" },
           { vertex: "C", arm1: "T", arm2: "E", tone: "secondary", radius: 28, doubleArc: true, label: "∠TCE" },
-          { vertex: "B", arm1: "A", arm2: "D", tone: "primary", radius: 38, label: "23°", labelOffset: [10, -4] },
-          { vertex: "T", arm1: "C", arm2: "E", tone: "primary", radius: 46, label: "23°" },
+          { vertex: "B", arm1: "A", arm2: "D", tone: "derived", radius: 38, label: "23°", labelOffset: [10, -4] },
+          { vertex: "T", arm1: "C", arm2: "E", tone: "derived", radius: 46, label: "23°" },
         ],
       },
       "h-given-aed": {
@@ -653,9 +683,9 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "E", b: "T", tone: "secondary" },
         ],
         angles: [
-          { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 24, label: "85°", labelOffset: [-8, -6] },
-          { vertex: "E", arm1: "C", arm2: "T", tone: "target", radius: 26, label: "95°" },
-          { vertex: "T", arm1: "C", arm2: "E", tone: "primary", radius: 46, label: "23°" },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 24, label: "85°", labelOffset: [-8, -6] },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 26, label: "95°" },
+          { vertex: "T", arm1: "C", arm2: "E", tone: "secondary", radius: 46, label: "23°" },
         ],
       },
       "h-same-segment": {
@@ -669,13 +699,13 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         ],
         segments: [
           { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
-          { a: "A", b: "C", tone: "primary" },
+          { a: "A", b: "C", tone: "derived" },
           { a: "A", b: "D", tone: "target" },
           { a: "D", b: "B", tone: "target" },
         ],
         angles: [
           { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "∠ADE", labelOffset: [20, -24] },
-          { vertex: "C", arm1: "A", arm2: "B", tone: "primary", radius: 28, label: "∠ACB" },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 28, label: "∠ACB" },
         ],
       },
       "h-tri-abc": {
@@ -685,7 +715,7 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Focus on $\\triangle ABC$: finding $\\angle BAC$ and $\\angle ABC$ unlocks $\\angle ACB$",
         },
         polygons: [
-          { points: ["A", "B", "C"], tone: "primary" },
+          { points: ["A", "B", "C"], tone: "derived" },
         ],
         segments: [
           { a: "B", b: "C", tone: "auxiliary", dashed: true },
@@ -703,9 +733,9 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Alternate angles (Z-shape): $AB \\parallel TC$ cut by $AC \\implies \\angle BAC = \\angle TCE$",
         },
         segments: [
-          { a: "B", b: "A", tone: "primary", parallelCount: 1 },
-          { a: "A", b: "C", tone: "primary" },
-          { a: "C", b: "T", tone: "primary", parallelCount: 1 },
+          { a: "B", b: "A", tone: "derived", parallelCount: 1 },
+          { a: "A", b: "C", tone: "derived" },
+          { a: "C", b: "T", tone: "derived", parallelCount: 1 },
         ],
         angles: [
           { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 26, doubleArc: true, label: "∠BAC" },
@@ -722,13 +752,13 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { points: ["A", "B", "C"], tone: "secondary", dashed: true },
         ],
         segments: [
-          { a: "C", b: "T", tone: "primary", label: "切線" },
-          { a: "A", b: "C", tone: "primary" },
+          { a: "C", b: "T", tone: "derived", label: "切線" },
+          { a: "A", b: "C", tone: "derived" },
           { a: "B", b: "C", tone: "auxiliary", dashed: true },
         ],
         angles: [
           { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 26, label: "∠ABC" },
-          { vertex: "C", arm1: "T", arm2: "E", tone: "primary", radius: 28, label: "∠TCE" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "derived", radius: 28, label: "∠TCE" },
         ],
       },
       "h-adj-line": {
@@ -738,13 +768,13 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Adjacent angles on straight line $AEC \\implies \\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}$",
         },
         segments: [
-          { a: "A", b: "C", tone: "primary" },
+          { a: "A", b: "C", tone: "derived" },
           { a: "E", b: "D", tone: "secondary" },
-          { a: "E", b: "T", tone: "primary" },
+          { a: "E", b: "T", tone: "derived" },
         ],
         angles: [
           { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 24, label: "85°", labelOffset: [-8, -6] },
-          { vertex: "E", arm1: "C", arm2: "T", tone: "target", radius: 26, label: "95°" },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 26, label: "95°" },
         ],
       },
       "h-tri-cet": {
@@ -754,12 +784,116 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Angle sum of $\\triangle CET$: $\\angle TCE = 180^{\\circ} - 95^{\\circ} - 23^{\\circ} = 62^{\\circ}$",
         },
         polygons: [
-          { points: ["C", "E", "T"], tone: "primary" },
+          { points: ["C", "E", "T"], tone: "derived" },
         ],
         angles: [
-          { vertex: "E", arm1: "C", arm2: "T", tone: "secondary", radius: 24, label: "95°" },
-          { vertex: "T", arm1: "C", arm2: "E", tone: "secondary", radius: 44, label: "23°" },
-          { vertex: "C", arm1: "T", arm2: "E", tone: "target", radius: 28, label: "62°" },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "secondary", radius: 26, label: "95°" },
+          { vertex: "T", arm1: "C", arm2: "E", tone: "secondary", radius: 46, label: "23°" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "derived", radius: 28, label: "62°" },
+        ],
+      },
+      "h-fwd-q38-adj": {
+        id: "h-fwd-q38-adj",
+        caption: {
+          "zh-HK": "直線上的鄰角：$A,E,C$ 共線 $\\implies \\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}$",
+          en: "Adjacent angles on straight line $AEC \\implies \\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}$",
+        },
+        segments: [
+          { a: "A", b: "C", tone: "derived" },
+          { a: "E", b: "D", tone: "secondary" },
+          { a: "E", b: "T", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 24, label: "85°", labelOffset: [-8, -6] },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 26, label: "95°" },
+        ],
+      },
+      "h-fwd-q38-cet": {
+        id: "h-fwd-q38-cet",
+        caption: {
+          "zh-HK": "$\\triangle CET$ 內角和：$180^{\\circ} - 95^{\\circ} - 23^{\\circ} = 62^{\\circ}$",
+          en: "Angle sum of $\\triangle CET$: $180^{\\circ} - 95^{\\circ} - 23^{\\circ} = 62^{\\circ}$",
+        },
+        polygons: [
+          { points: ["C", "E", "T"], tone: "derived" },
+        ],
+        angles: [
+          { vertex: "E", arm1: "C", arm2: "T", tone: "secondary", radius: 26, label: "95°" },
+          { vertex: "T", arm1: "C", arm2: "E", tone: "secondary", radius: 46, label: "23°" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "derived", radius: 28, label: "62°" },
+        ],
+      },
+      "h-fwd-q38-alt": {
+        id: "h-fwd-q38-alt",
+        caption: {
+          "zh-HK": "平行線內錯角：$AB \\parallel TC$ 且截線 $AC \\implies \\angle BAC = 62^{\\circ}$",
+          en: "Alternate angles ($AB \\parallel TC$, transversal $AC$): $\\angle BAC = 62^{\\circ}$",
+        },
+        segments: [
+          { a: "B", b: "A", tone: "derived", parallelCount: 1 },
+          { a: "A", b: "C", tone: "derived" },
+          { a: "C", b: "T", tone: "derived", parallelCount: 1 },
+        ],
+        angles: [
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 26, doubleArc: true, label: "62°" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "secondary", radius: 28, doubleArc: true, label: "62°" },
+        ],
+      },
+      "h-fwd-q38-seg": {
+        id: "h-fwd-q38-seg",
+        caption: {
+          "zh-HK": "交錯弓形的圓周角：切線 $TC$ 與弦 $AC \\implies \\angle ABC = 62^{\\circ}$",
+          en: "Alternate segment theorem (tangent $TC$, chord $AC$): $\\angle ABC = 62^{\\circ}$",
+        },
+        polygons: [
+          { points: ["A", "B", "C"], tone: "secondary", dashed: true },
+        ],
+        segments: [
+          { a: "C", b: "T", tone: "derived", label: "切線" },
+          { a: "A", b: "C", tone: "derived" },
+          { a: "B", b: "C", tone: "auxiliary", dashed: true },
+        ],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 26, label: "62°" },
+          { vertex: "C", arm1: "T", arm2: "E", tone: "secondary", radius: 28, label: "62°" },
+        ],
+      },
+      "h-fwd-q38-abc": {
+        id: "h-fwd-q38-abc",
+        caption: {
+          "zh-HK": "$\\triangle ABC$ 內角和：$180^{\\circ} - 62^{\\circ} - 62^{\\circ} = 56^{\\circ}$",
+          en: "Angle sum of $\\triangle ABC$: $180^{\\circ} - 62^{\\circ} - 62^{\\circ} = 56^{\\circ}$",
+        },
+        polygons: [
+          { points: ["A", "B", "C"], tone: "derived" },
+        ],
+        segments: [
+          { a: "B", b: "C", tone: "auxiliary", dashed: true },
+        ],
+        angles: [
+          { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 26, label: "62°" },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 26, label: "62°" },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 28, label: "56°" },
+        ],
+      },
+      "h-fwd-q38-same-seg": {
+        id: "h-fwd-q38-same-seg",
+        caption: {
+          "zh-HK": "同弧 $AB$ 上的圓周角相等：所求角 $= 56^{\\circ}$",
+          en: "Angles in the same segment (arc $AB$): target angle $= 56^{\\circ}$",
+        },
+        circleArcs: [
+          { centerId: "O", from: "A", to: "B", tone: "secondary", label: "同弧 AB" },
+        ],
+        segments: [
+          { a: "B", b: "C", tone: "auxiliary", dashed: true },
+          { a: "A", b: "C", tone: "derived" },
+          { a: "A", b: "D", tone: "target" },
+          { a: "D", b: "B", tone: "target" },
+        ],
+        angles: [
+          { vertex: "C", arm1: "A", arm2: "B", tone: "secondary", radius: 28, label: "56°" },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "56°", labelOffset: [14, 4] },
         ],
       },
     },
@@ -835,13 +969,13 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         kindLabel: { "zh-HK": "線段比例", en: "Segment ratio" },
         stemFact: { "zh-HK": "$BE:ED = 2:3$", en: "$BE:ED = 2:3$" },
         markNote: {
-          "zh-HK": "沿對角線 $BD$ 分段標上 $2$ 與 $3$",
-          en: "Label $2$ and $3$ along segments $BE$ and $ED$",
+          "zh-HK": "沿對角線 $BD$ 分段標上藍色比例 $2$ 與 $3$",
+          en: "Label blue ratios $2$ and $3$ along segments $BE$ and $ED$",
         },
-        highlightId: "h-bd-ratio",
+        highlightId: "h-given-bd",
         persistentOverlay: {
           segments: [
-            { a: "B", b: "E", tone: "secondary", strokeHidden: true, label: "2", labelOffset: [-16, -12] },
+            { a: "B", b: "E", tone: "primary", strokeHidden: true, label: "2", labelOffset: [-16, -12] },
             { a: "E", b: "D", tone: "primary", strokeHidden: true, label: "3", labelOffset: [-16, -12] },
           ],
         },
@@ -852,15 +986,15 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         kindLabel: { "zh-HK": "兩組平行線", en: "Parallel pairs" },
         stemFact: { "zh-HK": "$AB \\parallel EF$ 且 $AD \\parallel BF$", en: "$AB \\parallel EF$ and $AD \\parallel BF$" },
         markNote: {
-          "zh-HK": "在 $EF$ 標單箭號（與 $AB$ 同組），在 $AD, BF$ 標雙箭號（// //）",
-          en: "Mark single arrow on $EF$ and double arrows on $AD, BF$",
+          "zh-HK": "在 $EF$ 標單箭號（與 $AB$ 同組），在 $AD, BF$ 標藍色雙箭號（// //）",
+          en: "Mark single blue arrow on $EF$ and double blue arrows on $AD, BF$",
         },
         highlightId: "h-given-parallels",
         persistentOverlay: {
           segments: [
             { a: "E", b: "F", tone: "primary", parallelCount: 1, strokeHidden: true },
-            { a: "A", b: "D", tone: "secondary", parallelCount: 2, strokeHidden: true },
-            { a: "B", b: "F", tone: "secondary", parallelCount: 2, strokeHidden: true },
+            { a: "A", b: "D", tone: "primary", parallelCount: 2, strokeHidden: true },
+            { a: "B", b: "F", tone: "primary", parallelCount: 2, strokeHidden: true },
           ],
         },
       },
@@ -873,10 +1007,10 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "$\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
         },
         markNote: {
-          "zh-HK": "在 $\\triangle ABD$ 區域中央標上數值 $225\\text{ cm}^2$",
-          en: "Label $225\\text{ cm}^2$ inside $\\triangle ABD$",
+          "zh-HK": "在 $\\triangle ABD$ 區域中央標上藍色數值 $225\\text{ cm}^2$",
+          en: "Label blue $225\\text{ cm}^2$ inside $\\triangle ABD$",
         },
-        highlightId: "h-area-abd",
+        highlightId: "h-given-area",
         persistentOverlay: {
           polygons: [
             { points: ["A", "B", "D"], tone: "primary", strokeHidden: true, fillHidden: true, label: "225 cm²" },
@@ -1148,6 +1282,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             id: "rc-q18-f1",
             label: { "zh-HK": "平行線間同高面積比", en: "Equal-height area ratio (AB // DC)" },
             highlightId: "h-same-height-bcd-abd",
+            derivedOverlay: {
+              polygons: [
+                { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 375", labelOffset: [106, -78] },
+              ],
+            },
           },
         ],
       },
@@ -1165,6 +1304,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             id: "rc-q18-f2",
             label: { "zh-HK": "共頂點同高面積比 (3:5)", en: "Shared vertex C (3:5)" },
             highlightId: "h-same-height-edc-bcd",
+            derivedOverlay: {
+              polygons: [
+                { points: ["E", "D", "C"], tone: "derived", strokeHidden: true, fillHidden: true, label: "225 cm²", labelOffset: [-10, 12] },
+              ],
+            },
           },
         ],
       },
@@ -1185,11 +1329,21 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
             id: "rc-q18-f3a",
             label: { "zh-HK": "相似三角形 △EBF ~ △BDA", en: "△EBF ~ △BDA (AAA)" },
             highlightId: "h-similar-ebf-bda",
+            derivedOverlay: {
+              segments: [
+                { a: "E", b: "F", tone: "derived", strokeHidden: true, label: "2/5 AB", labelOffset: [0, -16] },
+              ],
+            },
           },
           {
             id: "rc-q18-f3b",
             label: { "zh-HK": "對應邊比例 EF/AB = BE/BD", en: "corr. sides ratio 2/5" },
             highlightId: "h-corr-sides",
+            derivedOverlay: {
+              segments: [
+                { a: "E", b: "F", tone: "derived", strokeHidden: true, label: "6/25 CD", labelOffset: [0, -16] },
+              ],
+            },
           },
         ],
       },
@@ -1204,17 +1358,27 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           "zh-HK": "$\\triangle EFC$ 與 $\\triangle EDC$ 在 $EF \\parallel DC$ 之間同高，面積比等於 $EF:DC = 6:25$。",
           en: "$\\triangle EFC$ and $\\triangle EDC$ lie between $EF \\parallel DC$ (equal height), so their areas are in ratio $6:25$.",
         },
-        highlightId: "h-same-height-efc-edc",
+        highlightId: "h-fwd-q18-efc",
         reasonChips: [
           {
             id: "rc-q18-f4a",
             label: { "zh-HK": "同高面積比 △EFC : △EDC", en: "Area(EFC) : Area(EDC) = 6:25" },
-            highlightId: "h-same-height-efc-edc",
+            highlightId: "h-fwd-q18-efc",
+            derivedOverlay: {
+              polygons: [
+                { points: ["E", "F", "C"], tone: "derived", strokeHidden: true, fillHidden: true, label: "54 cm²", labelOffset: [8, 2] },
+              ],
+            },
           },
           {
             id: "rc-q18-f4b",
             label: { "zh-HK": "目標梯形面積 = 279", en: "Total trapezium CDEF = 279" },
-            highlightId: "h-target",
+            highlightId: "h-fwd-q18-total",
+            derivedOverlay: {
+              polygons: [
+                { points: ["C", "D", "E", "F"], tone: "target", strokeHidden: true, fillHidden: true, label: "279 cm²", labelOffset: [42, 10] },
+              ],
+            },
           },
         ],
       },
@@ -1295,33 +1459,18 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           { a: "D", b: "C", tone: "primary", parallelCount: 1, label: "5", labelOffset: [0, 18] },
         ],
       },
-      "h-trapezium-ratio": {
-        id: "h-trapezium-ratio",
+      "h-given-bd": {
+        id: "h-given-bd",
         caption: {
-          "zh-HK": "$AB \\parallel DC$ 且 $AB:CD=3:5 \\implies \\triangle ABD$ 與 $\\triangle BCD$ 同高，面積比 $= 3:5$",
-          en: "$AB \\parallel DC$, $AB:CD=3:5 \\implies \\triangle ABD$ and $\\triangle BCD$ share equal height (area ratio $3:5$)",
-        },
-        polygons: [
-          { points: ["A", "B", "D"], tone: "secondary", label: "3 份" },
-          { points: ["B", "C", "D"], tone: "primary", label: "5 份" },
-        ],
-        segments: [
-          { a: "A", b: "B", tone: "secondary", parallelCount: 1, label: "3", labelOffset: [0, -18] },
-          { a: "D", b: "C", tone: "primary", parallelCount: 1, label: "5", labelOffset: [0, 18] },
-        ],
-      },
-      "h-bd-ratio": {
-        id: "h-bd-ratio",
-        caption: {
-          "zh-HK": "$BE:ED = 2:3 \\implies$ 全段 $BD$ 佔 $5$ 份（$BE:BD = 2:5$，$ED:BD = 3:5$）",
-          en: "$BE:ED = 2:3 \\implies BD$ has $5$ parts ($BE:BD = 2:5$, $ED:BD = 3:5$)",
+          "zh-HK": "題幹直接資料：$E$ 在 $BD$ 上且 $BE:ED = 2:3$",
+          en: "Direct stem data: $E$ on $BD$ with $BE:ED = 2:3$",
         },
         segments: [
-          { a: "B", b: "E", tone: "secondary", label: "2 份", labelOffset: [-18, -14] },
-          { a: "E", b: "D", tone: "primary", label: "3 份", labelOffset: [-18, -14] },
+          { a: "B", b: "E", tone: "primary", label: "2", labelOffset: [-16, -12] },
+          { a: "E", b: "D", tone: "primary", label: "3", labelOffset: [-16, -12] },
         ],
         points: [
-          { id: "E", tone: "target" },
+          { id: "E", tone: "primary" },
         ],
       },
       "h-given-parallels": {
@@ -1333,8 +1482,47 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
           { a: "E", b: "F", tone: "primary", parallelCount: 1 },
-          { a: "A", b: "D", tone: "secondary", parallelCount: 2 },
-          { a: "B", b: "F", tone: "secondary", parallelCount: 2 },
+          { a: "A", b: "D", tone: "primary", parallelCount: 2 },
+          { a: "B", b: "F", tone: "primary", parallelCount: 2 },
+        ],
+      },
+      "h-given-area": {
+        id: "h-given-area",
+        caption: {
+          "zh-HK": "題幹直接資料：$\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
+          en: "Direct stem data: $\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
+        },
+        polygons: [
+          { points: ["A", "B", "D"], tone: "primary", label: "225 cm²" },
+        ],
+      },
+      "h-trapezium-ratio": {
+        id: "h-trapezium-ratio",
+        caption: {
+          "zh-HK": "$AB \\parallel DC$ 且 $AB:CD=3:5 \\implies \\triangle ABD$ 與 $\\triangle BCD$ 同高，面積比 $= 3:5$",
+          en: "$AB \\parallel DC$, $AB:CD=3:5 \\implies \\triangle ABD$ and $\\triangle BCD$ share equal height (area ratio $3:5$)",
+        },
+        polygons: [
+          { points: ["A", "B", "D"], tone: "secondary", label: "3 份" },
+          { points: ["B", "C", "D"], tone: "derived", label: "5 份" },
+        ],
+        segments: [
+          { a: "A", b: "B", tone: "secondary", parallelCount: 1, label: "3", labelOffset: [0, -18] },
+          { a: "D", b: "C", tone: "derived", parallelCount: 1, label: "5", labelOffset: [0, 18] },
+        ],
+      },
+      "h-bd-ratio": {
+        id: "h-bd-ratio",
+        caption: {
+          "zh-HK": "$BE:ED = 2:3 \\implies$ 全段 $BD$ 佔 $5$ 份（$BE:BD = 2:5$，$ED:BD = 3:5$）",
+          en: "$BE:ED = 2:3 \\implies BD$ has $5$ parts ($BE:BD = 2:5$, $ED:BD = 3:5$)",
+        },
+        segments: [
+          { a: "B", b: "E", tone: "secondary", label: "2 份", labelOffset: [-18, -14] },
+          { a: "E", b: "D", tone: "derived", label: "3 份", labelOffset: [-18, -14] },
+        ],
+        points: [
+          { id: "E", tone: "target" },
         ],
       },
       "h-two-parallels": {
@@ -1344,15 +1532,15 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Two parallel pairs $AB \\parallel EF$ and $AD \\parallel BF$ along transversal $BD$ yield two pairs of equal alternate angles",
         },
         segments: [
-          { a: "A", b: "B", tone: "primary", parallelCount: 1 },
-          { a: "E", b: "F", tone: "primary", parallelCount: 1 },
+          { a: "A", b: "B", tone: "derived", parallelCount: 1 },
+          { a: "E", b: "F", tone: "derived", parallelCount: 1 },
           { a: "A", b: "D", tone: "secondary", parallelCount: 2 },
           { a: "B", b: "F", tone: "secondary", parallelCount: 2 },
           { a: "B", b: "D", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "E", arm1: "B", arm2: "F", tone: "primary", radius: 18 },
-          { vertex: "B", arm1: "D", arm2: "A", tone: "primary", radius: 22 },
+          { vertex: "E", arm1: "B", arm2: "F", tone: "derived", radius: 18 },
+          { vertex: "B", arm1: "D", arm2: "A", tone: "derived", radius: 22 },
           { vertex: "B", arm1: "E", arm2: "F", tone: "secondary", radius: 24, doubleArc: true },
           { vertex: "D", arm1: "B", arm2: "A", tone: "secondary", radius: 24, doubleArc: true },
         ],
@@ -1364,17 +1552,17 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Unique anchor area: $\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$",
         },
         polygons: [
-          { points: ["A", "B", "D"], tone: "primary", label: "225 cm²" },
+          { points: ["A", "B", "D"], tone: "derived", label: "225 cm²" },
         ],
       },
       "h-split-trap": {
         id: "h-split-trap",
         caption: {
-          "zh-HK": "連輔助線 $EC$，把梯形 $CDEF$ 拆為 $\\triangle EDC$（綠/藍）與 $\\triangle EFC$（琥珀）",
+          "zh-HK": "連輔助線 $EC$，把梯形 $CDEF$ 拆為 $\\triangle EDC$（紫）與 $\\triangle EFC$（琥珀）",
           en: "Draw diagonal $EC$ to split trapezium $CDEF$ into $\\triangle EDC$ and $\\triangle EFC$",
         },
         polygons: [
-          { points: ["E", "D", "C"], tone: "primary", label: "△EDC" },
+          { points: ["E", "D", "C"], tone: "derived", label: "△EDC" },
           { points: ["E", "F", "C"], tone: "secondary", label: "△EFC" },
         ],
         segments: [
@@ -1389,11 +1577,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         },
         polygons: [
           { points: ["E", "F", "C"], tone: "secondary", label: "△EFC" },
-          { points: ["E", "D", "C"], tone: "primary", label: "△EDC" },
+          { points: ["E", "D", "C"], tone: "derived", label: "△EDC" },
         ],
         segments: [
           { a: "E", b: "F", tone: "secondary", parallelCount: 1, label: "上底 EF" },
-          { a: "D", b: "C", tone: "primary", parallelCount: 1, label: "下底 DC" },
+          { a: "D", b: "C", tone: "derived", parallelCount: 1, label: "下底 DC" },
           { a: "E", b: "C", tone: "auxiliary", dashed: true },
         ],
       },
@@ -1404,16 +1592,16 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Shared vertex $C$ on base $BD$: $\\mathrm{Area}(\\triangle EDC) : \\mathrm{Area}(\\triangle BCD) = 3:5$",
         },
         polygons: [
-          { points: ["E", "D", "C"], tone: "target", label: "3/5 △BCD" },
+          { points: ["E", "D", "C"], tone: "derived", label: "3/5 △BCD" },
           { points: ["B", "E", "C"], tone: "secondary", dashed: true, label: "2/5" },
         ],
         segments: [
           { a: "E", b: "C", tone: "auxiliary", dashed: true },
           { a: "B", b: "E", tone: "secondary", label: "2", labelOffset: [-14, -12] },
-          { a: "E", b: "D", tone: "target", label: "3", labelOffset: [-14, -12] },
+          { a: "E", b: "D", tone: "derived", label: "3", labelOffset: [-14, -12] },
         ],
         points: [
-          { id: "C", tone: "primary" },
+          { id: "C", tone: "derived" },
         ],
       },
       "h-same-height-bcd-abd": {
@@ -1424,11 +1612,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
         },
         polygons: [
           { points: ["A", "B", "D"], tone: "secondary", label: "225" },
-          { points: ["B", "C", "D"], tone: "primary", label: "375" },
+          { points: ["B", "C", "D"], tone: "derived", label: "375" },
         ],
         segments: [
           { a: "A", b: "B", tone: "secondary", parallelCount: 1 },
-          { a: "D", b: "C", tone: "primary", parallelCount: 1 },
+          { a: "D", b: "C", tone: "derived", parallelCount: 1 },
         ],
       },
       "h-similar-ebf-bda": {
@@ -1438,12 +1626,12 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Similar triangles $\\triangle EBF \\sim \\triangle BDA$ (AAA): $E\\leftrightarrow B, B\\leftrightarrow D, F\\leftrightarrow A$",
         },
         polygons: [
-          { points: ["E", "B", "F"], tone: "primary", label: "△EBF" },
+          { points: ["E", "B", "F"], tone: "derived", label: "△EBF" },
           { points: ["B", "D", "A"], tone: "secondary", dashed: true, label: "△BDA" },
         ],
         angles: [
-          { vertex: "E", arm1: "B", arm2: "F", tone: "primary", radius: 18 },
-          { vertex: "B", arm1: "D", arm2: "A", tone: "primary", radius: 22 },
+          { vertex: "E", arm1: "B", arm2: "F", tone: "derived", radius: 18 },
+          { vertex: "B", arm1: "D", arm2: "A", tone: "derived", radius: 22 },
           { vertex: "B", arm1: "E", arm2: "F", tone: "secondary", radius: 24, doubleArc: true },
           { vertex: "D", arm1: "B", arm2: "A", tone: "secondary", radius: 24, doubleArc: true },
         ],
@@ -1455,14 +1643,40 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
           en: "Corresponding sides: $\\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$",
         },
         polygons: [
-          { points: ["E", "B", "F"], tone: "primary" },
+          { points: ["E", "B", "F"], tone: "derived" },
           { points: ["B", "D", "A"], tone: "secondary", dashed: true },
         ],
         segments: [
-          { a: "E", b: "F", tone: "target", label: "EF" },
-          { a: "A", b: "B", tone: "target", label: "AB" },
-          { a: "B", b: "E", tone: "primary", label: "BE (2)" },
+          { a: "E", b: "F", tone: "derived", label: "EF" },
+          { a: "A", b: "B", tone: "secondary", label: "AB" },
+          { a: "B", b: "E", tone: "derived", label: "BE (2)" },
           { a: "B", b: "D", tone: "secondary", dashed: true },
+        ],
+      },
+      "h-fwd-q18-efc": {
+        id: "h-fwd-q18-efc",
+        caption: {
+          "zh-HK": "$EF:DC = 6:25 \\implies \\mathrm{Area}(\\triangle EFC) = \\frac{6}{25} \\times 225 = 54\\text{ cm}^2$",
+          en: "$EF:DC = 6:25 \\implies \\mathrm{Area}(\\triangle EFC) = 54\\text{ cm}^2$",
+        },
+        polygons: [
+          { points: ["E", "F", "C"], tone: "derived", label: "54 cm²", labelOffset: [8, 2] },
+          { points: ["E", "D", "C"], tone: "secondary", label: "225 cm²", labelOffset: [-10, 12] },
+        ],
+        segments: [
+          { a: "E", b: "F", tone: "derived", parallelCount: 1 },
+          { a: "D", b: "C", tone: "secondary", parallelCount: 1 },
+          { a: "E", b: "C", tone: "auxiliary", dashed: true },
+        ],
+      },
+      "h-fwd-q18-total": {
+        id: "h-fwd-q18-total",
+        caption: {
+          "zh-HK": "合併得梯形 $CDEF = 225 + 54 = 279\\text{ cm}^2$",
+          en: "Combine areas: trapezium $CDEF = 225 + 54 = 279\\text{ cm}^2$",
+        },
+        polygons: [
+          { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [42, 10] },
         ],
       },
     },

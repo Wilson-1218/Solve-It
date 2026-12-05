@@ -1,0 +1,131 @@
+export type LabLocaleText = {
+  "zh-HK": string;
+  en: string;
+};
+
+export type HighlightTone = "target" | "primary" | "secondary" | "auxiliary";
+
+export type HighlightPolygon = {
+  points: string[];
+  tone: HighlightTone;
+  dashed?: boolean;
+  label?: string;
+};
+
+export type HighlightSegment = {
+  a: string;
+  b: string;
+  tone: HighlightTone;
+  dashed?: boolean;
+  parallelCount?: 1 | 2;
+  label?: string;
+  labelOffset?: [number, number];
+};
+
+export type HighlightAngle = {
+  vertex: string;
+  arm1: string;
+  arm2: string;
+  tone: HighlightTone;
+  radius?: number;
+  doubleArc?: boolean;
+  label?: string;
+  labelOffset?: [number, number];
+  reflex?: boolean;
+};
+
+export type HighlightCircleArc = {
+  centerId: string;
+  from: string;
+  to: string;
+  tone: HighlightTone;
+  major?: boolean;
+  label?: string;
+  labelOffset?: [number, number];
+};
+
+export type HighlightPoint = {
+  id: string;
+  tone: HighlightTone;
+  label?: string;
+};
+
+export type HighlightSpec = {
+  id: string;
+  caption: LabLocaleText;
+  polygons?: HighlightPolygon[];
+  segments?: HighlightSegment[];
+  angles?: HighlightAngle[];
+  circleArcs?: HighlightCircleArc[];
+  points?: HighlightPoint[];
+};
+
+export type LabReasonChip = {
+  id: string;
+  label: LabLocaleText;
+  highlightId: string;
+  tone?: HighlightTone;
+};
+
+export type LabStemSegment = {
+  text: LabLocaleText;
+  translationId?: string;
+  isTarget?: boolean;
+};
+
+export type LabTranslationItem = {
+  id: string;
+  cue: LabLocaleText;
+  translation: LabLocaleText;
+  figureAction: LabLocaleText;
+  highlightId: string;
+  reasonChips: LabReasonChip[];
+  markOps?: Array<Record<string, unknown>>;
+};
+
+export type LabBackwardNode = {
+  id: string;
+  layer: number;
+  branch?: "A" | "B";
+  kind: "goal" | "subgoal" | "bridge" | "given";
+  targetExpr: LabLocaleText;
+  questionPrompt: LabLocaleText;
+  move: LabLocaleText;
+  needsLabel?: LabLocaleText;
+  highlightId: string;
+  reasonChips: LabReasonChip[];
+  unlockAuxOps?: Array<Record<string, unknown>>;
+};
+
+export type LabForwardStep = {
+  step: number;
+  title: LabLocaleText;
+  latex: string | string[];
+  explanation: LabLocaleText;
+  highlightId: string;
+  reasonChips: LabReasonChip[];
+};
+
+export type LabDistractor = {
+  choice: string;
+  why: LabLocaleText;
+  check: LabLocaleText;
+};
+
+export type LabPrototype = {
+  id: string;
+  questionId: string;
+  badge: LabLocaleText;
+  title: LabLocaleText;
+  topicTag: LabLocaleText;
+  summary: LabLocaleText;
+  stemSegments: LabStemSegment[];
+  targetHighlightId: string;
+  translations: LabTranslationItem[];
+  backwardNodes: LabBackwardNode[];
+  forwardSteps: LabForwardStep[];
+  takeaway: LabLocaleText;
+  commonTrap: LabLocaleText;
+  distractors: LabDistractor[];
+  highlights: Record<string, HighlightSpec>;
+};

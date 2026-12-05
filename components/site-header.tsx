@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const { locale, setLocale } = useLocale();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-30 border-b border-transparent bg-white">
@@ -26,6 +27,16 @@ export function SiteHeader() {
         <HeaderTrail />
         <nav className="ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1">
           <QuickJump />
+          <Link
+            href="/lab"
+            className={cn(
+              "shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm",
+              pathname.startsWith("/lab") ? "bg-accent text-primary" : "text-foreground",
+            )}
+          >
+            <span className="sm:hidden">{locale === "zh-HK" ? "實驗" : "Lab"}</span>
+            <span className="hidden sm:inline">{locale === "zh-HK" ? "教學實驗" : "Lab"}</span>
+          </Link>
           <Link
             href="/solve"
             className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
@@ -81,6 +92,7 @@ function HeaderTrail() {
   const paper = pathname.match(/^\/papers\/(\d+)\/(p[12])/);
   let label = messages.nav.home[locale];
   if (topic) label = `${String(topic.officialUnitNumber).padStart(2, "0")} ${topic.name[locale]}`;
+  else if (pathname.startsWith("/lab")) label = messages.nav.lab[locale];
   else if (pathname.startsWith("/methods")) label = messages.nav.methods[locale];
   else if (pathname.startsWith("/topics")) label = messages.nav.topics[locale];
   else if (pathname === "/papers") label = messages.nav.papers[locale];

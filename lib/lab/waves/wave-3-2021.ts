@@ -1,0 +1,2418 @@
+import type { LabPrototype } from "../types";
+
+export const WAVE_3_2021: LabPrototype[] = [
+  {
+    id: "dse-2021-p2-q39",
+    questionId: "dse-2021-p2-q39",
+    wave: 3,
+    topicIds: ["cp-11"],
+    badge: {
+      "zh-HK": "Wave 3 · 直徑圓周角、切線與平行線（Section B）",
+      en: "Wave 3 · Diameter, Tangent & Parallel Lines (Section B)",
+    },
+    title: {
+      "zh-HK": "2021 P2 Q39 · 連輔助弦 $AD$ 開雙鎖：半圓直角減出 $\\angle ACD$ 再配內錯角求 $\\angle ACB$",
+      en: "2021 P2 Q39 · Draw Chord AD: Pair Right Semicircle & Alt. Segment With Parallel Lines",
+    },
+    topicTag: {
+      "zh-HK": "cp-11 圓的基本性質 · 半圓上的圓周角與交錯弓形的圓周角",
+      en: "cp-11 Basic Properties of Circles · Angle in Semicircle & Alternate Segment",
+    },
+    summary: {
+      "zh-HK":
+        "直徑 $AC$ 與平行線 $AB \\parallel EC$ 把目標角鎖在直角 $\\triangle ABC$ 裡（$\\angle ACB = 90^{\\circ} - \\angle BAC$，而 $\\angle BAC = \\angle ACE$）。外頭切線 $FD$ 與 $\\triangle CDE$ 的外角先算出細角 $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$；再連輔助弦 $AD$，同時用上「半圓上的圓周角」$\\angle ADC = 90^{\\circ}$ 與「交錯弓形的圓周角」$\\angle CAD = 49^{\\circ}$，求得整角 $\\angle ACD = 41^{\\circ}$，相減得 $\\angle ACE = 23^{\\circ}$，最終 $\\angle ACB = 67^{\\circ}$。",
+      en: "Diameter $AC$ puts target $\\angle ACB$ inside right $\\triangle ABC$ ($\\angle ACB = 90^{\\circ} - \\angle BAC$), and $AB \\parallel EC$ equates $\\angle BAC = \\angle ACE$. Outside, exterior angle of $\\triangle CDE$ gives $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$; joining chord $AD$ yields $\\angle ADC = 90^{\\circ}$ and alternate-segment $\\angle CAD = 49^{\\circ}$, so $\\angle ACD = 41^{\\circ}$, leaving $\\angle ACE = 23^{\\circ}$ and $\\angle ACB = 67^{\\circ}$.",
+    },
+    stemSegments: [
+      { text: { "zh-HK": "圖中，", en: "In the figure, " } },
+      {
+        text: { "zh-HK": "$AC$ 是圓 $ABCD$ 的直徑", en: "$AC$ is a diameter of the circle $ABCD$" },
+        translationId: "t-diameter",
+      },
+      { text: { "zh-HK": "。", en: ". " } },
+      {
+        text: { "zh-HK": "$EF$ 是該圓在 $D$ 的切線", en: "$EF$ is the tangent to the circle at $D$" },
+        translationId: "t-tangent",
+      },
+      { text: { "zh-HK": "，且 ", en: " such that " } },
+      {
+        text: { "zh-HK": "$AB \\parallel EC$", en: "$AB // EC$" },
+        translationId: "t-parallel",
+      },
+      { text: { "zh-HK": "。若 ", en: ". If " } },
+      {
+        text: { "zh-HK": "$\\angle CDF=49^{\\circ}$ 及 $\\angle CED=31^{\\circ}$", en: "$\\angle CDF=49^{\\circ}$ and $\\angle CED=31^{\\circ}$" },
+        translationId: "t-ext-cde",
+      },
+      { text: { "zh-HK": "，則 ", en: ", then " } },
+      {
+        text: { "zh-HK": "$\\angle ACB=$", en: "$\\angle ACB=$" },
+        isTarget: true,
+      },
+    ],
+    targetHighlightId: "h-target",
+    directMarks: [
+      {
+        id: "dm-q39-21-parallel",
+        kind: "parallel",
+        kindLabel: { "zh-HK": "平行線記號", en: "Parallel lines" },
+        stemFact: { "zh-HK": "$AB \\parallel EC$", en: "$AB \\parallel EC$" },
+        markNote: {
+          "zh-HK": "在弦 $AB$ 與斜線 $EC$ 上加上藍色單箭號",
+          en: "Mark parallel chevrons on $AB$ and $EC$",
+        },
+        highlightId: "h-given-parallel",
+        persistentOverlay: {
+          segments: [
+            { a: "A", b: "B", tone: "primary", parallelCount: 1, strokeHidden: true },
+            { a: "E", b: "C", tone: "primary", parallelCount: 1, strokeHidden: true },
+          ],
+        },
+      },
+      {
+        id: "dm-q39-21-cdf",
+        kind: "angle",
+        kindLabel: { "zh-HK": "切線夾角", en: "Tangent angle" },
+        stemFact: { "zh-HK": "$\\angle CDF = 49^{\\circ}$", en: "$\\angle CDF = 49^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在切點 $D$ 左下側標出藍色角扇與 $49^{\\circ}$",
+          en: "Mark blue angle wedge and $49^{\\circ}$ at tangent point $D$",
+        },
+        highlightId: "h-given-cdf",
+        persistentOverlay: {
+          angles: [
+            { vertex: "D", arm1: "C", arm2: "F", tone: "primary", radius: 34, label: "49°", labelOffset: [-6, 2] },
+          ],
+        },
+      },
+      {
+        id: "dm-q39-21-ced",
+        kind: "angle",
+        kindLabel: { "zh-HK": "外角夾角", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle CED = 31^{\\circ}$", en: "$\\angle CED = 31^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在右上交點 $E$ 標出藍色角扇與 $31^{\\circ}$",
+          en: "Mark blue angle wedge and $31^{\\circ}$ at top-right vertex $E$",
+        },
+        highlightId: "h-given-ced",
+        persistentOverlay: {
+          angles: [
+            { vertex: "E", arm1: "C", arm2: "D", tone: "primary", radius: 44, label: "31°", labelOffset: [-6, 2] },
+          ],
+        },
+      },
+      {
+        id: "dm-q39-21-target",
+        kind: "target",
+        kindLabel: { "zh-HK": "所求目標", en: "Target" },
+        stemFact: { "zh-HK": "求 $\\angle ACB$", en: "Find $\\angle ACB$" },
+        markNote: {
+          "zh-HK": "在直徑左端 $C$ 下方標出紅色角扇與「?」",
+          en: "Mark target angle wedge and '?' below $CA$ at $C$",
+        },
+        highlightId: "h-target",
+        persistentOverlay: {
+          angles: [
+            { vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 30, label: "?", labelOffset: [4, 4] },
+          ],
+        },
+      },
+    ],
+    translations: [
+      {
+        id: "t-diameter",
+        cue: {
+          "zh-HK": "$AC$ 是圓 $ABCD$ 的直徑（一次開出兩個直角）",
+          en: "$AC$ is a diameter of circle $ABCD$ (unlocks two right angles)",
+        },
+        translation: {
+          "zh-HK": "見到「直徑」立刻檢查對著它的圓周角！原圖下方已經有 $\\angle ABC = 90^{\\circ}$，把所求 $\\angle ACB$ 鎖進直角 $\\triangle ABC$；一旦連上輔助弦 $AD$，上方也會再多出一隻直角 $\\angle ADC = 90^{\\circ}$！",
+          en: "A diameter guarantees right angles in the semicircle! Below $AC$ we already get $\\angle ABC = 90^{\\circ}$, putting target $\\angle ACB$ inside right $\\triangle ABC$; joining $AD$ also unlocks $\\angle ADC = 90^{\\circ}$ above!",
+        },
+        figureAction: {
+          "zh-HK": "標出下直角 $\\angle ABC = 90^{\\circ}$；點右膠囊看連 $AD$ 後的上方直角 $\\angle ADC$",
+          en: "Mark $\\angle ABC = 90^{\\circ}$, then check the chip for $\\angle ADC = 90^{\\circ}$",
+        },
+        highlightId: "h-t-diam-abc",
+        reasonChips: [
+          {
+            id: "rc-21q39-t1a",
+            label: { "zh-HK": "半圓上的圓周角 (∠ABC = 90°)", en: "∠ in semicircle (∠ABC = 90°)" },
+            highlightId: "h-t-diam-abc",
+          },
+          {
+            id: "rc-21q39-t1b",
+            label: { "zh-HK": "連 AD 出上方直角 (∠ADC = 90°)", en: "Chord AD gives ∠ADC = 90°" },
+            highlightId: "h-t-diam-adc",
+          },
+        ],
+      },
+      {
+        id: "t-tangent",
+        cue: {
+          "zh-HK": "$EF$ 是圓於點 $D$ 的切線（配弦 $CD$ 與 $\\angle CDF = 49^{\\circ}$）",
+          en: "$EF$ is tangent at $D$ with chord $CD$ and $\\angle CDF = 49^{\\circ}$",
+        },
+        translation: {
+          "zh-HK": "切線 $DF$ 與弦 $CD$ 夾住劣弧 $CD$！只要連接切點與直徑端點形成輔助弦 $AD$，由「交錯弓形的圓周角」立刻把 $49^{\\circ}$ 送到 $\\angle CAD$——配合直徑直角 $\\angle ADC = 90^{\\circ}$，立刻算出整隻角 $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$！",
+          en: "Tangent $DF$ and chord $CD$ enclose minor arc $CD$! Joining $AD$ lets「angle in the alternate segment」carry $49^{\\circ}$ straight to $\\angle CAD$; paired with $\\angle ADC = 90^{\\circ}$, $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$!",
+        },
+        figureAction: {
+          "zh-HK": "連輔助弦 $AD$，對比橙弧 $CD$ 所對的交錯弓形圓周角：$\\angle CAD = 49^{\\circ}$",
+          en: "Draw $AD$ to read $\\angle CAD = 49^{\\circ}$ via alternate segment",
+        },
+        highlightId: "h-t-altseg",
+        reasonChips: [
+          {
+            id: "rc-21q39-t2",
+            label: { "zh-HK": "交錯弓形的圓周角 (∠CAD = 49°)", en: "∠ in alt. segment (49°)" },
+            highlightId: "h-t-altseg",
+          },
+        ],
+      },
+      {
+        id: "t-ext-cde",
+        cue: {
+          "zh-HK": "$\\angle CDF = 49^{\\circ}$ 及 $\\angle CED = 31^{\\circ}$（沿切線 $F-D-E$ 看 $\\triangle CDE$）",
+          en: "$\\angle CDF = 49^{\\circ}$ & $\\angle CED = 31^{\\circ}$ along tangent $F-D-E$",
+        },
+        translation: {
+          "zh-HK": "因為 $F-D-E$ 是同一條切線直線，$\\angle CDF = 49^{\\circ}$ 正好就是外側 $\\triangle CDE$ 的外角！由「三角形外角 $=$ 兩內對角之和」立刻得 $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$！",
+          en: "Since $F-D-E$ is one straight tangent line, $\\angle CDF = 49^{\\circ}$ is the exterior angle of $\\triangle CDE$! Subtracting $31^{\\circ}$ immediately gives $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$!",
+        },
+        figureAction: {
+          "zh-HK": "框出上方 $\\triangle CDE$，外角 $49^{\\circ}$ 減 $31^{\\circ}$ 得小角 $\\angle DCE = 18^{\\circ}$",
+          en: "Focus on $\\triangle CDE$: exterior $49^{\\circ} - 31^{\\circ}$ gives $\\angle DCE = 18^{\\circ}$",
+        },
+        highlightId: "h-t-cde",
+        reasonChips: [
+          {
+            id: "rc-21q39-t3",
+            label: { "zh-HK": "△CDE 外角 (∠DCE = 18°)", en: "ext. ∠ of △CDE (18°)" },
+            highlightId: "h-t-cde",
+          },
+        ],
+      },
+      {
+        id: "t-parallel",
+        cue: {
+          "zh-HK": "$AB \\parallel EC$（以直徑 $AC$ 作截線）",
+          en: "$AB \\parallel EC$ crossed by transversal $AC$",
+        },
+        translation: {
+          "zh-HK": "平行線 $AB \\parallel EC$ 被直徑 $AC$ 一穿而過，立刻形成 Z 字「內錯角」：$\\angle BAC = \\angle ACE$！這道橋樑直接把上面剛算好角度的 $C$ 點上方（$\\angle ACE$）送進下方直角 $\\triangle ABC$ 的 $\\angle BAC$！",
+          en: "Parallel lines $AB \\parallel EC$ cut by diameter $AC$ give Z-shaped alternate angles: $\\angle BAC = \\angle ACE$—bridging upper corner $C$ straight into right $\\triangle ABC$!",
+        },
+        figureAction: {
+          "zh-HK": "沿 Z 字形內錯角對比 $\\angle ACE = \\angle BAC$",
+          en: "Trace alternate angles $\\angle ACE = \\angle BAC$",
+        },
+        highlightId: "h-t-parallel",
+        reasonChips: [
+          {
+            id: "rc-21q39-t4",
+            label: { "zh-HK": "內錯角相等 (∠BAC = ∠ACE)", en: "alt. ∠s, AB ∥ EC" },
+            highlightId: "h-t-parallel",
+          },
+        ],
+      },
+    ],
+    backwardNodes: [
+      {
+        id: "21q39-l0",
+        layer: 0,
+        kind: "goal",
+        targetExpr: { "zh-HK": "目標：在直角 $\\triangle ABC$（$\\angle ABC = 90^{\\circ}$）將 $\\angle ACB$ 換成找 $\\angle BAC$", en: "Goal: use right $\\triangle ABC$ to shift $\\angle ACB$ to $\\angle BAC$" },
+        questionPrompt: {
+          "zh-HK": "所求角 $\\angle ACB$ 在直徑 $AC$ 下方的 $\\triangle ABC$ 內。由於 $AC$ 是直徑，$\\angle ABC$ 已經定死是多少？還缺哪一隻銳角？",
+          en: "Target $\\angle ACB$ lies below diameter $AC$ inside $\\triangle ABC$. What is $\\angle ABC$ from semicircle properties, leaving which single angle to find?",
+        },
+        move: {
+          "zh-HK": "由半圓上的圓周角得 $\\angle ABC = 90^{\\circ}$，因此 $\\angle ACB = 90^{\\circ} - \\angle BAC$！目標直接換成求 $\\angle BAC$！",
+          en: "Angle in semicircle gives $\\angle ABC = 90^{\\circ}$, so $\\angle ACB = 90^{\\circ} - \\angle BAC$! Reduce the goal to finding $\\angle BAC$!",
+        },
+        needsLabel: {
+          "zh-HK": "利用平行線把下方 $\\angle BAC$ 往上方搬家",
+          en: "Carry $\\angle BAC$ upward via $AB \\parallel EC$",
+        },
+        highlightId: "h-b-21q39-l0",
+        reasonChips: [
+          {
+            id: "rc-21q39-l0",
+            label: { "zh-HK": "半圓直角得目標 = 90° − ∠BAC", en: "90° in semicircle" },
+            highlightId: "h-b-21q39-l0",
+          },
+        ],
+      },
+      {
+        id: "21q39-l1",
+        layer: 1,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "過橋：由 $AB \\parallel EC$（內錯角）將目標換為找 $\\angle ACE$", en: "Bridge: alt. angles ($AB \\parallel EC$) shift goal to $\\angle ACE$" },
+        questionPrompt: {
+          "zh-HK": "圓下方沒有其他已知數值——如何利用平行條件 $AB \\parallel EC$，把 $\\angle BAC$ 搬到接近已知 $49^{\\circ}$ 和 $31^{\\circ}$ 的上半區？",
+          en: "No numbers lie below $AC$. How does $AB \\parallel EC$ transfer $\\angle BAC$ up toward the $49^{\\circ}$ and $31^{\\circ}$ region?",
+        },
+        move: {
+          "zh-HK": "由 $AB \\parallel EC$ 的內錯角得 $\\angle BAC = \\angle ACE$！現在目標完全集中到直徑 $CA$ 與斜線 $CE$ 所夾的 $\\angle ACE$ 上！",
+          en: "Alternate angles ($AB \\parallel EC$) give $\\angle BAC = \\angle ACE$, moving the goal cleanly to $\\angle ACE$!",
+        },
+        needsLabel: {
+          "zh-HK": "觀察 $CE$ 正好穿過 $\\angle ACD$ 內部：拆寫成兩角之差",
+          en: "Split $\\angle ACE = \\angle ACD - \\angle DCE$ at vertex $C$",
+        },
+        highlightId: "h-t-parallel",
+        reasonChips: [
+          {
+            id: "rc-21q39-l1",
+            label: { "zh-HK": "內錯角搬角 (∠BAC = ∠ACE)", en: "alt. ∠s (∠BAC = ∠ACE)" },
+            highlightId: "h-t-parallel",
+          },
+        ],
+      },
+      {
+        id: "21q39-l2",
+        layer: 2,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "在頂點 $C$ 拆角：$\\angle ACE = \\angle ACD - \\angle DCE$", en: "Split at $C$: $\\angle ACE = \\angle ACD - \\angle DCE$" },
+        questionPrompt: {
+          "zh-HK": "看頂點 $C$ 上方的三條射線 $CD$、$CE$、$CA$：射線 $CE$ 剛好在 $CD$ 與 $CA$ 之間，怎樣把所欠的 $\\angle ACE$ 寫成兩個好求角的差？",
+          en: "Ray $CE$ sits right between $CD$ and diameter $CA$. How do we express $\\angle ACE$ cleanly?",
+        },
+        move: {
+          "zh-HK": "寫成 $\\angle ACE = \\angle ACD - \\angle DCE$！小角 $\\angle DCE$ 可直接在 $\\triangle CDE$ 求出，而整隻 $\\angle ACD$ 只差一條輔助弦 $AD$ 就用盡直徑與切線！",
+          en: "Write $\\angle ACE = \\angle ACD - \\angle DCE$! We find $\\angle DCE$ inside $\\triangle CDE$ and $\\angle ACD$ by joining chord $AD$!",
+        },
+        needsLabel: {
+          "zh-HK": "分兩支求出小角 $\\angle DCE$ 與整角 $\\angle ACD$",
+          en: "Solve small $\\angle DCE$ (Branch A) and full $\\angle ACD$ (Branch B)",
+        },
+        highlightId: "h-b-21q39-l2",
+        reasonChips: [
+          {
+            id: "rc-21q39-l2",
+            label: { "zh-HK": "拆角：∠ACE = ∠ACD − ∠DCE", en: "Split: ∠ACE = ∠ACD − ∠DCE" },
+            highlightId: "h-b-21q39-l2",
+          },
+        ],
+      },
+      {
+        id: "21q39-l3-a",
+        layer: 3,
+        branch: "A",
+        kind: "given",
+        targetExpr: { "zh-HK": "支線 A：在 $\\triangle CDE$ 用外角立刻求出 $\\angle DCE = 18^{\\circ}$", en: "Branch A: exterior angle of $\\triangle CDE$ gives $\\angle DCE = 18^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "切線 $F-D-E$ 是直線，已知外角 $\\angle CDF = 49^{\\circ}$ 與 $\\angle CED = 31^{\\circ}$。那麼 $\\angle DCE$ 是多少？",
+          en: "Tangent $F-D-E$ is straight, with $\\angle CDF = 49^{\\circ}$ and $\\angle CED = 31^{\\circ}$. What is $\\angle DCE$?",
+        },
+        move: {
+          "zh-HK": "由 $\\triangle CDE$ 外角等於兩內對角之和，得 $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$！",
+          en: "Exterior angle of $\\triangle CDE$ gives $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$!",
+        },
+        highlightId: "h-t-cde",
+        reasonChips: [
+          {
+            id: "rc-21q39-l3a",
+            label: { "zh-HK": "△CDE 外角 (49° − 31° = 18°)", en: "ext. ∠ of △CDE (18°)" },
+            highlightId: "h-t-cde",
+          },
+        ],
+      },
+      {
+        id: "21q39-l3-b",
+        layer: 3,
+        branch: "B",
+        kind: "given",
+        targetExpr: { "zh-HK": "支線 B：連輔助弦 $AD$，合用直角與交錯弓形求出 $\\angle ACD = 41^{\\circ}$", en: "Branch B: draw $AD$ → $\\angle ADC = 90^{\\circ}$ & $\\angle CAD = 49^{\\circ} \\implies \\angle ACD = 41^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "怎樣把直徑 $AC$ 與切線夾角 $\\angle CDF = 49^{\\circ}$ 同時接通到 $\\angle ACD$ 並收口完成全題？",
+          en: "Which single auxiliary line bridges tangent angle $49^{\\circ}$ and diameter $AC$ to solve $\\angle ACD$ and close the entire chain?",
+        },
+        move: {
+          "zh-HK": "連輔助弦 $AD$！交錯弓形的圓周角得 $\\angle CAD = 49^{\\circ}$，直徑 $AC$ 得 $\\angle ADC = 90^{\\circ}$，故 $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$；相減得 $\\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ} = \\angle BAC$，最終 $\\angle ACB = 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$！",
+          en: "Draw $AD$! Alternate segment gives $\\angle CAD = 49^{\\circ}$ and diameter gives $\\angle ADC = 90^{\\circ}$, so $\\angle ACD = 41^{\\circ} \\implies \\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ} = \\angle BAC \\implies \\angle ACB = 67^{\\circ}$!",
+        },
+        highlightId: "h-b-21q39-l3b",
+        reasonChips: [
+          {
+            id: "rc-21q39-l3ba",
+            label: { "zh-HK": "連 AD + 半圓直角 + 交錯弓形的圓周角", en: "Chord AD + 90° + alt. segment" },
+            highlightId: "h-b-21q39-l3b",
+          },
+        ],
+        unlockAuxOps: [
+          { op: "addSegment", a: "A", b: "D", role: "solution", solutionStep: 1 },
+        ],
+      },
+    ],
+    forwardSteps: [
+      {
+        step: 1,
+        title: { "zh-HK": "在 $\\triangle CDE$ 由外角求 $\\angle DCE = 18^{\\circ}$", en: "Find $\\angle DCE = 18^{\\circ}$ via exterior angle of $\\triangle CDE$" },
+        latex: [
+          "\\angle CDF = \\angle CED + \\angle DCE \\quad (\\triangle CDE\\text{ 外角})",
+          "49^{\\circ} = 31^{\\circ} + \\angle DCE \\implies \\angle DCE = 18^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "由於切線 $F-D-E$ 成一直線，題設 $\\angle CDF = 49^{\\circ}$ 正好是 $\\triangle CDE$ 的外角，減去內角 $\\angle CED = 31^{\\circ}$ 得小夾角 $\\angle DCE = 18^{\\circ}$。",
+          en: "Along straight tangent $F-D-E$, $\\angle CDF = 49^{\\circ}$ is the exterior angle of $\\triangle CDE$, giving $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q39-1",
+        reasonChips: [
+          {
+            id: "rc-21q39-f1",
+            label: { "zh-HK": "△CDE 外角 (∠DCE = 18°)", en: "ext. ∠ of △CDE (18°)" },
+            highlightId: "h-fwd-21q39-1",
+            derivedOverlay: {
+              angles: [
+                { vertex: "C", arm1: "D", arm2: "E", tone: "derived", radius: 64, label: "18°", labelOffset: [8, -6] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "連輔助弦 $AD$，合用交錯弓形的圓周角與半圓直角求 $\\angle ACD$", en: "Draw $AD$: combine alternate segment & semicircle to get $\\angle ACD = 41^{\\circ}$" },
+        latex: [
+          "\\text{連輔助弦 } AD",
+          "\\angle CAD = \\angle CDF = 49^{\\circ} \\quad (\\text{交錯弓形的圓周角})",
+          "\\angle ADC = 90^{\\circ} \\quad (\\text{半圓上的圓周角})",
+          "\\therefore \\angle ACD = 180^{\\circ} - 90^{\\circ} - 49^{\\circ} = 41^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "連接 $A$ 與 $D$ 後，切線 $DF$ 與弦 $CD$ 夾角對着弧 $CD$，得圓周角 $\\angle CAD = 49^{\\circ}$；再由直徑 $AC$ 所對圓周角為 $90^{\\circ}$，算出整個 $\\angle ACD = 41^{\\circ}$。",
+          en: "Connect chord $AD$: alternate segment gives $\\angle CAD = 49^{\\circ}$ and semicircle diameter $AC$ gives $\\angle ADC = 90^{\\circ}$, so $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q39-2",
+        reasonChips: [
+          {
+            id: "rc-21q39-f2",
+            label: { "zh-HK": "連 AD → 90° 與 49° → ∠ACD = 41°", en: "AD → 90°, 49° → 41°" },
+            highlightId: "h-fwd-21q39-2",
+            derivedOverlay: {
+              angles: [
+                { vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 13, label: "90°" },
+                { vertex: "A", arm1: "C", arm2: "D", tone: "derived", radius: 32, label: "49°", labelOffset: [-8, -2] },
+                { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 22, label: "41°", labelOffset: [-10, -8] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 3,
+        title: { "zh-HK": "在頂點 $C$ 相減算出 $\\angle ACE = 23^{\\circ}$", en: "Subtract at $C$ to find $\\angle ACE = 23^{\\circ}$" },
+        latex: "\\angle ACE = \\angle ACD - \\angle DCE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ}",
+        explanation: {
+          "zh-HK": "將第 2 步整角 $\\angle ACD = 41^{\\circ}$ 減去第 1 步上方細角 $\\angle DCE = 18^{\\circ}$，得到貼在直徑上方的小角 $\\angle ACE = 23^{\\circ}$。",
+          en: "Subtracting $\\angle DCE = 18^{\\circ}$ from $\\angle ACD = 41^{\\circ}$ leaves $\\angle ACE = 23^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q39-3",
+        reasonChips: [
+          {
+            id: "rc-21q39-f3",
+            label: { "zh-HK": "減出 ∠ACE = 23°", en: "Subtract (∠ACE = 23°)" },
+            highlightId: "h-fwd-21q39-3",
+            derivedOverlay: {
+              angles: [
+                { vertex: "C", arm1: "A", arm2: "E", tone: "derived", radius: 66, label: "23°", labelOffset: [8, 6] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "由 $AB \\parallel EC$ 內錯角搬出 $\\angle BAC = 23^{\\circ}$", en: "Transfer $\\angle BAC = 23^{\\circ}$ via $AB \\parallel EC$" },
+        latex: "\\angle BAC = \\angle ACE = 23^{\\circ} \\quad (\\text{內錯角，} AB \\parallel EC)",
+        explanation: {
+          "zh-HK": "由題幹平行線 $AB \\parallel EC$ 得內錯角相等，將剛算出的 $23^{\\circ}$ 搬進下方直角三角形的 $\\angle BAC$。",
+          en: "Parallel lines $AB \\parallel EC$ give alternate interior angles $\\angle BAC = \\angle ACE = 23^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q39-4",
+        reasonChips: [
+          {
+            id: "rc-21q39-f4",
+            label: { "zh-HK": "內錯角 (∠BAC = 23°)", en: "alt. ∠s (∠BAC = 23°)" },
+            highlightId: "h-fwd-21q39-4",
+            derivedOverlay: {
+              angles: [
+                { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 32, label: "23°", labelOffset: [-8, 6] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 5,
+        title: { "zh-HK": "在直角 $\\triangle ABC$ 由半圓直角求得 $\\angle ACB = 67^{\\circ}$", en: "Subtract from $90^{\\circ}$ in $\\triangle ABC$ to find $\\angle ACB = 67^{\\circ}$" },
+        latex: [
+          "\\angle ABC = 90^{\\circ} \\quad (\\text{半圓上的圓周角})",
+          "\\angle ACB = 180^{\\circ} - 90^{\\circ} - 23^{\\circ} = 67^{\\circ} \\quad (\\text{選 D})",
+        ],
+        explanation: {
+          "zh-HK": "最後回到直徑 $AC$ 下方的 $\\triangle ABC$，因 $\\angle ABC = 90^{\\circ}$，以 $90^{\\circ}$ 減去 $\\angle BAC = 23^{\\circ}$ 即得 $\\angle ACB = 67^{\\circ}$（選 D）。",
+          en: "Finally in $\\triangle ABC$, semicircle angle $\\angle ABC = 90^{\\circ}$ gives $\\angle ACB = 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$ (Option D).",
+        },
+        highlightId: "h-fwd-21q39-5",
+        reasonChips: [
+          {
+            id: "rc-21q39-f5",
+            label: { "zh-HK": "半圓直角減得 67°", en: "90° − 23° = 67°" },
+            highlightId: "h-fwd-21q39-5",
+            derivedOverlay: {
+              angles: [
+                { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", rightAngle: true, radius: 13, label: "90°" },
+                { vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 30, label: "67°", labelOffset: [4, 4] },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    takeaway: {
+      "zh-HK": "遇到「直徑 + 切點在 $D$ 卻沒連到對端點 $A$」時，連接輔助弦 $AD$ 是黃金定式：一條線同時打開半圓上的直角（$90^{\\circ}$）與交錯弓形的圓周角，瞬間接通切線與直徑的關係！",
+      en: "Whenever a diameter $AC$ and a tangent at $D$ appear without chord $AD$ drawn, draw $AD$ immediately: one chord triggers BOTH the $90^{\\circ}$ angle in a semicircle AND the alternate segment theorem!",
+    },
+    commonTrap: {
+      "zh-HK": "算到 $\\angle ACD = 41^{\\circ}$ 後沒減去小角 $\\angle DCE = 18^{\\circ}$，或誤將 $49^{\\circ}$ / $31^{\\circ}$ 直接當作 $\\angle ACB$ 互餘角而選了 B ($57^{\\circ}$) 或 C ($59^{\\circ}$)。",
+      en: "Stopping at $90^{\\circ} - 31^{\\circ} = 59^{\\circ}$ (Option C) without finding $\\angle ACE = 23^{\\circ}$, or dropping $\\angle DCE = 18^{\\circ}$.",
+    },
+    distractors: [
+      {
+        choice: "A",
+        why: { "zh-HK": "誤以為目標角等於切線夾角 $\\angle CDF = 49^{\\circ}$。", en: "Assumes target equals $\\angle CDF = 49^{\\circ}$." },
+        check: { "zh-HK": "$49^{\\circ}$ 對應弧 $CD$ 給出 $\\angle CAD = 49^{\\circ}$，並非 $\\angle ACB$。", en: "$\\angle CDF = 49^{\\circ}$ gives $\\angle CAD = 49^{\\circ}$, not $\\angle ACB$." },
+      },
+      {
+        choice: "B",
+        why: { "zh-HK": "在計算 $\\angle ACD - \\angle DCE$ 時算錯退位得 $\\angle ACE = 33^{\\circ}$ 而選出 $57^{\\circ}$。", en: "Arithmetic slip when computing $41^{\\circ} - 18^{\\circ}$ ($57^{\\circ}$)." },
+        check: { "zh-HK": "核對 $41^{\\circ} - 18^{\\circ} = 23^{\\circ}$，故 $\\angle ACB = 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$。", en: "Check $41^{\\circ} - 18^{\\circ} = 23^{\\circ} \\implies 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$." },
+      },
+      {
+        choice: "C",
+        why: { "zh-HK": "誤把 $\\angle CED = 31^{\\circ}$ 當作 $\\angle ACE$，直接以 $90^{\\circ} - 31^{\\circ}$ 選出 $59^{\\circ}$。", en: "Treats $\\angle CED = 31^{\\circ}$ as $\\angle ACE$ ($90^{\\circ} - 31^{\\circ} = 59^{\\circ}$)." },
+        check: { "zh-HK": "直線 $CE$ 是截線而非平行於外線；真正內錯角 $\\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ}$。", en: "Check $\\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ}$, so $\\angle ACB = 67^{\\circ}$." },
+      },
+      {
+        choice: "D",
+        why: { "zh-HK": "正確答案：$90^{\\circ} - 23^{\\circ} = 67^{\\circ}$。", en: "Correct: $90^{\\circ} - 23^{\\circ} = 67^{\\circ}$." },
+        check: { "zh-HK": "$\\angle DCE=18^{\\circ},\\ \\angle ACD=41^{\\circ} \\implies \\angle BAC = \\angle ACE = 23^{\\circ} \\implies \\angle ACB = 67^{\\circ}$。", en: "$18^{\\circ}$ and $41^{\\circ}$ give $23^{\\circ}$, leaving $90^{\\circ} - 23^{\\circ} = 67^{\\circ}$." },
+      },
+    ],
+    highlights: {
+      "h-target": {
+        id: "h-target",
+        caption: { "zh-HK": "所求目標：$\\angle ACB$", en: "Target: $\\angle ACB$" },
+        segments: [
+          { a: "C", b: "A", tone: "target" },
+          { a: "C", b: "B", tone: "target" },
+        ],
+        angles: [{ vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 30, label: "?", labelOffset: [4, 4] }],
+      },
+      "h-given-parallel": {
+        id: "h-given-parallel",
+        caption: { "zh-HK": "題幹直接資料：平行線 $AB \\parallel EC$", en: "Direct stem data: $AB \\parallel EC$" },
+        segments: [
+          { a: "A", b: "B", tone: "primary", parallelCount: 1 },
+          { a: "E", b: "C", tone: "primary", parallelCount: 1 },
+        ],
+      },
+      "h-given-cdf": {
+        id: "h-given-cdf",
+        caption: { "zh-HK": "題幹直接資料：$\\angle CDF = 49^{\\circ}$", en: "Direct stem data: $\\angle CDF = 49^{\\circ}$" },
+        segments: [
+          { a: "D", b: "C", tone: "primary" },
+          { a: "D", b: "F", tone: "primary" },
+        ],
+        angles: [{ vertex: "D", arm1: "C", arm2: "F", tone: "primary", radius: 34, label: "49°", labelOffset: [-6, 2] }],
+      },
+      "h-given-ced": {
+        id: "h-given-ced",
+        caption: { "zh-HK": "題幹直接資料：$\\angle CED = 31^{\\circ}$", en: "Direct stem data: $\\angle CED = 31^{\\circ}$" },
+        segments: [
+          { a: "E", b: "C", tone: "primary" },
+          { a: "E", b: "D", tone: "primary" },
+        ],
+        angles: [{ vertex: "E", arm1: "C", arm2: "D", tone: "primary", radius: 44, label: "31°", labelOffset: [-6, 2] }],
+      },
+      "h-t-diam-abc": {
+        id: "h-t-diam-abc",
+        caption: { "zh-HK": "直徑 $AC$ 下方半圓上的圓周角：$\\angle ABC = 90^{\\circ}$", en: "Angle in lower semicircle on diameter $AC$: $\\angle ABC = 90^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "C"], tone: "derived" }],
+        angles: [{ vertex: "B", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 13 }],
+      },
+      "h-t-diam-adc": {
+        id: "h-t-diam-adc",
+        caption: { "zh-HK": "連輔助弦 $AD$ 後，直徑上方也有直角：$\\angle ADC = 90^{\\circ}$", en: "Drawing $AD$ also creates right angle $\\angle ADC = 90^{\\circ}$" },
+        polygons: [{ points: ["A", "D", "C"], tone: "derived" }],
+        segments: [{ a: "A", b: "D", tone: "auxiliary", dashed: true, label: "連 AD" }],
+        angles: [{ vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 13 }],
+      },
+      "h-t-altseg": {
+        id: "h-t-altseg",
+        caption: { "zh-HK": "連弦 $AD$：切線 $DF$ 與弦 $CD$ 夾劣弧 $CD$，交錯弓形的圓周角得 $\\angle CAD = 49^{\\circ}$", en: "Draw $AD$: alternate segment on arc $CD$ gives $\\angle CAD = 49^{\\circ}$" },
+        circleArcs: [{ centerId: "O", from: "C", to: "D", tone: "secondary" }],
+        segments: [
+          { a: "D", b: "F", tone: "secondary" },
+          { a: "C", b: "D", tone: "secondary" },
+          { a: "A", b: "D", tone: "auxiliary", dashed: true, label: "連 AD" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "C", arm2: "F", tone: "secondary", doubleArc: true, radius: 34, label: "49°", labelOffset: [-6, 2] },
+          { vertex: "A", arm1: "C", arm2: "D", tone: "derived", doubleArc: true, radius: 32, label: "49°", labelOffset: [-8, -2] },
+        ],
+      },
+      "h-t-cde": {
+        id: "h-t-cde",
+        caption: { "zh-HK": "沿切線 $F-D-E$ 看 $\\triangle CDE$：外角 $49^{\\circ} = 31^{\\circ} + \\angle DCE \\implies \\angle DCE = 18^{\\circ}$", en: "Exterior angle of $\\triangle CDE$: $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$" },
+        polygons: [{ points: ["C", "D", "E"], tone: "derived" }],
+        segments: [{ a: "D", b: "F", tone: "secondary" }],
+        angles: [
+          { vertex: "D", arm1: "C", arm2: "F", tone: "secondary", radius: 34, label: "49°", labelOffset: [-6, 2] },
+          { vertex: "E", arm1: "C", arm2: "D", tone: "secondary", radius: 44, label: "31°", labelOffset: [-6, 2] },
+          { vertex: "C", arm1: "D", arm2: "E", tone: "derived", radius: 64, label: "18°", labelOffset: [8, -6] },
+        ],
+      },
+      "h-t-parallel": {
+        id: "h-t-parallel",
+        caption: { "zh-HK": "$AB \\parallel EC$，直徑 $AC$ 為截線：內錯角 $\\angle BAC = \\angle ACE$", en: "Alternate angles ($AB \\parallel EC$): $\\angle BAC = \\angle ACE$" },
+        segments: [
+          { a: "A", b: "B", tone: "derived", parallelCount: 1 },
+          { a: "E", b: "C", tone: "derived", parallelCount: 1 },
+          { a: "A", b: "C", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "C", arm1: "A", arm2: "E", tone: "derived", doubleArc: true, radius: 66, label: "∠ACE", labelOffset: [10, 8] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", doubleArc: true, radius: 32, label: "∠BAC", labelOffset: [-10, 6] },
+        ],
+      },
+      "h-b-21q39-l0": {
+        id: "h-b-21q39-l0",
+        caption: { "zh-HK": "在直角 $\\triangle ABC$ 中，$\\angle ACB = 90^{\\circ} - \\angle BAC$", en: "In right $\\triangle ABC$: $\\angle ACB = 90^{\\circ} - \\angle BAC$" },
+        polygons: [{ points: ["A", "B", "C"], tone: "secondary", dashed: true }],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 13 },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 32, label: "∠BAC", labelOffset: [-10, 6] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 30, label: "?", labelOffset: [4, 4] },
+        ],
+      },
+      "h-b-21q39-l2": {
+        id: "h-b-21q39-l2",
+        caption: { "zh-HK": "在頂點 $C$ 拆角：所欠 $\\angle ACE = \\angle ACD - \\angle DCE$", en: "Split at $C$: $\\angle ACE = \\angle ACD - \\angle DCE$" },
+        segments: [
+          { a: "C", b: "D", tone: "secondary" },
+          { a: "C", b: "E", tone: "derived" },
+          { a: "C", b: "A", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "C", arm1: "D", arm2: "E", tone: "secondary", radius: 64, label: "∠DCE", labelOffset: [10, -8] },
+          { vertex: "C", arm1: "A", arm2: "E", tone: "target", radius: 66, label: "∠ACE", labelOffset: [10, 8] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 22, label: "∠ACD", labelOffset: [-12, -10] },
+        ],
+      },
+      "h-b-21q39-l3b": {
+        id: "h-b-21q39-l3b",
+        caption: { "zh-HK": "連弦 $AD$ 後，$\\angle ADC = 90^{\\circ}$ 與 $\\angle CAD = 49^{\\circ}$ 算出 $\\angle ACD = 41^{\\circ}$", en: "Draw $AD$: $90^{\\circ}$ & $49^{\\circ}$ give $\\angle ACD = 41^{\\circ}$" },
+        polygons: [{ points: ["A", "D", "C"], tone: "derived" }],
+        segments: [{ a: "A", b: "D", tone: "auxiliary", dashed: true, label: "連 AD" }],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 13 },
+          { vertex: "A", arm1: "C", arm2: "D", tone: "secondary", radius: 32, label: "49°", labelOffset: [-8, -2] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 22, label: "41°", labelOffset: [-10, -8] },
+        ],
+      },
+      "h-fwd-21q39-1": {
+        id: "h-fwd-21q39-1",
+        caption: { "zh-HK": "$\\triangle CDE$ 外角：$49^{\\circ} - 31^{\\circ} = 18^{\\circ}$", en: "$\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$" },
+        polygons: [{ points: ["C", "D", "E"], tone: "derived" }],
+        segments: [{ a: "D", b: "F", tone: "secondary" }],
+        angles: [
+          { vertex: "D", arm1: "C", arm2: "F", tone: "secondary", radius: 34, label: "49°", labelOffset: [-6, 2] },
+          { vertex: "E", arm1: "C", arm2: "D", tone: "secondary", radius: 44, label: "31°", labelOffset: [-6, 2] },
+          { vertex: "C", arm1: "D", arm2: "E", tone: "derived", radius: 64, label: "18°", labelOffset: [8, -6] },
+        ],
+      },
+      "h-fwd-21q39-2": {
+        id: "h-fwd-21q39-2",
+        caption: { "zh-HK": "連 $AD$：$\\angle CAD = 49^{\\circ}$、$\\angle ADC = 90^{\\circ} \\implies \\angle ACD = 41^{\\circ}$", en: "$\\angle CAD = 49^{\\circ}$, $\\angle ADC = 90^{\\circ} \\implies \\angle ACD = 41^{\\circ}$" },
+        polygons: [{ points: ["A", "D", "C"], tone: "derived" }],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 13, label: "90°" },
+          { vertex: "A", arm1: "C", arm2: "D", tone: "derived", radius: 32, label: "49°", labelOffset: [-8, -2] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 22, label: "41°", labelOffset: [-10, -8] },
+        ],
+      },
+      "h-fwd-21q39-3": {
+        id: "h-fwd-21q39-3",
+        caption: { "zh-HK": "$\\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ}$", en: "$\\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ}$" },
+        segments: [
+          { a: "C", b: "D", tone: "secondary" },
+          { a: "C", b: "E", tone: "derived" },
+          { a: "C", b: "A", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 22, label: "41°", labelOffset: [-10, -8] },
+          { vertex: "C", arm1: "D", arm2: "E", tone: "secondary", radius: 64, label: "18°", labelOffset: [8, -6] },
+          { vertex: "C", arm1: "A", arm2: "E", tone: "derived", radius: 66, label: "23°", labelOffset: [8, 6] },
+        ],
+      },
+      "h-fwd-21q39-4": {
+        id: "h-fwd-21q39-4",
+        caption: { "zh-HK": "$AB \\parallel EC$ 內錯角：$\\angle BAC = \\angle ACE = 23^{\\circ}$", en: "Alternate angles: $\\angle BAC = 23^{\\circ}$" },
+        segments: [
+          { a: "A", b: "B", tone: "derived", parallelCount: 1 },
+          { a: "E", b: "C", tone: "secondary", parallelCount: 1 },
+          { a: "A", b: "C", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "C", arm1: "A", arm2: "E", tone: "secondary", radius: 66, label: "23°", labelOffset: [8, 6] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 32, label: "23°", labelOffset: [-8, 6] },
+        ],
+      },
+      "h-fwd-21q39-5": {
+        id: "h-fwd-21q39-5",
+        caption: { "zh-HK": "直角 $\\triangle ABC$：$\\angle ACB = 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$", en: "In $\\triangle ABC$: $\\angle ACB = 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "C"], tone: "derived" }],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", rightAngle: true, radius: 13, label: "90°" },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 32, label: "23°", labelOffset: [-8, 6] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 30, label: "67°", labelOffset: [4, 4] },
+        ],
+      },
+    },
+  },
+  {
+    id: "dse-2021-p2-q22",
+    questionId: "dse-2021-p2-q22",
+    wave: 3,
+    topicIds: ["cp-11"],
+    badge: {
+      "zh-HK": "Wave 3 · 等弦對等弧與代數解角（Section A）",
+      en: "Wave 3 · Equal Chords, Equal Arcs & Algebra (Section A)",
+    },
+    title: {
+      "zh-HK": "2021 P2 Q22 · 設所求 $\\angle CAD = x$：等弦扣公弧搬來 $\\angle ADB = x$ 解 $\\triangle ACD$",
+      en: "2021 P2 Q22 · Let ∠CAD = x: Equal Chords Minus Shared Arc Unlock △ACD",
+    },
+    topicTag: {
+      "zh-HK": "cp-11 圓的基本性質 · 等弦對等弧與圓內接四邊形",
+      en: "cp-11 Basic Properties of Circles · Equal Chords & Cyclic Quads",
+    },
+    summary: {
+      "zh-HK":
+        "題圖不必多添任何線，直接鎖定下方大三角形 $\\triangle ACD$！先用圓內接四邊形 $ACDE$ 對角互補求得頂角 $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$。接著設目標 $\\angle CAD = x$：由於弦 $AC = BD$，所對整段弧 $\\overparen{ABC} = \\overparen{BCD}$，兩邊同時扣掉中間重疊的弧 $\\overparen{BC}$，立刻證出 $\\overparen{AB} = \\overparen{CD}$，故圓周角 $\\angle ADB = \\angle CAD = x$！再拼回 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 用內角和 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ}$ 秒出 $x = 41^{\\circ}$。",
+      en: "Focus straight on $\\triangle ACD$ with zero extra lines! Cyclic $ACDE$ gives $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$. Letting target $\\angle CAD = x$: equal chords $AC = BD$ give equal minor arcs $ABC = BCD$; subtracting shared arc $BC$ leaves arc $AB =$ arc $CD$, so inscribed $\\angle ADB = \\angle CAD = x$. Thus $\\angle ADC = x + 14^{\\circ}$, and $\\triangle ACD$ yields $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$.",
+    },
+    stemSegments: [
+      { text: { "zh-HK": "圖中，$ABCDE$ 是一圓。若 ", en: "In the figure, $ABCDE$ is a circle. If " } },
+      {
+        text: { "zh-HK": "$AC=BD$", en: "$AC=BD$" },
+        translationId: "t-equal-chords",
+      },
+      { text: { "zh-HK": "、", en: ", " } },
+      {
+        text: { "zh-HK": "$\\angle AED=96^{\\circ}$", en: "$\\angle AED=96^{\\circ}$" },
+        translationId: "t-cyclic-acde",
+      },
+      { text: { "zh-HK": " 及 $\\angle BDC=14^{\\circ}$，則 ", en: " and $\\angle BDC=14^{\\circ}$, then " } },
+      {
+        text: { "zh-HK": "$\\angle CAD=$", en: "$\\angle CAD=$" },
+        isTarget: true,
+      },
+    ],
+    targetHighlightId: "h-target",
+    directMarks: [
+      {
+        id: "dm-q22-21-chords",
+        kind: "equal",
+        kindLabel: { "zh-HK": "等弦記號", en: "Equal chords" },
+        stemFact: { "zh-HK": "$AC = BD$", en: "$AC = BD$" },
+        markNote: {
+          "zh-HK": "在交叉的長弦 $AC$ 與 $BD$ 上加上藍色單短線（等弦）",
+          en: "Mark equal single ticks on chords $AC$ and $BD$",
+        },
+        highlightId: "h-given-chords",
+        persistentOverlay: {
+          segments: [
+            { a: "A", b: "C", tone: "primary", tickCount: 1, strokeHidden: true },
+            { a: "B", b: "D", tone: "primary", tickCount: 1, strokeHidden: true },
+          ],
+        },
+      },
+      {
+        id: "dm-q22-21-aed",
+        kind: "angle",
+        kindLabel: { "zh-HK": "圓內接角", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle AED = 96^{\\circ}$", en: "$\\angle AED = 96^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在下方頂點 $E$ 標出藍色角扇與 $96^{\\circ}$",
+          en: "Mark blue angle wedge and $96^{\\circ}$ at bottom vertex $E$",
+        },
+        highlightId: "h-given-aed",
+        persistentOverlay: {
+          angles: [
+            { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "96°", labelOffset: [-2, -4] },
+          ],
+        },
+      },
+      {
+        id: "dm-q22-21-bdc",
+        kind: "angle",
+        kindLabel: { "zh-HK": "小圓周角", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle BDC = 14^{\\circ}$", en: "$\\angle BDC = 14^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在左端頂點 $D$（邊 $DB$ 與 $DC$ 之間）標出藍色角扇與 $14^{\\circ}$",
+          en: "Mark blue angle wedge and $14^{\\circ}$ between $DB$ and $DC$ at $D$",
+        },
+        highlightId: "h-given-bdc",
+        persistentOverlay: {
+          angles: [
+            { vertex: "D", arm1: "B", arm2: "C", tone: "primary", radius: 46, label: "14°", labelOffset: [4, -4] },
+          ],
+        },
+      },
+      {
+        id: "dm-q22-21-target",
+        kind: "target",
+        kindLabel: { "zh-HK": "所求目標", en: "Target" },
+        stemFact: { "zh-HK": "求 $\\angle CAD$", en: "Find $\\angle CAD$" },
+        markNote: {
+          "zh-HK": "在右端頂點 $A$ 標出紅色角扇與「?」",
+          en: "Mark target angle wedge and '?' at right vertex $A$",
+        },
+        highlightId: "h-target",
+        persistentOverlay: {
+          angles: [
+            { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "?", labelOffset: [-6, -2] },
+          ],
+        },
+      },
+    ],
+    translations: [
+      {
+        id: "t-cyclic-acde",
+        cue: {
+          "zh-HK": "底角 $\\angle AED = 96^{\\circ}$ 配圓上四點 $A, C, D, E$",
+          en: "$\\angle AED = 96^{\\circ}$ inside cyclic quadrilateral $ACDE$",
+        },
+        translation: {
+          "zh-HK": "忽略上方的 $B$ 點只看四點 $A, C, D, E$，正好形成圓內接四邊形 $ACDE$！由「圓內接四邊形對角互補」，頂上的 $\\angle ACD$ 立刻定死為 $180^{\\circ} - 96^{\\circ} = 84^{\\circ}$！",
+          en: "Look purely at cyclic quadrilateral $ACDE$ (ignoring $B$): opposite angles are supplementary, so top corner $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$ right away!",
+        },
+        figureAction: {
+          "zh-HK": "框出圓內接四邊形 $ACDE$，讀出對角 $\\angle ACD = 84^{\\circ}$",
+          en: "Highlight cyclic $ACDE$ and deduce opposite $\\angle ACD = 84^{\\circ}$",
+        },
+        highlightId: "h-t-cyclic-acde",
+        reasonChips: [
+          {
+            id: "rc-21q22-t1",
+            label: { "zh-HK": "圓內接四邊形 ACDE (∠ACD = 84°)", en: "opp. ∠s, ACDE (84°)" },
+            highlightId: "h-t-cyclic-acde",
+          },
+        ],
+      },
+      {
+        id: "t-equal-chords",
+        cue: {
+          "zh-HK": "$AC = BD$（兩條等弦重疊在弧 $BC$ 上）",
+          en: "$AC = BD$ (two equal chords overlapping along arc $BC$)",
+        },
+        translation: {
+          "zh-HK": "「等弦對等弧」是圓中常見的隱蔽搬角器：$AC = BD$ 代表頂上的劣弧 $\\overparen{ABC} =$ 劣弧 $\\overparen{BCD}$！兩段弧剛好在中間重疊了弧 $\\overparen{BC}$——同時減走 $\\overparen{BC}$ 後，立刻得出 $\\overparen{AB} = \\overparen{CD}$！再由「等弧對等角」得 $\\angle ADB = \\angle CAD$（同時設為 $x$）！",
+          en: "Equal chords subtend equal minor arcs: $\\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD$! Subtracting their shared middle arc $BC$ yields $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$, so equal arcs force equal inscribed angles $\\angle ADB = \\angle CAD = x$!",
+        },
+        figureAction: {
+          "zh-HK": "先看等弦對應弧相減得 $\\overparen{AB} = \\overparen{CD}$，點右粒看等弧搬出 $\\angle ADB = \\angle CAD = x$",
+          en: "See $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$, then check the second chip for $\\angle ADB = x$",
+        },
+        highlightId: "h-t-equal-arcs",
+        reasonChips: [
+          {
+            id: "rc-21q22-t2a",
+            label: { "zh-HK": "等弦對等弧去重疊 (弧 AB = 弧 CD)", en: "Equal chords → arc AB = arc CD" },
+            highlightId: "h-t-equal-arcs",
+          },
+          {
+            id: "rc-21q22-t2b",
+            label: { "zh-HK": "等弧對等圓周角 (∠ADB = ∠CAD = x)", en: "Equal arcs (∠ADB = x)" },
+            highlightId: "h-t-equal-angles",
+          },
+        ],
+      },
+    ],
+    backwardNodes: [
+      {
+        id: "21q22-l0",
+        layer: 0,
+        kind: "goal",
+        targetExpr: { "zh-HK": "目標：設 $\\angle CAD = x$，鎖定 $\\triangle ACD$ 的三隻內角", en: "Goal: let $\\angle CAD = x$ and lock all three angles of $\\triangle ACD$" },
+        questionPrompt: {
+          "zh-HK": "目標角 $\\angle CAD$ 在 $\\triangle ACD$ 內，設 $\\angle CAD = x$。若想靠三角形內角和一口氣解出 $x$，我們還欠哪兩隻內角？",
+          en: "Target $\\angle CAD$ sits inside $\\triangle ACD$. Letting $\\angle CAD = x$, which two other angles of $\\triangle ACD$ do we need for the angle sum?",
+        },
+        move: {
+          "zh-HK": "我們需要頂角 $\\angle ACD$ 以及左下整隻角 $\\angle ADC$（若兩個都能寫成常數或 $x$ 的式子，列一條方程即完題）！",
+          en: "We need top $\\angle ACD$ and bottom-left $\\angle ADC$—expressing both as numbers or in $x$ closes $\\triangle ACD$ cleanly!",
+        },
+        needsLabel: {
+          "zh-HK": "分兩支求出 $\\angle ACD$ 與以 $x$ 表示的 $\\angle ADC$",
+          en: "Find $\\angle ACD$ (Branch A) and $\\angle ADC$ in terms of $x$ (Branch B)",
+        },
+        highlightId: "h-b-21q22-l0",
+        reasonChips: [
+          {
+            id: "rc-21q22-l0",
+            label: { "zh-HK": "鎖定 △ACD 與設目標 = x", en: "Focus on △ACD with ∠CAD = x" },
+            highlightId: "h-b-21q22-l0",
+          },
+        ],
+      },
+      {
+        id: "21q22-l1-a",
+        layer: 1,
+        branch: "A",
+        kind: "given",
+        targetExpr: { "zh-HK": "支線 A：由圓內接四邊形 $ACDE$ 直接得 $\\angle ACD = 84^{\\circ}$", en: "Branch A: cyclic $ACDE$ gives $\\angle ACD = 84^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "四點 $A, C, D, E$ 都在圓上，已知 $\\angle AED = 96^{\\circ}$，那對角 $\\angle ACD$ 是多少度？",
+          en: "Points $A, C, D, E$ lie on the circle with $\\angle AED = 96^{\\circ}$. What is opposite angle $\\angle ACD$?",
+        },
+        move: {
+          "zh-HK": "由圓內接四邊形對角互補，直接算出 $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$！",
+          en: "Opposite angles of cyclic $ACDE$ sum to $180^{\\circ}$, giving $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$!",
+        },
+        highlightId: "h-t-cyclic-acde",
+        reasonChips: [
+          {
+            id: "rc-21q22-l1a",
+            label: { "zh-HK": "圓內接四邊形對角 (∠ACD = 84°)", en: "opp. ∠s, ACDE (84°)" },
+            highlightId: "h-t-cyclic-acde",
+          },
+        ],
+      },
+      {
+        id: "21q22-l1-b",
+        layer: 1,
+        branch: "B",
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "支線 B：在 $D$ 點拆角 $\\angle ADC = \\angle ADB + 14^{\\circ}$，把重點轉為求 $\\angle ADB$", en: "Branch B: split $\\angle ADC = \\angle ADB + 14^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "看左邊頂點 $D$，整隻 $\\angle ADC$ 被弦 $BD$ 分開：上方小角 $\\angle BDC = 14^{\\circ}$ 已知，還欠下方哪一隻角？",
+          en: "Chord $BD$ splits $\\angle ADC$ with upper $\\angle BDC = 14^{\\circ}$ known. Which lower piece at $D$ remains?",
+        },
+        move: {
+          "zh-HK": "還欠下方的 $\\angle ADB$（它在圓周上對着弧 $\\overparen{AB}$，而目標 $x = \\angle CAD$ 正好對着弧 $\\overparen{CD}$）！",
+          en: "Only $\\angle ADB$ remains—standing on $\\mathrm{arc\\,}AB$, right across from $\\angle CAD = x$ standing on $\\mathrm{arc\\,}CD$!",
+        },
+        needsLabel: {
+          "zh-HK": "用等弦條件證明 $\\overparen{AB} = \\overparen{CD}$，從而令 $\\angle ADB = x$",
+          en: "Prove $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$ so $\\angle ADB = x$",
+        },
+        highlightId: "h-b-21q22-l1b",
+        reasonChips: [
+          {
+            id: "rc-21q22-l1b",
+            label: { "zh-HK": "拆角 ∠ADC = ∠ADB + 14°", en: "Split ∠ADC = ∠ADB + 14°" },
+            highlightId: "h-b-21q22-l1b",
+          },
+        ],
+      },
+      {
+        id: "21q22-l2-b",
+        layer: 2,
+        branch: "B",
+        kind: "given",
+        targetExpr: { "zh-HK": "由等弦扣公弧證 $\\angle ADB = x$，解出 $\\triangle ACD$ 得 $41^{\\circ}$", en: "Close chain: $\\angle ADB = x$, $\\angle ADC = x+14^{\\circ} \\implies x = 41^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "為什麼 $AC = BD$ 就能保證 $\\angle ADB = \\angle CAD = x$？代入 $\\triangle ACD$ 後解出多少度？",
+          en: "Why does $AC = BD$ force $\\angle ADB = x$, and how does $\\triangle ACD$ solve $x$?",
+        },
+        move: {
+          "zh-HK": "$AC = BD \\implies \\overparen{ABC} = \\overparen{BCD}$，兩邊各減公用弧 $\\overparen{BC}$ 即得 $\\overparen{AB} = \\overparen{CD} \\implies \\angle ADB = x$！於是 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 解方程 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$！",
+          en: "$AC = BD \\implies \\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD \\implies \\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD \\implies \\angle ADB = x$! Hence $\\angle ADC = x + 14^{\\circ}$, solving $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$!",
+        },
+        highlightId: "h-t-equal-angles",
+        reasonChips: [
+          {
+            id: "rc-21q22-l2a",
+            label: { "zh-HK": "等弦推導 ∠ADB = x", en: "Equal chords give x" },
+            highlightId: "h-t-equal-angles",
+          },
+          {
+            id: "rc-21q22-l2b",
+            label: { "zh-HK": "在 △ACD 解出 x = 41°", en: "Solve △ACD → x = 41°" },
+            highlightId: "h-b-21q22-l2b",
+          },
+        ],
+      },
+    ],
+    forwardSteps: [
+      {
+        step: 1,
+        title: { "zh-HK": "在圓內接四邊形 $ACDE$ 由對角互補求 $\\angle ACD$", en: "Find $\\angle ACD = 84^{\\circ}$ via cyclic quad $ACDE$" },
+        latex: [
+          "\\angle ACD + \\angle AED = 180^{\\circ} \\quad (\\text{圓內接四邊形對角})",
+          "\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "連接成圓內接四邊形 $ACDE$ 的四個頂點均在圓周上，故對角互補，從 $180^{\\circ}$ 減去已知 $\\angle AED = 96^{\\circ}$ 立即得 $\\angle ACD = 84^{\\circ}$。",
+          en: "Vertices $A, C, D, E$ form cyclic quadrilateral $ACDE$, so opposite angles sum to $180^{\\circ}$, yielding $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q22-1",
+        reasonChips: [
+          {
+            id: "rc-21q22-f1",
+            label: { "zh-HK": "圓內接四邊形對角 (∠ACD = 84°)", en: "opp. ∠s, ACDE (84°)" },
+            highlightId: "h-fwd-21q22-1",
+            derivedOverlay: {
+              angles: [
+                { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 28, label: "84°", labelOffset: [2, 6] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "設 $\\angle CAD = x$，由等弦對等弧證明 $\\angle ADB = x$", en: "Let $\\angle CAD = x$ and deduce $\\angle ADB = x$ from equal chords" },
+        latex: [
+          "\\text{設 } \\angle CAD = x",
+          "AC = BD \\implies \\overparen{ABC} = \\overparen{BCD} \\quad (\\text{等弦對等弧})",
+          "\\overparen{ABC} - \\overparen{BC} = \\overparen{BCD} - \\overparen{BC} \\implies \\overparen{AB} = \\overparen{CD}",
+          "\\therefore \\angle ADB = \\angle CAD = x \\quad (\\text{等弧對等角})",
+        ],
+        explanation: {
+          "zh-HK": "設目標角 $\\angle CAD = x$。等弦 $AC = BD$ 得出弧 $\\overparen{ABC} = \\overparen{BCD}$，同時扣去重疊的弧 $\\overparen{BC}$ 即得弧 $\\overparen{AB} = \\overparen{CD}$，故圓周角 $\\angle ADB = \\angle CAD = x$。",
+          en: "Let $\\angle CAD = x$. Equal chords $AC = BD$ yield $\\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD$; subtracting shared $\\mathrm{arc\\,}BC$ gives $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$, forcing inscribed $\\angle ADB = \\angle CAD = x$.",
+        },
+        highlightId: "h-fwd-21q22-2",
+        reasonChips: [
+          {
+            id: "rc-21q22-f2",
+            label: { "zh-HK": "等弦等弧搬角 (∠ADB = x)", en: "Equal chords/arcs (∠ADB = x)" },
+            highlightId: "h-fwd-21q22-2",
+            derivedOverlay: {
+              circleArcs: [
+                { centerId: "O", from: "A", to: "B", tone: "secondary" },
+                { centerId: "O", from: "C", to: "D", tone: "secondary" },
+              ],
+              angles: [
+                { vertex: "D", arm1: "A", arm2: "B", tone: "derived", radius: 44, label: "x", labelOffset: [8, 4] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 3,
+        title: { "zh-HK": "在頂點 $D$ 合併出 $\\angle ADC = x + 14^{\\circ}$", en: "Combine at $D$ to express $\\angle ADC = x + 14^{\\circ}$" },
+        latex: "\\angle ADC = \\angle ADB + \\angle BDC = x + 14^{\\circ}",
+        explanation: {
+          "zh-HK": "把第 2 步求出的下半角 $\\angle ADB = x$ 加上題幹已知的上方小角 $\\angle BDC = 14^{\\circ}$，即以 $x + 14^{\\circ}$ 表示 $\\triangle ACD$ 的左下內角 $\\angle ADC$。",
+          en: "Adding lower $\\angle ADB = x$ and given upper $\\angle BDC = 14^{\\circ}$ gives corner $\\angle ADC = x + 14^{\\circ}$ of $\\triangle ACD$.",
+        },
+        highlightId: "h-fwd-21q22-3",
+        reasonChips: [
+          {
+            id: "rc-21q22-f3",
+            label: { "zh-HK": "合成角 ∠ADC = x + 14°", en: "Combine (∠ADC = x + 14°)" },
+            highlightId: "h-fwd-21q22-3",
+            derivedOverlay: {
+              angles: [
+                { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 76, label: "x+14°", labelOffset: [14, -4] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "在 $\\triangle ACD$ 用內角和方程解出 $x = 41^{\\circ}$", en: "Solve $x = 41^{\\circ}$ from angle sum of $\\triangle ACD$" },
+        latex: [
+          "\\angle CAD + \\angle ADC + \\angle ACD = 180^{\\circ} \\quad (\\triangle ACD\\text{ 內角和})",
+          "x + (x + 14^{\\circ}) + 84^{\\circ} = 180^{\\circ}",
+          "2x = 82^{\\circ} \\implies x = 41^{\\circ} \\quad (\\text{選 A})",
+        ],
+        explanation: {
+          "zh-HK": "現在 $\\triangle ACD$ 三隻內角分別為 $x$、$x + 14^{\\circ}$ 與 $84^{\\circ}$，相加等於 $180^{\\circ}$ 解出 $2x = 82^{\\circ}$，得所求 $\\angle CAD = 41^{\\circ}$（選 A）。",
+          en: "The three angles inside $\\triangle ACD$ are $x$, $x + 14^{\\circ}$, and $84^{\\circ}$, summing to $180^{\\circ}$ to give $2x = 82^{\\circ}$ and $\\angle CAD = 41^{\\circ}$ (Option A).",
+        },
+        highlightId: "h-fwd-21q22-4",
+        reasonChips: [
+          {
+            id: "rc-21q22-f4",
+            label: { "zh-HK": "△ACD 內角和解出 41°", en: "∠ sum of △ACD → 41°" },
+            highlightId: "h-fwd-21q22-4",
+            derivedOverlay: {
+              angles: [
+                { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "41°", labelOffset: [-6, -2] },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    takeaway: {
+      "zh-HK": "見到「圓中兩條等弦交錯」條件（如 $AC = BD$），別只盯著三角形全等——最省事的絕招是「等弦對等弧」並兩邊扣去重疊公用弧，直接把左邊與右邊的圓周角搬成同一個未知數 $x$！",
+      en: "When two equal chords cross inside a circle ($AC = BD$), immediately use「equal chords subtend equal arcs」and subtract the overlapping arc to link both ends with a single variable $x$!",
+    },
+    commonTrap: {
+      "zh-HK": "沒發現 $A, C, D, E$ 可直接構成圓內接四邊形求出 $84^{\\circ}$，或是算 $2x + 14^{\\circ} = 96^{\\circ}$ 後心急忘記減 $14^{\\circ}$ 而錯算 $48^{\\circ}$／$44^{\\circ}$（選 B）或錯取 $96^{\\circ}$ 本身當弧長餘角（選 C $49^{\\circ}$）。",
+      en: "Forgetting to subtract $14^{\\circ}$ from $96^{\\circ}$ before dividing by $2$, or miscomputing $\\frac{82^{\\circ}}{2}$ as $44^{\\circ}$ (Option B) or $49^{\\circ}$ (Option C).",
+    },
+    distractors: [
+      {
+        choice: "A",
+        why: { "zh-HK": "正確答案：$\\frac{180^{\\circ} - 84^{\\circ} - 14^{\\circ}}{2} = 41^{\\circ}$。", en: "Correct: $\\frac{180^{\\circ} - 84^{\\circ} - 14^{\\circ}}{2} = 41^{\\circ}$." },
+        check: { "zh-HK": "代入 $x=41^{\\circ}$：$\\angle ADC = 55^{\\circ},\\ \\angle ACD = 84^{\\circ}$，三角總和 $41+55+84 = 180^{\\circ}$。", en: "Check $41^{\\circ} + (41^{\\circ}+14^{\\circ}) + 84^{\\circ} = 180^{\\circ}$." },
+      },
+      {
+        choice: "B",
+        why: { "zh-HK": "錯計圓內接四邊形餘角或除以 $2$ 時加減出錯得 $44^{\\circ}$。", en: "Arithmetic slip when solving $2x + 98^{\\circ} = 180^{\\circ}$ ($44^{\\circ}$)." },
+        check: { "zh-HK": "$180^{\\circ} - 98^{\\circ} = 82^{\\circ}$，除以 $2$ 得 $41^{\\circ}$。", en: "$180^{\\circ} - 98^{\\circ} = 82^{\\circ} \\implies x = 41^{\\circ}$." },
+      },
+      {
+        choice: "C",
+        why: { "zh-HK": "漏減 $\\angle BDC = 14^{\\circ}$ 並把鄰補角混入得出 $49^{\\circ}$。", en: "Arithmetic confusion around $96^{\\circ}$ and $14^{\\circ}$ ($49^{\\circ}$)." },
+        check: { "zh-HK": "留意 $x + x + 14^{\\circ} = 96^{\\circ}$ 是因為補角相等：$180^{\\circ} - 84^{\\circ} = 96^{\\circ}$。", en: "Notice $\\angle CAD + \\angle ADC = \\angle AED = 96^{\\circ}$, so $2x + 14^{\\circ} = 96^{\\circ} \\implies x = 41^{\\circ}$!" },
+      },
+      {
+        choice: "D",
+        why: { "zh-HK": "錯將 $+14^{\\circ}$ 搬邊誤加得 $2x = 110^{\\circ} \\implies 55^{\\circ}$（其實那是整隻 $\\angle ADC$！）。", en: "Computes $\\angle ADC = 55^{\\circ}$ instead of $\\angle CAD = 41^{\\circ}$." },
+        check: { "zh-HK": "$55^{\\circ}$ 是 $\\angle ADC = 41^{\\circ} + 14^{\\circ}$，題目求的是較小的 $\\angle CAD = 41^{\\circ}$。", en: "$55^{\\circ}$ is $\\angle ADC$; target $\\angle CAD$ is $41^{\\circ}$." },
+      },
+    ],
+    highlights: {
+      "h-target": {
+        id: "h-target",
+        caption: { "zh-HK": "所求目標：$\\angle CAD$", en: "Target: $\\angle CAD$" },
+        segments: [
+          { a: "A", b: "C", tone: "target" },
+          { a: "A", b: "D", tone: "target" },
+        ],
+        angles: [{ vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "?", labelOffset: [-6, -2] }],
+      },
+      "h-given-chords": {
+        id: "h-given-chords",
+        caption: { "zh-HK": "題幹直接資料：等弦 $AC = BD$", en: "Direct stem data: $AC = BD$" },
+        segments: [
+          { a: "A", b: "C", tone: "primary", tickCount: 1 },
+          { a: "B", b: "D", tone: "primary", tickCount: 1 },
+        ],
+      },
+      "h-given-aed": {
+        id: "h-given-aed",
+        caption: { "zh-HK": "題幹直接資料：$\\angle AED = 96^{\\circ}$", en: "Direct stem data: $\\angle AED = 96^{\\circ}$" },
+        segments: [
+          { a: "E", b: "A", tone: "primary" },
+          { a: "E", b: "D", tone: "primary" },
+        ],
+        angles: [{ vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "96°", labelOffset: [-2, -4] }],
+      },
+      "h-given-bdc": {
+        id: "h-given-bdc",
+        caption: { "zh-HK": "題幹直接資料：$\\angle BDC = 14^{\\circ}$", en: "Direct stem data: $\\angle BDC = 14^{\\circ}$" },
+        segments: [
+          { a: "D", b: "B", tone: "primary" },
+          { a: "D", b: "C", tone: "primary" },
+        ],
+        angles: [{ vertex: "D", arm1: "B", arm2: "C", tone: "primary", radius: 46, label: "14°", labelOffset: [4, -4] }],
+      },
+      "h-t-cyclic-acde": {
+        id: "h-t-cyclic-acde",
+        caption: { "zh-HK": "圓內接四邊形 $ACDE$ 對角互補：$\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$", en: "Cyclic quad $ACDE$: $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$" },
+        polygons: [{ points: ["A", "C", "D", "E"], tone: "derived" }],
+        angles: [
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 26, label: "96°", labelOffset: [-2, -4] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 28, label: "84°", labelOffset: [2, 6] },
+        ],
+      },
+      "h-t-equal-arcs": {
+        id: "h-t-equal-arcs",
+        caption: { "zh-HK": "等弦 $AC = BD \\implies \\overparen{ABC} = \\overparen{BCD}$，扣掉公弧 $\\overparen{BC}$ 得 $\\overparen{AB} = \\overparen{CD}$", en: "Equal chords minus shared arc $BC$ yield $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$" },
+        circleArcs: [
+          { centerId: "O", from: "A", to: "B", tone: "derived" },
+          { centerId: "O", from: "C", to: "D", tone: "derived" },
+          { centerId: "O", from: "B", to: "C", tone: "secondary" },
+        ],
+        segments: [
+          { a: "A", b: "C", tone: "secondary", tickCount: 1 },
+          { a: "B", b: "D", tone: "secondary", tickCount: 1 },
+        ],
+      },
+      "h-t-equal-angles": {
+        id: "h-t-equal-angles",
+        caption: { "zh-HK": "等弧 $\\overparen{AB} = \\overparen{CD}$ 所對圓周角相等：$\\angle ADB = \\angle CAD = x$", en: "Equal arcs subtend equal angles: $\\angle ADB = \\angle CAD = x$" },
+        circleArcs: [
+          { centerId: "O", from: "A", to: "B", tone: "secondary" },
+          { centerId: "O", from: "C", to: "D", tone: "secondary" },
+        ],
+        segments: [
+          { a: "D", b: "B", tone: "derived" },
+          { a: "D", b: "A", tone: "derived" },
+          { a: "A", b: "C", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "A", arm1: "C", arm2: "D", tone: "derived", doubleArc: true, radius: 28, label: "x", labelOffset: [-6, -2] },
+          { vertex: "D", arm1: "A", arm2: "B", tone: "derived", doubleArc: true, radius: 44, label: "x", labelOffset: [8, 4] },
+        ],
+      },
+      "h-b-21q22-l0": {
+        id: "h-b-21q22-l0",
+        caption: { "zh-HK": "鎖定 $\\triangle ACD$：設目標 $\\angle CAD = x$，需集齊 $\\angle ACD$ 與 $\\angle ADC$", en: "Focus on $\\triangle ACD$ with $\\angle CAD = x$" },
+        polygons: [{ points: ["A", "C", "D"], tone: "derived" }],
+        angles: [
+          { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "x", labelOffset: [-6, -2] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 28, label: "∠ACD", labelOffset: [2, 8] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 76, label: "∠ADC", labelOffset: [14, -4] },
+        ],
+      },
+      "h-b-21q22-l1b": {
+        id: "h-b-21q22-l1b",
+        caption: { "zh-HK": "在 $D$ 點拆角：$\\angle ADC = \\angle ADB + 14^{\\circ}$", en: "Split at $D$: $\\angle ADC = \\angle ADB + 14^{\\circ}$" },
+        segments: [
+          { a: "D", b: "A", tone: "secondary" },
+          { a: "D", b: "B", tone: "derived" },
+          { a: "D", b: "C", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "B", arm2: "C", tone: "secondary", radius: 46, label: "14°", labelOffset: [4, -4] },
+          { vertex: "D", arm1: "A", arm2: "B", tone: "derived", radius: 44, label: "∠ADB", labelOffset: [12, 4] },
+        ],
+      },
+      "h-b-21q22-l2b": {
+        id: "h-b-21q22-l2b",
+        caption: { "zh-HK": "在 $\\triangle ACD$ 集齊 $x$、$x+14^{\\circ}$ 與 $84^{\\circ}$ 解出 $x = 41^{\\circ}$", en: "In $\\triangle ACD$: $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ}$" },
+        polygons: [{ points: ["A", "C", "D"], tone: "derived" }],
+        angles: [
+          { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "41°", labelOffset: [-6, -2] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 28, label: "84°", labelOffset: [2, 6] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 76, label: "x+14°", labelOffset: [14, -4] },
+        ],
+      },
+      "h-fwd-21q22-1": {
+        id: "h-fwd-21q22-1",
+        caption: { "zh-HK": "圓內接四邊形 $ACDE$：$\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$", en: "Cyclic $ACDE$: $\\angle ACD = 84^{\\circ}$" },
+        polygons: [{ points: ["A", "C", "D", "E"], tone: "derived" }],
+        angles: [
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 26, label: "96°", labelOffset: [-2, -4] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "derived", radius: 28, label: "84°", labelOffset: [2, 6] },
+        ],
+      },
+      "h-fwd-21q22-2": {
+        id: "h-fwd-21q22-2",
+        caption: { "zh-HK": "設 $\\angle CAD = x$，等弦扣公弧搬來 $\\angle ADB = x$", en: "Equal chords minus shared arc give $\\angle ADB = x$" },
+        circleArcs: [
+          { centerId: "O", from: "A", to: "B", tone: "secondary" },
+          { centerId: "O", from: "C", to: "D", tone: "secondary" },
+        ],
+        segments: [
+          { a: "D", b: "B", tone: "derived" },
+          { a: "D", b: "A", tone: "derived" },
+          { a: "A", b: "C", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "A", arm1: "C", arm2: "D", tone: "derived", radius: 28, label: "x", labelOffset: [-6, -2] },
+          { vertex: "D", arm1: "A", arm2: "B", tone: "derived", radius: 44, label: "x", labelOffset: [8, 4] },
+        ],
+      },
+      "h-fwd-21q22-3": {
+        id: "h-fwd-21q22-3",
+        caption: { "zh-HK": "合併頂點 $D$：$\\angle ADC = x + 14^{\\circ}$", en: "$\\angle ADC = x + 14^{\\circ}$" },
+        segments: [
+          { a: "D", b: "A", tone: "derived" },
+          { a: "D", b: "C", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "B", arm2: "C", tone: "secondary", radius: 46, label: "14°", labelOffset: [4, -4] },
+          { vertex: "D", arm1: "A", arm2: "B", tone: "secondary", radius: 44, label: "x", labelOffset: [8, 4] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 76, label: "x+14°", labelOffset: [14, -4] },
+        ],
+      },
+      "h-fwd-21q22-4": {
+        id: "h-fwd-21q22-4",
+        caption: { "zh-HK": "$\\triangle ACD$ 內角和解出 $x = 41^{\\circ}$（驗算：$\\angle ADC = 55^{\\circ}$，$41^{\\circ}+55^{\\circ}+84^{\\circ}=180^{\\circ}$）", en: "In $\\triangle ACD$: $x = 41^{\\circ}$ ($\\angle ADC = 55^{\\circ}$)" },
+        polygons: [{ points: ["A", "C", "D"], tone: "derived" }],
+        angles: [
+          { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 28, label: "84°", labelOffset: [2, 6] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 76, label: "55°", labelOffset: [14, -4] },
+          { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "41°", labelOffset: [-6, -2] },
+        ],
+      },
+    },
+  },
+  {
+    id: "dse-2021-p2-q20",
+    questionId: "dse-2021-p2-q20",
+    wave: 3,
+    topicIds: ["jr-23"],
+    badge: {
+      "zh-HK": "Wave 3 · 正方形 K 字直角相似與面積比例（Section A）",
+      en: "Wave 3 · Square 'K-Frame' Similarity & Area (Section A)",
+    },
+    title: {
+      "zh-HK": "2021 P2 Q20 · 正方形底邊 $90^{\\circ}$ 出 K 字相似：設 $BE=k$ 靠邊比 $1:4$ 秒定 $CF$",
+      en: "2021 P2 Q20 · Right Angle on Square Edge: △EBF ~ △DAE (1:4) Unlocks △CDF Area",
+    },
+    topicTag: {
+      "zh-HK": "jr-23 相似三角形 · 正方形內「一線三垂直」相似比例",
+      en: "jr-23 Similar Triangles · Right-Angle Corner Similarity & Area",
+    },
+    summary: {
+      "zh-HK":
+        "方形內在邊 $AB$ 上卡了一個直角 $\\angle DEF = 90^{\\circ}$，是極標準的「一線三垂直」相似結構！設 $BE = k$，由 $AE = 3BE$ 得 $AE = 3k$、正方形邊長 $4k$，畢氏定理立刻算出 $DE = 5k$。再利用 $\\angle AED + \\angle BEF = 90^{\\circ}$ 證出 $\\triangle EBF \\sim \\triangle DAE$（相似比 $1:4$），得 $BF = \\frac{3k}{4}$、$EF = \\frac{5k}{4}$：由 $\\mathrm{Area}(\\triangle DEF) = \\frac{25}{8}k^2 = 25$ 解出 $k^2 = 8$，進而 $CF = \\frac{13k}{4}$ 算出 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$。",
+      en: "A $90^{\\circ}$ angle standing on square edge $AB$ creates the classic「three-perpendiculars-on-a-line」similarity! Let $BE = k$, so $AE = 3k$, side $= 4k$, and Pythagoras gives $DE = 5k$. Complementary angles force $\\triangle EBF \\sim \\triangle DAE$ (scale $1:4$), yielding $BF = \\frac{3k}{4}$ and $EF = \\frac{5k}{4}$. From $\\mathrm{Area}(\\triangle DEF) = \\frac{25}{8}k^2 = 25$, we get $k^2 = 8$ and $CF = \\frac{13k}{4}$, giving $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$.",
+    },
+    stemSegments: [
+      { text: { "zh-HK": "圖中，", en: "In the figure, " } },
+      {
+        text: { "zh-HK": "$ABCD$ 是一正方形", en: "$ABCD$ is a square" },
+        translationId: "t-square",
+      },
+      { text: { "zh-HK": "。設 $E$ 及 $F$ 分別為 $AB$ 及 $BC$ 上的點，使 ", en: ". Let $E$ and $F$ be points lying on $AB$ and $BC$ respectively such that " } },
+      {
+        text: { "zh-HK": "$AE=3BE$", en: "$AE=3BE$" },
+        translationId: "t-ratio",
+      },
+      { text: { "zh-HK": " 及 ", en: " and " } },
+      {
+        text: { "zh-HK": "$\\angle DEF=90^{\\circ}$", en: "$\\angle DEF=90^{\\circ}$" },
+        translationId: "t-k-sim",
+      },
+      { text: { "zh-HK": "。若 ", en: ". If " } },
+      {
+        text: { "zh-HK": "$\\triangle DEF$ 的面積為 $25\\text{ cm}^2$", en: "the area of $\\triangle DEF$ is $25\\text{ cm}^2$" },
+        translationId: "t-area-25",
+      },
+      { text: { "zh-HK": "，則 ", en: ", then " } },
+      {
+        text: { "zh-HK": "$\\triangle CDF$ 的面積是", en: "the area of $\\triangle CDF$ is" },
+        isTarget: true,
+      },
+    ],
+    targetHighlightId: "h-target",
+    directMarks: [
+      {
+        id: "dm-q20-21-sq",
+        kind: "rightAngle",
+        kindLabel: { "zh-HK": "正方形角", en: "Square" },
+        stemFact: { "zh-HK": "$ABCD$ 為正方形（四角 $90^{\\circ}$、四邊相等）", en: "$ABCD$ is a square" },
+        markNote: {
+          "zh-HK": "在角 $A, B, C$ 標出藍色直角記號，四邊等長",
+          en: "Mark right angles at square corners $A, B, C$",
+        },
+        highlightId: "h-given-sq",
+        persistentOverlay: {
+          angles: [
+            { vertex: "A", arm1: "B", arm2: "D", tone: "primary", rightAngle: true, radius: 13 },
+            { vertex: "B", arm1: "A", arm2: "C", tone: "primary", rightAngle: true, radius: 13 },
+            { vertex: "C", arm1: "B", arm2: "D", tone: "primary", rightAngle: true, radius: 13 },
+          ],
+        },
+      },
+      {
+        id: "dm-q20-21-ratio",
+        kind: "ratio",
+        kindLabel: { "zh-HK": "線段比例", en: "Edge ratio" },
+        stemFact: { "zh-HK": "$AE = 3BE$", en: "$AE = 3BE$" },
+        markNote: {
+          "zh-HK": "在底邊兩段標上藍色比例記號：$AE = 3$ 份、$BE = 1$ 份",
+          en: "Label segment parts $3$ on $AE$ and $1$ on $EB$",
+        },
+        highlightId: "h-given-ratio",
+        persistentOverlay: {
+          segments: [
+            { a: "A", b: "E", tone: "primary", strokeHidden: true, label: "3", labelOffset: [0, -14] },
+            { a: "E", b: "B", tone: "primary", strokeHidden: true, label: "1", labelOffset: [0, 18] },
+          ],
+        },
+      },
+      {
+        id: "dm-q20-21-def90",
+        kind: "rightAngle",
+        kindLabel: { "zh-HK": "直角條件", en: "Right angle" },
+        stemFact: { "zh-HK": "$\\angle DEF = 90^{\\circ}$", en: "$\\angle DEF = 90^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在底點 $E$ 夾角內標出藍色直角符號",
+          en: "Mark right-angle square at $\\angle DEF$",
+        },
+        highlightId: "h-given-def90",
+        persistentOverlay: {
+          angles: [
+            { vertex: "E", arm1: "D", arm2: "F", tone: "primary", rightAngle: true, radius: 13 },
+          ],
+        },
+      },
+      {
+        id: "dm-q20-21-area",
+        kind: "area",
+        kindLabel: { "zh-HK": "已知面積", en: "Area" },
+        stemFact: { "zh-HK": "$\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$", en: "$\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$" },
+        markNote: {
+          "zh-HK": "在中央 $\\triangle DEF$ 內標上藍色 $25\\text{ cm}^2$",
+          en: "Label blue $25\\text{ cm}^2$ inside $\\triangle DEF$",
+        },
+        highlightId: "h-given-area",
+        persistentOverlay: {
+          polygons: [
+            { points: ["D", "E", "F"], tone: "primary", strokeHidden: true, fillHidden: true, label: "25 cm²" },
+          ],
+        },
+      },
+      {
+        id: "dm-q20-21-target",
+        kind: "target",
+        kindLabel: { "zh-HK": "所求面積", en: "Target" },
+        stemFact: { "zh-HK": "求 $\\mathrm{Area}(\\triangle CDF)$", en: "Find $\\mathrm{Area}(\\triangle CDF)$" },
+        markNote: {
+          "zh-HK": "在上方直角 $\\triangle CDF$ 標上紅色「?」",
+          en: "Mark target '?' inside $\\triangle CDF$",
+        },
+        highlightId: "h-target",
+        persistentOverlay: {
+          polygons: [
+            { points: ["C", "D", "F"], tone: "target", strokeHidden: true, fillHidden: true, label: "?", labelOffset: [-16, -8] },
+          ],
+        },
+      },
+    ],
+    translations: [
+      {
+        id: "t-ratio",
+        cue: {
+          "zh-HK": "$AE = 3BE$ 配正方形 $ABCD$（令全邊設成 $4k$ 與斜邊 $5k$）",
+          en: "$AE = 3BE$ on square $ABCD$ (sets sides to $4k$ and hypotenuse $5k$)",
+        },
+        translation: {
+          "zh-HK": "遇到分點比例立刻設最短段為未知數：設 $BE = k$，則 $AE = 3k$，正方形四條邊通通是 $4k$！而且左邊直角 $\\triangle DAE$ 的兩條直角邊正好是「$3k$ 與 $4k$」，3-4-5 直角三角形秒出斜邊 $DE = 5k$！",
+          en: "Always let the shortest segment be $k$: $BE = k$ gives $AE = 3k$ and square side $4k$! In right $\\triangle DAE$, legs $3k$ and $4k$ immediately give a $3$-$4$-$5$ hypotenuse $DE = 5k$!",
+        },
+        figureAction: {
+          "zh-HK": "在圖中把正方形邊長標成 $4k$，並讀出 3-4-5 直角三角形斜邊 $DE = 5k$",
+          en: "Label sides $3k$, $k$, $4k$ and $3$-$4$-$5$ hypotenuse $DE = 5k$",
+        },
+        highlightId: "h-t-345",
+        reasonChips: [
+          {
+            id: "rc-21q20-t1",
+            label: { "zh-HK": "設 BE = k + 3-4-5 畢氏定理 (DE = 5k)", en: "Let BE = k → 3-4-5 DE = 5k" },
+            highlightId: "h-t-345",
+          },
+        ],
+      },
+      {
+        id: "t-square",
+        cue: {
+          "zh-HK": "正方形三個外框直角（目標 $\\triangle CDF$ 同樣只差邊 $CF$）",
+          en: "Square corners $90^{\\circ}$ (target $\\triangle CDF$ just needs length $CF$)",
+        },
+        translation: {
+          "zh-HK": "正方形給出 $\\angle DCF = 90^{\\circ}$ 與底邊 $CD = 4k$，目標 $\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2} \\cdot CD \\cdot CF$，因此只需要求出右邊小截線段 $BF$（進而得 $CF = 4k - BF$）與 $k^2$ 的數值！",
+          en: "Square $ABCD$ makes $\\triangle CDF$ right-angled with $CD = 4k$. Its area is $\\frac{1}{2} \\cdot CD \\cdot CF$, so we just need $BF$ (for $CF = 4k - BF$) and $k^2$!",
+        },
+        figureAction: {
+          "zh-HK": "觀察目標直角 $\\triangle CDF$：底為 $CD = 4k$，高為 $CF = 4k - BF$",
+          en: "Focus on right $\\triangle CDF$: base $4k$, height $CF = 4k - BF$",
+        },
+        highlightId: "h-t-target-tri",
+        reasonChips: [
+          {
+            id: "rc-21q20-t2",
+            label: { "zh-HK": "目標直角 △CDF 面積拆解", en: "Area(△CDF) = ½ · 4k · CF" },
+            highlightId: "h-t-target-tri",
+          },
+        ],
+      },
+      {
+        id: "t-k-sim",
+        cue: {
+          "zh-HK": "直線 $AEB$ 上出現直角 $\\angle DEF = 90^{\\circ}$（一線三垂直模型）",
+          en: "$\\angle DEF = 90^{\\circ}$ standing on straight edge $AEB$ (K-frame similarity)",
+        },
+        translation: {
+          "zh-HK": "這是 DSE 最愛考的「一線三垂直／K字形相似」！在直線 $AEB$ 上有三個直角頂於 $A, E, B$：因為 $\\angle AED + \\angle BEF = 90^{\\circ} = \\angle AED + \\angle ADE$，立刻有 $\\angle ADE = \\angle BEF$，證明 $\\triangle EBF \\sim \\triangle DAE$（AAA），縮小比例就是 $\\frac{BE}{DA} = \\frac{k}{4k} = \\frac{1}{4}$！",
+          en: "On straight line $AEB$, $\\angle A = \\angle E = \\angle B = 90^{\\circ}$ guarantees「K-frame similarity」: complementary angles yield $\\angle ADE = \\angle BEF$, proving $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale factor $\\frac{BE}{DA} = \\frac{1}{4}$!",
+        },
+        figureAction: {
+          "zh-HK": "對比互餘相等的藍黃角，框出 $\\triangle EBF \\sim \\triangle DAE$（邊長縮放 $1/4$）",
+          en: "Compare $\\triangle EBF \\sim \\triangle DAE$ (AAA) with $1:4$ scale factor",
+        },
+        highlightId: "h-t-k-sim",
+        reasonChips: [
+          {
+            id: "rc-21q20-t3",
+            label: { "zh-HK": "K字相似 △EBF ~ △DAE (比例 1 : 4)", en: "△EBF ~ △DAE (ratio 1 : 4)" },
+            highlightId: "h-t-k-sim",
+          },
+        ],
+      },
+      {
+        id: "t-area-25",
+        cue: {
+          "zh-HK": "$\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$（利用雙直角邊 $DE, EF$ 解出 $k^2$）",
+          en: "$\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ (solves $k^2$ from legs $DE$ and $EF$)",
+        },
+        translation: {
+          "zh-HK": "剛才證出縮放比 $\\frac{1}{4}$，於是右下斜邊 $EF = \\frac{1}{4} DE = \\frac{5k}{4}$！加上 $\\angle DEF = 90^{\\circ}$，中央直角三角形面積正好是 $\\frac{1}{2} \\cdot (5k) \\cdot \\frac{5k}{4} = \\frac{25}{8}k^2 = 25$——兩邊同時約掉 $25$，直接得出 $k^2 = 8$！",
+          en: "With similarity ratio $1/4$, leg $EF = \\frac{1}{4}DE = \\frac{5k}{4}$! Thus right $\\triangle DEF$ has area $\\frac{1}{2}(5k)\\left(\\frac{5k}{4}\\right) = \\frac{25}{8}k^2 = 25$, giving $k^2 = 8$ cleanly without ever taking square roots!",
+        },
+        figureAction: {
+          "zh-HK": "在中央 $\\triangle DEF$ 寫出兩直角邊 $5k$ 與 $5k/4$，對應面積 $25\\text{ cm}^2$ 解出 $k^2$",
+          en: "Match legs $5k$ and $5k/4$ in $\\triangle DEF$ to $25\\text{ cm}^2$ to find $k^2$",
+        },
+        highlightId: "h-t-def-k2",
+        reasonChips: [
+          {
+            id: "rc-21q20-t4",
+            label: { "zh-HK": "△DEF 面積求得 k² = 8", en: "Area(△DEF) = 25 → k² = 8" },
+            highlightId: "h-t-def-k2",
+          },
+        ],
+      },
+    ],
+    backwardNodes: [
+      {
+        id: "21q20-l0",
+        layer: 0,
+        kind: "goal",
+        targetExpr: { "zh-HK": "目標：設 $BE = k$，表出直角 $\\triangle CDF$ 面積 $\\frac{1}{2}(4k)\\cdot CF$", en: "Goal: let $BE = k$ and express $\\mathrm{Area}(\\triangle CDF) = 2k \\cdot CF$" },
+        questionPrompt: {
+          "zh-HK": "要求目標 $\\triangle CDF$ 的面積：既然 $\\angle C = 90^{\\circ}$ 且設 $BE = k$ 後正方形邊長是 $4k$，我們只要算出哪兩個數值就一定搞定？",
+          en: "Since $\\angle C = 90^{\\circ}$ and square side $CD = 4k$ (letting $BE = k$), which two quantities completely determine $\\mathrm{Area}(\\triangle CDF)$?",
+        },
+        move: {
+          "zh-HK": "只要算出線段 $CF$（即算出短邊 $BF$ 後用 $4k - BF$）以及 $k^2$ 的數值！注意我們根本不必解出 $k$（帶根號），只需要 $k^2$ 即可！",
+          en: "We only need $BF$ (so $CF = 4k - BF$) and the value of $k^2$—we don't even need a square root for $k$!",
+        },
+        needsLabel: {
+          "zh-HK": "利用已知 $\\mathrm{Area}(\\triangle DEF) = 25$ 與相似求出 $BF, EF$ 與 $k^2$",
+          en: "Use $\\mathrm{Area}(\\triangle DEF) = 25$ and similarity to solve $BF, EF, k^2$",
+        },
+        highlightId: "h-t-target-tri",
+        reasonChips: [
+          {
+            id: "rc-21q20-l0",
+            label: { "zh-HK": "設邊長 4k，缺 CF 與 k²", en: "Side 4k: need CF & k²" },
+            highlightId: "h-t-target-tri",
+          },
+        ],
+      },
+      {
+        id: "21q20-l1",
+        layer: 1,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "由 $\\triangle EBF \\sim \\triangle DAE$（相似比 $1:4$）一口氣求出 $BF$ 與 $EF$", en: "Use $\\triangle EBF \\sim \\triangle DAE$ ($1:4$) to find $BF$ and $EF$" },
+        questionPrompt: {
+          "zh-HK": "已知 $\\triangle DAE$ 三邊剛好是 $3k, 4k, 5k$。右下小直角 $\\triangle EBF$ 與它為什麼相似？相似比令 $BF$ 與 $EF$ 等於多少 $k$？",
+          en: "$\\triangle DAE$ has sides $3k, 4k, 5k$. Why is $\\triangle EBF$ similar to $\\triangle DAE$, and what does the ratio give for $BF$ and $EF$?",
+        },
+        move: {
+          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 在平角上出互餘角相等得 $\\triangle EBF \\sim \\triangle DAE$（AAA），邊比為 $BE : DA = 1 : 4$！故立刻算出 $BF = \\frac{3k}{4}$、$EF = \\frac{5k}{4}$！",
+          en: "$\\angle DEF = 90^{\\circ}$ on line $AEB$ gives $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale $BE:DA = 1:4$, yielding $BF = \\frac{3k}{4}$ and $EF = \\frac{5k}{4}$!",
+        },
+        needsLabel: {
+          "zh-HK": "將 $DE = 5k$ 與 $EF = 5k/4$ 代回面積 $25$ 解出 $k^2$ 並完題",
+          en: "Substitute $DE$ and $EF$ into $25\\text{ cm}^2$ to solve $k^2$",
+        },
+        highlightId: "h-t-k-sim",
+        reasonChips: [
+          {
+            id: "rc-21q20-l1",
+            label: { "zh-HK": "相似比 1:4 → BF = 3k/4, EF = 5k/4", en: "1:4 scale → BF=3k/4, EF=5k/4" },
+            highlightId: "h-t-k-sim",
+          },
+        ],
+      },
+      {
+        id: "21q20-l2",
+        layer: 2,
+        kind: "given",
+        targetExpr: { "zh-HK": "方程收口：由 $\\mathrm{Area}(\\triangle DEF) = 25$ 解出 $k^2 = 8$，算得 $52\\text{ cm}^2$", en: "Close chain: $k^2 = 8 \\implies \\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$" },
+        questionPrompt: {
+          "zh-HK": "把 $DE = 5k$ 與 $EF = \\frac{5k}{4}$ 代入已知面積 $25\\text{ cm}^2$，求出的 $k^2$ 與最後 $\\mathrm{Area}(\\triangle CDF)$ 是多少？",
+          en: "Substituting $DE = 5k$ and $EF = \\frac{5k}{4}$ into $25\\text{ cm}^2$ gives what $k^2$ and final $\\mathrm{Area}(\\triangle CDF)$?",
+        },
+        move: {
+          "zh-HK": "$\\frac{1}{2}(5k)\\left(\\frac{5k}{4}\\right) = \\frac{25}{8}k^2 = 25 \\implies k^2 = 8$！再用 $CF = 4k - \\frac{3k}{4} = \\frac{13k}{4}$ 代入目標面積：$\\frac{1}{2}(4k)\\left(\\frac{13k}{4}\\right) = \\frac{13}{2}k^2 = \\frac{13}{2}(8) = 52\\text{ cm}^2$！",
+          en: "$\\frac{1}{2}(5k)(\\frac{5k}{4}) = \\frac{25}{8}k^2 = 25 \\implies k^2 = 8$! With $CF = \\frac{13k}{4}$, $\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2}(4k)(\\frac{13k}{4}) = \\frac{13}{2}(8) = 52\\text{ cm}^2$!",
+        },
+        highlightId: "h-t-def-k2",
+        reasonChips: [
+          {
+            id: "rc-21q20-l2",
+            label: { "zh-HK": "代入 k² = 8 得 52 cm²", en: "k² = 8 → 52 cm²" },
+            highlightId: "h-t-def-k2",
+          },
+        ],
+      },
+    ],
+    forwardSteps: [
+      {
+        step: 1,
+        title: { "zh-HK": "設 $BE = k$，由 3-4-5 畢氏定理求斜邊 $DE = 5k$", en: "Let $BE = k$; $3$-$4$-$5$ Pythagoras gives $DE = 5k$" },
+        latex: [
+          "\\text{設 } BE = k,\\quad \\text{則 } AE = 3k,\\quad AD = AB = CD = BC = 4k",
+          "DE = \\sqrt{(3k)^2 + (4k)^2} = 5k \\quad (\\text{畢氏定理})",
+        ],
+        explanation: {
+          "zh-HK": "設最短段 $BE = k$，按 $AE = 3BE$ 得 $AE = 3k$ 及正方形邊長 $4k$；在直角 $\\triangle DAE$ 中利用畢氏定理（3-4-5 比）算出斜邊 $DE = 5k$。",
+          en: "Let $BE = k$, so $AE = 3k$ and square side is $4k$. By Pythagoras in right $\\triangle DAE$, $DE = 5k$.",
+        },
+        highlightId: "h-fwd-21q20-1",
+        reasonChips: [
+          {
+            id: "rc-21q20-f1",
+            label: { "zh-HK": "標出邊長 4k 與 DE = 5k", en: "Mark 4k & DE = 5k" },
+            highlightId: "h-fwd-21q20-1",
+            derivedOverlay: {
+              segments: [
+                { a: "A", b: "D", tone: "derived", strokeHidden: true, label: "4k", labelOffset: [-18, 0] },
+                { a: "D", b: "E", tone: "derived", strokeHidden: true, label: "5k", labelOffset: [-16, 12] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "證「K 字形」相似 $\\triangle EBF \\sim \\triangle DAE$（AAA）", en: "Prove K-frame similarity $\\triangle EBF \\sim \\triangle DAE$ (AAA)" },
+        latex: [
+          "\\angle AED + \\angle BEF = 180^{\\circ} - 90^{\\circ} = 90^{\\circ}",
+          "\\angle AED + \\angle ADE = 90^{\\circ} \\implies \\angle BEF = \\angle ADE",
+          "\\therefore \\triangle EBF \\sim \\triangle DAE \\quad (\\text{AAA},\\ \\text{相似比 } k : 4k = 1 : 4)",
+        ],
+        explanation: {
+          "zh-HK": "沿直線 $AEB$ 檢查互餘角關係，推得兩直角三角形對應銳角相等，故 $\\triangle EBF \\sim \\triangle DAE$（AAA），邊長縮放比例為 $\\frac{BE}{DA} = \\frac{1}{4}$。",
+          en: "Complementary angles along $AEB$ show $\\angle BEF = \\angle ADE$, proving $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale factor $BE / DA = 1/4$.",
+        },
+        highlightId: "h-fwd-21q20-2",
+        reasonChips: [
+          {
+            id: "rc-21q20-f2",
+            label: { "zh-HK": "相似直角 △EBF ~ △DAE", en: "Similar △EBF ~ △DAE" },
+            highlightId: "h-fwd-21q20-2",
+            derivedOverlay: {
+              angles: [
+                { vertex: "D", arm1: "A", arm2: "E", tone: "derived", doubleArc: true, radius: 34 },
+                { vertex: "E", arm1: "B", arm2: "F", tone: "derived", doubleArc: true, radius: 26 },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 3,
+        title: { "zh-HK": "由相似比 $1 : 4$ 求出 $BF = \\frac{3k}{4}$ 與 $EF = \\frac{5k}{4}$", en: "Scale sides ($1:4$) to get $BF = \\frac{3k}{4}$ & $EF = \\frac{5k}{4}$" },
+        latex: [
+          "BF = \\dfrac{1}{4} AE = \\dfrac{3k}{4},\\qquad EF = \\dfrac{1}{4} DE = \\dfrac{5k}{4}",
+        ],
+        explanation: {
+          "zh-HK": "把大直角 $\\triangle DAE$ 的邊長 $AE = 3k$ 與斜邊 $DE = 5k$ 各自乘以 $\\frac{1}{4}$，立刻得到右側小三角形的 $BF = \\frac{3k}{4}$ 與 $EF = \\frac{5k}{4}$。",
+          en: "Multiply $AE = 3k$ and $DE = 5k$ by the $1/4$ ratio to obtain $BF = \\frac{3k}{4}$ and $EF = \\frac{5k}{4}$.",
+        },
+        highlightId: "h-fwd-21q20-3",
+        reasonChips: [
+          {
+            id: "rc-21q20-f3",
+            label: { "zh-HK": "標出 BF = 3k/4 與 EF = 5k/4", en: "Mark 3k/4 & 5k/4" },
+            highlightId: "h-fwd-21q20-3",
+            derivedOverlay: {
+              segments: [
+                { a: "B", b: "F", tone: "derived", strokeHidden: true, label: "3k/4", labelOffset: [24, 2] },
+                { a: "E", b: "F", tone: "derived", strokeHidden: true, label: "5k/4", labelOffset: [-14, -14] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "利用 $\\mathrm{Area}(\\triangle DEF) = 25$ 解出 $k^2 = 8$", en: "Solve $k^2 = 8$ from $\\mathrm{Area}(\\triangle DEF) = 25$" },
+        latex: [
+          "\\mathrm{Area}(\\triangle DEF) = \\dfrac{1}{2} \\cdot DE \\cdot EF = \\dfrac{1}{2}(5k)\\left(\\dfrac{5k}{4}\\right) = \\dfrac{25}{8}k^2",
+          "\\dfrac{25}{8}k^2 = 25 \\implies k^2 = 8",
+        ],
+        explanation: {
+          "zh-HK": "由於 $\\angle DEF = 90^{\\circ}$，把兩直角邊 $5k$ 與 $\\frac{5k}{4}$ 代入三角形面積公式等於 $25$，秒消 $25$ 直接算出 $k^2 = 8$。",
+          en: "With $\\angle DEF = 90^{\\circ}$, $\\frac{1}{2}(5k)(\\frac{5k}{4}) = \\frac{25}{8}k^2 = 25$ immediately gives $k^2 = 8$.",
+        },
+        highlightId: "h-fwd-21q20-4",
+        reasonChips: [
+          {
+            id: "rc-21q20-f4",
+            label: { "zh-HK": "面積 25 解出 k² = 8", en: "Area 25 → k² = 8" },
+            highlightId: "h-fwd-21q20-4",
+            derivedOverlay: {
+              polygons: [
+                { points: ["D", "E", "F"], tone: "derived", strokeHidden: true, fillHidden: true, label: "k² = 8" },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 5,
+        title: { "zh-HK": "算出 $CF = \\frac{13k}{4}$ 並求目標 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$", en: "Compute $CF = \\frac{13k}{4}$ and conclude $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$" },
+        latex: [
+          "CF = BC - BF = 4k - \\dfrac{3k}{4} = \\dfrac{13k}{4}",
+          "\\mathrm{Area}(\\triangle CDF) = \\dfrac{1}{2} \\cdot CD \\cdot CF = \\dfrac{1}{2}(4k)\\left(\\dfrac{13k}{4}\\right) = \\dfrac{13}{2}k^2",
+          "\\mathrm{Area}(\\triangle CDF) = \\dfrac{13}{2}(8) = 52\\text{ cm}^2 \\quad (\\text{選 C})",
+        ],
+        explanation: {
+          "zh-HK": "將正方形邊長 $4k$ 減去 $BF = \\frac{3k}{4}$ 得高 $CF = \\frac{13k}{4}$，再代回第 4 步解出的 $k^2 = 8$，算得 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$（選 C）。",
+          en: "Subtracting $BF = \\frac{3k}{4}$ from $BC = 4k$ gives $CF = \\frac{13k}{4}$. With $k^2 = 8$, $\\mathrm{Area}(\\triangle CDF) = \\frac{13}{2}(8) = 52\\text{ cm}^2$ (Option C).",
+        },
+        highlightId: "h-fwd-21q20-5",
+        reasonChips: [
+          {
+            id: "rc-21q20-f5",
+            label: { "zh-HK": "CF = 13k/4 → 面積 52 cm²", en: "CF = 13k/4 → 52 cm²" },
+            highlightId: "h-fwd-21q20-5",
+            derivedOverlay: {
+              segments: [
+                { a: "C", b: "F", tone: "derived", strokeHidden: true, label: "13k/4", labelOffset: [26, 0] },
+              ],
+              polygons: [
+                { points: ["C", "D", "F"], tone: "target", strokeHidden: true, fillHidden: true, label: "52 cm²", labelOffset: [-16, -8] },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    takeaway: {
+      "zh-HK": "正方形／長方形內見到垂直折角卡在邊上（$\\angle DEF = 90^{\\circ}$），必用「一線三垂直」出相似！快速驗算整塊面積：由 $k^2 = 8$ 知正方形面積 $= 16k^2 = 128$，其中 $\\triangle DAE = 48$、$\\triangle EBF = 3$、$\\triangle DEF = 25$，剩下 $\\triangle CDF = 128 - 48 - 3 - 25 = 52\\text{ cm}^2$，一秒雙重驗證！",
+      en: "Any $90^{\\circ}$ corner on a square's edge triggers K-frame similarity! Fast sanity check with $k^2 = 8$: full square $= 16k^2 = 128$, minus $\\triangle DAE(48) + \\triangle EBF(3) + \\triangle DEF(25)$ leaves $128 - 76 = 52\\text{ cm}^2$!",
+    },
+    commonTrap: {
+      "zh-HK": "沒有發現相似三角形縮放後 $\\triangle DEF$ 與 $\\triangle CDF$ 並非等高倍數而亂乘 $2$ 得 $50$（選 B）或 $3$ 得 $75$（選 D），或將 $CF$ 的分子 $13$ 記錯為 $12$ 得 $48$（選 A）。",
+      en: "Guessing simple multiples $50$ (B) or $75$ (D) instead of proving $\\triangle EBF \\sim \\triangle DAE$ ($1:4$), or miscomputing $4 - \\frac{3}{4}$ as $\\frac{12}{4}$ ($48$, A).",
+    },
+    distractors: [
+      {
+        choice: "A",
+        why: { "zh-HK": "把 $4k - \\frac{3}{4}k$ 算成 $3k$（那是旁邊 $\\triangle DAE$ 的面積 $48\\text{ cm}^2$！）。", en: "Finds $\\mathrm{Area}(\\triangle DAE) = 48\\text{ cm}^2$ instead of $\\triangle CDF$." },
+        check: { "zh-HK": "$48\\text{ cm}^2$ 是左側 $\\triangle DAE$ 的面積；$CF = \\frac{13k}{4} > 3k$，故 $\\triangle CDF = 52\\text{ cm}^2$。", en: "$48\\text{ cm}^2$ is $\\triangle DAE$; since $CF = \\frac{13k}{4}$, $\\triangle CDF = 52\\text{ cm}^2$." },
+      },
+      {
+        choice: "B",
+        why: { "zh-HK": "誤以為 $\\triangle CDF$ 面積剛好等於 $\\triangle DEF$ 的兩倍（$50\\text{ cm}^2$）。", en: "Assumes $\\mathrm{Area}(\\triangle CDF) = 2 \\times 25 = 50\\text{ cm}^2$." },
+        check: { "zh-HK": "由 $k^2=8$ 準確算出的面積比率是 $52 : 25$，並非 $2 : 1$。", en: "Exact ratio is $52 : 25$, not $2 : 1$." },
+      },
+      {
+        choice: "C",
+        why: { "zh-HK": "正確答案：$52\\text{ cm}^2$。", en: "Correct: $52\\text{ cm}^2$." },
+        check: { "zh-HK": "檢驗四周總和：$48 + 3 + 25 + 52 = 128 = 16k^2$（$k^2 = 8$），完全嚴絲合縫！", en: "Check $48 + 3 + 25 + 52 = 128 = (4k)^2$ with $k^2 = 8$: exact match." },
+      },
+      {
+        choice: "D",
+        why: { "zh-HK": "把比例 $AE = 3BE$ 直接乘上面積 $25$ 得 $75\\text{ cm}^2$。", en: "Multiplies $25\\text{ cm}^2$ directly by $3$ ($75\\text{ cm}^2$)." },
+        check: { "zh-HK": "$3:1$ 是水平底邊線段比，與兩三角形面積比無直接 $3$ 倍關係。", en: "$AE = 3BE$ is a side ratio on $AB$, not the area ratio." },
+      },
+    ],
+    highlights: {
+      "h-target": {
+        id: "h-target",
+        caption: { "zh-HK": "所求目標：$\\mathrm{Area}(\\triangle CDF)$", en: "Target: $\\mathrm{Area}(\\triangle CDF)$" },
+        polygons: [{ points: ["C", "D", "F"], tone: "target", label: "?", labelOffset: [-16, -8] }],
+      },
+      "h-given-sq": {
+        id: "h-given-sq",
+        caption: { "zh-HK": "題幹直接資料：正方形 $ABCD$ 四邊相等、四角 $90^{\\circ}$", en: "Direct stem data: square $ABCD$" },
+        polygons: [{ points: ["A", "B", "C", "D"], tone: "primary" }],
+        angles: [
+          { vertex: "A", arm1: "B", arm2: "D", tone: "primary", rightAngle: true, radius: 13 },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "primary", rightAngle: true, radius: 13 },
+          { vertex: "C", arm1: "B", arm2: "D", tone: "primary", rightAngle: true, radius: 13 },
+        ],
+      },
+      "h-given-ratio": {
+        id: "h-given-ratio",
+        caption: { "zh-HK": "題幹直接資料：$AE = 3BE$（底邊比例 $3 : 1$）", en: "Direct stem data: $AE = 3BE$ ($3:1$)" },
+        segments: [
+          { a: "A", b: "E", tone: "primary", label: "3", labelOffset: [0, -14] },
+          { a: "E", b: "B", tone: "primary", label: "1", labelOffset: [0, 18] },
+        ],
+      },
+      "h-given-def90": {
+        id: "h-given-def90",
+        caption: { "zh-HK": "題幹直接資料：$\\angle DEF = 90^{\\circ}$", en: "Direct stem data: $\\angle DEF = 90^{\\circ}$" },
+        segments: [
+          { a: "E", b: "D", tone: "primary" },
+          { a: "E", b: "F", tone: "primary" },
+        ],
+        angles: [{ vertex: "E", arm1: "D", arm2: "F", tone: "primary", rightAngle: true, radius: 13 }],
+      },
+      "h-given-area": {
+        id: "h-given-area",
+        caption: { "zh-HK": "題幹直接資料：$\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$", en: "Direct stem data: $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$" },
+        polygons: [{ points: ["D", "E", "F"], tone: "primary", label: "25 cm²" }],
+      },
+      "h-t-345": {
+        id: "h-t-345",
+        caption: { "zh-HK": "設 $BE = k$，正方形邊長 $4k$，3-4-5 直角 $\\triangle DAE$ 得斜邊 $DE = 5k$", en: "Let $BE = k$: side $4k$ and $3$-$4$-$5$ $\\triangle DAE$ give $DE = 5k$" },
+        polygons: [{ points: ["D", "A", "E"], tone: "derived" }],
+        segments: [
+          { a: "A", b: "E", tone: "secondary", label: "3k", labelOffset: [0, -14] },
+          { a: "E", b: "B", tone: "secondary", label: "k", labelOffset: [0, 18] },
+          { a: "A", b: "D", tone: "secondary", label: "4k", labelOffset: [-18, 0] },
+          { a: "D", b: "E", tone: "derived", label: "5k", labelOffset: [-16, 12] },
+        ],
+      },
+      "h-t-target-tri": {
+        id: "h-t-target-tri",
+        caption: { "zh-HK": "目標直角 $\\triangle CDF$：底 $CD = 4k$、高 $CF = 4k - BF$", en: "Target $\\triangle CDF$: base $4k$, height $CF = 4k - BF$" },
+        polygons: [{ points: ["C", "D", "F"], tone: "target", label: "?", labelOffset: [-16, -8] }],
+        segments: [
+          { a: "C", b: "D", tone: "secondary", label: "4k", labelOffset: [0, -14] },
+          { a: "C", b: "F", tone: "derived", label: "CF", labelOffset: [20, 0] },
+        ],
+        angles: [{ vertex: "C", arm1: "B", arm2: "D", tone: "secondary", rightAngle: true, radius: 13 }],
+      },
+      "h-t-k-sim": {
+        id: "h-t-k-sim",
+        caption: { "zh-HK": "「一線三垂直」出 $\\triangle EBF \\sim \\triangle DAE$（AAA，縮放比 $1:4$）", en: "K-frame similarity $\\triangle EBF \\sim \\triangle DAE$ ($1:4$ scale)" },
+        polygons: [
+          { points: ["D", "A", "E"], tone: "secondary" },
+          { points: ["E", "B", "F"], tone: "derived" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "E", tone: "derived", doubleArc: true, radius: 34 },
+          { vertex: "E", arm1: "B", arm2: "F", tone: "derived", doubleArc: true, radius: 26 },
+        ],
+      },
+      "h-t-def-k2": {
+        id: "h-t-def-k2",
+        caption: { "zh-HK": "直角 $\\triangle DEF$：兩邊 $5k$ 與 $5k/4$ 面積為 $25 \\implies k^2 = 8$", en: "Right $\\triangle DEF$ legs $5k, 5k/4$ with area $25 \\implies k^2 = 8$" },
+        polygons: [{ points: ["D", "E", "F"], tone: "derived", label: "25 cm²" }],
+        segments: [
+          { a: "D", b: "E", tone: "secondary", label: "5k", labelOffset: [-16, 12] },
+          { a: "E", b: "F", tone: "derived", label: "5k/4", labelOffset: [-14, -14] },
+        ],
+      },
+      "h-fwd-21q20-1": {
+        id: "h-fwd-21q20-1",
+        caption: { "zh-HK": "設 $BE = k$，正方形邊長 $4k$，畢氏定理得 $DE = 5k$", en: "Let $BE=k$, side $=4k$, Pythagoras gives $DE = 5k$" },
+        polygons: [{ points: ["D", "A", "E"], tone: "derived" }],
+        segments: [
+          { a: "A", b: "D", tone: "secondary", label: "4k", labelOffset: [-18, 0] },
+          { a: "D", b: "E", tone: "derived", label: "5k", labelOffset: [-16, 12] },
+        ],
+      },
+      "h-fwd-21q20-2": {
+        id: "h-fwd-21q20-2",
+        caption: { "zh-HK": "K 字相似 $\\triangle EBF \\sim \\triangle DAE$（AAA，$1:4$）", en: "$\\triangle EBF \\sim \\triangle DAE$ (AAA, $1:4$)" },
+        polygons: [
+          { points: ["D", "A", "E"], tone: "secondary" },
+          { points: ["E", "B", "F"], tone: "derived" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "E", tone: "derived", doubleArc: true, radius: 34 },
+          { vertex: "E", arm1: "B", arm2: "F", tone: "derived", doubleArc: true, radius: 26 },
+        ],
+      },
+      "h-fwd-21q20-3": {
+        id: "h-fwd-21q20-3",
+        caption: { "zh-HK": "按比縮放 $1/4$：$BF = 3k/4$、$EF = 5k/4$", en: "Scale $1/4$: $BF = 3k/4$ and $EF = 5k/4$" },
+        polygons: [{ points: ["E", "B", "F"], tone: "derived" }],
+        segments: [
+          { a: "B", b: "F", tone: "derived", label: "3k/4", labelOffset: [24, 2] },
+          { a: "E", b: "F", tone: "derived", label: "5k/4", labelOffset: [-14, -14] },
+        ],
+      },
+      "h-fwd-21q20-4": {
+        id: "h-fwd-21q20-4",
+        caption: { "zh-HK": "$\\frac{1}{2}(5k)(5k/4) = 25 \\implies k^2 = 8$", en: "$\\frac{1}{2}(5k)(5k/4) = 25 \\implies k^2 = 8$" },
+        polygons: [{ points: ["D", "E", "F"], tone: "derived", label: "k² = 8" }],
+      },
+      "h-fwd-21q20-5": {
+        id: "h-fwd-21q20-5",
+        caption: { "zh-HK": "$CF = 13k/4 \\implies \\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$", en: "$CF = 13k/4 \\implies 52\\text{ cm}^2$" },
+        polygons: [{ points: ["C", "D", "F"], tone: "target", label: "52 cm²", labelOffset: [-16, -8] }],
+        segments: [{ a: "C", b: "F", tone: "derived", label: "13k/4", labelOffset: [26, 0] }],
+      },
+    },
+  },
+  {
+    id: "dse-2021-p2-q18",
+    questionId: "dse-2021-p2-q18",
+    wave: 3,
+    topicIds: ["jr-19"],
+    badge: {
+      "zh-HK": "Wave 3 · 平行內錯角與等腰三角形（Section A）",
+      en: "Wave 3 · Parallel Lines & Isosceles △ (Section A)",
+    },
+    title: {
+      "zh-HK": "2021 P2 Q18 · 內錯角先開 $\\angle BAD = 28^{\\circ}$：一路推穿 $\\triangle ABE$ 與等腰 $\\triangle ABC$",
+      en: "2021 P2 Q18 · Alt. Angles Give ∠BAD = 28°: Unlock △ABE Then Isosceles △ABC",
+    },
+    topicTag: {
+      "zh-HK": "jr-19 平行線與等腰三角形 · 內錯角與三角形內角和",
+      en: "jr-19 Parallels & Isosceles △ · Alternate Angles & Angle Sum",
+    },
+    summary: {
+      "zh-HK":
+        "全題不需任何輔助線，純看「平行＋等腰」三步連推！先由 $AB \\parallel CD$ 的內錯角直接搬來 $\\angle BAD = \\angle ADC = 28^{\\circ}$；立即在左側交叉的 $\\triangle ABE$ 用內角和求出頂角 $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$；最後用等腰 $\\triangle ABC$（$AB = BC$）求整隻底角 $\\angle BAC = 61^{\\circ}$，減去剛搬來的 $28^{\\circ}$ 即得 $\\angle CAD = 33^{\\circ}$！",
+      en: "No construction lines needed—just three clean steps! Parallel lines $AB \\parallel CD$ give alternate interior $\\angle BAD = 28^{\\circ}$. Angle sum of $\\triangle ABE$ unlocks apex $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$. Finally, isosceles $\\triangle ABC$ ($AB = BC$) yields base angle $\\angle BAC = 61^{\\circ}$, subtracting $28^{\\circ}$ to give $\\angle CAD = 33^{\\circ}$.",
+    },
+    stemSegments: [
+      { text: { "zh-HK": "圖中，", en: "In the figure, " } },
+      {
+        text: { "zh-HK": "$AB=BC$", en: "$AB=BC$" },
+        translationId: "t-isos",
+      },
+      { text: { "zh-HK": " 且 ", en: " and " } },
+      {
+        text: { "zh-HK": "$AB \\parallel CD$", en: "$AB // CD$" },
+        translationId: "t-alt",
+      },
+      { text: { "zh-HK": "。設 $E$ 為 $AD$ 與 $BC$ 的交點。若 $\\angle ADC=28^{\\circ}$ 及 ", en: ". Let $E$ be the point of intersection of $AD$ and $BC$. If $\\angle ADC=28^{\\circ}$ and " } },
+      {
+        text: { "zh-HK": "$\\angle AEB=94^{\\circ}$", en: "$\\angle AEB=94^{\\circ}$" },
+        translationId: "t-abe",
+      },
+      { text: { "zh-HK": "，則 ", en: ", then " } },
+      {
+        text: { "zh-HK": "$\\angle CAD=$", en: "$\\angle CAD=$" },
+        isTarget: true,
+      },
+    ],
+    targetHighlightId: "h-target",
+    directMarks: [
+      {
+        id: "dm-q18-21-isos",
+        kind: "equal",
+        kindLabel: { "zh-HK": "等腰記號", en: "Equal sides" },
+        stemFact: { "zh-HK": "$AB = BC$", en: "$AB = BC$" },
+        markNote: {
+          "zh-HK": "在腰邊 $AB$ 與 $BC$ 標出藍色單短線（等腰 $\\triangle ABC$）",
+          en: "Mark equal single ticks on $AB$ and $BC$",
+        },
+        highlightId: "h-given-isos",
+        persistentOverlay: {
+          segments: [
+            { a: "A", b: "B", tone: "primary", tickCount: 1, strokeHidden: true },
+            { a: "B", b: "C", tone: "primary", tickCount: 1, strokeHidden: true },
+          ],
+        },
+      },
+      {
+        id: "dm-q18-21-parallel",
+        kind: "parallel",
+        kindLabel: { "zh-HK": "平行線記號", en: "Parallel lines" },
+        stemFact: { "zh-HK": "$AB \\parallel CD$", en: "$AB \\parallel CD$" },
+        markNote: {
+          "zh-HK": "在直線 $AB$ 與 $CD$ 標出藍色平行箭號",
+          en: "Mark parallel chevrons on $AB$ and $CD$",
+        },
+        highlightId: "h-given-parallel",
+        persistentOverlay: {
+          segments: [
+            { a: "A", b: "B", tone: "primary", parallelCount: 1, strokeHidden: true },
+            { a: "C", b: "D", tone: "primary", parallelCount: 1, strokeHidden: true },
+          ],
+        },
+      },
+      {
+        id: "dm-q18-21-adc",
+        kind: "angle",
+        kindLabel: { "zh-HK": "平行夾角", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle ADC = 28^{\\circ}$", en: "$\\angle ADC = 28^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在右上頂點 $D$ 標出藍色角扇與 $28^{\\circ}$",
+          en: "Mark blue angle wedge and $28^{\\circ}$ at $D$",
+        },
+        highlightId: "h-given-adc",
+        persistentOverlay: {
+          angles: [
+            { vertex: "D", arm1: "A", arm2: "C", tone: "primary", radius: 42, label: "28°", labelOffset: [4, -4] },
+          ],
+        },
+      },
+      {
+        id: "dm-q18-21-aeb",
+        kind: "angle",
+        kindLabel: { "zh-HK": "交點角度", en: "Given angle" },
+        stemFact: { "zh-HK": "$\\angle AEB = 94^{\\circ}$", en: "$\\angle AEB = 94^{\\circ}$" },
+        markNote: {
+          "zh-HK": "在交點 $E$ 左側標出藍色角扇與 $94^{\\circ}$",
+          en: "Mark blue angle wedge and $94^{\\circ}$ at intersection $E$",
+        },
+        highlightId: "h-given-aeb",
+        persistentOverlay: {
+          angles: [
+            { vertex: "E", arm1: "A", arm2: "B", tone: "primary", radius: 24, label: "94°", labelOffset: [-6, -2] },
+          ],
+        },
+      },
+      {
+        id: "dm-q18-21-target",
+        kind: "target",
+        kindLabel: { "zh-HK": "所求目標", en: "Target" },
+        stemFact: { "zh-HK": "求 $\\angle CAD$", en: "Find $\\angle CAD$" },
+        markNote: {
+          "zh-HK": "在左下頂點 $A$ 下半側標出紅色角扇與「?」",
+          en: "Mark target angle wedge and '?' below $AD$ at $A$",
+        },
+        highlightId: "h-target",
+        persistentOverlay: {
+          angles: [
+            { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 42, label: "?", labelOffset: [8, 4] },
+          ],
+        },
+      },
+    ],
+    translations: [
+      {
+        id: "t-alt",
+        cue: {
+          "zh-HK": "$AB \\parallel CD$（沿截線 $AD$ 配 $\\angle ADC = 28^{\\circ}$）",
+          en: "$AB \\parallel CD$ with transversal $AD$ and $\\angle ADC = 28^{\\circ}$",
+        },
+        translation: {
+          "zh-HK": "平行線 $AB \\parallel CD$ 被斜線 $AD$ 切穿成標準 N／Z 字形，立刻觸發內錯角相等：把右上方已知的 $28^{\\circ}$ 直接送到左下方貼在底角上方的 $\\angle BAD = 28^{\\circ}$！",
+          en: "Parallel lines $AB \\parallel CD$ cut by transversal $AD$ form a classic Z-pair: alternate interior angles immediately transfer $28^{\\circ}$ from $\\angle ADC$ down to $\\angle BAD$!",
+        },
+        figureAction: {
+          "zh-HK": "沿 $AB \\parallel CD$ Z 字形內錯角搬家：$\\angle BAD = \\angle ADC = 28^{\\circ}$",
+          en: "Match Z-shaped alternate angles: $\\angle BAD = \\angle ADC = 28^{\\circ}$",
+        },
+        highlightId: "h-t-alt",
+        reasonChips: [
+          {
+            id: "rc-21q18-t1",
+            label: { "zh-HK": "內錯角相等 (∠BAD = 28°)", en: "alt. ∠s, AB ∥ CD (28°)" },
+            highlightId: "h-t-alt",
+          },
+        ],
+      },
+      {
+        id: "t-abe",
+        cue: {
+          "zh-HK": "$\\angle AEB = 94^{\\circ}$（放進左側三角形 $\\triangle ABE$）",
+          en: "$\\angle AEB = 94^{\\circ}$ inside left triangle $\\triangle ABE$",
+        },
+        translation: {
+          "zh-HK": "剛搬過來的 $\\angle BAD = 28^{\\circ}$（即 $\\angle BAE$）與已知 $\\angle AEB = 94^{\\circ}$ 正好雙雙落在 $\\triangle ABE$ 裡面！由三角形內角和，立刻鎖死上方頂角 $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$！",
+          en: "Since $\\angle BAE = 28^{\\circ}$ and $\\angle AEB = 94^{\\circ}$ both sit inside $\\triangle ABE$, its third corner $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$ unlocks immediately!",
+        },
+        figureAction: {
+          "zh-HK": "框出左側 $\\triangle ABE$，由兩內角 $28^{\\circ}$ 與 $94^{\\circ}$ 算得頂角 $\\angle ABC = 58^{\\circ}$",
+          en: "Highlight $\\triangle ABE$ and find apex $\\angle ABC = 58^{\\circ}$",
+        },
+        highlightId: "h-t-tri-abe",
+        reasonChips: [
+          {
+            id: "rc-21q18-t2",
+            label: { "zh-HK": "△ABE 內角和 (∠ABC = 58°)", en: "∠ sum of △ABE (58°)" },
+            highlightId: "h-t-tri-abe",
+          },
+        ],
+      },
+      {
+        id: "t-isos",
+        cue: {
+          "zh-HK": "$AB = BC$（等腰 $\\triangle ABC$ 與頂點 $A$ 的劈角）",
+          en: "$AB = BC$ (isosceles $\\triangle ABC$ & splitting at $A$)",
+        },
+        translation: {
+          "zh-HK": "既然知道了頂角 $\\angle ABC = 58^{\\circ}$，等腰 $\\triangle ABC$ 兩底角必定相等：整隻角 $\\angle BAC = \\frac{180^{\\circ} - 58^{\\circ}}{2} = 61^{\\circ}$！而射線 $AD$ 正把 $61^{\\circ}$ 劈成上方的 $28^{\\circ}$ 與目標角 $\\angle CAD$！",
+          en: "With apex $\\angle ABC = 58^{\\circ}$ known, isosceles $\\triangle ABC$ ($AB = BC$) fixes full base angle $\\angle BAC = \\frac{180^{\\circ} - 58^{\\circ}}{2} = 61^{\\circ}$—split right into $28^{\\circ}$ and target $\\angle CAD$!",
+        },
+        figureAction: {
+          "zh-HK": "看等腰 $\\triangle ABC$，算整隻底角 $\\angle BAC = 61^{\\circ}$ 再減 $28^{\\circ}$",
+          en: "Inspect isosceles $\\triangle ABC$ to find base angle $\\angle BAC = 61^{\\circ}$",
+        },
+        highlightId: "h-t-isos-abc",
+        reasonChips: [
+          {
+            id: "rc-21q18-t3",
+            label: { "zh-HK": "等腰 △ABC 底角 (∠BAC = 61°)", en: "base ∠s, isos. △ABC (61°)" },
+            highlightId: "h-t-isos-abc",
+          },
+        ],
+      },
+    ],
+    backwardNodes: [
+      {
+        id: "21q18-l0",
+        layer: 0,
+        kind: "goal",
+        targetExpr: { "zh-HK": "目標：在頂點 $A$ 寫成 $\\angle CAD = \\angle BAC - \\angle BAD$", en: "Goal: split at $A$ as $\\angle CAD = \\angle BAC - \\angle BAD$" },
+        questionPrompt: {
+          "zh-HK": "目標角 $\\angle CAD$ 就在左下角 $A$ 的下半部，而射線 $AD$ 上方則是平行內錯角 $\\angle BAD$。怎樣把它寫成整隻底角 $\\angle BAC$ 與 $\\angle BAD$ 的關係？",
+          en: "Target $\\angle CAD$ is the lower piece of corner $\\angle BAC$ below segment $AD$. How can we express $\\angle CAD$?",
+        },
+        move: {
+          "zh-HK": "寫成 $\\angle CAD = \\angle BAC - \\angle BAD$！其中上面那半 $\\angle BAD$ 可由平行線直接搬來，下面只需在等腰三角形求整隻底角 $\\angle BAC$！",
+          en: "Express $\\angle CAD = \\angle BAC - \\angle BAD$: upper $\\angle BAD$ follows from $AB \\parallel CD$, while $\\angle BAC$ comes from isosceles $\\triangle ABC$!",
+        },
+        needsLabel: {
+          "zh-HK": "分兩支求出 $\\angle BAD$ 與整隻等腰底角 $\\angle BAC$",
+          en: "Solve $\\angle BAD$ (Branch A) and base angle $\\angle BAC$ (Branch B)",
+        },
+        highlightId: "h-b-21q18-l0",
+        reasonChips: [
+          {
+            id: "rc-21q18-l0",
+            label: { "zh-HK": "劈角：∠CAD = ∠BAC − ∠BAD", en: "Split: ∠CAD = ∠BAC − ∠BAD" },
+            highlightId: "h-b-21q18-l0",
+          },
+        ],
+      },
+      {
+        id: "21q18-l1-a",
+        layer: 1,
+        branch: "A",
+        kind: "given",
+        targetExpr: { "zh-HK": "支線 A：由 $AB \\parallel CD$ 內錯角直接得 $\\angle BAD = 28^{\\circ}$", en: "Branch A: alternate angles ($AB \\parallel CD$) give $\\angle BAD = 28^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "題幹給了 $AB \\parallel CD$ 且右上角 $\\angle ADC = 28^{\\circ}$，左邊對應內錯角是多少度？",
+          en: "Since $AB \\parallel CD$ and $\\angle ADC = 28^{\\circ}$, what is $\\angle BAD$?",
+        },
+        move: {
+          "zh-HK": "由平行線內錯角相等，立刻得 $\\angle BAD = \\angle ADC = 28^{\\circ}$！",
+          en: "By alternate angles ($AB \\parallel CD$), $\\angle BAD = \\angle ADC = 28^{\\circ}$ directly!",
+        },
+        highlightId: "h-t-alt",
+        reasonChips: [
+          {
+            id: "rc-21q18-l1a",
+            label: { "zh-HK": "內錯角 (∠BAD = 28°)", en: "alt. ∠s (28°)" },
+            highlightId: "h-t-alt",
+          },
+        ],
+      },
+      {
+        id: "21q18-l1-b",
+        layer: 1,
+        branch: "B",
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "支線 B：求等腰 $\\triangle ABC$ 底角 $\\angle BAC$，只缺頂角 $\\angle ABC$", en: "Branch B: to get base $\\angle BAC$, find apex $\\angle ABC$" },
+        questionPrompt: {
+          "zh-HK": "因 $AB = BC$，$\\triangle ABC$ 是等腰三角形——想知道底角 $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$，要先找哪一隻角？",
+          en: "To evaluate base angle $\\angle BAC$ of isosceles $\\triangle ABC$ ($AB = BC$), which angle at the top is needed?",
+        },
+        move: {
+          "zh-HK": "先求頂角 $\\angle ABC$（也就是左側 $\\triangle ABE$ 的頂角 $\\angle ABE$）！",
+          en: "Only top apex $\\angle ABC$ (inside $\\triangle ABE$) is needed!",
+        },
+        needsLabel: {
+          "zh-HK": "回到左側 $\\triangle ABE$ 用已知 $94^{\\circ}$ 與剛求的 $28^{\\circ}$ 算出頂角",
+          en: "Compute $\\angle ABC$ inside $\\triangle ABE$ from $94^{\\circ}$ and $28^{\\circ}$",
+        },
+        highlightId: "h-t-isos-abc",
+        reasonChips: [
+          {
+            id: "rc-21q18-l1b",
+            label: { "zh-HK": "等腰需頂角 ∠ABC", en: "Need apex ∠ABC" },
+            highlightId: "h-t-isos-abc",
+          },
+        ],
+      },
+      {
+        id: "21q18-l2-b",
+        layer: 2,
+        branch: "B",
+        kind: "given",
+        targetExpr: { "zh-HK": "閉合求解：$\\triangle ABE$ 出 $\\angle ABC = 58^{\\circ} \\implies \\angle BAC = 61^{\\circ} \\implies 33^{\\circ}$", en: "Close chain: $\\angle ABC = 58^{\\circ} \\implies \\angle BAC = 61^{\\circ} \\implies 33^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "現在 $\\triangle ABE$ 已有 $\\angle AEB = 94^{\\circ}$ 與 $\\angle BAE = 28^{\\circ}$。頂角 $\\angle ABC$、底角 $\\angle BAC$ 與最終答案各是多少？",
+          en: "Inside $\\triangle ABE$ we have $94^{\\circ}$ and $28^{\\circ}$. What are $\\angle ABC$, $\\angle BAC$, and target $\\angle CAD$?",
+        },
+        move: {
+          "zh-HK": "在 $\\triangle ABE$ 得 $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$；等腰底角得 $\\angle BAC = \\frac{180^{\\circ}-58^{\\circ}}{2} = 61^{\\circ}$；最後相減得 $\\angle CAD = 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$！",
+          en: "Angle sum of $\\triangle ABE$ gives $\\angle ABC = 58^{\\circ}$; isosceles base angle gives $\\angle BAC = 61^{\\circ}$; subtracting gives $\\angle CAD = 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$!",
+        },
+        highlightId: "h-b-21q18-l2b",
+        reasonChips: [
+          {
+            id: "rc-21q18-l2a",
+            label: { "zh-HK": "△ABE 出 58° → 等腰出 61°", en: "58° → isosceles 61°" },
+            highlightId: "h-b-21q18-l2b",
+          },
+        ],
+      },
+    ],
+    forwardSteps: [
+      {
+        step: 1,
+        title: { "zh-HK": "由平行線內錯角得 $\\angle BAD = 28^{\\circ}$", en: "Find $\\angle BAD = 28^{\\circ}$ via $AB \\parallel CD$" },
+        latex: "\\angle BAD = \\angle ADC = 28^{\\circ} \\quad (\\text{內錯角，} AB \\parallel CD)",
+        explanation: {
+          "zh-HK": "因 $AB \\parallel CD$ 且截線為 $AD$，Z 字形內錯角相等，直接由 $\\angle ADC = 28^{\\circ}$ 得到 $\\angle BAD = 28^{\\circ}$。",
+          en: "Since $AB \\parallel CD$ with transversal $AD$, alternate interior angles give $\\angle BAD = \\angle ADC = 28^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q18-1",
+        reasonChips: [
+          {
+            id: "rc-21q18-f1",
+            label: { "zh-HK": "內錯角 (∠BAD = 28°)", en: "alt. ∠s (∠BAD = 28°)" },
+            highlightId: "h-fwd-21q18-1",
+            derivedOverlay: {
+              angles: [
+                { vertex: "A", arm1: "B", arm2: "D", tone: "derived", radius: 42, label: "28°", labelOffset: [-6, -4] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "在 $\\triangle ABE$ 由三角形內角和求頂角 $\\angle ABC$", en: "Find apex $\\angle ABC = 58^{\\circ}$ in $\\triangle ABE$" },
+        latex: [
+          "\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAD \\quad (\\triangle ABE\\text{ 內角和})",
+          "\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "點 $E$ 位於 $BC$ 上，故 $\\angle ABE = \\angle ABC$；在 $\\triangle ABE$ 內扣去已知 $94^{\\circ}$ 與第 1 步求出的 $28^{\\circ}$，得頂角 $\\angle ABC = 58^{\\circ}$。",
+          en: "Since $E$ lies on $BC$, angle sum inside $\\triangle ABE$ gives $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q18-2",
+        reasonChips: [
+          {
+            id: "rc-21q18-f2",
+            label: { "zh-HK": "△ABE 內角和 (∠ABC = 58°)", en: "∠ sum of △ABE (58°)" },
+            highlightId: "h-fwd-21q18-2",
+            derivedOverlay: {
+              angles: [
+                { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 28, label: "58°", labelOffset: [0, 4] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 3,
+        title: { "zh-HK": "在等腰 $\\triangle ABC$ 求整隻底角 $\\angle BAC = 61^{\\circ}$", en: "Find base angle $\\angle BAC = 61^{\\circ}$ in isosceles $\\triangle ABC$" },
+        latex: [
+          "AB = BC \\implies \\angle BAC = \\angle BCA \\quad (\\text{等腰 }\\triangle\\text{ 底角})",
+          "\\angle BAC = \\dfrac{180^{\\circ} - 58^{\\circ}}{2} = 61^{\\circ} \\quad (\\triangle ABC\\text{ 內角和})",
+        ],
+        explanation: {
+          "zh-HK": "由 $AB = BC$ 知 $\\triangle ABC$ 為等腰三角形，把 $180^{\\circ}$ 減去頂角 $58^{\\circ}$ 再平分給兩隻底角，得整隻角 $\\angle BAC = 61^{\\circ}$。",
+          en: "Isosceles $\\triangle ABC$ ($AB = BC$) splits $180^{\\circ} - 58^{\\circ} = 122^{\\circ}$ equally between both base angles, yielding $\\angle BAC = 61^{\\circ}$.",
+        },
+        highlightId: "h-fwd-21q18-3",
+        reasonChips: [
+          {
+            id: "rc-21q18-f3",
+            label: { "zh-HK": "等腰底角 (∠BAC = 61°)", en: "base ∠s, isos. △ABC (61°)" },
+            highlightId: "h-fwd-21q18-3",
+            derivedOverlay: {
+              angles: [
+                { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 86, label: "61°", labelOffset: [12, -8] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "在頂點 $A$ 相減求目標 $\\angle CAD = 33^{\\circ}$", en: "Subtract at $A$ to conclude $\\angle CAD = 33^{\\circ}$" },
+        latex: "\\angle CAD = \\angle BAC - \\angle BAD = 61^{\\circ} - 28^{\\circ} = 33^{\\circ} \\quad (\\text{選 B})",
+        explanation: {
+          "zh-HK": "最後從整隻底角 $\\angle BAC = 61^{\\circ}$ 減去第 1 步求出的上半部分 $\\angle BAD = 28^{\\circ}$，得目標角 $\\angle CAD = 33^{\\circ}$（選 B）。",
+          en: "Subtracting $\\angle BAD = 28^{\\circ}$ from base angle $\\angle BAC = 61^{\\circ}$ concludes $\\angle CAD = 33^{\\circ}$ (Option B).",
+        },
+        highlightId: "h-fwd-21q18-4",
+        reasonChips: [
+          {
+            id: "rc-21q18-f4",
+            label: { "zh-HK": "角度相減 (61° − 28° = 33°)", en: "61° − 28° = 33°" },
+            highlightId: "h-fwd-21q18-4",
+            derivedOverlay: {
+              angles: [
+                { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 42, label: "33°", labelOffset: [8, 4] },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    takeaway: {
+      "zh-HK": "這類沒有輔助線的「平行 + 等腰」交點求角題，先沿平行線送入內錯角（$28^{\\circ}$），立刻把焦點縮進有 $94^{\\circ}$ 的交叉三角形中算出大等腰頂角，就能一氣呵成！也可用等腰底角設未知數檢驗：兩倍關係 $(2\\theta+28^{\\circ})+28^{\\circ}=94^{\\circ} \\implies 2\\theta=66^{\\circ}$！",
+      en: "In parallel + isosceles intersection problems, drop the alternate angle ($28^{\\circ}$) straight into the intersection triangle ($94^{\\circ}$) to unlock the isosceles apex ($58^{\\circ}$), then split the base angle ($61^{\\circ} - 28^{\\circ} = 33^{\\circ}$)!",
+    },
+    commonTrap: {
+      "zh-HK": "算出等腰底角 $61^{\\circ}$ 後只當成對邊 $\\angle ACB$ 忘記從 $A$ 點減去 $28^{\\circ}$，或誤把 $\\angle ABC = 58^{\\circ}$ 與 $94^{\\circ}$ 對調減錯得 $30^{\\circ}$（選 A）或 $36^{\\circ}$（選 C）。",
+      en: "Arithmetic slip subtracting $94^{\\circ} - 58^{\\circ} = 36^{\\circ}$ (Option C), or guessing $30^{\\circ}$ (Option A) instead of computing $61^{\\circ} - 28^{\\circ} = 33^{\\circ}$.",
+    },
+    distractors: [
+      {
+        choice: "A",
+        why: { "zh-HK": "錯把頂角與底角心算混淆減錯為 $30^{\\circ}$。", en: "Confuses base angle computation ($30^{\\circ}$)." },
+        check: { "zh-HK": "$\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$，底角為 $61^{\\circ}$，相減為 $33^{\\circ}$。", en: "Apex $58^{\\circ} \\implies$ base angle $61^{\\circ} \\implies 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$." },
+      },
+      {
+        choice: "B",
+        why: { "zh-HK": "正確答案：$61^{\\circ} - 28^{\\circ} = 33^{\\circ}$。", en: "Correct: $61^{\\circ} - 28^{\\circ} = 33^{\\circ}$." },
+        check: { "zh-HK": "另法驗算：看外角 $\\angle AEB = \\angle EAC + \\angle ECA = 33^{\\circ} + 61^{\\circ} = 94^{\\circ}$，完全吻合！", en: "Check exterior angle of $\\triangle AEC$: $\\angle CAD + \\angle BCA = 33^{\\circ} + 61^{\\circ} = 94^{\\circ}$!" },
+      },
+      {
+        choice: "C",
+        why: { "zh-HK": "錯算 $\\angle AEB - \\angle ABC = 94^{\\circ} - 58^{\\circ} = 36^{\\circ}$。", en: "Computes $94^{\\circ} - 58^{\\circ} = 36^{\\circ}$." },
+        check: { "zh-HK": "用 $\\triangle AEC$ 外角驗證應為 $94^{\\circ} - 61^{\\circ} = 33^{\\circ}$。", en: "Using $\\triangle AEC$ exterior angle gives $94^{\\circ} - 61^{\\circ} = 33^{\\circ}$." },
+      },
+      {
+        choice: "D",
+        why: { "zh-HK": "粗心算錯 $94^{\\circ} - 55^{\\circ}$ 等得 $39^{\\circ}$。", en: "Arithmetic slip near $33^{\\circ}$ ($39^{\\circ}$)." },
+        check: { "zh-HK": "核對 $\\frac{180^{\\circ} - 58^{\\circ}}{2} - 28^{\\circ} = 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$。", en: "Check $61^{\\circ} - 28^{\\circ} = 33^{\\circ}$." },
+      },
+    ],
+    highlights: {
+      "h-target": {
+        id: "h-target",
+        caption: { "zh-HK": "所求目標：$\\angle CAD$", en: "Target: $\\angle CAD$" },
+        segments: [
+          { a: "A", b: "C", tone: "target" },
+          { a: "A", b: "D", tone: "target" },
+        ],
+        angles: [{ vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 42, label: "?", labelOffset: [8, 4] }],
+      },
+      "h-given-isos": {
+        id: "h-given-isos",
+        caption: { "zh-HK": "題幹直接資料：等腰邊 $AB = BC$", en: "Direct stem data: $AB = BC$" },
+        segments: [
+          { a: "A", b: "B", tone: "primary", tickCount: 1 },
+          { a: "B", b: "C", tone: "primary", tickCount: 1 },
+        ],
+      },
+      "h-given-parallel": {
+        id: "h-given-parallel",
+        caption: { "zh-HK": "題幹直接資料：平行線 $AB \\parallel CD$", en: "Direct stem data: $AB \\parallel CD$" },
+        segments: [
+          { a: "A", b: "B", tone: "primary", parallelCount: 1 },
+          { a: "C", b: "D", tone: "primary", parallelCount: 1 },
+        ],
+      },
+      "h-given-adc": {
+        id: "h-given-adc",
+        caption: { "zh-HK": "題幹直接資料：$\\angle ADC = 28^{\\circ}$", en: "Direct stem data: $\\angle ADC = 28^{\\circ}$" },
+        segments: [
+          { a: "D", b: "A", tone: "primary" },
+          { a: "D", b: "C", tone: "primary" },
+        ],
+        angles: [{ vertex: "D", arm1: "A", arm2: "C", tone: "primary", radius: 42, label: "28°", labelOffset: [4, -4] }],
+      },
+      "h-given-aeb": {
+        id: "h-given-aeb",
+        caption: { "zh-HK": "題幹直接資料：$\\angle AEB = 94^{\\circ}$", en: "Direct stem data: $\\angle AEB = 94^{\\circ}$" },
+        segments: [
+          { a: "E", b: "A", tone: "primary" },
+          { a: "E", b: "B", tone: "primary" },
+        ],
+        angles: [{ vertex: "E", arm1: "A", arm2: "B", tone: "primary", radius: 24, label: "94°", labelOffset: [-6, -2] }],
+      },
+      "h-t-alt": {
+        id: "h-t-alt",
+        caption: { "zh-HK": "$AB \\parallel CD$，截線 $AD$：內錯角 $\\angle BAD = \\angle ADC = 28^{\\circ}$", en: "Alternate angles ($AB \\parallel CD$): $\\angle BAD = 28^{\\circ}$" },
+        segments: [
+          { a: "A", b: "B", tone: "derived", parallelCount: 1 },
+          { a: "C", b: "D", tone: "secondary", parallelCount: 1 },
+          { a: "A", b: "D", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", doubleArc: true, radius: 42, label: "28°", labelOffset: [4, -4] },
+          { vertex: "A", arm1: "B", arm2: "D", tone: "derived", doubleArc: true, radius: 42, label: "28°", labelOffset: [-6, -4] },
+        ],
+      },
+      "h-t-tri-abe": {
+        id: "h-t-tri-abe",
+        caption: { "zh-HK": "在 $\\triangle ABE$ 中：$180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$", en: "In $\\triangle ABE$: $\\angle ABC = 58^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "E"], tone: "derived" }],
+        angles: [
+          { vertex: "E", arm1: "A", arm2: "B", tone: "secondary", radius: 24, label: "94°", labelOffset: [-6, -2] },
+          { vertex: "A", arm1: "B", arm2: "D", tone: "secondary", radius: 42, label: "28°", labelOffset: [-6, -4] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 28, label: "58°", labelOffset: [0, 4] },
+        ],
+      },
+      "h-t-isos-abc": {
+        id: "h-t-isos-abc",
+        caption: { "zh-HK": "等腰 $\\triangle ABC$（$AB = BC$，頂角 $58^{\\circ}$）：底角 $\\angle BAC = 61^{\\circ}$", en: "Isosceles $\\triangle ABC$ (apex $58^{\\circ}$): base angle $61^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "C"], tone: "derived" }],
+        segments: [
+          { a: "A", b: "B", tone: "derived", tickCount: 1 },
+          { a: "B", b: "C", tone: "derived", tickCount: 1 },
+        ],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 28, label: "58°", labelOffset: [0, 4] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 86, label: "61°", labelOffset: [12, -8] },
+        ],
+      },
+      "h-b-21q18-l0": {
+        id: "h-b-21q18-l0",
+        caption: { "zh-HK": "在頂點 $A$ 劈角：所求 $\\angle CAD = \\angle BAC - \\angle BAD$", en: "Split at $A$: $\\angle CAD = \\angle BAC - \\angle BAD$" },
+        segments: [
+          { a: "A", b: "B", tone: "secondary" },
+          { a: "A", b: "D", tone: "derived" },
+          { a: "A", b: "C", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 42, label: "?", labelOffset: [8, 4] },
+          { vertex: "A", arm1: "B", arm2: "D", tone: "secondary", radius: 42, label: "∠BAD", labelOffset: [-8, -6] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 86, label: "∠BAC", labelOffset: [12, -8] },
+        ],
+      },
+      "h-b-21q18-l2b": {
+        id: "h-b-21q18-l2b",
+        caption: { "zh-HK": "$\\triangle ABE$ 算出 $58^{\\circ}$，等腰 $\\triangle ABC$ 得 $61^{\\circ}$，相減得 $33^{\\circ}$", en: "$58^{\\circ} \\to 61^{\\circ} \\to 33^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "C"], tone: "secondary", dashed: true }],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 28, label: "58°", labelOffset: [0, 4] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 86, label: "61°", labelOffset: [12, -8] },
+          { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 42, label: "33°", labelOffset: [8, 4] },
+        ],
+      },
+      "h-fwd-21q18-1": {
+        id: "h-fwd-21q18-1",
+        caption: { "zh-HK": "$AB \\parallel CD$ 內錯角：$\\angle BAD = 28^{\\circ}$", en: "Alternate angles: $\\angle BAD = 28^{\\circ}$" },
+        segments: [
+          { a: "A", b: "B", tone: "derived", parallelCount: 1 },
+          { a: "C", b: "D", tone: "secondary", parallelCount: 1 },
+          { a: "A", b: "D", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 42, label: "28°", labelOffset: [4, -4] },
+          { vertex: "A", arm1: "B", arm2: "D", tone: "derived", radius: 42, label: "28°", labelOffset: [-6, -4] },
+        ],
+      },
+      "h-fwd-21q18-2": {
+        id: "h-fwd-21q18-2",
+        caption: { "zh-HK": "$\\triangle ABE$ 內角和：$\\angle ABC = 58^{\\circ}$", en: "In $\\triangle ABE$: $\\angle ABC = 58^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "E"], tone: "derived" }],
+        angles: [
+          { vertex: "E", arm1: "A", arm2: "B", tone: "secondary", radius: 24, label: "94°", labelOffset: [-6, -2] },
+          { vertex: "A", arm1: "B", arm2: "D", tone: "secondary", radius: 42, label: "28°", labelOffset: [-6, -4] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 28, label: "58°", labelOffset: [0, 4] },
+        ],
+      },
+      "h-fwd-21q18-3": {
+        id: "h-fwd-21q18-3",
+        caption: { "zh-HK": "等腰 $\\triangle ABC$ 底角：$\\angle BAC = 61^{\\circ}$", en: "Isosceles $\\triangle ABC$: $\\angle BAC = 61^{\\circ}$" },
+        polygons: [{ points: ["A", "B", "C"], tone: "derived" }],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 28, label: "58°", labelOffset: [0, 4] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 86, label: "61°", labelOffset: [12, -8] },
+        ],
+      },
+      "h-fwd-21q18-4": {
+        id: "h-fwd-21q18-4",
+        caption: { "zh-HK": "$\\angle CAD = 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$", en: "$61^{\\circ} - 28^{\\circ} = 33^{\\circ}$" },
+        segments: [
+          { a: "A", b: "C", tone: "target" },
+          { a: "A", b: "D", tone: "target" },
+        ],
+        angles: [
+          { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 86, label: "61°", labelOffset: [12, -8] },
+          { vertex: "A", arm1: "B", arm2: "D", tone: "secondary", radius: 42, label: "28°", labelOffset: [-6, -4] },
+          { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 42, label: "33°", labelOffset: [8, 4] },
+        ],
+      },
+    },
+  },
+];

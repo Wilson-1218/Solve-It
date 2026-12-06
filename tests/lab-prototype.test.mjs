@@ -25,11 +25,12 @@ import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 
-test("Wave 1–2 contains 16 real 2023–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
-  assert.equal(WAVE_CATALOG.length, 2);
+test("Wave 1–3 contains 24 real 2021–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
+  assert.equal(WAVE_CATALOG.length, 3);
   assert.equal(WAVE_CATALOG[0].id, 1);
   assert.equal(WAVE_CATALOG[1].id, 2);
-  assert.equal(LAB_PROTOTYPES.length, 16);
+  assert.equal(WAVE_CATALOG[2].id, 3);
+  assert.equal(LAB_PROTOTYPES.length, 24);
   assert.deepEqual(
     LAB_PROTOTYPES.map((p) => p.questionId),
     [
@@ -49,18 +50,26 @@ test("Wave 1–2 contains 16 real 2023–2026 P2 MC questions with bilingual ste
       "dse-2023-p2-q22",
       "dse-2023-p2-q17",
       "dse-2023-p2-q20",
+      "dse-2022-p2-q38",
+      "dse-2022-p2-q21",
+      "dse-2022-p2-q17",
+      "dse-2022-p2-q19",
+      "dse-2021-p2-q39",
+      "dse-2021-p2-q22",
+      "dse-2021-p2-q20",
+      "dse-2021-p2-q18",
     ],
   );
 
   for (const proto of LAB_PROTOTYPES) {
-    assert.ok(proto.wave === 1 || proto.wave === 2, proto.id);
+    assert.ok(proto.wave === 1 || proto.wave === 2 || proto.wave === 3, proto.id);
     assert.ok(Array.isArray(proto.topicIds) && proto.topicIds.length > 0, proto.id);
     assert.equal(hasGuidedSolution(proto.questionId), true);
     assert.equal(GUIDED_BY_QUESTION_ID[proto.questionId]?.id, proto.id);
 
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(q, `missing question ${proto.questionId}`);
-    assert.ok(q.year >= 2023 && q.year <= 2026, proto.id);
+    assert.ok(q.year >= 2021 && q.year <= 2026, proto.id);
     assert.equal(q.paper, "P2");
     assert.equal(q.type, "mc");
     assert.equal(q.choices?.length, 4);
@@ -70,9 +79,10 @@ test("Wave 1–2 contains 16 real 2023–2026 P2 MC questions with bilingual ste
   }
 
   const counts = guidedCountsBySiteTopic();
-  assert.ok(counts["cp-11"] >= 8);
-  assert.ok(counts["j-19"] >= 5);
-  assert.ok(counts["j-23"] >= 4);
+  assert.ok(counts["cp-11"] >= 12);
+  assert.ok(counts["j-19"] >= 7);
+  assert.ok(counts["j-22"] >= 2);
+  assert.ok(counts["j-23"] >= 5);
   assert.ok(counts["cp-10"] >= 1);
   assert.ok(counts["j-20"] >= 1);
 });
@@ -287,6 +297,12 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
     "dse-2023-p2-q38",
     "dse-2023-p2-q22",
     "dse-2023-p2-q20",
+    "dse-2022-p2-q38",
+    "dse-2022-p2-q21",
+    "dse-2022-p2-q19",
+    "dse-2021-p2-q39",
+    "dse-2021-p2-q22",
+    "dse-2021-p2-q18",
   ]) {
     const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
     assert.ok(proto);
@@ -300,7 +316,12 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
         for (const ang of spec.angles || []) {
           assert.ok(ang.label, `${angleId} step ${step.step}: expected angle label`);
           assert.ok(!ang.label.includes("∠"), `${angleId} step ${step.step}: label "${ang.label}" must not contain ∠`);
-          if ((angleId === "dse-2025-p2-q22" || angleId === "dse-2023-p2-q22") && step.step < maxStep) {
+          if (
+            (angleId === "dse-2025-p2-q22" ||
+              angleId === "dse-2023-p2-q22" ||
+              angleId === "dse-2021-p2-q22") &&
+            step.step < maxStep
+          ) {
             assert.match(ang.label, /^(\d+°|\d*x(\+\d+°)?)$/, `${angleId} step ${step.step}: expected degree or algebraic x label, got ${ang.label}`);
           } else {
             assert.match(ang.label, /^\d+°$/, `${angleId} step ${step.step}: expected degree value label, got ${ang.label}`);

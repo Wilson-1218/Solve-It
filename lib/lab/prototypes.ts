@@ -3,6 +3,8 @@ import { WAVE_1_2025 } from "./waves/wave-1-2025.ts";
 import { WAVE_1_2026 } from "./waves/wave-1-2026.ts";
 import { WAVE_2_2023 } from "./waves/wave-2-2023.ts";
 import { WAVE_2_2024 } from "./waves/wave-2-2024.ts";
+import { WAVE_3_2021 } from "./waves/wave-3-2021.ts";
+import { WAVE_3_2022 } from "./waves/wave-3-2022.ts";
 
 export type WaveMeta = {
   id: number;
@@ -33,6 +35,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · Tangents & cyclic quads, square/parallelogram ratios, polygons & converse of Pythagoras",
     },
   },
+  {
+    id: 3,
+    title: {
+      "zh-HK": "Wave 3 · 2021–2022 平面幾何與圓形精講",
+      en: "Wave 3 · 2021–2022 Plane Geometry & Circles",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 雙切線與直徑圓、等弦與圓心角、三角形面積比、等邊全等與正方形相似",
+      en: "8 questions · Double tangents & diameters, equal chords & centre angles, area ratios, congruence & square similarity",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -40,6 +53,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   ...WAVE_1_2025,
   ...WAVE_2_2024,
   ...WAVE_2_2023,
+  ...WAVE_3_2022,
+  ...WAVE_3_2021,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

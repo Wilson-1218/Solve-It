@@ -737,8 +737,8 @@ export function LabFigureCanvas({
         : `Marked Givens (${directMarkCount || persistentItems.length})`;
 
   return (
-    <div className="lab-figure-stage sketch flex flex-col gap-3 p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="lab-figure-stage sketch flex flex-col gap-3 p-3 sm:p-4 md:min-h-0 md:max-h-full">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
@@ -822,7 +822,7 @@ export function LabFigureCanvas({
 
       <div
         ref={viewportRef}
-        className="relative cursor-grab touch-none overflow-hidden rounded border border-border/60 bg-white active:cursor-grabbing"
+        className="relative min-h-0 cursor-grab touch-none overflow-hidden rounded border border-border/60 bg-white active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -838,8 +838,8 @@ export function LabFigureCanvas({
             className="relative mx-auto w-full"
             style={{
               aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
-              maxHeight: "min(68vh, 640px)",
-              maxWidth: `calc(min(68vh, 640px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
+              maxHeight: "min(calc(100dvh - 196px), 640px)",
+              maxWidth: `calc(min(calc(100dvh - 196px), 640px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
             }}
           >
             <div

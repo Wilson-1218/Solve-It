@@ -164,7 +164,7 @@ export function BankQuestionCard({
     return (
       <article
         id={question.id}
-        className="lab-wide-page min-w-0 max-w-full scroll-mt-24 px-1 py-2"
+        className="lab-wide-page min-w-0 max-w-full scroll-mt-24 px-1 pt-2 pb-2 md:pt-0 md:pb-0"
       >
         {pager ? (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">

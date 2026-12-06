@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   CheckCircle2,
@@ -263,10 +263,11 @@ export function GuidedQuestionView({
   const sectionLabel = zh
     ? question.sectionZh || question.section
     : `Section ${question.section}`;
+  const rightPaneRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="mt-4 grid grid-cols-1 items-start gap-6 md:grid-cols-12 xl:gap-8">
-      <section className="min-w-0 md:sticky md:top-[72px] md:col-span-7 md:self-start">
+    <div className="lab-split-pane mt-2 grid grid-cols-1 items-start gap-6 md:mt-0 md:min-h-0 md:flex-1 md:grid-cols-12 md:grid-rows-[minmax(0,1fr)] md:items-stretch md:overflow-hidden xl:gap-8">
+      <section className="min-w-0 md:col-span-7 md:flex md:min-h-0 md:flex-col md:overflow-hidden md:pb-10">
         <LabFigureCanvas
           key={prototype.id}
           templateOps={question.figure?.ops || []}
@@ -292,7 +293,11 @@ export function GuidedQuestionView({
         />
       </section>
 
-      <section className="min-w-0 space-y-4 md:col-span-5">
+      <section
+        ref={rightPaneRef}
+        data-lab-scroll-pane="true"
+        className="min-w-0 space-y-4 md:col-span-5 md:min-h-0 md:overflow-y-auto md:overscroll-contain md:pr-2 md:pb-14"
+      >
         <article className="sketch p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground">
@@ -832,7 +837,10 @@ export function GuidedQuestionView({
                 </div>
                 <button
                   type="button"
-                  onClick={() => enterStage("forward")}
+                  onClick={() => {
+                    enterStage("forward");
+                    rightPaneRef.current?.scrollTo({ top: 0, behavior: "instant" });
+                  }}
                   className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#111827]/90"
                 >
                   {zh

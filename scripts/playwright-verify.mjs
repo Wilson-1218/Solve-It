@@ -250,28 +250,29 @@ async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky,
       const header = document.querySelector("header[data-site-header]");
       const trigger = document.querySelector(`[data-testid="${tid}"]`);
       const fig = document.querySelector(".lab-figure-stage");
-      const sticky = fig ? fig.parentElement : null;
-      const grid = fig ? fig.closest(".grid") : null;
+      const scrollPane = document.querySelector('[data-lab-scroll-pane="true"]');
       const hRect = header ? header.getBoundingClientRect() : null;
       const tRect = trigger ? trigger.getBoundingClientRect() : null;
       const fRect = fig ? fig.getBoundingClientRect() : null;
-      const sRect = sticky ? sticky.getBoundingClientRect() : null;
-      const gridRect = grid ? grid.getBoundingClientRect() : null;
       return {
         scrollY: window.scrollY,
+        docScrollHeight: document.documentElement.scrollHeight,
+        innerHeight: window.innerHeight,
         headerTop: hRect ? hRect.top : null,
         headerBottom: hRect ? hRect.bottom : null,
         triggerTop: tRect ? tRect.top : null,
         triggerBottom: tRect ? tRect.bottom : null,
         figTop: fRect ? fRect.top : null,
-        stickyHeight: sRect ? sRect.height : null,
-        gridHeight: gridRect ? gridRect.height : null,
-        maxPageScroll: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+        figBottom: fRect ? fRect.bottom : null,
+        paneExists: Boolean(scrollPane),
+        paneScrollHeight: scrollPane ? scrollPane.scrollHeight : null,
+        paneClientHeight: scrollPane ? scrollPane.clientHeight : null,
+        paneScrollTop: scrollPane ? scrollPane.scrollTop : null,
       };
     }, triggerTestId);
 
   if (checkSticky) {
-    await page.waitForTimeout(60);
+    await page.waitForTimeout(80);
   }
   const g0 = await checkGeom();
   assert(
@@ -287,32 +288,55 @@ async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky,
   );
 
   if (checkSticky) {
-    assert(g0.scrollY <= 2, `[${context}] Expected scrollY <= 2 on question load/switch, got ${g0.scrollY}`);
-    assert(g0.figTop !== null, `[${context}] Missing .lab-figure-stage for sticky geometry check`);
+    assert(g0.scrollY <= 1, `[${context}] Expected outer window.scrollY <= 1, got ${g0.scrollY}`);
+    assert(
+      g0.docScrollHeight <= g0.innerHeight + 2,
+      `[${context}] Outer document should not scroll vertically in Split-Pane (${g0.docScrollHeight} > ${g0.innerHeight + 2})`,
+    );
+    assert(
+      g0.figTop !== null && g0.figBottom !== null,
+      `[${context}] Missing .lab-figure-stage for Split-Pane check`,
+    );
     assert(
       g0.figTop >= g0.headerBottom + 2,
-      `[${context}] Initial figure overlaps SiteHeader (${g0.figTop} < ${g0.headerBottom + 2})`,
+      `[${context}] Left figure overlaps SiteHeader (${g0.figTop} < ${g0.headerBottom + 2})`,
+    );
+    assert(
+      g0.figBottom <= g0.innerHeight - 2,
+      `[${context}] Left figure overflows viewport bottom (${g0.figBottom} > ${g0.innerHeight - 2})`,
+    );
+    assert(
+      g0.paneExists &&
+        g0.paneScrollHeight !== null &&
+        g0.paneClientHeight !== null &&
+        g0.paneScrollHeight > g0.paneClientHeight,
+      `[${context}] Right Split-Pane should overflow independently (${JSON.stringify(g0)})`,
     );
 
-    const stickyTravel = (g0.gridHeight ?? 0) - (g0.stickyHeight ?? 0);
-    const engageOffset = Math.max(0, Math.ceil((g0.figTop ?? 72) - 72));
-    const maxPageScroll = g0.maxPageScroll ?? 0;
-    if (stickyTravel > 20 && maxPageScroll > engageOffset + 10) {
-      const targetScroll = Math.min(240, maxPageScroll, engageOffset + Math.floor(stickyTravel - 8));
-      if (targetScroll > engageOffset) {
-        await page.evaluate((y) => window.scrollTo(0, y), targetScroll);
-        await page.waitForTimeout(120);
-        const gScroll = await checkGeom();
-        assert(
-          gScroll.figTop !== null &&
-            gScroll.headerBottom !== null &&
-            gScroll.figTop >= gScroll.headerBottom + 2,
-          `[${context}] Sticky figure overlaps SiteHeader on scroll (${JSON.stringify(gScroll)})`,
-        );
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await page.waitForTimeout(80);
-      }
-    }
+    const figTopBefore = g0.figTop;
+    await page.evaluate(() => {
+      const pane = document.querySelector('[data-lab-scroll-pane="true"]');
+      if (pane) pane.scrollTop = Math.min(360, pane.scrollHeight - pane.clientHeight);
+    });
+    await page.waitForTimeout(80);
+    const gScrolled = await checkGeom();
+    assert(
+      gScrolled.paneScrollTop !== null && gScrolled.paneScrollTop > 0,
+      `[${context}] Right Split-Pane did not scroll (${JSON.stringify(gScrolled)})`,
+    );
+    assert(
+      gScrolled.scrollY === 0,
+      `[${context}] Outer window scrolled (${gScrolled.scrollY}) when scrolling right pane`,
+    );
+    assert(
+      gScrolled.figTop !== null && Math.abs(gScrolled.figTop - figTopBefore) <= 0.5,
+      `[${context}] Left figure moved when scrolling right pane (${figTopBefore} -> ${gScrolled.figTop})`,
+    );
+    await page.evaluate(() => {
+      const pane = document.querySelector('[data-lab-scroll-pane="true"]');
+      if (pane) pane.scrollTop = 0;
+    });
+    await page.waitForTimeout(40);
   }
 }
 
@@ -713,6 +737,11 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       const guidedCard = page.locator("#bank article.lab-wide-page");
       await guidedCard.waitFor({ state: "visible" });
       await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });
+      await assertDrawerAndStickyGeometry(page, {
+        triggerTestId: "bank-drawer-trigger",
+        checkSticky: true,
+        context: "/topics/cp-11 (guided split-pane)",
+      });
       await assertPageHealth(page, "/topics/cp-11 (guided filtered)");
       await maybeScreenshot(page, screenshotDir, "pw-topic-cp11-guided.png");
     });

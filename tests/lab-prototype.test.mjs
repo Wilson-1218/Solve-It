@@ -150,7 +150,10 @@ test("every direct mark, highlight reference, and vertex id in Wave 1 is valid",
         (ov.points?.length ?? 0);
       assert.ok(primitiveCount > 0, `${proto.id} ${dm.id}: persistentOverlay must contain primitives`);
       for (const seg of ov.segments || []) {
-        assert.equal(seg.strokeHidden, true, `${proto.id} ${dm.id}: persistent segment ${seg.a}-${seg.b} must hide edge stroke`);
+        assert.ok(
+          seg.strokeHidden === true || (seg.tone === "target" && seg.dashed === true),
+          `${proto.id} ${dm.id}: persistent segment ${seg.a}-${seg.b} must hide edge stroke (unless dashed target indicator)`,
+        );
       }
       for (const poly of ov.polygons || []) {
         assert.equal(poly.strokeHidden, true, `${proto.id} ${dm.id}: persistent polygon must hide edge stroke`);

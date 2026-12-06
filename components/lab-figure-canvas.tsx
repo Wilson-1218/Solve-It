@@ -73,7 +73,25 @@ function estimatePillWidth(label: string) {
   return Math.max(30, units + 14);
 }
 
-function angleKey(vertex: string, arm1: string, arm2: string) {
+function rayBucket(v: LabPoint2D, p: LabPoint2D) {
+  const rad = (Math.atan2(p.y - v.y, p.x - v.x) + Math.PI * 2) % (Math.PI * 2);
+  return Math.round(rad * 20) % Math.round(Math.PI * 40);
+}
+
+function angleKey(
+  vertex: string,
+  arm1: string,
+  arm2: string,
+  pts: Record<string, LabPoint2D | undefined>,
+) {
+  const v = pts[vertex];
+  const p1 = pts[arm1];
+  const p2 = pts[arm2];
+  if (v && p1 && p2) {
+    const b1 = rayBucket(v, p1);
+    const b2 = rayBucket(v, p2);
+    return `${vertex}:${Math.min(b1, b2)}-${Math.max(b1, b2)}`;
+  }
   return `${vertex}:${[arm1, arm2].sort().join("-")}`;
 }
 
@@ -89,10 +107,12 @@ function OverlayElements({
   spec,
   pts,
   keyPrefix,
+  isPersistent = false,
 }: {
   spec: LabOverlaySpec;
   pts: Record<string, LabPoint2D | undefined>;
   keyPrefix: string;
+  isPersistent?: boolean;
 }) {
   return (
     <>
@@ -228,22 +248,24 @@ function OverlayElements({
           <g key={`${keyPrefix}-seg-${index}`}>
             {!seg.strokeHidden ? (
               <>
-                <line
-                  x1={a.x}
-                  y1={a.y}
-                  x2={b.x}
-                  y2={b.y}
-                  stroke={style.glow}
-                  strokeWidth={8}
-                  strokeLinecap="round"
-                />
+                {!isPersistent ? (
+                  <line
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    stroke={style.glow}
+                    strokeWidth={8}
+                    strokeLinecap="round"
+                  />
+                ) : null}
                 <line
                   x1={a.x}
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
                   stroke={style.ink}
-                  strokeWidth={3.5}
+                  strokeWidth={isPersistent ? 2.2 : 3.5}
                   strokeLinecap="round"
                   strokeDasharray={seg.dashed ? "8 5" : undefined}
                   className={seg.dashed ? "lab-hl-dash" : undefined}
@@ -508,7 +530,7 @@ export function LabFigureCanvas({
 
     if (activeHighlight) {
       for (const a of activeHighlight.angles || []) {
-        claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2));
+        claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
       }
       for (const s of activeHighlight.segments || []) {
         if (s.parallelCount) claimedSegChevrons.add(segmentKey(s.a, s.b));
@@ -526,7 +548,7 @@ export function LabFigureCanvas({
       if (activeHighlight && item.highlightId === activeHighlight.id) continue;
 
       const angles = (item.overlay.angles || []).filter(
-        (a) => !claimedAngles.has(angleKey(a.vertex, a.arm1, a.arm2)),
+        (a) => !claimedAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
       );
       const segments = (item.overlay.segments || [])
         .map((s) => {
@@ -549,7 +571,7 @@ export function LabFigureCanvas({
         })
         .filter((p) => !(p.strokeHidden && p.fillHidden && !p.label));
 
-      for (const a of angles) claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2));
+      for (const a of angles) claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
       for (const s of segments) {
         const sk = segmentKey(s.a, s.b);
         if (s.parallelCount) claimedSegChevrons.add(sk);
@@ -579,7 +601,7 @@ export function LabFigureCanvas({
       });
     }
     return revOut.reverse();
-  }, [persistentItems, activeHighlight]);
+  }, [persistentItems, activeHighlight, overlayPts]);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
@@ -798,7 +820,7 @@ export function LabFigureCanvas({
                 >
                   {filteredPersistent.map((item) => (
                     <g key={item.id}>
-                      <OverlayElements spec={item.overlay} pts={pts} keyPrefix={item.id} />
+                      <OverlayElements spec={item.overlay} pts={pts} keyPrefix={item.id} isPersistent />
                     </g>
                   ))}
                 </g>

@@ -266,7 +266,7 @@ export function GuidedQuestionView({
 
   return (
     <div className="mt-4 grid grid-cols-1 items-start gap-6 md:grid-cols-12 xl:gap-8">
-      <section className="min-w-0 md:sticky md:top-16 md:col-span-7 md:self-start">
+      <section className="min-w-0 md:sticky md:top-20 md:col-span-7 md:self-start">
         <LabFigureCanvas
           key={prototype.id}
           templateOps={question.figure?.ops || []}

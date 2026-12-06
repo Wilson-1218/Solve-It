@@ -505,7 +505,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-fwd-q38-same-seg",
             derivedOverlay: {
               angles: [
-                { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "56°", labelOffset: [14, 4] },
+                { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 22, label: "56°", labelOffset: [10, 2] },
               ],
             },
           },
@@ -882,7 +882,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         ],
         angles: [
           { vertex: "C", arm1: "A", arm2: "B", tone: "secondary", radius: 28, label: "56°" },
-          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 24, label: "56°", labelOffset: [14, 4] },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 22, label: "56°", labelOffset: [10, 2] },
         ],
       },
     },
@@ -1629,7 +1629,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         segments: [
           { a: "E", b: "F", tone: "derived", label: "EF" },
           { a: "A", b: "B", tone: "secondary", label: "AB" },
-          { a: "B", b: "E", tone: "derived", label: "BE (2)" },
+          { a: "B", b: "E", tone: "derived", label: "BE (2)", labelOffset: [22, 10] },
           { a: "B", b: "D", tone: "secondary", dashed: true },
         ],
       },
@@ -1792,12 +1792,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "連輔助弦 $PQ$，將 $\\angle POQ = 82^{\\circ}$ 變成等腰 $\\triangle OPQ$ 的頂角",
           en: "Draw chord $PQ$ to complete isosceles $\\triangle OPQ$ with apex $\\angle POQ = 82^{\\circ}$",
         },
-        highlightId: "h-iso-opq",
+        highlightId: "h-s2-iso-opq",
         reasonChips: [
           {
             id: "rc-q25-t1",
             label: { "zh-HK": "圓的半徑相等 (OP = OQ)", en: "Equal radii (OP = OQ)" },
-            highlightId: "h-iso-opq",
+            highlightId: "h-s2-iso-opq",
           },
         ],
       },
@@ -1815,12 +1815,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "同時掃出 $\\triangle OPT$ 及其外角 $104^{\\circ}$，立得 $\\angle OPT$",
           en: "Spot $\\triangle OPT$ and its exterior angle $104^{\\circ}$ to get $\\angle OPT$",
         },
-        highlightId: "h-tri-opt",
+        highlightId: "h-s2-ext-opt",
         reasonChips: [
           {
             id: "rc-q25-t2",
             label: { "zh-HK": "△OPT 外角 / ext. ∠ of △OPT", en: "ext. ∠ of △OPT" },
-            highlightId: "h-tri-opt",
+            highlightId: "h-s2-ext-opt",
           },
         ],
       },
@@ -1838,12 +1838,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "看頂點 $P$：大角 $\\angle OPQ$ 減去小角 $\\angle OPT$ 即為所求 $\\angle QPR$",
           en: "At vertex $P$: subtract smaller angle $\\angle OPT$ from $\\angle OPQ$ to get $\\angle QPR$",
         },
-        highlightId: "h-same-seg",
+        highlightId: "h-s2-same-seg",
         reasonChips: [
           {
             id: "rc-q25-t3",
             label: { "zh-HK": "補連 PQ 與同弓形的圓周角", en: "Chord PQ & angles in the same segment" },
-            highlightId: "h-same-seg",
+            highlightId: "h-s2-same-seg",
           },
         ],
       },
@@ -1866,12 +1866,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "轉求頂點 $P$ 處的 $\\angle QPR$",
           en: "Shifted goal: find $\\angle QPR$ at vertex $P$",
         },
-        highlightId: "h-same-seg",
+        highlightId: "h-s2-same-seg",
         reasonChips: [
           {
             id: "rc-q25-l0",
             label: { "zh-HK": "連弦 PQ 與同弓形的圓周角", en: "Chord PQ & ∠s in the same segment" },
-            highlightId: "h-same-seg",
+            highlightId: "h-s2-same-seg",
           },
         ],
         unlockAuxOps: [
@@ -1898,12 +1898,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "分別對接等腰 $\\triangle OPQ$ 與 $\\triangle OPT$",
           en: "Connect to isosceles $\\triangle OPQ$ and $\\triangle OPT$",
         },
-        highlightId: "h-split-p",
+        highlightId: "h-s3-split-p",
         reasonChips: [
           {
             id: "rc-q25-l1",
             label: { "zh-HK": "拆角 ∠QPR = ∠OPQ − ∠OPT", en: "Split angle at vertex P" },
-            highlightId: "h-split-p",
+            highlightId: "h-s3-split-p",
           },
         ],
       },
@@ -1974,7 +1974,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-iso-opq",
             derivedOverlay: {
               angles: [
-                { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 18, label: "49°", labelOffset: [22, 12] },
+                { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, label: "49°", labelOffset: [-2, 0] },
               ],
             },
           },
@@ -1996,7 +1996,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-tri-opt",
             derivedOverlay: {
               angles: [
-                { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 42, label: "22°", labelOffset: [-2, -10] },
+                { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "22°", labelOffset: [4, 0] },
               ],
             },
           },
@@ -2018,7 +2018,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-split-p",
             derivedOverlay: {
               angles: [
-                { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 52, label: "27°", labelOffset: [22, 6] },
+                { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 56, label: "27°", labelOffset: [10, 0] },
               ],
             },
           },
@@ -2114,6 +2114,73 @@ export const WAVE_1_2026: LabPrototype[] = [
         ],
         angles: [{ vertex: "T", arm1: "P", arm2: "Q", tone: "primary", radius: 22, label: "104°", labelOffset: [4, 2] }],
       },
+      "h-s2-iso-opq": {
+        id: "h-s2-iso-opq",
+        caption: {
+          "zh-HK": "連弦 $PQ$：$OP=OQ$（半徑）夾等腰 $\\triangle OPQ$，頂角 $82^{\\circ}$",
+          en: "Join $PQ$: equal radii $OP=OQ$ form isosceles $\\triangle OPQ$ with apex $82^{\\circ}$",
+        },
+        polygons: [{ points: ["O", "P", "Q"], tone: "derived" }],
+        segments: [
+          { a: "O", b: "P", tone: "derived", tickCount: 1 },
+          { a: "O", b: "Q", tone: "derived", tickCount: 1 },
+          { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ", labelOffset: [42, 8] },
+        ],
+        angles: [
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, doubleArc: true },
+          { vertex: "Q", arm1: "O", arm2: "P", tone: "derived", radius: 20, doubleArc: true },
+        ],
+      },
+      "h-s2-ext-opt": {
+        id: "h-s2-ext-opt",
+        caption: {
+          "zh-HK": "在 $\\triangle OPT$ 中，$O,T,Q$ 共線使 $\\angle PTQ = 104^{\\circ}$ 成為外角",
+          en: "In $\\triangle OPT$, collinear $O,T,Q$ makes $\\angle PTQ = 104^{\\circ}$ an exterior angle",
+        },
+        polygons: [{ points: ["O", "P", "T"], tone: "derived" }],
+        segments: [{ a: "T", b: "Q", tone: "secondary", dashed: true }],
+        angles: [
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
+          { vertex: "T", arm1: "P", arm2: "Q", tone: "secondary", radius: 22, label: "104°", labelOffset: [4, 2] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "∠OPT", labelOffset: [12, -2] },
+        ],
+      },
+      "h-s2-same-seg": {
+        id: "h-s2-same-seg",
+        caption: {
+          "zh-HK": "連弦 $PQ$：對同弧 $QR$ 的圓周角 $\\angle QSR = \\angle QPR$",
+          en: "Join $PQ$: inscribed angles on arc $QR$ satisfy $\\angle QSR = \\angle QPR$",
+        },
+        circleArcs: [{ centerId: "O", from: "R", to: "Q", tone: "secondary", label: "同弧 QR" }],
+        segments: [
+          { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ", labelOffset: [42, 8] },
+          { a: "S", b: "Q", tone: "target" },
+          { a: "S", b: "R", tone: "target" },
+          { a: "P", b: "R", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "S", arm1: "Q", arm2: "R", tone: "target", radius: 28, label: "?", labelOffset: [8, 2] },
+          { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 56, label: "?", labelOffset: [10, 0] },
+        ],
+      },
+      "h-s3-split-p": {
+        id: "h-s3-split-p",
+        caption: {
+          "zh-HK": "在頂點 $P$ 拆角：$\\angle QPR = \\angle OPQ - \\angle OPT$",
+          en: "At vertex $P$: $\\angle QPR = \\angle OPQ - \\angle OPT$",
+        },
+        segments: [
+          { a: "P", b: "O", tone: "secondary" },
+          { a: "P", b: "R", tone: "derived" },
+          { a: "P", b: "Q", tone: "auxiliary", dashed: true },
+        ],
+        angles: [
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 16, doubleArc: true },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 48 },
+          { vertex: "P", arm1: "T", arm2: "Q", tone: "target", radius: 56, label: "?", labelOffset: [10, 0] },
+        ],
+      },
       "h-iso-opq": {
         id: "h-iso-opq",
         caption: {
@@ -2124,11 +2191,11 @@ export const WAVE_1_2026: LabPrototype[] = [
         segments: [
           { a: "O", b: "P", tone: "derived", tickCount: 1 },
           { a: "O", b: "Q", tone: "derived", tickCount: 1 },
-          { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ" },
+          { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ", labelOffset: [42, 8] },
         ],
         angles: [
-          { vertex: "O", arm1: "P", arm2: "Q", tone: "secondary", radius: 24, label: "82°" },
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 18, label: "49°", labelOffset: [22, 12] },
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, label: "49°", labelOffset: [-2, 0] },
         ],
       },
       "h-tri-opt": {
@@ -2142,7 +2209,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         angles: [
           { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
           { vertex: "T", arm1: "P", arm2: "Q", tone: "secondary", radius: 22, label: "104°", labelOffset: [4, 2] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 42, label: "22°", labelOffset: [-2, -10] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "22°", labelOffset: [4, 0] },
         ],
       },
       "h-same-seg": {
@@ -2153,14 +2220,14 @@ export const WAVE_1_2026: LabPrototype[] = [
         },
         circleArcs: [{ centerId: "O", from: "R", to: "Q", tone: "secondary", label: "同弧 QR" }],
         segments: [
-          { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ" },
+          { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ", labelOffset: [42, 8] },
           { a: "S", b: "Q", tone: "target" },
           { a: "S", b: "R", tone: "target" },
           { a: "P", b: "R", tone: "derived" },
         ],
         angles: [
           { vertex: "S", arm1: "Q", arm2: "R", tone: "target", radius: 28, label: "27°", labelOffset: [8, 2] },
-          { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 52, label: "27°", labelOffset: [22, 6] },
+          { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 56, label: "27°", labelOffset: [10, 0] },
         ],
       },
       "h-split-p": {
@@ -2175,9 +2242,9 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "P", b: "Q", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 18, label: "49°", labelOffset: [22, 12] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 42, label: "22°", labelOffset: [-2, -10] },
-          { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 52, label: "27°", labelOffset: [22, 6] },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 16, label: "49°", labelOffset: [-2, 0] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 48, label: "22°", labelOffset: [4, 0] },
+          { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 56, label: "27°", labelOffset: [10, 0] },
         ],
       },
     },
@@ -2312,12 +2379,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "將對邊的 $3$ 搬到 $CD$，立刻湊齊直角 $\\triangle DCE$ 的兩直角邊",
           en: "Copy $3$ to $CD$, completing both legs of right $\\triangle DCE$",
         },
-        highlightId: "h-tri-dce",
+        highlightId: "h-s2-rect",
         reasonChips: [
           {
             id: "rc-q20-t1",
             label: { "zh-HK": "長方形對邊相等 (CD = AB = 3)", en: "opp. sides of rect. (CD = 3)" },
-            highlightId: "h-tri-dce",
+            highlightId: "h-s2-rect",
           },
         ],
       },
@@ -2465,7 +2532,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             derivedOverlay: {
               segments: [
                 { a: "C", b: "D", tone: "derived", strokeHidden: true, label: "3", labelOffset: [-16, 0] },
-                { a: "D", b: "E", tone: "derived", strokeHidden: true, label: "5", labelOffset: [-14, -12] },
+                { a: "D", b: "E", tone: "derived", strokeHidden: true, label: "5", labelOffset: [16, 14] },
               ],
             },
           },
@@ -2490,7 +2557,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-hourglass",
             derivedOverlay: {
               segments: [
-                { a: "B", b: "F", tone: "derived", strokeHidden: true, label: "9", labelOffset: [16, 0] },
+                { a: "B", b: "F", tone: "derived", strokeHidden: true, label: "9", labelOffset: [22, -26] },
               ],
             },
           },
@@ -2580,15 +2647,29 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "E", b: "B", tone: "primary", label: "12 cm", labelOffset: [0, -18] },
         ],
       },
+      "h-s2-rect": {
+        id: "h-s2-rect",
+        caption: {
+          "zh-HK": "長方形對邊相等 $CD = AB = 3$，且 $\\angle DCE = 90^{\\circ}$",
+          en: "Opposite sides of rectangle: $CD = AB = 3$ and $\\angle DCE = 90^{\\circ}$",
+        },
+        polygons: [{ points: ["A", "B", "C", "D"], tone: "secondary", dashed: true }],
+        angles: [{ vertex: "C", arm1: "D", arm2: "E", tone: "derived", rightAngle: true, radius: 13 }],
+        segments: [
+          { a: "A", b: "B", tone: "secondary", label: "3", labelOffset: [22, 0] },
+          { a: "C", b: "D", tone: "derived", label: "3", labelOffset: [-16, 0] },
+          { a: "C", b: "E", tone: "secondary", label: "4", labelOffset: [0, -16] },
+        ],
+      },
       "h-tri-dce": {
         id: "h-tri-dce",
         caption: { "zh-HK": "直角 $\\triangle DCE$：$CD=AB=3,\\ CE=4 \\implies DE = \\sqrt{3^2+4^2}=5$", en: "Right $\\triangle DCE$: $CD=3,\\ CE=4 \\implies DE=5$" },
-        polygons: [{ points: ["D", "C", "E"], tone: "derived", label: "DE = 5", labelOffset: [-6, 12] }],
+        polygons: [{ points: ["D", "C", "E"], tone: "derived" }],
         angles: [{ vertex: "C", arm1: "D", arm2: "E", tone: "derived", rightAngle: true, radius: 13 }],
         segments: [
           { a: "C", b: "D", tone: "secondary", label: "3", labelOffset: [-16, 0] },
           { a: "C", b: "E", tone: "secondary", label: "4", labelOffset: [0, -16] },
-          { a: "D", b: "E", tone: "derived", label: "5", labelOffset: [-16, -12] },
+          { a: "D", b: "E", tone: "derived", label: "5", labelOffset: [16, 14] },
         ],
       },
       "h-hourglass": {

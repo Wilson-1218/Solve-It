@@ -203,12 +203,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "在 $\\triangle ADE$ 用內角和出 $43^{\\circ}$，並由 $90^{\\circ}$ 減掉得出答案",
           en: "Use angle sum of $\\triangle ADE$ then subtract from $90^{\\circ}$",
         },
-        highlightId: "h-tri-ade",
+        highlightId: "h-s2-tri-ade",
         reasonChips: [
           {
             id: "rc-q38-25-t4",
             label: { "zh-HK": "△ADE 內角和與餘角", en: "∠ sum of △ADE & complement" },
-            highlightId: "h-tri-ade",
+            highlightId: "h-s2-tri-ade",
           },
         ],
       },
@@ -231,12 +231,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "轉化目標：先求隔壁的 $\\angle ADE$",
           en: "Shifted goal: find adjacent angle $\\angle ADE$",
         },
-        highlightId: "h-semicircle",
+        highlightId: "h-s3-q38-l0",
         reasonChips: [
           {
             id: "rc-q38-25-l0",
             label: { "zh-HK": "半圓上的圓周角 / ∠ in semi-circle", en: "∠ in semi-circle (AD drawn)" },
-            highlightId: "h-semicircle",
+            highlightId: "h-s3-q38-l0",
           },
         ],
         unlockAuxOps: [
@@ -263,12 +263,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "兩隻角分別直接對接切線與對頂角",
           en: "Both link straight to tangent and intersection givens",
         },
-        highlightId: "h-tri-ade",
+        highlightId: "h-s2-tri-ade",
         reasonChips: [
           {
             id: "rc-q38-25-l1",
             label: { "zh-HK": "三角形內角和 / ∠ sum of △ADE", en: "∠ sum of △ADE" },
-            highlightId: "h-tri-ade",
+            highlightId: "h-s2-tri-ade",
           },
         ],
       },
@@ -336,7 +336,7 @@ export const WAVE_1_2025: LabPrototype[] = [
             highlightId: "h-semicircle",
             derivedOverlay: {
               angles: [
-                { vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 14, label: "90°", labelOffset: [-22, -26] },
+                { vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 14, label: "90°", labelOffset: [-8, -34] },
               ],
             },
           },
@@ -383,7 +383,7 @@ export const WAVE_1_2025: LabPrototype[] = [
             highlightId: "h-vert-opp",
             derivedOverlay: {
               angles: [
-                { vertex: "E", arm1: "A", arm2: "D", tone: "derived", radius: 22, label: "96°", labelOffset: [-4, -4] },
+                { vertex: "E", arm1: "A", arm2: "D", tone: "derived", radius: 26, label: "96°", labelOffset: [4, -18] },
               ],
             },
           },
@@ -497,7 +497,25 @@ export const WAVE_1_2025: LabPrototype[] = [
           { a: "A", b: "D", tone: "auxiliary", dashed: true, label: "連 AD" },
           { a: "D", b: "C", tone: "derived" },
         ],
-        angles: [{ vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 14, label: "90°", labelOffset: [-22, -26] }],
+        angles: [{ vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 14, label: "90°", labelOffset: [-8, -34] }],
+      },
+      "h-s3-q38-l0": {
+        id: "h-s3-q38-l0",
+        caption: {
+          "zh-HK": "連弦 $AD$：$\\angle ADC = 90^{\\circ}$，故把目標 $\\angle CDE$ 轉化為求 $\\angle ADE$",
+          en: "Draw $AD$: $\\angle ADC = 90^{\\circ}$ turns goal $\\angle CDE$ into finding $\\angle ADE$",
+        },
+        segments: [
+          { a: "A", b: "C", tone: "secondary" },
+          { a: "A", b: "D", tone: "auxiliary", dashed: true, label: "連 AD" },
+          { a: "D", b: "C", tone: "target" },
+          { a: "D", b: "E", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 14, label: "90°", labelOffset: [-8, -34] },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "secondary", radius: 32, label: "∠ADE", labelOffset: [-24, 4] },
+          { vertex: "D", arm1: "C", arm2: "E", tone: "target", radius: 42, label: "?", labelOffset: [2, 16] },
+        ],
       },
       "h-vert-opp": {
         id: "h-vert-opp",
@@ -511,7 +529,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         ],
         angles: [
           { vertex: "E", arm1: "B", arm2: "C", tone: "secondary", radius: 22, label: "96°", labelOffset: [4, 4] },
-          { vertex: "E", arm1: "A", arm2: "D", tone: "derived", radius: 22, label: "96°", labelOffset: [-4, -4] },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "derived", radius: 26, label: "96°", labelOffset: [4, -18] },
         ],
       },
       "h-alt-seg": {
@@ -521,7 +539,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Alternate segment theorem: tangent $TD$ and chord $CD \\implies \\angle CAD = 41^{\\circ}$",
         },
         segments: [
-          { a: "D", b: "T", tone: "derived", label: "切線" },
+          { a: "D", b: "T", tone: "derived", label: "切線", labelOffset: [28, 22] },
           { a: "C", b: "D", tone: "derived" },
           { a: "A", b: "D", tone: "auxiliary", dashed: true },
           { a: "A", b: "C", tone: "secondary" },
@@ -529,6 +547,19 @@ export const WAVE_1_2025: LabPrototype[] = [
         angles: [
           { vertex: "D", arm1: "C", arm2: "T", tone: "secondary", radius: 34, label: "41°", labelOffset: [10, 6] },
           { vertex: "A", arm1: "D", arm2: "C", tone: "derived", radius: 36, label: "41°", labelOffset: [16, 4] },
+        ],
+      },
+      "h-s2-tri-ade": {
+        id: "h-s2-tri-ade",
+        caption: {
+          "zh-HK": "在 $\\triangle ADE$ 中已齊集 $41^{\\circ}$ 與 $96^{\\circ}$，可由此求 $\\angle ADE$",
+          en: "Inside $\\triangle ADE$, $41^{\\circ}$ and $96^{\\circ}$ determine $\\angle ADE$",
+        },
+        polygons: [{ points: ["A", "D", "E"], tone: "derived" }],
+        angles: [
+          { vertex: "A", arm1: "D", arm2: "E", tone: "secondary", radius: 36, label: "41°", labelOffset: [16, 4] },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 26, label: "96°", labelOffset: [4, -18] },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "derived", radius: 32, label: "∠ADE", labelOffset: [-24, 4] },
         ],
       },
       "h-tri-ade": {
@@ -540,7 +571,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         polygons: [{ points: ["A", "D", "E"], tone: "derived" }],
         angles: [
           { vertex: "A", arm1: "D", arm2: "E", tone: "secondary", radius: 36, label: "41°", labelOffset: [16, 4] },
-          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 22, label: "96°", labelOffset: [-4, -4] },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", radius: 26, label: "96°", labelOffset: [4, -18] },
           { vertex: "D", arm1: "A", arm2: "E", tone: "derived", radius: 32, label: "43°", labelOffset: [-14, 2] },
         ],
       },
@@ -737,12 +768,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "連弦 $TV$ 湊出 $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$，對接圓內接四邊形 $RSTU$",
           en: "Join $TV$ to build $\\angle STU = x + 66^{\\circ}$ inside cyclic quad $RSTU$",
         },
-        highlightId: "h-cyclic-rstu",
+        highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
           {
             id: "rc-q22-25-t3",
             label: { "zh-HK": "連弦 TV 與圓內接四邊形對角互補", en: "Chord TV & opp. ∠s, cyclic quad" },
-            highlightId: "h-cyclic-rstu",
+            highlightId: "h-s2-cyclic-rstu",
           },
         ],
       },
@@ -793,12 +824,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "由圓內接四邊形對角互補得 $2x + x + 66^{\\circ} = 180^{\\circ} \\implies x = 38^{\\circ}$，立刻倒推完成全題！",
           en: "Opposite angles sum to $180^{\\circ}$: $3x + 66^{\\circ} = 180^{\\circ} \\implies x = 38^{\\circ}$!",
         },
-        highlightId: "h-cyclic-rstu",
+        highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
           {
             id: "rc-q22-25-l1",
             label: { "zh-HK": "圓內接四邊形對角 / opp. ∠s, cyclic quad", en: "opp. ∠s, cyclic quad RSTU" },
-            highlightId: "h-cyclic-rstu",
+            highlightId: "h-s2-cyclic-rstu",
           },
         ],
       },
@@ -847,7 +878,7 @@ export const WAVE_1_2025: LabPrototype[] = [
             highlightId: "h-fwd-q22-25-rtu",
             derivedOverlay: {
               angles: [
-                { vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 32, label: "71°", labelOffset: [-8, -6] },
+                { vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 38, label: "71°", labelOffset: [10, -8] },
               ],
             },
           },
@@ -973,13 +1004,26 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Join chord $TV$: $\\angle RTV = x$ and $\\angle VTU = 33^{\\circ}$ by same-segment theorem",
         },
         segments: [
-          { a: "T", b: "V", tone: "auxiliary", dashed: true, label: "連 TV" },
+          { a: "T", b: "V", tone: "auxiliary", dashed: true, label: "連 TV", labelOffset: [16, -24] },
           { a: "R", b: "T", tone: "derived" },
           { a: "U", b: "T", tone: "target" },
         ],
         angles: [
-          { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 34, label: "x" },
-          { vertex: "T", arm1: "V", arm2: "U", tone: "secondary", radius: 36, label: "33°", labelOffset: [-8, 0] },
+          { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 38, label: "x", labelOffset: [4, -2] },
+          { vertex: "T", arm1: "V", arm2: "U", tone: "secondary", radius: 56, label: "33°", labelOffset: [-6, -4] },
+        ],
+      },
+      "h-s2-cyclic-rstu": {
+        id: "h-s2-cyclic-rstu",
+        caption: {
+          "zh-HK": "連輔助弦 $TV$：圓內接四邊形 $RSTU$ 對角為 $2x$ 與 $x + 66^{\\circ}$",
+          en: "Join $TV$: opposite angles of cyclic quad $RSTU$ are $2x$ and $x + 66^{\\circ}$",
+        },
+        polygons: [{ points: ["R", "S", "T", "U"], tone: "derived", dashed: true }],
+        segments: [{ a: "T", b: "V", tone: "auxiliary", dashed: true }],
+        angles: [
+          { vertex: "R", arm1: "S", arm2: "U", tone: "secondary", radius: 28, label: "2x", labelOffset: [-14, 2] },
+          { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 38, label: "x+66°", labelOffset: [12, -16] },
         ],
       },
       "h-cyclic-rstu": {
@@ -1003,7 +1047,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           { a: "T", b: "U", tone: "derived" },
           { a: "T", b: "V", tone: "auxiliary", dashed: true },
         ],
-        angles: [{ vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 32, label: "71°", labelOffset: [-8, -6] }],
+        angles: [{ vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 38, label: "71°", labelOffset: [10, -8] }],
       },
       "h-fwd-q22-25-final": {
         id: "h-fwd-q22-25-final",
@@ -1011,7 +1055,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         polygons: [{ points: ["U", "R", "T"], tone: "derived" }],
         angles: [
           { vertex: "R", arm1: "T", arm2: "U", tone: "secondary", radius: 22, label: "38°", labelOffset: [-6, 4] },
-          { vertex: "T", arm1: "R", arm2: "U", tone: "secondary", radius: 32, label: "71°", labelOffset: [-8, -6] },
+          { vertex: "T", arm1: "R", arm2: "U", tone: "secondary", radius: 38, label: "71°", labelOffset: [10, -8] },
           { vertex: "U", arm1: "R", arm2: "T", tone: "target", radius: 28, label: "71°", labelOffset: [8, 4] },
         ],
       },
@@ -1117,7 +1161,8 @@ export const WAVE_1_2025: LabPrototype[] = [
         },
         highlightId: "h-target",
         persistentOverlay: {
-          segments: [{ a: "E", b: "G", tone: "target", strokeHidden: true, label: "?", labelOffset: [0, -14] }],
+          segments: [{ a: "E", b: "G", tone: "target", dashed: true, label: "?", labelOffset: [0, -14] }],
+          angles: [{ vertex: "G", arm1: "E", arm2: "D", tone: "target", rightAngle: true, radius: 13 }],
         },
       },
     ],
@@ -1136,12 +1181,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "把 $\\triangle ADE$ 三邊 $20, 15, 25$（3-4-5 放大 5 倍）全部補齊",
           en: "Complete all three sides ($20, 15, 25$) of right $\\triangle ADE$",
         },
-        highlightId: "h-tri-ade-sides",
+        highlightId: "h-s2-area",
         reasonChips: [
           {
             id: "rc-q21-25-t1",
             label: { "zh-HK": "直角 △ 面積與畢氏定理 (15, 20, 25)", en: "Area & Pyth. theorem (15, 20, 25)" },
-            highlightId: "h-tri-ade-sides",
+            highlightId: "h-s2-area",
           },
         ],
       },
@@ -1156,12 +1201,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "觀察相似直角三角形 $\\triangle EGD \\sim \\triangle AED$",
           en: "Compare right $\\triangle EGD$ and $\\triangle AED$",
         },
-        highlightId: "h-sim-egd",
+        highlightId: "h-s2-right",
         reasonChips: [
           {
             id: "rc-q21-25-t2",
             label: { "zh-HK": "作垂線 EG ⊥ CD 得相似 △", en: "Drop EG ⊥ CD → similar △s" },
-            highlightId: "h-sim-egd",
+            highlightId: "h-s2-right",
           },
         ],
       },
@@ -1176,12 +1221,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "對比直角旁的互餘角 $\\angle EDG = \\angle EAD$，接通相似比",
           en: "Match complementary angles $\\angle EDG = \\angle EAD$",
         },
-        highlightId: "h-sim-egd",
+        highlightId: "h-s2-rect-comp",
         reasonChips: [
           {
             id: "rc-q21-25-t3",
             label: { "zh-HK": "長方形角落互餘得 AAA 相似", en: "Complementary ∠s at D → AAA" },
-            highlightId: "h-sim-egd",
+            highlightId: "h-s2-rect-comp",
           },
         ],
       },
@@ -1238,12 +1283,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "從面積 $150$ 與 $AE=20$ 推出 $DE$ 與 $AD$",
           en: "Compute $DE$ and $AD$ from Area $= 150$",
         },
-        highlightId: "h-sim-egd",
+        highlightId: "h-s3-sim-egd",
         reasonChips: [
           {
             id: "rc-q21-25-l1",
             label: { "zh-HK": "相似三角形對應邊比例", en: "corr. sides, △EGD ~ △AED" },
-            highlightId: "h-sim-egd",
+            highlightId: "h-s3-sim-egd",
           },
         ],
       },
@@ -1279,12 +1324,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "利用直角 $\\triangle ADE$ 兩直角邊 $AE=20$ 與 $DE$ 的乘積一半等於 $150$，解得 $DE=15$。",
           en: "Using $\\angle AED = 90^{\\circ}$, $\\frac{1}{2}(20)(DE)=150$ gives $DE = 15\\text{ cm}$.",
         },
-        highlightId: "h-tri-ade-sides",
+        highlightId: "h-fwd-q21-1",
         reasonChips: [
           {
             id: "rc-q21-25-f1",
             label: { "zh-HK": "三角形面積公式 / Area = ½bh", en: "Area of △ = ½bh" },
-            highlightId: "h-tri-ade-sides",
+            highlightId: "h-fwd-q21-1",
             derivedOverlay: {
               segments: [{ a: "D", b: "E", tone: "derived", strokeHidden: true, label: "15", labelOffset: [16, -6] }],
             },
@@ -1299,12 +1344,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "$15, 20, 25$ 正是 $3\\text{-}4\\text{-}5$ 直角三角形的 $5$ 倍，算得斜邊 $AD = 25\\text{ cm}$。",
           en: "$AD = \\sqrt{20^2 + 15^2} = 25\\text{ cm}$ ($3\\text{-}4\\text{-}5$ scaled by $5$).",
         },
-        highlightId: "h-tri-ade-sides",
+        highlightId: "h-fwd-q21-2",
         reasonChips: [
           {
             id: "rc-q21-25-f2",
             label: { "zh-HK": "畢氏定理 / Pyth. theorem", en: "Pythagoras' theorem" },
-            highlightId: "h-tri-ade-sides",
+            highlightId: "h-fwd-q21-2",
             derivedOverlay: {
               segments: [{ a: "A", b: "D", tone: "derived", strokeHidden: true, label: "25", labelOffset: [0, 18] }],
             },
@@ -1395,9 +1440,95 @@ export const WAVE_1_2025: LabPrototype[] = [
       "h-draw-eg": {
         id: "h-draw-eg",
         caption: { "zh-HK": "作垂線 $EG \\perp CD$ 於點 $G$，鎖定所求邊 $EG$", en: "Drop $EG \\perp CD$ at $G$" },
-        segments: [{ a: "E", b: "G", tone: "auxiliary", dashed: true, label: "作垂線 EG" }],
+        segments: [{ a: "E", b: "G", tone: "auxiliary", dashed: true, label: "作垂線 EG", labelOffset: [0, -14] }],
         angles: [{ vertex: "G", arm1: "E", arm2: "D", tone: "auxiliary", rightAngle: true, radius: 13 }],
-        points: [{ id: "G", tone: "auxiliary" }],
+      },
+      "h-s2-area": {
+        id: "h-s2-area",
+        caption: {
+          "zh-HK": "直角 $\\triangle ADE$ 面積 $= \\frac{1}{2}(AE)(DE) = 150$，可求 $DE$ 再由畢氏定理求 $AD$",
+          en: "Right $\\triangle ADE$ has area $\\frac{1}{2}(AE)(DE)=150$, unlocking $DE$ and hypotenuse $AD$",
+        },
+        polygons: [{ points: ["A", "D", "E"], tone: "derived", label: "150 cm²", labelOffset: [-10, 14] }],
+        segments: [
+          { a: "A", b: "E", tone: "secondary", label: "20", labelOffset: [-14, -10] },
+          { a: "D", b: "E", tone: "derived", dashed: true, label: "DE?", labelOffset: [18, -6] },
+        ],
+        angles: [{ vertex: "E", arm1: "A", arm2: "D", tone: "secondary", rightAngle: true, radius: 14 }],
+      },
+      "h-s2-right": {
+        id: "h-s2-right",
+        caption: {
+          "zh-HK": "過 $E$ 作垂線 $EG \\perp CD$，配齊 $\\angle EGD = \\angle AED = 90^{\\circ}$",
+          en: "Drop $EG \\perp CD$ to pair $\\angle EGD = 90^{\\circ}$ with $\\angle AED = 90^{\\circ}$",
+        },
+        polygons: [
+          { points: ["E", "G", "D"], tone: "derived" },
+          { points: ["A", "D", "E"], tone: "secondary", dashed: true },
+        ],
+        segments: [{ a: "E", b: "G", tone: "auxiliary", dashed: true, label: "EG ⊥ CD", labelOffset: [0, -14] }],
+        angles: [
+          { vertex: "G", arm1: "E", arm2: "D", tone: "derived", rightAngle: true, radius: 13 },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", rightAngle: true, radius: 14 },
+        ],
+      },
+      "h-s2-rect-comp": {
+        id: "h-s2-rect-comp",
+        caption: {
+          "zh-HK": "長方形角落 $\\angle ADC = 90^{\\circ}$：互餘得 $\\angle EDG = \\angle EAD$",
+          en: "Right corner $\\angle ADC = 90^{\\circ}$: complementary angles $\\angle EDG = \\angle EAD$",
+        },
+        polygons: [
+          { points: ["E", "G", "D"], tone: "derived" },
+          { points: ["A", "D", "E"], tone: "secondary", dashed: true },
+        ],
+        segments: [{ a: "E", b: "G", tone: "auxiliary", dashed: true }],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", rightAngle: true, radius: 14 },
+          { vertex: "D", arm1: "E", arm2: "G", tone: "derived", radius: 26, doubleArc: true },
+          { vertex: "A", arm1: "D", arm2: "E", tone: "derived", radius: 26, doubleArc: true },
+        ],
+      },
+      "h-s3-sim-egd": {
+        id: "h-s3-sim-egd",
+        caption: {
+          "zh-HK": "$\\triangle EGD \\sim \\triangle AED$（AAA）：對應邊 $\\frac{EG}{DE} = \\frac{DE}{AD}$",
+          en: "$\\triangle EGD \\sim \\triangle AED$ (AAA): $\\frac{EG}{DE} = \\frac{DE}{AD}$",
+        },
+        polygons: [
+          { points: ["E", "G", "D"], tone: "derived", label: "小直角" },
+          { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "大直角" },
+        ],
+        segments: [
+          { a: "E", b: "G", tone: "target", dashed: true, label: "EG = ?", labelOffset: [0, -14] },
+          { a: "D", b: "E", tone: "derived", label: "DE", labelOffset: [-18, 0] },
+          { a: "A", b: "D", tone: "secondary", label: "AD", labelOffset: [0, 18] },
+        ],
+        angles: [
+          { vertex: "G", arm1: "E", arm2: "D", tone: "derived", rightAngle: true, radius: 13 },
+          { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", rightAngle: true, radius: 14 },
+        ],
+      },
+      "h-fwd-q21-1": {
+        id: "h-fwd-q21-1",
+        caption: { "zh-HK": "在 $\\triangle ADE$ 中，由面積 $150 = \\frac{1}{2}(20)(DE)$ 得 $DE = 15$", en: "Area($\\triangle ADE$) $= 150 \\implies DE = 15$" },
+        polygons: [{ points: ["A", "D", "E"], tone: "derived" }],
+        segments: [
+          { a: "A", b: "E", tone: "secondary", label: "20", labelOffset: [-14, -10] },
+          { a: "D", b: "E", tone: "derived", label: "15", labelOffset: [16, -6] },
+        ],
+        angles: [{ vertex: "E", arm1: "A", arm2: "D", tone: "secondary", rightAngle: true, radius: 14 }],
+      },
+      "h-fwd-q21-2": {
+        id: "h-fwd-q21-2",
+        caption: { "zh-HK": "在直角 $\\triangle ADE$ 中，畢氏定理得 $AD = \\sqrt{20^2 + 15^2} = 25$", en: "In right $\\triangle ADE$, Pythagoras gives $AD = 25$" },
+        polygons: [{ points: ["A", "D", "E"], tone: "derived" }],
+        segments: [
+          { a: "A", b: "E", tone: "secondary", label: "20", labelOffset: [-14, -10] },
+          { a: "D", b: "E", tone: "secondary", label: "15", labelOffset: [16, -6] },
+          { a: "A", b: "D", tone: "derived", label: "25", labelOffset: [0, 18] },
+        ],
+        angles: [{ vertex: "E", arm1: "A", arm2: "D", tone: "secondary", rightAngle: true, radius: 14 }],
       },
       "h-tri-ade-sides": {
         id: "h-tri-ade-sides",
@@ -1589,12 +1720,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "分兩支驗證這兩個隱藏直角（從題幹已知推出）",
           en: "Split into two branches to prove both right angles",
         },
-        highlightId: "h-mother-child",
+        highlightId: "h-s3-q18-l0",
         reasonChips: [
           {
             id: "rc-q18-25-l0",
             label: { "zh-HK": "子母直角相似 △WXZ ~ △XYZ", en: "△WXZ ~ △XYZ (AAA)" },
-            highlightId: "h-mother-child",
+            highlightId: "h-s3-q18-l0",
           },
         ],
       },
@@ -1690,7 +1821,7 @@ export const WAVE_1_2025: LabPrototype[] = [
             label: { "zh-HK": "兩邊成比例且夾角相等", en: "ratio of 2 sides, inc. ∠" },
             highlightId: "h-sas-sim",
             derivedOverlay: {
-              angles: [{ vertex: "X", arm1: "W", arm2: "Y", tone: "derived", rightAngle: true, radius: 14 }],
+              angles: [{ vertex: "X", arm1: "W", arm2: "Y", tone: "derived", rightAngle: true, radius: 16 }],
             },
           },
         ],
@@ -1792,16 +1923,32 @@ export const WAVE_1_2025: LabPrototype[] = [
           { points: ["X", "Z", "Y"], tone: "derived" },
         ],
         angles: [
-          { vertex: "Y", arm1: "X", arm2: "Z", tone: "secondary", radius: 24 },
-          { vertex: "X", arm1: "W", arm2: "Y", tone: "derived", rightAngle: true, radius: 14 },
+          { vertex: "Y", arm1: "X", arm2: "Z", tone: "secondary", radius: 24, label: "公共角", labelOffset: [-18, -14] },
+          { vertex: "X", arm1: "W", arm2: "Y", tone: "derived", rightAngle: true, radius: 16 },
           { vertex: "Z", arm1: "X", arm2: "Y", tone: "derived", rightAngle: true, radius: 14 },
+        ],
+      },
+      "h-s3-q18-l0": {
+        id: "h-s3-q18-l0",
+        caption: {
+          "zh-HK": "若能確認 $\\angle XZW = 90^{\\circ}$ 與 $\\angle WXY = 90^{\\circ}$，便得子母相似 $\\triangle WXZ \\sim \\triangle XYZ$",
+          en: "Once $\\angle XZW = 90^{\\circ}$ and $\\angle WXY = 90^{\\circ}$ hold, $\\triangle WXZ \\sim \\triangle XYZ$ (AAA) yields $XY$",
+        },
+        polygons: [
+          { points: ["W", "X", "Z"], tone: "secondary", dashed: true },
+          { points: ["X", "Z", "Y"], tone: "derived" },
+        ],
+        segments: [{ a: "X", b: "Y", tone: "target", label: "XY = ?", labelOffset: [22, -16] }],
+        angles: [
+          { vertex: "Z", arm1: "X", arm2: "Y", tone: "secondary", rightAngle: true, radius: 14 },
+          { vertex: "X", arm1: "W", arm2: "Y", tone: "derived", rightAngle: true, radius: 16 },
         ],
       },
       "h-mother-child": {
         id: "h-mother-child",
         caption: { "zh-HK": "子母直角 $\\triangle WXZ \\sim \\triangle XYZ$（AAA）：$XY = 65 \\times \\frac{60}{25} = 156$", en: "Right similarity $\\triangle WXZ \\sim \\triangle XYZ \\implies XY = 156$" },
         polygons: [
-          { points: ["W", "X", "Z"], tone: "secondary", label: "5-12-13 (×5)" },
+          { points: ["W", "X", "Z"], tone: "secondary", label: "5-12-13 (×5)", labelOffset: [-12, 8] },
           { points: ["X", "Z", "Y"], tone: "derived", label: "5-12-13 (×12)", labelOffset: [10, 12] },
         ],
         segments: [{ a: "X", b: "Y", tone: "target", label: "156", labelOffset: [16, -14] }],

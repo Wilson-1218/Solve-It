@@ -101,7 +101,7 @@ export function LabWorkspace({
     : prototype.questionId;
 
   return (
-    <div className="lab-wide-page mx-auto w-full px-4 pt-10 pb-12 sm:px-6 lg:px-8">
+    <div className="lab-wide-page mx-auto w-full px-4 pt-4 pb-12 sm:px-6 lg:px-8">
       <TopAutoHideDrawer
         triggerTestId="lab-drawer-trigger"
         panelTestId="lab-drawer-panel"

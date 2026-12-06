@@ -12,7 +12,7 @@ export default function PapersPage() {
   const p2Count = questions.filter((question) => question.paper === "P2").length;
 
   return (
-    <article className="w-full px-4 pt-9 pb-12">
+    <article className="w-full px-4 pt-4 pb-12">
       <BankBlock
         questions={questions}
         drawerTitle="2012–2026"

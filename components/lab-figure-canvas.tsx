@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Eye, Layers, PinOff, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
-import { RichMathText } from "@/components/rich-math-text";
 import {
   angleWedgeGeometry,
   buildLabFigureModel,
@@ -784,6 +783,16 @@ export function LabFigureCanvas({
         </div>
 
         <div className="flex items-center gap-1">
+          {isPinned ? (
+            <button
+              type="button"
+              onClick={onClearPin}
+              className="inline-flex h-7 items-center gap-1 rounded border border-border bg-white px-2 text-xs font-medium text-foreground hover:bg-muted"
+            >
+              <PinOff className="size-3" aria-hidden="true" />
+              {zh ? "取消釘選" : "Unpin"}
+            </button>
+          ) : null}
           <button
             type="button"
             className="inline-flex size-7 items-center justify-center rounded border bg-white text-foreground hover:bg-muted"
@@ -829,8 +838,8 @@ export function LabFigureCanvas({
             className="relative mx-auto w-full"
             style={{
               aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
-              maxHeight: "min(62vh, 580px)",
-              maxWidth: `calc(min(62vh, 580px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
+              maxHeight: "min(68vh, 640px)",
+              maxWidth: `calc(min(68vh, 640px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
             }}
           >
             <div
@@ -862,75 +871,6 @@ export function LabFigureCanvas({
               ) : null}
             </svg>
           </div>
-        </div>
-      </div>
-
-      <div
-        className={cn(
-          "rounded border px-3 py-2 text-xs leading-5 transition-colors",
-          activeHighlight
-            ? "border-[#111827]/25 bg-white text-foreground"
-            : "border-border/70 bg-muted/40 text-muted-foreground",
-        )}
-      >
-        {activeHighlight ? (
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0 flex-1">
-              <span className="mr-1.5 inline-block size-2 rounded-full bg-[#7c3aed] align-middle" />
-              <RichMathText text={activeHighlight.caption[locale]} />
-            </div>
-            {isPinned ? (
-              <button
-                type="button"
-                onClick={onClearPin}
-                className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-muted"
-              >
-                <PinOff className="size-3" aria-hidden="true" />
-                {zh ? "取消釘選" : "Unpin"}
-              </button>
-            ) : null}
-          </div>
-        ) : (
-          <div className="flex items-start justify-between gap-2">
-            <p className="min-w-0 flex-1">
-              {zh
-                ? "把滑鼠移到右方任何條件或理由膠囊，左側圖形會即時高亮對應部分；在「順向計算」訂選步驟可累積保留算出的數值。"
-                : "Hover any cue or reason pill on the right to highlight it here; pinning steps in Forward Solve accumulates their computed values."}
-            </p>
-            {isPinned ? (
-              <button
-                type="button"
-                onClick={onClearPin}
-                className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-muted"
-              >
-                <PinOff className="size-3" aria-hidden="true" />
-                {zh ? "清除訂選" : "Clear pins"}
-              </button>
-            ) : null}
-          </div>
-        )}
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/50 pt-1.5 text-[11px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#2563eb]" />
-            {zh ? "題幹資料" : "Givens"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#7c3aed]" />
-            {zh ? "推導／計出" : "Derived"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#d97706]" />
-            {zh ? "對照角／弧" : "Reference"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#059669]" />
-            {zh ? "輔助線" : "Auxiliary"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#dc2626]" />
-            {zh ? "所求目標" : "Target"}
-          </span>
         </div>
       </div>
     </div>

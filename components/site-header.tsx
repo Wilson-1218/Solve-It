@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { InkRule } from "@/components/ink-rule";
 import { QuickJump } from "@/components/quick-jump";
 import { SidebarToggle } from "@/components/site-sidebar";
 import { useLocale } from "@/components/locale-provider";
@@ -15,17 +14,23 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header data-site-header="true" className="sticky top-0 z-40 border-b border-transparent bg-white">
-      <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
-        <SidebarToggle />
-        <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
-          <Mark />
-          <span className="font-heading whitespace-nowrap text-base leading-none font-medium tracking-tight sm:text-lg">
-            {messages.brand.name}
-          </span>
-        </Link>
-        <HeaderTrail />
-        <nav className="ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1">
+    <header data-site-header="true" className="sticky top-0 z-40 border-b border-border/80 bg-white">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-3 py-2 sm:gap-x-3 sm:px-4 sm:py-2.5">
+        <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
+          <SidebarToggle />
+          <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
+            <Mark />
+            <span className="font-heading whitespace-nowrap text-base leading-none font-medium tracking-tight sm:text-lg">
+              {messages.brand.name}
+            </span>
+          </Link>
+          <HeaderTrail />
+        </div>
+        <div
+          id="site-header-drawer-slot"
+          className="order-3 flex basis-full items-center justify-center max-md:empty:hidden md:order-2 md:min-w-0 md:flex-1 md:basis-auto md:px-2"
+        />
+        <nav className="order-2 ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1 md:order-3 md:ml-0">
           <QuickJump />
           <Link
             href="/lab"
@@ -73,7 +78,6 @@ export function SiteHeader() {
           </div>
         </nav>
       </div>
-      <InkRule />
     </header>
   );
 }

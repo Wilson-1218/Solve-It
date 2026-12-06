@@ -28,10 +28,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="zh-HK" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0" xmlns="http://www.w3.org/2000/svg">
-          <filter id="ink-wobble" x="-15%" y="-20%" width="130%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.35" />
-          </filter>
           <filter id="pencil" x="-8%" y="-8%" width="116%" height="116%">
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="grain" />
             <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.85" />

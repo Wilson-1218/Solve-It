@@ -266,7 +266,7 @@ export function GuidedQuestionView({
 
   return (
     <div className="mt-4 grid grid-cols-1 items-start gap-6 md:grid-cols-12 xl:gap-8">
-      <section className="min-w-0 md:sticky md:top-[104px] md:col-span-7 md:self-start">
+      <section className="min-w-0 md:sticky md:top-[72px] md:col-span-7 md:self-start">
         <LabFigureCanvas
           key={prototype.id}
           templateOps={question.figure?.ops || []}
@@ -290,9 +290,6 @@ export function GuidedQuestionView({
           }}
           locale={locale}
         />
-        <p className="mt-2 px-1 text-xs leading-5 text-muted-foreground">
-          <RichMathText text={prototype.summary[locale]} />
-        </p>
       </section>
 
       <section className="min-w-0 space-y-4 md:col-span-5">

@@ -38,7 +38,7 @@ export function TopicDetail({ topicId, bankQuestions = [] }: { topicId: string; 
   }
 
   return (
-    <article className="w-full px-4 pt-9 pb-12">
+    <article className="w-full px-4 pt-4 pb-12">
       <BankBlock
         questions={bankQuestions}
         capsule="topic"

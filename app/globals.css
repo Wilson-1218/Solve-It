@@ -152,29 +152,18 @@ footer {
 
 .sketch {
   position: relative;
-  background: color-mix(in srgb, white 46%, transparent);
-}
-
-.sketch::before,
-[data-slot="card"]::before,
-[data-slot="button"][data-variant="default"]::after,
-[data-slot="button"][data-variant="outline"]::after,
-[data-slot="button"][data-variant="secondary"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.2px solid color-mix(in srgb, var(--foreground) 82%, transparent);
-  border-radius: 10px 14px 8px 12px / 13px 8px 14px 9px;
-  pointer-events: none;
-  filter: url(#ink-wobble);
+  background: color-mix(in srgb, white 52%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+  border-radius: 10px;
 }
 
 [data-slot="card"] {
   position: relative;
   overflow: visible;
-  background: color-mix(in srgb, white 42%, transparent);
+  background: color-mix(in srgb, white 48%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
   box-shadow: none;
-  border-radius: 2px;
+  border-radius: 10px;
 }
 
 [data-slot="button"] {
@@ -182,15 +171,14 @@ footer {
   box-shadow: none;
 }
 
-[data-slot="button"][data-variant="default"],
 [data-slot="button"][data-variant="outline"],
 [data-slot="button"][data-variant="secondary"] {
-  border-color: transparent;
+  border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
 }
 
 [data-slot="badge"] {
   height: auto;
-  border-radius: 2px 4px 2px 3px;
+  border-radius: 6px;
   border: 1px solid color-mix(in srgb, var(--foreground) 28%, transparent);
   background: transparent;
   color: var(--foreground);

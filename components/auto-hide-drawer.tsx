@@ -5,11 +5,27 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type FocusEvent as ReactFocusEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, ChevronUp, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+function subscribeHeaderSlot() {
+  return () => {};
+}
+
+function getHeaderSlotSnapshot(): HTMLElement | null {
+  return typeof document !== "undefined"
+    ? document.getElementById("site-header-drawer-slot")
+    : null;
+}
+
+function getHeaderSlotServerSnapshot(): HTMLElement | null {
+  return null;
+}
 
 type DrawerControls = {
   close: () => void;
@@ -31,8 +47,19 @@ function useAutoHideDrawer({
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  const pointerInsideRef = useRef(false);
+  const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const suppressHoverUntilRef = useRef(0);
+  const openedAtRef = useRef(0);
+  const openRef = useRef(open);
+
   const setOpen = useCallback(
     (next: boolean) => {
+      if (next && !openRef.current) {
+        openedAtRef.current = Date.now();
+      }
       if (controlledOpen === undefined) {
         setInternalOpen(next);
       }
@@ -40,13 +67,6 @@ function useAutoHideDrawer({
     },
     [controlledOpen, onOpenChange],
   );
-
-  const panelRef = useRef<HTMLDivElement>(null);
-  const pointerInsideRef = useRef(false);
-  const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const suppressHoverUntilRef = useRef(0);
-  const openRef = useRef(open);
 
   useEffect(() => {
     openRef.current = open;
@@ -74,6 +94,14 @@ function useAutoHideDrawer({
     suppressHoverUntilRef.current = Date.now() + 350;
     setOpen(false);
   }, [clearTimers, setOpen]);
+
+  const toggleFromTrigger = useCallback(() => {
+    if (!openRef.current) {
+      openNow();
+    } else if (Date.now() - openedAtRef.current > 350) {
+      closeNow();
+    }
+  }, [closeNow, openNow]);
 
   const scheduleOpen = useCallback(() => {
     if (openTimerRef.current !== null) clearTimeout(openTimerRef.current);
@@ -158,6 +186,7 @@ function useAutoHideDrawer({
     panelRef,
     openNow,
     closeNow,
+    toggleFromTrigger,
     handleEnter,
     handleLeave,
     handlePanelBlurCapture,
@@ -165,7 +194,7 @@ function useAutoHideDrawer({
 }
 
 function useSiteHeaderHeight() {
-  const [headerHeight, setHeaderHeight] = useState(68);
+  const [headerHeight, setHeaderHeight] = useState(60);
 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>("header[data-site-header]");
@@ -215,11 +244,16 @@ export function TopAutoHideDrawer({
   children: ChildrenOrRender;
 }) {
   const headerHeight = useSiteHeaderHeight();
+  const headerSlot = useSyncExternalStore(
+    subscribeHeaderSlot,
+    getHeaderSlotSnapshot,
+    getHeaderSlotServerSnapshot,
+  );
   const {
     open,
     panelRef,
-    openNow,
     closeNow,
+    toggleFromTrigger,
     handleEnter,
     handleLeave,
     handlePanelBlurCapture,
@@ -227,14 +261,55 @@ export function TopAutoHideDrawer({
     controlledOpen,
     onOpenChange,
     openDelayMs: 160,
-    closeDelayMs: 180,
+    closeDelayMs: 220,
   });
 
   const content =
     typeof children === "function" ? children({ close: closeNow }) : children;
 
+  const triggerNode = (
+    <div
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      className="relative flex max-w-full items-center justify-center"
+    >
+      {open ? (
+        <div
+          aria-hidden="true"
+          className="absolute top-full right-0 left-0 h-5"
+        />
+      ) : null}
+      <button
+        type="button"
+        data-testid={triggerTestId}
+        aria-expanded={open}
+        onClick={toggleFromTrigger}
+        className={cn(
+          "relative z-10 inline-flex h-8 max-w-full items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors",
+          open
+            ? "border-foreground/35 bg-muted/80 text-foreground"
+            : "border-border/80 bg-white text-foreground hover:bg-muted/70",
+        )}
+      >
+        <SlidersHorizontal className="size-3 shrink-0 text-primary" aria-hidden="true" />
+        <span className="max-w-[55vw] truncate md:max-w-[260px] lg:max-w-[340px]">
+          {summary}
+        </span>
+        <ChevronDown
+          className={cn(
+            "size-3.5 shrink-0 text-muted-foreground transition-transform duration-150",
+            open && "rotate-180",
+          )}
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+  );
+
   return (
     <>
+      {headerSlot ? createPortal(triggerNode, headerSlot) : null}
+
       {open ? (
         <div
           aria-hidden="true"
@@ -242,33 +317,6 @@ export function TopAutoHideDrawer({
           onClick={closeNow}
         />
       ) : null}
-
-      <div
-        className="pointer-events-none fixed inset-x-0 z-30 flex justify-center"
-        style={{ top: `${headerHeight}px` }}
-      >
-        <div
-          onMouseEnter={handleEnter}
-          onMouseLeave={handleLeave}
-          className="pointer-events-auto relative flex justify-center"
-        >
-          <div aria-hidden="true" className="absolute top-0 z-0 h-2.5 w-[min(460px,64vw)]" />
-          <button
-            type="button"
-            data-testid={triggerTestId}
-            aria-expanded={open}
-            onClick={openNow}
-            className={cn(
-              "relative z-10 inline-flex h-7 items-center gap-1.5 rounded-b-xl border border-t-0 border-border/85 bg-white/95 px-3.5 text-xs font-medium text-foreground shadow-sm backdrop-blur transition-opacity duration-150 hover:bg-muted/70",
-              open && "pointer-events-none opacity-0",
-            )}
-          >
-            <SlidersHorizontal className="size-3 text-primary" aria-hidden="true" />
-            <span className="max-w-[70vw] truncate">{summary}</span>
-            <ChevronDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
 
       <div
         ref={panelRef}

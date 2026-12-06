@@ -244,6 +244,7 @@ async function assertPageHealth(page, label) {
 }
 
 async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky, context }) {
+  await page.locator(`[data-testid="${triggerTestId}"]`).waitFor({ state: "visible" });
   const checkGeom = () =>
     page.evaluate((tid) => {
       const header = document.querySelector("header[data-site-header]");
@@ -258,6 +259,7 @@ async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky,
       const gridRect = grid ? grid.getBoundingClientRect() : null;
       return {
         scrollY: window.scrollY,
+        headerTop: hRect ? hRect.top : null,
         headerBottom: hRect ? hRect.bottom : null,
         triggerTop: tRect ? tRect.top : null,
         triggerBottom: tRect ? tRect.bottom : null,
@@ -273,24 +275,27 @@ async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky,
   }
   const g0 = await checkGeom();
   assert(
-    g0.headerBottom !== null && g0.triggerTop !== null && g0.triggerBottom !== null,
+    g0.headerTop !== null &&
+      g0.headerBottom !== null &&
+      g0.triggerTop !== null &&
+      g0.triggerBottom !== null,
     `[${context}] Missing header or drawer trigger for geometry check: ${JSON.stringify(g0)}`,
   );
   assert(
-    g0.triggerTop >= g0.headerBottom - 1,
-    `[${context}] Pull-tab overlaps SiteHeader (${g0.triggerTop} < ${g0.headerBottom})`,
+    g0.triggerTop >= g0.headerTop - 1 && g0.triggerBottom <= g0.headerBottom + 1,
+    `[${context}] Drawer trigger not contained inside SiteHeader (${g0.triggerTop}..${g0.triggerBottom} vs ${g0.headerTop}..${g0.headerBottom})`,
   );
 
   if (checkSticky) {
     assert(g0.scrollY <= 2, `[${context}] Expected scrollY <= 2 on question load/switch, got ${g0.scrollY}`);
     assert(g0.figTop !== null, `[${context}] Missing .lab-figure-stage for sticky geometry check`);
     assert(
-      g0.figTop >= g0.triggerBottom + 2,
-      `[${context}] Initial figure overlaps pull-tab (${g0.figTop} < ${g0.triggerBottom + 2})`,
+      g0.figTop >= g0.headerBottom + 2,
+      `[${context}] Initial figure overlaps SiteHeader (${g0.figTop} < ${g0.headerBottom + 2})`,
     );
 
     const stickyTravel = (g0.gridHeight ?? 0) - (g0.stickyHeight ?? 0);
-    const engageOffset = Math.max(0, Math.ceil((g0.figTop ?? 104) - 104));
+    const engageOffset = Math.max(0, Math.ceil((g0.figTop ?? 72) - 72));
     const maxPageScroll = g0.maxPageScroll ?? 0;
     if (stickyTravel > 20 && maxPageScroll > engageOffset + 10) {
       const targetScroll = Math.min(240, maxPageScroll, engageOffset + Math.floor(stickyTravel - 8));
@@ -300,11 +305,9 @@ async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky,
         const gScroll = await checkGeom();
         assert(
           gScroll.figTop !== null &&
-            gScroll.triggerBottom !== null &&
             gScroll.headerBottom !== null &&
-            gScroll.figTop >= gScroll.triggerBottom + 2 &&
-            gScroll.figTop >= gScroll.headerBottom,
-          `[${context}] Sticky figure overlaps pull-tab or SiteHeader on scroll (${JSON.stringify(gScroll)})`,
+            gScroll.figTop >= gScroll.headerBottom + 2,
+          `[${context}] Sticky figure overlaps SiteHeader on scroll (${JSON.stringify(gScroll)})`,
         );
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.waitForTimeout(80);

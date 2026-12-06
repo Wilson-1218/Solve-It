@@ -456,23 +456,12 @@ async function runAudit(baseUrl, outDir, onlySet, domOnly = false) {
         if (!box) {
           throw new Error(`[${q.label}] ${code}: .lab-figure-stage boundingBox() is null`);
         }
-        const chromeBounds = await page.evaluate(() => {
-          const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-          const panelHidden =
-            document.querySelector('[data-testid="lab-drawer-panel"]')?.getAttribute("aria-hidden") === "true";
-          const triggerBottom = panelHidden
-            ? document.querySelector('[data-testid="lab-drawer-trigger"]')?.getBoundingClientRect().bottom ?? 0
-            : 0;
-          return { headerBottom, triggerBottom };
-        });
-        if (box.y < chromeBounds.headerBottom - 2) {
+        const headerBottom = await page.evaluate(
+          () => document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
+        );
+        if (box.y < headerBottom - 2) {
           throw new Error(
-            `[${q.label}] ${code}: sticky stage overlaps SiteHeader (box.y=${box.y.toFixed(1)} < headerBottom=${chromeBounds.headerBottom.toFixed(1)})`,
-          );
-        }
-        if (chromeBounds.triggerBottom > 0 && box.y < chromeBounds.triggerBottom - 2) {
-          throw new Error(
-            `[${q.label}] ${code}: sticky stage overlaps top drawer pull-tab (box.y=${box.y.toFixed(1)} < triggerBottom=${chromeBounds.triggerBottom.toFixed(1)})`,
+            `[${q.label}] ${code}: sticky stage overlaps SiteHeader (box.y=${box.y.toFixed(1)} < headerBottom=${headerBottom.toFixed(1)})`,
           );
         }
         const collisions = await measureCollisions(page);

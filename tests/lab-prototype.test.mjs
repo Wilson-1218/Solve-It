@@ -269,6 +269,7 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
   for (const angleId of ["dse-2026-p2-q38", "dse-2026-p2-q25", "dse-2025-p2-q38", "dse-2025-p2-q22"]) {
     const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
     assert.ok(proto);
+    const maxStep = Math.max(...proto.forwardSteps.map((s) => s.step));
     for (const step of proto.forwardSteps) {
       const specs = [
         proto.highlights[step.highlightId],
@@ -276,9 +277,13 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
       ];
       for (const spec of specs) {
         for (const ang of spec.angles || []) {
-          assert.ok(ang.label, `${angleId} step ${step.step}: expected numeric angle label`);
+          assert.ok(ang.label, `${angleId} step ${step.step}: expected angle label`);
           assert.ok(!ang.label.includes("∠"), `${angleId} step ${step.step}: label "${ang.label}" must not contain ∠`);
-          assert.match(ang.label, /^\d+°$/, `${angleId} step ${step.step}: expected degree value label, got ${ang.label}`);
+          if (angleId === "dse-2025-p2-q22" && step.step < maxStep) {
+            assert.match(ang.label, /^(\d+°|\d*x(\+\d+°)?)$/, `${angleId} step ${step.step}: expected degree or algebraic x label, got ${ang.label}`);
+          } else {
+            assert.match(ang.label, /^\d+°$/, `${angleId} step ${step.step}: expected degree value label, got ${ang.label}`);
+          }
         }
       }
     }

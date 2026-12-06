@@ -441,29 +441,38 @@ function OverlayElements({
         const coord = pts[pt.id];
         if (!coord) return null;
         const style = TONE_STYLE[pt.tone];
+        const lx = coord.x + (pt.labelOffset ? pt.labelOffset[0] : 0);
+        const ly = coord.y + (pt.labelOffset ? pt.labelOffset[1] : -16);
         return (
           <g key={`${keyPrefix}-pt-${index}`}>
-            <circle
-              cx={coord.x}
-              cy={coord.y}
-              r={11}
-              fill={style.fill}
-              stroke={style.ink}
-              strokeWidth={2}
-              className="lab-hl-ring"
-            />
-            <circle cx={coord.x} cy={coord.y} r={4.2} fill={style.ink} />
+            {!pt.dotHidden ? (
+              <>
+                <circle
+                  cx={coord.x}
+                  cy={coord.y}
+                  r={11}
+                  fill={style.fill}
+                  stroke={style.ink}
+                  strokeWidth={2}
+                  className="lab-hl-ring"
+                />
+                <circle cx={coord.x} cy={coord.y} r={4.2} fill={style.ink} />
+              </>
+            ) : null}
             {pt.label ? (
               <text
-                x={coord.x}
-                y={coord.y - 16}
+                x={lx}
+                y={ly}
                 textAnchor="middle"
+                dominantBaseline={pt.labelOffset ? "middle" : undefined}
                 fill={style.badgeText}
                 stroke="#ffffff"
                 strokeWidth={4}
                 paintOrder="stroke fill"
-                fontSize={12.5}
-                fontWeight={700}
+                fontFamily={pt.dotHidden ? "var(--font-serif)" : undefined}
+                fontStyle={pt.dotHidden ? "italic" : undefined}
+                fontSize={pt.dotHidden ? 17 : 12.5}
+                fontWeight={pt.dotHidden ? 600 : 700}
               >
                 {pt.label}
               </text>
@@ -527,6 +536,7 @@ export function LabFigureCanvas({
     const claimedSegTicks = new Set<string>();
     const claimedSegLabels = new Set<string>();
     const claimedPolyLabels = new Set<string>();
+    const claimedPoints = new Set<string>();
 
     if (activeHighlight) {
       for (const a of activeHighlight.angles || []) {
@@ -539,6 +549,15 @@ export function LabFigureCanvas({
       }
       for (const p of activeHighlight.polygons || []) {
         if (p.label) claimedPolyLabels.add(polygonKey(p.points));
+      }
+      for (const pt of activeHighlight.points || []) {
+        claimedPoints.add(pt.id);
+      }
+    }
+
+    for (const op of activeMarkOps) {
+      if (op.op === "addLabel" && typeof op.pointId === "string") {
+        claimedPoints.add(op.pointId);
       }
     }
 
@@ -570,6 +589,7 @@ export function LabFigureCanvas({
           };
         })
         .filter((p) => !(p.strokeHidden && p.fillHidden && !p.label));
+      const points = (item.overlay.points || []).filter((pt) => !claimedPoints.has(pt.id));
 
       for (const a of angles) claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
       for (const s of segments) {
@@ -581,13 +601,14 @@ export function LabFigureCanvas({
       for (const p of polygons) {
         if (p.label) claimedPolyLabels.add(polygonKey(p.points));
       }
+      for (const pt of points) claimedPoints.add(pt.id);
 
       const hasAny =
         angles.length > 0 ||
         segments.length > 0 ||
         polygons.length > 0 ||
-        (item.overlay.circleArcs?.length ?? 0) > 0 ||
-        (item.overlay.points?.length ?? 0) > 0;
+        points.length > 0 ||
+        (item.overlay.circleArcs?.length ?? 0) > 0;
       if (!hasAny) continue;
 
       revOut.push({
@@ -597,11 +618,12 @@ export function LabFigureCanvas({
           angles,
           segments,
           polygons,
+          points,
         },
       });
     }
     return revOut.reverse();
-  }, [persistentItems, activeHighlight, overlayPts]);
+  }, [persistentItems, activeHighlight, overlayPts, activeMarkOps]);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });

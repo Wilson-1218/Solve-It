@@ -54,6 +54,8 @@ export type HighlightPoint = {
   id: string;
   tone: HighlightTone;
   label?: string;
+  labelOffset?: [number, number];
+  dotHidden?: boolean;
 };
 
 export type HighlightSpec = {

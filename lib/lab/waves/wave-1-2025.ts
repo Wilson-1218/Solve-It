@@ -603,8 +603,8 @@ export const WAVE_1_2025: LabPrototype[] = [
       en: "Wave 1 · Parallel, Bisector & Cyclic Quad (Section A)",
     },
     title: {
-      "zh-HK": "2025 P2 Q22 · 設 $x$ 搬角成方程：連弦 $TV$ 接通圓內接四邊形",
-      en: "2025 P2 Q22 · Let ∠SRT = x: Join TV to Close Cyclic Quad RSTU",
+      "zh-HK": "2025 P2 Q22 · 設 $\\angle VTR = x$ 搬角：連弦 $TV$ 接通圓內接四邊形",
+      en: "2025 P2 Q22 · Let ∠VTR = x: Join TV to Close Cyclic Quad RSTU",
     },
     topicTag: {
       "zh-HK": "cp-11 圓的基本性質 · 圓內接四邊形對角與同弓形圓周角",
@@ -612,8 +612,8 @@ export const WAVE_1_2025: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "看到角平分線又只有兩個 $33^{\\circ}$ 已知角時，不要等數字自己出現：設被平分角為 $x$，連起輔助弦 $TV$ 把 $x$ 與 $33^{\\circ}$ 搬到頂點 $T$，再用圓內接四邊形 $RSTU$ 對角之和 $180^{\\circ}$ 一口氣解出 $x=38^{\\circ}$！",
-      en: "With an angle bisector and two $33^{\\circ}$ angles, let the bisected angle be $x$. Drawing chord $TV$ carries $x$ and $33^{\\circ}$ to vertex $T$, closing $2x + (x + 66^{\\circ}) = 180^{\\circ}$ on cyclic quadrilateral $RSTU$!",
+        "先用三角形內角和盯緊目標 $\\angle RUT$ 所在的 $\\triangle URT$；連輔助弦 $TV$ 設 $\\angle VTR = x$，由同弓形圓周角得 $\\angle VTU = 33^{\\circ}$ 與 $\\angle VUR = x$，再用平行線內錯角與角平分線把 $x$ 搬成 $\\angle URT = \\angle SRT = x$，最後以圓內接四邊形 $RSTU$ 對角互補解出 $x = 38^{\\circ}$！",
+      en: "Start from $\\angle RUT$ in $\\triangle URT$: join $TV$ and let $\\angle VTR = x$ so same-segment angles give $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$. Parallel alternate angles and the bisector yield $\\angle URT = \\angle SRT = x$, closing $2x + (x + 66^{\\circ}) = 180^{\\circ}$ on cyclic quad $RSTU$!",
     },
     stemSegments: [
       { text: { "zh-HK": "在圖中，$RSTUV$ 為一圓。已知 ", en: "In the figure, $RSTUV$ is a circle. It is given that " } },
@@ -715,18 +715,18 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$RT$ bisects $\\angle SRU$",
         },
         translation: {
-          "zh-HK": "兩隻等角暫時未知度數，直接設 $\\angle SRT = \\angle URT = x$，則整隻對角 $\\angle SRU = 2x$！",
-          en: "When equal angles lack values, set $\\angle SRT = \\angle URT = x$, so $\\angle SRU = 2x$!",
+          "zh-HK": "兩隻等角暫未知道數值，但一旦用代數將 $x$ 搬進 $\\angle URT$，角平分線就立刻給出 $\\angle SRT = \\angle URT = x$，令整隻對角 $\\angle SRU = 2x$！",
+          en: "Once $x$ reaches $\\angle URT$, the bisector forces $\\angle SRT = \\angle URT = x$, making opposite angle $\\angle SRU = 2x$!",
         },
         figureAction: {
-          "zh-HK": "設圓周頂點 $R$ 處兩隻等角皆為 $x$",
-          en: "Label both halves at $R$ as $x$",
+          "zh-HK": "見頂點 $R$ 雙弧平分角：兩半相等 $\\angle SRT = \\angle URT = x$",
+          en: "Equal bisected halves at $R$: $\\angle SRT = \\angle URT = x$",
         },
         highlightId: "h-let-x",
         reasonChips: [
           {
             id: "rc-q22-25-t1",
-            label: { "zh-HK": "設 ∠SRT = ∠URT = x", en: "Let ∠SRT = ∠URT = x" },
+            label: { "zh-HK": "角平分線 (∠SRT = ∠URT = x)", en: "Angle bisector (∠SRT = ∠URT = x)" },
             highlightId: "h-let-x",
           },
         ],
@@ -738,12 +738,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$RT \\parallel VU$",
         },
         translation: {
-          "zh-HK": "平行弦配對角線 $UR$ 截出 Z 形內錯角：$\\angle VUR = \\angle URT = x$！",
-          en: "Parallel chords cut by $UR$ give alternate angles: $\\angle VUR = \\angle URT = x$!",
+          "zh-HK": "平行弦配截線 $UR$ 截出 Z 形內錯角：$\\angle URT = \\angle VUR$！這條通道正好把同弓形搬到 $\\angle VUR$ 的 $x$ 送進 $\\triangle URT$ 的頂點 $R$！",
+          en: "Parallel chords cut by $UR$ form alternate angles $\\angle URT = \\angle VUR = x$, sending $x$ straight into $\\triangle URT$!",
         },
         figureAction: {
-          "zh-HK": "將右下 $x$ 沿截線 $UR$ 送到左上 $\\angle VUR = x$",
-          en: "Carry $x$ along transversal $UR$ to $\\angle VUR$",
+          "zh-HK": "沿截線 $UR$ 看 Z 形內錯角：$\\angle VUR = x \\implies \\angle URT = x$",
+          en: "Alternate angles along $UR$: $\\angle VUR = x \\implies \\angle URT = x$",
         },
         highlightId: "h-alt-x",
         reasonChips: [
@@ -757,16 +757,16 @@ export const WAVE_1_2025: LabPrototype[] = [
       {
         id: "t-angles",
         cue: {
-          "zh-HK": "$\\angle RTS = \\angle URV = 33^{\\circ}$（連弦 $TV$ 收角於四邊形 $RSTU$）",
-          en: "$\\angle RTS = \\angle URV = 33^{\\circ}$ (join $TV$ into cyclic quad $RSTU$)",
+          "zh-HK": "$\\angle RTS = \\angle URV = 33^{\\circ}$（連弦 $TV$ 設 $\\angle VTR = x$ 收角於四邊形 $RSTU$）",
+          en: "$\\angle RTS = \\angle URV = 33^{\\circ}$ (join $TV$, let $\\angle VTR = x$)",
         },
         translation: {
-          "zh-HK": "連輔助弦 $TV$：同弓形圓周角把 $\\angle VUR=x$ 搬到 $\\angle RTV=x$，把 $\\angle URV=33^{\\circ}$ 搬到 $\\angle VTU=33^{\\circ}$！整隻 $\\angle STU = x + 66^{\\circ}$ 與 $\\angle SRU = 2x$ 剛好是圓內接四邊形對角！",
-          en: "Drawing $TV$ moves $\\angle VUR=x$ to $\\angle RTV=x$ and $\\angle URV=33^{\\circ}$ to $\\angle VTU=33^{\\circ}$. Opposite angles $\\angle SRU = 2x$ and $\\angle STU = x + 66^{\\circ}$ sum to $180^{\\circ}$!",
+          "zh-HK": "連輔助弦 $TV$ 並設 $\\angle VTR = x$：同弓形圓周角得 $\\angle VTU = \\angle URV = 33^{\\circ}$ 與 $\\angle VUR = \\angle VTR = x$，再用內錯角與角平分線得 $\\angle URT = \\angle SRT = x$，圓內接四邊形 $RSTU$ 對角 $\\angle SRU = 2x$ 與 $\\angle STU = x + 66^{\\circ}$ 立即互補！",
+          en: "Join $TV$ and let $\\angle VTR = x$: same-segment angles give $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$, then parallel chords + bisector yield $\\angle URT = \\angle SRT = x$, closing cyclic quad $RSTU$ ($2x + x + 66^{\\circ} = 180^{\\circ}$)!",
         },
         figureAction: {
-          "zh-HK": "連弦 $TV$ 湊出 $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$，對接圓內接四邊形 $RSTU$",
-          en: "Join $TV$ to build $\\angle STU = x + 66^{\\circ}$ inside cyclic quad $RSTU$",
+          "zh-HK": "連弦 $TV$ 並閉合圓內接四邊形 $RSTU$ 對角 $2x$ 與 $x + 66^{\\circ}$",
+          en: "Join $TV$ and pair opposite angles $2x$ and $x + 66^{\\circ}$ in cyclic quad $RSTU$",
         },
         highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
@@ -783,25 +783,62 @@ export const WAVE_1_2025: LabPrototype[] = [
         id: "q22-25-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：求 $\\angle RUT$", en: "Goal: find $\\angle RUT$" },
+        targetExpr: {
+          "zh-HK": "目標：求 $\\angle RUT$（先用 $\\triangle URT$ 內角和）",
+          en: "Goal: find $\\angle RUT$ (via angle sum of $\\triangle URT$)",
+        },
         questionPrompt: {
-          "zh-HK": "所求角 $\\angle RUT$ 在 $\\triangle URT$ 裡面，如果能知道旁邊兩角 $\\angle URT$ 與 $\\angle RTU$，內角和就直接算出！",
-          en: "Target $\\angle RUT$ sits inside $\\triangle URT$; finding $\\angle URT$ and $\\angle RTU$ gives it right away.",
+          "zh-HK": "所求角 $\\angle RUT$ 位於 $\\triangle URT$ 內。如果用「三角形內角和」表示 $\\angle RUT = 180^{\\circ} - \\angle RTU - \\angle URT$，我們需要找出哪兩隻角？",
+          en: "Target $\\angle RUT$ sits inside $\\triangle URT$. Using angle sum $\\angle RUT = 180^{\\circ} - \\angle RTU - \\angle URT$, which two angles do we need?",
         },
         move: {
-          "zh-HK": "連輔助弦 $TV$ 來解構頂點 $T$ 的角：同弓形圓周角使 $\\angle VTU = \\angle URV = 33^{\\circ}$ 且 $\\angle RTV = \\angle VUR = x$！",
-          en: "Draw chord $TV$ to break down $\\angle RTU$: $\\angle VTU = 33^{\\circ}$ and $\\angle RTV = \\angle VUR = x$!",
+          "zh-HK": "先鎖定 $\\triangle URT$ 另外兩隻內角 $\\angle RTU$ 與 $\\angle URT$；只要把它們都用未知數表示並求出數值，就能用三角形內角和算出 $\\angle RUT$！",
+          en: "Focus on the other two angles $\\angle RTU$ and $\\angle URT$ in $\\triangle URT$; once we express and solve them, angle sum gives $\\angle RUT$!",
         },
         needsLabel: {
-          "zh-HK": "$\\triangle URT$ 另外兩角分別是 $x$ 與 $x+33^{\\circ}$，只差算出 $x$！",
-          en: "Other two angles in $\\triangle URT$ are $x$ and $x+33^{\\circ}$ — just solve for $x$!",
+          "zh-HK": "需要先解構頂點 $T$ 的 $\\angle RTU$ 與頂點 $R$ 的 $\\angle URT$",
+          en: "Express $\\angle RTU$ at $T$ and $\\angle URT$ at $R$",
+        },
+        highlightId: "h-s3-q22-l0",
+        reasonChips: [
+          {
+            id: "rc-q22-25-l0",
+            label: { "zh-HK": "三角形內角和 / ∠ sum of △URT", en: "∠ sum of △URT" },
+            highlightId: "h-s3-q22-l0",
+          },
+        ],
+      },
+      {
+        id: "q22-25-l1",
+        layer: 1,
+        kind: "subgoal",
+        targetExpr: {
+          "zh-HK": "連弦 $TV$ 並設 $\\angle VTR = x$，拆出 $\\angle RTU = x + 33^{\\circ}$",
+          en: "Join $TV$, let $\\angle VTR = x$ so $\\angle RTU = x + 33^{\\circ}$",
+        },
+        questionPrompt: {
+          "zh-HK": "頂點 $T$ 的 $\\angle RTU$ 暫時沒有角度，試連輔助弦 $TV$ 把它拆成 $\\angle VTR + \\angle VTU$，會有什麼發現？",
+          en: "$\\angle RTU$ at vertex $T$ lacks an angle — if we draw chord $TV$ to split it into $\\angle VTR + \\angle VTU$, what appears?",
+        },
+        move: {
+          "zh-HK": "設 $\\angle VTR = x$；同時由「同弓形內的圓周角」（同對弧 $UV$）得 $\\angle VTU = \\angle URV = 33^{\\circ}$，於是 $\\angle RTU = x + 33^{\\circ}$！",
+          en: "Let $\\angle VTR = x$; angles in the same segment on arc $UV$ give $\\angle VTU = \\angle URV = 33^{\\circ}$, so $\\angle RTU = x + 33^{\\circ}$!",
+        },
+        needsLabel: {
+          "zh-HK": "已將 $\\angle RTU$ 表示成 $x + 33^{\\circ}$，接著把 $x$ 搬往 $\\angle URT$",
+          en: "Now $\\angle RTU = x + 33^{\\circ}$; transfer $x$ toward $\\angle URT$",
         },
         highlightId: "h-same-seg-tv",
         reasonChips: [
           {
-            id: "rc-q22-25-l0",
-            label: { "zh-HK": "連弦 TV 與同弓形圓周角", en: "Join TV & ∠s in same segment" },
+            id: "rc-q22-25-l1a",
+            label: { "zh-HK": "連弦 TV，設 ∠VTR = x", en: "Join TV, let ∠VTR = x" },
             highlightId: "h-same-seg-tv",
+          },
+          {
+            id: "rc-q22-25-l1b",
+            label: { "zh-HK": "同弓形內的圓周角 (∠VTU = 33°)", en: "∠s in same segment (∠VTU = 33°)" },
+            highlightId: "h-s3-q22-vtu",
           },
         ],
         unlockAuxOps: [
@@ -809,25 +846,88 @@ export const WAVE_1_2025: LabPrototype[] = [
         ],
       },
       {
-        id: "q22-25-l1",
-        layer: 1,
+        id: "q22-25-l2",
+        layer: 2,
+        kind: "subgoal",
+        targetExpr: {
+          "zh-HK": "由同弓形內的圓周角得知 $\\angle VUR = x$",
+          en: "Angles in the same segment give $\\angle VUR = x$",
+        },
+        questionPrompt: {
+          "zh-HK": "剛剛設了 $\\angle VTR = x$（對着弧 $VR$），圓周上還有哪一隻角也對着同一段弧 $VR$？",
+          en: "We set $\\angle VTR = x$ on arc $VR$; which other inscribed angle stands on the same arc $VR$?",
+        },
+        move: {
+          "zh-HK": "由「同弓形內的圓周角」（同對弧 $VR$），直接得知 $\\angle VUR = \\angle VTR = x$！這隻角剛好靠在平行弦 $VU$ 上。",
+          en: "By angles in the same segment (arc $VR$), $\\angle VUR = \\angle VTR = x$, right next to parallel chord $VU$!",
+        },
+        needsLabel: {
+          "zh-HK": "已有 $\\angle VUR = x$，下一步配合 $RT \\parallel VU$ 推出 $\\angle URT$ 與 $\\angle SRT$",
+          en: "With $\\angle VUR = x$, use $RT \\parallel VU$ to deduce $\\angle URT$ and $\\angle SRT$",
+        },
+        highlightId: "h-s3-q22-vur",
+        reasonChips: [
+          {
+            id: "rc-q22-25-l2",
+            label: { "zh-HK": "同弓形內的圓周角 (∠VUR = x)", en: "∠s in same segment (∠VUR = x)" },
+            highlightId: "h-s3-q22-vur",
+          },
+        ],
+      },
+      {
+        id: "q22-25-l3",
+        layer: 3,
+        kind: "subgoal",
+        targetExpr: {
+          "zh-HK": "由內錯角與角平分線得知 $\\angle URT = \\angle SRT = x$",
+          en: "Alt. angles & bisector give $\\angle URT = \\angle SRT = x$",
+        },
+        questionPrompt: {
+          "zh-HK": "已知 $\\angle VUR = x$、$RT \\parallel VU$ 且 $RT$ 平分 $\\angle SRU$，可以把頂點 $R$ 處兩隻角寫成什麼？",
+          en: "Given $\\angle VUR = x$, $RT \\parallel VU$, and $RT$ bisecting $\\angle SRU$, what do both halves at $R$ equal?",
+        },
+        move: {
+          "zh-HK": "由平行線內錯角（$RT \\parallel VU$）得 $\\angle URT = \\angle VUR = x$；再由角平分線得 $\\angle SRT = \\angle URT = x$，所以整隻 $\\angle SRU = 2x$！",
+          en: "Alternate angles ($RT \\parallel VU$) give $\\angle URT = x$; angle bisector gives $\\angle SRT = \\angle URT = x$, so $\\angle SRU = 2x$!",
+        },
+        needsLabel: {
+          "zh-HK": "圖中各角都已用 $x$ 表達，只差列出方程解出 $x$",
+          en: "All required angles are in terms of $x$; close the equation to solve $x$",
+        },
+        highlightId: "h-s3-q22-urt-srt",
+        reasonChips: [
+          {
+            id: "rc-q22-25-l3a",
+            label: { "zh-HK": "平行線內錯角 (∠URT = x)", en: "alt. ∠s (∠URT = x)" },
+            highlightId: "h-alt-x",
+          },
+          {
+            id: "rc-q22-25-l3b",
+            label: { "zh-HK": "角平分線 (∠SRT = ∠URT = x)", en: "bisector (∠SRT = ∠URT = x)" },
+            highlightId: "h-let-x",
+          },
+        ],
+      },
+      {
+        id: "q22-25-l4",
+        layer: 4,
         kind: "given",
         targetExpr: {
           "zh-HK": "閉合方程：用圓內接四邊形 $RSTU$ 解出 $x$",
           en: "Close equation: solve $x$ via cyclic quad $RSTU$",
         },
         questionPrompt: {
-          "zh-HK": "我們把 $R,S,T,U$ 圍成圓內接四邊形看：頂角 $\\angle SRU = 2x$，而對面 $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$！",
-          en: "Look at cyclic quad $RSTU$: $\\angle SRU = 2x$ sits opposite $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$!",
+          "zh-HK": "把 $R, S, T, U$ 視為圓內接四邊形：對角 $\\angle SRU = 2x$，對面的 $\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU$ 是多少？",
+          en: "In cyclic quad $RSTU$: $\\angle SRU = 2x$ sits opposite $\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU$ — what is $\\angle STU$?",
         },
         move: {
-          "zh-HK": "由圓內接四邊形對角互補得 $2x + x + 66^{\\circ} = 180^{\\circ} \\implies x = 38^{\\circ}$，立刻倒推完成全題！",
-          en: "Opposite angles sum to $180^{\\circ}$: $3x + 66^{\\circ} = 180^{\\circ} \\implies x = 38^{\\circ}$!",
+          "zh-HK": "$\\angle STU = 33^{\\circ} + x + 33^{\\circ} = x + 66^{\\circ}$！由圓內接四邊形對角互補得 $2x + (x + 66^{\\circ}) = 180^{\\circ} \\implies x = 38^{\\circ}$，全部倒推閉合！",
+          en: "$\\angle STU = 33^{\\circ} + x + 33^{\\circ} = x + 66^{\\circ}$; opposite angles sum to $180^{\\circ}$: $2x + (x + 66^{\\circ}) = 180^{\\circ} \\implies x = 38^{\\circ}$!",
         },
         highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
           {
-            id: "rc-q22-25-l1",
+            id: "rc-q22-25-l4",
             label: { "zh-HK": "圓內接四邊形對角 / opp. ∠s, cyclic quad", en: "opp. ∠s, cyclic quad RSTU" },
             highlightId: "h-s2-cyclic-rstu",
           },
@@ -837,26 +937,38 @@ export const WAVE_1_2025: LabPrototype[] = [
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "設 $x$ 搬角並由圓內接四邊形解出 $x = 38^{\\circ}$", en: "Set up equation for $x = 38^{\\circ}$" },
+        title: {
+          "zh-HK": "連弦 $TV$，設 $\\angle VTR = x$，由同弓形圓周角得 $\\angle VTU = 33^{\\circ}$ 與 $\\angle VUR = x$",
+          en: "Join $TV$, let $\\angle VTR = x$, and find $\\angle VTU = 33^{\\circ}$ & $\\angle VUR = x$",
+        },
         latex: [
-          "\\text{設 } \\angle SRT = \\angle URT = x,\\quad \\angle VUR = x\\ (\\text{內錯角})",
-          "\\text{連 } TV:\\ \\angle RTV = x,\\ \\angle VTU = 33^{\\circ}\\ (\\text{同弓形})",
-          "2x + (33^{\\circ} + x + 33^{\\circ}) = 180^{\\circ} \\implies 3x = 114^{\\circ} \\implies x = 38^{\\circ}",
+          "\\text{連 } TV\\text{，設 } \\angle VTR = x",
+          "\\angle VTU = \\angle URV = 33^{\\circ},\\quad \\angle VUR = \\angle VTR = x\\ (\\text{同弓形內的圓周角})",
         ],
         explanation: {
-          "zh-HK": "先用角平分線與平行線內錯角標出 $x$，連 $TV$ 後用同弓形圓周角匯入頂點 $T$，最後由 $RSTU$ 對角互補解得 $x=38^{\\circ}$。",
-          en: "Let $\\angle SRT = \\angle URT = x$, transfer to $\\angle VUR$ and $\\angle RTV$, and solve $2x + (x + 66^{\\circ}) = 180^{\\circ} \\implies x = 38^{\\circ}$.",
+          "zh-HK": "連輔助弦 $TV$ 並設 $\\angle VTR = x$，利用同弓形內的圓周角先取得 $\\angle VTU = 33^{\\circ}$ 與 $\\angle VUR = x$。",
+          en: "Join chord $TV$ and let $\\angle VTR = x$; angles in the same segment give $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$.",
         },
-        highlightId: "h-cyclic-rstu",
+        highlightId: "h-fwd-q22-25-step1",
         reasonChips: [
           {
             id: "rc-q22-25-f1a",
-            label: { "zh-HK": "內錯角與同弓形圓周角得 x = 38°", en: "alt. ∠s & cyclic quad → x = 38°" },
-            highlightId: "h-cyclic-rstu",
+            label: { "zh-HK": "同弓形內的圓周角 (∠VTU = 33°)", en: "∠s in same segment (∠VTU = 33°)" },
+            highlightId: "h-s3-q22-vtu",
             derivedOverlay: {
               angles: [
-                { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 22, label: "38°", labelOffset: [-6, 4] },
-                { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 24, label: "38°", labelOffset: [8, -4] },
+                { vertex: "T", arm1: "V", arm2: "U", tone: "derived", radius: 50, label: "33°", labelOffset: [0, -2] },
+              ],
+            },
+          },
+          {
+            id: "rc-q22-25-f1b",
+            label: { "zh-HK": "同弓形內的圓周角 (∠VUR = ∠VTR = x)", en: "∠s in same segment (∠VUR = x)" },
+            highlightId: "h-s3-q22-vur",
+            derivedOverlay: {
+              angles: [
+                { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 36, label: "x", labelOffset: [8, 2] },
+                { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 24, label: "x", labelOffset: [8, -4] },
               ],
             },
           },
@@ -864,21 +976,37 @@ export const WAVE_1_2025: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "算出 $\\angle RTU$", en: "Compute $\\angle RTU$" },
-        latex: "\\angle RTU = \\angle RTV + \\angle VTU = 38^{\\circ} + 33^{\\circ} = 71^{\\circ}",
-        explanation: {
-          "zh-HK": "把剛剛搬到頂點 $T$ 的兩小角相加，得 $\\angle RTU = 71^{\\circ}$。",
-          en: "Sum the two pieces at vertex $T$ to get $\\angle RTU = 71^{\\circ}$.",
+        title: {
+          "zh-HK": "由平行線內錯角與角平分線得 $\\angle URT = \\angle SRT = x$",
+          en: "Get $\\angle URT = \\angle SRT = x$ via alt. angles & bisector",
         },
-        highlightId: "h-fwd-q22-25-rtu",
+        latex: [
+          "\\angle URT = \\angle VUR = x\\ (\\text{內錯角},\\ RT \\parallel VU)",
+          "\\angle SRT = \\angle URT = x\\ (\\text{角平分線}) \\implies \\angle SRU = 2x",
+        ],
+        explanation: {
+          "zh-HK": "將 $\\angle VUR = x$ 經平行線內錯角送到 $\\angle URT = x$，再由角平分線得 $\\angle SRT = x$，合併出對角 $\\angle SRU = 2x$。",
+          en: "Alternate angles carry $x$ to $\\angle URT$, and the angle bisector gives $\\angle SRT = x$, so $\\angle SRU = 2x$.",
+        },
+        highlightId: "h-s3-q22-urt-srt",
         reasonChips: [
           {
-            id: "rc-q22-25-f2",
-            label: { "zh-HK": "合成角度 38° + 33° = 71°", en: "∠RTU = 38° + 33° = 71°" },
-            highlightId: "h-fwd-q22-25-rtu",
+            id: "rc-q22-25-f2a",
+            label: { "zh-HK": "平行線內錯角 (∠URT = x)", en: "alt. ∠s (∠URT = x)" },
+            highlightId: "h-alt-x",
             derivedOverlay: {
               angles: [
-                { vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 38, label: "71°", labelOffset: [10, -8] },
+                { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 26, label: "x", labelOffset: [-8, 2] },
+              ],
+            },
+          },
+          {
+            id: "rc-q22-25-f2b",
+            label: { "zh-HK": "角平分線 (∠SRT = x)", en: "bisector (∠SRT = x)" },
+            highlightId: "h-let-x",
+            derivedOverlay: {
+              angles: [
+                { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 26, doubleArc: true, label: "x", labelOffset: [2, 10] },
               ],
             },
           },
@@ -886,16 +1014,69 @@ export const WAVE_1_2025: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "在 $\\triangle URT$ 算出所求 $\\angle RUT$", en: "Solve $\\angle RUT$ in $\\triangle URT$" },
+        title: {
+          "zh-HK": "由圓內接四邊形 $RSTU$ 對角互補解出 $x = 38^{\\circ}$",
+          en: "Solve $x = 38^{\\circ}$ from cyclic quad $RSTU$",
+        },
+        latex: [
+          "\\angle STU = 33^{\\circ} + x + 33^{\\circ} = x + 66^{\\circ}",
+          "2x + (x + 66^{\\circ}) = 180^{\\circ} \\implies 3x = 114^{\\circ} \\implies x = 38^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "在圓內接四邊形 $RSTU$ 中，對角 $\\angle SRU = 2x$ 與 $\\angle STU = x + 66^{\\circ}$ 互補，解得 $x = 38^{\\circ}$。",
+          en: "In cyclic quad $RSTU$, opposite angles $\\angle SRU = 2x$ and $\\angle STU = x + 66^{\\circ}$ sum to $180^{\\circ}$, yielding $x = 38^{\\circ}$.",
+        },
+        highlightId: "h-cyclic-rstu",
+        reasonChips: [
+          {
+            id: "rc-q22-25-f3",
+            label: { "zh-HK": "圓內接四邊形對角互補 → x = 38°", en: "opp. ∠s, cyclic quad → x = 38°" },
+            highlightId: "h-cyclic-rstu",
+            derivedOverlay: {
+              angles: [
+                { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 36, label: "38°", labelOffset: [10, 2] },
+                { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 24, label: "38°", labelOffset: [8, -4] },
+                { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 26, label: "38°", labelOffset: [-10, 2] },
+                { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 26, label: "38°", labelOffset: [2, 14] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "算出 $\\angle RTU = 71^{\\circ}$", en: "Compute $\\angle RTU = 71^{\\circ}$" },
+        latex: "\\angle RTU = \\angle VTR + \\angle VTU = 38^{\\circ} + 33^{\\circ} = 71^{\\circ}",
+        explanation: {
+          "zh-HK": "把頂點 $T$ 處的 $\\angle VTR = 38^{\\circ}$ 與 $\\angle VTU = 33^{\\circ}$ 相加，得 $\\angle RTU = 71^{\\circ}$。",
+          en: "Sum the two pieces at vertex $T$ ($38^{\\circ} + 33^{\\circ}$) to get $\\angle RTU = 71^{\\circ}$.",
+        },
+        highlightId: "h-fwd-q22-25-rtu",
+        reasonChips: [
+          {
+            id: "rc-q22-25-f4",
+            label: { "zh-HK": "合成角度 38° + 33° = 71°", en: "∠RTU = 38° + 33° = 71°" },
+            highlightId: "h-fwd-q22-25-rtu",
+            derivedOverlay: {
+              angles: [
+                { vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 74, label: "71°", labelOffset: [16, -12] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 5,
+        title: { "zh-HK": "在 $\\triangle URT$ 由三角形內角和求得 $\\angle RUT = 71^{\\circ}$", en: "Solve $\\angle RUT = 71^{\\circ}$ in $\\triangle URT$" },
         latex: "\\angle RUT = 180^{\\circ} - 38^{\\circ} - 71^{\\circ} = 71^{\\circ}\\quad (\\text{選 D})",
         explanation: {
-          "zh-HK": "對 $\\triangle URT$ 用三角形內角和，扣去 $38^{\\circ}$ 與 $71^{\\circ}$，得 $\\angle RUT = 71^{\\circ}$（選 D）。",
+          "zh-HK": "最後回到 $\\triangle URT$ 用三角形內角和，扣去 $\\angle URT = 38^{\\circ}$ 與 $\\angle RTU = 71^{\\circ}$，得 $\\angle RUT = 71^{\\circ}$（選 D）。",
           en: "By angle sum of $\\triangle URT$, $\\angle RUT = 180^{\\circ} - 38^{\\circ} - 71^{\\circ} = 71^{\\circ}$ (Option D).",
         },
         highlightId: "h-fwd-q22-25-final",
         reasonChips: [
           {
-            id: "rc-q22-25-f3",
+            id: "rc-q22-25-f5",
             label: { "zh-HK": "三角形內角和 / ∠ sum of △URT", en: "∠ sum of △URT" },
             highlightId: "h-fwd-q22-25-final",
             derivedOverlay: {
@@ -908,8 +1089,8 @@ export const WAVE_1_2025: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "圓內既有角平分線又有平行弦時，先把等角設為 $x$，再連弦把全部相關的圓周角搬到一個「圓內接四邊形」的對角上列方程，是最穩快的通法。",
-      en: "When an angle bisector and parallel chords meet in a circle, label the equal angle $x$ and draw a chord so all pieces land in opposite angles of a cyclic quadrilateral.",
+      "zh-HK": "目標角在三角內卻缺角時，先盯緊所需的兩隻內角，再連輔助弦設其中一小角為 $x$，利用同弓形、平行線與角平分線把 $x$ 串到圓內接四邊形對角列方程！",
+      en: "When the target angle sits inside a triangle with missing pieces, join an auxiliary chord to let one wedge be $x$, chase $x$ via same-segment/alternate/bisector angles, and close the equation with a cyclic quadrilateral.",
     },
     commonTrap: {
       "zh-HK": "以為 $x = 38^{\\circ}$ 後只加 $33^{\\circ}$ 而漏了一步計算，錯將中途數當成 $36^{\\circ}$、$49^{\\circ}$ 或把半個 $2x$ 誤當答案。",
@@ -973,35 +1154,48 @@ export const WAVE_1_2025: LabPrototype[] = [
       },
       "h-let-x": {
         id: "h-let-x",
-        caption: { "zh-HK": "設 $\\angle SRT = \\angle URT = x$，故 $\\angle SRU = 2x$", en: "Let $\\angle SRT = \\angle URT = x$, so $\\angle SRU = 2x$" },
+        caption: { "zh-HK": "角平分線：$RT$ 平分 $\\angle SRU$ 且 $\\angle URT = x \\implies \\angle SRT = x$", en: "Bisector gives $\\angle SRT = \\angle URT = x$" },
         segments: [
           { a: "R", b: "S", tone: "derived" },
           { a: "R", b: "T", tone: "derived" },
           { a: "R", b: "U", tone: "derived" },
         ],
         angles: [
-          { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 24, doubleArc: true, label: "x" },
-          { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 24, doubleArc: true, label: "x" },
+          { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 26, doubleArc: true, label: "x", labelOffset: [2, 10] },
+          { vertex: "R", arm1: "T", arm2: "U", tone: "secondary", radius: 26, doubleArc: true, label: "x", labelOffset: [-8, 2] },
         ],
       },
       "h-alt-x": {
         id: "h-alt-x",
-        caption: { "zh-HK": "平行線內錯角：$RT \\parallel VU \\implies \\angle VUR = \\angle URT = x$", en: "Alternate angles ($RT \\parallel VU$): $\\angle VUR = x$" },
+        caption: { "zh-HK": "平行線內錯角：$RT \\parallel VU \\implies \\angle URT = \\angle VUR = x$", en: "Alternate angles ($RT \\parallel VU$): $\\angle URT = \\angle VUR = x$" },
         segments: [
           { a: "T", b: "R", tone: "derived", parallelCount: 1 },
           { a: "U", b: "V", tone: "derived", parallelCount: 1 },
           { a: "R", b: "U", tone: "secondary", dashed: true },
         ],
         angles: [
-          { vertex: "R", arm1: "T", arm2: "U", tone: "secondary", radius: 24, label: "x" },
-          { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 24, label: "x", labelOffset: [8, -4] },
+          { vertex: "U", arm1: "V", arm2: "R", tone: "secondary", radius: 24, label: "x", labelOffset: [8, -4] },
+          { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 26, label: "x", labelOffset: [-8, 2] },
+        ],
+      },
+      "h-s3-q22-l0": {
+        id: "h-s3-q22-l0",
+        caption: {
+          "zh-HK": "在 $\\triangle URT$ 中，由內角和知求出 $\\angle RTU$ 與 $\\angle URT$ 即可得 $\\angle RUT$",
+          en: "In $\\triangle URT$, finding $\\angle RTU$ and $\\angle URT$ unlocks $\\angle RUT$",
+        },
+        polygons: [{ points: ["U", "R", "T"], tone: "derived" }],
+        angles: [
+          { vertex: "U", arm1: "R", arm2: "T", tone: "target", radius: 28, label: "?", labelOffset: [8, 4] },
+          { vertex: "T", arm1: "R", arm2: "U", tone: "secondary", radius: 38, label: "∠RTU", labelOffset: [12, -10] },
+          { vertex: "R", arm1: "T", arm2: "U", tone: "secondary", radius: 28, label: "∠URT", labelOffset: [-16, 4] },
         ],
       },
       "h-same-seg-tv": {
         id: "h-same-seg-tv",
         caption: {
-          "zh-HK": "連輔助弦 $TV$：同弓形圓周角得 $\\angle RTV = x$ 與 $\\angle VTU = 33^{\\circ}$",
-          en: "Join chord $TV$: $\\angle RTV = x$ and $\\angle VTU = 33^{\\circ}$ by same-segment theorem",
+          "zh-HK": "連輔助弦 $TV$ 設 $\\angle VTR = x$，並由同弓形圓周角得 $\\angle VTU = 33^{\\circ}$",
+          en: "Join chord $TV$, let $\\angle VTR = x$, and get $\\angle VTU = 33^{\\circ}$",
         },
         segments: [
           { a: "T", b: "V", tone: "auxiliary", dashed: true, label: "連 TV", labelOffset: [16, -24] },
@@ -1009,8 +1203,80 @@ export const WAVE_1_2025: LabPrototype[] = [
           { a: "U", b: "T", tone: "target" },
         ],
         angles: [
-          { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 38, label: "x", labelOffset: [4, -2] },
-          { vertex: "T", arm1: "V", arm2: "U", tone: "secondary", radius: 56, label: "33°", labelOffset: [-6, -4] },
+          { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 36, label: "x", labelOffset: [8, 2] },
+          { vertex: "T", arm1: "V", arm2: "U", tone: "secondary", radius: 50, label: "33°", labelOffset: [0, -2] },
+        ],
+      },
+      "h-s3-q22-vtu": {
+        id: "h-s3-q22-vtu",
+        caption: {
+          "zh-HK": "對同弧 $UV$ 的圓周角：$\\angle VTU = \\angle URV = 33^{\\circ}$",
+          en: "Angles in the same segment (arc $UV$): $\\angle VTU = \\angle URV = 33^{\\circ}$",
+        },
+        circleArcs: [{ centerId: "O", from: "U", to: "V", tone: "secondary", label: "同弧 UV", labelOffset: [-14, -10] }],
+        segments: [
+          { a: "T", b: "V", tone: "auxiliary", dashed: true },
+          { a: "R", b: "U", tone: "secondary" },
+          { a: "R", b: "V", tone: "secondary" },
+          { a: "U", b: "T", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "R", arm1: "U", arm2: "V", tone: "secondary", radius: 40, label: "33°", labelOffset: [-4, -4] },
+          { vertex: "T", arm1: "V", arm2: "U", tone: "derived", radius: 50, label: "33°", labelOffset: [0, -2] },
+        ],
+      },
+      "h-s3-q22-vur": {
+        id: "h-s3-q22-vur",
+        caption: {
+          "zh-HK": "對同弧 $VR$ 的圓周角：$\\angle VUR = \\angle VTR = x$",
+          en: "Angles in the same segment (arc $VR$): $\\angle VUR = \\angle VTR = x$",
+        },
+        circleArcs: [{ centerId: "O", from: "V", to: "R", tone: "secondary", label: "同弧 VR", labelOffset: [12, -12] }],
+        segments: [
+          { a: "T", b: "V", tone: "auxiliary", dashed: true },
+          { a: "T", b: "R", tone: "secondary" },
+          { a: "U", b: "V", tone: "derived" },
+          { a: "U", b: "R", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "T", arm1: "R", arm2: "V", tone: "secondary", radius: 36, label: "x", labelOffset: [8, 2] },
+          { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 24, label: "x", labelOffset: [8, -4] },
+        ],
+      },
+      "h-s3-q22-urt-srt": {
+        id: "h-s3-q22-urt-srt",
+        caption: {
+          "zh-HK": "由 $RT \\parallel VU$ 內錯角得 $\\angle URT = x$，再由角平分線得 $\\angle SRT = x$",
+          en: "Alternate angles ($RT \\parallel VU$) and bisector give $\\angle URT = \\angle SRT = x$",
+        },
+        segments: [
+          { a: "T", b: "R", tone: "derived", parallelCount: 1 },
+          { a: "U", b: "V", tone: "derived", parallelCount: 1 },
+          { a: "R", b: "U", tone: "secondary", dashed: true },
+          { a: "R", b: "S", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "U", arm1: "V", arm2: "R", tone: "secondary", radius: 24, label: "x", labelOffset: [8, -4] },
+          { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 26, doubleArc: true, label: "x", labelOffset: [-8, 2] },
+          { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 26, doubleArc: true, label: "x", labelOffset: [2, 10] },
+        ],
+      },
+      "h-fwd-q22-25-step1": {
+        id: "h-fwd-q22-25-step1",
+        caption: {
+          "zh-HK": "連弦 $TV$ 設 $\\angle VTR = x$，同弓形圓周角得 $\\angle VTU = 33^{\\circ}$ 與 $\\angle VUR = x$",
+          en: "Join $TV$, let $\\angle VTR = x$, and find $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$",
+        },
+        segments: [
+          { a: "T", b: "V", tone: "auxiliary", dashed: true, label: "連 TV", labelOffset: [16, -24] },
+          { a: "T", b: "R", tone: "secondary" },
+          { a: "U", b: "T", tone: "derived" },
+          { a: "U", b: "V", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "T", arm1: "V", arm2: "U", tone: "derived", radius: 50, label: "33°", labelOffset: [0, -2] },
+          { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 36, label: "x", labelOffset: [8, 2] },
+          { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 24, label: "x", labelOffset: [8, -4] },
         ],
       },
       "h-s2-cyclic-rstu": {
@@ -1035,8 +1301,10 @@ export const WAVE_1_2025: LabPrototype[] = [
         polygons: [{ points: ["R", "S", "T", "U"], tone: "derived", dashed: true }],
         segments: [{ a: "T", b: "V", tone: "auxiliary", dashed: true }],
         angles: [
-          { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 22, label: "38°", labelOffset: [-6, 4] },
+          { vertex: "T", arm1: "R", arm2: "V", tone: "derived", radius: 36, label: "38°", labelOffset: [10, 2] },
           { vertex: "U", arm1: "V", arm2: "R", tone: "secondary", radius: 24, label: "38°", labelOffset: [8, -4] },
+          { vertex: "R", arm1: "T", arm2: "U", tone: "derived", radius: 26, label: "38°", labelOffset: [-10, 2] },
+          { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 26, label: "38°", labelOffset: [2, 14] },
         ],
       },
       "h-fwd-q22-25-rtu": {
@@ -1047,15 +1315,15 @@ export const WAVE_1_2025: LabPrototype[] = [
           { a: "T", b: "U", tone: "derived" },
           { a: "T", b: "V", tone: "auxiliary", dashed: true },
         ],
-        angles: [{ vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 38, label: "71°", labelOffset: [10, -8] }],
+        angles: [{ vertex: "T", arm1: "R", arm2: "U", tone: "derived", radius: 74, label: "71°", labelOffset: [16, -12] }],
       },
       "h-fwd-q22-25-final": {
         id: "h-fwd-q22-25-final",
         caption: { "zh-HK": "在 $\\triangle URT$ 中：$\\angle RUT = 180^{\\circ} - 38^{\\circ} - 71^{\\circ} = 71^{\\circ}$", en: "$\\angle RUT = 71^{\\circ}$" },
         polygons: [{ points: ["U", "R", "T"], tone: "derived" }],
         angles: [
-          { vertex: "R", arm1: "T", arm2: "U", tone: "secondary", radius: 22, label: "38°", labelOffset: [-6, 4] },
-          { vertex: "T", arm1: "R", arm2: "U", tone: "secondary", radius: 38, label: "71°", labelOffset: [10, -8] },
+          { vertex: "R", arm1: "T", arm2: "U", tone: "secondary", radius: 26, label: "38°", labelOffset: [-10, 2] },
+          { vertex: "T", arm1: "R", arm2: "U", tone: "secondary", radius: 74, label: "71°", labelOffset: [16, -12] },
           { vertex: "U", arm1: "R", arm2: "T", tone: "target", radius: 28, label: "71°", labelOffset: [8, 4] },
         ],
       },
@@ -1163,6 +1431,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         persistentOverlay: {
           segments: [{ a: "E", b: "G", tone: "target", dashed: true, label: "?", labelOffset: [0, -14] }],
           angles: [{ vertex: "G", arm1: "E", arm2: "D", tone: "target", rightAngle: true, radius: 13 }],
+          points: [{ id: "G", tone: "target", label: "G", labelOffset: [16, 4], dotHidden: true }],
         },
       },
     ],
@@ -1420,6 +1689,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           { a: "C", b: "D", tone: "secondary" },
         ],
         angles: [{ vertex: "G", arm1: "E", arm2: "D", tone: "target", rightAngle: true, radius: 13 }],
+        points: [{ id: "G", tone: "target", label: "G", labelOffset: [16, 4], dotHidden: true }],
       },
       "h-given-rect": {
         id: "h-given-rect",
@@ -1471,6 +1741,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           { vertex: "G", arm1: "E", arm2: "D", tone: "derived", rightAngle: true, radius: 13 },
           { vertex: "E", arm1: "A", arm2: "D", tone: "secondary", rightAngle: true, radius: 14 },
         ],
+        points: [{ id: "G", tone: "auxiliary", label: "G", labelOffset: [16, 4], dotHidden: true }],
       },
       "h-s2-rect-comp": {
         id: "h-s2-rect-comp",
@@ -1488,6 +1759,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           { vertex: "D", arm1: "E", arm2: "G", tone: "derived", radius: 26, doubleArc: true },
           { vertex: "A", arm1: "D", arm2: "E", tone: "derived", radius: 26, doubleArc: true },
         ],
+        points: [{ id: "G", tone: "auxiliary", label: "G", labelOffset: [16, 4], dotHidden: true }],
       },
       "h-s3-sim-egd": {
         id: "h-s3-sim-egd",
@@ -1867,12 +2139,12 @@ export const WAVE_1_2025: LabPrototype[] = [
       {
         choice: "B",
         why: { "zh-HK": "算出的 $144$ 是底邊右側段 $YZ$ 的長度，不是斜邊 $XY$！", en: "$144$ is $YZ$, not $XY$!" },
-        check: { "zh-HK": "還要在直角 $\\triangle XZY$ 用 $XY = \\sqrt{60^2 + 144^2} = 156$（即 $12\\text{-}5\\text{-}13$ 倍率）。", en: "Use $XY = \\sqrt{60^2+144^2} = 156$." },
+        check: { "zh-HK": "還要在直角 $\\triangle XZY$ 用 $XY = \\sqrt{60^2 + 144^2} = 156$（或直接由相似比 $\\frac{XY}{65} = \\frac{60}{25} = \\frac{12}{5}$ 得 $XY = 156$）。", en: "Use $XY = \\sqrt{60^2+144^2} = 156$ or $\\frac{XY}{65} = \\frac{60}{25}$." },
       },
       {
         choice: "C",
         why: { "zh-HK": "正確答案：$XY = 65 \\times \\frac{60}{25} = 156\\text{ cm}$。", en: "Correct: $XY = 156\\text{ cm}$." },
-        check: { "zh-HK": "兩處隱藏直角確認後，$5\\text{-}12\\text{-}13$ 比例立即算出 $156$。", en: "Confirmed both right angles; $5\\text{-}12\\text{-}13$ scaling yields $156$." },
+        check: { "zh-HK": "兩處隱藏直角確認後，由相似比 $\\frac{XY}{65} = \\frac{60}{25}$ 立即算出 $XY = 156$。", en: "Confirmed both right angles; $\\frac{XY}{65} = \\frac{60}{25}$ yields $156$." },
       },
       {
         choice: "D",
@@ -1946,12 +2218,23 @@ export const WAVE_1_2025: LabPrototype[] = [
       },
       "h-mother-child": {
         id: "h-mother-child",
-        caption: { "zh-HK": "子母直角 $\\triangle WXZ \\sim \\triangle XYZ$（AAA）：$XY = 65 \\times \\frac{60}{25} = 156$", en: "Right similarity $\\triangle WXZ \\sim \\triangle XYZ \\implies XY = 156$" },
+        caption: {
+          "zh-HK": "子母直角 $\\triangle WXZ \\sim \\triangle XYZ$（AAA）：對應邊 $\\frac{XY}{65} = \\frac{60}{25} \\implies XY = 156$",
+          en: "Right similarity $\\triangle WXZ \\sim \\triangle XYZ$ (AAA): $\\frac{XY}{65} = \\frac{60}{25} \\implies XY = 156$",
+        },
         polygons: [
-          { points: ["W", "X", "Z"], tone: "secondary", label: "5-12-13 (×5)", labelOffset: [-12, 8] },
-          { points: ["X", "Z", "Y"], tone: "derived", label: "5-12-13 (×12)", labelOffset: [10, 12] },
+          { points: ["W", "X", "Z"], tone: "secondary", label: "△WXZ", labelOffset: [4, 24] },
+          { points: ["X", "Z", "Y"], tone: "derived", label: "XY/65 = 60/25", labelOffset: [10, 14] },
         ],
         segments: [{ a: "X", b: "Y", tone: "target", label: "156", labelOffset: [16, -14] }],
+        angles: [
+          { vertex: "Z", arm1: "W", arm2: "X", tone: "secondary", rightAngle: true, radius: 14 },
+          { vertex: "Z", arm1: "X", arm2: "Y", tone: "derived", rightAngle: true, radius: 14 },
+          { vertex: "W", arm1: "X", arm2: "Z", tone: "secondary", radius: 26 },
+          { vertex: "X", arm1: "Z", arm2: "Y", tone: "secondary", radius: 34 },
+          { vertex: "X", arm1: "W", arm2: "Z", tone: "derived", radius: 36, doubleArc: true },
+          { vertex: "Y", arm1: "X", arm2: "Z", tone: "derived", radius: 28, doubleArc: true },
+        ],
       },
     },
   },

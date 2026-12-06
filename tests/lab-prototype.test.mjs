@@ -21,6 +21,10 @@ import {
   guidedCountsBySiteTopic,
   hasGuidedSolution,
 } from "../lib/lab/prototypes.ts";
+import {
+  extractGeometryProofReasons,
+  resolveCardProofReasons,
+} from "../lib/lab/geometry-reasons.ts";
 import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
@@ -463,3 +467,66 @@ test("Wave 1 respects Solve-It syllabus rules and forbids 弦切角 terminology"
   assert.ok(JSON.stringify(LAB_PROTOTYPES).includes("交錯弓形的圓周角"));
   assert.ok(terminologyWarnings({ bad: "使用弦切角" }).length > 0);
 });
+
+test("geometry proof reason extractor maps HKDSE reasons accurately and covers all 24 guided walkthroughs", () => {
+  const sampleChecks = [
+    ["交錯弓形的圓周角與內錯角", "∠ in alt. segment"],
+    ["平行線內錯角及同位角", "alt. ∠s, // lines"],
+    ["圓內接四邊形對角互補", "opp. ∠s, cyclic quad."],
+    ["半圓上的圓周角得 90°", "∠ in semi-circle"],
+    ["相似三角形 (AAA) 對應邊成比例", "AAA"],
+    ["全等三角形 (SAS)", "SAS"],
+    ["由畢氏定理求斜邊", "Pyth. theorem"],
+  ];
+  for (const [input, expectedEn] of sampleChecks) {
+    const reasons = extractGeometryProofReasons(input);
+    assert.ok(
+      reasons.some((r) => r.en === expectedEn),
+      `Expected "${expectedEn}" from "${input}", got ${JSON.stringify(reasons)}`,
+    );
+  }
+
+  const converseOnly = extractGeometryProofReasons("利用畢氏定理的逆定理證直角");
+  assert.deepEqual(
+    converseOnly.map((r) => r.id),
+    ["converse-pyth"],
+  );
+
+  assert.deepEqual(extractGeometryProofReasons("解出 m = 1 cm²，四邊相加得 100"), []);
+
+  for (const proto of LAB_PROTOTYPES) {
+    let cardsWithReasons = 0;
+    for (const t of proto.translations) {
+      const reasons = resolveCardProofReasons({
+        proofReasons: t.proofReasons,
+        texts: [t.cue["zh-HK"], t.translation["zh-HK"], ...t.reasonChips.map((c) => c.label["zh-HK"])],
+      });
+      if (reasons.length > 0) cardsWithReasons += 1;
+      for (const r of reasons) {
+        assert.ok(r.en.length > 0 && !/弦切角/.test(r.zh));
+      }
+    }
+    for (const n of proto.backwardNodes) {
+      const reasons = resolveCardProofReasons({
+        proofReasons: n.proofReasons,
+        texts: [n.targetExpr["zh-HK"], n.move["zh-HK"], ...n.reasonChips.map((c) => c.label["zh-HK"])],
+      });
+      if (reasons.length > 0) cardsWithReasons += 1;
+      for (const r of reasons) {
+        assert.ok(r.en.length > 0 && !/弦切角/.test(r.zh));
+      }
+    }
+    for (const s of proto.forwardSteps) {
+      const reasons = resolveCardProofReasons({
+        proofReasons: s.proofReasons,
+        texts: [s.title["zh-HK"], s.explanation["zh-HK"], ...s.reasonChips.map((c) => c.label["zh-HK"])],
+      });
+      if (reasons.length > 0) cardsWithReasons += 1;
+      for (const r of reasons) {
+        assert.ok(r.en.length > 0 && !/弦切角/.test(r.zh));
+      }
+    }
+    assert.ok(cardsWithReasons >= 4, `${proto.id}: expected >= 4 cards with proof reasons, got ${cardsWithReasons}`);
+  }
+});
+

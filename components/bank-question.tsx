@@ -128,8 +128,9 @@ export function BankQuestionCard({
   question: BankQuestion;
   pager?: ReactNode;
 }) {
-  const { locale } = useLocale();
+  const { locale, questionLocale, setQuestionLocale } = useLocale();
   const zh = locale === "zh-HK";
+  const qZh = questionLocale === "zh-HK";
   const copy = messages.bank;
 
   const [picked, setPicked] = useState<string | null>(null);
@@ -143,7 +144,7 @@ export function BankQuestionCard({
   const officialMc = question.type === "mc" ? question.answer || "" : "";
   const answerLetter = officialMc.replace(/[^A-D]/gi, "").toUpperCase();
   const choices =
-    zh && question.choicesZh?.length ? question.choicesZh : question.choices || [];
+    qZh && question.choicesZh?.length ? question.choicesZh : question.choices || [];
   const scoredMc = Boolean(answerLetter && choices.length);
 
   function pickChoice(label: string) {
@@ -194,11 +195,11 @@ export function BankQuestionCard({
   }
 
   const practice = question.id.startsWith("practice-");
-  const sectionLabel = zh ? question.sectionZh || question.section : question.section;
-  const stemText = zh
+  const sectionLabel = qZh ? question.sectionZh || question.section : `Section ${question.section}`;
+  const stemText = qZh
     ? question.stemZh || question.stemI18n?.["zh-HK"] || question.stem
     : question.stemI18n?.en || question.stem;
-  const tableRows = zh
+  const tableRows = qZh
     ? question.tableZh?.rows?.length
       ? question.tableZh.rows
       : question.table?.rows
@@ -216,7 +217,7 @@ export function BankQuestionCard({
       className="sketch min-w-0 max-w-full scroll-mt-24 px-4 py-5 text-[#111827]"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <header className="flex min-w-0 flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
+        <header className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
           <p>
             {practice
               ? question.section === "B"
@@ -225,6 +226,42 @@ export function BankQuestionCard({
               : `${question.year} ${question.paper} Q${question.qNo} · ${sectionLabel}`}
           </p>
           <MarkTag marks={question.marks} label={copy.marks[locale]} />
+          {zh ? (
+            <span
+              role="group"
+              aria-label="題目語言"
+              className="inline-flex items-center overflow-hidden rounded border border-border bg-white text-[11px] font-medium"
+            >
+              <button
+                type="button"
+                data-testid="question-lang-zh"
+                aria-pressed={questionLocale === "zh-HK"}
+                onClick={() => setQuestionLocale("zh-HK")}
+                className={cn(
+                  "px-1.5 py-0.5 transition-colors",
+                  questionLocale === "zh-HK"
+                    ? "bg-[#111827] text-white"
+                    : "text-muted-foreground hover:bg-muted",
+                )}
+              >
+                中文題
+              </button>
+              <button
+                type="button"
+                data-testid="question-lang-en"
+                aria-pressed={questionLocale === "en"}
+                onClick={() => setQuestionLocale("en")}
+                className={cn(
+                  "px-1.5 py-0.5 transition-colors",
+                  questionLocale === "en"
+                    ? "bg-[#111827] text-white"
+                    : "text-muted-foreground hover:bg-muted",
+                )}
+              >
+                英文題
+              </button>
+            </span>
+          ) : null}
         </header>
         {pager ? <div className="ml-auto">{pager}</div> : null}
       </div>

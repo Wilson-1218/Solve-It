@@ -420,6 +420,14 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       assert((await page.locator('a[href="/solve"]').count()) === 0, "Unexpected /solve link found");
       assert((await page.locator("footer").count()) === 0, "Unexpected <footer> found");
 
+      await page.getByTestId("locale-en-q-zh-exp").click();
+      assert(
+        (await page.getByTestId("locale-en-q-zh-exp").getAttribute("aria-pressed")) === "true",
+        "Expected locale-en-q-zh-exp aria-pressed=true",
+      );
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–3/ }).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/ (en-q-zh-exp)");
+
       await page.getByTestId("locale-en").click();
       await page
         .getByRole("link", { name: /Guided Walkthroughs\s*·\s*Wave 1–3/ })
@@ -611,6 +619,42 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
         await page.getByRole("button", { name: /清除全部訂選/ }).waitFor({ state: "visible" });
         await assertPageHealth(page, `${label} Stage 4`);
 
+        if (label === labLabels[0] || label === "2026 P2 Q18") {
+          const reasonStrips = page.locator('[data-testid="card-proof-reasons"]');
+          const stripCount = await reasonStrips.count();
+          assert(stripCount > 0, `[${label}] Expected visible English geometry proof reason strips in ZH mode`);
+          const stripText = await reasonStrips.first().innerText();
+          assert(
+            /(?:adj\.|vert\.|alt\.|corr\.|int\.|opp\.|ext\.|isos\.|equil\.|prop\.|cyclic|segment|semi-circle|sum of|equal heights|equal chords|equal arcs|radii|bisector|AAA|SAS|AAS|ASA|SSS|RHS|Pyth)/i.test(
+              stripText,
+            ),
+            `[${label}] Expected official English proof abbreviation in strip, got: ${stripText}`,
+          );
+
+          await page.getByTestId("question-lang-en").click();
+          assert(
+            (await page.getByTestId("locale-en-q-zh-exp").getAttribute("aria-pressed")) === "true",
+            `[${label}] Expected header 英題中解 to reflect active state`,
+          );
+          await page.getByText(/In the figure/i).first().waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: /④ 順向計算/ }).waitFor({ state: "visible" });
+          assert(
+            (await reasonStrips.count()) > 0,
+            `[${label}] Expected geometry proof reasons to remain visible in 英題中解 mode`,
+          );
+          await assertPageHealth(page, `${label} Stage 4 (en-q-zh-exp)`);
+
+          await page.getByTestId("locale-en").click();
+          await page.getByRole("tab", { name: /④ Solve/ }).waitFor({ state: "visible" });
+          assert(
+            (await page.locator('[data-testid="card-proof-reasons"]').count()) === 0,
+            `[${label}] Expected no extra proof reason strip in full EN mode`,
+          );
+
+          await page.getByTestId("locale-zh").click();
+          await page.getByRole("tab", { name: /④ 順向計算/ }).waitFor({ state: "visible" });
+        }
+
         const slug = SCREENSHOT_SLUGS.get(label);
         if (slug) {
           await maybeScreenshot(page, screenshotDir, `pw-lab-${slug}-forward.png`);
@@ -692,14 +736,19 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       await page.mouse.move(10, 10);
       await page.locator('[data-testid="bank-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
-      await page.getByTestId("locale-en").click();
+      await page.getByTestId("locale-en-q-zh-exp").click();
       await page.waitForFunction(
         (prev) => {
           const el = document.querySelector("article#dse-2026-p2-q1");
-          return Boolean(el && el.textContent && el.textContent.trim() !== prev && /[A-Za-z]{3,}/.test(el.textContent));
+          return Boolean(el && el.textContent && el.textContent.trim() !== prev && /[A-Za-z]{4,}/.test(el.textContent));
         },
         zhText,
       );
+      await q1Article.getByRole("button", { name: /查看答案與評卷參考/ }).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q1 (en-q-zh-exp)");
+
+      await page.getByTestId("locale-en").click();
+      await q1Article.getByRole("button", { name: /Show answer & marking scheme/ }).waitFor({ state: "visible" });
       await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q1 (en)");
 
       await page.getByTestId("locale-zh").click();

@@ -20,8 +20,10 @@ import { PaperStem } from "@/components/bank-stem";
 import { useLocale } from "@/components/locale-provider";
 import { RichMathText, StepProse } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
+import { resolveCardProofReasons } from "@/lib/lab/geometry-reasons";
 import type {
   DirectMarkKind,
+  GeometryProofReason,
   LabBackwardNode,
   LabForwardStep,
   LabPrototype,
@@ -40,6 +42,32 @@ const DIRECT_KIND_STYLE: Record<DirectMarkKind, string> = {
   equal: "bg-teal-50 text-teal-800 border-teal-200",
   target: "bg-[#fef2f2] text-[#b91c1c] border-[#fecaca]",
 };
+
+function ProofReasonStrip({ reasons }: { reasons: GeometryProofReason[] }) {
+  if (reasons.length === 0) return null;
+  return (
+    <div
+      data-testid="card-proof-reasons"
+      className="mt-2 flex flex-wrap items-center gap-1.5 rounded-md border border-slate-200/90 bg-slate-50/85 px-2.5 py-1.5 text-[11px]"
+    >
+      <span className="font-semibold text-slate-500">幾何理由 EN</span>
+      {reasons.map((reason) => (
+        <span
+          key={`${reason.id}-${reason.en}`}
+          className="inline-flex flex-wrap items-baseline gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 leading-4"
+        >
+          <span className="font-medium text-slate-800">{reason.zh}</span>
+          <span className="text-slate-400" aria-hidden="true">
+            ·
+          </span>
+          <span lang="en" className="font-mono text-[10.5px] font-medium text-indigo-700">
+            {reason.en}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function ReasonChipButton({
   chip,
@@ -104,8 +132,9 @@ export function GuidedQuestionView({
   initialPickedChoice?: string | null;
   onPickChoice?: (label: string) => void;
 }) {
-  const { locale } = useLocale();
+  const { locale, questionLocale, setQuestionLocale } = useLocale();
   const zh = locale === "zh-HK";
+  const qZh = questionLocale === "zh-HK";
 
   const [stage, setStage] = useState<Stage>("mark");
   const [markedDirectIds, setMarkedDirectIds] = useState<string[]>([]);
@@ -254,13 +283,13 @@ export function GuidedQuestionView({
   }
 
   const choices =
-    zh && question.choicesZh?.length ? question.choicesZh : question.choices || [];
+    qZh && question.choicesZh?.length ? question.choicesZh : question.choices || [];
   const answerLetter = (question.answer || "").replace(/[^A-D]/gi, "").toUpperCase();
   const pickedLetter = pickedChoice?.replace(/[^A-D]/gi, "").toUpperCase() || "";
   const matchedDistractor = prototype.distractors.find(
     (item) => item.choice.toUpperCase() === pickedLetter,
   );
-  const sectionLabel = zh
+  const sectionLabel = qZh
     ? question.sectionZh || question.section
     : `Section ${question.section}`;
   const rightPaneRef = useRef<HTMLElement>(null);
@@ -300,9 +329,47 @@ export function GuidedQuestionView({
       >
         <article className="sketch p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">
-              {question.year} {question.paper} Q{question.qNo} · {sectionLabel}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-medium text-foreground">
+                {question.year} {question.paper} Q{question.qNo} · {sectionLabel}
+              </span>
+              {zh ? (
+                <span
+                  role="group"
+                  aria-label="題目語言"
+                  className="inline-flex items-center overflow-hidden rounded border border-border bg-white text-[11px] font-medium"
+                >
+                  <button
+                    type="button"
+                    data-testid="question-lang-zh"
+                    aria-pressed={questionLocale === "zh-HK"}
+                    onClick={() => setQuestionLocale("zh-HK")}
+                    className={cn(
+                      "px-1.5 py-0.5 transition-colors",
+                      questionLocale === "zh-HK"
+                        ? "bg-[#111827] text-white"
+                        : "text-muted-foreground hover:bg-muted",
+                    )}
+                  >
+                    中文題
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="question-lang-en"
+                    aria-pressed={questionLocale === "en"}
+                    onClick={() => setQuestionLocale("en")}
+                    className={cn(
+                      "px-1.5 py-0.5 transition-colors",
+                      questionLocale === "en"
+                        ? "bg-[#111827] text-white"
+                        : "text-muted-foreground hover:bg-muted",
+                    )}
+                  >
+                    英文題
+                  </button>
+                </span>
+              ) : null}
+            </div>
             <span>
               {zh
                 ? "滑鼠移過螢光句可看圖形"
@@ -319,7 +386,7 @@ export function GuidedQuestionView({
                 ? prototype.targetHighlightId
                 : linkedTranslation?.highlightId;
               if (!hlId) {
-                return <RichMathText key={idx} text={seg.text[locale]} />;
+                return <RichMathText key={idx} text={seg.text[questionLocale]} />;
               }
               return (
                 <span
@@ -352,7 +419,7 @@ export function GuidedQuestionView({
                         : "bg-[#f5f3ff] underline decoration-[#7c3aed]/45 decoration-dotted underline-offset-4 hover:bg-[#ede9fe]",
                   )}
                 >
-                  <RichMathText text={seg.text[locale]} />
+                  <RichMathText text={seg.text[questionLocale]} />
                 </span>
               );
             })}
@@ -542,7 +609,7 @@ export function GuidedQuestionView({
                   </div>
 
                   <p className="mt-2 text-sm font-semibold text-foreground">
-                    <RichMathText text={item.stemFact[locale]} />
+                    <RichMathText text={item.stemFact[questionLocale]} />
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     <RichMathText text={item.markNote[locale]} />
@@ -594,7 +661,7 @@ export function GuidedQuestionView({
                   </span>
 
                   <p className="mt-1 text-sm font-semibold text-foreground">
-                    <RichMathText text={item.cue[locale]} />
+                    <RichMathText text={item.cue[questionLocale]} />
                   </p>
                   <p className="mt-1.5 text-sm leading-6 text-foreground/90">
                     <span className="mr-1.5 rounded bg-[#f5f3ff] px-1.5 py-0.5 text-xs font-semibold text-[#6d28d9]">
@@ -606,6 +673,19 @@ export function GuidedQuestionView({
                     {zh ? "看圖配合：" : "On figure: "}
                     <RichMathText text={item.figureAction[locale]} />
                   </p>
+
+                  {zh ? (
+                    <ProofReasonStrip
+                      reasons={resolveCardProofReasons({
+                        proofReasons: item.proofReasons,
+                        texts: [
+                          item.cue["zh-HK"],
+                          item.translation["zh-HK"],
+                          ...item.reasonChips.map((c) => c.label["zh-HK"]),
+                        ],
+                      })}
+                    />
+                  ) : null}
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {item.reasonChips.map((chip) => (
@@ -772,6 +852,19 @@ export function GuidedQuestionView({
                             <p className="mt-2 text-sm leading-6 text-foreground">
                               <RichMathText text={node.move[locale]} />
                             </p>
+
+                            {zh ? (
+                              <ProofReasonStrip
+                                reasons={resolveCardProofReasons({
+                                  proofReasons: node.proofReasons,
+                                  texts: [
+                                    node.targetExpr["zh-HK"],
+                                    node.move["zh-HK"],
+                                    ...node.reasonChips.map((c) => c.label["zh-HK"]),
+                                  ],
+                                })}
+                              />
+                            ) : null}
 
                             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                               {node.reasonChips.map((chip) => (
@@ -948,6 +1041,19 @@ export function GuidedQuestionView({
                   <p className="mt-2 text-sm leading-6 text-foreground/90">
                     <RichMathText text={step.explanation[locale]} />
                   </p>
+
+                  {zh ? (
+                    <ProofReasonStrip
+                      reasons={resolveCardProofReasons({
+                        proofReasons: step.proofReasons,
+                        texts: [
+                          step.title["zh-HK"],
+                          step.explanation["zh-HK"],
+                          ...step.reasonChips.map((c) => c.label["zh-HK"]),
+                        ],
+                      })}
+                    />
+                  ) : null}
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {step.reasonChips.map((chip) => (

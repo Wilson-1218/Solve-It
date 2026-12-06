@@ -6,6 +6,7 @@ import { useLocale } from "@/components/locale-provider";
 import { RichMathText, StepProse } from "@/components/rich-math-text";
 import { askAiAboutStep } from "@/lib/ai/ask-step";
 import type { BankPart, BankQuestion } from "@/lib/bank/types";
+import { extractGeometryProofReasons } from "@/lib/lab/geometry-reasons";
 
 export function OfficialMarkingPanel({
   question,
@@ -16,8 +17,9 @@ export function OfficialMarkingPanel({
   part?: BankPart | null;
   defaultOpen?: boolean;
 }) {
-  const { locale } = useLocale();
+  const { locale, questionLocale } = useLocale();
   const zh = locale === "zh-HK";
+  const qZh = questionLocale === "zh-HK";
   const [open, setOpen] = useState(defaultOpen);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [notes, setNotes] = useState<Record<number, string>>({});
@@ -45,8 +47,8 @@ export function OfficialMarkingPanel({
           markCode: s.markCode,
         }));
 
-  const questionStem = zh ? question.stemZh || question.stem : question.stem;
-  const partStem = part ? (zh ? part.stemZh || part.stem : part.stem) : undefined;
+  const questionStem = qZh ? question.stemZh || question.stem : question.stem;
+  const partStem = part ? (qZh ? part.stemZh || part.stem : part.stem) : undefined;
   const hasContent = Boolean(answer || rows.length > 0);
   if (!hasContent) return null;
 
@@ -81,63 +83,88 @@ export function OfficialMarkingPanel({
 
           {rows.length > 0 ? (
             <div className="space-y-2 border-t border-border/60 pt-2">
-              {rows.map((row, stepNumber) => (
-                <div key={stepNumber} className="space-y-1">
-                  <div className="flex items-start gap-2">
-                    <div className="step-prose min-w-0 flex-1 leading-7">
-                      {row.markCode ? (
-                        <span className="mr-2 rounded bg-[#2563eb] px-1.5 py-0.5 text-xs font-medium text-white">
-                          {row.markCode}
-                        </span>
-                      ) : null}
-                      <StepProse tex={row.tex} />
+              {rows.map((row, stepNumber) => {
+                const proofReasons = zh
+                  ? extractGeometryProofReasons(row.tex, row.rawLatex)
+                  : [];
+                return (
+                  <div key={stepNumber} className="space-y-1">
+                    <div className="flex items-start gap-2">
+                      <div className="step-prose min-w-0 flex-1 leading-7">
+                        {row.markCode ? (
+                          <span className="mr-2 rounded bg-[#2563eb] px-1.5 py-0.5 text-xs font-medium text-white">
+                            {row.markCode}
+                          </span>
+                        ) : null}
+                        <StepProse tex={row.tex} />
+                        {proofReasons.length > 0 ? (
+                          <div
+                            data-testid="marking-proof-reasons"
+                            className="mt-1 flex flex-wrap items-center gap-1 text-[11px]"
+                          >
+                            <span className="font-semibold text-slate-500">理由 EN：</span>
+                            {proofReasons.map((reason) => (
+                              <span
+                                key={`${reason.id}-${reason.en}`}
+                                className="inline-flex items-baseline gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5"
+                              >
+                                <span className="text-slate-700">{reason.zh}</span>
+                                <span className="text-slate-400" aria-hidden="true">·</span>
+                                <span lang="en" className="font-mono text-[10.5px] font-medium text-indigo-700">
+                                  {reason.en}
+                                </span>
+                              </span>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                      <button
+                        type="button"
+                        className="ml-auto shrink-0 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                        onClick={() => {
+                          void askAiAboutStep({
+                            question: {
+                              id: question.id,
+                              stem: questionStem,
+                              markingScheme: question.markingScheme,
+                            },
+                            part: part
+                              ? {
+                                  label: part.label,
+                                  stem: partStem,
+                                  markingScheme: part.markingScheme,
+                                }
+                              : null,
+                            stepIndex: stepNumber + 1,
+                            stepLatex: row.rawLatex,
+                          }).then((result) => {
+                            if (result.copied) setCopiedIndex(stepNumber);
+                            if (result.explanation) {
+                              setNotes((current) => ({
+                                ...current,
+                                [stepNumber]: result.explanation as string,
+                              }));
+                            }
+                          });
+                        }}
+                      >
+                        {copiedIndex === stepNumber
+                          ? zh
+                            ? "✓ 已複製提問"
+                            : "✓ Copied"
+                          : zh
+                            ? "問 AI 關於這一步"
+                            : "Ask AI about step"}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      className="ml-auto shrink-0 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                      onClick={() => {
-                        void askAiAboutStep({
-                          question: {
-                            id: question.id,
-                            stem: questionStem,
-                            markingScheme: question.markingScheme,
-                          },
-                          part: part
-                            ? {
-                                label: part.label,
-                                stem: partStem,
-                                markingScheme: part.markingScheme,
-                              }
-                            : null,
-                          stepIndex: stepNumber + 1,
-                          stepLatex: row.rawLatex,
-                        }).then((result) => {
-                          if (result.copied) setCopiedIndex(stepNumber);
-                          if (result.explanation) {
-                            setNotes((current) => ({
-                              ...current,
-                              [stepNumber]: result.explanation as string,
-                            }));
-                          }
-                        });
-                      }}
-                    >
-                      {copiedIndex === stepNumber
-                        ? zh
-                          ? "✓ 已複製提問"
-                          : "✓ Copied"
-                        : zh
-                          ? "問 AI 關於這一步"
-                          : "Ask AI about step"}
-                    </button>
+                    {notes[stepNumber] ? (
+                      <p className="rounded bg-muted/40 px-2.5 py-1.5 text-xs leading-6 text-foreground">
+                        {notes[stepNumber]}
+                      </p>
+                    ) : null}
                   </div>
-                  {notes[stepNumber] ? (
-                    <p className="rounded bg-muted/40 px-2.5 py-1.5 text-xs leading-6 text-foreground">
-                      {notes[stepNumber]}
-                    </p>
-                  ) : null}
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <p className="text-xs text-muted-foreground">

@@ -10,7 +10,7 @@ import { messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
-  const { locale, setLocale } = useLocale();
+  const { locale, studyLangMode, setStudyLangMode } = useLocale();
   const pathname = usePathname();
 
   return (
@@ -55,23 +55,35 @@ export function SiteHeader() {
           >
             {messages.nav.topics[locale]}
           </Link>
-          <div role="group" aria-label={messages.locale.label[locale]} className="flex shrink-0 items-baseline gap-1 whitespace-nowrap text-[11px] sm:gap-2 sm:text-sm">
+          <div role="group" aria-label={messages.locale.label[locale]} className="flex shrink-0 items-baseline gap-1 whitespace-nowrap text-[11px] sm:gap-1.5 sm:text-sm">
             <button
               type="button"
-              aria-pressed={locale === "zh-HK"}
+              aria-pressed={studyLangMode === "zh"}
               data-testid="locale-zh"
-              className={cn(locale === "zh-HK" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground")}
-              onClick={() => setLocale("zh-HK")}
+              className={cn(studyLangMode === "zh" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
+              onClick={() => setStudyLangMode("zh")}
             >
               {messages.locale.zh}
             </button>
             <span className="text-muted-foreground" aria-hidden="true">|</span>
             <button
               type="button"
-              aria-pressed={locale === "en"}
+              aria-pressed={studyLangMode === "en-q-zh-exp"}
+              data-testid="locale-en-q-zh-exp"
+              title="英文題目 ＋ 中文解釋"
+              className={cn(studyLangMode === "en-q-zh-exp" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
+              onClick={() => setStudyLangMode("en-q-zh-exp")}
+            >
+              <span className="sm:hidden">{messages.locale.enQZhExpShort}</span>
+              <span className="hidden sm:inline">{messages.locale.enQZhExp}</span>
+            </button>
+            <span className="text-muted-foreground" aria-hidden="true">|</span>
+            <button
+              type="button"
+              aria-pressed={studyLangMode === "en"}
               data-testid="locale-en"
-              className={cn(locale === "en" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground")}
-              onClick={() => setLocale("en")}
+              className={cn(studyLangMode === "en" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
+              onClick={() => setStudyLangMode("en")}
             >
               {messages.locale.en}
             </button>

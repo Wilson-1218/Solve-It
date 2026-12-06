@@ -103,6 +103,12 @@ export type LabDirectMark = {
   persistentOverlay: LabOverlaySpec;
 };
 
+export type GeometryProofReason = {
+  id: string;
+  zh: string;
+  en: string;
+};
+
 export type LabTranslationItem = {
   id: string;
   cue: LabLocaleText;
@@ -110,6 +116,7 @@ export type LabTranslationItem = {
   figureAction: LabLocaleText;
   highlightId: string;
   reasonChips: LabReasonChip[];
+  proofReasons?: GeometryProofReason[];
 };
 
 export type LabBackwardNode = {
@@ -123,6 +130,7 @@ export type LabBackwardNode = {
   needsLabel?: LabLocaleText;
   highlightId: string;
   reasonChips: LabReasonChip[];
+  proofReasons?: GeometryProofReason[];
   unlockAuxOps?: Array<Record<string, unknown>>;
 };
 
@@ -133,6 +141,7 @@ export type LabForwardStep = {
   explanation: LabLocaleText;
   highlightId: string;
   reasonChips: LabReasonChip[];
+  proofReasons?: GeometryProofReason[];
 };
 
 export type LabDistractor = {

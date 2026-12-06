@@ -19,7 +19,7 @@ export function QuestionWalkthrough({
   question: Question;
   initialRevealed?: "none" | "all";
 }) {
-  const { locale } = useLocale();
+  const { locale, questionLocale } = useLocale();
   const [shown, setShown] = useState(initialRevealed === "all" ? question.steps.length : 0);
   const [openHint, setOpenHint] = useState<string | null>(null);
   const [showWork, setShowWork] = useState(false);
@@ -52,7 +52,7 @@ export function QuestionWalkthrough({
           </Badge>
         ))}
       </div>
-      <RichText blocks={question.stem} locale={locale} />
+      <RichText blocks={question.stem} locale={questionLocale} />
       <p className="text-sm text-muted-foreground">
         {copy.extraTopics[locale]}
         {": "}

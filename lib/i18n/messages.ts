@@ -16,6 +16,8 @@ export const messages = {
   locale: {
     label: L("語言", "Language"),
     zh: "中文",
+    enQZhExp: "英題中解",
+    enQZhExpShort: "英題",
     en: "EN",
   },
   home: {

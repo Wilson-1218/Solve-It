@@ -51,9 +51,9 @@ export function HomeView() {
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/lab" className={entryClass}>
-            {zh ? "互動精講 · Wave 1" : "Guided Walkthroughs · Wave 1"}
+            {zh ? "互動精講 · Wave 1–2" : "Guided Walkthroughs · Wave 1–2"}
             <span className="mt-0.5 block text-xs font-normal opacity-80">
-              {zh ? "8 題 2025–2026 平面幾何與圓形" : "8 × 2025–2026 Geometry & Circles"}
+              {zh ? "16 題 2023–2026 平面幾何與圓形" : "16 × 2023–2026 Geometry & Circles"}
             </span>
           </Link>
           <Link href="/papers" prefetch={false} className={cn(entryClass, "bg-white text-foreground border hover:bg-muted")}>

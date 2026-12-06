@@ -6,7 +6,7 @@ import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright-core";
 
-const WAVE1_LABELS = [
+const WAVE1_2_LABELS = [
   "2026 P2 Q38",
   "2026 P2 Q18",
   "2026 P2 Q25",
@@ -15,12 +15,21 @@ const WAVE1_LABELS = [
   "2025 P2 Q22",
   "2025 P2 Q21",
   "2025 P2 Q18",
+  "2024 P2 Q38",
+  "2024 P2 Q22",
+  "2024 P2 Q17",
+  "2024 P2 Q18",
+  "2023 P2 Q38",
+  "2023 P2 Q22",
+  "2023 P2 Q17",
+  "2023 P2 Q20",
 ];
 
 const SCREENSHOT_SLUGS = new Map([
   ["2026 P2 Q38", "2026-p2-q38"],
   ["2025 P2 Q21", "2025-p2-q21"],
-  ["2025 P2 Q38", "2025-p2-q38"],
+  ["2024 P2 Q38", "2024-p2-q38"],
+  ["2023 P2 Q20", "2023-p2-q20"],
 ]);
 
 function parseArgs(argv) {
@@ -263,19 +272,19 @@ async function runSuite(baseUrl, screenshotDir) {
 
     await recordCheck("Home / & locale toggle & header integrity", async () => {
       await page.goto(`${baseUrl}/`, { waitUntil: "load" });
-      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1/ }).waitFor({ state: "visible" });
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–2/ }).waitFor({ state: "visible" });
       await assertPageHealth(page, "/ (zh-HK)");
       assert((await page.locator('a[href="/solve"]').count()) === 0, "Unexpected /solve link found");
       assert((await page.locator("footer").count()) === 0, "Unexpected <footer> found");
 
       await page.getByTestId("locale-en").click();
       await page
-        .getByRole("link", { name: /Guided Walkthroughs\s*·\s*Wave 1/ })
+        .getByRole("link", { name: /Guided Walkthroughs\s*·\s*Wave 1–2/ })
         .waitFor({ state: "visible" });
       await assertPageHealth(page, "/ (en)");
 
       await page.getByTestId("locale-zh").click();
-      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1/ }).waitFor({ state: "visible" });
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–2/ }).waitFor({ state: "visible" });
     });
 
     await recordCheck("Removed /solve route returns 404", async () => {
@@ -292,9 +301,9 @@ async function runSuite(baseUrl, screenshotDir) {
       }
     });
 
-    await recordCheck("/lab year filters & all 8 Wave 1 questions × 4 stages", async () => {
+    await recordCheck("/lab year filters & all 16 Wave 1–2 questions × 4 stages", async () => {
       await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
-      await page.getByRole("button", { name: "全部 (8)" }).waitFor({ state: "visible" });
+      await page.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
       await assertPageHealth(page, "/lab initial");
 
       const selectorButtons = page.locator("header .mt-4.grid button");
@@ -304,12 +313,18 @@ async function runSuite(baseUrl, screenshotDir) {
       await page.getByRole("button", { name: "2025 (4)" }).click();
       assert((await selectorButtons.count()) === 4, "2025 filter should show 4 selector buttons");
 
-      await page.getByRole("button", { name: "全部 (8)" }).click();
-      assert((await selectorButtons.count()) === 8, "All filter should show 8 selector buttons");
+      await page.getByRole("button", { name: "2024 (4)" }).click();
+      assert((await selectorButtons.count()) === 4, "2024 filter should show 4 selector buttons");
+
+      await page.getByRole("button", { name: "2023 (4)" }).click();
+      assert((await selectorButtons.count()) === 4, "2023 filter should show 4 selector buttons");
+
+      await page.getByRole("button", { name: "全部 (16)" }).click();
+      assert((await selectorButtons.count()) === 16, "All filter should show 16 selector buttons");
 
       let altSegmentSeen = false;
 
-      for (const label of WAVE1_LABELS) {
+      for (const label of WAVE1_2_LABELS) {
         const selectBtn = selectorButtons.filter({ hasText: label });
         assert((await selectBtn.count()) === 1, `Selector button for ${label} not found`);
         await selectBtn.click();
@@ -405,7 +420,12 @@ async function runSuite(baseUrl, screenshotDir) {
           await maybeScreenshot(page, screenshotDir, `pw-lab-${slug}-forward.png`);
         }
 
-        if (label === "2026 P2 Q38" || label === "2025 P2 Q38") {
+        if (
+          label === "2026 P2 Q38" ||
+          label === "2025 P2 Q38" ||
+          label === "2024 P2 Q38" ||
+          label === "2023 P2 Q38"
+        ) {
           const labText = await page.locator("body").innerText();
           if (labText.includes("交錯弓形的圓周角")) altSegmentSeen = true;
 
@@ -419,7 +439,7 @@ async function runSuite(baseUrl, screenshotDir) {
       assert(altSegmentSeen, `Expected "交錯弓形的圓周角" in /lab walkthroughs`);
     });
 
-    await recordCheck("/papers/2026/p2 & /papers/2025/p2 bilingual bank + guided", async () => {
+    await recordCheck("/papers/2026/p2–2023/p2 bilingual bank + guided", async () => {
       await page.goto(`${baseUrl}/papers/2026/p2#dse-2026-p2-q38`, { waitUntil: "load" });
       const guided2026 = page.locator("article#dse-2026-p2-q38.lab-wide-page");
       await guided2026.waitFor({ state: "visible" });
@@ -464,6 +484,17 @@ async function runSuite(baseUrl, screenshotDir) {
       );
       assert(!q38Text.includes("弦切角"), `Unexpected "弦切角" in dse-2025-p2-q38`);
       await assertPageHealth(page, "/papers/2025/p2#dse-2025-p2-q38");
+
+      for (const [year, qid] of [
+        [2024, "dse-2024-p2-q38"],
+        [2023, "dse-2023-p2-q38"],
+      ]) {
+        await page.goto(`${baseUrl}/papers/${year}/p2#${qid}`, { waitUntil: "load" });
+        const guidedCard = page.locator(`article#${qid}.lab-wide-page`);
+        await guidedCard.waitFor({ state: "visible" });
+        await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });
+        await assertPageHealth(page, `/papers/${year}/p2#${qid}`);
+      }
     });
 
     await recordCheck("/topics/cp-11 guided filter & rendering", async () => {
@@ -473,7 +504,7 @@ async function runSuite(baseUrl, screenshotDir) {
       await assertPageHealth(page, "/topics/cp-11");
 
       await guidedFilter.click();
-      await page.locator("#bank").getByText(/\b4\s*\//).waitFor({ state: "visible" });
+      await page.locator("#bank").getByText(/\b8\s*\//).waitFor({ state: "visible" });
       const guidedCard = page.locator("#bank article.lab-wide-page");
       await guidedCard.waitFor({ state: "visible" });
       await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });

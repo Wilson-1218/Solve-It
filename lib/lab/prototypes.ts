@@ -1,6 +1,8 @@
 import type { LabPrototype } from "./types.ts";
 import { WAVE_1_2025 } from "./waves/wave-1-2025.ts";
 import { WAVE_1_2026 } from "./waves/wave-1-2026.ts";
+import { WAVE_2_2023 } from "./waves/wave-2-2023.ts";
+import { WAVE_2_2024 } from "./waves/wave-2-2024.ts";
 
 export type WaveMeta = {
   id: number;
@@ -20,9 +22,25 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · Circles, tangents, inscribed angles, and similarity ratios",
     },
   },
+  {
+    id: 2,
+    title: {
+      "zh-HK": "Wave 2 · 2023–2024 平面幾何與圓形精講",
+      en: "Wave 2 · 2023–2024 Plane Geometry & Circles",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 切線與圓內接四邊形、正方形與平行四邊形比例、正多邊形與畢氏定理逆定理",
+      en: "8 questions · Tangents & cyclic quads, square/parallelogram ratios, polygons & converse of Pythagoras",
+    },
+  },
 ];
 
-export const LAB_PROTOTYPES: LabPrototype[] = [...WAVE_1_2026, ...WAVE_1_2025];
+export const LAB_PROTOTYPES: LabPrototype[] = [
+  ...WAVE_1_2026,
+  ...WAVE_1_2025,
+  ...WAVE_2_2024,
+  ...WAVE_2_2023,
+];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(
   LAB_PROTOTYPES.map((proto) => [proto.questionId, proto]),

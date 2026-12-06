@@ -25,10 +25,11 @@ import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 
-test("Wave 1 contains 8 real 2025–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
-  assert.equal(WAVE_CATALOG.length, 1);
+test("Wave 1–2 contains 16 real 2023–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
+  assert.equal(WAVE_CATALOG.length, 2);
   assert.equal(WAVE_CATALOG[0].id, 1);
-  assert.equal(LAB_PROTOTYPES.length, 8);
+  assert.equal(WAVE_CATALOG[1].id, 2);
+  assert.equal(LAB_PROTOTYPES.length, 16);
   assert.deepEqual(
     LAB_PROTOTYPES.map((p) => p.questionId),
     [
@@ -40,18 +41,26 @@ test("Wave 1 contains 8 real 2025–2026 P2 MC questions with bilingual stems, c
       "dse-2025-p2-q22",
       "dse-2025-p2-q21",
       "dse-2025-p2-q18",
+      "dse-2024-p2-q38",
+      "dse-2024-p2-q22",
+      "dse-2024-p2-q17",
+      "dse-2024-p2-q18",
+      "dse-2023-p2-q38",
+      "dse-2023-p2-q22",
+      "dse-2023-p2-q17",
+      "dse-2023-p2-q20",
     ],
   );
 
   for (const proto of LAB_PROTOTYPES) {
-    assert.equal(proto.wave, 1, proto.id);
+    assert.ok(proto.wave === 1 || proto.wave === 2, proto.id);
     assert.ok(Array.isArray(proto.topicIds) && proto.topicIds.length > 0, proto.id);
     assert.equal(hasGuidedSolution(proto.questionId), true);
     assert.equal(GUIDED_BY_QUESTION_ID[proto.questionId]?.id, proto.id);
 
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(q, `missing question ${proto.questionId}`);
-    assert.ok(q.year === 2025 || q.year === 2026, proto.id);
+    assert.ok(q.year >= 2023 && q.year <= 2026, proto.id);
     assert.equal(q.paper, "P2");
     assert.equal(q.type, "mc");
     assert.equal(q.choices?.length, 4);
@@ -61,9 +70,11 @@ test("Wave 1 contains 8 real 2025–2026 P2 MC questions with bilingual stems, c
   }
 
   const counts = guidedCountsBySiteTopic();
-  assert.equal(counts["cp-11"], 4);
-  assert.ok(counts["j-19"] >= 3);
-  assert.ok(counts["j-23"] >= 2);
+  assert.ok(counts["cp-11"] >= 8);
+  assert.ok(counts["j-19"] >= 5);
+  assert.ok(counts["j-23"] >= 4);
+  assert.ok(counts["cp-10"] >= 1);
+  assert.ok(counts["j-20"] >= 1);
 });
 
 function assertOverlaySpecValid(protoId, label, spec, pts) {
@@ -266,7 +277,17 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
     }
   }
 
-  for (const angleId of ["dse-2026-p2-q38", "dse-2026-p2-q25", "dse-2025-p2-q38", "dse-2025-p2-q22"]) {
+  for (const angleId of [
+    "dse-2026-p2-q38",
+    "dse-2026-p2-q25",
+    "dse-2025-p2-q38",
+    "dse-2025-p2-q22",
+    "dse-2024-p2-q38",
+    "dse-2024-p2-q22",
+    "dse-2023-p2-q38",
+    "dse-2023-p2-q22",
+    "dse-2023-p2-q20",
+  ]) {
     const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
     assert.ok(proto);
     const maxStep = Math.max(...proto.forwardSteps.map((s) => s.step));

@@ -8,7 +8,7 @@ import type { BankQuestion } from "@/lib/bank/types";
 import { LAB_PROTOTYPES, WAVE_CATALOG } from "@/lib/lab/prototypes";
 import { cn } from "@/lib/utils";
 
-type YearFilter = "all" | 2026 | 2025;
+type YearFilter = "all" | number;
 
 export function LabWorkspace({
   questions,
@@ -17,7 +17,6 @@ export function LabWorkspace({
 }) {
   const { locale } = useLocale();
   const zh = locale === "zh-HK";
-  const wave = WAVE_CATALOG[0];
 
   const [yearFilter, setYearFilter] = useState<YearFilter>("all");
   const [selectedId, setSelectedId] = useState<string>(LAB_PROTOTYPES[0].id);
@@ -32,9 +31,23 @@ export function LabWorkspace({
     visiblePrototypes[0] ||
     LAB_PROTOTYPES[0];
   const question = questions[prototype.questionId];
+  const wave = WAVE_CATALOG.find((w) => w.id === prototype.wave) || WAVE_CATALOG[0];
 
-  const count2026 = LAB_PROTOTYPES.filter((p) => questions[p.questionId]?.year === 2026).length;
-  const count2025 = LAB_PROTOTYPES.filter((p) => questions[p.questionId]?.year === 2025).length;
+  const yearCounts = useMemo(() => {
+    const map = new Map<number, number>();
+    for (const item of LAB_PROTOTYPES) {
+      const y = questions[item.questionId]?.year;
+      if (typeof y === "number") {
+        map.set(y, (map.get(y) || 0) + 1);
+      }
+    }
+    return Array.from(map.entries()).sort((a, b) => b[0] - a[0]);
+  }, [questions]);
+
+  const pills: Array<{ id: YearFilter; label: string }> = [
+    { id: "all", label: zh ? `全部 (${LAB_PROTOTYPES.length})` : `All (${LAB_PROTOTYPES.length})` },
+    ...yearCounts.map(([year, count]) => ({ id: year, label: `${year} (${count})` })),
+  ];
 
   return (
     <div className="lab-wide-page mx-auto w-full px-4 py-4 sm:px-6 lg:px-8">
@@ -60,13 +73,7 @@ export function LabWorkspace({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { id: "all", label: zh ? `全部 (${LAB_PROTOTYPES.length})` : `All (${LAB_PROTOTYPES.length})` },
-                { id: 2026, label: `2026 (${count2026})` },
-                { id: 2025, label: `2025 (${count2025})` },
-              ] as const
-            ).map((pill) => (
+            {pills.map((pill) => (
               <button
                 key={String(pill.id)}
                 type="button"

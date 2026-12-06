@@ -6,7 +6,7 @@ import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright-core";
 
-const WAVE1_QUESTIONS = [
+const GUIDED_QUESTIONS = [
   { label: "2026 P2 Q38", slug: "2026-p2-q38" },
   { label: "2026 P2 Q18", slug: "2026-p2-q18" },
   { label: "2026 P2 Q25", slug: "2026-p2-q25" },
@@ -15,6 +15,14 @@ const WAVE1_QUESTIONS = [
   { label: "2025 P2 Q22", slug: "2025-p2-q22" },
   { label: "2025 P2 Q21", slug: "2025-p2-q21" },
   { label: "2025 P2 Q18", slug: "2025-p2-q18" },
+  { label: "2024 P2 Q38", slug: "2024-p2-q38" },
+  { label: "2024 P2 Q22", slug: "2024-p2-q22" },
+  { label: "2024 P2 Q17", slug: "2024-p2-q17" },
+  { label: "2024 P2 Q18", slug: "2024-p2-q18" },
+  { label: "2023 P2 Q38", slug: "2023-p2-q38" },
+  { label: "2023 P2 Q22", slug: "2023-p2-q22" },
+  { label: "2023 P2 Q17", slug: "2023-p2-q17" },
+  { label: "2023 P2 Q20", slug: "2023-p2-q20" },
 ];
 
 function parseArgs(argv) {
@@ -390,13 +398,13 @@ async function renderContactSheets(sheetPage, question, tiles, outDir) {
 async function runAudit(baseUrl, outDir, onlySet) {
   fs.mkdirSync(outDir, { recursive: true });
   const questions = onlySet
-    ? WAVE1_QUESTIONS.filter(
+    ? GUIDED_QUESTIONS.filter(
         (q) => onlySet.has(q.label.toLowerCase()) || onlySet.has(q.slug.toLowerCase()),
       )
-    : WAVE1_QUESTIONS;
+    : GUIDED_QUESTIONS;
 
   if (questions.length === 0) {
-    throw new Error("No Wave 1 questions matched --only filter");
+    throw new Error("No guided questions matched --only filter");
   }
 
   const executablePath = resolveExecutablePath();
@@ -417,7 +425,7 @@ async function runAudit(baseUrl, outDir, onlySet) {
     const sheetPage = await sheetContext.newPage();
 
     await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
-    await page.getByRole("button", { name: "全部 (8)" }).waitFor({ state: "visible" });
+    await page.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
 
     for (const q of questions) {
       await page.evaluate(() => window.scrollTo(0, 0));

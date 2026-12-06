@@ -15,7 +15,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-transparent bg-white">
+    <header data-site-header="true" className="sticky top-0 z-40 border-b border-transparent bg-white">
       <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
         <SidebarToggle />
         <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">

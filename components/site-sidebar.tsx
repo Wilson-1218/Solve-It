@@ -116,11 +116,11 @@ export function SiteSidebar() {
 
   return (
     <>
-      <div className="fixed top-12 bottom-0 left-0 z-30 w-5" onMouseEnter={() => setOpen(true)} />
+      <div className="fixed top-12 bottom-0 left-0 z-40 w-5" onMouseEnter={() => setOpen(true)} />
       <aside
         aria-hidden={!open}
         className={cn(
-          "fixed top-12 bottom-0 left-0 z-40 w-[260px] overflow-y-auto bg-white shadow-xl transition-transform duration-200",
+          "fixed top-12 bottom-0 left-0 z-50 w-[260px] overflow-y-auto bg-white shadow-xl transition-transform duration-200",
           open ? "translate-x-0" : "pointer-events-none -translate-x-full",
         )}
         onMouseLeave={() => setOpen(false)}

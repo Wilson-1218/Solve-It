@@ -303,31 +303,58 @@ async function runSuite(baseUrl, screenshotDir) {
 
     await recordCheck("/lab year filters & all 16 Wave 1–2 questions × 4 stages", async () => {
       await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
-      await page.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
-      await assertPageHealth(page, "/lab initial");
+      const drawerPanel = page.locator('[data-testid="lab-drawer-panel"]');
+      const drawerTrigger = page.getByTestId("lab-drawer-trigger");
+      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
-      const selectorButtons = page.locator("header .mt-4.grid button");
-      await page.getByRole("button", { name: "2026 (4)" }).click();
+      await drawerTrigger.click();
+      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      await drawerPanel.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/lab drawer open");
+
+      const selectorButtons = drawerPanel.locator(".grid button");
+      await drawerPanel.getByRole("button", { name: "2026 (4)" }).click();
       assert((await selectorButtons.count()) === 4, "2026 filter should show 4 selector buttons");
 
-      await page.getByRole("button", { name: "2025 (4)" }).click();
+      await drawerPanel.getByRole("button", { name: "2025 (4)" }).click();
       assert((await selectorButtons.count()) === 4, "2025 filter should show 4 selector buttons");
 
-      await page.getByRole("button", { name: "2024 (4)" }).click();
+      await drawerPanel.getByRole("button", { name: "2024 (4)" }).click();
       assert((await selectorButtons.count()) === 4, "2024 filter should show 4 selector buttons");
 
-      await page.getByRole("button", { name: "2023 (4)" }).click();
+      await drawerPanel.getByRole("button", { name: "2023 (4)" }).click();
       assert((await selectorButtons.count()) === 4, "2023 filter should show 4 selector buttons");
 
-      await page.getByRole("button", { name: "全部 (16)" }).click();
+      await drawerPanel.getByRole("button", { name: "全部 (16)" }).click();
       assert((await selectorButtons.count()) === 16, "All filter should show 16 selector buttons");
+
+      await page.getByTestId("lab-drawer-close").click();
+      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.mouse.move(10, 10);
+
+      // Verify bottom auto-hide pager drawer on /lab
+      const labPagerPanel = page.locator('[data-testid="lab-pager-panel"]');
+      await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.getByTestId("lab-pager-trigger").click();
+      await page.locator('[data-testid="lab-pager-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      await labPagerPanel.getByRole("button", { name: /上一題/ }).waitFor({ state: "visible" });
+      await labPagerPanel.getByRole("button", { name: /下一題/ }).waitFor({ state: "visible" });
+      await page.mouse.move(10, 10);
+      await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
       let altSegmentSeen = false;
 
       for (const label of WAVE1_2_LABELS) {
+        await page.mouse.move(10, 10);
+        if ((await drawerPanel.getAttribute("aria-hidden")) !== "false") {
+          await drawerTrigger.click();
+          await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+        }
         const selectBtn = selectorButtons.filter({ hasText: label });
         assert((await selectBtn.count()) === 1, `Selector button for ${label} not found`);
         await selectBtn.click();
+        await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+        await page.mouse.move(10, 10);
 
         const baseSvg = page.locator(".lab-base-svg svg");
         await baseSvg.waitFor({ state: "visible" });
@@ -439,7 +466,18 @@ async function runSuite(baseUrl, screenshotDir) {
       assert(altSegmentSeen, `Expected "交錯弓形的圓周角" in /lab walkthroughs`);
     });
 
-    await recordCheck("/papers/2026/p2–2023/p2 bilingual bank + guided", async () => {
+    await recordCheck("/papers & /papers/2026/p2–2023/p2 bilingual bank + guided", async () => {
+      await page.goto(`${baseUrl}/papers`, { waitUntil: "load" });
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.locator('[data-testid="bank-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.getByTestId("bank-drawer-trigger").click();
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      await page.locator('[data-testid="bank-drawer-panel"] h1', { hasText: "2012–2026" }).waitFor({ state: "visible" });
+      await assertPageHealth(page, "/papers (drawer open)");
+      await page.getByTestId("bank-drawer-close").click();
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await assertPageHealth(page, "/papers");
+
       await page.goto(`${baseUrl}/papers/2026/p2#dse-2026-p2-q38`, { waitUntil: "load" });
       const guided2026 = page.locator("article#dse-2026-p2-q38.lab-wide-page");
       await guided2026.waitFor({ state: "visible" });
@@ -449,13 +487,31 @@ async function runSuite(baseUrl, screenshotDir) {
       }
       await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q38");
 
-      const q1Button = page.locator("#bank button", { hasText: /^Q1$/ });
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.getByTestId("bank-drawer-trigger").click();
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      const q1Button = page.locator('[data-testid="bank-drawer-panel"] button', { hasText: /^Q1$/ });
       await q1Button.click();
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.mouse.move(10, 10);
+      await page.waitForTimeout(260);
+
       const q1Article = page.locator("article#dse-2026-p2-q1");
       await q1Article.waitFor({ state: "visible" });
       const zhText = (await q1Article.innerText()).trim();
       assert(/[\u4e00-\u9fff]/.test(zhText), `Expected Chinese stem for dse-2026-p2-q1, got: ${zhText}`);
       await maybeScreenshot(page, screenshotDir, "pw-papers-2026-p2-q1-zh.png");
+
+      // Verify bottom auto-hide pager works smoothly and auto-hides on mouse leave
+      await page.getByTestId("bank-pager-trigger").click();
+      const bankPagerPanel = page.locator('[data-testid="bank-pager-panel"]');
+      await page.locator('[data-testid="bank-pager-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      await bankPagerPanel.getByRole("button", { name: /下一題/ }).click();
+      await page.locator("article#dse-2026-p2-q2").waitFor({ state: "visible" });
+      await bankPagerPanel.getByRole("button", { name: /上一題/ }).click();
+      await q1Article.waitFor({ state: "visible" });
+      await page.mouse.move(10, 10);
+      await page.locator('[data-testid="bank-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
       await page.getByTestId("locale-en").click();
       await page.waitForFunction(
@@ -499,12 +555,20 @@ async function runSuite(baseUrl, screenshotDir) {
 
     await recordCheck("/topics/cp-11 guided filter & rendering", async () => {
       await page.goto(`${baseUrl}/topics/cp-11`, { waitUntil: "load" });
-      const guidedFilter = page.locator("#bank button", { hasText: /^互動精講$/ });
-      await guidedFilter.waitFor({ state: "visible" });
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
       await assertPageHealth(page, "/topics/cp-11");
 
+      await page.getByTestId("bank-drawer-trigger").click();
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      const guidedFilter = page.locator('[data-testid="bank-drawer-panel"] button', { hasText: /^互動精講$/ });
+      await guidedFilter.waitFor({ state: "visible" });
       await guidedFilter.click();
-      await page.locator("#bank").getByText(/\b8\s*\//).waitFor({ state: "visible" });
+      await page.locator('[data-testid="bank-drawer-panel"]').getByText(/\b8\s*\//).waitFor({ state: "visible" });
+      await page.getByTestId("bank-drawer-close").click();
+      await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.mouse.move(10, 10);
+      await page.waitForTimeout(260);
+
       const guidedCard = page.locator("#bank article.lab-wide-page");
       await guidedCard.waitFor({ state: "visible" });
       await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });

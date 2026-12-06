@@ -27,12 +27,17 @@ export default async function PaperPage({
   const yearNumber = Number(year);
   if (!code || !bankYears().includes(yearNumber)) notFound();
   const questions = loadPaper(yearNumber, code);
+  const title = `${year} ${code}`;
+
   return (
-    <article className="w-full px-4 py-10">
-      <h1 className="font-heading text-4xl font-medium">
-        {year} {code}
-      </h1>
-      <BankBlock questions={questions} capsule="paper" initialYear={String(yearNumber)} />
+    <article className="w-full px-4 pt-9 pb-12">
+      <BankBlock
+        questions={questions}
+        capsule="paper"
+        initialYear={String(yearNumber)}
+        drawerTitle={title}
+        header={<h1 className="font-heading text-3xl font-medium sm:text-4xl">{title}</h1>}
+      />
     </article>
   );
 }

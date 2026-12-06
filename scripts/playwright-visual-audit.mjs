@@ -425,13 +425,20 @@ async function runAudit(baseUrl, outDir, onlySet) {
     const sheetPage = await sheetContext.newPage();
 
     await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
-    await page.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
+    await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
     for (const q of questions) {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.mouse.move(5, 5);
-      const selectorBtn = page.locator("header .mt-4.grid button").filter({ hasText: q.label });
+      const drawerPanel = page.locator('[data-testid="lab-drawer-panel"]');
+      if ((await drawerPanel.getAttribute("aria-hidden")) !== "false") {
+        await page.getByTestId("lab-drawer-trigger").click();
+        await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+      }
+      const selectorBtn = drawerPanel.locator(".grid button").filter({ hasText: q.label });
       await selectorBtn.click();
+      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await page.mouse.move(5, 5);
       await page.locator(".lab-base-svg svg").waitFor({ state: "visible" });
       await page.waitForTimeout(80);
 

@@ -825,7 +825,14 @@ export function LabFigureCanvas({
             transformOrigin: "0 0",
           }}
         >
-          <div className="relative w-full">
+          <div
+            className="relative mx-auto w-full"
+            style={{
+              aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
+              maxHeight: "min(62vh, 580px)",
+              maxWidth: `calc(min(62vh, 580px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
+            }}
+          >
             <div
               className="lab-base-svg w-full select-none"
               dangerouslySetInnerHTML={{ __html: model.svg }}

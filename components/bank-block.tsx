@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BottomAutoHideDrawer, TopAutoHideDrawer } from "@/components/auto-hide-drawer";
 import { BankQuestionCard } from "@/components/bank-question";
 import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
@@ -35,12 +36,17 @@ export function BankBlock({
   questions,
   initialYear = "all",
   capsule = "topic",
+  header,
+  drawerTitle,
 }: {
   questions: BankQuestion[];
   initialYear?: string;
   capsule?: "topic" | "paper";
+  header?: ReactNode;
+  drawerTitle?: string;
 }) {
   const { locale } = useLocale();
+  const zh = locale === "zh-HK";
   const copy = messages.bank;
   const years = useMemo(
     () => [...new Set(questions.map((question) => question.year))].sort(),
@@ -51,7 +57,7 @@ export function BankBlock({
   const [year, setYear] = useState(initialYear);
   const [scope, setScope] = useState<"all" | "refined">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [indexOpen, setIndexOpen] = useState(true);
+  const [indexOpen, setIndexOpen] = useState(() => questions.length <= 120);
   const focusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,7 +107,8 @@ export function BankBlock({
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
-          target.isContentEditable);
+          target.isContentEditable ||
+          Boolean(target.closest('[role="tablist"]')));
       if (typing || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
       event.preventDefault();
       const index = filtered.findIndex((question) => question.id === (current?.id || ""));
@@ -116,131 +123,171 @@ export function BankBlock({
 
   if (!questions.length) return null;
 
-  const pager = current ? (
-    <QuestionPager
-      index={currentIndex}
-      total={filtered.length}
-      onPrev={() => choose(currentIndex - 1)}
-      onNext={() => choose(currentIndex + 1)}
-    />
-  ) : null;
+  const currentCode = current ? `${current.year} ${current.paper} Q${current.qNo}` : "";
+  const summaryPrefix = drawerTitle ? `${drawerTitle} · ` : "";
+  const summaryCode = currentCode ? `${currentCode} · ` : "";
+  const drawerSummary = `${summaryPrefix}${summaryCode}${
+    zh
+      ? `篩選與題號 (${filtered.length} / ${questions.length})`
+      : `Filter & Index (${filtered.length} / ${questions.length})`
+  }`;
 
   return (
-    <section id="bank" className="mt-6 scroll-mt-24">
-      <div className="flex flex-col gap-2 text-sm">
-        <div className="flex flex-wrap gap-1.5">
-          {papers.map((item) => (
-            <FilterChip
-              key={item.id}
-              active={paper === item.id}
-              onClick={() => {
-                setPaper(item.id);
-                setSelectedId(null);
-              }}
-            >
-              {locale === "zh-HK" ? item.zh : item.en}
-            </FilterChip>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {sections.map((item) => (
-            <FilterChip
-              key={item.id}
-              active={section === item.id}
-              onClick={() => {
-                setSection(item.id);
-                setSelectedId(null);
-              }}
-            >
-              {locale === "zh-HK" ? item.zh : item.en}
-            </FilterChip>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <label>
-            {copy.year[locale]}
-            <select
-              className="ml-2 border bg-transparent px-2 py-1"
-              value={year}
-              onChange={(event) => {
-                setYear(event.target.value);
-                setSelectedId(null);
-              }}
-            >
-              <option value="all">{copy.all[locale]}</option>
-              {Array.from({ length: 2026 - 2012 + 1 }, (_, index) => 2012 + index).map(
-                (value) => (
-                  <option key={value} value={value} disabled={!years.includes(value)}>
-                    {value}
-                  </option>
-                ),
-              )}
-            </select>
-          </label>
-          <FilterChip
-            active={scope === "all"}
-            onClick={() => {
-              setScope("all");
-              setSelectedId(null);
-            }}
-          >
-            {locale === "zh-HK" ? "全部" : "All"}
-          </FilterChip>
-          <FilterChip
-            active={scope === "refined"}
-            onClick={() => {
-              setScope("refined");
-              setSelectedId(null);
-            }}
-          >
-            {locale === "zh-HK" ? "互動精講" : "Guided"}
-          </FilterChip>
-          <span className="text-muted-foreground">
-            {filtered.length} / {questions.length}
-          </span>
-        </div>
-      </div>
-      <button
-        type="button"
-        className="mt-3 text-sm underline"
-        onClick={() => setIndexOpen((open) => !open)}
+    <section id="bank" className="scroll-mt-24">
+      <TopAutoHideDrawer
+        triggerTestId="bank-drawer-trigger"
+        panelTestId="bank-drawer-panel"
+        closeTestId="bank-drawer-close"
+        closeLabel={zh ? "收合篩選與索引" : "Hide Filter & Index"}
+        ariaLabel={zh ? "試題篩選與題號索引" : "Question filter and index"}
+        summary={drawerSummary}
       >
-        {indexOpen ? "收合題號索引" : "展開題號索引"}
-      </button>
-      {indexOpen ? (
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {filtered.map((question, index) => (
+        {({ close }) => (
+          <div>
+            {header ? <div className="mb-3 border-b border-border/60 pb-3">{header}</div> : null}
+
+            <div className="flex flex-col gap-2 text-sm">
+              <div className="flex flex-wrap gap-1.5">
+                {papers.map((item) => (
+                  <FilterChip
+                    key={item.id}
+                    active={paper === item.id}
+                    onClick={() => {
+                      setPaper(item.id);
+                      setSelectedId(null);
+                    }}
+                  >
+                    {locale === "zh-HK" ? item.zh : item.en}
+                  </FilterChip>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {sections.map((item) => (
+                  <FilterChip
+                    key={item.id}
+                    active={section === item.id}
+                    onClick={() => {
+                      setSection(item.id);
+                      setSelectedId(null);
+                    }}
+                  >
+                    {locale === "zh-HK" ? item.zh : item.en}
+                  </FilterChip>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <label>
+                  {copy.year[locale]}
+                  <select
+                    className="ml-2 border bg-transparent px-2 py-1"
+                    value={year}
+                    onChange={(event) => {
+                      setYear(event.target.value);
+                      setSelectedId(null);
+                    }}
+                  >
+                    <option value="all">{copy.all[locale]}</option>
+                    {Array.from({ length: 2026 - 2012 + 1 }, (_, index) => 2012 + index).map(
+                      (value) => (
+                        <option key={value} value={value} disabled={!years.includes(value)}>
+                          {value}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                </label>
+                <FilterChip
+                  active={scope === "all"}
+                  onClick={() => {
+                    setScope("all");
+                    setSelectedId(null);
+                  }}
+                >
+                  {locale === "zh-HK" ? "全部" : "All"}
+                </FilterChip>
+                <FilterChip
+                  active={scope === "refined"}
+                  onClick={() => {
+                    setScope("refined");
+                    setSelectedId(null);
+                  }}
+                >
+                  {locale === "zh-HK" ? "互動精講" : "Guided"}
+                </FilterChip>
+                <span className="text-muted-foreground">
+                  {filtered.length} / {questions.length}
+                </span>
+              </div>
+            </div>
+
             <button
-              key={question.id}
               type="button"
-              className={cn(
-                "rounded-full border px-2 py-0.5 text-xs",
-                question.id === current?.id
-                  ? "border-[#111827] bg-[#111827] text-white"
-                  : "border-[#d1d5db] bg-white",
-              )}
-              onClick={() => choose(index)}
+              className="mt-3 text-sm underline"
+              onClick={() => setIndexOpen((open) => !open)}
             >
-              {capsule === "paper"
-                ? `Q${question.qNo}`
-                : `${question.year} ${question.paper} Q${question.qNo}`}
-              {hasGuidedSolution(question.id) ? (
-                <span
-                  className="ml-1 inline-block size-1.5 rounded-full bg-emerald-400 align-middle"
-                  aria-label="互動精講"
-                />
-              ) : null}
+              {indexOpen ? "收合題號索引" : "展開題號索引"}
             </button>
-          ))}
-        </div>
-      ) : null}
+
+            {indexOpen ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {filtered.map((question, index) => (
+                  <button
+                    key={question.id}
+                    type="button"
+                    className={cn(
+                      "rounded-full border px-2 py-0.5 text-xs",
+                      question.id === current?.id
+                        ? "border-[#111827] bg-[#111827] text-white"
+                        : "border-[#d1d5db] bg-white hover:bg-muted",
+                    )}
+                    onClick={() => {
+                      choose(index);
+                      close();
+                    }}
+                  >
+                    {capsule === "paper"
+                      ? `Q${question.qNo}`
+                      : `${question.year} ${question.paper} Q${question.qNo}`}
+                    {hasGuidedSolution(question.id) ? (
+                      <span
+                        className="ml-1 inline-block size-1.5 rounded-full bg-emerald-400 align-middle"
+                        aria-label="互動精講"
+                      />
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        )}
+      </TopAutoHideDrawer>
+
       {filtered.length === 0 ? (
         <p className="mt-4 text-muted-foreground">{copy.empty[locale]}</p>
       ) : null}
+
       {current ? (
-        <div ref={focusRef} className="mt-4 scroll-mt-24">
-          <BankQuestionCard key={current.id} question={current} pager={pager} />
+        <div ref={focusRef} className="scroll-mt-24">
+          <BankQuestionCard key={current.id} question={current} />
         </div>
+      ) : null}
+
+      {current ? (
+        <BottomAutoHideDrawer
+          triggerTestId="bank-pager-trigger"
+          panelTestId="bank-pager-panel"
+          closeTestId="bank-pager-close"
+          ariaLabel={zh ? "題目切換" : "Question pager"}
+          closeAriaLabel={zh ? "收合分頁欄" : "Hide pager"}
+          summary={`第 ${currentIndex + 1} / ${filtered.length} 題`}
+        >
+          <QuestionPager
+            index={currentIndex}
+            total={filtered.length}
+            onPrev={() => choose(currentIndex - 1)}
+            onNext={() => choose(currentIndex + 1)}
+          />
+        </BottomAutoHideDrawer>
       ) : null}
     </section>
   );
@@ -278,10 +325,10 @@ function QuestionPager({
   onNext: () => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
+    <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
       <button
         type="button"
-        className="border px-2 py-1 disabled:opacity-40"
+        className="rounded border px-2.5 py-1 hover:bg-muted disabled:opacity-40"
         disabled={index <= 0}
         onClick={onPrev}
       >
@@ -292,7 +339,7 @@ function QuestionPager({
       </span>
       <button
         type="button"
-        className="border px-2 py-1 disabled:opacity-40"
+        className="rounded border px-2.5 py-1 hover:bg-muted disabled:opacity-40"
         disabled={index >= total - 1}
         onClick={onNext}
       >

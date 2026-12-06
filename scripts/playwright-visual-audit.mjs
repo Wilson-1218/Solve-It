@@ -29,6 +29,7 @@ function parseArgs(argv) {
   let targetUrl = process.env.VERIFY_URL || "";
   let outDir = path.resolve(process.cwd(), ".visual-audit");
   let only = "";
+  let domOnly = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -44,6 +45,8 @@ function parseArgs(argv) {
       only = arg.slice("--only=".length).trim();
     } else if (arg === "--only" && argv[i + 1]) {
       only = argv[++i].trim();
+    } else if (arg === "--dom-only") {
+      domOnly = true;
     }
   }
 
@@ -60,6 +63,7 @@ function parseArgs(argv) {
     targetUrl: targetUrl.replace(/\/+$/, ""),
     outDir,
     onlySet,
+    domOnly,
   };
 }
 
@@ -395,7 +399,7 @@ async function renderContactSheets(sheetPage, question, tiles, outDir) {
   return sheetFiles;
 }
 
-async function runAudit(baseUrl, outDir, onlySet) {
+async function runAudit(baseUrl, outDir, onlySet, domOnly = false) {
   fs.mkdirSync(outDir, { recursive: true });
   const questions = onlySet
     ? GUIDED_QUESTIONS.filter(
@@ -421,8 +425,10 @@ async function runAudit(baseUrl, outDir, onlySet) {
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
 
-    const sheetContext = await browser.newContext({ viewport: { width: 1660, height: 900 } });
-    const sheetPage = await sheetContext.newPage();
+    const sheetContext = domOnly
+      ? null
+      : await browser.newContext({ viewport: { width: 1660, height: 900 } });
+    const sheetPage = sheetContext ? await sheetContext.newPage() : null;
 
     await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
     await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
@@ -450,27 +456,42 @@ async function runAudit(baseUrl, outDir, onlySet) {
         if (!box) {
           throw new Error(`[${q.label}] ${code}: .lab-figure-stage boundingBox() is null`);
         }
-        const headerBottom = await page.evaluate(
-          () => document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
-        );
-        if (box.y < headerBottom - 2) {
+        const chromeBounds = await page.evaluate(() => {
+          const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+          const panelHidden =
+            document.querySelector('[data-testid="lab-drawer-panel"]')?.getAttribute("aria-hidden") === "true";
+          const triggerBottom = panelHidden
+            ? document.querySelector('[data-testid="lab-drawer-trigger"]')?.getBoundingClientRect().bottom ?? 0
+            : 0;
+          return { headerBottom, triggerBottom };
+        });
+        if (box.y < chromeBounds.headerBottom - 2) {
           throw new Error(
-            `[${q.label}] ${code}: sticky stage overlaps SiteHeader (box.y=${box.y.toFixed(1)} < headerBottom=${headerBottom.toFixed(1)})`,
+            `[${q.label}] ${code}: sticky stage overlaps SiteHeader (box.y=${box.y.toFixed(1)} < headerBottom=${chromeBounds.headerBottom.toFixed(1)})`,
+          );
+        }
+        if (chromeBounds.triggerBottom > 0 && box.y < chromeBounds.triggerBottom - 2) {
+          throw new Error(
+            `[${q.label}] ${code}: sticky stage overlaps top drawer pull-tab (box.y=${box.y.toFixed(1)} < triggerBottom=${chromeBounds.triggerBottom.toFixed(1)})`,
           );
         }
         const collisions = await measureCollisions(page);
-        const clip = {
-          x: Math.max(0, Math.floor(box.x)),
-          y: Math.max(0, Math.floor(box.y)),
-          width: Math.ceil(box.width),
-          height: Math.ceil(box.height),
-        };
-        const buf = await page.screenshot({ clip });
+        let pngBase64 = "";
+        if (!domOnly) {
+          const clip = {
+            x: Math.max(0, Math.floor(box.x)),
+            y: Math.max(0, Math.floor(box.y)),
+            width: Math.ceil(box.width),
+            height: Math.ceil(box.height),
+          };
+          const buf = await page.screenshot({ clip });
+          pngBase64 = buf.toString("base64");
+        }
         tiles.push({
           code,
           title,
           collisions,
-          pngBase64: buf.toString("base64"),
+          pngBase64,
         });
       }
 
@@ -607,7 +628,8 @@ async function runAudit(baseUrl, outDir, onlySet) {
       await page.mouse.move(5, 5);
       await captureTile("S4-ALL-PIN", "全部步驟累積訂選");
 
-      const sheetFiles = await renderContactSheets(sheetPage, q, tiles, outDir);
+      const sheetFiles =
+        domOnly || !sheetPage ? [] : await renderContactSheets(sheetPage, q, tiles, outDir);
       const tileSummaries = tiles.map(({ code, title, collisions }) => ({
         code,
         title,
@@ -627,7 +649,9 @@ async function runAudit(baseUrl, outDir, onlySet) {
       });
 
       console.log(
-        `[${q.label}] captured ${tiles.length} tiles -> ${sheetFiles.length} sheet(s) | DOM collision/clip tiles: ${overlapTiles.length}`,
+        domOnly
+          ? `[${q.label}] DOM-only checked ${tiles.length} tiles | DOM collision/clip tiles: ${overlapTiles.length}`
+          : `[${q.label}] captured ${tiles.length} tiles -> ${sheetFiles.length} sheet(s) | DOM collision/clip tiles: ${overlapTiles.length}`,
       );
       for (const t of overlapTiles) {
         const details = [
@@ -642,13 +666,14 @@ async function runAudit(baseUrl, outDir, onlySet) {
     await browser.close();
   }
 
+  fs.mkdirSync(outDir, { recursive: true });
   const reportPath = path.join(outDir, "report.json");
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
   console.log(`\nVisual audit report written to ${reportPath}`);
 }
 
 async function main() {
-  const { targetUrl, outDir, onlySet } = parseArgs(process.argv.slice(2));
+  const { targetUrl, outDir, onlySet, domOnly } = parseArgs(process.argv.slice(2));
   let serverInfo = null;
   let effectiveUrl = targetUrl;
 
@@ -665,10 +690,10 @@ async function main() {
         throw new Error(`${err.message}${stderr ? `\nServer stderr:\n${stderr}` : ""}`);
       }
     } else {
-      console.log(`Capturing visual audit from ${effectiveUrl} ...`);
+      console.log(`Running visual audit${domOnly ? " (DOM-only)" : ""} against ${effectiveUrl} ...`);
     }
 
-    await runAudit(effectiveUrl, outDir, onlySet);
+    await runAudit(effectiveUrl, outDir, onlySet, domOnly);
   } finally {
     const proc = serverInfo?.proc;
     if (proc) {

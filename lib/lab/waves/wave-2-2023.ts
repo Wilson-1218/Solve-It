@@ -844,7 +844,7 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Why let bottom-left $\\angle SRU = x$? It belongs to both outer triangles AND sits opposite which corner of cyclic $RSTU$?",
         },
         move: {
-          "zh-HK": "設 $\\angle SRU = x$ 後，由圓內接四邊形對角互補立刻得到對面頂角 $\\angle STU = 180^{\\circ} - x$；再由等腰 $\\triangle STU$（$ST = TU$）便能把底角寫成 $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ} - x)}{2} = \\frac{x}{2}$！換言之，只要解出 $x$，$\angle TSU$ 就自然到手！",
+          "zh-HK": "設 $\\angle SRU = x$ 後，由圓內接四邊形對角互補立刻得到對面頂角 $\\angle STU = 180^{\\circ} - x$；再由等腰 $\\triangle STU$（$ST = TU$）便能把底角寫成 $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ} - x)}{2} = \\frac{x}{2}$！換言之，只要解出 $x$，$\\angle TSU$ 就自然到手！",
           en: "Let $\\angle SRU = x$: opposite angles of cyclic quad $RSTU$ give $\\angle STU = 180^{\\circ} - x$, and isosceles $\\triangle STU$ ($ST = TU$) gives $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ}-x)}{2} = \\frac{x}{2}$. Finding $x$ immediately gives $\\angle TSU$!",
         },
         needsLabel: {
@@ -860,8 +860,8 @@ export const WAVE_2_2023: LabPrototype[] = [
           },
           {
             id: "rc-23q22-l1b",
-            label: { "zh-HK": "等腰 △STU 底角 (∠TSU = ∠TUS)", en: "Isos. △STU base angles" },
-            highlightId: "h-t-isos-stu",
+            label: { "zh-HK": "等腰 △STU 底角 (∠TSU = ∠TUS = x/2)", en: "Isos. △STU base ∠s (x/2)" },
+            highlightId: "h-b-23q22-l1-isos",
           },
         ],
       },
@@ -1241,6 +1241,20 @@ export const WAVE_2_2023: LabPrototype[] = [
         angles: [
           { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "x", labelOffset: [8, -2] },
           { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 20, label: "180°−x", labelOffset: [-14, 4] },
+        ],
+      },
+      "h-b-23q22-l1-isos": {
+        id: "h-b-23q22-l1-isos",
+        caption: { "zh-HK": "等腰 $\\triangle STU$（頂角 $180^{\\circ} - x$）：兩底角 $\\angle TSU = \\angle TUS = \\dfrac{x}{2}$", en: "Isosceles $\\triangle STU$ (apex $180^{\\circ} - x$): base angles $\\angle TSU = \\angle TUS = x/2$" },
+        polygons: [{ points: ["S", "T", "U"], tone: "derived" }],
+        segments: [
+          { a: "S", b: "T", tone: "derived", tickCount: 1 },
+          { a: "T", b: "U", tone: "derived", tickCount: 1 },
+        ],
+        angles: [
+          { vertex: "T", arm1: "S", arm2: "U", tone: "secondary", radius: 20, label: "180°−x", labelOffset: [-14, 4] },
+          { vertex: "S", arm1: "T", arm2: "U", tone: "derived", doubleArc: true, radius: 56, label: "x/2", labelOffset: [0, -10] },
+          { vertex: "U", arm1: "S", arm2: "T", tone: "derived", doubleArc: true, radius: 44, label: "x/2", labelOffset: [4, 12] },
         ],
       },
       "h-b-23q22-l3": {

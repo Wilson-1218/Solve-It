@@ -25,6 +25,12 @@ const WAVE1_2_LABELS = [
   "2023 P2 Q20",
 ];
 
+const SMOKE_LABELS = ["2026 P2 Q38", "2023 P2 Q22"];
+
+function labelToSlug(label) {
+  return label.toLowerCase().replace(/\s+/g, "-");
+}
+
 const SCREENSHOT_SLUGS = new Map([
   ["2026 P2 Q38", "2026-p2-q38"],
   ["2025 P2 Q21", "2025-p2-q21"],
@@ -35,6 +41,8 @@ const SCREENSHOT_SLUGS = new Map([
 function parseArgs(argv) {
   let targetUrl = process.env.VERIFY_URL || "";
   let screenshotDir = "";
+  let smoke = false;
+  let only = "";
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg.startsWith("--url=")) {
@@ -45,11 +53,27 @@ function parseArgs(argv) {
       screenshotDir = arg.slice("--screenshots=".length).trim();
     } else if (arg === "--screenshots" && argv[i + 1]) {
       screenshotDir = argv[++i].trim();
+    } else if (arg === "--smoke") {
+      smoke = true;
+    } else if (arg.startsWith("--only=")) {
+      only = arg.slice("--only=".length).trim();
+    } else if (arg === "--only" && argv[i + 1]) {
+      only = argv[++i].trim();
     }
   }
+  const onlySet = only
+    ? new Set(
+        only
+          .split(",")
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean),
+      )
+    : null;
   return {
     targetUrl: targetUrl.replace(/\/+$/, ""),
     screenshotDir,
+    smoke,
+    onlySet,
   };
 }
 
@@ -219,7 +243,91 @@ async function assertPageHealth(page, label) {
   );
 }
 
-async function runSuite(baseUrl, screenshotDir) {
+async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky, context }) {
+  const checkGeom = () =>
+    page.evaluate((tid) => {
+      const header = document.querySelector("header[data-site-header]");
+      const trigger = document.querySelector(`[data-testid="${tid}"]`);
+      const fig = document.querySelector(".lab-figure-stage");
+      const sticky = fig ? fig.parentElement : null;
+      const grid = fig ? fig.closest(".grid") : null;
+      const hRect = header ? header.getBoundingClientRect() : null;
+      const tRect = trigger ? trigger.getBoundingClientRect() : null;
+      const fRect = fig ? fig.getBoundingClientRect() : null;
+      const sRect = sticky ? sticky.getBoundingClientRect() : null;
+      const gridRect = grid ? grid.getBoundingClientRect() : null;
+      return {
+        scrollY: window.scrollY,
+        headerBottom: hRect ? hRect.bottom : null,
+        triggerTop: tRect ? tRect.top : null,
+        triggerBottom: tRect ? tRect.bottom : null,
+        figTop: fRect ? fRect.top : null,
+        stickyHeight: sRect ? sRect.height : null,
+        gridHeight: gridRect ? gridRect.height : null,
+        maxPageScroll: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+      };
+    }, triggerTestId);
+
+  if (checkSticky) {
+    await page.waitForTimeout(60);
+  }
+  const g0 = await checkGeom();
+  assert(
+    g0.headerBottom !== null && g0.triggerTop !== null && g0.triggerBottom !== null,
+    `[${context}] Missing header or drawer trigger for geometry check: ${JSON.stringify(g0)}`,
+  );
+  assert(
+    g0.triggerTop >= g0.headerBottom - 1,
+    `[${context}] Pull-tab overlaps SiteHeader (${g0.triggerTop} < ${g0.headerBottom})`,
+  );
+
+  if (checkSticky) {
+    assert(g0.scrollY <= 2, `[${context}] Expected scrollY <= 2 on question load/switch, got ${g0.scrollY}`);
+    assert(g0.figTop !== null, `[${context}] Missing .lab-figure-stage for sticky geometry check`);
+    assert(
+      g0.figTop >= g0.triggerBottom + 2,
+      `[${context}] Initial figure overlaps pull-tab (${g0.figTop} < ${g0.triggerBottom + 2})`,
+    );
+
+    const stickyTravel = (g0.gridHeight ?? 0) - (g0.stickyHeight ?? 0);
+    const engageOffset = Math.max(0, Math.ceil((g0.figTop ?? 104) - 104));
+    const maxPageScroll = g0.maxPageScroll ?? 0;
+    if (stickyTravel > 20 && maxPageScroll > engageOffset + 10) {
+      const targetScroll = Math.min(240, maxPageScroll, engageOffset + Math.floor(stickyTravel - 8));
+      if (targetScroll > engageOffset) {
+        await page.evaluate((y) => window.scrollTo(0, y), targetScroll);
+        await page.waitForTimeout(120);
+        const gScroll = await checkGeom();
+        assert(
+          gScroll.figTop !== null &&
+            gScroll.triggerBottom !== null &&
+            gScroll.headerBottom !== null &&
+            gScroll.figTop >= gScroll.triggerBottom + 2 &&
+            gScroll.figTop >= gScroll.headerBottom,
+          `[${context}] Sticky figure overlaps pull-tab or SiteHeader on scroll (${JSON.stringify(gScroll)})`,
+        );
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(80);
+      }
+    }
+  }
+}
+
+async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
+  const labLabels = onlySet
+    ? WAVE1_2_LABELS.filter(
+        (label) => onlySet.has(label.toLowerCase()) || onlySet.has(labelToSlug(label)),
+      )
+    : smoke
+      ? SMOKE_LABELS
+      : WAVE1_2_LABELS;
+  if (onlySet && labLabels.length === 0) {
+    throw new Error("No /lab questions matched --only filter");
+  }
+  const hasAltSegmentQuestion = labLabels.some((label) =>
+    ["2026 P2 Q38", "2025 P2 Q38", "2024 P2 Q38", "2023 P2 Q38"].includes(label),
+  );
+  const modeLabel = onlySet ? `only=${labLabels.map(labelToSlug).join(",")}` : smoke ? "smoke" : "full";
   const results = [];
   const pageErrors = [];
   const consoleErrors = [];
@@ -301,65 +409,85 @@ async function runSuite(baseUrl, screenshotDir) {
       }
     });
 
-    await recordCheck("/lab year filters & all 16 Wave 1–2 questions × 4 stages", async () => {
-      await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
-      const drawerPanel = page.locator('[data-testid="lab-drawer-panel"]');
-      const drawerTrigger = page.getByTestId("lab-drawer-trigger");
-      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+    await recordCheck(
+      `/lab (${smoke ? "smoke: 2" : onlySet ? `only: ${labLabels.length}` : `all ${labLabels.length}`} Wave 1–2 questions × 4 stages)`,
+      async () => {
+        await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
+        const drawerPanel = page.locator('[data-testid="lab-drawer-panel"]');
+        const drawerTrigger = page.getByTestId("lab-drawer-trigger");
+        await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
-      await drawerTrigger.click();
-      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
-      await drawerPanel.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
-      await assertPageHealth(page, "/lab drawer open");
+        await assertDrawerAndStickyGeometry(page, {
+          triggerTestId: "lab-drawer-trigger",
+          checkSticky: true,
+          context: "/lab initial",
+        });
 
-      const selectorButtons = drawerPanel.locator(".grid button");
-      await drawerPanel.getByRole("button", { name: "2026 (4)" }).click();
-      assert((await selectorButtons.count()) === 4, "2026 filter should show 4 selector buttons");
+        await drawerTrigger.hover();
+        await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+        await page.mouse.move(720, 520);
+        await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
-      await drawerPanel.getByRole("button", { name: "2025 (4)" }).click();
-      assert((await selectorButtons.count()) === 4, "2025 filter should show 4 selector buttons");
+        await drawerTrigger.click();
+        await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+        await drawerPanel.getByRole("button", { name: "全部 (16)" }).waitFor({ state: "visible" });
+        await assertPageHealth(page, "/lab drawer open");
 
-      await drawerPanel.getByRole("button", { name: "2024 (4)" }).click();
-      assert((await selectorButtons.count()) === 4, "2024 filter should show 4 selector buttons");
+        const selectorButtons = drawerPanel.locator(".grid button");
+        await drawerPanel.getByRole("button", { name: "2026 (4)" }).click();
+        assert((await selectorButtons.count()) === 4, "2026 filter should show 4 selector buttons");
 
-      await drawerPanel.getByRole("button", { name: "2023 (4)" }).click();
-      assert((await selectorButtons.count()) === 4, "2023 filter should show 4 selector buttons");
+        await drawerPanel.getByRole("button", { name: "2025 (4)" }).click();
+        assert((await selectorButtons.count()) === 4, "2025 filter should show 4 selector buttons");
 
-      await drawerPanel.getByRole("button", { name: "全部 (16)" }).click();
-      assert((await selectorButtons.count()) === 16, "All filter should show 16 selector buttons");
+        await drawerPanel.getByRole("button", { name: "2024 (4)" }).click();
+        assert((await selectorButtons.count()) === 4, "2024 filter should show 4 selector buttons");
 
-      await page.getByTestId("lab-drawer-close").click();
-      await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
-      await page.mouse.move(10, 10);
+        await drawerPanel.getByRole("button", { name: "2023 (4)" }).click();
+        assert((await selectorButtons.count()) === 4, "2023 filter should show 4 selector buttons");
 
-      // Verify bottom auto-hide pager drawer on /lab
-      const labPagerPanel = page.locator('[data-testid="lab-pager-panel"]');
-      await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
-      await page.getByTestId("lab-pager-trigger").click();
-      await page.locator('[data-testid="lab-pager-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
-      await labPagerPanel.getByRole("button", { name: /上一題/ }).waitFor({ state: "visible" });
-      await labPagerPanel.getByRole("button", { name: /下一題/ }).waitFor({ state: "visible" });
-      await page.mouse.move(10, 10);
-      await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+        await drawerPanel.getByRole("button", { name: "全部 (16)" }).click();
+        assert((await selectorButtons.count()) === 16, "All filter should show 16 selector buttons");
 
-      let altSegmentSeen = false;
-
-      for (const label of WAVE1_2_LABELS) {
-        await page.mouse.move(10, 10);
-        if ((await drawerPanel.getAttribute("aria-hidden")) !== "false") {
-          await drawerTrigger.click();
-          await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
-        }
-        const selectBtn = selectorButtons.filter({ hasText: label });
-        assert((await selectBtn.count()) === 1, `Selector button for ${label} not found`);
-        await selectBtn.click();
+        await page.getByTestId("lab-drawer-close").click();
         await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
         await page.mouse.move(10, 10);
 
-        const baseSvg = page.locator(".lab-base-svg svg");
-        await baseSvg.waitFor({ state: "visible" });
-        const box = await baseSvg.boundingBox();
-        assert(box && box.width > 200 && box.height > 120, `[${label}] Invalid SVG box: ${JSON.stringify(box)}`);
+        // Verify bottom auto-hide pager drawer on /lab
+        const labPagerPanel = page.locator('[data-testid="lab-pager-panel"]');
+        await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+        await page.getByTestId("lab-pager-trigger").click();
+        await page.locator('[data-testid="lab-pager-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+        await labPagerPanel.getByRole("button", { name: /上一題/ }).waitFor({ state: "visible" });
+        await labPagerPanel.getByRole("button", { name: /下一題/ }).waitFor({ state: "visible" });
+        await page.mouse.move(10, 10);
+        await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+
+        let altSegmentSeen = false;
+
+        for (const label of labLabels) {
+          await page.mouse.move(10, 10);
+          if ((await drawerPanel.getAttribute("aria-hidden")) !== "false") {
+            await drawerTrigger.click();
+            await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
+          }
+          const selectBtn = selectorButtons.filter({ hasText: label });
+          assert((await selectBtn.count()) === 1, `Selector button for ${label} not found`);
+          await selectBtn.click();
+          await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+          await page.mouse.move(10, 10);
+
+          const baseSvg = page.locator(".lab-base-svg svg");
+          await baseSvg.waitFor({ state: "visible" });
+          if (label === "2023 P2 Q22") {
+            await assertDrawerAndStickyGeometry(page, {
+              triggerTestId: "lab-drawer-trigger",
+              checkSticky: true,
+              context: "/lab 2023 P2 Q22",
+            });
+          }
+          const box = await baseSvg.boundingBox();
+          assert(box && box.width > 200 && box.height > 120, `[${label}] Invalid SVG box: ${JSON.stringify(box)}`);
 
         // Stage 1: Mark direct data
         const stage1Cards = page.locator("section.space-y-4 section.space-y-3 article");
@@ -463,13 +591,21 @@ async function runSuite(baseUrl, screenshotDir) {
         }
       }
 
-      assert(altSegmentSeen, `Expected "交錯弓形的圓周角" in /lab walkthroughs`);
-    });
+        if (hasAltSegmentQuestion) {
+          assert(altSegmentSeen, `Expected "交錯弓形的圓周角" in /lab walkthroughs`);
+        }
+      },
+    );
 
     await recordCheck("/papers & /papers/2026/p2–2023/p2 bilingual bank + guided", async () => {
       await page.goto(`${baseUrl}/papers`, { waitUntil: "load" });
       await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
       await page.locator('[data-testid="bank-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
+      await assertDrawerAndStickyGeometry(page, {
+        triggerTestId: "bank-drawer-trigger",
+        checkSticky: false,
+        context: "/papers",
+      });
       await page.getByTestId("bank-drawer-trigger").click();
       await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
       await page.locator('[data-testid="bank-drawer-panel"] h1', { hasText: "2012–2026" }).waitFor({ state: "visible" });
@@ -541,15 +677,17 @@ async function runSuite(baseUrl, screenshotDir) {
       assert(!q38Text.includes("弦切角"), `Unexpected "弦切角" in dse-2025-p2-q38`);
       await assertPageHealth(page, "/papers/2025/p2#dse-2025-p2-q38");
 
-      for (const [year, qid] of [
-        [2024, "dse-2024-p2-q38"],
-        [2023, "dse-2023-p2-q38"],
-      ]) {
-        await page.goto(`${baseUrl}/papers/${year}/p2#${qid}`, { waitUntil: "load" });
-        const guidedCard = page.locator(`article#${qid}.lab-wide-page`);
-        await guidedCard.waitFor({ state: "visible" });
-        await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });
-        await assertPageHealth(page, `/papers/${year}/p2#${qid}`);
+      if (!smoke && !onlySet) {
+        for (const [year, qid] of [
+          [2024, "dse-2024-p2-q38"],
+          [2023, "dse-2023-p2-q38"],
+        ]) {
+          await page.goto(`${baseUrl}/papers/${year}/p2#${qid}`, { waitUntil: "load" });
+          const guidedCard = page.locator(`article#${qid}.lab-wide-page`);
+          await guidedCard.waitFor({ state: "visible" });
+          await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });
+          await assertPageHealth(page, `/papers/${year}/p2#${qid}`);
+        }
       }
     });
 
@@ -582,14 +720,14 @@ async function runSuite(baseUrl, screenshotDir) {
     if (consoleErrors.length > 0) failures.push(`Console errors:\n${consoleErrors.join("\n")}`);
     assert(failures.length === 0, failures.join("\n\n"));
 
-    console.log(`\nPlaywright verification passed (${results.length}/${results.length} suites, 0 errors).`);
+    console.log(`\nPlaywright verification passed [${modeLabel}] (${results.length}/${results.length} suites, 0 errors).`);
   } finally {
     await browser.close();
   }
 }
 
 async function main() {
-  const { targetUrl, screenshotDir } = parseArgs(process.argv.slice(2));
+  const { targetUrl, screenshotDir, smoke, onlySet } = parseArgs(process.argv.slice(2));
   let serverInfo = null;
   let effectiveUrl = targetUrl;
 
@@ -597,7 +735,7 @@ async function main() {
     if (!effectiveUrl) {
       const port = await getFreePort();
       effectiveUrl = `http://127.0.0.1:${port}`;
-      console.log(`Starting local Next.js server at ${effectiveUrl} ...`);
+      console.log(`Starting local Next.js server (${onlySet ? "only" : smoke ? "smoke" : "full"}) at ${effectiveUrl} ...`);
       serverInfo = startLocalServer(port);
       try {
         await waitForServer(effectiveUrl, serverInfo.proc);
@@ -606,10 +744,10 @@ async function main() {
         throw new Error(`${err.message}${stderr ? `\nServer stderr:\n${stderr}` : ""}`);
       }
     } else {
-      console.log(`Running Playwright verification against ${effectiveUrl} ...`);
+      console.log(`Running Playwright verification (${onlySet ? "only" : smoke ? "smoke" : "full"}) against ${effectiveUrl} ...`);
     }
 
-    await runSuite(effectiveUrl, screenshotDir);
+    await runSuite(effectiveUrl, { screenshotDir, smoke, onlySet });
   } finally {
     const proc = serverInfo?.proc;
     if (proc) {

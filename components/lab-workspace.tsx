@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BottomAutoHideDrawer, TopAutoHideDrawer } from "@/components/auto-hide-drawer";
 import { GuidedQuestionView } from "@/components/guided-question-view";
 import { useLocale } from "@/components/locale-provider";
@@ -40,6 +40,14 @@ export function LabWorkspace({
   const prototype = activeList[currentIndex] || LAB_PROTOTYPES[0];
   const question = questions[prototype.questionId];
   const wave = WAVE_CATALOG.find((w) => w.id === prototype.wave) || WAVE_CATALOG[0];
+
+  const prevPrototypeIdRef = useRef(prototype.id);
+  useEffect(() => {
+    if (prevPrototypeIdRef.current !== prototype.id) {
+      prevPrototypeIdRef.current = prototype.id;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [prototype.id]);
 
   const yearCounts = useMemo(() => {
     const map = new Map<number, number>();

@@ -300,7 +300,7 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
         for (const ang of spec.angles || []) {
           assert.ok(ang.label, `${angleId} step ${step.step}: expected angle label`);
           assert.ok(!ang.label.includes("∠"), `${angleId} step ${step.step}: label "${ang.label}" must not contain ∠`);
-          if (angleId === "dse-2025-p2-q22" && step.step < maxStep) {
+          if ((angleId === "dse-2025-p2-q22" || angleId === "dse-2023-p2-q22") && step.step < maxStep) {
             assert.match(ang.label, /^(\d+°|\d*x(\+\d+°)?)$/, `${angleId} step ${step.step}: expected degree or algebraic x label, got ${ang.label}`);
           } else {
             assert.match(ang.label, /^\d+°$/, `${angleId} step ${step.step}: expected degree value label, got ${ang.label}`);

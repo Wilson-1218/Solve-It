@@ -11,8 +11,8 @@ export const WAVE_2_2023: LabPrototype[] = [
       en: "Wave 2 · Tangent Pair & Alternate Segment (Section B)",
     },
     title: {
-      "zh-HK": "2023 P2 Q38 · 連弦 $PR$ 一箭雙鵰：等腰切線遇上交錯弓形的圓周角",
-      en: "2023 P2 Q38 · Draw Chord PR: Isosceles Tangents Meet Alternate Segment",
+      "zh-HK": "2023 P2 Q38 · 先看 $\\triangle PQV$ 外角：連弦 $PR$ 用切線等長與交錯弓形一步接通",
+      en: "2023 P2 Q38 · Exterior Angle of △PQV: Join Chord PR to Link Tangents & Alternate Segment",
     },
     topicTag: {
       "zh-HK": "cp-11 圓的基本性質 · 切線性質與交錯弓形的圓周角",
@@ -20,11 +20,16 @@ export const WAVE_2_2023: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "看到 $S$ 引出兩條切線 $SP, SR$，馬上連弦 $PR$：一方面做出等腰 $\\triangle SPR$ 把 $\\angle PSR=34^{\\circ}$ 變成 $\\angle SPR=73^{\\circ}$；另一方面將弦切出交錯弓形的圓周角 $\\angle PRQ=\\angle QPT=46^{\\circ}$，外角一減即得 $\\angle PVQ=27^{\\circ}$。",
-      en: "With external tangents $SP$ and $SR$ from $S$, drawing chord $PR$ forms isosceles $\\triangle SPR$ ($\\angle SPR=73^{\\circ}$) AND unlocks alternate-segment angle $\\angle PRQ=\\angle QPT=46^{\\circ}$; the exterior angle of $\\triangle PRV$ gives $\\angle PVQ=27^{\\circ}$.",
+        "目標角 $\\angle PVQ$ 就在 $\\triangle PQV$ 內，已有一角 $\\angle QPV = \\angle QPT = 46^{\\circ}$，故外角 $\\angle PQR = 46^{\\circ} + \\angle PVQ$。連輔助弦 $PR$ 後，從外點 $S$ 出發的切線 $SP = SR$ 構成等腰 $\\triangle SPR$（底角 $73^{\\circ}$），再用交錯弓形的圓周角把 $73^{\\circ}$ 送到 $\\angle PQR$，一減即得 $\\angle PVQ = 73^{\\circ} - 46^{\\circ} = 27^{\\circ}$。",
+      en: "Target $\\angle PVQ$ already sits in $\\triangle PQV$ with $\\angle QPV = \\angle QPT = 46^{\\circ}$, so exterior $\\angle PQR = 46^{\\circ} + \\angle PVQ$. Drawing chord $PR$ turns external tangents $SP = SR$ into isosceles $\\triangle SPR$ ($\\angle SPR = 73^{\\circ}$), alternate-segment theorem moves $73^{\\circ}$ to $\\angle PQR$, and subtracting gives $\\angle PVQ = 27^{\\circ}$.",
     },
     stemSegments: [
-      { text: { "zh-HK": "在圖中，$P$、$Q$ 及 $R$ 是位於一圓上的點。", en: "In the figure, $P$, $Q$ and $R$ are points lying on a circle. " } },
+      { text: { "zh-HK": "在圖中，", en: "In the figure, " } },
+      {
+        text: { "zh-HK": "$P$、$Q$ 及 $R$ 是位於一圓上的點", en: "$P$, $Q$ and $R$ are points lying on a circle" },
+        translationId: "t-altseg",
+      },
+      { text: { "zh-HK": "。", en: ". " } },
       {
         text: { "zh-HK": "$ST$、$TU$ 及 $SU$ 分別是該圓於 $P$、$Q$ 及 $R$ 的切線", en: "$ST$, $TU$ and $SU$ are the tangents to the circle at $P$, $Q$ and $R$ respectively" },
         translationId: "t-tangents",
@@ -34,12 +39,7 @@ export const WAVE_2_2023: LabPrototype[] = [
         text: { "zh-HK": "$RQ$ 的延線與 $ST$ 的延線相交於點 $V$", en: "$RQ$ produced and $ST$ produced meet at the point $V$" },
         translationId: "t-produced",
       },
-      { text: { "zh-HK": "。若 $\\angle PSR=34^{\\circ}$ 及 ", en: ". If $\\angle PSR=34^{\\circ}$ and " } },
-      {
-        text: { "zh-HK": "$\\angle QPT=46^{\\circ}$", en: "$\\angle QPT=46^{\\circ}$" },
-        translationId: "t-altseg",
-      },
-      { text: { "zh-HK": "，則 ", en: ", then " } },
+      { text: { "zh-HK": "。若 $\\angle PSR=34^{\\circ}$ 及 $\\angle QPT=46^{\\circ}$，則 ", en: ". If $\\angle PSR=34^{\\circ}$ and $\\angle QPT=46^{\\circ}$, then " } },
       {
         text: { "zh-HK": "$\\angle PVQ=$", en: "$\\angle PVQ=$" },
         isTarget: true,
@@ -48,31 +48,13 @@ export const WAVE_2_2023: LabPrototype[] = [
     targetHighlightId: "h-target",
     directMarks: [
       {
-        id: "dm-q38-23-tangents",
-        kind: "equal",
-        kindLabel: { "zh-HK": "切點標記", en: "Tangent points" },
-        stemFact: { "zh-HK": "$ST, TU, SU$ 於 $P, Q, R$ 切圓", en: "Tangents at $P, Q, R$" },
-        markNote: {
-          "zh-HK": "在圓周切點 $P, Q, R$ 標出藍色切點",
-          en: "Mark blue tangent points at $P, Q, R$",
-        },
-        highlightId: "h-given-tangents",
-        persistentOverlay: {
-          points: [
-            { id: "P", tone: "primary" },
-            { id: "Q", tone: "primary" },
-            { id: "R", tone: "primary" },
-          ],
-        },
-      },
-      {
         id: "dm-q38-23-psr",
         kind: "angle",
         kindLabel: { "zh-HK": "角度數值", en: "Given angle" },
         stemFact: { "zh-HK": "$\\angle PSR = 34^{\\circ}$", en: "$\\angle PSR = 34^{\\circ}$" },
         markNote: {
-          "zh-HK": "在左側外點 $S$ 標出藍色角扇與 $34^{\\circ}$",
-          en: "Mark blue angle wedge and $34^{\\circ}$ at $S$",
+          "zh-HK": "在左側外點 $S$（切線 $SP$ 與 $SR$ 之間）標出藍色角扇與 $34^{\\circ}$",
+          en: "Mark blue angle wedge and $34^{\\circ}$ between tangents $SP$ and $SR$ at $S$",
         },
         highlightId: "h-given-psr",
         persistentOverlay: {
@@ -87,8 +69,8 @@ export const WAVE_2_2023: LabPrototype[] = [
         kindLabel: { "zh-HK": "切線夾角", en: "Tangent angle" },
         stemFact: { "zh-HK": "$\\angle QPT = 46^{\\circ}$", en: "$\\angle QPT = 46^{\\circ}$" },
         markNote: {
-          "zh-HK": "在底切點 $P$ 右側標出藍色角扇與 $46^{\\circ}$",
-          en: "Mark blue angle wedge and $46^{\\circ}$ at $P$",
+          "zh-HK": "在底切點 $P$ 右側（弦 $PQ$ 與直線 $SPTV$ 之間）標出藍色角扇與 $46^{\\circ}$",
+          en: "Mark blue angle wedge and $46^{\\circ}$ between chord $PQ$ and tangent $PT$ at $P$",
         },
         highlightId: "h-given-qpt",
         persistentOverlay: {
@@ -103,8 +85,8 @@ export const WAVE_2_2023: LabPrototype[] = [
         kindLabel: { "zh-HK": "所求目標", en: "Target" },
         stemFact: { "zh-HK": "求 $\\angle PVQ$", en: "Find $\\angle PVQ$" },
         markNote: {
-          "zh-HK": "在右下延線交點 $V$ 標出紅色角扇與「?」",
-          en: "Mark target angle wedge and '?' at $V$",
+          "zh-HK": "在右下延線交點 $V$ 標出紅色角扇與「?」，鎖定 $\\triangle PQV$ 內的目標角",
+          en: "Mark target angle wedge and '?' at intersection $V$ inside $\\triangle PQV$",
         },
         highlightId: "h-target",
         persistentOverlay: {
@@ -118,22 +100,22 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         id: "t-tangents",
         cue: {
-          "zh-HK": "$ST, SU$ 分別是圓於 $P, R$ 的切線（從同外點 $S$ 出發）",
-          en: "$ST, SU$ are tangents to the circle at $P, R$ from external point $S$",
+          "zh-HK": "$ST, SU$ 分別於 $P, R$ 切圓，且 $\\angle PSR = 34^{\\circ}$（至於切線 $TU$ 與點 $U$ 沒有給角度）",
+          en: "$ST, SU$ touch the circle at $P, R$ with $\\angle PSR = 34^{\\circ}$ (tangent $TU$ has no given angle)",
         },
         translation: {
-          "zh-HK": "由外點 $S$ 引出的兩條切線段必然等長：$SP = SR$！只要連輔助弦 $PR$，立刻做出頂角 $34^{\\circ}$ 的等腰 $\\triangle SPR$！",
-          en: "Tangents from the same external point $S$ are equal ($SP = SR$)! Joining chord $PR$ completes isosceles $\\triangle SPR$ with apex $34^{\\circ}$!",
+          "zh-HK": "「同外點 $S$ 引出兩條切線」必有切線段等長：$SP = SR$！只要把兩切點 $P, R$ 連成弦，立刻得到頂角 $\\angle PSR = 34^{\\circ}$ 的等腰 $\\triangle SPR$，兩個底角立即定死：$\\angle SPR = \\angle SRP = \\frac{180^{\\circ} - 34^{\\circ}}{2} = 73^{\\circ}$！（第三條切線 $TU$ 與點 $U$ 沒有給角，屬干擾線段，不必理會。）",
+          en: "Tangents from the same external point $S$ must be equal: $SP = SR$! Joining contact points $P$ and $R$ creates isosceles $\\triangle SPR$ with apex $34^{\\circ}$, fixing base angles $\\angle SPR = \\angle SRP = \\frac{180^{\\circ}-34^{\\circ}}{2} = 73^{\\circ}$! (Ignore distractor tangent $TU$.)",
         },
         figureAction: {
-          "zh-HK": "連輔助弦 $PR$，標出 $SP = SR$ 並盯緊等腰底角 $\\angle SPR$",
-          en: "Draw chord $PR$, mark $SP = SR$, and focus on base angle $\\angle SPR$",
+          "zh-HK": "連輔助弦 $PR$，標出 $SP = SR$ 與等腰 $\\triangle SPR$ 的兩底角 $73^{\\circ}$",
+          en: "Draw chord $PR$, mark $SP = SR$, and read off base angles $73^{\\circ}$",
         },
         highlightId: "h-t-tangents",
         reasonChips: [
           {
             id: "rc-23q38-t1",
-            label: { "zh-HK": "切線性質 (SP = SR)", en: "Tangent properties (SP = SR)" },
+            label: { "zh-HK": "切線性質 (SP = SR → 底角 73°)", en: "Tangent prop. (SP = SR → 73°)" },
             highlightId: "h-t-tangents",
           },
         ],
@@ -141,22 +123,22 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         id: "t-altseg",
         cue: {
-          "zh-HK": "切點 $P$ 上的切線 $ST$ 與弦 $PQ$ 夾出 $\\angle QPT = 46^{\\circ}$",
-          en: "Tangent $ST$ at $P$ meets chord $PQ$ at $\\angle QPT = 46^{\\circ}$",
+          "zh-HK": "圓上三點 $P, Q, R$ 與切線 $ST$（連弦 $PR$ 出交錯弓形的圓周角）",
+          en: "Circle points $P, Q, R$ with tangent $ST$ (chord $PR$ unlocks alternate segment)",
         },
         translation: {
-          "zh-HK": "「切線配弦 $PQ$」立刻觸發交錯弓形的圓周角：弦 $PQ$ 對到圓周上點 $R$ 的圓周角 $\\angle PRQ$，正好就等於 $\\angle QPT$！",
-          en: "Tangent-chord $\\angle QPT$ immediately triggers the alternate segment theorem: chord $PQ$ subtends $\\angle PRQ = \\angle QPT$!",
+          "zh-HK": "切線 $SP$ 與輔助弦 $PR$ 夾住劣弧 $PR$，立刻觸發「交錯弓形的圓周角」：另一側對着同一段弧 $PR$ 的圓周角 $\\angle PQR$，必定等於切弦夾角 $\\angle SPR = 73^{\\circ}$！這樣就把左側算出的角直接送到右邊的頂點 $Q$！",
+          en: "Tangent $SP$ and chord $PR$ enclose minor arc $PR$, triggering the alternate segment theorem: inscribed angle $\\angle PQR$ standing on the same arc $PR$ equals $\\angle SPR = 73^{\\circ}$—moving $73^{\\circ}$ straight to vertex $Q$!",
         },
         figureAction: {
-          "zh-HK": "連 $PR$ 後認出交錯弓形的圓周角 $\\angle PRQ = \\angle QPT$",
-          en: "Match $\\angle QPT$ with alternate-segment angle $\\angle PRQ$ after drawing $PR$",
+          "zh-HK": "對比橙弧所對的交錯弓形圓周角：$\\angle PQR = \\angle SPR = 73^{\\circ}$",
+          en: "Match alternate segment angles on minor arc $PR$: $\\angle PQR = \\angle SPR = 73^{\\circ}$",
         },
         highlightId: "h-t-altseg",
         reasonChips: [
           {
             id: "rc-23q38-t2",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠PRQ = ∠QPT)", en: "∠ in alt. segment (∠PRQ = ∠QPT)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠PQR = ∠SPR)", en: "∠ in alt. segment (∠PQR = ∠SPR)" },
             highlightId: "h-t-altseg",
           },
         ],
@@ -164,23 +146,23 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         id: "t-produced",
         cue: {
-          "zh-HK": "$RQ$ 的延線與 $ST$ 的延線相交於點 $V$",
-          en: "$RQ$ produced and $ST$ produced meet at $V$",
+          "zh-HK": "$RQ$ 的延線與 $ST$ 的延線相交於點 $V$（配合 $\\angle QPT = 46^{\\circ}$）",
+          en: "$RQ$ produced and $ST$ produced meet at $V$ (with $\\angle QPT = 46^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "連出 $PR$ 後，$S-P-T-V$ 與 $R-Q-V$ 把 $\\angle SPR$ 放在 $\\triangle PRV$ 的頂點 $P$ 外角位置！只要有底邊兩隻角 $\\angle SPR$ 與 $\\angle PRQ$，相減就是 $\\angle PVQ$！",
-          en: "With $PR$ drawn, $\\angle SPR$ is the exterior angle of $\\triangle PRV$ along straight line $SPV$, so $\\angle PVQ = \\angle SPR - \\angle PRQ$!",
+          "zh-HK": "「延線相交」告訴我們 $R-Q-V$ 與 $S-P-T-V$ 都是嚴格直線！因此原圖中底下的 $\\triangle PQV$ 就藏著兩條關鍵關係：(1) 共線得內角 $\\angle QPV = \\angle QPT = 46^{\\circ}$；(2) $\\angle PQR$ 正好是 $\\triangle PQV$ 在頂點 $Q$ 處的外角，即 $\\angle PQR = \\angle QPV + \\angle PVQ$！",
+          en: "Collinear extensions $R-Q-V$ and $S-P-T-V$ hand us two facts in $\\triangle PQV$: (1) $\\angle QPV = \\angle QPT = 46^{\\circ}$, and (2) $\\angle PQR$ is the exterior angle at $Q$, so $\\angle PQR = \\angle QPV + \\angle PVQ$!",
         },
         figureAction: {
-          "zh-HK": "框出 $\\triangle PRV$，外角 $\\angle SPR$ 等於兩內對角 $\\angle PRQ$ 與 $\\angle PVQ$ 之和",
-          en: "Highlight $\\triangle PRV$: exterior $\\angle SPR = \\angle PRQ + \\angle PVQ$",
+          "zh-HK": "框出原圖 $\\triangle PQV$，外角 $\\angle PQR$ 等於兩內對角 $46^{\\circ}$ 與「?」之和",
+          en: "Focus on $\\triangle PQV$: exterior $\\angle PQR = 46^{\\circ} + ?$",
         },
-        highlightId: "h-t-ext",
+        highlightId: "h-t-pqv-ext",
         reasonChips: [
           {
             id: "rc-23q38-t3",
-            label: { "zh-HK": "三角形外角 / ext. ∠ of △PRV", en: "ext. ∠ of △PRV" },
-            highlightId: "h-t-ext",
+            label: { "zh-HK": "△PQV 外角 (∠PQR = 46° + ∠PVQ)", en: "ext. ∠ of △PQV" },
+            highlightId: "h-t-pqv-ext",
           },
         ],
       },
@@ -190,25 +172,51 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q38-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：求 $\\angle PVQ$", en: "Goal: find $\\angle PVQ$" },
+        targetExpr: { "zh-HK": "目標：在 $\\triangle PQV$ 中求 $\\angle PVQ$（先用外角關係）", en: "Goal: find $\\angle PVQ$ in $\\triangle PQV$ (via exterior angle)" },
         questionPrompt: {
-          "zh-HK": "只看原本圖形中的 $P-Q-V$，切線性質 $SP=SR$ 還沒落實成三角形，因此先把圓周切點 $P, R$ 連起來！",
-          en: "Without connecting tangent points $P$ and $R$, tangent property $SP=SR$ isn't inside any closed triangle yet!",
+          "zh-HK": "先直接看所求角 $\\angle PVQ$ 所在的 $\\triangle PQV$：由於 $S-P-T-V$ 共線，底角 $\\angle QPV = \\angle QPT = 46^{\\circ}$ 已經是已知數！還欠哪一個角就能用 $\\triangle PQV$ 算出 $\\angle PVQ$？",
+          en: "Target $\\angle PVQ$ sits inside $\\triangle PQV$, where collinearity gives $\\angle QPV = \\angle QPT = 46^{\\circ}$. Which single angle outside $Q$ unlocks $\\angle PVQ$?",
         },
         move: {
-          "zh-HK": "連輔助弦 $PR$ 構造出 $\\triangle PRV$：在直線 $S-P-V$ 上，外角 $\\angle SPR = \\angle PRQ + \\angle PVQ$！",
-          en: "Draw chord $PR$ to form $\\triangle PRV$: exterior $\\angle SPR = \\angle PRQ + \\angle PVQ$ along straight line $SPV$!",
+          "zh-HK": "因為 $R-Q-V$ 是直線，圓周側的 $\\angle PQR$ 正好是 $\\triangle PQV$ 的外角！由三角形外角等於兩內對角之和得 $\\angle PQR = 46^{\\circ} + \\angle PVQ$（等價地也可先由鄰角 $\\angle PQV = 180^{\\circ} - \\angle PQR$ 用內角和），因此把目標轉化成求 $\\angle PQR$！",
+          en: "Since $R-Q-V$ is straight, $\\angle PQR$ is the exterior angle of $\\triangle PQV$: $\\angle PQR = 46^{\\circ} + \\angle PVQ$ (equivalently $\\angle PQV = 180^{\\circ} - \\angle PQR$). Our goal reduces cleanly to finding $\\angle PQR$!",
         },
         needsLabel: {
-          "zh-HK": "把 $\\angle PVQ$ 拆為求左邊 $\\angle SPR$ 減去上方 $\\angle PRQ$",
-          en: "Express $\\angle PVQ = \\angle SPR - \\angle PRQ$",
+          "zh-HK": "只需找出外角 $\\angle PQR$，一減 $46^{\\circ}$ 即得答案",
+          en: "Shift goal to finding exterior angle $\\angle PQR$",
         },
-        highlightId: "h-t-ext",
+        highlightId: "h-b-23q38-l0",
         reasonChips: [
           {
             id: "rc-23q38-l0",
-            label: { "zh-HK": "連 PR 出 △PRV 外角", en: "Chord PR creates ext. ∠ of △PRV" },
-            highlightId: "h-t-ext",
+            label: { "zh-HK": "△PQV 外角 (目標轉為求 ∠PQR)", en: "ext. ∠ of △PQV (find ∠PQR)" },
+            highlightId: "h-b-23q38-l0",
+          },
+        ],
+      },
+      {
+        id: "23q38-l1",
+        layer: 1,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "連輔助弦 $PR$：用交錯弓形的圓周角將 $\\angle PQR$ 搬到 $\\angle SPR$", en: "Draw chord $PR$: transfer $\\angle PQR$ to $\\angle SPR$" },
+        questionPrompt: {
+          "zh-HK": "回頭看剛才轉化的 $\\angle PQR$：它的兩條邊在圓周上正好踏着切點 $P$ 與切點 $R$！如果把 $P$ 與 $R$ 連起來形成弦 $PR$，會出現哪條強大定理？",
+          en: "The arms of $\\angle PQR$ end at tangent points $P$ and $R$! When we connect chord $PR$, which circle theorem bridges $Q$ back to $P$?",
+        },
+        move: {
+          "zh-HK": "連輔助弦 $PR$！如此圓周角 $\\angle PQR$ 所對的是弧 $PR$，而切線 $SP$ 與弦 $PR$ 夾出的 $\\angle SPR$ 也包着同一段弧 $PR$——由「交錯弓形的圓周角」立刻得 $\\angle PQR = \\angle SPR$！這樣目標便成功搬進左側切線區域！",
+          en: "Draw chord $PR$! Now $\\angle PQR$ stands on arc $PR$, while tangent $SP$ and chord $PR$ enclose that same arc $PR$—by 「angle in the alternate segment」, $\\angle PQR = \\angle SPR$, shifting our goal into tangent triangle $\\triangle SPR$!",
+        },
+        needsLabel: {
+          "zh-HK": "把找 $\\angle PQR$ 轉移為在 $\\triangle SPR$ 中求 $\\angle SPR$",
+          en: "Reduce finding $\\angle PQR$ to finding $\\angle SPR$",
+        },
+        highlightId: "h-b-23q38-l1",
+        reasonChips: [
+          {
+            id: "rc-23q38-l1",
+            label: { "zh-HK": "連 PR + 交錯弓形的圓周角", en: "Chord PR + ∠ in alt. segment" },
+            highlightId: "h-b-23q38-l1",
           },
         ],
         unlockAuxOps: [
@@ -216,48 +224,50 @@ export const WAVE_2_2023: LabPrototype[] = [
         ],
       },
       {
-        id: "23q38-l1a",
-        layer: 1,
-        branch: "A",
-        kind: "given",
-        targetExpr: { "zh-HK": "支線 A：求等腰底角 $\\angle SPR$", en: "Branch A: find base angle $\\angle SPR$" },
+        id: "23q38-l2",
+        layer: 2,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "鎖定 $\\triangle SPR$：由切線性質得 $SP = SR$（等腰三角形）", en: "In $\\triangle SPR$: tangent lengths give $SP = SR$" },
         questionPrompt: {
-          "zh-HK": "從外點 $S$ 引出切線 $SP$ 與 $SR$，對 $\\triangle SPR$ 有什麼限制？",
-          en: "Tangents $SP$ and $SR$ come from the same external point $S$—what does that say about $\\triangle SPR$?",
+          "zh-HK": "現在目標角 $\\angle SPR$ 位於 $\\triangle SPR$ 之中，而這個三角形只給了一隻頂角 $\\angle PSR = 34^{\\circ}$。還缺的條件藏在哪裡？",
+          en: "Our goal $\\angle SPR$ sits inside $\\triangle SPR$, where only apex $\\angle PSR = 34^{\\circ}$ is given. What links sides $SP$ and $SR$?",
         },
         move: {
-          "zh-HK": "由切線性質得 $SP = SR$，配已知頂角 $\\angle PSR = 34^{\\circ}$ 即得 $\\angle SPR = \\frac{180^{\\circ}-34^{\\circ}}{2} = 73^{\\circ}$！",
-          en: "By tangent properties, $SP = SR$, so $\\angle SPR = \\frac{180^{\\circ}-34^{\\circ}}{2} = 73^{\\circ}$!",
+          "zh-HK": "因為 $SP$ 與 $SR$ 是從同一外點 $S$ 引到圓上的兩條切線段，由「切線性質」必有 $SP = SR$！所以 $\\triangle SPR$ 原來是以 $S$ 為頂點的等腰三角形，兩隻底角完全相等：$\\angle SPR = \\angle SRP$！",
+          en: "Since $SP$ and $SR$ are tangents from the same external point $S$, tangent properties force $SP = SR$! Thus $\\triangle SPR$ is isosceles with equal base angles $\\angle SPR = \\angle SRP$!",
         },
-        highlightId: "h-t-tangents",
+        needsLabel: {
+          "zh-HK": "已有兩底角相等與頂角 $34^{\\circ}$，只需用內角和算出 $\\angle SPR$",
+          en: "With equal base angles and $34^{\\circ}$ apex, solve $\\angle SPR$",
+        },
+        highlightId: "h-b-23q38-l2",
         reasonChips: [
           {
-            id: "rc-23q38-l1a",
-            label: { "zh-HK": "切線性質 & 等腰底角", en: "Tangent prop. & base ∠s" },
-            highlightId: "h-t-tangents",
+            id: "rc-23q38-l2",
+            label: { "zh-HK": "切線性質 (SP = SR → 等腰底角相等)", en: "Tangent prop. (SP = SR)" },
+            highlightId: "h-b-23q38-l2",
           },
         ],
       },
       {
-        id: "23q38-l1b",
-        layer: 1,
-        branch: "B",
+        id: "23q38-l3",
+        layer: 3,
         kind: "given",
-        targetExpr: { "zh-HK": "支線 B：求圓周角 $\\angle PRQ$", en: "Branch B: find inscribed angle $\\angle PRQ$" },
+        targetExpr: { "zh-HK": "閉合求解：在等腰 $\\triangle SPR$ 由內角和算出 $\\angle SPR = 73^{\\circ}$", en: "Close chain: solve $\\angle SPR = 73^{\\circ}$ in $\\triangle SPR$" },
         questionPrompt: {
-          "zh-HK": "$\\angle PRQ$ 對着弦 $PQ$，而切線在 $P$ 點和弦 $PQ$ 夾出了已知 $\\angle QPT = 46^{\\circ}$：",
-          en: "$\\angle PRQ$ stands on chord $PQ$, matching tangent-chord angle $\\angle QPT = 46^{\\circ}$:",
+          "zh-HK": "既然 $\\triangle SPR$ 是等腰三角形（$\\angle SPR = \\angle SRP$）且頂角 $\\angle PSR = 34^{\\circ}$ 已知，底角是多少？如何一路倒帶回 $\\angle PVQ$？",
+          en: "In isosceles $\\triangle SPR$ with $\\angle PSR = 34^{\\circ}$, what is $\\angle SPR$ and how does it finish $\\angle PVQ$?",
         },
         move: {
-          "zh-HK": "由交錯弓形的圓周角得 $\\angle PRQ = \\angle QPT = 46^{\\circ}$！兩支線一齊匯進 $\\triangle PRV$！",
-          en: "By angle in the alternate segment, $\\angle PRQ = \\angle QPT = 46^{\\circ}$!",
+          "zh-HK": "由三角形內角和得 $2\\angle SPR + 34^{\\circ} = 180^{\\circ} \\implies \\angle SPR = 73^{\\circ}$；再經交錯弓形的圓周角得 $\\angle PQR = 73^{\\circ}$，最後用 $\\triangle PQV$ 外角一減：$\\angle PVQ = 73^{\\circ} - 46^{\\circ} = 27^{\\circ}$，全條倒推鏈完滿閉合！",
+          en: "Angle sum gives $2\\angle SPR + 34^{\\circ} = 180^{\\circ} \\implies \\angle SPR = 73^{\\circ}$. Alternate segment carries $73^{\\circ}$ to $\\angle PQR$, and exterior angle in $\\triangle PQV$ gives $\\angle PVQ = 73^{\\circ} - 46^{\\circ} = 27^{\\circ}$!",
         },
-        highlightId: "h-t-altseg",
+        highlightId: "h-b-23q38-l3",
         reasonChips: [
           {
-            id: "rc-23q38-l1b",
-            label: { "zh-HK": "交錯弓形的圓周角 / ∠ in alt. segment", en: "∠ in alt. segment" },
-            highlightId: "h-t-altseg",
+            id: "rc-23q38-l3",
+            label: { "zh-HK": "等腰 △SPR 內角和解出 73°", en: "Isosceles △SPR gives 73°" },
+            highlightId: "h-b-23q38-l3",
           },
         ],
       },
@@ -265,21 +275,48 @@ export const WAVE_2_2023: LabPrototype[] = [
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "連 $PR$，由切線等長求 $\\angle SPR$", en: "Join $PR$ and find $\\angle SPR$" },
+        title: { "zh-HK": "連輔助弦 $PR$，由切線性質證明 $\\triangle SPR$ 等腰", en: "Join $PR$ and prove $\\triangle SPR$ is isosceles" },
         latex: [
+          "\\text{連輔助弦 } PR",
           "SP = SR \\quad (\\text{切線性質})",
-          "\\angle SPR = \\dfrac{180^{\\circ} - 34^{\\circ}}{2} = 73^{\\circ}",
+          "\\therefore \\angle SPR = \\angle SRP \\quad (\\text{等腰 }\\triangle\\text{ 底角})",
         ],
         explanation: {
-          "zh-HK": "連弦 $PR$ 後，$\\triangle SPR$ 是頂角為 $34^{\\circ}$ 的等腰三角形，兩底角各為 $73^{\\circ}$。",
-          en: "After drawing chord $PR$, tangent equality $SP=SR$ makes $\\triangle SPR$ isosceles with base angle $73^{\\circ}$.",
+          "zh-HK": "連接圓周上兩切點 $P, R$ 構成 $\\triangle SPR$。因為 $SP$ 與 $SR$ 由同一外點 $S$ 引出且相切於圓，切線長度必相等，故 $\\triangle SPR$ 是等腰三角形，兩底角 $\\angle SPR = \\angle SRP$。",
+          en: "Connect contact points $P$ and $R$ to form $\\triangle SPR$. Because $SP$ and $SR$ are tangents drawn from external point $S$, $SP = SR$, making $\\triangle SPR$ isosceles with $\\angle SPR = \\angle SRP$.",
         },
         highlightId: "h-fwd-23q38-1",
         reasonChips: [
           {
             id: "rc-23q38-f1",
-            label: { "zh-HK": "切線性質 & 等腰底角", en: "Tangent prop. & base ∠s" },
+            label: { "zh-HK": "切線性質 (SP = SR)", en: "Tangent properties (SP = SR)" },
             highlightId: "h-fwd-23q38-1",
+            derivedOverlay: {
+              segments: [
+                { a: "S", b: "P", tone: "derived", tickCount: 1, strokeHidden: true },
+                { a: "S", b: "R", tone: "derived", tickCount: 1, strokeHidden: true },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "在等腰 $\\triangle SPR$ 由三角形內角和求 $\\angle SPR$", en: "Find $\\angle SPR$ via angle sum of $\\triangle SPR$" },
+        latex: [
+          "\\angle SPR + \\angle SRP + 34^{\\circ} = 180^{\\circ} \\quad (\\triangle\\text{ 內角和})",
+          "2\\angle SPR = 146^{\\circ} \\implies \\angle SPR = 73^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "代入已知頂角 $\\angle PSR = 34^{\\circ}$ 與底角相等關係 $\\angle SPR = \\angle SRP$，從 $180^{\\circ}$ 減去 $34^{\\circ}$ 再除 $2$，算得切弦夾角 $\\angle SPR = 73^{\\circ}$。",
+          en: "Using apex $\\angle PSR = 34^{\\circ}$ and equal base angles $\\angle SPR = \\angle SRP$, subtract $34^{\\circ}$ from $180^{\\circ}$ and divide by $2$ to obtain $\\angle SPR = 73^{\\circ}$.",
+        },
+        highlightId: "h-fwd-23q38-2",
+        reasonChips: [
+          {
+            id: "rc-23q38-f2",
+            label: { "zh-HK": "等腰底角與內角和 (∠SPR = 73°)", en: "Base ∠s & ∠ sum (73°)" },
+            highlightId: "h-fwd-23q38-2",
             derivedOverlay: {
               angles: [
                 { vertex: "P", arm1: "R", arm2: "S", tone: "derived", radius: 28, label: "73°", labelOffset: [-10, -8] },
@@ -289,41 +326,45 @@ export const WAVE_2_2023: LabPrototype[] = [
         ],
       },
       {
-        step: 2,
-        title: { "zh-HK": "由交錯弓形的圓周角求 $\\angle PRQ$", en: "Find $\\angle PRQ$ in alternate segment" },
-        latex: "\\angle PRQ = \\angle QPT = 46^{\\circ}",
+        step: 3,
+        title: { "zh-HK": "由交錯弓形的圓周角求 $\\angle PQR$", en: "Transfer $73^{\\circ}$ to $\\angle PQR$" },
+        latex: "\\angle PQR = \\angle SPR = 73^{\\circ} \\quad (\\text{交錯弓形的圓周角})",
         explanation: {
-          "zh-HK": "弦 $PQ$ 與切線 $PT$ 夾角為 $46^{\\circ}$，故其所對的交錯弓形的圓周角 $\\angle PRQ = 46^{\\circ}$。",
-          en: "Chord $PQ$ and tangent $PT$ form $46^{\\circ}$, so alternate-segment angle $\\angle PRQ = 46^{\\circ}$.",
+          "zh-HK": "切線 $SP$ 與弦 $PR$ 在切點 $P$ 夾成 $\\angle SPR = 73^{\\circ}$；另一側對着同一段弧 $PR$ 的圓周角正是 $\\angle PQR$，故由交錯弓形的圓周角得 $\\angle PQR = 73^{\\circ}$。",
+          en: "Tangent $SP$ and chord $PR$ form $\\angle SPR = 73^{\\circ}$, so inscribed angle $\\angle PQR$ in the alternate segment (subtending arc $PR$) also equals $73^{\\circ}$.",
         },
-        highlightId: "h-fwd-23q38-2",
+        highlightId: "h-fwd-23q38-3",
         reasonChips: [
           {
-            id: "rc-23q38-f2",
-            label: { "zh-HK": "交錯弓形的圓周角 / ∠ in alt. segment", en: "∠ in alt. segment" },
-            highlightId: "h-fwd-23q38-2",
+            id: "rc-23q38-f3",
+            label: { "zh-HK": "交錯弓形的圓周角 (∠PQR = 73°)", en: "∠ in alt. segment (∠PQR = 73°)" },
+            highlightId: "h-fwd-23q38-3",
             derivedOverlay: {
               angles: [
-                { vertex: "R", arm1: "P", arm2: "Q", tone: "derived", radius: 30, label: "46°", labelOffset: [12, 8] },
+                { vertex: "Q", arm1: "P", arm2: "R", tone: "derived", radius: 30, label: "73°", labelOffset: [-8, -2] },
               ],
             },
           },
         ],
       },
       {
-        step: 3,
-        title: { "zh-HK": "由 $\\triangle PRV$ 外角相減得 $\\angle PVQ$", en: "Subtract exterior angle in $\\triangle PRV$" },
-        latex: "\\angle PVQ = \\angle SPR - \\angle PRQ = 73^{\\circ} - 46^{\\circ} = 27^{\\circ}\\quad (\\text{選 C})",
+        step: 4,
+        title: { "zh-HK": "在 $\\triangle PQV$ 用三角形外角求 $\\angle PVQ$", en: "Subtract in $\\triangle PQV$ to find $\\angle PVQ$" },
+        latex: [
+          "\\angle QPV = \\angle QPT = 46^{\\circ} \\quad (P\\text{、}T\\text{、}V\\text{ 共線})",
+          "\\angle PQR = \\angle QPV + \\angle PVQ \\quad (\\triangle PQV\\text{ 外角})",
+          "\\angle PVQ = 73^{\\circ} - 46^{\\circ} = 27^{\\circ} \\quad (\\text{選 C})",
+        ],
         explanation: {
-          "zh-HK": "沿直線 $S-P-V$，外角 $\\angle SPR$ 等於 $\\angle PRV + \\angle PVQ$，一減即得 $27^{\\circ}$。",
-          en: "In $\\triangle PRV$, exterior $\\angle SPR = \\angle PRQ + \\angle PVQ$, yielding $73^{\\circ} - 46^{\\circ} = 27^{\\circ}$ (Option C).",
+          "zh-HK": "沿直線 $R-Q-V$，剛求出的 $\\angle PQR = 73^{\\circ}$ 是 $\\triangle PQV$ 的外角，等於兩內對角 $\\angle QPV = 46^{\\circ}$ 與 $\\angle PVQ$ 之和，故相減得 $\\angle PVQ = 27^{\\circ}$（選 C）。",
+          en: "Along straight line $R-Q-V$, $\\angle PQR = 73^{\\circ}$ is the exterior angle of $\\triangle PQV$, equaling $\\angle QPV + \\angle PVQ = 46^{\\circ} + \\angle PVQ$, so $\\angle PVQ = 27^{\\circ}$ (Option C).",
         },
-        highlightId: "h-fwd-23q38-3",
+        highlightId: "h-fwd-23q38-4",
         reasonChips: [
           {
-            id: "rc-23q38-f3",
-            label: { "zh-HK": "三角形外角 / ext. ∠ of △PRV", en: "ext. ∠ of △PRV" },
-            highlightId: "h-fwd-23q38-3",
+            id: "rc-23q38-f4",
+            label: { "zh-HK": "△PQV 外角相減 (73° − 46° = 27°)", en: "ext. ∠ of △PQV (27°)" },
+            highlightId: "h-fwd-23q38-4",
             derivedOverlay: {
               angles: [
                 { vertex: "V", arm1: "R", arm2: "S", tone: "target", radius: 54, label: "27°", labelOffset: [-14, -4] },
@@ -334,17 +375,17 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "題幹只要從外點畫出兩條切線並給定夾角，務必優先把兩切點連成弦——立刻產生「等腰底角」兼打開「交錯弓形的圓周角」通道！",
-      en: "Whenever two tangents meet outside a circle at a given angle, connect the two points of contact ($PR$) first: it hands you both an isosceles triangle and an alternate segment bridge.",
+      "zh-HK": "遇到同外點出發的兩條切線並給出夾角，連接兩切點弦 $PR$ 幾乎永遠是第一招：既製造出等腰三角形算出 $73^{\\circ}$，又同時打開交錯弓形的圓周角，把左邊角度送到目標三角形 $\\triangle PQV$ 的外角 $\\angle PQR$ 上！",
+      en: "When two tangents share an external vertex with a given angle, draw chord $PR$ between the points of contact first: it unlocks an isosceles base angle ($73^{\\circ}$) AND sends it via alternate segment directly onto exterior $\\angle PQR$ of $\\triangle PQV$!",
     },
     commonTrap: {
-      "zh-HK": "題目同時畫出第三條切線 $TU$ 與點 $U$ 來幹擾視線，其實全程不必求 $\\angle U$！若誤用等腰分一半得 $17^{\\circ}$ 便錯選 A。",
-      en: "Getting distracted by unused point $U$ on tangent $TU$, or halving $34^{\\circ}$ directly to get $17^{\\circ}$ (A).",
+      "zh-HK": "被沒有任何角度資料的第三條切線 $TU$ 與頂點 $U$ 分心繞遠路，或者忘記驗證交錯弓形的圓周角哪兩隻角對同一弧而錯配到 $\\angle PRQ$ 的算式卻沒畫清。",
+      en: "Getting distracted by unused tangent $TU$ and point $U$, or halving $34^{\\circ}$ straight to $17^{\\circ}$ (Option A).",
     },
     distractors: [
       {
         choice: "A",
-        why: { "zh-HK": "錯把 $34^{\\circ}$ 減半或算錯底角差得 $17^{\\circ}$。", en: "Halves $34^{\\circ}$ to get $17^{\\circ}$." },
+        why: { "zh-HK": "錯把 $34^{\\circ}$ 減半或誤以為 $\\angle PQR = 63^{\\circ}$ 等算錯底角得 $17^{\\circ}$。", en: "Halves $34^{\\circ}$ to get $17^{\\circ}$." },
         check: { "zh-HK": "$\\frac{180^{\\circ}-34^{\\circ}}{2} - 46^{\\circ} = 73^{\\circ} - 46^{\\circ} = 27^{\\circ}$。", en: "Compute $\\frac{180^{\\circ}-34^{\\circ}}{2} - 46^{\\circ} = 27^{\\circ}$." },
       },
       {
@@ -355,12 +396,12 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         choice: "C",
         why: { "zh-HK": "正確答案：$73^{\\circ} - 46^{\\circ} = 27^{\\circ}$。", en: "Correct: $73^{\\circ} - 46^{\\circ} = 27^{\\circ}$." },
-        check: { "zh-HK": "用齊切線等長與交錯弓形的圓周角，全程精準閉合。", en: "Tangents ($73^{\\circ}$) minus alternate segment ($46^{\\circ}$) $= 27^{\\circ}$." },
+        check: { "zh-HK": "先用切線等長得 $\\angle SPR = 73^{\\circ}$，再由交錯弓形的圓周角得 $\\angle PQR = 73^{\\circ}$，最後由 $\\triangle PQV$ 外角相減得 $27^{\\circ}$。", en: "Tangents ($73^{\\circ}$) → alternate segment ($\angle PQR = 73^{\\circ}$) → exterior angle ($73^{\\circ} - 46^{\\circ} = 27^{\\circ}$)." },
       },
       {
         choice: "D",
-        why: { "zh-HK": "誤估或錯把 $\\angle QPV$ 配別的三角形得出 $28^{\\circ}$。", en: "Arithmetic error by $1^{\\circ}$ ($28^{\\circ}$)." },
-        check: { "zh-HK": "$73 - 46 = 27$，個位 $13 - 6 = 7$。", en: "Check $73 - 46 = 27$." },
+        why: { "zh-HK": "心算進退位出錯得出 $28^{\\circ}$。", en: "Arithmetic slip by $1^{\\circ}$ ($28^{\\circ}$)." },
+        check: { "zh-HK": "驗算：$73 - 46 = 27$，個位 $13 - 6 = 7$。", en: "Check $73 - 46 = 27$." },
       },
     ],
     highlights: {
@@ -372,15 +413,6 @@ export const WAVE_2_2023: LabPrototype[] = [
           { a: "Q", b: "V", tone: "target" },
         ],
         angles: [{ vertex: "V", arm1: "R", arm2: "S", tone: "target", radius: 54, label: "?", labelOffset: [-14, -4] }],
-      },
-      "h-given-tangents": {
-        id: "h-given-tangents",
-        caption: { "zh-HK": "題幹直接資料：切點 $P, Q, R$", en: "Direct stem data: tangent points $P, Q, R$" },
-        points: [
-          { id: "P", tone: "primary" },
-          { id: "Q", tone: "primary" },
-          { id: "R", tone: "primary" },
-        ],
       },
       "h-given-psr": {
         id: "h-given-psr",
@@ -402,7 +434,7 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       "h-t-tangents": {
         id: "h-t-tangents",
-        caption: { "zh-HK": "連弦 $PR$：切線性質 $SP = SR$ 構成等腰 $\\triangle SPR$", en: "Draw $PR$: tangent lengths $SP = SR$ form isosceles $\\triangle SPR$" },
+        caption: { "zh-HK": "連弦 $PR$：切線等長 $SP = SR$ 構成等腰 $\\triangle SPR$，兩底角均為 $73^{\\circ}$", en: "Draw $PR$: $SP = SR$ gives isosceles $\\triangle SPR$ with base angles $73^{\\circ}$" },
         polygons: [{ points: ["S", "P", "R"], tone: "derived" }],
         segments: [
           { a: "P", b: "R", tone: "auxiliary", dashed: true, label: "連 PR" },
@@ -411,40 +443,86 @@ export const WAVE_2_2023: LabPrototype[] = [
         ],
         angles: [
           { vertex: "S", arm1: "R", arm2: "P", tone: "secondary", radius: 48, label: "34°", labelOffset: [16, -4] },
-          { vertex: "P", arm1: "R", arm2: "S", tone: "derived", radius: 28, label: "∠SPR", labelOffset: [-10, -8] },
+          { vertex: "P", arm1: "R", arm2: "S", tone: "derived", radius: 28, label: "73°", labelOffset: [-10, -8] },
+          { vertex: "R", arm1: "S", arm2: "P", tone: "derived", radius: 28, label: "73°", labelOffset: [-6, 10] },
         ],
       },
       "h-t-altseg": {
         id: "h-t-altseg",
-        caption: { "zh-HK": "切線 $ST$ 與弦 $PQ$ 出交錯弓形的圓周角：$\\angle PRQ = \\angle QPT$", en: "Alternate segment: $\\angle PRQ = \\angle QPT$" },
+        caption: { "zh-HK": "切線 $SP$ 與弦 $PR$ 夾劣弧 $PR$：交錯弓形的圓周角 $\\angle PQR = \\angle SPR = 73^{\\circ}$", en: "Alternate segment on arc $PR$: $\\angle PQR = \\angle SPR = 73^{\\circ}$" },
+        circleArcs: [{ centerId: "O", from: "P", to: "R", tone: "secondary" }],
         segments: [
-          { a: "P", b: "T", tone: "secondary" },
-          { a: "P", b: "Q", tone: "derived" },
+          { a: "S", b: "P", tone: "secondary" },
           { a: "P", b: "R", tone: "auxiliary", dashed: true },
+          { a: "P", b: "Q", tone: "derived" },
           { a: "R", b: "Q", tone: "derived" },
         ],
         angles: [
-          { vertex: "P", arm1: "Q", arm2: "T", tone: "secondary", radius: 30, label: "46°", labelOffset: [10, -2] },
-          { vertex: "R", arm1: "P", arm2: "Q", tone: "derived", radius: 30, label: "∠PRQ", labelOffset: [12, 8] },
+          { vertex: "P", arm1: "R", arm2: "S", tone: "secondary", doubleArc: true, radius: 28, label: "73°", labelOffset: [-10, -8] },
+          { vertex: "Q", arm1: "P", arm2: "R", tone: "derived", doubleArc: true, radius: 30, label: "73°", labelOffset: [-8, -2] },
         ],
       },
-      "h-t-ext": {
-        id: "h-t-ext",
-        caption: { "zh-HK": "連 $PR$ 後看 $\\triangle PRV$：外角 $\\angle SPR = \\angle PRQ + \\angle PVQ$", en: "In $\\triangle PRV$, exterior $\\angle SPR = \\angle PRQ + \\angle PVQ$" },
-        polygons: [{ points: ["P", "R", "V"], tone: "secondary", dashed: true }],
+      "h-t-pqv-ext": {
+        id: "h-t-pqv-ext",
+        caption: { "zh-HK": "在 $\\triangle PQV$ 中，沿直線 $R-Q-V$ 的外角 $\\angle PQR = 46^{\\circ} + \\angle PVQ$", en: "In $\\triangle PQV$, exterior $\\angle PQR = 46^{\\circ} + \\angle PVQ$" },
+        polygons: [{ points: ["P", "Q", "V"], tone: "secondary", dashed: true }],
+        segments: [
+          { a: "R", b: "Q", tone: "derived" },
+          { a: "Q", b: "V", tone: "secondary" },
+          { a: "P", b: "V", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "Q", arm1: "P", arm2: "R", tone: "derived", radius: 30, label: "∠PQR", labelOffset: [-16, -2] },
+          { vertex: "P", arm1: "Q", arm2: "T", tone: "secondary", radius: 30, label: "46°", labelOffset: [10, -2] },
+          { vertex: "V", arm1: "R", arm2: "S", tone: "target", radius: 54, label: "?", labelOffset: [-14, -4] },
+        ],
+      },
+      "h-b-23q38-l0": {
+        id: "h-b-23q38-l0",
+        caption: { "zh-HK": "先看原圖 $\\triangle PQV$：外角 $\\angle PQR = 46^{\\circ} + \\angle PVQ$，只缺 $\\angle PQR$", en: "In $\\triangle PQV$, exterior $\\angle PQR = 46^{\\circ} + \\angle PVQ$: only $\\angle PQR$ is missing" },
+        polygons: [{ points: ["P", "Q", "V"], tone: "secondary", dashed: true }],
+        segments: [
+          { a: "R", b: "Q", tone: "derived" },
+          { a: "P", b: "Q", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "Q", arm1: "P", arm2: "R", tone: "derived", radius: 30, label: "∠PQR", labelOffset: [-16, -2] },
+          { vertex: "P", arm1: "Q", arm2: "T", tone: "secondary", radius: 30, label: "46°", labelOffset: [10, -2] },
+          { vertex: "V", arm1: "R", arm2: "S", tone: "target", radius: 54, label: "?", labelOffset: [-14, -4] },
+        ],
+      },
+      "h-b-23q38-l1": {
+        id: "h-b-23q38-l1",
+        caption: { "zh-HK": "連輔助弦 $PR$：對同一段劣弧 $PR$ 出交錯弓形的圓周角 $\\angle PQR = \\angle SPR$", en: "Join chord $PR$: alternate segment on arc $PR$ gives $\\angle PQR = \\angle SPR$" },
+        circleArcs: [{ centerId: "O", from: "P", to: "R", tone: "secondary" }],
         segments: [
           { a: "P", b: "R", tone: "auxiliary", dashed: true, label: "連 PR" },
           { a: "S", b: "P", tone: "derived" },
+          { a: "P", b: "Q", tone: "secondary" },
+          { a: "R", b: "Q", tone: "secondary" },
         ],
         angles: [
-          { vertex: "P", arm1: "R", arm2: "S", tone: "derived", radius: 28, label: "∠SPR", labelOffset: [-10, -8] },
-          { vertex: "R", arm1: "P", arm2: "Q", tone: "secondary", radius: 30, label: "∠PRQ", labelOffset: [12, 8] },
-          { vertex: "V", arm1: "R", arm2: "S", tone: "target", radius: 54, label: "∠PVQ", labelOffset: [-14, -4] },
+          { vertex: "Q", arm1: "P", arm2: "R", tone: "secondary", doubleArc: true, radius: 30, label: "∠PQR", labelOffset: [-16, -2] },
+          { vertex: "P", arm1: "R", arm2: "S", tone: "derived", doubleArc: true, radius: 28, label: "∠SPR", labelOffset: [-10, -8] },
         ],
       },
-      "h-fwd-23q38-1": {
-        id: "h-fwd-23q38-1",
-        caption: { "zh-HK": "切線性質 $SP=SR$ 得出 $\\angle SPR = 73^{\\circ}$", en: "Isosceles tangents: $\\angle SPR = 73^{\\circ}$" },
+      "h-b-23q38-l2": {
+        id: "h-b-23q38-l2",
+        caption: { "zh-HK": "切線性質 $SP = SR$ 令 $\\triangle SPR$ 等腰，故 $\\angle SPR = \\angle SRP$", en: "Tangent property $SP = SR$ makes $\\triangle SPR$ isosceles" },
+        polygons: [{ points: ["S", "P", "R"], tone: "derived" }],
+        segments: [
+          { a: "S", b: "P", tone: "derived", tickCount: 1 },
+          { a: "S", b: "R", tone: "derived", tickCount: 1 },
+        ],
+        angles: [
+          { vertex: "S", arm1: "R", arm2: "P", tone: "secondary", radius: 48, label: "34°", labelOffset: [16, -4] },
+          { vertex: "P", arm1: "R", arm2: "S", tone: "derived", doubleArc: true, radius: 28, label: "∠SPR", labelOffset: [-10, -8] },
+          { vertex: "R", arm1: "S", arm2: "P", tone: "derived", doubleArc: true, radius: 28, label: "∠SRP", labelOffset: [-6, 10] },
+        ],
+      },
+      "h-b-23q38-l3": {
+        id: "h-b-23q38-l3",
+        caption: { "zh-HK": "在等腰 $\\triangle SPR$ 中：$(180^{\\circ} - 34^{\\circ}) \\div 2 = 73^{\\circ}$", en: "In isosceles $\\triangle SPR$: $(180^{\\circ} - 34^{\\circ}) / 2 = 73^{\\circ}$" },
         polygons: [{ points: ["S", "P", "R"], tone: "derived" }],
         segments: [
           { a: "S", b: "P", tone: "derived", tickCount: 1 },
@@ -453,28 +531,61 @@ export const WAVE_2_2023: LabPrototype[] = [
         angles: [
           { vertex: "S", arm1: "R", arm2: "P", tone: "secondary", radius: 48, label: "34°", labelOffset: [16, -4] },
           { vertex: "P", arm1: "R", arm2: "S", tone: "derived", radius: 28, label: "73°", labelOffset: [-10, -8] },
+          { vertex: "R", arm1: "S", arm2: "P", tone: "derived", radius: 28, label: "73°", labelOffset: [-6, 10] },
+        ],
+      },
+      "h-fwd-23q38-1": {
+        id: "h-fwd-23q38-1",
+        caption: { "zh-HK": "連輔助弦 $PR$，切線性質得 $SP = SR$（$\\triangle SPR$ 等腰）", en: "Draw $PR$; tangent properties give $SP = SR$ (isosceles $\\triangle SPR$)" },
+        polygons: [{ points: ["S", "P", "R"], tone: "derived" }],
+        segments: [
+          { a: "S", b: "P", tone: "derived", tickCount: 1 },
+          { a: "S", b: "R", tone: "derived", tickCount: 1 },
+        ],
+        angles: [
+          { vertex: "S", arm1: "R", arm2: "P", tone: "secondary", radius: 48, label: "34°", labelOffset: [16, -4] },
         ],
       },
       "h-fwd-23q38-2": {
         id: "h-fwd-23q38-2",
-        caption: { "zh-HK": "交錯弓形的圓周角：$\\angle PRQ = 46^{\\circ}$", en: "Alternate segment: $\\angle PRQ = 46^{\\circ}$" },
+        caption: { "zh-HK": "等腰 $\\triangle SPR$ 內角和：$\\angle SPR = \\angle SRP = 73^{\\circ}$", en: "Angle sum in isosceles $\\triangle SPR$: $\\angle SPR = 73^{\\circ}$" },
+        polygons: [{ points: ["S", "P", "R"], tone: "derived" }],
         segments: [
-          { a: "P", b: "Q", tone: "derived" },
-          { a: "P", b: "R", tone: "derived" },
-          { a: "R", b: "Q", tone: "derived" },
+          { a: "S", b: "P", tone: "derived", tickCount: 1 },
+          { a: "S", b: "R", tone: "derived", tickCount: 1 },
         ],
         angles: [
-          { vertex: "P", arm1: "Q", arm2: "T", tone: "secondary", radius: 30, label: "46°", labelOffset: [10, -2] },
-          { vertex: "R", arm1: "P", arm2: "Q", tone: "derived", radius: 30, label: "46°", labelOffset: [12, 8] },
+          { vertex: "S", arm1: "R", arm2: "P", tone: "secondary", radius: 48, label: "34°", labelOffset: [16, -4] },
+          { vertex: "P", arm1: "R", arm2: "S", tone: "derived", radius: 28, label: "73°", labelOffset: [-10, -8] },
+          { vertex: "R", arm1: "S", arm2: "P", tone: "derived", radius: 28, label: "73°", labelOffset: [-6, 10] },
         ],
       },
       "h-fwd-23q38-3": {
         id: "h-fwd-23q38-3",
-        caption: { "zh-HK": "$\\triangle PRV$ 外角：$73^{\\circ} - 46^{\\circ} = 27^{\\circ}$", en: "Exterior angle in $\\triangle PRV$: $73^{\\circ} - 46^{\\circ} = 27^{\\circ}$" },
-        polygons: [{ points: ["P", "R", "V"], tone: "derived" }],
+        caption: { "zh-HK": "交錯弓形的圓周角：$\\angle PQR = \\angle SPR = 73^{\\circ}$", en: "Alternate segment: $\\angle PQR = \\angle SPR = 73^{\\circ}$" },
+        circleArcs: [{ centerId: "O", from: "P", to: "R", tone: "secondary" }],
+        segments: [
+          { a: "S", b: "P", tone: "secondary" },
+          { a: "P", b: "R", tone: "derived" },
+          { a: "P", b: "Q", tone: "derived" },
+          { a: "R", b: "Q", tone: "derived" },
+        ],
         angles: [
           { vertex: "P", arm1: "R", arm2: "S", tone: "secondary", radius: 28, label: "73°", labelOffset: [-10, -8] },
-          { vertex: "R", arm1: "P", arm2: "Q", tone: "secondary", radius: 30, label: "46°", labelOffset: [12, 8] },
+          { vertex: "Q", arm1: "P", arm2: "R", tone: "derived", radius: 30, label: "73°", labelOffset: [-8, -2] },
+        ],
+      },
+      "h-fwd-23q38-4": {
+        id: "h-fwd-23q38-4",
+        caption: { "zh-HK": "$\\triangle PQV$ 外角相減：$73^{\\circ} - 46^{\\circ} = 27^{\\circ}$", en: "Exterior angle in $\\triangle PQV$: $73^{\\circ} - 46^{\\circ} = 27^{\\circ}$" },
+        polygons: [{ points: ["P", "Q", "V"], tone: "derived" }],
+        segments: [
+          { a: "R", b: "Q", tone: "secondary" },
+          { a: "P", b: "V", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "Q", arm1: "P", arm2: "R", tone: "secondary", radius: 30, label: "73°", labelOffset: [-8, -2] },
+          { vertex: "P", arm1: "Q", arm2: "T", tone: "secondary", radius: 30, label: "46°", labelOffset: [10, -2] },
           { vertex: "V", arm1: "R", arm2: "S", tone: "target", radius: 54, label: "27°", labelOffset: [-14, -4] },
         ],
       },
@@ -490,7 +601,7 @@ export const WAVE_2_2023: LabPrototype[] = [
       en: "Wave 2 · Cyclic Quad & Angle Equation (Section A)",
     },
     title: {
-      "zh-HK": "2023 P2 Q22 · 設 $\\angle SRU = x$ 串通兩條外延長線：外角配圓內接四邊形一次解方程",
+      "zh-HK": "2023 P2 Q22 · 設 $\\angle SRU = x$ 串通兩條外延線：外角與圓內接四邊形聯立求解",
       en: "2023 P2 Q22 · Let ∠SRU = x: Two Exterior Lines Unlock Cyclic Quad RSTU",
     },
     topicTag: {
@@ -499,21 +610,31 @@ export const WAVE_2_2023: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "這題沒有直接給任何一個「四邊形內角」，所以果斷設左下角 $\\angle SRU = x$：沿 $\\triangle RUV$ 出外角 $x+48^{\\circ}$，靠圓內接四邊形外角送到 $\\angle RST=x+48^{\\circ}$，放進 $\\triangle RSW$ 一列內角和即秒殺 $x=50^{\\circ}$、$\\angle STU=130^{\\circ}$、$\\angle RSU=73^{\\circ}$。",
-      en: "When no angle inside cyclic quad $RSTU$ is given directly, let $\\angle SRU = x$. Exterior angle of $\\triangle RUV$ + cyclic exterior angle yield $\\angle RST = x + 48^{\\circ}$. Angle sum of $\\triangle RSW$ solves $x=50^{\\circ}$, leading straight to $\\angle STU=130^{\\circ}$, base angle $25^{\\circ}$, and $\\angle RSU=73^{\\circ}$.",
+        "兩個已知角都落在四邊形外的交點 $W$ 與 $V$，四邊形內沒有任何直接角度，所以從對角線劈角 $\\angle RSU = \\angle RST - \\angle TSU$ 出發，設公用底角 $\\angle SRU = x$：先在 $\\triangle RUV$ 出外角 $\\angle TUW = x + 48^{\\circ}$，靠圓內接四邊形外角送到 $\\angle RST = x + 48^{\\circ}$，放入 $\\triangle RSW$ 解出 $x = 50^{\\circ}$，回頭求出 $\\angle STU = 130^{\\circ}$、$\\angle TSU = 25^{\\circ}$ 與 $\\angle RSU = 73^{\\circ}$。",
+      en: "Both given angles sit at exterior tips $W$ and $V$ with no interior angle given directly. Splitting $\\angle RSU = \\angle RST - \\angle TSU$ and letting $\\angle SRU = x$: exterior angle of $\\triangle RUV$ gives $\\angle TUW = x + 48^{\\circ}$, cyclic quad exterior angle moves it to $\\angle RST = x + 48^{\\circ}$, $\\triangle RSW$ solves $x = 50^{\\circ}$, yielding $\\angle STU = 130^{\\circ}$, $\\angle TSU = 25^{\\circ}$, and $\\angle RSU = 73^{\\circ}$.",
     },
     stemSegments: [
       { text: { "zh-HK": "圖中所示為", en: "The figure shows the " } },
       {
-        text: { "zh-HK": "圓內接四邊形 $RSTU$，其中 $ST=TU$", en: "cyclic quadrilateral $RSTU$, where $ST=TU$" },
-        translationId: "t-cyclic",
+        text: { "zh-HK": "圓內接四邊形 $RSTU$", en: "cyclic quadrilateral $RSTU$" },
+        translationId: "t-cyclic-opp",
+      },
+      { text: { "zh-HK": "，其中 ", en: ", where " } },
+      {
+        text: { "zh-HK": "$ST=TU$", en: "$ST=TU$" },
+        translationId: "t-equal-sides",
       },
       { text: { "zh-HK": "。", en: ". " } },
       {
         text: { "zh-HK": "$RS$ 的延線與 $UT$ 的延線相交於點 $V$，而 $RU$ 的延線與 $ST$ 的延線相交於點 $W$", en: "$RS$ produced and $UT$ produced meet at the point $V$ while $RU$ produced and $ST$ produced meet at the point $W$" },
-        translationId: "t-ext",
+        translationId: "t-cyclic-ext",
       },
-      { text: { "zh-HK": "。若 $\\angle RWS=32^{\\circ}$ 及 $\\angle RVU=48^{\\circ}$，則 ", en: ". If $\\angle RWS=32^{\\circ}$ and $\\angle RVU=48^{\\circ}$, then " } },
+      { text: { "zh-HK": "。若 ", en: ". If " } },
+      {
+        text: { "zh-HK": "$\\angle RWS=32^{\\circ}$ 及 $\\angle RVU=48^{\\circ}$", en: "$\\angle RWS=32^{\\circ}$ and $\\angle RVU=48^{\\circ}$" },
+        translationId: "t-outer-tris",
+      },
+      { text: { "zh-HK": "，則 ", en: ", then " } },
       {
         text: { "zh-HK": "$\\angle RSU=$", en: "$\\angle RSU=$" },
         isTarget: true,
@@ -589,48 +710,99 @@ export const WAVE_2_2023: LabPrototype[] = [
     ],
     translations: [
       {
-        id: "t-ext",
+        id: "t-equal-sides",
         cue: {
-          "zh-HK": "兩組延線分別交於 $V$ 與 $W$（僅知 $\\angle RWS=32^{\\circ},\\ \\angle RVU=48^{\\circ}$）",
-          en: "Two pairs of produced sides meet at $V$ ($48^{\\circ}$) and $W$ ($32^{\\circ}$)",
+          "zh-HK": "$ST = TU$（等腰 $\\triangle STU$ 與對角線 $US$）",
+          en: "$ST = TU$ (isosceles $\\triangle STU$ & diagonal $US$)",
         },
         translation: {
-          "zh-HK": "兩個已知角都落在四邊形外面的兩個尖端！關鍵代數思維：設共用左下角 $\\angle SRU = x$，立刻沿 $\\triangle RUV$ 外角把 $x$ 與 $48^{\\circ}$ 推到頂點 $U$ 的外角 $\\angle TUW$！",
-          en: "Both given angles sit at outer tips $W$ and $V$! Let $\\angle SRU = x$: exterior angle of $\\triangle RUV$ pushes $x + 48^{\\circ}$ straight to $\\angle TUW$!",
+          "zh-HK": "弦 $ST = TU$ 配上對角線 $US$，立刻把右上角框成等腰 $\\triangle STU$！它的兩隻底角必定相等：$\\angle TSU = \\angle TUS$。只要算得出頂角 $\\angle STU$，就能用 $\\frac{180^{\\circ} - \\angle STU}{2}$ 求到右半側的 $\\angle TSU$！",
+          en: "Equal chords $ST = TU$ with diagonal $US$ form isosceles $\\triangle STU$ with equal base angles $\\angle TSU = \\angle TUS$. Once apex $\\angle STU$ is known, $\\angle TSU = \\frac{180^{\\circ}-\\angle STU}{2}$ follows immediately!",
         },
         figureAction: {
-          "zh-HK": "設左下公用角為 $x$，先在 $\\triangle RUV$ 追蹤外角 $\\angle TUW$，再放入大 $\\triangle RSW$",
-          en: "Assign $\\angle SRU = x$ and trace exterior $\\angle TUW$ into $\\triangle RSW$",
+          "zh-HK": "框出等腰 $\\triangle STU$，認出等腰底角 $\\angle TSU = \\angle TUS$",
+          en: "Highlight isosceles $\\triangle STU$ and equal base angles $\\angle TSU = \\angle TUS$",
         },
-        highlightId: "h-t-ext",
+        highlightId: "h-t-isos-stu",
         reasonChips: [
           {
             id: "rc-23q22-t1",
-            label: { "zh-HK": "設 ∠SRU = x & 三角形外角", en: "Let ∠SRU = x & ext. ∠" },
-            highlightId: "h-t-ext",
+            label: { "zh-HK": "等腰 △STU 底角相等 (∠TSU = ∠TUS)", en: "Isos. △STU (∠TSU = ∠TUS)" },
+            highlightId: "h-t-isos-stu",
           },
         ],
       },
       {
-        id: "t-cyclic",
+        id: "t-cyclic-opp",
         cue: {
-          "zh-HK": "圓內接四邊形 $RSTU$（且 $ST = TU$）",
-          en: "Cyclic quadrilateral $RSTU$ with $ST = TU$",
+          "zh-HK": "圓內接四邊形 $RSTU$（性質一：對角互補）",
+          en: "Cyclic quadrilateral $RSTU$ (Property 1: opposite angles sum to $180^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "圓內接四邊形同時送兩大性質：(1) 外角等於內對角 $\\angle RST = \\angle TUW$；(2) 對角互補 $\\angle STU = 180^{\\circ} - \\angle SRU$！配上 $ST=TU$ 就從 $\\triangle STU$ 剪出底角 $\\angle TSU$！",
-          en: "Cyclic $RSTU$ unlocks two facts: exterior $\\angle RST = \\angle TUW$ AND opposite $\\angle STU = 180^{\\circ} - x$. Then $ST=TU$ gives $\\angle TSU$ in $\\triangle STU$!",
+          "zh-HK": "雖題圖沒有畫出圓周，但「圓內接四邊形 $RSTU$」代表四個頂點共圓，立刻帶來兩大必用性質之一——對角互補：$\\angle STU + \\angle SRU = 180^{\\circ}$！只要知道左下角 $\\angle SRU$，頂角 $\\angle STU$ 就會自動出來！",
+          en: "Even without drawing the circle, cyclic $RSTU$ gives opposite angles supplementary: $\\angle STU + \\angle SRU = 180^{\\circ}$! Knowing bottom-left corner $\\angle SRU$ immediately locks in apex $\\angle STU$!",
         },
         figureAction: {
-          "zh-HK": "框出圓內接四邊形 $RSTU$ 與等腰 $\\triangle STU$（對角互補 + 外角相等）",
-          en: "Highlight cyclic $RSTU$ and isosceles $\\triangle STU$",
+          "zh-HK": "盯緊四邊形 $RSTU$ 內這對對角：$\\angle SRU$ 與 $\\angle STU$ 相加等於 $180^{\\circ}$",
+          en: "Pair opposite corners $\\angle SRU$ and $\\angle STU$ inside $RSTU$ ($180^{\\circ}$ sum)",
         },
-        highlightId: "h-t-cyclic",
+        highlightId: "h-t-cyclic-opp",
         reasonChips: [
           {
             id: "rc-23q22-t2",
-            label: { "zh-HK": "圓內接四邊形兩大性質 + 等腰", en: "Cyclic quad. props + isos. △STU" },
-            highlightId: "h-t-cyclic",
+            label: { "zh-HK": "圓內接四邊形對角互補 (∠STU + ∠SRU = 180°)", en: "Opp. ∠s, cyclic quad (180°)" },
+            highlightId: "h-t-cyclic-opp",
+          },
+        ],
+      },
+      {
+        id: "t-cyclic-ext",
+        cue: {
+          "zh-HK": "圓內接四邊形 $RSTU$ 配延線 $RU$ 至 $W$（性質二：外角 $=$ 內對角）",
+          en: "Cyclic $RSTU$ with side $RU$ produced to $W$ (Property 2: exterior angle)",
+        },
+        translation: {
+          "zh-HK": "把邊 $RU$ 延長出去至 $W$，立刻觸發圓內接四邊形第二大性質——「圓內接四邊形外角 $=$ 內對角」：上方外角 $\\angle TUW$ 會直接等於下方內對角 $\\angle RST$！這一招瞬間把頂點 $U$ 的外角搬進底下大三角形 $\\triangle RSW$！",
+          en: "Producing side $RU$ past $U$ to $W$ creates exterior angle $\\angle TUW$, which by 「ext. ∠ of cyclic quad」 equals interior opposite angle $\\angle RST$—bridging upper corner $U$ directly to bottom corner $S$!",
+        },
+        figureAction: {
+          "zh-HK": "對照雙弧等角：上方的外角 $\\angle TUW =$ 下方的內對角 $\\angle RST$",
+          en: "Match double-arc equals: exterior $\\angle TUW =$ interior opposite $\\angle RST$",
+        },
+        highlightId: "h-t-cyclic-ext",
+        reasonChips: [
+          {
+            id: "rc-23q22-t3",
+            label: { "zh-HK": "圓內接四邊形外角 (∠RST = ∠TUW)", en: "ext. ∠, cyclic quad (∠RST = ∠TUW)" },
+            highlightId: "h-t-cyclic-ext",
+          },
+        ],
+      },
+      {
+        id: "t-outer-tris",
+        cue: {
+          "zh-HK": "兩組延線交於 $V, W$（已知 $\\angle RWS=32^{\\circ}$ 與 $\\angle RVU=48^{\\circ}$）",
+          en: "Produced lines meet at $V$ ($48^{\\circ}$) and $W$ ($32^{\\circ}$)",
+        },
+        translation: {
+          "zh-HK": "兩個已知角都落在四邊形外側，而這兩個外伸三角形 $\\triangle RUV$ 與 $\\triangle RSW$ 剛好共用同一個左下角 $\\angle SRU$！於是果斷設 $\\angle SRU = x$：先在 $\\triangle RUV$ 由外角得 $\\angle TUW = x + 48^{\\circ}$，搬到 $\\angle RST = x + 48^{\\circ}$ 後，在 $\\triangle RSW$ 列出一條一元一次方程即可解出 $x$！",
+          en: "Notice both exterior triangles $\\triangle RUV$ and $\\triangle RSW$ share corner $\\angle SRU$! Let $\\angle SRU = x$: exterior angle of $\\triangle RUV$ gives $\\angle TUW = x + 48^{\\circ}$, cycling into $\\angle RST = x + 48^{\\circ}$ inside $\\triangle RSW$ to solve $x$!",
+        },
+        figureAction: {
+          "zh-HK": "先看 $\\triangle RUV$ 外角搬出 $x + 48^{\\circ}$，再點第二粒膠囊看 $\\triangle RSW$ 解方程",
+          en: "Inspect $\\triangle RUV$ first for $x + 48^{\\circ}$, then hover the second pill for $\\triangle RSW$",
+        },
+        highlightId: "h-t-tri-ruv",
+        reasonChips: [
+          {
+            id: "rc-23q22-t4a",
+            label: { "zh-HK": "看 △RUV 外角 (∠TUW = x + 48°)", en: "See △RUV ext. ∠ (x + 48°)" },
+            highlightId: "h-t-tri-ruv",
+          },
+          {
+            id: "rc-23q22-t4b",
+            label: { "zh-HK": "看 △RSW 內角和 (解出 x)", en: "See △RSW ∠ sum (solve x)" },
+            highlightId: "h-t-tri-rsw",
           },
         ],
       },
@@ -640,25 +812,25 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q22-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：求 $\\angle RSU$", en: "Goal: find $\\angle RSU$" },
+        targetExpr: { "zh-HK": "目標：求 $\\angle RSU$（先在頂點 $S$ 拆開整隻 $\\angle RST$）", en: "Goal: find $\\angle RSU$ (split $\\angle RST$ at $S$)" },
         questionPrompt: {
-          "zh-HK": "對角線 $US$ 把四邊形角 $\\angle RST$ 劈成左右兩半：目標 $\\angle RSU$ 與等腰 $\\triangle STU$ 的底角 $\\angle TSU$。",
-          en: "Diagonal $US$ splits corner $\\angle RST$ into target $\\angle RSU$ and $\\angle TSU$.",
+          "zh-HK": "對角線 $US$ 將四邊形的整個內角 $\\angle RST$ 分成左右兩部分：左邊是目標角 $\\angle RSU$，右邊是等腰三角形底角 $\\angle TSU$。目標如何改寫成這兩隻角的差？",
+          en: "Diagonal $US$ splits quadrilateral corner $\\angle RST$ into left target $\\angle RSU$ and right base angle $\\angle TSU$. How do we express $\\angle RSU$?",
         },
         move: {
-          "zh-HK": "寫成 $\\angle RSU = \\angle RST - \\angle TSU$，只要把整個角 $\\angle RST$ 與等腰底角 $\\angle TSU$ 都用同一個未知數表示出來！",
-          en: "Write $\\angle RSU = \\angle RST - \\angle TSU$, and link both pieces to $\\angle SRU = x$.",
+          "zh-HK": "寫成 $\\angle RSU = \\angle RST - \\angle TSU$！因此只要先後算出「整隻四邊形內角 $\\angle RST$」和「等腰底角 $\\angle TSU$」，兩者相減就是答案！",
+          en: "Write $\\angle RSU = \\angle RST - \\angle TSU$! If we express and solve both the full corner $\\angle RST$ and base angle $\\angle TSU$, subtracting finishes the question.",
         },
         needsLabel: {
-          "zh-HK": "先看等腰 $\\triangle STU$ 需從對角 $\\angle SRU$ 算出 $\\angle STU$",
-          en: "Link $\\angle STU$ in isosceles $\\triangle STU$ to opposite $\\angle SRU$",
+          "zh-HK": "題中沒直接給任何內角，需要設一個未知數串連 $\\angle RST$ 與 $\\angle TSU$",
+          en: "With no interior angle given directly, introduce one variable $x$ to link both pieces",
         },
-        highlightId: "h-b-split-s",
+        highlightId: "h-b-23q22-l0",
         reasonChips: [
           {
             id: "rc-23q22-l0",
             label: { "zh-HK": "拆角：∠RSU = ∠RST − ∠TSU", en: "Split: ∠RSU = ∠RST − ∠TSU" },
-            highlightId: "h-b-split-s",
+            highlightId: "h-b-23q22-l0",
           },
         ],
       },
@@ -666,47 +838,104 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q22-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "串連兩邊：設 $\\angle SRU = x$", en: "Unify both pieces: let $\\angle SRU = x$" },
+        targetExpr: { "zh-HK": "設共用角 $\\angle SRU = x$：同時串連 $\\angle STU$ 與 $\\angle TSU$", en: "Let $\\angle SRU = x$ to unlock $\\angle STU$ and $\\angle TSU$" },
         questionPrompt: {
-          "zh-HK": "在圓內接四邊形 $RSTU$ 中，只要知道對角 $\\angle SRU = x$，立刻可得 $\\angle STU = 180^{\\circ} - x$，進而在等腰 $\\triangle STU$ 求出 $\\angle TSU$。",
-          en: "In cyclic $RSTU$, letting $\\angle SRU = x$ gives $\\angle STU = 180^{\\circ} - x$ and base angle $\\angle TSU = x/2$!",
+          "zh-HK": "為什麼設左下角 $\\angle SRU = x$ 最關鍵？一方面它同時落在 $\\triangle RUV$ 與 $\\triangle RSW$ 內，另一方面它在圓內接四邊形中正對哪一隻角？",
+          en: "Why let bottom-left $\\angle SRU = x$? It belongs to both outer triangles AND sits opposite which corner of cyclic $RSTU$?",
         },
         move: {
-          "zh-HK": "同時沿邊 $RU$ 延出去：$\\triangle RUV$ 的外角得出 $\\angle TUW = x + 48^{\\circ}$，由圓內接四邊形外角即得 $\\angle RST = \\angle TUW = x + 48^{\\circ}$！",
-          en: "Simultaneously, exterior angle of $\\triangle RUV$ gives $\\angle TUW = x + 48^{\\circ}$, and cyclic exterior angle gives $\\angle RST = x + 48^{\\circ}$!",
+          "zh-HK": "設 $\\angle SRU = x$ 後，由圓內接四邊形對角互補立刻得到對面頂角 $\\angle STU = 180^{\\circ} - x$；再由等腰 $\\triangle STU$（$ST = TU$）便能把底角寫成 $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ} - x)}{2} = \\frac{x}{2}$！換言之，只要解出 $x$，$\angle TSU$ 就自然到手！",
+          en: "Let $\\angle SRU = x$: opposite angles of cyclic quad $RSTU$ give $\\angle STU = 180^{\\circ} - x$, and isosceles $\\triangle STU$ ($ST = TU$) gives $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ}-x)}{2} = \\frac{x}{2}$. Finding $x$ immediately gives $\\angle TSU$!",
         },
         needsLabel: {
-          "zh-HK": "把 $x$ 與 $x + 48^{\\circ}$ 一起代進大 $\\triangle RSW$",
-          en: "Substitute both into large $\\triangle RSW$ with $32^{\\circ}$",
+          "zh-HK": "接下來要把外點 $48^{\\circ}$ 與 $32^{\\circ}$ 也用 $x$ 串進來解出 $x$",
+          en: "Now bring exterior $48^{\\circ}$ and $32^{\\circ}$ in to form an equation in $x$",
         },
-        highlightId: "h-t-cyclic",
+        highlightId: "h-b-23q22-l1",
         reasonChips: [
           {
-            id: "rc-23q22-l1",
-            label: { "zh-HK": "圓內接四邊形對角與外角", en: "Opp. ∠s & ext. ∠, cyclic quad." },
-            highlightId: "h-t-cyclic",
+            id: "rc-23q22-l1a",
+            label: { "zh-HK": "圓內接四邊形對角互補 (∠STU = 180° − x)", en: "Opp. ∠s, cyclic quad (180° − x)" },
+            highlightId: "h-b-23q22-l1",
+          },
+          {
+            id: "rc-23q22-l1b",
+            label: { "zh-HK": "等腰 △STU 底角 (∠TSU = ∠TUS)", en: "Isos. △STU base angles" },
+            highlightId: "h-t-isos-stu",
           },
         ],
       },
       {
         id: "23q22-l2",
         layer: 2,
-        kind: "given",
-        targetExpr: { "zh-HK": "方程收口：在 $\\triangle RSW$ 解出 $x$", en: "Solve $x$ inside $\\triangle RSW$" },
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "在 $\\triangle RUV$ 用外角推出 $\\angle TUW = x + 48^{\\circ}$", en: "Exterior angle of $\\triangle RUV$ gives $\\angle TUW = x + 48^{\\circ}$" },
         questionPrompt: {
-          "zh-HK": "大三角形 $\\triangle RSW$ 的三個內角現在全齊了：$\\angle SRW = x$、$\\angle RSW = x + 48^{\\circ}$、$\\angle RWS = 32^{\\circ}$！",
-          en: "In $\\triangle RSW$, all three angles are known in terms of $x$: $x$, $x + 48^{\\circ}$, and $32^{\\circ}$!",
+          "zh-HK": "先看已知 $\\angle RVU = 48^{\\circ}$ 與剛設好的 $\\angle SRU = x$（即 $\\angle VRW$）：沿直線 $R-U-W$ 與 $U-T-V$ 看 $\\triangle RUV$，哪一隻外角可以直接寫成它們的和？",
+          en: "Look at $\\triangle RUV$ containing $\\angle SRU = x$ and $\\angle RVU = 48^{\\circ}$: along straight line $R-U-W$, what does exterior angle $\\angle TUW$ equal?",
         },
         move: {
-          "zh-HK": "列方程 $x + (x + 48^{\\circ}) + 32^{\\circ} = 180^{\\circ}$，直接解出 $x = 50^{\\circ}$，進而算出 $\\angle RST = 98^{\\circ}$、$\\angle STU = 130^{\\circ}$、$\\angle TSU = 25^{\\circ}$！",
-          en: "Solve $x + (x+48^{\\circ}) + 32^{\\circ} = 180^{\\circ} \\implies x = 50^{\\circ}$, then get $\\angle RST = 98^{\\circ}$, $\\angle STU = 130^{\\circ}$, $\\angle TSU = 25^{\\circ}$!",
+          "zh-HK": "沿直線 $R-U-W$，頂點 $U$ 外側的 $\\angle TUW$（即 $\\angle VUW$）正好是 $\\triangle RUV$ 的外角！由三角形外角等於兩內對角之和直接得出 $\\angle TUW = x + 48^{\\circ}$！",
+          en: "Along straight line $R-U-W$, exterior $\\angle TUW$ of $\\triangle RUV$ equals the sum of the two opposite interior angles: $\\angle TUW = x + 48^{\\circ}$!",
         },
-        highlightId: "h-t-ext",
+        needsLabel: {
+          "zh-HK": "再把剛得到的 $\\angle TUW = x + 48^{\\circ}$ 送往頂點 $S$ 的 $\\angle RST$",
+          en: "Transfer $\\angle TUW = x + 48^{\\circ}$ down to interior angle $\\angle RST$",
+        },
+        highlightId: "h-t-tri-ruv",
         reasonChips: [
           {
             id: "rc-23q22-l2",
-            label: { "zh-HK": "三角形內角和解 x = 50°", en: "∠ sum of △RSW gives x = 50°" },
-            highlightId: "h-t-ext",
+            label: { "zh-HK": "△RUV 外角 (∠TUW = x + 48°)", en: "ext. ∠ of △RUV (x + 48°)" },
+            highlightId: "h-t-tri-ruv",
+          },
+        ],
+      },
+      {
+        id: "23q22-l3",
+        layer: 3,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "由圓內接四邊形外角把 $x + 48^{\\circ}$ 搬到 $\\angle RST$", en: "Move $x + 48^{\\circ}$ to $\\angle RST$ via cyclic exterior angle" },
+        questionPrompt: {
+          "zh-HK": "有了圓內接四邊形 $RSTU$ 邊 $RU$ 延長出的外角 $\\angle TUW = x + 48^{\\circ}$，它與四邊形內哪一隻角完全相等？",
+          en: "In cyclic quadrilateral $RSTU$, exterior $\\angle TUW = x + 48^{\\circ}$ equals which interior opposite angle?",
+        },
+        move: {
+          "zh-HK": "由「圓內接四邊形外角 $=$ 內對角」，直接得 $\\angle RST = \\angle TUW = x + 48^{\\circ}$！而因為 $S-T-W$ 共線，大三角形 $\\triangle RSW$ 底邊的內角 $\\angle RSW$ 也就是 $x + 48^{\\circ}$！",
+          en: "By 「ext. ∠ of cyclic quad」, $\\angle RST = \\angle TUW = x + 48^{\\circ}$! Since $S-T-W$ is straight, interior angle $\\angle RSW$ of $\\triangle RSW$ is also $x + 48^{\\circ}$!",
+        },
+        needsLabel: {
+          "zh-HK": "大三角形 $\\triangle RSW$ 三隻內角現在全部以 $x$ 或已知度數表示",
+          en: "All three angles of $\\triangle RSW$ are now known—solve $x$!",
+        },
+        highlightId: "h-b-23q22-l3",
+        reasonChips: [
+          {
+            id: "rc-23q22-l3",
+            label: { "zh-HK": "圓內接四邊形外角 (∠RST = x + 48°)", en: "ext. ∠, cyclic quad (x + 48°)" },
+            highlightId: "h-b-23q22-l3",
+          },
+        ],
+      },
+      {
+        id: "23q22-l4",
+        layer: 4,
+        kind: "given",
+        targetExpr: { "zh-HK": "方程收口：在 $\\triangle RSW$ 用三角形內角和解出 $x = 50^{\\circ}$", en: "Close equation: solve $x = 50^{\\circ}$ in $\\triangle RSW$" },
+        questionPrompt: {
+          "zh-HK": "檢視 $\\triangle RSW$ 的三隻內角：$\\angle SRW = x$、$\\angle RSW = x + 48^{\\circ}$、$\\angle RWS = 32^{\\circ}$。如何列方程求出 $x$ 並倒推完成全題？",
+          en: "Check the three angles in $\\triangle RSW$: $x$, $x + 48^{\\circ}$, and $32^{\\circ}$. How does solving $x$ complete the whole chain?",
+        },
+        move: {
+          "zh-HK": "由三角形內角和列式 $x + (x + 48^{\\circ}) + 32^{\\circ} = 180^{\\circ} \\implies 2x = 100^{\\circ} \\implies x = 50^{\\circ}$！立刻得出 $\\angle RST = 98^{\\circ}$ 與 $\\angle STU = 130^{\\circ}$、底角 $\\angle TSU = 25^{\\circ}$，最終 $\\angle RSU = 98^{\\circ} - 25^{\\circ} = 73^{\\circ}$！",
+          en: "Angle sum gives $x + (x+48^{\\circ}) + 32^{\\circ} = 180^{\\circ} \\implies x = 50^{\\circ}$! Thus $\\angle RST = 98^{\\circ}$, $\\angle STU = 130^{\\circ}$, $\\angle TSU = 25^{\\circ}$, and $\\angle RSU = 98^{\\circ} - 25^{\\circ} = 73^{\\circ}$!",
+        },
+        highlightId: "h-t-tri-rsw",
+        reasonChips: [
+          {
+            id: "rc-23q22-l4",
+            label: { "zh-HK": "△RSW 內角和解出 x = 50°", en: "∠ sum of △RSW gives x = 50°" },
+            highlightId: "h-t-tri-rsw",
           },
         ],
       },
@@ -714,24 +943,25 @@ export const WAVE_2_2023: LabPrototype[] = [
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "設 $\\angle SRU = x$，在大 $\\triangle RSW$ 列方程求 $x$", en: "Let $\\angle SRU = x$ and solve for $x$" },
+        title: { "zh-HK": "設 $\\angle SRU = x$，由 $\\triangle RUV$ 外角求 $\\angle TUW$", en: "Let $\\angle SRU = x$ and express $\\angle TUW$ in $\\triangle RUV$" },
         latex: [
-          "\\angle TUW = x + 48^{\\circ}\\quad (\\triangle RUV \\text{ 外角}),\\quad \\angle RST = \\angle TUW = x + 48^{\\circ}",
-          "x + (x + 48^{\\circ}) + 32^{\\circ} = 180^{\\circ} \\implies x = 50^{\\circ}",
+          "\\text{設 } \\angle SRU = x",
+          "\\angle TUW = \\angle SRU + \\angle RVU = x + 48^{\\circ} \\quad (\\triangle RUV\\text{ 外角})",
         ],
         explanation: {
-          "zh-HK": "由 $\\triangle RUV$ 外角及圓內接四邊形外角得 $\\angle RST = x + 48^{\\circ}$，代入 $\\triangle RSW$ 內角和求出 $x = 50^{\\circ}$。",
-          en: "Using exterior angle of $\\triangle RUV$ and cyclic quad property gives $\\angle RST = x+48^{\\circ}$; angle sum of $\\triangle RSW$ solves $x=50^{\\circ}$.",
+          "zh-HK": "由於題幹沒有直接給出任何四邊形內角，我們設公用底角 $\\angle SRU = x$；沿直線 $R-U-W$ 看 $\\triangle RUV$，外角 $\\angle TUW$ 等於兩內對角 $\\angle SRU$ 與 $\\angle RVU$ 之和，即 $x + 48^{\\circ}$。",
+          en: "With no interior angle given directly, let $\\angle SRU = x$. Along straight line $R-U-W$, exterior angle $\\angle TUW$ of $\\triangle RUV$ equals $x + 48^{\\circ}$.",
         },
         highlightId: "h-fwd-23q22-1",
         reasonChips: [
           {
             id: "rc-23q22-f1",
-            label: { "zh-HK": "設元與 △RSW 內角和", en: "Algebra + ∠ sum of △RSW" },
+            label: { "zh-HK": "設 ∠SRU = x 與 △RUV 外角 (x + 48°)", en: "Let x + ext. ∠ of △RUV" },
             highlightId: "h-fwd-23q22-1",
             derivedOverlay: {
               angles: [
-                { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "50°", labelOffset: [8, -2] },
+                { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "x", labelOffset: [8, -2] },
+                { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "x+48°", labelOffset: [18, -2] },
               ],
             },
           },
@@ -739,21 +969,21 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "寫出外角 $\\angle TUW$ 與內角 $\\angle RST$", en: "Evaluate $\\angle TUW = \\angle RST = 98^{\\circ}$" },
-        latex: "\\angle TUW = \\angle RST = 50^{\\circ} + 48^{\\circ} = 98^{\\circ}",
+        title: { "zh-HK": "由圓內接四邊形外角得 $\\angle RST = x + 48^{\\circ}$", en: "Express $\\angle RST = x + 48^{\\circ}$ via cyclic exterior angle" },
+        latex: "\\angle RST = \\angle TUW = x + 48^{\\circ} \\quad (\\text{圓內接四邊形外角})",
         explanation: {
-          "zh-HK": "圓內接四邊形 $RSTU$ 的外角 $\\angle TUW$ 與內對角 $\\angle RST$ 同為 $98^{\\circ}$。",
-          en: "Both cyclic exterior angle $\\angle TUW$ and interior opposite $\\angle RST$ equal $98^{\\circ}$.",
+          "zh-HK": "四邊形 $RSTU$ 內接於圓，$RU$ 延至 $W$ 形成的外角 $\\angle TUW$ 必定等於其內對角 $\\angle RST$，故 $\\angle RST$（亦即 $\\triangle RSW$ 中的 $\\angle RSW$）同樣等於 $x + 48^{\\circ}$。",
+          en: "In cyclic quadrilateral $RSTU$, exterior angle $\\angle TUW$ equals interior opposite angle $\\angle RST$, giving $\\angle RSW = \\angle RST = x + 48^{\\circ}$.",
         },
         highlightId: "h-fwd-23q22-2",
         reasonChips: [
           {
             id: "rc-23q22-f2",
-            label: { "zh-HK": "圓內接四邊形外角 (∠TUW = ∠RST)", en: "ext. ∠, cyclic quad. (= 98°)" },
+            label: { "zh-HK": "圓內接四邊形外角 (∠RST = x + 48°)", en: "ext. ∠, cyclic quad (∠RST)" },
             highlightId: "h-fwd-23q22-2",
             derivedOverlay: {
               angles: [
-                { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "98°", labelOffset: [10, -2] },
+                { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "x+48°", labelOffset: [-26, -16] },
               ],
             },
           },
@@ -761,31 +991,74 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "對角互補求 $\\angle STU$ 與等腰底角 $\\angle TSU$", en: "Find opposite $\\angle STU$ & base $\\angle TSU$" },
+        title: { "zh-HK": "在 $\\triangle RSW$ 用內角和解出 $x = 50^{\\circ}$，並得 $\\angle RST = 98^{\\circ}$", en: "Solve $x = 50^{\\circ}$ in $\\triangle RSW$ and evaluate $\\angle RST = 98^{\\circ}$" },
         latex: [
-          "\\angle STU = 180^{\\circ} - 50^{\\circ} = 130^{\\circ}\\quad (\\text{對角互補})",
-          "\\angle TSU = \\dfrac{180^{\\circ} - 130^{\\circ}}{2} = 25^{\\circ}\\quad (ST=TU)",
+          "x + (x + 48^{\\circ}) + 32^{\\circ} = 180^{\\circ} \\quad (\\triangle RSW\\text{ 內角和})",
+          "2x = 100^{\\circ} \\implies x = 50^{\\circ}",
+          "\\therefore \\angle SRU = 50^{\\circ},\\quad \\angle RST = \\angle TUW = 50^{\\circ} + 48^{\\circ} = 98^{\\circ}",
         ],
         explanation: {
-          "zh-HK": "圓內接四邊形對角互補得出頂角 $\\angle STU=130^{\\circ}$，再由 $ST=TU$ 得底角 $25^{\\circ}$。",
-          en: "Opposite angles of cyclic $RSTU$ give $\\angle STU=130^{\\circ}$, so $ST=TU$ yields base angle $\\angle TSU=25^{\\circ}$.",
+          "zh-HK": "在大 $\\triangle RSW$ 中齊集了三隻內角 $x$、$x + 48^{\\circ}$ 與已知的 $\\angle RWS = 32^{\\circ}$，利用三角形內角和等於 $180^{\\circ}$ 解出 $x = 50^{\\circ}$，隨即算出 $\\angle SRU = 50^{\\circ}$ 以及整隻角 $\\angle RST = 98^{\\circ}$。",
+          en: "Inside $\\triangle RSW$, sum $x + (x+48^{\\circ}) + 32^{\\circ} = 180^{\\circ}$ to solve $x = 50^{\\circ}$, yielding $\\angle SRU = 50^{\\circ}$ and $\\angle RST = 98^{\\circ}$.",
         },
         highlightId: "h-fwd-23q22-3",
         reasonChips: [
           {
-            id: "rc-23q22-f3a",
-            label: { "zh-HK": "圓內接四邊形對角 (∠STU = 130°)", en: "opp. ∠s, cyclic quad. (130°)" },
+            id: "rc-23q22-f3",
+            label: { "zh-HK": "△RSW 內角和 → x = 50°, ∠RST = 98°", en: "∠ sum of △RSW → 50°, 98°" },
             highlightId: "h-fwd-23q22-3",
             derivedOverlay: {
               angles: [
-                { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 18, label: "130°", labelOffset: [-2, 4] },
+                { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "50°", labelOffset: [8, -2] },
+                { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "98°", labelOffset: [10, -2] },
+                { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "98°", labelOffset: [-24, -14] },
               ],
             },
           },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "由圓內接四邊形對角互補求 $\\angle STU$", en: "Find opposite angle $\\angle STU = 130^{\\circ}$" },
+        latex: [
+          "\\angle STU + \\angle SRU = 180^{\\circ} \\quad (\\text{圓內接四邊形對角})",
+          "\\angle STU = 180^{\\circ} - 50^{\\circ} = 130^{\\circ}",
+        ],
+        explanation: {
+          "zh-HK": "回到圓內接四邊形 $RSTU$，利用對角互補把剛算出的 $\\angle SRU = 50^{\\circ}$ 從 $180^{\\circ}$ 減去，求得等腰三角形的頂角 $\\angle STU = 130^{\\circ}$。",
+          en: "Returning to cyclic $RSTU$, opposite angles sum to $180^{\\circ}$, giving apex $\\angle STU = 180^{\\circ} - 50^{\\circ} = 130^{\\circ}$.",
+        },
+        highlightId: "h-fwd-23q22-4",
+        reasonChips: [
           {
-            id: "rc-23q22-f3b",
-            label: { "zh-HK": "等腰底角 (∠TSU = 25°)", en: "base ∠s, isos. △STU (25°)" },
-            highlightId: "h-fwd-23q22-3",
+            id: "rc-23q22-f4",
+            label: { "zh-HK": "圓內接四邊形對角 (∠STU = 130°)", en: "opp. ∠s, cyclic quad (130°)" },
+            highlightId: "h-fwd-23q22-4",
+            derivedOverlay: {
+              angles: [
+                { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 20, label: "130°", labelOffset: [-10, 4] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 5,
+        title: { "zh-HK": "在等腰 $\\triangle STU$ 求底角 $\\angle TSU$", en: "Find base angle $\\angle TSU = 25^{\\circ}$ in isosceles $\\triangle STU$" },
+        latex: [
+          "ST = TU \\implies \\angle TSU = \\angle TUS \\quad (\\text{等腰 }\\triangle\\text{ 底角})",
+          "\\angle TSU = \\dfrac{180^{\\circ} - 130^{\\circ}}{2} = 25^{\\circ} \\quad (\\triangle STU\\text{ 內角和})",
+        ],
+        explanation: {
+          "zh-HK": "題幹給出 $ST = TU$，使 $\\triangle STU$ 為等腰三角形。扣除頂角 $\\angle STU = 130^{\\circ}$ 後將剩餘的 $50^{\\circ}$ 平分給兩個底角，得 $\\angle TSU = 25^{\\circ}$。",
+          en: "Given $ST = TU$, $\\triangle STU$ is isosceles. Subtracting apex $130^{\\circ}$ from $180^{\\circ}$ and halving gives base angle $\\angle TSU = 25^{\\circ}$.",
+        },
+        highlightId: "h-fwd-23q22-5",
+        reasonChips: [
+          {
+            id: "rc-23q22-f5",
+            label: { "zh-HK": "等腰 △STU 底角 (∠TSU = 25°)", en: "base ∠s, isos. △STU (25°)" },
+            highlightId: "h-fwd-23q22-5",
             derivedOverlay: {
               angles: [
                 { vertex: "S", arm1: "T", arm2: "U", tone: "derived", radius: 56, label: "25°", labelOffset: [0, -10] },
@@ -795,19 +1068,19 @@ export const WAVE_2_2023: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
-        title: { "zh-HK": "相減得出所求角 $\\angle RSU$", en: "Subtract to find $\\angle RSU$" },
-        latex: "\\angle RSU = \\angle RST - \\angle TSU = 98^{\\circ} - 25^{\\circ} = 73^{\\circ}\\quad (\\text{選 B})",
+        step: 6,
+        title: { "zh-HK": "相減求出目標角 $\\angle RSU$", en: "Subtract to conclude $\\angle RSU = 73^{\\circ}$" },
+        latex: "\\angle RSU = \\angle RST - \\angle TSU = 98^{\\circ} - 25^{\\circ} = 73^{\\circ} \\quad (\\text{選 B})",
         explanation: {
-          "zh-HK": "整隻 $\\angle RST = 98^{\\circ}$ 減去右上半隻底角 $\\angle TSU = 25^{\\circ}$，得 $\\angle RSU = 73^{\\circ}$。",
-          en: "Subtracting $\\angle TSU=25^{\\circ}$ from $\\angle RST=98^{\\circ}$ gives $\\angle RSU=73^{\\circ}$ (Option B).",
+          "zh-HK": "最後回到頂點 $S$，用第 3 步算出的整隻內角 $\\angle RST = 98^{\\circ}$ 減去第 5 步算出的右半底角 $\\angle TSU = 25^{\\circ}$，即得目標角 $\\angle RSU = 73^{\\circ}$（選 B）。",
+          en: "Finally at vertex $S$, subtract right base angle $\\angle TSU = 25^{\\circ}$ from full angle $\\angle RST = 98^{\\circ}$ to get $\\angle RSU = 73^{\\circ}$ (Option B).",
         },
-        highlightId: "h-fwd-23q22-4",
+        highlightId: "h-fwd-23q22-6",
         reasonChips: [
           {
-            id: "rc-23q22-f4",
-            label: { "zh-HK": "角度相減 (98° − 25° = 73°)", en: "Subtract angles (98° − 25°)" },
-            highlightId: "h-fwd-23q22-4",
+            id: "rc-23q22-f6",
+            label: { "zh-HK": "角度相減 (98° − 25° = 73°)", en: "Subtract angles (98° − 25° = 73°)" },
+            highlightId: "h-fwd-23q22-6",
             derivedOverlay: {
               angles: [
                 { vertex: "S", arm1: "U", arm2: "R", tone: "target", radius: 24, label: "73°", labelOffset: [-10, -4] },
@@ -818,33 +1091,33 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "面對有兩條交錯外延線且沒直接給出內角的圓內接四邊形，大膽設一隻內角為 $x$，外角方程在兩行內就會消出 $x$。",
-      en: "When both given angles lie on outer intersections outside a cyclic quadrilateral, let one interior corner be $x$: exterior angles close a 1-variable equation in two steps.",
+      "zh-HK": "見到圓內接四邊形兩側各有延線夾出外角，卻沒有任何內角時，設共用的底角為 $x$，用「外角進 $\\triangle RUV$ → 圓內接四邊形外角送到 $\\angle RST$ → 在 $\\triangle RSW$ 列方程」是一氣呵成的萬用通道！",
+      en: "When both given angles lie on outer intersections of a cyclic quadrilateral with no interior angle given, let the shared corner be $x$: exterior angle of $\\triangle RUV$ → cyclic exterior angle $\\angle RST$ → angle sum in $\\triangle RSW$ closes $x$ in three clean steps.",
     },
     commonTrap: {
-      "zh-HK": "忘記「圓內接四邊形外角 = 內對角」而用錯對角互補，或求完 $x=50^{\\circ}$ 後忘記從 $98^{\\circ}$ 減走底角 $25^{\\circ}$。",
-      en: "Mixing up interior opposite angles vs supplementary angles, or forgetting to subtract $25^{\\circ}$ from $98^{\\circ}$.",
+      "zh-HK": "把「對角互補」與「外角 $=$ 內對角」混在一起錯算成 $\\angle RST = 180^{\\circ} - x$，或是算出 $\\angle RST = 98^{\\circ}$、$\\angle RUT = 82^{\\circ}$ 後停步，忘記從 $98^{\\circ}$ 減去等腰底角 $25^{\\circ}$。",
+      en: "Mixing up cyclic exterior angle ($=$ opp. int.) vs supplementary opposite angles, or stopping at $\\angle RUT = 82^{\\circ}$ (Option D) without subtracting $25^{\\circ}$ from $98^{\\circ}$.",
     },
     distractors: [
       {
         choice: "A",
-        why: { "zh-HK": "把底角當成 $33^{\\circ}$ 再減，或誤減多一個數得出 $65^{\\circ}$。", en: "Uses wrong base angle ($65^{\\circ}$)." },
+        why: { "zh-HK": "把底角誤算為 $33^{\\circ}$ 再從 $98^{\\circ}$ 減去而得出 $65^{\\circ}$。", en: "Uses wrong base angle ($65^{\\circ}$)." },
         check: { "zh-HK": "$\\angle STU = 130^{\\circ}$ 的等腰底角是 $25^{\\circ}$，所以 $98^{\\circ} - 25^{\\circ} = 73^{\\circ}$。", en: "Base angle of $130^{\\circ}$ apex is $25^{\\circ}$, giving $98^{\\circ} - 25^{\\circ} = 73^{\\circ}$." },
       },
       {
         choice: "B",
         why: { "zh-HK": "正確答案：$98^{\\circ} - 25^{\\circ} = 73^{\\circ}$。", en: "Correct: $98^{\\circ} - 25^{\\circ} = 73^{\\circ}$." },
-        check: { "zh-HK": "方程求得 $x=50^{\\circ} \\implies 98^{\\circ} - 25^{\\circ} = 73^{\\circ}$。", en: "Solving $x=50^{\\circ}$ checks all triangles cleanly." },
+        check: { "zh-HK": "方程解得 $x = 50^{\\circ} \\implies \\angle RST = 98^{\\circ},\\ \\angle STU = 130^{\\circ},\\ \\angle TSU = 25^{\\circ} \\implies \\angle RSU = 73^{\\circ}$。", en: "Solving $x=50^{\\circ}$ checks every triangle and cyclic quad condition cleanly." },
       },
       {
         choice: "C",
-        why: { "zh-HK": "將 $48^{\\circ} + 32^{\\circ}$ 直接相加當成 $80^{\\circ}$。", en: "Simply adds $48^{\\circ} + 32^{\\circ} = 80^{\\circ}$." },
-        check: { "zh-HK": "$80^{\\circ}$ 其實等於 $180^{\\circ} - 2x$，而非目標角。", en: "$48^{\\circ}+32^{\\circ}$ is part of the equation, not $\\angle RSU$." },
+        why: { "zh-HK": "直接把兩個已知外角 $48^{\\circ} + 32^{\\circ}$ 相加當成 $80^{\\circ}$。", en: "Simply adds $48^{\\circ} + 32^{\\circ} = 80^{\\circ}$." },
+        check: { "zh-HK": "$48^{\\circ} + 32^{\\circ} = 80^{\\circ}$ 是方程式中的常數項（$2x = 180^{\\circ} - 80^{\\circ}$），並非目標角。", en: "$48^{\\circ}+32^{\\circ}$ gives $180^{\\circ} - 2x$, not $\\angle RSU$." },
       },
       {
         choice: "D",
-        why: { "zh-HK": "停在 $\\angle RUT = 180^{\\circ} - 98^{\\circ} = 82^{\\circ}$ 當成所求角。", en: "Stops at $\\angle RUT = 82^{\\circ}$." },
-        check: { "zh-HK": "$82^{\\circ}$ 是頂點 $U$ 的四邊形內角，所求是底角旁的 $\\angle RSU = 73^{\\circ}$。", en: "$82^{\\circ}$ is $\\angle RUT$, whereas $\\angle RSU = 73^{\\circ}$." },
+        why: { "zh-HK": "誤將鄰角或對角補角 $\\angle RUT = 180^{\\circ} - 98^{\\circ} = 82^{\\circ}$ 當成所求角。", en: "Stops at $\\angle RUT = 82^{\\circ}$." },
+        check: { "zh-HK": "$82^{\\circ}$ 是頂點 $U$ 的四邊形內角 $\\angle RUT$，題目求的是左半角 $\\angle RSU = 73^{\\circ}$。", en: "$82^{\\circ}$ is $\\angle RUT$, whereas target $\\angle RSU = 73^{\\circ}$." },
       },
     ],
     highlights: {
@@ -857,18 +1130,6 @@ export const WAVE_2_2023: LabPrototype[] = [
         ],
         angles: [
           { vertex: "S", arm1: "U", arm2: "R", tone: "target", radius: 24, label: "?", labelOffset: [-10, -4] },
-        ],
-      },
-      "h-b-split-s": {
-        id: "h-b-split-s",
-        caption: { "zh-HK": "所求目標：$\\angle RSU = \\angle RST - \\angle TSU$", en: "Target split: $\\angle RSU = \\angle RST - \\angle TSU$" },
-        segments: [
-          { a: "S", b: "R", tone: "target" },
-          { a: "S", b: "U", tone: "target" },
-        ],
-        angles: [
-          { vertex: "S", arm1: "U", arm2: "R", tone: "target", radius: 24, label: "?", labelOffset: [-10, -4] },
-          { vertex: "S", arm1: "T", arm2: "U", tone: "secondary", radius: 52, label: "∠TSU", labelOffset: [0, -10] },
         ],
       },
       "h-given-equal": {
@@ -897,67 +1158,169 @@ export const WAVE_2_2023: LabPrototype[] = [
         ],
         angles: [{ vertex: "V", arm1: "U", arm2: "R", tone: "primary", radius: 42, label: "48°", labelOffset: [-12, -2] }],
       },
-      "h-t-ext": {
-        id: "h-t-ext",
-        caption: { "zh-HK": "設 $\\angle SRU = x$，由 $\\triangle RUV$ 外角接通 $\\triangle RSW$", en: "Let $\\angle SRU = x$: bridge $\\triangle RUV$ exterior angle into $\\triangle RSW$" },
-        polygons: [
-          { points: ["R", "S", "W"], tone: "secondary", dashed: true },
-          { points: ["R", "U", "V"], tone: "derived" },
+      "h-t-isos-stu": {
+        id: "h-t-isos-stu",
+        caption: { "zh-HK": "等腰 $\\triangle STU$（$ST = TU$）：兩底角相等 $\\angle TSU = \\angle TUS$", en: "Isosceles $\\triangle STU$ ($ST=TU$): $\\angle TSU = \\angle TUS$" },
+        polygons: [{ points: ["S", "T", "U"], tone: "derived" }],
+        segments: [
+          { a: "S", b: "T", tone: "derived", tickCount: 1 },
+          { a: "T", b: "U", tone: "derived", tickCount: 1 },
+        ],
+        angles: [
+          { vertex: "T", arm1: "S", arm2: "U", tone: "secondary", radius: 20, label: "∠STU", labelOffset: [-10, 4] },
+          { vertex: "S", arm1: "T", arm2: "U", tone: "derived", doubleArc: true, radius: 56, label: "∠TSU", labelOffset: [0, -10] },
+          { vertex: "U", arm1: "S", arm2: "T", tone: "derived", doubleArc: true, radius: 44, label: "∠TUS", labelOffset: [4, 12] },
+        ],
+      },
+      "h-t-cyclic-opp": {
+        id: "h-t-cyclic-opp",
+        caption: { "zh-HK": "圓內接四邊形 $RSTU$ 對角互補：$\\angle STU + \\angle SRU = 180^{\\circ}$", en: "Cyclic $RSTU$ opposite angles: $\\angle STU + \\angle SRU = 180^{\\circ}$" },
+        polygons: [{ points: ["R", "S", "T", "U"], tone: "derived" }],
+        angles: [
+          { vertex: "R", arm1: "U", arm2: "S", tone: "secondary", radius: 34, label: "∠SRU", labelOffset: [12, -2] },
+          { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 20, label: "∠STU", labelOffset: [-10, 4] },
+        ],
+      },
+      "h-t-cyclic-ext": {
+        id: "h-t-cyclic-ext",
+        caption: { "zh-HK": "圓內接四邊形 $RSTU$ 外角等於內對角：$\\angle RST = \\angle TUW$", en: "Cyclic $RSTU$ exterior angle: $\\angle RST = \\angle TUW$" },
+        polygons: [{ points: ["R", "S", "T", "U"], tone: "secondary", dashed: true }],
+        segments: [
+          { a: "U", b: "W", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "U", arm1: "T", arm2: "W", tone: "derived", doubleArc: true, radius: 26, label: "∠TUW", labelOffset: [14, -2] },
+          { vertex: "S", arm1: "R", arm2: "T", tone: "derived", doubleArc: true, radius: 46, label: "∠RST", labelOffset: [-26, -16] },
+        ],
+      },
+      "h-t-tri-ruv": {
+        id: "h-t-tri-ruv",
+        caption: { "zh-HK": "只看 $\\triangle RUV$：設 $\\angle SRU = x$，由外角得 $\\angle TUW = x + 48^{\\circ}$", en: "In $\\triangle RUV$: let $\\angle SRU = x$, exterior $\\angle TUW = x + 48^{\\circ}$" },
+        polygons: [{ points: ["R", "U", "V"], tone: "derived" }],
+        segments: [
+          { a: "U", b: "W", tone: "derived" },
         ],
         angles: [
           { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "x", labelOffset: [8, -2] },
-          { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "x+48°", labelOffset: [16, -2] },
-          { vertex: "W", arm1: "R", arm2: "S", tone: "secondary", radius: 66, label: "32°", labelOffset: [-4, 16] },
           { vertex: "V", arm1: "U", arm2: "R", tone: "secondary", radius: 42, label: "48°", labelOffset: [-12, -2] },
+          { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "x+48°", labelOffset: [18, -2] },
         ],
       },
-      "h-t-cyclic": {
-        id: "h-t-cyclic",
-        caption: { "zh-HK": "圓內接四邊形 $RSTU$：$ST=TU$ 配外角 $\\angle RST = \\angle TUW$ 及對角互補 $\\angle STU$", en: "Cyclic $RSTU$ ($ST=TU$): $\\angle RST = \\angle TUW$ and $\\angle STU + \\angle SRU = 180^{\\circ}$" },
+      "h-t-tri-rsw": {
+        id: "h-t-tri-rsw",
+        caption: { "zh-HK": "只看大 $\\triangle RSW$：三隻內角 $x + (x + 48^{\\circ}) + 32^{\\circ} = 180^{\\circ}$", en: "In $\\triangle RSW$: $x + (x + 48^{\\circ}) + 32^{\\circ} = 180^{\\circ}$" },
+        polygons: [{ points: ["R", "S", "W"], tone: "derived" }],
+        angles: [
+          { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "x", labelOffset: [8, -2] },
+          { vertex: "W", arm1: "R", arm2: "S", tone: "secondary", radius: 66, label: "32°", labelOffset: [-4, 16] },
+          { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "x+48°", labelOffset: [-26, -16] },
+        ],
+      },
+      "h-b-23q22-l0": {
+        id: "h-b-23q22-l0",
+        caption: { "zh-HK": "在頂點 $S$ 拆角：所求 $\\angle RSU = \\angle RST - \\angle TSU$", en: "Split at $S$: $\\angle RSU = \\angle RST - \\angle TSU$" },
+        segments: [
+          { a: "S", b: "R", tone: "target" },
+          { a: "S", b: "U", tone: "target" },
+          { a: "S", b: "T", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "S", arm1: "U", arm2: "R", tone: "target", radius: 24, label: "?", labelOffset: [-10, -4] },
+          { vertex: "S", arm1: "T", arm2: "U", tone: "secondary", radius: 56, label: "∠TSU", labelOffset: [0, -10] },
+          { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "∠RST", labelOffset: [-26, -16] },
+        ],
+      },
+      "h-b-23q22-l1": {
+        id: "h-b-23q22-l1",
+        caption: { "zh-HK": "設 $\\angle SRU = x$，在圓內接四邊形 $RSTU$ 得對角 $\\angle STU = 180^{\\circ} - x$", en: "Let $\\angle SRU = x$: opposite $\\angle STU = 180^{\\circ} - x$" },
         polygons: [{ points: ["R", "S", "T", "U"], tone: "derived" }],
         segments: [
           { a: "S", b: "T", tone: "secondary", tickCount: 1 },
           { a: "T", b: "U", tone: "secondary", tickCount: 1 },
         ],
         angles: [
-          { vertex: "R", arm1: "U", arm2: "S", tone: "secondary", radius: 34, label: "∠SRU", labelOffset: [12, -2] },
-          { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 22, label: "∠STU", labelOffset: [-12, 4] },
-          { vertex: "U", arm1: "T", arm2: "W", tone: "secondary", radius: 26, label: "∠TUW", labelOffset: [12, -2] },
+          { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "x", labelOffset: [8, -2] },
+          { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 20, label: "180°−x", labelOffset: [-14, 4] },
+        ],
+      },
+      "h-b-23q22-l3": {
+        id: "h-b-23q22-l3",
+        caption: { "zh-HK": "圓內接四邊形外角：把 $\\angle TUW = x + 48^{\\circ}$ 送到 $\\angle RST$", en: "Cyclic exterior angle transfers $x + 48^{\\circ}$ to $\\angle RST$" },
+        polygons: [{ points: ["R", "S", "T", "U"], tone: "secondary", dashed: true }],
+        segments: [
+          { a: "U", b: "W", tone: "derived" },
+        ],
+        angles: [
+          { vertex: "U", arm1: "T", arm2: "W", tone: "secondary", radius: 26, label: "x+48°", labelOffset: [18, -2] },
+          { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "x+48°", labelOffset: [-26, -16] },
         ],
       },
       "h-fwd-23q22-1": {
         id: "h-fwd-23q22-1",
-        caption: { "zh-HK": "$\\triangle RSW$ 方程解出 $\\angle SRU = 50^{\\circ}$", en: "$\\triangle RSW$ solves $\\angle SRU = 50^{\\circ}$" },
-        polygons: [{ points: ["R", "S", "W"], tone: "derived" }],
+        caption: { "zh-HK": "設 $\\angle SRU = x$，由 $\\triangle RUV$ 外角得 $\\angle TUW = x + 48^{\\circ}$", en: "In $\\triangle RUV$, exterior $\\angle TUW = x + 48^{\\circ}$" },
+        polygons: [{ points: ["R", "U", "V"], tone: "derived" }],
+        segments: [
+          { a: "U", b: "W", tone: "derived" },
+        ],
         angles: [
-          { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "50°", labelOffset: [8, -2] },
-          { vertex: "W", arm1: "R", arm2: "S", tone: "secondary", radius: 66, label: "32°", labelOffset: [-4, 16] },
+          { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "x", labelOffset: [8, -2] },
           { vertex: "V", arm1: "U", arm2: "R", tone: "secondary", radius: 42, label: "48°", labelOffset: [-12, -2] },
+          { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "x+48°", labelOffset: [18, -2] },
         ],
       },
       "h-fwd-23q22-2": {
         id: "h-fwd-23q22-2",
-        caption: { "zh-HK": "外角與內對角同為 $50^{\\circ} + 48^{\\circ} = 98^{\\circ}$", en: "Exterior angle & $\\angle RST$ both equal $98^{\\circ}$" },
+        caption: { "zh-HK": "圓內接四邊形外角：$\\angle RST = \\angle TUW = x + 48^{\\circ}$", en: "Cyclic quad exterior angle: $\\angle RST = x + 48^{\\circ}$" },
         polygons: [{ points: ["R", "S", "T", "U"], tone: "secondary", dashed: true }],
+        segments: [
+          { a: "U", b: "W", tone: "secondary" },
+        ],
         angles: [
-          { vertex: "R", arm1: "U", arm2: "S", tone: "secondary", radius: 34, label: "50°", labelOffset: [8, -2] },
-          { vertex: "V", arm1: "U", arm2: "R", tone: "secondary", radius: 42, label: "48°", labelOffset: [-12, -2] },
-          { vertex: "U", arm1: "T", arm2: "W", tone: "derived", radius: 26, label: "98°", labelOffset: [10, -2] },
+          { vertex: "U", arm1: "T", arm2: "W", tone: "secondary", radius: 26, label: "x+48°", labelOffset: [18, -2] },
+          { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "x+48°", labelOffset: [-26, -16] },
         ],
       },
       "h-fwd-23q22-3": {
         id: "h-fwd-23q22-3",
-        caption: { "zh-HK": "對角互補得 $130^{\\circ}$，等腰 $\\triangle STU$ 底角 $25^{\\circ}$", en: "Opposite angle $130^{\\circ}$ yields base angle $25^{\\circ}$" },
-        polygons: [{ points: ["S", "T", "U"], tone: "derived" }],
+        caption: { "zh-HK": "$\\triangle RSW$ 內角和解出 $x = 50^{\\circ}$，故 $\\angle RST = 98^{\\circ}$", en: "Angle sum in $\\triangle RSW$ yields $x = 50^{\\circ}$ and $\\angle RST = 98^{\\circ}$" },
+        polygons: [{ points: ["R", "S", "W"], tone: "derived" }],
         angles: [
-          { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 18, label: "130°", labelOffset: [-2, 4] },
-          { vertex: "S", arm1: "T", arm2: "U", tone: "derived", radius: 56, label: "25°", labelOffset: [0, -10] },
+          { vertex: "R", arm1: "U", arm2: "S", tone: "derived", radius: 34, label: "50°", labelOffset: [8, -2] },
+          { vertex: "W", arm1: "R", arm2: "S", tone: "secondary", radius: 66, label: "32°", labelOffset: [-4, 16] },
+          { vertex: "S", arm1: "R", arm2: "T", tone: "derived", radius: 46, label: "98°", labelOffset: [-24, -14] },
         ],
       },
       "h-fwd-23q22-4": {
         id: "h-fwd-23q22-4",
-        caption: { "zh-HK": "$98^{\\circ} - 25^{\\circ} = 73^{\\circ}$", en: "$98^{\\circ} - 25^{\\circ} = 73^{\\circ}$" },
+        caption: { "zh-HK": "圓內接四邊形對角互補：$\\angle STU = 180^{\\circ} - 50^{\\circ} = 130^{\\circ}$", en: "Opposite angles of cyclic $RSTU$: $\\angle STU = 130^{\\circ}$" },
+        polygons: [{ points: ["R", "S", "T", "U"], tone: "derived" }],
         angles: [
+          { vertex: "R", arm1: "U", arm2: "S", tone: "secondary", radius: 34, label: "50°", labelOffset: [8, -2] },
+          { vertex: "T", arm1: "S", arm2: "U", tone: "derived", radius: 20, label: "130°", labelOffset: [-10, 4] },
+        ],
+      },
+      "h-fwd-23q22-5": {
+        id: "h-fwd-23q22-5",
+        caption: { "zh-HK": "等腰 $\\triangle STU$ 底角：$(180^{\\circ} - 130^{\\circ}) \\div 2 = 25^{\\circ}$", en: "Isosceles $\\triangle STU$ base angle: $25^{\\circ}$" },
+        polygons: [{ points: ["S", "T", "U"], tone: "derived" }],
+        segments: [
+          { a: "S", b: "T", tone: "secondary", tickCount: 1 },
+          { a: "T", b: "U", tone: "secondary", tickCount: 1 },
+        ],
+        angles: [
+          { vertex: "T", arm1: "S", arm2: "U", tone: "secondary", radius: 20, label: "130°", labelOffset: [-10, 4] },
+          { vertex: "S", arm1: "T", arm2: "U", tone: "derived", radius: 56, label: "25°", labelOffset: [0, -10] },
+        ],
+      },
+      "h-fwd-23q22-6": {
+        id: "h-fwd-23q22-6",
+        caption: { "zh-HK": "$\\angle RSU = 98^{\\circ} - 25^{\\circ} = 73^{\\circ}$", en: "$98^{\\circ} - 25^{\\circ} = 73^{\\circ}$" },
+        segments: [
+          { a: "S", b: "R", tone: "target" },
+          { a: "S", b: "U", tone: "target" },
+        ],
+        angles: [
+          { vertex: "S", arm1: "R", arm2: "T", tone: "secondary", radius: 46, label: "98°", labelOffset: [-24, -14] },
           { vertex: "S", arm1: "T", arm2: "U", tone: "secondary", radius: 56, label: "25°", labelOffset: [0, -10] },
           { vertex: "S", arm1: "U", arm2: "R", tone: "target", radius: 24, label: "73°", labelOffset: [-10, -4] },
         ],
@@ -1086,18 +1449,18 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "$\\mathrm{Area}(\\triangle PXY) = 32\\text{ cm}^2$ and $\\mathrm{Area}(QRYX) = 58\\text{ cm}^2$",
         },
         translation: {
-          "zh-HK": "這兩塊面積加起來正好拼滿對角線 $PR$ 的整個右下半邊 $\\triangle PQR$（$= 90\\text{ cm}^2$）！因為平行四邊形對角線對半平分面積，上面 $\\triangle PSR$ 面積也一定等於 $90\\text{ cm}^2$！",
+          "zh-HK": "這兩塊面積加起來正好拼滿對角線 $PR$ 的整個右下半邊 $\\triangle PQR$（$= 90\\text{ cm}^2$）！因為平行四邊形對角線對半平分面積，左上半邊 $\\triangle PSR$ 的面積也一定等於 $90\\text{ cm}^2$！",
           en: "Adding $32 + 58 = 90\\text{ cm}^2$ gives the entire lower half $\\triangle PQR$! By symmetry along diagonal $PR$, upper half $\\triangle PSR$ is also $90\\text{ cm}^2$!",
         },
         figureAction: {
-          "zh-HK": "看出對角線 $PR$ 平分面積，上方兩塊合共 $= 32 + 58$",
-          en: "See diagonal $PR$ splitting $PQRS$ into two equal halves",
+          "zh-HK": "看出對角線 $PR$ 平分面積，上方 $\\triangle PSR = 90\\text{ cm}^2$",
+          en: "See diagonal $PR$ splitting $PQRS$ so $\\triangle PSR = 90\\text{ cm}^2$",
         },
         highlightId: "h-t-half",
         reasonChips: [
           {
             id: "rc-23q17-t1",
-            label: { "zh-HK": "對角線平分平行四邊形", en: "Diagonal halves area (△PSR = △PQR)" },
+            label: { "zh-HK": "對角線平分平行四邊形 (△PSR = 90)", en: "Diagonal halves area (△PSR = 90)" },
             highlightId: "h-t-half",
           },
         ],
@@ -1109,7 +1472,7 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "$PQRS$ is a parallelogram ($PX \\parallel RS$)",
         },
         translation: {
-          "zh-HK": "上下平行線對著交點 $Y$，立刻出標準「沙漏相似」：$\\triangle PXY \\sim \\triangle RSY$（AAA），代表左右段比等於上下段比 $XY:SY = PY:RY$！",
+          "zh-HK": "上下平行線對著交點 $Y$，立刻出標準「沙漏相似」：$\\triangle PXY \\sim \\triangle RSY$（AAA），代表兩條交叉線段的對應邊比完全相等：$XY:SY = PY:RY$！",
           en: "Parallel bases $PX \\parallel RS$ crossing at $Y$ produce hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA), linking $XY:SY = PY:RY$!",
         },
         figureAction: {
@@ -1128,22 +1491,22 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         id: "t-hourglass",
         cue: {
-          "zh-HK": "$PR$ 與 $SX$ 交叉於 $Y$，分出橋樑 $\\triangle PSY$",
-          en: "$PR$ meets $SX$ at $Y$, adjacent to bridge $\\triangle PSY$",
+          "zh-HK": "$PR$ 與 $SX$ 交叉於 $Y$，分出橋樑 $\\triangle PSY$（設面積 $= m$）",
+          en: "$PR$ meets $SX$ at $Y$, adjacent to bridge $\\triangle PSY$ (let Area $= m$)",
         },
         translation: {
-          "zh-HK": "左下角 $\\triangle PSY$ 是關鍵橋樑：它與 $\\triangle PXY$ 共頂點 $P$（面積比 $= XY:SY$），同時與 $\\triangle RSY$ 共頂點 $S$（面積比 $= PY:RY$）！兩邊比相等即出聯立比例方程！",
-          en: "Bridge $\\triangle PSY$ shares vertex $P$ with $\\triangle PXY$ (base ratio $XY:SY$) AND shares vertex $S$ with $\\triangle RSY$ (base ratio $PY:RY$)—giving one quadratic proportion!",
+          "zh-HK": "既然上方 $\\triangle PSR = 90$，我們設左下角橋樑 $\\mathrm{Area}(\\triangle PSY) = m$，那麼目標 $\\mathrm{Area}(\\triangle RSY)$ 就是 $90 - m$！同時它與 $\\triangle PXY$ 共頂點 $P$（面積比 $= XY:SY$）、與 $\\triangle RSY$ 共頂點 $S$（面積比 $= PY:RY$），兩邊比相等即出聯立比例方程！",
+          en: "Since $\\triangle PSR = 90$, let $\\mathrm{Area}(\\triangle PSY) = m$ so target $\\mathrm{Area}(\\triangle RSY) = 90 - m$! Bridge $\\triangle PSY$ shares vertex $P$ with $\\triangle PXY$ ($XY:SY$) AND vertex $S$ with $\\triangle RSY$ ($PY:RY$), closing a quadratic equation in $m$!",
         },
         figureAction: {
-          "zh-HK": "盯緊橋樑 $\\triangle PSY$ 兩側的同高共線底（沿 $SX$ 與 $PR$）",
-          en: "Spot shared-height ratio along $SX$ and $PR$ across bridge $\\triangle PSY$",
+          "zh-HK": "在圖中標出橋樑面積 $m$ 與目標面積 $90 - m$，觀察沿 $SX$ 與 $PR$ 的同高比",
+          en: "Mark area $m$ on $\\triangle PSY$ and $90 - m$ on $\\triangle RSY$ along $SX$ and $PR$",
         },
         highlightId: "h-t-bridge",
         reasonChips: [
           {
             id: "rc-23q17-t3",
-            label: { "zh-HK": "共頂點同高面積比", en: "Shared-vertex equal-height ratio" },
+            label: { "zh-HK": "共頂點同高面積比 (設 △PSY = m)", en: "Equal-height ratio (let △PSY = m)" },
             highlightId: "h-t-bridge",
           },
         ],
@@ -1154,25 +1517,30 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q17-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：求 $\\mathrm{Area}(\\triangle RSY)$", en: "Goal: find Area($\\triangle RSY$)" },
+        targetExpr: { "zh-HK": "目標：求 $\\mathrm{Area}(\\triangle RSY)$（設橋樑 $\\triangle PSY = m$）", en: "Goal: find Area($\\triangle RSY$) via Area($\\triangle PSY$) $= m$" },
         questionPrompt: {
-          "zh-HK": "直接盯着 $\\triangle RSY$ 的話，只知道下面平行邊對應 $PX:RS$ 的相似三角形 $\\triangle PXY = 32$，但還不知邊長比。",
-          en: "We have similar $\\triangle PXY = 32$, yet no side length ratio is given directly!",
+          "zh-HK": "直接盯着 $\\triangle RSY$ 的話，只有下方對應的相似三角形 $\\triangle PXY = 32$，還不知邊長比。但留意右半邊給齊 $32+58=90$，這告訴我們左上半邊 $\\triangle PSR$ 面積是多少？",
+          en: "We have similar $\\triangle PXY = 32$, yet no side length ratio. Notice the lower half sums to $32+58=90$: what is $\\mathrm{Area}(\\triangle PSR)$?",
         },
         move: {
-          "zh-HK": "留意右半邊給齊 $32+58=90$，說明左上半邊 $\\triangle PSR$ 面積一樣是 $90$！我們把目標跟緊鄰的 $\\triangle PSY$ 綁定。",
-          en: "Notice $\\mathrm{Area}(\\triangle PSR) = 32+58 = 90$: link target $\\triangle RSY$ with neighbour $\\triangle PSY$!",
+          "zh-HK": "由對角線 $PR$ 平分平行四邊形得 $\\mathrm{Area}(\\triangle PSR) = 90$！於是在圖中設緊鄰的 $\\mathrm{Area}(\\triangle PSY) = m$，目標 $\\mathrm{Area}(\\triangle RSY)$ 就能立刻標記成 $90 - m$！",
+          en: "Diagonal $PR$ halves the area, giving $\\mathrm{Area}(\\triangle PSR) = 90$! Let $\\mathrm{Area}(\\triangle PSY) = m$ on the figure, so target $\\mathrm{Area}(\\triangle RSY) = 90 - m$!",
         },
         needsLabel: {
-          "zh-HK": "設 $\\mathrm{Area}(\\triangle PSY) = m$，表出 $\\mathrm{Area}(\\triangle RSY) = 90 - m$",
-          en: "Let $\\mathrm{Area}(\\triangle PSY) = m$, so target $= 90 - m$",
+          "zh-HK": "在圖中標好 $m$ 與 $90 - m$ 後，找出串連 $32$、$m$ 與 $90 - m$ 的方程",
+          en: "With $m$ and $90 - m$ marked, link $32$, $m$, and $90 - m$",
         },
-        highlightId: "h-t-half",
+        highlightId: "h-b-23q17-l0",
         reasonChips: [
           {
-            id: "rc-23q17-l0",
+            id: "rc-23q17-l0a",
             label: { "zh-HK": "對角線平分面積 (△PSR = 90)", en: "Diagonal splits area (△PSR = 90)" },
             highlightId: "h-t-half",
+          },
+          {
+            id: "rc-23q17-l0b",
+            label: { "zh-HK": "設 △PSY = m，則 △RSY = 90 − m", en: "Let △PSY = m, △RSY = 90 − m" },
+            highlightId: "h-b-23q17-l0",
           },
         ],
       },
@@ -1180,25 +1548,30 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q17-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "找聯立關係：串連 $32$、$m$ 與 $90-m$", en: "Bridge: relate $32$, $m$, and $90-m$" },
+        targetExpr: { "zh-HK": "找聯立關係：串連 $32$、$m$ 與 $90 - m$", en: "Bridge: relate $32$, $m$, and $90 - m$" },
         questionPrompt: {
-          "zh-HK": "怎麼利用未知數 $m$ 搭出一條方程？看三塊相連三角形沿兩條對線的比例！",
-          en: "How do the three triangles form an equation for $m$?",
+          "zh-HK": "看著圖上的三塊區域 $32$、$m$ 與 $90 - m$：怎麼分別沿著直線 $SX$ 與直線 $PR$，用「同高三角形面積比 $=$ 底邊比」搭出線段比例？",
+          en: "Looking at $32$, $m$, and $90 - m$ on the figure, how do equal-height triangles along $SX$ and $PR$ convert area ratios into segment ratios?",
         },
         move: {
-          "zh-HK": "沿 $SX$ 同高比得 $\\frac{32}{m} = \\frac{XY}{SY}$；沿 $PR$ 同高比得 $\\frac{m}{90-m} = \\frac{PY}{RY}$！",
-          en: "Along $SX$: $\\frac{32}{m} = \\frac{XY}{SY}$; along $PR$: $\\frac{m}{90-m} = \\frac{PY}{RY}$!",
+          "zh-HK": "沿直線 $SX$ 共頂點 $P$ 同高，得 $\\frac{32}{m} = \\frac{XY}{SY}$；沿直線 $PR$ 共頂點 $S$ 同高，得 $\\frac{m}{90-m} = \\frac{PY}{RY}$！只要這兩個線段比相等，立刻就能把 $m$ 寫成方程！",
+          en: "Sharing vertex $P$ along $SX$ gives $\\frac{32}{m} = \\frac{XY}{SY}$; sharing vertex $S$ along $PR$ gives $\\frac{m}{90-m} = \\frac{PY}{RY}$!",
         },
         needsLabel: {
           "zh-HK": "需要證明 $XY:SY = PY:RY$ 以把兩邊畫等號",
           en: "Need $XY:SY = PY:RY$ to equate both ratios",
         },
-        highlightId: "h-t-bridge",
+        highlightId: "h-b-23q17-l1",
         reasonChips: [
           {
-            id: "rc-23q17-l1",
-            label: { "zh-HK": "兩組共頂點同高面積比", en: "Equal-height ratios on SX & PR" },
-            highlightId: "h-t-bridge",
+            id: "rc-23q17-l1a",
+            label: { "zh-HK": "沿 SX 同高：32 / m = XY / SY", en: "Along SX: 32 / m = XY / SY" },
+            highlightId: "h-b-23q17-sx",
+          },
+          {
+            id: "rc-23q17-l1b",
+            label: { "zh-HK": "沿 PR 同高：m / (90 − m) = PY / RY", en: "Along PR: m / (90 − m) = PY / RY" },
+            highlightId: "h-b-23q17-pr",
           },
         ],
       },
@@ -1206,21 +1579,21 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q17-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "沙漏收口：用 $PX \\parallel RS$ 畫出等號", en: "Close loop via $\\triangle PXY \\sim \\triangle RSY$" },
+        targetExpr: { "zh-HK": "沙漏收口：用 $PX \\parallel RS$ 畫出等號並解出 $m = 40$", en: "Close loop via $\\triangle PXY \\sim \\triangle RSY$ & solve $m = 40$" },
         questionPrompt: {
-          "zh-HK": "為什麼 $XY:SY$ 必定等於 $PY:RY$？",
-          en: "Why must $XY:SY = PY:RY$?",
+          "zh-HK": "為什麼交叉線段上的比 $XY:SY$ 必定等於 $PY:RY$？解出 $m$ 後答案是多少？",
+          en: "Why must $XY:SY = PY:RY$, and what does solving for $m$ give?",
         },
         move: {
-          "zh-HK": "平行四邊形給出 $PQ \\parallel SR$，令沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA）！代入 $\\frac{32}{m} = \\frac{m}{90-m}$ 立刻解出 $m=40$，得答案 $50$！",
-          en: "Parallel lines give $\\triangle PXY \\sim \\triangle RSY$ (AAA), equating $\\frac{32}{m} = \\frac{m}{90-m} \\implies m=40 \\implies \\triangle RSY=50$!",
+          "zh-HK": "平行四邊形給出 $PQ \\parallel SR$，令沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA），對應邊成比例即得 $\\frac{XY}{SY} = \\frac{PY}{RY}$！代入 $\\frac{32}{m} = \\frac{m}{90-m}$ 解出 $m=40$，得答案 $\\mathrm{Area}(\\triangle RSY) = 90 - 40 = 50$！",
+          en: "Parallel lines give $\\triangle PXY \\sim \\triangle RSY$ (AAA), equating $\\frac{32}{m} = \\frac{m}{90-m} \\implies m=40 \\implies \\triangle RSY = 90 - 40 = 50$!",
         },
-        highlightId: "h-t-hourglass",
+        highlightId: "h-b-23q17-l2",
         reasonChips: [
           {
             id: "rc-23q17-l2",
-            label: { "zh-HK": "沙漏相似對應邊成比例", en: "corr. sides, similar △s" },
-            highlightId: "h-t-hourglass",
+            label: { "zh-HK": "沙漏相似對應邊成比例 (32/m = m/(90−m))", en: "corr. sides, similar △s" },
+            highlightId: "h-b-23q17-l2",
           },
         ],
       },
@@ -1231,7 +1604,7 @@ export const WAVE_2_2023: LabPrototype[] = [
         title: { "zh-HK": "由對角線平分平行四邊形得 $\\triangle PSR$", en: "Find $\\mathrm{Area}(\\triangle PSR)$ via diagonal" },
         latex: "\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR) = 32 + 58 = 90\\text{ cm}^2",
         explanation: {
-          "zh-HK": "對角線 $PR$ 把平行四邊形平分成面積相等的兩半，$\\triangle PSR$ 同為 $90\\text{ cm}^2$。",
+          "zh-HK": "對角線 $PR$ 把平行四邊形平分成面積相等的兩半，所以上半部 $\\triangle PSR$ 與下半部 $\\triangle PQR$ 同為 $90\\text{ cm}^2$。",
           en: "Diagonal $PR$ halves $PQRS$, so $\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-23q17-1",
@@ -1242,7 +1615,7 @@ export const WAVE_2_2023: LabPrototype[] = [
             highlightId: "h-fwd-23q17-1",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "S", "R"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-100, -10] },
+                { points: ["P", "S", "R"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [40, -121] },
               ],
             },
           },
@@ -1250,13 +1623,13 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "證沙漏相似並建立比例關係", en: "Show $\\triangle PXY \\sim \\triangle RSY$ (AAA)" },
+        title: { "zh-HK": "證沙漏相似並建立線段比例關係", en: "Show $\\triangle PXY \\sim \\triangle RSY$ (AAA)" },
         latex: [
           "\\triangle PXY \\sim \\triangle RSY\\quad (\\text{AAA},\\ PQ \\parallel SR)",
           "\\therefore \\dfrac{XY}{SY} = \\dfrac{PY}{RY}",
         ],
         explanation: {
-          "zh-HK": "對頂角與內錯角相等得沙漏相似，對應邊比例打通兩條對線的比例。",
+          "zh-HK": "對頂角與內錯角相等得沙漏相似，對應邊成比例立刻打通 $SX$ 與 $PR$ 兩條線段的比。",
           en: "Alternate and vertical angles prove $\\triangle PXY \\sim \\triangle RSY$, linking $XY/SY = PY/RY$.",
         },
         highlightId: "h-fwd-23q17-2",
@@ -1276,24 +1649,34 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "設 $\\mathrm{Area}(\\triangle PSY) = m$ 列方程求解", en: "Let Area($\\triangle PSY$) $= m$ and solve" },
+        title: { "zh-HK": "設 $\\mathrm{Area}(\\triangle PSY) = m$，標出 $m$ 與 $90 - m$ 並列方程", en: "Let Area($\\triangle PSY$) $= m$, mark $m$ & $90-m$, set equation" },
         latex: [
-          "\\dfrac{32}{m} = \\dfrac{m}{90 - m} \\implies m^2 + 32m - 2880 = 0",
-          "(m - 40)(m + 72) = 0 \\implies m = 40\\text{ cm}^2",
+          "\\text{設 } \\mathrm{Area}(\\triangle PSY) = m\\text{ cm}^2,\\quad \\text{則 } \\mathrm{Area}(\\triangle RSY) = (90 - m)\\text{ cm}^2",
+          "\\dfrac{32}{m} = \\dfrac{XY}{SY} = \\dfrac{PY}{RY} = \\dfrac{m}{90 - m}",
         ],
         explanation: {
-          "zh-HK": "合用同高三角形面積比方程，負根 $m=-72$ 捨去，得出橋樑面積 $40\\text{ cm}^2$。",
-          en: "Solving $\\frac{32}{m} = \\frac{m}{90-m}$ and rejecting $m=-72$ gives $\\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$.",
+          "zh-HK": "在圖中把 $\\mathrm{Area}(\\triangle PSY)$ 標記為 $m$、$\\mathrm{Area}(\\triangle RSY)$ 標記為 $90 - m$；分別用共頂點 $P$ 與共頂點 $S$ 的同高三角形面積比，即可透過 $XY:SY = PY:RY$ 列出比例方程。",
+          en: "Mark $\\mathrm{Area}(\\triangle PSY) = m$ and $\\mathrm{Area}(\\triangle RSY) = 90 - m$ on the diagram; shared-height ratios along $SX$ and $PR$ equate $\\frac{32}{m} = \\frac{m}{90 - m}$.",
         },
-        highlightId: "h-fwd-23q17-3",
+        highlightId: "h-fwd-23q17-3-setup",
         reasonChips: [
           {
-            id: "rc-23q17-f3",
-            label: { "zh-HK": "二次比例方程 (m = 40)", en: "Proportion equation (m = 40)" },
-            highlightId: "h-fwd-23q17-3",
+            id: "rc-23q17-f3a",
+            label: { "zh-HK": "標出 △PSY = m（沿 SX 同高比）", en: "Mark △PSY = m (along SX)" },
+            highlightId: "h-b-23q17-sx",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "S", "Y"], tone: "derived", strokeHidden: true, fillHidden: true, label: "40 cm²", labelOffset: [-6, 24] },
+                { points: ["P", "S", "Y"], tone: "derived", strokeHidden: true, fillHidden: true, label: "m", labelOffset: [-6, 18] },
+              ],
+            },
+          },
+          {
+            id: "rc-23q17-f3b",
+            label: { "zh-HK": "標出 △RSY = 90 − m（沿 PR 同高比）", en: "Mark △RSY = 90 − m (along PR)" },
+            highlightId: "h-b-23q17-pr",
+            derivedOverlay: {
+              polygons: [
+                { points: ["R", "S", "Y"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "90 − m" },
               ],
             },
           },
@@ -1301,18 +1684,43 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       {
         step: 4,
-        title: { "zh-HK": "扣減求目標 $\\triangle RSY$ 面積", en: "Subtract from $90$ for $\\mathrm{Area}(\\triangle RSY)$" },
-        latex: "\\mathrm{Area}(\\triangle RSY) = 90 - 40 = 50\\text{ cm}^2\\quad (\\text{選 B})",
+        title: { "zh-HK": "解二次比例方程求出 $m = 40\\text{ cm}^2$", en: "Solve the quadratic equation for $m = 40\\text{ cm}^2$" },
+        latex: [
+          "\\dfrac{32}{m} = \\dfrac{m}{90 - m} \\implies m^2 + 32m - 2880 = 0",
+          "(m - 40)(m + 72) = 0 \\implies m = 40\\text{ cm}^2",
+        ],
         explanation: {
-          "zh-HK": "從總半邊面積 $90$ 減去 $\\triangle PSY = 40$，立刻得到 $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$。",
-          en: "Subtracting $40$ from $90$ yields $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$ (Option B).",
+          "zh-HK": "交叉相乘並因式分解得 $(m - 40)(m + 72) = 0$，負根 $m = -72$ 捨去，求得橋樑面積 $m = 40\\text{ cm}^2$。",
+          en: "Cross-multiplying and factoring gives $(m - 40)(m + 72) = 0$; rejecting $m = -72$ yields $m = \\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-23q17-4",
         reasonChips: [
           {
             id: "rc-23q17-f4",
-            label: { "zh-HK": "減去橋樑面積 (90 − 40 = 50)", en: "Subtract bridge (90 − 40)" },
+            label: { "zh-HK": "解出 m = 40 cm²", en: "Solve m = 40 cm²" },
             highlightId: "h-fwd-23q17-4",
+            derivedOverlay: {
+              polygons: [
+                { points: ["P", "S", "Y"], tone: "derived", strokeHidden: true, fillHidden: true, label: "m = 40 cm²", labelOffset: [-6, 18] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 5,
+        title: { "zh-HK": "代入 $90 - m$ 算出目標 $\\triangle RSY$ 面積", en: "Substitute $m = 40$ into $90 - m$" },
+        latex: "\\mathrm{Area}(\\triangle RSY) = 90 - m = 90 - 40 = 50\\text{ cm}^2\\quad (\\text{選 B})",
+        explanation: {
+          "zh-HK": "把 $m = 40$ 代入上方 $90 - m$，立刻得到 $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$（選 B）。",
+          en: "Substituting $m = 40$ into $90 - m$ yields $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$ (Option B).",
+        },
+        highlightId: "h-fwd-23q17-5",
+        reasonChips: [
+          {
+            id: "rc-23q17-f5",
+            label: { "zh-HK": "代入 90 − m 得 50 cm²", en: "Substitute 90 − m = 50 cm²" },
+            highlightId: "h-fwd-23q17-5",
             derivedOverlay: {
               polygons: [
                 { points: ["R", "S", "Y"], tone: "target", strokeHidden: true, fillHidden: true, label: "50 cm²" },
@@ -1323,23 +1731,23 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "這是極經典的平行四邊形「對線分面積」題！沙漏比例必滿足 $\\mathrm{Area}(\\triangle PSY)^2 = \\mathrm{Area}(\\triangle PXY) \\times \\mathrm{Area}(\\triangle RSY)$，這題剛好是 $m = \\sqrt{32 \\times 50} = 40$！",
-      en: "Classic parallelogram diagonal rule: shared-height area ratios equate $\\frac{\\mathrm{Area}(\\triangle PXY)}{\\mathrm{Area}(\\triangle PSY)} = \\frac{\\mathrm{Area}(\\triangle PSY)}{\\mathrm{Area}(\\triangle RSY)}$, giving geometric mean $m = \\sqrt{32 \\times 50} = 40$!",
+      "zh-HK": "這是極經典的平行四邊形「對線分面積」題！在圖中標出橋樑面積 $m$ 後，沙漏比例必滿足 $\\frac{32}{m} = \\frac{m}{90 - m}$（即 $m^2 = 32 \\times 50 = 1600 \\implies m = 40$）！",
+      en: "Classic parallelogram diagonal rule: marking bridge $\\mathrm{Area}(\\triangle PSY) = m$ gives $\\frac{32}{m} = \\frac{m}{90 - m}$, i.e., geometric mean $m = \\sqrt{32 \\times 50} = 40$!",
     },
     commonTrap: {
-      "zh-HK": "只算到中間橋樑 $\\triangle PSY = 40\\text{ cm}^2$ 便選了 A，或者把四邊形 $QRYX = 58$ 當成平行比例選了 C。",
+      "zh-HK": "只算到中間橋樑 $m = 40\\text{ cm}^2$ 便選了 A，或者把四邊形 $QRYX = 58$ 當成對稱面積選了 C。",
       en: "Stopping at bridge area $m = 40$ (A) instead of subtracting $90 - 40 = 50$, or picking $58$ (C).",
     },
     distractors: [
       {
         choice: "A",
-        why: { "zh-HK": "解出橋樑 $\\mathrm{Area}(\\triangle PSY) = 40$ 就直接停步選了 $40$。", en: "Stops at bridge $\\mathrm{Area}(\\triangle PSY) = 40$." },
-        check: { "zh-HK": "$40\\text{ cm}^2$ 是左下 $\\triangle PSY$，題目要求是頂部 $\\triangle RSY = 90 - 40 = 50$。", en: "$40$ is $\\triangle PSY$; subtract from $90$ to get $\\triangle RSY = 50$." },
+        why: { "zh-HK": "解出橋樑 $m = \\mathrm{Area}(\\triangle PSY) = 40$ 就直接停步選了 $40$。", en: "Stops at bridge $m = \\mathrm{Area}(\\triangle PSY) = 40$." },
+        check: { "zh-HK": "$m = 40\\text{ cm}^2$ 是左下 $\\triangle PSY$，題目要求是頂部 $\\triangle RSY = 90 - m = 50$。", en: "$40$ is $\\triangle PSY$; subtract from $90$ to get $\\triangle RSY = 50$." },
       },
       {
         choice: "B",
-        why: { "zh-HK": "正確答案：$90 - 40 = 50\\text{ cm}^2$（此時相似比 $4:5$，$32:50 = 16:25$）。", en: "Correct: $50\\text{ cm}^2$ (checking ratio $32:50 = 16:25 = (4:5)^2$!)." },
-        check: { "zh-HK": "驗算邊比 $4:5 \\implies 32/50 = (4/5)^2$，且 $40$ 為等比中項，完全吻合！", en: "Check $32/50 = (4/5)^2$ and $40/50 = 4/5$: 100% consistent." },
+        why: { "zh-HK": "正確答案：$90 - m = 90 - 40 = 50\\text{ cm}^2$（此時相似比 $4:5$，$32:50 = 16:25$）。", en: "Correct: $50\\text{ cm}^2$ (checking ratio $32:50 = 16:25 = (4:5)^2$!)." },
+        check: { "zh-HK": "驗算邊比 $4:5 \\implies 32/50 = (4/5)^2$，且 $m = 40$ 為等比中項，完全吻合！", en: "Check $32/50 = (4/5)^2$ and $40/50 = 4/5$: 100% consistent." },
       },
       {
         choice: "C",
@@ -1380,9 +1788,9 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       "h-t-half": {
         id: "h-t-half",
-        caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$", en: "Diagonal $PR$ halves area: $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$" },
+        caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$", en: "Diagonal $PR$ halves area: $\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "derived", dashed: true, label: "△PSR", labelOffset: [-70, -10] },
+          { points: ["P", "S", "R"], tone: "derived", dashed: true, label: "△PSR = 90", labelOffset: [40, -121] },
           { points: ["P", "Q", "R"], tone: "secondary", dashed: true },
         ],
         segments: [{ a: "P", b: "R", tone: "derived" }],
@@ -1401,17 +1809,78 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       "h-t-bridge": {
         id: "h-t-bridge",
-        caption: { "zh-HK": "橋樑 $\\triangle PSY$ 同時與兩邊同高，將比例 $XY:SY$ 與 $PY:RY$ 連成等式", en: "Bridge $\\triangle PSY$ connects ratios along both $SX$ and $PR$" },
+        caption: { "zh-HK": "設橋樑面積 $\\mathrm{Area}(\\triangle PSY) = m$，目標 $\\mathrm{Area}(\\triangle RSY) = 90 - m$", en: "Let bridge $\\mathrm{Area}(\\triangle PSY) = m$, so target $\\mathrm{Area}(\\triangle RSY) = 90 - m$" },
         polygons: [
-          { points: ["P", "S", "Y"], tone: "derived", label: "△PSY (橋樑)" },
-          { points: ["P", "X", "Y"], tone: "secondary", dashed: true },
-          { points: ["R", "S", "Y"], tone: "secondary", dashed: true },
+          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "90 − m" },
+        ],
+      },
+      "h-b-23q17-l0": {
+        id: "h-b-23q17-l0",
+        caption: { "zh-HK": "因 $\\triangle PSR = 90$，設 $\\mathrm{Area}(\\triangle PSY) = m$，故 $\\mathrm{Area}(\\triangle RSY) = 90 - m$", en: "Since $\\triangle PSR = 90$, let $\\mathrm{Area}(\\triangle PSY) = m$ so $\\mathrm{Area}(\\triangle RSY) = 90 - m$" },
+        polygons: [
+          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [40, -121] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["R", "S", "Y"], tone: "target", label: "90 − m" },
+        ],
+        segments: [{ a: "P", b: "R", tone: "secondary" }],
+      },
+      "h-b-23q17-l1": {
+        id: "h-b-23q17-l1",
+        caption: { "zh-HK": "在圖中同時看三塊面積 $32$、$m$ 與 $90 - m$，沿 $SX$ 與 $PR$ 取同高面積比", en: "Compare $32$, $m$, and $90 - m$ along lines $SX$ and $PR$" },
+        polygons: [
+          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [40, -121] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "90 − m" },
+        ],
+        segments: [
+          { a: "S", b: "X", tone: "auxiliary" },
+          { a: "P", b: "R", tone: "derived" },
+        ],
+      },
+      "h-b-23q17-sx": {
+        id: "h-b-23q17-sx",
+        caption: { "zh-HK": "共頂點 $P$ 沿直線 $SX$ 同高：$\\frac{32}{m} = \\frac{XY}{SY}$", en: "Shared vertex $P$ along $SX$: $\\frac{32}{m} = \\frac{XY}{SY}$" },
+        polygons: [
+          { points: ["P", "X", "Y"], tone: "secondary", label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+        ],
+        segments: [
+          { a: "X", b: "Y", tone: "secondary", label: "XY", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "derived", label: "SY", labelOffset: [14, -10] },
+        ],
+      },
+      "h-b-23q17-pr": {
+        id: "h-b-23q17-pr",
+        caption: { "zh-HK": "共頂點 $S$ 沿直線 $PR$ 同高：$\\frac{m}{90-m} = \\frac{PY}{RY}$", en: "Shared vertex $S$ along $PR$: $\\frac{m}{90-m} = \\frac{PY}{RY}$" },
+        polygons: [
+          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["R", "S", "Y"], tone: "secondary", label: "90 − m" },
+        ],
+        segments: [
+          { a: "P", b: "Y", tone: "derived", label: "PY", labelOffset: [12, 6] },
+          { a: "R", b: "Y", tone: "secondary", label: "RY" },
+        ],
+      },
+      "h-b-23q17-l2": {
+        id: "h-b-23q17-l2",
+        caption: { "zh-HK": "沙漏 $\\triangle PXY \\sim \\triangle RSY$ 把兩比畫等號：$\\frac{32}{m} = \\frac{m}{90 - m}$", en: "Hourglass $\\triangle PXY \\sim \\triangle RSY$ equates $\\frac{32}{m} = \\frac{m}{90 - m}$" },
+        polygons: [
+          { points: ["P", "X", "Y"], tone: "secondary", label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["R", "S", "Y"], tone: "derived", label: "90 − m" },
+          { points: ["P", "S", "Y"], tone: "derived", dashed: true, fillHidden: true, label: "m", labelOffset: [-6, 18] },
+        ],
+        angles: [
+          { vertex: "Y", arm1: "P", arm2: "X", tone: "derived", radius: 11 },
+          { vertex: "Y", arm1: "R", arm2: "S", tone: "derived", radius: 11 },
         ],
       },
       "h-fwd-23q17-1": {
         id: "h-fwd-23q17-1",
         caption: { "zh-HK": "對角線平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$", en: "$\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$" },
-        polygons: [{ points: ["P", "S", "R"], tone: "derived", label: "△PSR = 90", labelOffset: [-100, -10] }],
+        polygons: [{ points: ["P", "S", "R"], tone: "derived", label: "△PSR = 90", labelOffset: [40, -121] }],
       },
       "h-fwd-23q17-2": {
         id: "h-fwd-23q17-2",
@@ -1425,16 +1894,25 @@ export const WAVE_2_2023: LabPrototype[] = [
           { vertex: "Y", arm1: "R", arm2: "S", tone: "derived", radius: 11 },
         ],
       },
-      "h-fwd-23q17-3": {
-        id: "h-fwd-23q17-3",
-        caption: { "zh-HK": "由 $\\frac{32}{m} = \\frac{m}{90-m}$ 解出 $\\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$", en: "Solving gives $\\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$" },
-        polygons: [{ points: ["P", "S", "Y"], tone: "derived", label: "40 cm²", labelOffset: [-6, 24] }],
+      "h-fwd-23q17-3-setup": {
+        id: "h-fwd-23q17-3-setup",
+        caption: { "zh-HK": "標出 $\\mathrm{Area}(\\triangle PSY) = m$ 與 $\\mathrm{Area}(\\triangle RSY) = 90 - m$，得 $\\frac{32}{m} = \\frac{m}{90-m}$", en: "Mark $m$ and $90 - m$: $\\frac{32}{m} = \\frac{m}{90 - m}$" },
+        polygons: [
+          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["R", "S", "Y"], tone: "secondary", label: "90 − m" },
+          { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
+        ],
       },
       "h-fwd-23q17-4": {
         id: "h-fwd-23q17-4",
-        caption: { "zh-HK": "$90 - 40 = 50\\text{ cm}^2$", en: "$90 - 40 = 50\\text{ cm}^2$" },
+        caption: { "zh-HK": "由 $\\frac{32}{m} = \\frac{m}{90-m}$ 解出 $m = \\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$", en: "Solving gives $m = \\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$" },
+        polygons: [{ points: ["P", "S", "Y"], tone: "derived", label: "m = 40 cm²", labelOffset: [-6, 18] }],
+      },
+      "h-fwd-23q17-5": {
+        id: "h-fwd-23q17-5",
+        caption: { "zh-HK": "$90 - m = 90 - 40 = 50\\text{ cm}^2$", en: "$90 - m = 90 - 40 = 50\\text{ cm}^2$" },
         polygons: [
-          { points: ["P", "S", "Y"], tone: "secondary", dashed: true, label: "40 cm²", labelOffset: [-6, 24] },
+          { points: ["P", "S", "Y"], tone: "secondary", dashed: true, label: "m = 40 cm²", labelOffset: [-6, 18] },
           { points: ["R", "S", "Y"], tone: "target", label: "50 cm²" },
         ],
       },

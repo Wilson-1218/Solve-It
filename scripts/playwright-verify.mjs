@@ -31,6 +31,14 @@ const WAVE_LABELS = [
   "2021 P2 Q22",
   "2021 P2 Q20",
   "2021 P2 Q18",
+  "2020 P2 Q39",
+  "2020 P2 Q22",
+  "2020 P2 Q20",
+  "2020 P2 Q18",
+  "2019 P2 Q39",
+  "2019 P2 Q21",
+  "2019 P2 Q16",
+  "2019 P2 Q20",
 ];
 
 const SMOKE_LABELS = ["2026 P2 Q38", "2023 P2 Q22"];
@@ -368,7 +376,16 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
     throw new Error("No /lab questions matched --only filter");
   }
   const hasAltSegmentQuestion = labLabels.some((label) =>
-    ["2026 P2 Q38", "2025 P2 Q38", "2024 P2 Q38", "2023 P2 Q38", "2022 P2 Q38", "2021 P2 Q39"].includes(label),
+    [
+      "2026 P2 Q38",
+      "2025 P2 Q38",
+      "2024 P2 Q38",
+      "2023 P2 Q38",
+      "2022 P2 Q38",
+      "2021 P2 Q39",
+      "2020 P2 Q39",
+      "2019 P2 Q39",
+    ].includes(label),
   );
   const modeLabel = onlySet ? `only=${labLabels.map(labelToSlug).join(",")}` : smoke ? "smoke" : "full";
   const results = [];
@@ -423,7 +440,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
 
     await recordCheck("Home / & locale toggle & header integrity", async () => {
       await page.goto(`${baseUrl}/`, { waitUntil: "load" });
-      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–3/ }).waitFor({ state: "visible" });
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–4/ }).waitFor({ state: "visible" });
       await assertPageHealth(page, "/ (zh-HK)");
       assert((await page.locator('a[href="/solve"]').count()) === 0, "Unexpected /solve link found");
       assert((await page.locator("footer").count()) === 0, "Unexpected <footer> found");
@@ -433,17 +450,17 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
         (await page.getByTestId("locale-en-q-zh-exp").getAttribute("aria-pressed")) === "true",
         "Expected locale-en-q-zh-exp aria-pressed=true",
       );
-      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–3/ }).waitFor({ state: "visible" });
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–4/ }).waitFor({ state: "visible" });
       await assertPageHealth(page, "/ (en-q-zh-exp)");
 
       await page.getByTestId("locale-en").click();
       await page
-        .getByRole("link", { name: /Guided Walkthroughs\s*·\s*Wave 1–3/ })
+        .getByRole("link", { name: /Guided Walkthroughs\s*·\s*Wave 1–4/ })
         .waitFor({ state: "visible" });
       await assertPageHealth(page, "/ (en)");
 
       await page.getByTestId("locale-zh").click();
-      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–3/ }).waitFor({ state: "visible" });
+      await page.getByRole("link", { name: /互動精講\s*·\s*Wave 1–4/ }).waitFor({ state: "visible" });
     });
 
     await recordCheck("Removed /solve route returns 404", async () => {
@@ -461,7 +478,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
     });
 
     await recordCheck(
-      `/lab (${smoke ? "smoke: 2" : onlySet ? `only: ${labLabels.length}` : `all ${labLabels.length}`} Wave 1–3 questions × 4 stages)`,
+      `/lab (${smoke ? "smoke: 2" : onlySet ? `only: ${labLabels.length}` : `all ${labLabels.length}`} Wave 1–4 questions × 4 stages)`,
       async () => {
         await page.goto(`${baseUrl}/lab`, { waitUntil: "load" });
         const drawerPanel = page.locator('[data-testid="lab-drawer-panel"]');
@@ -481,7 +498,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
 
         await drawerTrigger.click();
         await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
-        await drawerPanel.getByRole("button", { name: "全部 (24)" }).waitFor({ state: "visible" });
+        await drawerPanel.getByRole("button", { name: "全部 (32)" }).waitFor({ state: "visible" });
         await assertPageHealth(page, "/lab drawer open");
 
         const selectorButtons = drawerPanel.locator(".grid button");
@@ -503,8 +520,14 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
         await drawerPanel.getByRole("button", { name: "2021 (4)" }).click();
         assert((await selectorButtons.count()) === 4, "2021 filter should show 4 selector buttons");
 
-        await drawerPanel.getByRole("button", { name: "全部 (24)" }).click();
-        assert((await selectorButtons.count()) === 24, "All filter should show 24 selector buttons");
+        await drawerPanel.getByRole("button", { name: "2020 (4)" }).click();
+        assert((await selectorButtons.count()) === 4, "2020 filter should show 4 selector buttons");
+
+        await drawerPanel.getByRole("button", { name: "2019 (4)" }).click();
+        assert((await selectorButtons.count()) === 4, "2019 filter should show 4 selector buttons");
+
+        await drawerPanel.getByRole("button", { name: "全部 (32)" }).click();
+        assert((await selectorButtons.count()) === 32, "All filter should show 32 selector buttons");
 
         await page.getByTestId("lab-drawer-close").click();
         await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
@@ -674,7 +697,9 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           label === "2024 P2 Q38" ||
           label === "2023 P2 Q38" ||
           label === "2022 P2 Q38" ||
-          label === "2021 P2 Q39"
+          label === "2021 P2 Q39" ||
+          label === "2020 P2 Q39" ||
+          label === "2019 P2 Q39"
         ) {
           const labText = await page.locator("body").innerText();
           if (labText.includes("交錯弓形的圓周角")) altSegmentSeen = true;
@@ -692,7 +717,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       },
     );
 
-    await recordCheck("/papers & /papers/2026/p2–2021/p2 bilingual bank + guided", async () => {
+    await recordCheck("/papers & /papers/2026/p2–2019/p2 bilingual bank + guided", async () => {
       await page.goto(`${baseUrl}/papers`, { waitUntil: "load" });
       await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
       await page.locator('[data-testid="bank-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
@@ -799,6 +824,8 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           [2023, "dse-2023-p2-q38"],
           [2022, "dse-2022-p2-q38"],
           [2021, "dse-2021-p2-q39"],
+          [2020, "dse-2020-p2-q39"],
+          [2019, "dse-2019-p2-q39"],
         ]) {
           await page.goto(`${baseUrl}/papers/${year}/p2#${qid}`, { waitUntil: "load" });
           const guidedCard = page.locator(`article#${qid}.lab-wide-page`);
@@ -819,7 +846,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       const guidedFilter = page.locator('[data-testid="bank-drawer-panel"] button', { hasText: /^互動精講$/ });
       await guidedFilter.waitFor({ state: "visible" });
       await guidedFilter.click();
-      await page.locator('[data-testid="bank-drawer-panel"]').getByText(/\b12\s*\//).waitFor({ state: "visible" });
+      await page.locator('[data-testid="bank-drawer-panel"]').getByText(/\b16\s*\//).waitFor({ state: "visible" });
       await page.getByTestId("bank-drawer-close").click();
       await page.locator('[data-testid="bank-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
       await page.mouse.move(10, 10);

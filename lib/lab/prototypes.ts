@@ -5,6 +5,8 @@ import { WAVE_2_2023 } from "./waves/wave-2-2023.ts";
 import { WAVE_2_2024 } from "./waves/wave-2-2024.ts";
 import { WAVE_3_2021 } from "./waves/wave-3-2021.ts";
 import { WAVE_3_2022 } from "./waves/wave-3-2022.ts";
+import { WAVE_4_2019 } from "./waves/wave-4-2019.ts";
+import { WAVE_4_2020 } from "./waves/wave-4-2020.ts";
 
 export type WaveMeta = {
   id: number;
@@ -46,6 +48,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · Double tangents & diameters, equal chords & centre angles, area ratios, congruence & square similarity",
     },
   },
+  {
+    id: 4,
+    title: {
+      "zh-HK": "Wave 4 · 2019–2020 平面幾何與圓形精講",
+      en: "Wave 4 · 2019–2020 Plane Geometry & Circles",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 雙圓公切線、半圓圓周角逆定理、雙沙漏與平行四邊形面積比、等邊連鎖與菱形性質",
+      en: "8 questions · Common tangents, converse of semi-circle, twin hourglasses & area subtraction, equilateral chain & rhombus",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -55,6 +68,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   ...WAVE_2_2023,
   ...WAVE_3_2022,
   ...WAVE_3_2021,
+  ...WAVE_4_2020,
+  ...WAVE_4_2019,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

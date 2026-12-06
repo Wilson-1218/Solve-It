@@ -24,6 +24,13 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
       /同弓形內的圓周角|同弧圓周角|同弧對等圓周角|同一段弧.*圓周角|對着同一段弧|(?:∠|\\angle)s?\s*in\s*(?:the\s*)?same\s*segment/i,
   },
   {
+    id: "converse-semi-circle",
+    zh: "半圓上的圓周角逆定理",
+    en: "converse of ∠ in semi-circle",
+    pattern:
+      /半圓上的圓周角(?:的)?逆定理|半圓直角逆定理|converse\s*of\s*(?:∠|\\angle)\s*in\s*semi-?circle/i,
+  },
+  {
     id: "semi-circle",
     zh: "半圓上的圓周角",
     en: "∠ in semi-circle",
@@ -64,6 +71,12 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     zh: "等弦對等弧",
     en: "equal chords, equal arcs",
     pattern: /等弦對等弧|等弦.*等弧|equal\s*chords,\s*equal\s*arcs/i,
+  },
+  {
+    id: "equal-arcs-centre",
+    zh: "等弧對等圓心角",
+    en: "equal arcs, equal ∠s",
+    pattern: /等弧對等圓心角|等弧.*圓心角/,
   },
   {
     id: "equal-arcs-angles",
@@ -111,7 +124,7 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "angles-at-pt",
     zh: "同頂角",
     en: "∠s at a pt.",
-    pattern: /同頂角|周角|(?:∠|\\angle)s?\s*at\s*a\s*pt\.?/i,
+    pattern: /同頂角|(?<!圓)周角|(?:∠|\\angle)s?\s*at\s*a\s*pt\.?/i,
   },
   {
     id: "angle-sum-tri",
@@ -256,6 +269,12 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     pattern: /正方形.*(?:四邊相等|90|四個外框直角|四直角)|prop\.?\s*of\s*square/i,
   },
   {
+    id: "prop-rhombus",
+    zh: "菱形性質",
+    en: "prop. of rhombus",
+    pattern: /菱形(?:性質|四邊相等|對邊平行|四條邊相等)|prop\.?\s*of\s*rhombus/i,
+  },
+  {
     id: "angle-bisector",
     zh: "角平分線",
     en: "angle bisector",
@@ -280,17 +299,27 @@ export function extractGeometryProofReasons(
     .trim();
   if (!combined) return [];
 
-  // Strip converse-of-Pythagoras phrases on a clean copy before testing `pyth`,
-  // so `畢氏定理的逆定理` never emits both `converse of Pyth. theorem` and `Pyth. theorem`.
+  // Strip converse phrases on clean copies before testing base theorems,
+  // so e.g. `畢氏定理的逆定理` never emits `Pyth. theorem` alongside the converse.
   const textWithoutConversePyth = combined
     .replace(/畢氏定理的?逆定理|畢氏逆定理|converse\s*of\s*Pyth\.?(?:\s*theorem)?/gi, " ");
+  const textWithoutConverseSemiCircle = combined
+    .replace(
+      /半圓上的圓周角(?:的)?逆定理|半圓直角逆定理|converse\s*of\s*(?:∠|\\angle)\s*in\s*semi-?circle/gi,
+      " ",
+    );
 
   const seen = new Set<string>();
   const out: GeometryProofReason[] = [];
 
   for (const rule of GEOMETRY_REASON_RULES) {
     if (seen.has(rule.id)) continue;
-    const targetText = rule.id === "pyth" ? textWithoutConversePyth : combined;
+    const targetText =
+      rule.id === "pyth"
+        ? textWithoutConversePyth
+        : rule.id === "semi-circle"
+          ? textWithoutConverseSemiCircle
+          : combined;
     if (rule.pattern.test(targetText)) {
       seen.add(rule.id);
       out.push({

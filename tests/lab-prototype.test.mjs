@@ -29,12 +29,13 @@ import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 
-test("Wave 1–3 contains 24 real 2021–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
-  assert.equal(WAVE_CATALOG.length, 3);
+test("Wave 1–4 contains 32 real 2019–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
+  assert.equal(WAVE_CATALOG.length, 4);
   assert.equal(WAVE_CATALOG[0].id, 1);
   assert.equal(WAVE_CATALOG[1].id, 2);
   assert.equal(WAVE_CATALOG[2].id, 3);
-  assert.equal(LAB_PROTOTYPES.length, 24);
+  assert.equal(WAVE_CATALOG[3].id, 4);
+  assert.equal(LAB_PROTOTYPES.length, 32);
   assert.deepEqual(
     LAB_PROTOTYPES.map((p) => p.questionId),
     [
@@ -62,18 +63,26 @@ test("Wave 1–3 contains 24 real 2021–2026 P2 MC questions with bilingual ste
       "dse-2021-p2-q22",
       "dse-2021-p2-q20",
       "dse-2021-p2-q18",
+      "dse-2020-p2-q39",
+      "dse-2020-p2-q22",
+      "dse-2020-p2-q20",
+      "dse-2020-p2-q18",
+      "dse-2019-p2-q39",
+      "dse-2019-p2-q21",
+      "dse-2019-p2-q16",
+      "dse-2019-p2-q20",
     ],
   );
 
   for (const proto of LAB_PROTOTYPES) {
-    assert.ok(proto.wave === 1 || proto.wave === 2 || proto.wave === 3, proto.id);
+    assert.ok(proto.wave >= 1 && proto.wave <= 4, proto.id);
     assert.ok(Array.isArray(proto.topicIds) && proto.topicIds.length > 0, proto.id);
     assert.equal(hasGuidedSolution(proto.questionId), true);
     assert.equal(GUIDED_BY_QUESTION_ID[proto.questionId]?.id, proto.id);
 
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(q, `missing question ${proto.questionId}`);
-    assert.ok(q.year >= 2021 && q.year <= 2026, proto.id);
+    assert.ok(q.year >= 2019 && q.year <= 2026, proto.id);
     assert.equal(q.paper, "P2");
     assert.equal(q.type, "mc");
     assert.equal(q.choices?.length, 4);
@@ -83,10 +92,11 @@ test("Wave 1–3 contains 24 real 2021–2026 P2 MC questions with bilingual ste
   }
 
   const counts = guidedCountsBySiteTopic();
-  assert.ok(counts["cp-11"] >= 12);
-  assert.ok(counts["j-19"] >= 7);
-  assert.ok(counts["j-22"] >= 2);
-  assert.ok(counts["j-23"] >= 5);
+  assert.ok(counts["cp-11"] >= 16);
+  assert.ok(counts["j-19"] >= 8);
+  assert.ok(counts["j-21"] >= 1);
+  assert.ok(counts["j-22"] >= 3);
+  assert.ok(counts["j-23"] >= 8);
   assert.ok(counts["cp-10"] >= 1);
   assert.ok(counts["j-20"] >= 1);
 });
@@ -313,6 +323,11 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
     "dse-2021-p2-q39",
     "dse-2021-p2-q22",
     "dse-2021-p2-q18",
+    "dse-2020-p2-q39",
+    "dse-2020-p2-q20",
+    "dse-2019-p2-q39",
+    "dse-2019-p2-q21",
+    "dse-2019-p2-q20",
   ]) {
     const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
     assert.ok(proto);
@@ -498,6 +513,8 @@ test("geometry proof reason extractor maps HKDSE reasons accurately and covers a
     ["$\\angle CAE=\\angle DBE$（內錯$\\angle$，$AC // DB$）", "alt. ∠s, // lines"],
     ["$\\angle AEC=\\angle BED$（對頂$\\angle$）", "vert. opp. ∠s"],
     ["$\\angle ACE=\\angle BDE\\ (\\angle$之和$\\triangle$)", "∠ sum of △"],
+    ["等弧對等圓心角", "equal arcs, equal ∠s"],
+    ["菱形性質與平行線內錯角", "prop. of rhombus"],
   ];
   for (const [input, expectedEn] of sampleChecks) {
     const reasons = extractGeometryProofReasons(input);
@@ -511,6 +528,12 @@ test("geometry proof reason extractor maps HKDSE reasons accurately and covers a
   assert.deepEqual(
     converseOnly.map((r) => r.id),
     ["converse-pyth"],
+  );
+
+  const semiCircleConverseOnly = extractGeometryProofReasons("半圓上的圓周角逆定理證得直徑");
+  assert.deepEqual(
+    semiCircleConverseOnly.map((r) => r.id),
+    ["converse-semi-circle"],
   );
 
   assert.deepEqual(extractGeometryProofReasons("解出 m = 1 cm²，四邊相加得 100"), []);

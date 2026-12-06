@@ -90,6 +90,7 @@ declare module "@/lib/lab/figure-render.mjs" {
     b: LabPoint2D,
     count?: number,
     size?: number,
+    t?: number,
   ): string[];
 
   export function computeLabPoints(
@@ -115,5 +116,6 @@ declare module "@/lib/lab/figure-render.mjs" {
     b: LabPoint2D,
     count?: number,
     size?: number,
+    t?: number,
   ): string[];
 }

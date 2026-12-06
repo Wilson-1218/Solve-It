@@ -181,6 +181,9 @@ async function maybeScreenshot(page, screenshotDir, filename) {
 async function assertPageHealth(page, label) {
   const diagnostics = await page.evaluate(() => {
     const katexErrors = document.querySelectorAll(".katex-error").length;
+    const katexRedFallback = document.querySelectorAll(
+      '.katex [style*="#cc0000"], .katex [style*="rgb(204, 0, 0)"]',
+    ).length;
     const bodyText = document.body?.innerText || "";
     const hasBannedTerm = bodyText.includes("弦切角");
 
@@ -223,6 +226,7 @@ async function assertPageHealth(page, label) {
 
     return {
       katexErrors,
+      katexRedFallback,
       hasBannedTerm,
       rawLatex: rawLatexMatch ? rawLatexMatch[0] : null,
       scrollWidth: document.documentElement.scrollWidth,
@@ -235,6 +239,10 @@ async function assertPageHealth(page, label) {
   assert(
     diagnostics.katexErrors === 0,
     `[${label}] Found ${diagnostics.katexErrors} .katex-error element(s)`,
+  );
+  assert(
+    diagnostics.katexRedFallback === 0,
+    `[${label}] Found ${diagnostics.katexRedFallback} KaTeX #cc0000 fallback element(s)`,
   );
   assert(!diagnostics.hasBannedTerm, `[${label}] Found forbidden term "弦切角" in page text`);
   assert(

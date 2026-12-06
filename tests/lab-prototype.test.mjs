@@ -111,11 +111,17 @@ function assertOverlaySpecValid(protoId, label, spec, pts) {
       const chevrons = parallelChevronPaths(pts[seg.a], pts[seg.b], seg.parallelCount);
       assert.equal(chevrons.length, seg.parallelCount);
       for (const d of chevrons) assert.ok(!/NaN|Infinity/.test(d));
+      const shiftedA = parallelChevronPaths(pts[seg.a], pts[seg.b], seg.parallelCount, 9, 0.44);
+      const shiftedB = parallelChevronPaths(pts[seg.a], pts[seg.b], seg.parallelCount, 9, 0.56);
+      assert.notEqual(shiftedA[0], shiftedB[0]);
     }
     if (seg.tickCount) {
       const ticks = equalTickPaths(pts[seg.a], pts[seg.b], seg.tickCount);
       assert.equal(ticks.length, seg.tickCount);
       for (const d of ticks) assert.ok(!/NaN|Infinity/.test(d));
+      const shiftedA = equalTickPaths(pts[seg.a], pts[seg.b], seg.tickCount, 8, 0.44);
+      const shiftedB = equalTickPaths(pts[seg.a], pts[seg.b], seg.tickCount, 8, 0.56);
+      assert.notEqual(shiftedA[0], shiftedB[0]);
     }
   }
 
@@ -439,7 +445,13 @@ test("all bilingual prose and TeX lines in Wave 1 render cleanly without raw TeX
       pushBilingual(`${proto.id}.step${s.step}.explanation`, s.explanation);
       for (const chip of s.reasonChips) pushBilingual(`${proto.id}.${chip.id}`, chip.label);
       for (const line of stepLines(s.latex)) {
-        const html = renderStepProseHtml(line).replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+        const rawHtml = renderStepProseHtml(line);
+        assert.equal(
+          /#cc0000|rgb\(204,\s*0,\s*0\)/i.test(rawHtml),
+          false,
+          `${proto.id} step ${s.step} KaTeX unsupported macro (#cc0000): ${line}`,
+        );
+        const html = rawHtml.replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
         assert.ok(!html.includes("katex-error"), `${proto.id} step ${s.step} KaTeX error: ${line}`);
         assert.equal(leaked.test(html), false, `${proto.id} step ${s.step} leaked TeX: ${line}`);
       }
@@ -455,7 +467,13 @@ test("all bilingual prose and TeX lines in Wave 1 render cleanly without raw TeX
 
   for (const [label, raw] of texts) {
     assert.equal(/\*\*/.test(raw), false, `${label} must not contain raw markdown **`);
-    const html = renderRichMathHtml(raw).replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+    const rawHtml = renderRichMathHtml(raw);
+    assert.equal(
+      /#cc0000|rgb\(204,\s*0,\s*0\)/i.test(rawHtml),
+      false,
+      `${label} KaTeX unsupported macro (#cc0000): ${raw}`,
+    );
+    const html = rawHtml.replace(/&#36;/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
     assert.ok(!html.includes("katex-error"), `${label} KaTeX error: ${raw}`);
     assert.equal(leaked.test(html), false, `${label} leaked TeX: ${raw}`);
   }

@@ -107,11 +107,13 @@ function OverlayElements({
   pts,
   keyPrefix,
   isPersistent = false,
+  dualMarkSegments,
 }: {
   spec: LabOverlaySpec;
   pts: Record<string, LabPoint2D | undefined>;
   keyPrefix: string;
   isPersistent?: boolean;
+  dualMarkSegments?: Set<string>;
 }) {
   return (
     <>
@@ -235,11 +237,17 @@ function OverlayElements({
         const b = pts[seg.b];
         if (!a || !b) return null;
         const style = TONE_STYLE[seg.tone];
+        const dual = Boolean(
+          dualMarkSegments?.has(segmentKey(seg.a, seg.b)) ||
+            (seg.parallelCount && seg.tickCount),
+        );
+        const pPos = seg.parallelPos ?? (dual ? (seg.a < seg.b ? 0.44 : 0.56) : 0.5);
+        const tPos = seg.tickPos ?? (dual ? (seg.a < seg.b ? 0.56 : 0.44) : 0.5);
         const chevrons = seg.parallelCount
-          ? parallelChevronPaths(a, b, seg.parallelCount, 9)
+          ? parallelChevronPaths(a, b, seg.parallelCount, 9, pPos)
           : [];
         const ticks = seg.tickCount
-          ? equalTickPaths(a, b, seg.tickCount, 8)
+          ? equalTickPaths(a, b, seg.tickCount, 8, tPos)
           : [];
         const mid = segmentMidpoint(a, b, seg.labelOffset);
         const pillW = seg.label ? estimatePillWidth(seg.label) : 0;
@@ -624,6 +632,30 @@ export function LabFigureCanvas({
     return revOut.reverse();
   }, [persistentItems, activeHighlight, overlayPts, activeMarkOps]);
 
+  const dualMarkSegments = useMemo(() => {
+    const hasParallel = new Set<string>();
+    const hasTick = new Set<string>();
+    const scanSpec = (spec: LabOverlaySpec | null | undefined) => {
+      if (!spec?.segments) return;
+      for (const seg of spec.segments) {
+        const key = segmentKey(seg.a, seg.b);
+        if (seg.parallelCount) hasParallel.add(key);
+        if (seg.tickCount) hasTick.add(key);
+      }
+    };
+    if (showMarks) {
+      for (const item of filteredPersistent) {
+        scanSpec(item.overlay);
+      }
+    }
+    scanSpec(activeHighlight);
+    const dual = new Set<string>();
+    for (const key of hasParallel) {
+      if (hasTick.has(key)) dual.add(key);
+    }
+    return dual;
+  }, [filteredPersistent, activeHighlight, showMarks]);
+
   const viewportRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const viewRef = useRef(view);
@@ -858,7 +890,13 @@ export function LabFigureCanvas({
                 >
                   {filteredPersistent.map((item) => (
                     <g key={item.id}>
-                      <OverlayElements spec={item.overlay} pts={pts} keyPrefix={item.id} isPersistent />
+                      <OverlayElements
+                        spec={item.overlay}
+                        pts={pts}
+                        keyPrefix={item.id}
+                        isPersistent
+                        dualMarkSegments={dualMarkSegments}
+                      />
                     </g>
                   ))}
                 </g>
@@ -866,7 +904,12 @@ export function LabFigureCanvas({
 
               {activeHighlight ? (
                 <g key={activeHighlight.id} className="lab-hl-layer">
-                  <OverlayElements spec={activeHighlight} pts={pts} keyPrefix="hl" />
+                  <OverlayElements
+                    spec={activeHighlight}
+                    pts={pts}
+                    keyPrefix="hl"
+                    dualMarkSegments={dualMarkSegments}
+                  />
                 </g>
               ) : null}
             </svg>

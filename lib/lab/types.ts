@@ -23,6 +23,8 @@ export type HighlightSegment = {
   strokeHidden?: boolean;
   parallelCount?: 1 | 2;
   tickCount?: 1 | 2;
+  parallelPos?: number;
+  tickPos?: number;
   label?: string;
   labelOffset?: [number, number];
 };

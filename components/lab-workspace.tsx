@@ -112,24 +112,14 @@ export function LabWorkspace({
       >
         {({ close }) => (
           <div>
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-xs font-semibold tracking-wider text-primary uppercase">
-                    {zh ? "Solve-It 互動精講 · /lab" : "Solve-It Guided Walkthroughs · /lab"}
-                  </p>
-                  <span className="rounded-full border border-border bg-white px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                    {wave.title[locale]}
-                  </span>
-                </div>
-                <h1 className="font-heading mt-1 text-2xl font-medium tracking-tight sm:text-3xl">
-                  {zh
-                    ? "標出直接資料 → 審題翻譯 → 從所求倒推 ＋ 順向推導"
-                    : "Mark Direct Data → Translate Cues → Work Backwards + Solve"}
-                </h1>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {wave.subtitle[locale]}
+            <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <p className="text-xs font-semibold tracking-wider text-primary uppercase">
+                  {zh ? "互動精講選題" : "Guided Selector"}
                 </p>
+                <span className="hidden rounded-full border border-border bg-white px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground sm:inline">
+                  {wave.title[locale]}
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -146,7 +136,7 @@ export function LabWorkspace({
                       if (first) setSelectedId(first.id);
                     }}
                     className={cn(
-                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      "rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors",
                       yearFilter === pill.id
                         ? "border-[#111827] bg-[#111827] text-white"
                         : "border-border bg-white text-foreground hover:bg-muted",
@@ -158,40 +148,49 @@ export function LabWorkspace({
               </div>
             </div>
 
-            <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {activeList.map((item) => {
-                const active = item.id === prototype.id;
-                const q = questions[item.questionId];
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedId(item.id);
-                      close();
-                    }}
-                    className={cn(
-                      "sketch flex flex-col items-start gap-0.5 px-3 py-2 text-left transition-colors",
-                      active
-                        ? "bg-white ring-2 ring-[#111827]"
-                        : "bg-white/60 opacity-85 hover:bg-white hover:opacity-100",
-                    )}
-                  >
-                    <div className="flex w-full items-center justify-between gap-2 text-[11px] font-semibold text-primary">
-                      <span>
-                        {q ? `${q.year} ${q.paper} Q${q.qNo}` : item.questionId}
-                      </span>
-                      <span className="truncate font-normal text-muted-foreground">
+            <div className="mt-2.5 max-h-[38vh] overflow-y-auto pr-0.5">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                {activeList.map((item) => {
+                  const active = item.id === prototype.id;
+                  const q = questions[item.questionId];
+                  const code = q ? `${q.year} ${q.paper} Q${q.qNo}` : item.questionId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      title={item.title[locale].replace(/\$/g, "")}
+                      onClick={() => {
+                        setSelectedId(item.id);
+                        close();
+                      }}
+                      className={cn(
+                        "flex items-center justify-between gap-1.5 rounded-md border px-2.5 py-1.5 text-left text-xs transition-colors",
+                        active
+                          ? "border-[#111827] bg-[#111827] text-white"
+                          : "border-border/80 bg-white text-foreground hover:border-[#111827]/50 hover:bg-muted/60",
+                      )}
+                    >
+                      <span className="font-semibold tabular-nums whitespace-nowrap">{code}</span>
+                      <span
+                        className={cn(
+                          "shrink-0 text-[10px]",
+                          active ? "text-white/75" : "text-muted-foreground",
+                        )}
+                      >
                         {item.topicIds?.[0] || ""}
                       </span>
-                    </div>
-                    <span className="line-clamp-1 text-xs font-semibold text-foreground">
-                      <RichMathText text={item.title[locale]} />
-                    </span>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+
+            <p className="mt-2.5 truncate border-t border-border/60 pt-2 text-xs text-muted-foreground">
+              <span className="mr-1.5 font-semibold text-foreground">{currentCode}</span>
+              <RichMathText
+                text={prototype.title[locale].replace(/^\d{4}\s+P[12]\s+Q\d+\s*·\s*/i, "")}
+              />
+            </p>
           </div>
         )}
       </TopAutoHideDrawer>

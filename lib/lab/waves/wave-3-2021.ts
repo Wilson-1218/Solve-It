@@ -703,7 +703,7 @@ export const WAVE_3_2021: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "題圖不必多添任何線，直接鎖定下方大三角形 $\\triangle ACD$！先用圓內接四邊形 $ACDE$ 對角互補求得頂角 $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$。接著設目標 $\\angle CAD = x$：由於弦 $AC = BD$，所對整段弧 $\\overparen{ABC} = \\overparen{BCD}$，兩邊同時扣掉中間重疊的弧 $\\overparen{BC}$，立刻證出 $\\overparen{AB} = \\overparen{CD}$，故圓周角 $\\angle ADB = \\angle CAD = x$！再拼回 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 用內角和 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ}$ 秒出 $x = 41^{\\circ}$。",
+        "題圖不必多添任何線，直接鎖定下方大三角形 $\\triangle ACD$！先用圓內接四邊形 $ACDE$ 對角互補求得頂角 $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$。接著設目標 $\\angle CAD = x$：由於弦 $AC = BD$，所對整段弧 $\\overset{\\frown}{ABC} = \\overset{\\frown}{BCD}$，兩邊同時扣掉中間重疊的弧 $\\overset{\\frown}{BC}$，立刻證出 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$，故圓周角 $\\angle ADB = \\angle CAD = x$！再拼回 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 用內角和 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ}$ 秒出 $x = 41^{\\circ}$。",
       en: "Focus straight on $\\triangle ACD$ with zero extra lines! Cyclic $ACDE$ gives $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$. Letting target $\\angle CAD = x$: equal chords $AC = BD$ give equal minor arcs $ABC = BCD$; subtracting shared arc $BC$ leaves arc $AB =$ arc $CD$, so inscribed $\\angle ADB = \\angle CAD = x$. Thus $\\angle ADC = x + 14^{\\circ}$, and $\\triangle ACD$ yields $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$.",
     },
     stemSegments: [
@@ -770,7 +770,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         highlightId: "h-given-bdc",
         persistentOverlay: {
           angles: [
-            { vertex: "D", arm1: "B", arm2: "C", tone: "primary", radius: 46, label: "14°", labelOffset: [4, -4] },
+            { vertex: "D", arm1: "B", arm2: "C", tone: "primary", radius: 74, label: "14°", labelOffset: [-30, 25] },
           ],
         },
       },
@@ -822,11 +822,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$AC = BD$ (two equal chords overlapping along arc $BC$)",
         },
         translation: {
-          "zh-HK": "「等弦對等弧」是圓中常見的隱蔽搬角器：$AC = BD$ 代表頂上的劣弧 $\\overparen{ABC} =$ 劣弧 $\\overparen{BCD}$！兩段弧剛好在中間重疊了弧 $\\overparen{BC}$——同時減走 $\\overparen{BC}$ 後，立刻得出 $\\overparen{AB} = \\overparen{CD}$！再由「等弧對等角」得 $\\angle ADB = \\angle CAD$（同時設為 $x$）！",
+          "zh-HK": "「等弦對等弧」是圓中常見的隱蔽搬角器：$AC = BD$ 代表頂上的劣弧 $\\overset{\\frown}{ABC} =$ 劣弧 $\\overset{\\frown}{BCD}$！兩段弧剛好在中間重疊了弧 $\\overset{\\frown}{BC}$——同時減走 $\\overset{\\frown}{BC}$ 後，立刻得出 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$！再由「等弧對等角」得 $\\angle ADB = \\angle CAD$（同時設為 $x$）！",
           en: "Equal chords subtend equal minor arcs: $\\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD$! Subtracting their shared middle arc $BC$ yields $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$, so equal arcs force equal inscribed angles $\\angle ADB = \\angle CAD = x$!",
         },
         figureAction: {
-          "zh-HK": "先看等弦對應弧相減得 $\\overparen{AB} = \\overparen{CD}$，點右粒看等弧搬出 $\\angle ADB = \\angle CAD = x$",
+          "zh-HK": "先看等弦對應弧相減得 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$，點右粒看等弧搬出 $\\angle ADB = \\angle CAD = x$",
           en: "See $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$, then check the second chip for $\\angle ADB = x$",
         },
         highlightId: "h-t-equal-arcs",
@@ -905,11 +905,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Chord $BD$ splits $\\angle ADC$ with upper $\\angle BDC = 14^{\\circ}$ known. Which lower piece at $D$ remains?",
         },
         move: {
-          "zh-HK": "還欠下方的 $\\angle ADB$（它在圓周上對着弧 $\\overparen{AB}$，而目標 $x = \\angle CAD$ 正好對着弧 $\\overparen{CD}$）！",
+          "zh-HK": "還欠下方的 $\\angle ADB$（它在圓周上對着弧 $\\overset{\\frown}{AB}$，而目標 $x = \\angle CAD$ 正好對着弧 $\\overset{\\frown}{CD}$）！",
           en: "Only $\\angle ADB$ remains—standing on $\\mathrm{arc\\,}AB$, right across from $\\angle CAD = x$ standing on $\\mathrm{arc\\,}CD$!",
         },
         needsLabel: {
-          "zh-HK": "用等弦條件證明 $\\overparen{AB} = \\overparen{CD}$，從而令 $\\angle ADB = x$",
+          "zh-HK": "用等弦條件證明 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$，從而令 $\\angle ADB = x$",
           en: "Prove $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$ so $\\angle ADB = x$",
         },
         highlightId: "h-b-21q22-l1b",
@@ -932,7 +932,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Why does $AC = BD$ force $\\angle ADB = x$, and how does $\\triangle ACD$ solve $x$?",
         },
         move: {
-          "zh-HK": "$AC = BD \\implies \\overparen{ABC} = \\overparen{BCD}$，兩邊各減公用弧 $\\overparen{BC}$ 即得 $\\overparen{AB} = \\overparen{CD} \\implies \\angle ADB = x$！於是 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 解方程 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$！",
+          "zh-HK": "$AC = BD \\implies \\overset{\\frown}{ABC} = \\overset{\\frown}{BCD}$，兩邊各減公用弧 $\\overset{\\frown}{BC}$ 即得 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD} \\implies \\angle ADB = x$！於是 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 解方程 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$！",
           en: "$AC = BD \\implies \\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD \\implies \\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD \\implies \\angle ADB = x$! Hence $\\angle ADC = x + 14^{\\circ}$, solving $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$!",
         },
         highlightId: "h-t-equal-angles",
@@ -981,12 +981,12 @@ export const WAVE_3_2021: LabPrototype[] = [
         title: { "zh-HK": "設 $\\angle CAD = x$，由等弦對等弧證明 $\\angle ADB = x$", en: "Let $\\angle CAD = x$ and deduce $\\angle ADB = x$ from equal chords" },
         latex: [
           "\\text{設 } \\angle CAD = x",
-          "AC = BD \\implies \\overparen{ABC} = \\overparen{BCD} \\quad (\\text{等弦對等弧})",
-          "\\overparen{ABC} - \\overparen{BC} = \\overparen{BCD} - \\overparen{BC} \\implies \\overparen{AB} = \\overparen{CD}",
+          "AC = BD \\implies \\overset{\\frown}{ABC} = \\overset{\\frown}{BCD} \\quad (\\text{等弦對等弧})",
+          "\\overset{\\frown}{ABC} - \\overset{\\frown}{BC} = \\overset{\\frown}{BCD} - \\overset{\\frown}{BC} \\implies \\overset{\\frown}{AB} = \\overset{\\frown}{CD}",
           "\\therefore \\angle ADB = \\angle CAD = x \\quad (\\text{等弧對等角})",
         ],
         explanation: {
-          "zh-HK": "設目標角 $\\angle CAD = x$。等弦 $AC = BD$ 得出弧 $\\overparen{ABC} = \\overparen{BCD}$，同時扣去重疊的弧 $\\overparen{BC}$ 即得弧 $\\overparen{AB} = \\overparen{CD}$，故圓周角 $\\angle ADB = \\angle CAD = x$。",
+          "zh-HK": "設目標角 $\\angle CAD = x$。等弦 $AC = BD$ 得出弧 $\\overset{\\frown}{ABC} = \\overset{\\frown}{BCD}$，同時扣去重疊的弧 $\\overset{\\frown}{BC}$ 即得弧 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$，故圓周角 $\\angle ADB = \\angle CAD = x$。",
           en: "Let $\\angle CAD = x$. Equal chords $AC = BD$ yield $\\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD$; subtracting shared $\\mathrm{arc\\,}BC$ gives $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$, forcing inscribed $\\angle ADB = \\angle CAD = x$.",
         },
         highlightId: "h-fwd-21q22-2",
@@ -1023,7 +1023,7 @@ export const WAVE_3_2021: LabPrototype[] = [
             highlightId: "h-fwd-21q22-3",
             derivedOverlay: {
               angles: [
-                { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 76, label: "x+14°", labelOffset: [14, -4] },
+                { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 94, label: "x+14°", labelOffset: [12, 6] },
               ],
             },
           },
@@ -1120,7 +1120,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           { a: "D", b: "B", tone: "primary" },
           { a: "D", b: "C", tone: "primary" },
         ],
-        angles: [{ vertex: "D", arm1: "B", arm2: "C", tone: "primary", radius: 46, label: "14°", labelOffset: [4, -4] }],
+        angles: [{ vertex: "D", arm1: "B", arm2: "C", tone: "primary", radius: 74, label: "14°", labelOffset: [-30, 25] }],
       },
       "h-t-cyclic-acde": {
         id: "h-t-cyclic-acde",
@@ -1133,7 +1133,7 @@ export const WAVE_3_2021: LabPrototype[] = [
       },
       "h-t-equal-arcs": {
         id: "h-t-equal-arcs",
-        caption: { "zh-HK": "等弦 $AC = BD \\implies \\overparen{ABC} = \\overparen{BCD}$，扣掉公弧 $\\overparen{BC}$ 得 $\\overparen{AB} = \\overparen{CD}$", en: "Equal chords minus shared arc $BC$ yield $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$" },
+        caption: { "zh-HK": "等弦 $AC = BD \\implies \\overset{\\frown}{ABC} = \\overset{\\frown}{BCD}$，扣掉公弧 $\\overset{\\frown}{BC}$ 得 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$", en: "Equal chords minus shared arc $BC$ yield $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$" },
         circleArcs: [
           { centerId: "O", from: "A", to: "B", tone: "derived" },
           { centerId: "O", from: "C", to: "D", tone: "derived" },
@@ -1146,7 +1146,7 @@ export const WAVE_3_2021: LabPrototype[] = [
       },
       "h-t-equal-angles": {
         id: "h-t-equal-angles",
-        caption: { "zh-HK": "等弧 $\\overparen{AB} = \\overparen{CD}$ 所對圓周角相等：$\\angle ADB = \\angle CAD = x$", en: "Equal arcs subtend equal angles: $\\angle ADB = \\angle CAD = x$" },
+        caption: { "zh-HK": "等弧 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$ 所對圓周角相等：$\\angle ADB = \\angle CAD = x$", en: "Equal arcs subtend equal angles: $\\angle ADB = \\angle CAD = x$" },
         circleArcs: [
           { centerId: "O", from: "A", to: "B", tone: "secondary" },
           { centerId: "O", from: "C", to: "D", tone: "secondary" },
@@ -1168,7 +1168,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         angles: [
           { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "x", labelOffset: [-6, -2] },
           { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 28, label: "∠ACD", labelOffset: [2, 8] },
-          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 76, label: "∠ADC", labelOffset: [14, -4] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 94, label: "∠ADC", labelOffset: [12, 6] },
         ],
       },
       "h-b-21q22-l1b": {
@@ -1180,7 +1180,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           { a: "D", b: "C", tone: "secondary" },
         ],
         angles: [
-          { vertex: "D", arm1: "B", arm2: "C", tone: "secondary", radius: 46, label: "14°", labelOffset: [4, -4] },
+          { vertex: "D", arm1: "B", arm2: "C", tone: "secondary", radius: 74, label: "14°", labelOffset: [-30, 25] },
           { vertex: "D", arm1: "A", arm2: "B", tone: "derived", radius: 44, label: "∠ADB", labelOffset: [12, 4] },
         ],
       },
@@ -1191,7 +1191,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         angles: [
           { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "41°", labelOffset: [-6, -2] },
           { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 28, label: "84°", labelOffset: [2, 6] },
-          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 76, label: "x+14°", labelOffset: [14, -4] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 94, label: "x+14°", labelOffset: [12, 6] },
         ],
       },
       "h-fwd-21q22-1": {
@@ -1228,9 +1228,9 @@ export const WAVE_3_2021: LabPrototype[] = [
           { a: "D", b: "C", tone: "derived" },
         ],
         angles: [
-          { vertex: "D", arm1: "B", arm2: "C", tone: "secondary", radius: 46, label: "14°", labelOffset: [4, -4] },
+          { vertex: "D", arm1: "B", arm2: "C", tone: "secondary", radius: 74, label: "14°", labelOffset: [-30, 25] },
           { vertex: "D", arm1: "A", arm2: "B", tone: "secondary", radius: 44, label: "x", labelOffset: [8, 4] },
-          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 76, label: "x+14°", labelOffset: [14, -4] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "derived", radius: 94, label: "x+14°", labelOffset: [12, 6] },
         ],
       },
       "h-fwd-21q22-4": {
@@ -1239,7 +1239,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         polygons: [{ points: ["A", "C", "D"], tone: "derived" }],
         angles: [
           { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", radius: 28, label: "84°", labelOffset: [2, 6] },
-          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 76, label: "55°", labelOffset: [14, -4] },
+          { vertex: "D", arm1: "A", arm2: "C", tone: "secondary", radius: 94, label: "55°", labelOffset: [12, 6] },
           { vertex: "A", arm1: "C", arm2: "D", tone: "target", radius: 28, label: "41°", labelOffset: [-6, -2] },
         ],
       },

@@ -294,7 +294,7 @@ export function BankQuestionCard({
               depth={0}
               marksLabel={copy.marks[locale]}
               question={question}
-              zh={zh}
+              zh={qZh}
             />
           </div>
         ) : null}

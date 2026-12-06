@@ -769,6 +769,22 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       assert(!q38Text.includes("弦切角"), `Unexpected "弦切角" in dse-2025-p2-q38`);
       await assertPageHealth(page, "/papers/2025/p2#dse-2025-p2-q38");
 
+      await page.goto(`${baseUrl}/papers/2023/p1#dse-2023-p1-q8`, { waitUntil: "load" });
+      const p1Q8 = page.locator("article#dse-2023-p1-q8");
+      await p1Q8.waitFor({ state: "visible" });
+      await page.getByTestId("locale-en-q-zh-exp").click();
+      await p1Q8.locator("ol li").first().getByText(/Prove that/i).waitFor({ state: "visible" });
+      await p1Q8.getByRole("button", { name: /查看答案與評卷參考/ }).first().click();
+      const markingReasons = p1Q8.locator('[data-testid="marking-proof-reasons"]').first();
+      await markingReasons.waitFor({ state: "visible" });
+      const markingReasonText = await markingReasons.innerText();
+      assert(
+        /(?:alt\.|vert\.|AAA)/i.test(markingReasonText),
+        `Expected English proof reason under Paper 1 marking step, got: ${markingReasonText}`,
+      );
+      await assertPageHealth(page, "/papers/2023/p1#dse-2023-p1-q8 (en-q-zh-exp)");
+      await page.getByTestId("locale-zh").click();
+
       if (!smoke && !onlySet) {
         for (const [year, qid] of [
           [2024, "dse-2024-p2-q38"],

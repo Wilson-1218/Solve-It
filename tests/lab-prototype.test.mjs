@@ -477,6 +477,9 @@ test("geometry proof reason extractor maps HKDSE reasons accurately and covers a
     ["相似三角形 (AAA) 對應邊成比例", "AAA"],
     ["全等三角形 (SAS)", "SAS"],
     ["由畢氏定理求斜邊", "Pyth. theorem"],
+    ["$\\angle CAE=\\angle DBE$（內錯$\\angle$，$AC // DB$）", "alt. ∠s, // lines"],
+    ["$\\angle AEC=\\angle BED$（對頂$\\angle$）", "vert. opp. ∠s"],
+    ["$\\angle ACE=\\angle BDE\\ (\\angle$之和$\\triangle$)", "∠ sum of △"],
   ];
   for (const [input, expectedEn] of sampleChecks) {
     const reasons = extractGeometryProofReasons(input);

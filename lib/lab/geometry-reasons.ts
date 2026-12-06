@@ -13,44 +13,45 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "alt-segment",
     zh: "交錯弓形的圓周角",
     en: "∠ in alt. segment",
-    pattern: /交錯弓形的圓周角|∠\s*in\s*alt\.?\s*segment/i,
+    pattern:
+      /交錯弓形的圓周角|切線與弦.*交錯弓形|(?:∠|\\angle)\s*in\s*alt\.?\s*segment|tangent-chord,\s*alternate\s*segment/i,
   },
   {
     id: "same-segment",
     zh: "同弓形內的圓周角",
     en: "∠s in the same segment",
     pattern:
-      /同弓形內的圓周角|同弧圓周角|同弧對等圓周角|同一段弧.*圓周角|對着同一段弧|∠s?\s*in\s*(?:the\s*)?same\s*segment/i,
+      /同弓形內的圓周角|同弧圓周角|同弧對等圓周角|同一段弧.*圓周角|對着同一段弧|(?:∠|\\angle)s?\s*in\s*(?:the\s*)?same\s*segment/i,
   },
   {
     id: "semi-circle",
     zh: "半圓上的圓周角",
     en: "∠ in semi-circle",
-    pattern: /半圓上的圓周角|半圓直角|直徑所對.*圓周角|∠\s*in\s*semi-?circle/i,
+    pattern: /半圓上的圓周角|半圓直角|直徑所對.*圓周角|(?:∠|\\angle)\s*in\s*semi-?circle/i,
   },
   {
     id: "centre-twice",
     zh: "圓心角兩倍於圓周角",
     en: "∠ at centre twice ∠ at circumference",
-    pattern: /圓心角兩倍於圓周角|圓心角.*圓周角|圓周角.*圓心角|∠\s*at\s*centre\s*twice/i,
+    pattern: /圓心角兩倍於圓周角|圓心角.*圓周角|圓周角.*圓心角|(?:∠|\\angle)\s*at\s*centre\s*twice/i,
   },
   {
     id: "opp-cyclic",
     zh: "圓內接四邊形對角",
     en: "opp. ∠s, cyclic quad.",
-    pattern: /圓內接四邊形對角|對角互補|opp\.?\s*∠s?,?\s*cyclic\s*quad/i,
+    pattern: /圓內接四邊形對角|對角互補|opp\.?\s*(?:∠|\\angle)\s*s?,?\s*cyclic\s*quad/i,
   },
   {
     id: "ext-cyclic",
     zh: "圓內接四邊形外角",
     en: "ext. ∠, cyclic quad.",
-    pattern: /圓內接四邊形外角|ext\.?\s*∠,?\s*cyclic\s*quad/i,
+    pattern: /圓內接四邊形外角|ext\.?\s*(?:∠|\\angle),?\s*cyclic\s*quad/i,
   },
   {
     id: "tangent-perp-radius",
     zh: "切線垂直於半徑",
     en: "tangent ⊥ radius",
-    pattern: /切線垂直於?半徑|切線\s*⊥\s*半徑|半徑.*垂直.*切線|tangent\s*⊥\s*radius/i,
+    pattern: /切線垂直於?半徑|切線\s*⊥\s*半徑|半徑.*垂直.*切線|tangent\s*(?:⊥|\\perp)\s*radius/i,
   },
   {
     id: "tangent-prop",
@@ -68,7 +69,7 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "equal-arcs-angles",
     zh: "等弧對等圓周角",
     en: "equal arcs, equal ∠s",
-    pattern: /等弧對等圓周角|等弧.*圓周角|equal\s*arcs,\s*equal\s*∠s/i,
+    pattern: /等弧對等圓周角|等弧.*圓周角|equal\s*arcs,\s*equal\s*(?:∠|\\angle)s?/i,
   },
   {
     id: "radii",
@@ -80,44 +81,44 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "alt-angles",
     zh: "平行線內錯角",
     en: "alt. ∠s, // lines",
-    pattern: /內錯角|內錯\\angle|alt\.?\s*(?:∠|\\angle)s?/i,
+    pattern: /內錯角|內錯\\angle|alt\.?\s*(?:∠|\\angle)\s*s?/i,
   },
   {
     id: "corr-angles",
     zh: "平行線同位角",
     en: "corr. ∠s, // lines",
-    pattern: /同位角|同位\\angle|corr\.?\s*(?:∠|\\angle)s?,\s*[A-Z]{2}\s*\/\//i,
+    pattern: /同位角|同位\\angle|corr\.?\s*(?:∠|\\angle)\s*s?,[^.\n]*(?:\/\/|\\parallel)/i,
   },
   {
     id: "int-angles",
     zh: "平行線同旁內角",
     en: "int. ∠s, // lines",
-    pattern: /同旁內角|同旁內\\angle|int\.?\s*(?:∠|\\angle)s?/i,
+    pattern: /同旁內角|同旁內\\angle|int\.?\s*(?:∠|\\angle)\s*s?/i,
   },
   {
     id: "adj-st-line",
     zh: "直線上的鄰角",
     en: "adj. ∠s on st. line",
-    pattern: /直線上的鄰角|鄰補角|直線鄰角|adj\.?\s*(?:∠|\\angle)s?\s*on\s*st\.?\s*line/i,
+    pattern: /直線上的鄰角|鄰補角|直線鄰角|adj\.?\s*(?:∠|\\angle)\s*s?\s*on\s*st\.?\s*line/i,
   },
   {
     id: "vert-opp",
     zh: "對頂角",
     en: "vert. opp. ∠s",
-    pattern: /對頂角|對頂\\angle|vert\.?\s*opp\.?\s*(?:∠|\\angle)s?/i,
+    pattern: /對頂角|對頂\\angle|vert\.?\s*opp\.?\s*(?:∠|\\angle)\s*s?/i,
   },
   {
     id: "angles-at-pt",
     zh: "同頂角",
     en: "∠s at a pt.",
-    pattern: /同頂角|周角|∠s?\s*at\s*a\s*pt\.?/i,
+    pattern: /同頂角|周角|(?:∠|\\angle)s?\s*at\s*a\s*pt\.?/i,
   },
   {
     id: "angle-sum-tri",
     zh: "三角形內角和",
     en: "∠ sum of △",
     pattern:
-      /三角形內角和|內角和(?:解出|求|得|為|是|算|\s*\(|（|\/|$)|(?:∠|\\angle)\s*sum\s*of\s*(?:△|\\triangle)|\\angle\$\s*之和/i,
+      /三角形內角和|內角和(?:解出|求|得|為|是|算|\s*\(|（|\/|$)|(?:∠|\\angle)\s*sum\s*of\s*(?:△|\\triangle)|\\angle\s*之和|\\triangle\s*內角和/i,
   },
   {
     id: "ext-angle-tri",
@@ -130,25 +131,25 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "base-isos",
     zh: "等腰三角形底角",
     en: "base ∠s, isos. △",
-    pattern: /等腰(?:三角形)?底角|等腰.*底角|等邊對等角|底角相等|base\s*(?:∠|\\angle)s?,?\s*isos\.?\s*△/i,
+    pattern: /等腰(?:三角形)?底角|等腰.*底角|等邊對等角|底角相等|base\s*(?:∠|\\angle)\s*s?,?\s*isos\.?\s*(?:△|\\triangle)/i,
   },
   {
     id: "sides-opp-eq-angles",
     zh: "等角對邊相等",
     en: "sides opp. eq. ∠s",
-    pattern: /等角對邊|等角對等邊|sides\s*opp\.?\s*eq\.?\s*∠s/i,
+    pattern: /等角對邊|等角對等邊|sides\s*opp\.?\s*eq\.?\s*(?:∠|\\angle)s?/i,
   },
   {
     id: "equil-tri",
     zh: "等邊三角形性質",
     en: "prop. of equil. △",
-    pattern: /等邊三角形|等邊內角|等邊性質|prop\.?\s*of\s*equil\.?\s*△/i,
+    pattern: /等邊三角形|等邊內角|等邊性質|prop\.?\s*of\s*equil\.?\s*(?:△|\\triangle)/i,
   },
   {
     id: "polygon-sum",
     zh: "多邊形內角和",
     en: "∠ sum of polygon",
-    pattern: /正多邊形內角|多邊形內角和|∠\s*sum\s*of\s*polygon/i,
+    pattern: /正多邊形內角|多邊形內角和|(?:∠|\\angle)\s*sum\s*of\s*polygon/i,
   },
   {
     id: "converse-pyth",
@@ -173,14 +174,14 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "similar-2sides",
     zh: "兩邊成比例且夾角相等",
     en: "ratio of 2 sides, inc. ∠",
-    pattern: /兩邊成比例且夾角相等|ratio\s*of\s*2\s*sides,\s*inc\.?\s*∠/i,
+    pattern: /兩邊成比例且夾角相等|ratio\s*of\s*2\s*sides,\s*inc\.?\s*(?:∠|\\angle)/i,
   },
   {
     id: "corr-sides-sim",
     zh: "相似三角形對應邊",
     en: "corr. sides, ~ △s",
     pattern:
-      /相似三角形對應邊|對應邊成比例|對應邊比例|相似比|corr\.?\s*sides,?\s*(?:similar\s*△s|~\s*△s)/i,
+      /相似三角形對應邊|對應邊成比例|對應邊比例|相似比|corr\.?\s*sides,?\s*(?:similar\s*(?:△|\\triangle)s|(?:\sim|~)\s*(?:△|\\triangle)s)/i,
   },
   {
     id: "area-ratio-sim",
@@ -222,13 +223,13 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "corr-angles-cong",
     zh: "全等三角形對應角",
     en: "corr. ∠s, ≅ △s",
-    pattern: /全等.*對應角|對應角相等|corr\.?\s*∠s,?\s*≅\s*△s/i,
+    pattern: /全等.*對應角|對應角相等|corr\.?\s*(?:∠|\\angle)\s*s?,?\s*(?:≅|\\cong)\s*(?:△|\\triangle)s?/i,
   },
   {
     id: "corr-sides-cong",
     zh: "全等三角形對應邊",
     en: "corr. sides, ≅ △s",
-    pattern: /全等.*對應邊|corr\.?\s*sides,?\s*≅\s*△s/i,
+    pattern: /全等.*對應邊|corr\.?\s*sides,?\s*(?:≅|\\cong)\s*(?:△|\\triangle)s?/i,
   },
   {
     id: "opp-sides-pgram",
@@ -272,7 +273,11 @@ export function extractGeometryProofReasons(
   zhText: string,
   enRefText?: string,
 ): GeometryProofReason[] {
-  const combined = [zhText, enRefText].filter(Boolean).join(" ").trim();
+  const combined = [zhText, enRefText]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\$/g, "")
+    .trim();
   if (!combined) return [];
 
   // Strip converse-of-Pythagoras phrases on a clean copy before testing `pyth`,

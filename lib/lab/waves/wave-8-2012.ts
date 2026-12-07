@@ -706,8 +706,16 @@ export const WAVE_8_2012: LabPrototype[] = [
     highlights: {
       "h-target": {
         id: "h-target",
-        caption: { "zh-HK": "所求目標：陰影區域面積", en: "Target: shaded area" },
-        polygons: [{ points: ["A", "B", "C", "D"], tone: "target", fillHidden: true, label: "?", labelOffset: [-62, -6] }],
+        caption: { "zh-HK": "所求目標：陰影區域面積（半圓減白色弓形）", en: "Target: shaded area (semicircle minus minor segment)" },
+        segments: [
+          { a: "A", b: "B", tone: "target" },
+          { a: "C", b: "D", tone: "target" },
+        ],
+        circleArcs: [
+          { centerId: "O", from: "A", to: "D", tone: "target" },
+          { centerId: "O", from: "B", to: "C", tone: "target" },
+        ],
+        polygons: [{ points: ["A", "B", "C", "D"], tone: "target", strokeHidden: true, fillHidden: true, label: "?", labelOffset: [-62, -6] }],
       },
       "h-given-ab": {
         id: "h-given-ab",
@@ -746,9 +754,17 @@ export const WAVE_8_2012: LabPrototype[] = [
       "h-fwd-12q21-3": {
         id: "h-fwd-12q21-3",
         caption: { "zh-HK": "陰影面積 $= 18\\pi - (6\\pi - 9\\sqrt{3}) = 12\\pi + 9\\sqrt{3}$", en: "Shaded area $= 12\\pi + 9\\sqrt{3}$" },
+        segments: [
+          { a: "A", b: "B", tone: "target" },
+          { a: "C", b: "D", tone: "target" },
+        ],
+        circleArcs: [
+          { centerId: "O", from: "A", to: "D", tone: "target" },
+          { centerId: "O", from: "B", to: "C", tone: "target" },
+        ],
         polygons: [
           { points: ["O", "C", "D"], tone: "secondary", label: "9√3", labelOffset: [8, 22] },
-          { points: ["A", "B", "C", "D"], tone: "target", fillHidden: true, label: "12π + 9√3", labelOffset: [-62, -6] },
+          { points: ["A", "B", "C", "D"], tone: "target", strokeHidden: true, fillHidden: true, label: "12π + 9√3", labelOffset: [-62, -6] },
         ],
       },
     },

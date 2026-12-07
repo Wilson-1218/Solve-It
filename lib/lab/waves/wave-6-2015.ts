@@ -275,7 +275,7 @@ export const WAVE_6_2015: LabPrototype[] = [
                 { vertex: "B", arm1: "A", arm2: "E", tone: "derived", rightAngle: true, radius: 13 },
               ],
               segments: [
-                { a: "E", b: "D", tone: "derived", strokeHidden: true, label: "BE = 8", labelOffset: [0, 20] },
+                { a: "B", b: "E", tone: "derived", strokeHidden: true, label: "BE = 8", labelOffset: [0, -18] },
               ],
             },
           },
@@ -415,7 +415,7 @@ export const WAVE_6_2015: LabPrototype[] = [
         caption: { "zh-HK": "切線垂直半徑 $\\angle ABE = 90^{\\circ}$，畢氏定理得 $BE = 8$", en: "Right $\\triangle ABE$ gives $BE = 8$" },
         polygons: [{ points: ["A", "B", "E"], tone: "secondary" }],
         angles: [{ vertex: "B", arm1: "A", arm2: "E", tone: "derived", rightAngle: true, radius: 13 }],
-        segments: [{ a: "E", b: "D", tone: "derived", label: "BE = 8", labelOffset: [0, 20] }],
+        segments: [{ a: "B", b: "E", tone: "derived", label: "BE = 8", labelOffset: [0, -18] }],
       },
       "h-fwd-15q40-2": {
         id: "h-fwd-15q40-2",
@@ -558,12 +558,12 @@ export const WAVE_6_2015: LabPrototype[] = [
           "zh-HK": "連輔助弦 $AC$，標出 $\\angle CAD = 29^{\\circ}$",
           en: "Join chord $AC$ and label $\\angle CAD = 29^{\\circ}$",
         },
-        highlightId: "h-fwd-15q20-1",
+        highlightId: "h-t-eq-ac",
         reasonChips: [
           {
             id: "rc-15q20-t1",
             label: { "zh-HK": "等弦對等圓周角 (∠CAD = 29°)", en: "equal chords, equal ∠s (29°)" },
-            highlightId: "h-fwd-15q20-1",
+            highlightId: "h-t-eq-ac",
           },
         ],
       },
@@ -807,6 +807,14 @@ export const WAVE_6_2015: LabPrototype[] = [
         id: "h-given-diam",
         caption: { "zh-HK": "題幹直接資料：直徑 $AD$", en: "Direct stem data: diameter $AD$" },
         segments: [{ a: "A", b: "D", tone: "primary", label: "直徑", labelOffset: [-26, 16] }],
+      },
+      "h-t-eq-ac": {
+        id: "h-t-eq-ac",
+        caption: { "zh-HK": "預覽輔助弦 $AC$：等弦 $BC = CD$ 平分 $58^{\\circ}$ 得 $\\angle CAD = 29^{\\circ}$", en: "Preview chord $AC$: equal chords halve $58^{\\circ}$ to $\\angle CAD = 29^{\\circ}$" },
+        segments: [{ a: "A", b: "C", tone: "secondary", dashed: true }],
+        angles: [
+          { vertex: "A", arm1: "C", arm2: "D", tone: "derived", label: "29°", radius: 74, labelOffset: [8, 4] },
+        ],
       },
       "h-fwd-15q20-1": {
         id: "h-fwd-15q20-1",

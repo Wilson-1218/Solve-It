@@ -853,11 +853,11 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
         title: { "zh-HK": "由等弦與圓心等距證得 $O$ 是 $\\triangle PQR$ 內心，$OQ, OR$ 為角平分線", en: "Equal chords equidistant from centre $\\implies O$ is in-centre ($OQ, OR$ bisect $\\angle Q, \\angle R$)" },
         latex: [
           "AB = CD = EF \\implies O\\text{ 至 } PQ, QR, RP\\text{ 等距} \\quad (\\text{等弦與圓心等距})",
-          "\\therefore O\\text{ 為 }\\triangle PQR\\text{ 的內心，設 } \\angle OQR = a,\\; \\angle ORQ = b \\quad (\\text{角平分線})",
+          "\\therefore O\\text{ 為 }\\triangle PQR\\text{ 的內心，設 } \\angle OQP = \\angle OQR = a,\\; \\angle ORP = \\angle ORQ = b \\quad (\\text{角平分線})",
         ],
         explanation: {
-          "zh-HK": "因 $AB = CD = EF$，由等弦與圓心等距知 $O$ 到三邊等距，故 $O$ 為內心，$OQ$ 與 $OR$ 分別平分 $\\angle PQR$ 及 $\\angle PRQ$。",
-          en: "Equal chords $AB = CD = EF$ are equidistant from $O$, so $O$ is the in-centre of $\\triangle PQR$ and $OQ, OR$ are angle bisectors.",
+          "zh-HK": "因 $AB = CD = EF$，由等弦與圓心等距知 $O$ 到三邊等距，故 $O$ 為內心，$OQ$ 與 $OR$ 分別平分 $\\angle PQR$ 及 $\\angle PRQ$，即 $\\angle OQP = \\angle OQR = a$、$\\angle ORP = \\angle ORQ = b$。",
+          en: "Equal chords $AB = CD = EF$ are equidistant from $O$, so $O$ is the in-centre of $\\triangle PQR$: $OQ$ and $OR$ bisect $\\angle Q$ and $\\angle R$, giving $\\angle OQP = \\angle OQR = a$ and $\\angle ORP = \\angle ORQ = b$.",
         },
         highlightId: "h-fwd-14q21-1",
         reasonChips: [
@@ -867,8 +867,10 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
             highlightId: "h-fwd-14q21-1",
             derivedOverlay: {
               angles: [
+                { vertex: "Q", arm1: "P", arm2: "O", tone: "derived", label: "a", radius: 64 },
                 { vertex: "Q", arm1: "O", arm2: "R", tone: "derived", label: "a", radius: 64 },
-                { vertex: "R", arm1: "O", arm2: "Q", tone: "derived", label: "b", radius: 54 },
+                { vertex: "R", arm1: "P", arm2: "O", tone: "derived", label: "b", radius: 44, doubleArc: true },
+                { vertex: "R", arm1: "O", arm2: "Q", tone: "derived", label: "b", radius: 54, doubleArc: true },
               ],
             },
           },
@@ -971,10 +973,12 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
       },
       "h-fwd-14q21-1": {
         id: "h-fwd-14q21-1",
-        caption: { "zh-HK": "等弦與圓心等距 $\\implies O$ 為內心，設半角 $a, b$", en: "In-centre $O$: bisected half-angles $a, b$" },
+        caption: { "zh-HK": "等弦與圓心等距 $\\implies O$ 為內心，角平分線得 $\\angle OQP = \\angle OQR = a$、$\\angle ORP = \\angle ORQ = b$", en: "In-centre $O$: angle bisectors give $\\angle OQP = \\angle OQR = a$ and $\\angle ORP = \\angle ORQ = b$" },
         angles: [
+          { vertex: "Q", arm1: "P", arm2: "O", tone: "derived", label: "a", radius: 64 },
           { vertex: "Q", arm1: "O", arm2: "R", tone: "derived", label: "a", radius: 64 },
-          { vertex: "R", arm1: "O", arm2: "Q", tone: "derived", label: "b", radius: 54 },
+          { vertex: "R", arm1: "P", arm2: "O", tone: "derived", label: "b", radius: 44, doubleArc: true },
+          { vertex: "R", arm1: "O", arm2: "Q", tone: "derived", label: "b", radius: 54, doubleArc: true },
         ],
       },
       "h-fwd-14q21-2": {

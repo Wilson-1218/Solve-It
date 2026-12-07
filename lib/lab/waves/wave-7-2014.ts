@@ -516,12 +516,12 @@ export const WAVE_7_2014: LabPrototype[] = [
           "zh-HK": "把底部的 $28^{\\circ}$ 沿同弧 $AE$ 搬到頂點 $B$ 上側",
           en: "Carry $28^{\\circ}$ from $D$ to $\\angle ABE$ via arc $AE$",
         },
-        highlightId: "h-fwd-14q20-2",
+        highlightId: "h-t-same-seg",
         reasonChips: [
           {
             id: "rc-14q20-t2",
             label: { "zh-HK": "同弓形內的圓周角 (28°)", en: "∠s in the same segment (28°)" },
-            highlightId: "h-fwd-14q20-2",
+            highlightId: "h-t-same-seg",
           },
         ],
       },
@@ -732,6 +732,15 @@ export const WAVE_7_2014: LabPrototype[] = [
         segments: [{ a: "A", b: "B", tone: "secondary", dashed: true }],
         polygons: [{ points: ["A", "B", "C"], tone: "secondary" }],
         angles: [{ vertex: "B", arm1: "A", arm2: "C", tone: "derived", rightAngle: true, radius: 14 }],
+      },
+      "h-t-same-seg": {
+        id: "h-t-same-seg",
+        caption: { "zh-HK": "預覽輔助弦 $AB$：同弓形內的圓周角（劣弧 $AE$）得 $\\angle ABE = \\angle ADE = 28^{\\circ}$", en: "Preview chord $AB$: $\\angle$s in the same segment give $\\angle ABE = 28^{\\circ}$" },
+        segments: [{ a: "A", b: "B", tone: "secondary", dashed: true }],
+        angles: [
+          { vertex: "D", arm1: "A", arm2: "E", tone: "secondary", label: "28°", radius: 60 },
+          { vertex: "B", arm1: "A", arm2: "E", tone: "derived", label: "28°", radius: 60 },
+        ],
       },
       "h-fwd-14q20-1": {
         id: "h-fwd-14q20-1",
@@ -1031,21 +1040,40 @@ export const WAVE_7_2014: LabPrototype[] = [
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "連輔助線 $BE$，由平行線等積與同高面積比求 $\\mathrm{Area}(\\triangle BDE) = 6\\,\\mathrm{cm}^{2}$", en: "Join $BE$: parallel equal area + equal heights give $\\mathrm{Area}(\\triangle BDE) = 6\\,\\mathrm{cm}^{2}$" },
-        latex: [
-          "\\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle BCD) \\times \\dfrac{AB}{BC} = 4 \\times \\dfrac{3}{2} = 6\\,\\mathrm{cm}^{2} \\quad (\\text{同高三角形面積比})",
-          "\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6\\,\\mathrm{cm}^{2} \\quad (\\text{同底 } BD\\text{，}AE \\parallel BD)",
-        ],
+        title: { "zh-HK": "沿底邊 $AC$ 用同高面積比求 $\\mathrm{Area}(\\triangle ABD) = 6\\,\\mathrm{cm}^{2}$", en: "Equal heights along $AC$ give $\\mathrm{Area}(\\triangle ABD) = 6\\,\\mathrm{cm}^{2}$" },
+        latex: "\\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle BCD) \\times \\dfrac{AB}{BC} = 4 \\times \\dfrac{3}{2} = 6\\,\\mathrm{cm}^{2} \\quad (\\text{同高三角形面積比})",
         explanation: {
-          "zh-HK": "連輔助線 $BE$。$\\triangle ABD$ 與 $\\triangle BCD$ 同高且底邊比 $3:2$，得 $6\\,\\mathrm{cm}^{2}$；又 $\\triangle BDE$ 與 $\\triangle ABD$ 同底 $BD$ 夾於平行線 $AE \\parallel BD$，故面積同為 $6\\,\\mathrm{cm}^{2}$。",
-          en: "Join $BE$. Equal heights from $D$ give $\\mathrm{Area}(\\triangle ABD) = 6$, and $AE \\parallel BD$ with common base $BD$ gives $\\mathrm{Area}(\\triangle BDE) = 6\\,\\mathrm{cm}^{2}$.",
+          "zh-HK": "$\\triangle ABD$ 與 $\\triangle BCD$ 共頂點 $D$、底邊在同一直線 $AC$ 上，高相同，故面積比等於底邊比 $AB:BC = 3:2$，立得 $\\mathrm{Area}(\\triangle ABD) = 6\\,\\mathrm{cm}^{2}$。",
+          en: "$\\triangle ABD$ and $\\triangle BCD$ share vertex $D$ on line $AC$, so equal heights give $\\mathrm{Area}(\\triangle ABD) = 4 \\times \\frac{3}{2} = 6\\,\\mathrm{cm}^{2}$.",
         },
-        highlightId: "h-fwd-14q17-1",
+        highlightId: "h-fwd-14q17-1a",
         reasonChips: [
           {
-            id: "rc-14q17-f1",
-            label: { "zh-HK": "同高面積比＋平行線等積 (6)", en: "equal heights + // area (6)" },
-            highlightId: "h-fwd-14q17-1",
+            id: "rc-14q17-f1a",
+            label: { "zh-HK": "同高三角形面積比 (△ABD = 6)", en: "equal heights (△ABD = 6)" },
+            highlightId: "h-fwd-14q17-1a",
+            derivedOverlay: {
+              polygons: [
+                { points: ["A", "B", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△ABD = 6", labelOffset: [16, 4] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "連輔助線 $BE$，由平行線同底等高得 $\\mathrm{Area}(\\triangle BDE) = 6\\,\\mathrm{cm}^{2}$", en: "Join $BE$: parallel lines $AE \\parallel BD$ give $\\mathrm{Area}(\\triangle BDE) = 6\\,\\mathrm{cm}^{2}$" },
+        latex: "\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6\\,\\mathrm{cm}^{2} \\quad (\\text{同底 } BD\\text{，}AE \\parallel BD)",
+        explanation: {
+          "zh-HK": "連輔助線 $BE$。$\\triangle BDE$ 與 $\\triangle ABD$ 共底 $BD$，且頂點 $E, A$ 同在平行線 $AE \\parallel BD$ 上（同底等高），故面積相等同為 $6\\,\\mathrm{cm}^{2}$。",
+          en: "Join $BE$. Sharing base $BD$ between parallel lines $AE \\parallel BD$ (equal base & height), $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6\\,\\mathrm{cm}^{2}$.",
+        },
+        highlightId: "h-fwd-14q17-1b",
+        reasonChips: [
+          {
+            id: "rc-14q17-f1b",
+            label: { "zh-HK": "平行線同底等高 (△BDE = 6)", en: "parallel equal area (△BDE = 6)" },
+            highlightId: "h-fwd-14q17-1b",
             derivedOverlay: {
               polygons: [
                 { points: ["B", "D", "E"], tone: "derived", strokeHidden: true, label: "6", labelOffset: [2, 16] },
@@ -1055,7 +1083,7 @@ export const WAVE_7_2014: LabPrototype[] = [
         ],
       },
       {
-        step: 2,
+        step: 3,
         title: { "zh-HK": "三塊相加求 $\\mathrm{Area}(\\triangle BCE) = 18\\,\\mathrm{cm}^{2}$", en: "Sum three triangles to get $\\mathrm{Area}(\\triangle BCE) = 18\\,\\mathrm{cm}^{2}$" },
         latex: "\\mathrm{Area}(\\triangle BCE) = 4 + 8 + 6 = 18\\,\\mathrm{cm}^{2}",
         explanation: {
@@ -1077,7 +1105,7 @@ export const WAVE_7_2014: LabPrototype[] = [
         ],
       },
       {
-        step: 3,
+        step: 4,
         title: { "zh-HK": "再由同高三角形面積比求 $\\mathrm{Area}(\\triangle ABE) = 27\\,\\mathrm{cm}^{2}$", en: "Equal-height ratio along $AC$ gives $\\mathrm{Area}(\\triangle ABE) = 27\\,\\mathrm{cm}^{2}$" },
         latex: "\\mathrm{Area}(\\triangle ABE) = \\mathrm{Area}(\\triangle BCE) \\times \\dfrac{AB}{BC} = 18 \\times \\dfrac{3}{2} = 27\\,\\mathrm{cm}^{2} \\quad (\\text{同高三角形面積比})",
         explanation: {
@@ -1099,7 +1127,7 @@ export const WAVE_7_2014: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
+        step: 5,
         title: { "zh-HK": "合併兩塊三角形得出梯形面積 $33\\,\\mathrm{cm}^{2}$", en: "Add both pieces for $\\mathrm{Area}(ABDE) = 33\\,\\mathrm{cm}^{2}$" },
         latex: "\\mathrm{Area}(ABDE) = \\mathrm{Area}(\\triangle ABE) + \\mathrm{Area}(\\triangle BDE) = 27 + 6 = 33\\,\\mathrm{cm}^{2} \\quad (\\text{選 D})",
         explanation: {
@@ -1122,8 +1150,8 @@ export const WAVE_7_2014: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "遇到「平行線 $AE \\parallel BD$ ＋ 共線底邊比 $AB:BC$」求面積，連起對角線 $BE$ 後用『平行線拉頂點不變面積（拉窗簾法）』，零方程四步秒出 $33\\,\\mathrm{cm}^{2}$！",
-      en: "With parallel sides and a collinear base ratio, drawing $BE$ and sliding vertex $A$ to $E$ along $AE \\parallel BD$ cracks the area in four integer steps!",
+      "zh-HK": "遇到「平行線 $AE \\parallel BD$ ＋ 共線底邊比 $AB:BC$」求面積，先由同高比算 $\\triangle ABD = 6$，再連 $BE$ 用『平行線同底等高（拉窗簾法）』搬成 $\\triangle BDE = 6$，零方程五步秒出 $33\\,\\mathrm{cm}^{2}$！",
+      en: "With parallel sides and a collinear base ratio, find $\\triangle ABD = 6$ first, then draw $BE$ and slide vertex $A$ to $E$ along $AE \\parallel BD$ to crack the area in five integer steps!",
     },
     commonTrap: {
       "zh-HK": "忘記把 $\\triangle BDE = 6$ 算進 $\\triangle BCE$，只拿 $4 + 8 = 12$ 乘以 $\\frac{3}{2}$ 得 $18$（選 A）！或算到 $\\triangle ABE = 27$ 就漏加 $6$（選 C）！",
@@ -1193,6 +1221,26 @@ export const WAVE_7_2014: LabPrototype[] = [
       "h-fwd-14q17-1": {
         id: "h-fwd-14q17-1",
         caption: { "zh-HK": "同高比與平行線等積：$\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6$", en: "$\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6$" },
+        polygons: [
+          { points: ["A", "B", "D"], tone: "secondary" },
+          { points: ["B", "D", "E"], tone: "derived", label: "6", labelOffset: [2, 16] },
+        ],
+      },
+      "h-fwd-14q17-1a": {
+        id: "h-fwd-14q17-1a",
+        caption: { "zh-HK": "同高三角形面積比（$AB:BC = 3:2$）：$\\mathrm{Area}(\\triangle ABD) = 6$", en: "Equal heights ($3:2$): $\\mathrm{Area}(\\triangle ABD) = 6$" },
+        polygons: [
+          { points: ["B", "C", "D"], tone: "secondary" },
+          { points: ["A", "B", "D"], tone: "derived", label: "△ABD = 6", labelOffset: [16, 4] },
+        ],
+      },
+      "h-fwd-14q17-1b": {
+        id: "h-fwd-14q17-1b",
+        caption: { "zh-HK": "平行線 $AE \\parallel BD$ 同底等高：$\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6$", en: "Parallel $AE \\parallel BD$: $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6$" },
+        segments: [
+          { a: "A", b: "E", tone: "secondary", parallelCount: 1, parallelPos: 0.45 },
+          { a: "B", b: "D", tone: "secondary", parallelCount: 1, parallelPos: 0.5 },
+        ],
         polygons: [
           { points: ["A", "B", "D"], tone: "secondary" },
           { points: ["B", "D", "E"], tone: "derived", label: "6", labelOffset: [2, 16] },

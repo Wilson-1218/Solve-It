@@ -148,12 +148,12 @@ export const WAVE_6_2016: LabPrototype[] = [
           "zh-HK": "把 $56^{\\circ}$ 透過交錯弓形搬至左側 $\\angle BAD = 56^{\\circ}$",
           en: "Transfer $56^{\\circ}$ to $\\angle BAD$",
         },
-        highlightId: "h-fwd-16q40-2",
+        highlightId: "h-t-alt-bad",
         reasonChips: [
           {
             id: "rc-16q40-t2",
             label: { "zh-HK": "交錯弓形的圓周角 (∠BAD = 56°)", en: "∠ in alt. segment (56°)" },
-            highlightId: "h-fwd-16q40-2",
+            highlightId: "h-t-alt-bad",
           },
         ],
       },
@@ -450,6 +450,15 @@ export const WAVE_6_2016: LabPrototype[] = [
         polygons: [{ points: ["P", "B", "D"], tone: "secondary" }],
         angles: [
           { vertex: "B", arm1: "D", arm2: "P", tone: "derived", label: "56°", radius: 34 },
+        ],
+      },
+      "h-t-alt-bad": {
+        id: "h-t-alt-bad",
+        caption: { "zh-HK": "預覽輔助弦 $BD$：交錯弓形的圓周角得 $\\angle BAD = \\angle PBD = 56^{\\circ}$", en: "Preview chord $BD$: $\\angle$ in alt. segment gives $\\angle BAD = 56^{\\circ}$" },
+        segments: [{ a: "B", b: "D", tone: "secondary", dashed: true }],
+        angles: [
+          { vertex: "B", arm1: "D", arm2: "P", tone: "secondary", label: "56°", radius: 34 },
+          { vertex: "A", arm1: "D", arm2: "B", tone: "derived", label: "56°", radius: 32 },
         ],
       },
       "h-fwd-16q40-2": {

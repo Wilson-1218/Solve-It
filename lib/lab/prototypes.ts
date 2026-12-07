@@ -9,6 +9,8 @@ import { WAVE_4_2019 } from "./waves/wave-4-2019.ts";
 import { WAVE_4_2020 } from "./waves/wave-4-2020.ts";
 import { WAVE_5_2017 } from "./waves/wave-5-2017.ts";
 import { WAVE_5_2018 } from "./waves/wave-5-2018.ts";
+import { WAVE_6_2015 } from "./waves/wave-6-2015.ts";
+import { WAVE_6_2016 } from "./waves/wave-6-2016.ts";
 
 export type WaveMeta = {
   id: number;
@@ -72,6 +74,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · Tangent & equal chords, diameters, algebraic angle chasing, parallelogram areas, rhombus SAS & 60° similarity",
     },
   },
+  {
+    id: 6,
+    title: {
+      "zh-HK": "Wave 6 · 2015–2016 平面幾何與圓形精講",
+      en: "Wave 6 · 2015–2016 Plane Geometry & Circles",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 雙切線與直徑圓、菱形配圓心角、三並排正方形面積比、雙蝴蝶與三連畢氏數組",
+      en: "8 questions · Double tangents & diameters, rhombus & centre angles, three-square area ratio, twin butterflies & Pythagorean chains",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -85,6 +98,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   ...WAVE_4_2019,
   ...WAVE_5_2018,
   ...WAVE_5_2017,
+  ...WAVE_6_2016,
+  ...WAVE_6_2015,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

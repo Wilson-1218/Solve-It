@@ -272,7 +272,7 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "prop-square",
     zh: "正方形性質",
     en: "prop. of square",
-    pattern: /正方形.*(?:四邊相等|90|四個外框直角|四直角)|prop\.?\s*of\s*square/i,
+    pattern: /正方形(?:性質|.*(?:四邊相等|90|四個外框直角|四直角))|prop\.?\s*of\s*square/i,
   },
   {
     id: "prop-rhombus",

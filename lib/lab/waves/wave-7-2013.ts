@@ -1443,8 +1443,14 @@ export const WAVE_7_2013: LabPrototype[] = [
           to: { "zh-HK": "目標夾角 ∠SQP（由 Q 測得 P 的南偏東方位）", en: "Target ∠SQP (South-East bearing of P from Q)" },
         },
         unlockAuxOps: [
-          { op: "addPoint", id: "SQ", x: 355, y: 230, label: "S", labelOffset: [-14, 4], role: "solution", solutionStep: 1 },
-          { op: "addSegment", a: "Q", b: "SQ", role: "solution", solutionStep: 1 },
+          { op: "addPoint", id: "NO", x: 200, y: 208, hidden: true, role: "solution", solutionStep: 1 },
+          { op: "addPoint", id: "SO", x: 200, y: 314, hidden: true, role: "solution", solutionStep: 1 },
+          { op: "addPoint", id: "NQ", x: 355, y: 72, label: "N", labelOx: -14, labelOy: 4, role: "solution", solutionStep: 1 },
+          { op: "addPoint", id: "SQ", x: 355, y: 230, label: "S", labelOx: -14, labelOy: 4, role: "solution", solutionStep: 1 },
+          { op: "addSegment", a: "NQ", b: "SQ", style: "dashed", role: "solution", solutionStep: 1 },
+          { op: "addPoint", id: "NP", x: 425, y: 255, label: "N", labelOx: 12, labelOy: 4, role: "solution", solutionStep: 1 },
+          { op: "addPoint", id: "SP", x: 425, y: 380, label: "S", labelOx: 12, labelOy: 4, role: "solution", solutionStep: 1 },
+          { op: "addSegment", a: "NP", b: "SP", style: "dashed", role: "solution", solutionStep: 1 },
         ],
         highlightId: "h-fwd-13q20-4",
         reasonChips: [
@@ -1521,6 +1527,64 @@ export const WAVE_7_2013: LabPrototype[] = [
     forwardSteps: [
       {
         step: 1,
+        title: { "zh-HK": "在點 $P$ 及 $Q$ 加上平行於 $O$ 的南北方向線（羅盤線）", en: "Add N–S compass lines at $P$ and $Q$ parallel to the N–S line at $O$" },
+        latex: [
+          "\\text{分別過 } Q \\text{ 及 } P \\text{ 畫南北方向線 } N_Q S_Q \\text{ 與 } N_P S_P",
+          "N_O S_O \\parallel N_Q S_Q \\parallel N_P S_P \\quad (\\text{南北方向線互相平行})",
+        ],
+        explanation: {
+          "zh-HK": "先在點 $Q$ 及點 $P$ 各自加上垂直的南北方向線 $N_Q S_Q$ 與 $N_P S_P$，三條南北線 $N_O S_O // N_Q S_Q // N_P S_P$ 互相平行，準備利用平行線內錯角搬移方位角。",
+          en: "Draw vertical N–S compass lines $N_Q S_Q$ at $Q$ and $N_P S_P$ at $P$, all parallel to the N–S axis at $O$ ($N_O S_O // N_Q S_Q // N_P S_P$), setting up alternate interior angles.",
+        },
+        highlightId: "h-fwd-13q20-compass",
+        calloutLabel: { "zh-HK": "在 P、Q 加南北方向線", en: "Add N–S compass at P & Q" },
+        reasonChips: [
+          {
+            id: "rc-13q20-f0a",
+            label: { "zh-HK": "在 P、Q 加南北方向線 (三線平行)", en: "Add N–S compass at P & Q (// lines)" },
+            highlightId: "h-fwd-13q20-compass",
+            derivedOverlay: {
+              segments: [
+                { a: "NO", b: "SO", tone: "auxiliary", strokeHidden: true, parallelCount: 1, parallelPos: 0.25 },
+                { a: "NQ", b: "SQ", tone: "auxiliary", strokeHidden: true, parallelCount: 1, parallelPos: 0.72 },
+                { a: "NP", b: "SP", tone: "auxiliary", strokeHidden: true, parallelCount: 1, parallelPos: 0.28 },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 2,
+        title: { "zh-HK": "由平行線內錯角連結 $O$、$Q$、$P$ 三點方位角（$32^{\\circ}$ 與 $86^{\\circ}$）", en: "Use alternate angles between parallel N–S lines to link bearings $32^{\\circ}$ and $86^{\\circ}$" },
+        latex: [
+          "\\angle N_O OQ = 32^{\\circ},\\quad \\angle S_O OP = 86^{\\circ} \\quad (\\text{由 } O \\text{ 測得之已知方位})",
+          "\\angle S_Q QO = \\angle N_O OQ = 32^{\\circ},\\quad \\angle N_P PO = \\angle S_O OP = 86^{\\circ} \\quad (\\text{平行線內錯角})",
+        ],
+        explanation: {
+          "zh-HK": "由題幹方位得 $O$ 點正北偏東 $\\angle N_O OQ = 32^{\\circ}$、正南偏東 $\\angle S_O OP = 86^{\\circ}$；因三條南北線互相平行，由平行線內錯角立刻得 $\\angle S_Q QO = 32^{\\circ}$ 與 $\\angle N_P PO = 86^{\\circ}$。",
+          en: "The given bearings at $O$ give $\\angle N_O OQ = 32^{\\circ}$ and $\\angle S_O OP = 86^{\\circ}$; since the N–S lines are parallel, alternate angles transfer them to $\\angle S_Q QO = 32^{\\circ}$ and $\\angle N_P PO = 86^{\\circ}$.",
+        },
+        highlightId: "h-fwd-13q20-alt",
+        proofReasons: [
+          { id: "alt-angles", zh: "平行線內錯角", en: "alt. ∠s, // lines" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-13q20-f0b",
+            label: { "zh-HK": "平行線內錯角 (32°、86°)", en: "alt. ∠s, // lines (32°, 86°)" },
+            highlightId: "h-fwd-13q20-alt",
+            derivedOverlay: {
+              angles: [
+                { vertex: "O", arm1: "NO", arm2: "Q", tone: "derived", label: "32°", radius: 34, labelOffset: [4, -10] },
+                { vertex: "O", arm1: "SO", arm2: "P", tone: "derived", label: "86°", radius: 30, labelOffset: [8, 12] },
+                { vertex: "P", arm1: "NP", arm2: "O", tone: "derived", label: "86°", radius: 30, labelOffset: [-12, -10] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 3,
         title: { "zh-HK": "由南北直線上的鄰角求 $\\angle POQ = 62^{\\circ}$", en: "Adjacent angles on N–S line give $\\angle POQ = 62^{\\circ}$" },
         latex: "\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ} = 62^{\\circ} \\quad (\\text{直線上的鄰角})",
         explanation: {
@@ -1542,7 +1606,7 @@ export const WAVE_7_2013: LabPrototype[] = [
         ],
       },
       {
-        step: 2,
+        step: 4,
         title: { "zh-HK": "由等腰 $\\triangle OPQ$（$OP = OQ$）求底角 $\\angle OQP = 59^{\\circ}$", en: "Isosceles $\\triangle OPQ$ ($OP = OQ$) gives $\\angle OQP = 59^{\\circ}$" },
         latex: "\\angle OQP = \\dfrac{180^{\\circ} - 62^{\\circ}}{2} = 59^{\\circ} \\quad (\\text{等腰}\\triangle\\text{底角，} OP = OQ)",
         explanation: {
@@ -1564,12 +1628,12 @@ export const WAVE_7_2013: LabPrototype[] = [
         ],
       },
       {
-        step: 3,
-        title: { "zh-HK": "畫正南輔助線 $QS$，由平行線內錯角得 $\\angle SQO = 32^{\\circ}$", en: "Draw South ray $QS$: alt. angles give $\\angle SQO = 32^{\\circ}$" },
-        latex: "\\angle SQO = 32^{\\circ} \\quad (\\text{內錯角，南北線平行})",
+        step: 5,
+        title: { "zh-HK": "在 $Q$ 點正南方向線 $QS$ 鎖定平行線內錯角 $\\angle SQO = 32^{\\circ}$", en: "Lock alternate angle $\\angle SQO = 32^{\\circ}$ on South ray $QS$ at $Q$" },
+        latex: "\\angle SQO = \\angle N_O OQ = 32^{\\circ} \\quad (\\text{內錯角，南北線平行})",
         explanation: {
-          "zh-HK": "過 $Q$ 向下畫正南輔助線 $QS$，因南北線互相平行，由平行線內錯角直接得 $\\angle SQO = 32^{\\circ}$。",
-          en: "Drawing South ray $QS$ parallel to the N–S line at $O$, alt. $\\angle$s give $\\angle SQO = 32^{\\circ}$.",
+          "zh-HK": "利用 $Q$ 點已畫出的正南方向線 $QS$，因南北線互相平行，由平行線內錯角鎖定 $\\angle SQO = 32^{\\circ}$。",
+          en: "Using South ray $QS$ at $Q$ parallel to the N–S line at $O$, alt. $\\angle$s lock $\\angle SQO = 32^{\\circ}$.",
         },
         highlightId: "h-fwd-13q20-3",
         reasonChips: [
@@ -1586,7 +1650,7 @@ export const WAVE_7_2013: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
+        step: 6,
         title: { "zh-HK": "相減求 $\\angle SQP = 27^{\\circ}$，讀出方位 $\\mathrm{S}27^{\\circ}\\mathrm{E}$", en: "Subtract for $\\angle SQP = 27^{\\circ}$, bearing $\\mathrm{S}27^{\\circ}\\mathrm{E}$" },
         latex: [
           "\\angle SQP = \\angle OQP - \\angle SQO = 59^{\\circ} - 32^{\\circ} = 27^{\\circ}",
@@ -1664,6 +1728,25 @@ export const WAVE_7_2013: LabPrototype[] = [
         segments: [
           { a: "O", b: "Q", tone: "primary", tickCount: 1, tickPos: 0.68 },
           { a: "O", b: "P", tone: "primary", tickCount: 1, tickPos: 0.68 },
+        ],
+      },
+      "h-fwd-13q20-compass": {
+        id: "h-fwd-13q20-compass",
+        caption: { "zh-HK": "在 $P$、$Q$ 加上平行於 $O$ 的南北方向線（$N_O S_O // N_Q S_Q // N_P S_P$）", en: "Add parallel N–S compass lines at $P$ and $Q$ ($N_O S_O // N_Q S_Q // N_P S_P$)" },
+        segments: [
+          { a: "NO", b: "SO", tone: "auxiliary", parallelCount: 1, parallelPos: 0.25 },
+          { a: "NQ", b: "SQ", tone: "auxiliary", dashed: true, parallelCount: 1, parallelPos: 0.72 },
+          { a: "NP", b: "SP", tone: "auxiliary", dashed: true, parallelCount: 1, parallelPos: 0.28 },
+        ],
+      },
+      "h-fwd-13q20-alt": {
+        id: "h-fwd-13q20-alt",
+        caption: { "zh-HK": "平行線內錯角：$\\angle S_Q QO = \\angle N_O OQ = 32^{\\circ}$、$\\angle N_P PO = \\angle S_O OP = 86^{\\circ}$", en: "Alt. $\\angle$s (N–S //): $\\angle S_Q QO = 32^{\\circ}$ & $\\angle N_P PO = 86^{\\circ}$" },
+        angles: [
+          { vertex: "O", arm1: "NO", arm2: "Q", tone: "derived", label: "32°", radius: 34, labelOffset: [4, -10] },
+          { vertex: "O", arm1: "SO", arm2: "P", tone: "derived", label: "86°", radius: 30, labelOffset: [8, 12] },
+          { vertex: "Q", arm1: "SQ", arm2: "O", tone: "derived", label: "32°", radius: 52, labelOffset: [-10, 6] },
+          { vertex: "P", arm1: "NP", arm2: "O", tone: "derived", label: "86°", radius: 30, labelOffset: [-12, -10] },
         ],
       },
       "h-fwd-13q20-1": {

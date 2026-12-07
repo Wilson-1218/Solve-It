@@ -264,6 +264,7 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "Join $OC$. Since $PQ$ is tangent to circle $ABOC$ at $O$, $\\angle$ in alt. segment gives $\\angle OCB = \\angle BOQ = 24^{\\circ}$.",
         },
         highlightId: "h-fwd-12q41-2",
+        calloutOffset: [-155, -115],
         reasonChips: [
           {
             id: "rc-12q41-f2",
@@ -286,6 +287,7 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "By angle sum of $\\triangle OBC$, $\\angle BOC = 180^{\\circ} - 12^{\\circ} - 24^{\\circ} = 144^{\\circ}$.",
         },
         highlightId: "h-fwd-12q41-3",
+        calloutOffset: [129, -229],
         reasonChips: [
           {
             id: "rc-12q41-f3",

@@ -142,6 +142,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Spot arc $AB$ and draw chord $BC$ to shift $\\angle ADE$ to $\\angle ACB$",
         },
         highlightId: "h-circle",
+        calloutOffset: [115, -125],
         reasonChips: [
           {
             id: "rc-t-circle",
@@ -165,6 +166,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Draw chord $BC$ to pair tangent-chord angle $\\angle TCE$ with $\\angle ABC$",
         },
         highlightId: "h-tangent",
+        calloutOffset: [-33, -50],
         reasonChips: [
           {
             id: "rc-t-tangent",
@@ -188,6 +190,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Follow // arrows along $AC$ (double-arc $\\angle BAC = \\angle TCE$) and $BT$ (single-arc $23^{\\circ}$)",
         },
         highlightId: "h-parallel",
+        calloutOffset: [163, -38],
         reasonChips: [
           {
             id: "rc-t-parallel",
@@ -211,6 +214,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Straight line $AEC$ gives adjacent $\\angle CET$ ($= 180^{\\circ} - \\angle AED$) alongside $23^{\\circ}$ inside $\\triangle CET$",
         },
         highlightId: "h-given-angles",
+        calloutOffset: [-76, 109],
         reasonChips: [
           {
             id: "rc-t-angles",
@@ -244,6 +248,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "尋找同弧 AB 的等角 ∠ACB", en: "Shift target to ∠ACB on arc AB" },
         },
         highlightId: "h-target",
+        calloutOffset: [118, -119],
         reasonChips: [
           {
             id: "rc-q38-l0",
@@ -278,6 +283,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "轉化目標：∠ADE = ∠ACB", en: "Shifted goal: ∠ADE = ∠ACB" },
         },
         highlightId: "h-same-segment",
+        calloutOffset: [17, -16],
         reasonChips: [
           {
             id: "rc-q38-l1",
@@ -315,6 +321,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "∠ACB = 180° − ∠BAC − ∠ABC", en: "∠ACB = 180° − ∠BAC − ∠ABC" },
         },
         highlightId: "h-tri-abc",
+        calloutOffset: [-2, 12],
         reasonChips: [
           {
             id: "rc-q38-l2",
@@ -415,6 +422,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "在 △CET 鎖定橋樑角 ∠TCE", en: "Determine bridge angle ∠TCE in △CET" },
         },
         highlightId: "h-tri-cet",
+        calloutOffset: [-78, 127],
         reasonChips: [
           {
             id: "rc-q38-l4-adj",
@@ -461,6 +469,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Combine $95^{\\circ}$ with the given $\\angle CTE=23^{\\circ}$ to get the bridge angle.",
         },
         highlightId: "h-fwd-q38-cet",
+        calloutOffset: [14, 17],
         reasonChips: [
           {
             id: "rc-q38-f2",
@@ -476,16 +485,21 @@ export const WAVE_1_2026: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "雙線送回 $\\triangle ABC$ 求 $\\angle ACB$", en: "Transfer both angles into $\\triangle ABC$" },
+        title: { "zh-HK": "雙線把 $62^{\\circ}$ 送進 $\\triangle ABC$ 的兩底角", en: "Transfer $62^{\\circ}$ to both base angles of $\\triangle ABC$" },
         latex: [
-          "\\angle BAC = \\angle TCE = 62^{\\circ},\\quad \\angle ABC = \\angle TCE = 62^{\\circ}",
-          "\\angle ACB = 180^{\\circ} - 62^{\\circ} - 62^{\\circ} = 56^{\\circ}",
+          "\\angle BAC = \\angle TCE = 62^{\\circ}",
+          "\\angle ABC = \\angle TCE = 62^{\\circ}",
         ],
         explanation: {
-          "zh-HK": "平行線內錯角給出 $\\angle BAC=62^{\\circ}$，交錯弓形的圓周角給出 $\\angle ABC=62^{\\circ}$，所以 $\\triangle ABC$ 等腰。",
-          en: "Alternate angles give $\\angle BAC=62^{\\circ}$ and alternate segment gives $\\angle ABC=62^{\\circ}$, making $\\triangle ABC$ isosceles.",
+          "zh-HK": "由平行線內錯角（$AB \\parallel TC$）得 $\\angle BAC=62^{\\circ}$，並由交錯弓形的圓周角得 $\\angle ABC=62^{\\circ}$，所以 $\\triangle ABC$ 兩底角均為 $62^{\\circ}$。",
+          en: "Alternate angles ($AB \\parallel TC$) give $\\angle BAC=62^{\\circ}$ and angle in the alternate segment gives $\\angle ABC=62^{\\circ}$, making both base angles of $\\triangle ABC$ equal to $62^{\\circ}$.",
         },
-        highlightId: "h-fwd-q38-abc",
+        highlightId: "h-fwd-q38-base",
+        calloutOffset: [-3, 21],
+        proofReasons: [
+          { id: "alt-segment", zh: "交錯弓形的圓周角", en: "∠ in alt. segment" },
+          { id: "alt-angles", zh: "平行線內錯角", en: "alt. ∠s, // lines" },
+        ],
         reasonChips: [
           {
             id: "rc-q38-f3a",
@@ -507,8 +521,23 @@ export const WAVE_1_2026: LabPrototype[] = [
               ],
             },
           },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "在 $\\triangle ABC$ 用三角形內角和求 $\\angle ACB$", en: "Find $\\angle ACB$ by angle sum of $\\triangle ABC$" },
+        latex: "\\angle ACB = 180^{\\circ} - 62^{\\circ} - 62^{\\circ} = 56^{\\circ}",
+        explanation: {
+          "zh-HK": "在等腰 $\\triangle ABC$ 中已知兩個底角都是 $62^{\\circ}$，由三角形內角和減去兩底角即得 $\\angle ACB = 56^{\\circ}$。",
+          en: "In isosceles $\\triangle ABC$, subtracting both $62^{\\circ}$ base angles from $180^{\\circ}$ gives $\\angle ACB = 56^{\\circ}$.",
+        },
+        highlightId: "h-fwd-q38-abc",
+        proofReasons: [
+          { id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" },
+        ],
+        reasonChips: [
           {
-            id: "rc-q38-f3c",
+            id: "rc-q38-f4",
             label: { "zh-HK": "三角形內角和 / ∠ sum of △", en: "∠ sum of △ABC" },
             highlightId: "h-fwd-q38-abc",
             derivedOverlay: {
@@ -520,7 +549,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
+        step: 5,
         title: { "zh-HK": "同弧搬回所求角 $\\angle ADE$", en: "Return to target $\\angle ADE$" },
         latex: "\\angle ADE = \\angle ACB = 56^{\\circ}\\quad (\\text{選 B})",
         explanation: {
@@ -530,7 +559,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         highlightId: "h-fwd-q38-same-seg",
         reasonChips: [
           {
-            id: "rc-q38-f4",
+            id: "rc-q38-f5",
             label: { "zh-HK": "同弓形內的圓周角 / ∠s in the same segment", en: "∠s in the same segment" },
             highlightId: "h-fwd-q38-same-seg",
             derivedOverlay: {
@@ -621,7 +650,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         },
         circleArcs: [{ centerId: "O", from: "A", to: "B", tone: "secondary", label: "弧 AB" }],
         segments: [
-          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
+          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC", labelOffset: [10, 17] },
           { a: "A", b: "C", tone: "derived" },
         ],
         angles: [
@@ -644,7 +673,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         segments: [
           { a: "C", b: "T", tone: "derived", label: "切線 TC" },
           { a: "A", b: "C", tone: "derived" },
-          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
+          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC", labelOffset: [10, 17] },
           { a: "A", b: "B", tone: "secondary" },
         ],
         angles: [
@@ -735,7 +764,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         },
         circleArcs: [{ centerId: "O", from: "A", to: "B", tone: "secondary", label: "同弧 AB" }],
         segments: [
-          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC" },
+          { a: "B", b: "C", tone: "auxiliary", dashed: true, label: "連 BC", labelOffset: [10, 17] },
           { a: "A", b: "C", tone: "derived" },
           { a: "A", b: "D", tone: "target" },
           { a: "D", b: "B", tone: "target" },
@@ -881,6 +910,24 @@ export const WAVE_1_2026: LabPrototype[] = [
         angles: [
           { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 26, label: "62°" },
           { vertex: "C", arm1: "T", arm2: "E", tone: "secondary", radius: 28, label: "62°" },
+        ],
+      },
+      "h-fwd-q38-base": {
+        id: "h-fwd-q38-base",
+        caption: {
+          "zh-HK": "平行線內錯角與交錯弓形的圓周角齊把 $62^{\\circ}$ 送進 $\\triangle ABC$：$\\angle BAC = \\angle ABC = 62^{\\circ}$",
+          en: "Alternate angles & alternate segment transfer $62^{\\circ}$ into $\\triangle ABC$: $\\angle BAC = \\angle ABC = 62^{\\circ}$",
+        },
+        segments: [
+          { a: "B", b: "A", tone: "derived", parallelCount: 1 },
+          { a: "C", b: "T", tone: "derived", parallelCount: 1, label: "切線" },
+          { a: "A", b: "C", tone: "derived" },
+          { a: "B", b: "C", tone: "auxiliary", dashed: true },
+        ],
+        angles: [
+          { vertex: "C", arm1: "T", arm2: "E", tone: "secondary", radius: 28, doubleArc: true, label: "62°" },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 26, doubleArc: true, label: "62°" },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 26, label: "62°" },
         ],
       },
       "h-fwd-q38-abc": {
@@ -1075,6 +1122,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Compare equal-height $\\triangle ABD$ ($225$) and $\\triangle BCD$ between parallel bases",
         },
         highlightId: "h-t-trap",
+        calloutOffset: [10, -23],
         reasonChips: [
           {
             id: "rc-q18-t1",
@@ -1198,6 +1246,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "Area(CDEF) = Area(△EDC) + Area(△EFC)", en: "Area(CDEF) = Area(△EDC) + Area(△EFC)" },
         },
         highlightId: "h-target",
+        calloutOffset: [-8, -43],
         reasonChips: [
           {
             id: "rc-q18-l0",
@@ -1232,6 +1281,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "Area(△EFC) : Area(△EDC) = EF : DC", en: "Area(△EFC) : Area(△EDC) = EF : DC" },
         },
         highlightId: "h-split-trap",
+        calloutOffset: [-55, 2],
         reasonChips: [
           {
             id: "rc-q18-l1a",
@@ -1312,6 +1362,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "由 EF / AB = BE / BD 串連得出 EF : CD", en: "Link EF / AB = BE / BD to get EF : CD" },
         },
         highlightId: "h-b-sim-scale",
+        calloutOffset: [10, 5],
         reasonChips: [
           {
             id: "rc-q18-l2b1",
@@ -1382,6 +1433,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Between parallel lines $AB$ and $DC$, $\\triangle BCD$ and $\\triangle ABD$ share equal height, so their areas scale as their bases $CD:AB = 5:3$, giving $375\\text{ cm}^2$.",
         },
         highlightId: "h-same-height-bcd-abd",
+        calloutOffset: [85, -51],
         reasonChips: [
           {
             id: "rc-q18-f1",
@@ -1420,6 +1472,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Drawing $EC$, $\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ along $BD$ (equal height), so $\\mathrm{Area}(\\triangle EDC) = \\frac{3}{5} \\times 375 = 225\\text{ cm}^2$.",
         },
         highlightId: "h-same-height-edc-bcd",
+        calloutOffset: [179, -58],
         reasonChips: [
           {
             id: "rc-q18-f2",
@@ -1459,6 +1512,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "With transversal $BD$: single arrows $AB \\parallel EF$ give $\\angle BEF = \\angle ABD$, double arrows $AD \\parallel BF$ give $\\angle EBF = \\angle ADB$, and third pair $\\angle EFB = \\angle BAD$ follows from angle sum of triangle—proving $\\triangle EBF \\sim \\triangle BDA$ (AAA) with vertices matched $E\\leftrightarrow B, B\\leftrightarrow D, F\\leftrightarrow A$.",
         },
         highlightId: "h-similar-ebf-bda",
+        calloutOffset: [5, 1],
         reasonChips: [
           {
             id: "rc-q18-f3",
@@ -1529,6 +1583,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Since $EF \\parallel DC$, $\\triangle EFC$ and $\\triangle EDC$ have the same height, so $\\mathrm{Area}(\\triangle EFC) = \\frac{6}{25} \\times 225 = 54\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-q18-efc",
+        calloutOffset: [187, -106],
         reasonChips: [
           {
             id: "rc-q18-f5",
@@ -1567,6 +1622,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Adding $\\mathrm{Area}(\\triangle EDC) = 225$ and $\\mathrm{Area}(\\triangle EFC) = 54$ yields $279\\text{ cm}^2$ (Option C).",
         },
         highlightId: "h-fwd-q18-total",
+        calloutOffset: [16, -6],
         reasonChips: [
           {
             id: "rc-q18-f6",
@@ -1998,7 +2054,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         highlightId: "h-given-pot",
         persistentOverlay: {
           angles: [
-            { vertex: "O", arm1: "P", arm2: "T", tone: "primary", radius: 24, label: "82°" },
+            { vertex: "O", arm1: "P", arm2: "T", tone: "primary", radius: 24, label: "82°", labelOffset: [2, -10] },
           ],
         },
       },
@@ -2014,7 +2070,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         highlightId: "h-given-ptq",
         persistentOverlay: {
           angles: [
-            { vertex: "T", arm1: "P", arm2: "Q", tone: "primary", radius: 22, label: "104°", labelOffset: [4, 2] },
+            { vertex: "T", arm1: "P", arm2: "Q", tone: "primary", radius: 22, label: "104°", labelOffset: [6, -6] },
           ],
         },
       },
@@ -2074,6 +2130,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Spot $\\triangle OPT$ and its exterior angle $104^{\\circ}$ to get $\\angle OPT$",
         },
         highlightId: "h-s2-ext-opt",
+        calloutOffset: [-31, -14],
         reasonChips: [
           {
             id: "rc-q25-t2",
@@ -2167,6 +2224,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "∠QPR = ∠OPQ − ∠OPT", en: "∠QPR = ∠OPQ − ∠OPT" },
         },
         highlightId: "h-s3-split-p",
+        calloutOffset: [-30, 7],
         reasonChips: [
           {
             id: "rc-q25-l1",
@@ -2252,7 +2310,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-iso-opq",
             derivedOverlay: {
               angles: [
-                { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, label: "49°", labelOffset: [-2, 0] },
+                { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, label: "49°", labelOffset: [-7, 3] },
               ],
             },
           },
@@ -2274,7 +2332,7 @@ export const WAVE_1_2026: LabPrototype[] = [
             highlightId: "h-tri-opt",
             derivedOverlay: {
               angles: [
-                { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "22°", labelOffset: [4, 0] },
+                { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "22°", labelOffset: [-18, 21] },
               ],
             },
           },
@@ -2381,7 +2439,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "O", b: "P", tone: "primary" },
           { a: "O", b: "T", tone: "primary" },
         ],
-        angles: [{ vertex: "O", arm1: "P", arm2: "T", tone: "primary", radius: 24, label: "82°" }],
+        angles: [{ vertex: "O", arm1: "P", arm2: "T", tone: "primary", radius: 24, label: "82°", labelOffset: [2, -10] }],
       },
       "h-given-ptq": {
         id: "h-given-ptq",
@@ -2390,7 +2448,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "P", b: "T", tone: "primary" },
           { a: "T", b: "Q", tone: "primary" },
         ],
-        angles: [{ vertex: "T", arm1: "P", arm2: "Q", tone: "primary", radius: 22, label: "104°", labelOffset: [4, 2] }],
+        angles: [{ vertex: "T", arm1: "P", arm2: "Q", tone: "primary", radius: 22, label: "104°", labelOffset: [6, -6] }],
       },
       "h-s2-iso-opq": {
         id: "h-s2-iso-opq",
@@ -2405,7 +2463,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ", labelOffset: [42, 8] },
         ],
         angles: [
-          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°", labelOffset: [2, -10] },
           { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, doubleArc: true },
           { vertex: "Q", arm1: "O", arm2: "P", tone: "derived", radius: 20, doubleArc: true },
         ],
@@ -2419,9 +2477,9 @@ export const WAVE_1_2026: LabPrototype[] = [
         polygons: [{ points: ["O", "P", "T"], tone: "derived" }],
         segments: [{ a: "T", b: "Q", tone: "secondary", dashed: true }],
         angles: [
-          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
-          { vertex: "T", arm1: "P", arm2: "Q", tone: "secondary", radius: 22, label: "104°", labelOffset: [4, 2] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "∠OPT", labelOffset: [12, -2] },
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°", labelOffset: [2, -10] },
+          { vertex: "T", arm1: "P", arm2: "Q", tone: "secondary", radius: 22, label: "104°", labelOffset: [6, -6] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "∠OPT", labelOffset: [-24, 16] },
         ],
       },
       "h-s2-same-seg": {
@@ -2472,8 +2530,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "P", b: "Q", tone: "auxiliary", dashed: true, label: "連 PQ", labelOffset: [42, 8] },
         ],
         angles: [
-          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, label: "49°", labelOffset: [-2, 0] },
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°", labelOffset: [2, -10] },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "derived", radius: 16, label: "49°", labelOffset: [-7, 3] },
         ],
       },
       "h-tri-opt": {
@@ -2485,9 +2543,9 @@ export const WAVE_1_2026: LabPrototype[] = [
         polygons: [{ points: ["O", "P", "T"], tone: "derived" }],
         segments: [{ a: "T", b: "Q", tone: "secondary", dashed: true }],
         angles: [
-          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°" },
-          { vertex: "T", arm1: "P", arm2: "Q", tone: "secondary", radius: 22, label: "104°", labelOffset: [4, 2] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "22°", labelOffset: [4, 0] },
+          { vertex: "O", arm1: "P", arm2: "T", tone: "secondary", radius: 24, label: "82°", labelOffset: [2, -10] },
+          { vertex: "T", arm1: "P", arm2: "Q", tone: "secondary", radius: 22, label: "104°", labelOffset: [6, -6] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "derived", radius: 48, label: "22°", labelOffset: [-18, 21] },
         ],
       },
       "h-same-seg": {
@@ -2520,8 +2578,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           { a: "P", b: "Q", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 16, label: "49°", labelOffset: [-2, 0] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 48, label: "22°", labelOffset: [4, 0] },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 16, label: "49°", labelOffset: [-7, 3] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 48, label: "22°", labelOffset: [-18, 21] },
           { vertex: "P", arm1: "T", arm2: "Q", tone: "derived", radius: 56, label: "27°", labelOffset: [10, 0] },
         ],
       },
@@ -2768,6 +2826,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           to: { "zh-HK": "EF / DE = BE / CE（轉求 DE）", en: "EF / DE = BE / CE (reduce to finding DE)" },
         },
         highlightId: "h-hourglass",
+        calloutOffset: [125, 97],
         reasonChips: [
           {
             id: "rc-q20-l1",
@@ -2865,6 +2924,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Multiply $DE = 5$ by $3$ to get $EF = 15\\text{ cm}$ (Option B).",
         },
         highlightId: "h-fwd-q20-ef",
+        calloutOffset: [-35, -12],
         reasonChips: [
           {
             id: "rc-q20-f3",

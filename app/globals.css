@@ -126,6 +126,15 @@
   color: inherit;
 }
 
+.math-tri {
+  font-family: var(--font-sans);
+  font-size: 1.32em;
+  line-height: 1;
+  vertical-align: -0.04em;
+  display: inline-block;
+  margin-right: 0.04em;
+}
+
 .step-prose {
   white-space: normal;
   overflow-wrap: anywhere;

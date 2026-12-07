@@ -1279,6 +1279,7 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Opposite sides of parallelograms $ABCD$ and $BEDF$ give $AD = 5$ parts, $DF = BE = 2$ parts, and $AF = 3$ parts.",
         },
         highlightId: "h-fwd-17q16-1",
+        calloutOffset: [44, 95],
         reasonChips: [
           {
             id: "rc-17q16-f1",
@@ -1750,6 +1751,7 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Each angle is $60^{\\circ}$ and each side is $16\\text{ cm}$, so $BD = 16 - 4 = 12\\text{ cm}$.",
         },
         highlightId: "h-fwd-17q17-1",
+        calloutOffset: [-13, -137],
         reasonChips: [
           {
             id: "rc-17q17-f1",
@@ -1780,6 +1782,7 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Setting $\\angle ADC = x$, adj. $\\angle$s on st. line and angle sum of $\\triangle ACD$ both give $120^{\\circ} - x$, proving $\\triangle ACD \\sim \\triangle BDE$ (AAA).",
         },
         highlightId: "h-fwd-17q17-2",
+        calloutOffset: [158, -25],
         reasonChips: [
           {
             id: "rc-17q17-f2",
@@ -1829,6 +1832,8 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Subtracting $BE = 3\\text{ cm}$ from $BC = 16\\text{ cm}$ leaves $CE = 13\\text{ cm}$ (Option D).",
         },
         highlightId: "h-fwd-17q17-4",
+        calloutOffset: [66, -30],
+        calloutLabel: { "zh-HK": "線段相減", en: "difference of length" },
         reasonChips: [
           {
             id: "rc-17q17-f4",

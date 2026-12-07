@@ -68,11 +68,14 @@ function escapeText(text: string) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/\\\$/g, "&#36;")
-    .replace(/\$(\d)/g, "&#36;$1");
+    .replace(/\$(\d)/g, "&#36;$1")
+    .replace(/△/g, '<span class="math-tri">△</span>');
 }
 
 function normalizeParallel(tex: string) {
-  return tex.replace(/\\parallel/g, "\\mathrel{/\\!/}");
+  return tex
+    .replace(/\\parallel/g, "\\mathrel{/\\!/}")
+    .replace(/\\triangle(?![a-zA-Z])/g, "\\mathord{\\bigtriangleup}");
 }
 
 function renderTex(tex: string, display: boolean) {

@@ -890,6 +890,7 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           en: "Equal chords $AB = CD = EF$ are equidistant from $O$, so $O$ is the in-centre of $\\triangle PQR$: $OQ$ and $OR$ bisect $\\angle Q$ and $\\angle R$, giving $\\angle OQP = \\angle OQR = a$ and $\\angle ORP = \\angle ORQ = b$.",
         },
         highlightId: "h-fwd-14q21-1",
+        calloutOffset: [5, -170],
         reasonChips: [
           {
             id: "rc-14q21-f1",

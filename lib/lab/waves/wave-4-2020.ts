@@ -571,6 +571,8 @@ export const WAVE_4_2020: LabPrototype[] = [
         id: "h-fwd-20q39-3",
         caption: { "zh-HK": "切線 $AB$ 得交錯弓形的圓周角 $\\angle BEC = 80^{\\circ}$", en: "Tangent $AB$ gives $\\angle BEC = 80^{\\circ}$" },
         segments: [
+          { a: "C", b: "D", tone: "secondary" },
+          { a: "D", b: "E", tone: "secondary" },
           { a: "E", b: "C", tone: "derived" },
           { a: "E", b: "B", tone: "secondary" },
         ],
@@ -1904,6 +1906,7 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "Opposite sides give $BC = 7$ parts. Sharing vertex $G$ along $CBF$, equal heights yield $\\mathrm{Area}(\\triangle BCG) = 300 \\times \\frac{7}{5} = 420\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-20q18-2",
+        calloutOffset: [19, 45],
         reasonChips: [
           {
             id: "rc-20q18-f2",
@@ -1930,6 +1933,7 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "Since $BG \\parallel CD$, $\\triangle BGH \\sim \\triangle DCH$ gives $GH:HC = 5:7$. Inside $\\triangle BCG$ (equal height from $B$), $\\mathrm{Area}(\\triangle BGH) = 420 \\times \\frac{5}{12} = 175\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-20q18-3",
+        calloutOffset: [108, 87],
         reasonChips: [
           {
             id: "rc-20q18-f3",
@@ -1937,7 +1941,7 @@ export const WAVE_4_2020: LabPrototype[] = [
             highlightId: "h-fwd-20q18-3",
             derivedOverlay: {
               polygons: [
-                { points: ["B", "G", "H"], tone: "derived", strokeHidden: true, label: "175 cm²", labelOffset: [8, 4] },
+                { points: ["B", "G", "H"], tone: "derived", strokeHidden: true, label: "175 cm²", labelOffset: [-3, -1] },
               ],
               segments: [
                 { a: "G", b: "H", tone: "secondary", strokeHidden: true, label: "5", labelOffset: [-8, -14] },
@@ -2051,7 +2055,7 @@ export const WAVE_4_2020: LabPrototype[] = [
         id: "h-t-bf2",
         caption: { "zh-HK": "第二隻蝴蝶 $\\triangle BGH \\sim \\triangle DCH$：邊比 $5:7$", en: "Butterfly 2: $\\triangle BGH \\sim \\triangle DCH$ ($5:7$)" },
         polygons: [
-          { points: ["B", "G", "H"], tone: "secondary", label: "175 cm²", labelOffset: [8, 4] },
+          { points: ["B", "G", "H"], tone: "secondary", label: "175 cm²", labelOffset: [-3, -1] },
           { points: ["C", "D", "H"], tone: "target", label: "?" },
         ],
         segments: [
@@ -2084,7 +2088,7 @@ export const WAVE_4_2020: LabPrototype[] = [
         caption: { "zh-HK": "第二隻蝴蝶得 $GH:HC = 5:7$，故 $\\triangle BGH = 175\\text{ cm}^2$", en: "$GH:HC = 5:7 \\implies \\mathrm{Area}(\\triangle BGH) = 175$" },
         polygons: [
           { points: ["B", "C", "G"], tone: "secondary", dashed: true },
-          { points: ["B", "G", "H"], tone: "derived", label: "175 cm²", labelOffset: [8, 4] },
+          { points: ["B", "G", "H"], tone: "derived", label: "175 cm²", labelOffset: [-3, -1] },
         ],
         segments: [
           { a: "G", b: "H", tone: "secondary", label: "5", labelOffset: [-8, -14] },

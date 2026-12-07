@@ -1701,6 +1701,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "With $\\angle DEF = 90^{\\circ}$, $\\frac{1}{2}(5k)(\\frac{5k}{4}) = \\frac{25}{8}k^2 = 25$ immediately gives $k^2 = 8$.",
         },
         highlightId: "h-fwd-21q20-4",
+        calloutLabel: { "zh-HK": "已知面積求 k", en: "area given, find k" },
         reasonChips: [
           {
             id: "rc-21q20-f4",
@@ -1727,6 +1728,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Subtracting $BF = \\frac{3k}{4}$ from $BC = 4k$ gives $CF = \\frac{13k}{4}$. With $k^2 = 8$, $\\mathrm{Area}(\\triangle CDF) = \\frac{13}{2}(8) = 52\\text{ cm}^2$ (Option C).",
         },
         highlightId: "h-fwd-21q20-5",
+        calloutLabel: { "zh-HK": "面積公式", en: "area" },
         reasonChips: [
           {
             id: "rc-21q20-f5",

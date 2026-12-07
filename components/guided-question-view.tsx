@@ -50,6 +50,25 @@ const STAGE_TAB_LABELS: Record<ActiveStage, string> = {
 
 const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
 
+function TriangleAwareText({ text }: { text: string }) {
+  if (!text.includes("△")) return <>{text}</>;
+  const parts = text.split("△");
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {i > 0 ? (
+            <span className="math-tri" aria-label="△">
+              △
+            </span>
+          ) : null}
+          {part}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function InlineReasonPills({
   reasons,
   zh,
@@ -63,7 +82,7 @@ function InlineReasonPills({
     if (!fallback) return null;
     return (
       <span className="truncate text-xs font-semibold text-slate-700">
-        {fallback.replace(/\s*∥\s*/g, " // ")}
+        <TriangleAwareText text={fallback.replace(/\s*∥\s*/g, " // ")} />
       </span>
     );
   }
@@ -77,7 +96,7 @@ function InlineReasonPills({
             lang="en"
             className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-indigo-700"
           >
-            {r.en}
+            <TriangleAwareText text={r.en} />
           </span>
         ))}
       </span>
@@ -98,7 +117,7 @@ function InlineReasonPills({
             ·
           </span>
           <span lang="en" className="font-mono text-[10px] font-medium text-indigo-700">
-            {reason.en}
+            <TriangleAwareText text={reason.en} />
           </span>
         </span>
       ))}
@@ -1070,7 +1089,7 @@ export function GuidedQuestionView({
                     data-testid="card-formula-line"
                     className="mt-1.5 font-mono text-[13px] font-semibold leading-5 text-slate-900"
                   >
-                    {formulaLine}
+                    <TriangleAwareText text={formulaLine} />
                   </p>
 
                   {isExpanded ? (
@@ -1313,7 +1332,7 @@ export function GuidedQuestionView({
                               data-testid="card-formula-line"
                               className="mt-1.5 font-mono text-[13px] font-semibold leading-5 text-slate-900"
                             >
-                              {formulaLine}
+                              <TriangleAwareText text={formulaLine} />
                             </p>
 
                             {isExpanded ? (

@@ -113,9 +113,20 @@ function clampScale(value: number) {
 function estimatePillWidth(label: string) {
   let units = 0;
   for (const ch of label) {
-    units += /[\u3400-\u9fff]/.test(ch) ? 13 : 8.2;
+    units += /[\u3400-\u9fff]/.test(ch) ? 13 : ch === "△" ? 11.5 : 8.2;
   }
   return Math.max(30, units + 14);
+}
+
+function renderSvgLabel(text: string, baseFontSize: number) {
+  if (!text.includes("△")) return text;
+  const triSize = Math.round((baseFontSize * 1.28) * 10) / 10;
+  return text.split("△").map((part, i) => (
+    <tspan key={i}>
+      {i > 0 ? <tspan fontSize={triSize}>△</tspan> : null}
+      {part}
+    </tspan>
+  ));
 }
 
 function rayBucket(v: LabPoint2D, p: LabPoint2D) {
@@ -268,7 +279,7 @@ function OverlayElements({
                   fontSize={12.5}
                   fontWeight={700}
                 >
-                  {poly.label}
+                  {renderSvgLabel(poly.label, 12.5)}
                 </text>
               </g>
             ) : null}
@@ -1464,9 +1475,31 @@ export function LabFigureCanvas({
     );
     if (!placement) return null;
     const calloutKey = `callout:${normalizedHighlight.id}`;
+    const savedDx = callout.calloutOffset?.[0] ?? 0;
+    const savedDy = callout.calloutOffset?.[1] ?? 0;
+    const baseBoxX =
+      savedDx !== 0
+        ? Math.max(
+            viewBoxBounds.x + 4,
+            Math.min(
+              viewBoxBounds.x + viewBoxBounds.w - placement.boxW - 4,
+              placement.boxX + savedDx,
+            ),
+          )
+        : placement.boxX;
+    const baseBoxY =
+      savedDy !== 0
+        ? Math.max(
+            viewBoxBounds.y + 4,
+            Math.min(
+              viewBoxBounds.y + viewBoxBounds.h - placement.boxH - 4,
+              placement.boxY + savedDy,
+            ),
+          )
+        : placement.boxY;
     const cOff = getQaOffset(calloutKey);
-    const boxX = placement.boxX + cOff.dx;
-    const boxY = placement.boxY + cOff.dy;
+    const boxX = baseBoxX + cOff.dx;
+    const boxY = baseBoxY + cOff.dy;
     const tailStartX = Math.max(
       boxX + 10,
       Math.min(boxX + placement.boxW - 10, placement.anchorX),
@@ -2020,7 +2053,7 @@ export function LabFigureCanvas({
                             fontSize={11.5}
                             fontWeight={700}
                           >
-                            {callout.lines[0]}
+                            {renderSvgLabel(callout.lines[0], 11.5)}
                           </text>
                           <text
                             x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
@@ -2031,7 +2064,7 @@ export function LabFigureCanvas({
                             fontSize={11.5}
                             fontWeight={700}
                           >
-                            {callout.lines[1]}
+                            {renderSvgLabel(callout.lines[1], 11.5)}
                           </text>
                         </>
                       ) : (
@@ -2044,7 +2077,7 @@ export function LabFigureCanvas({
                           fontSize={12}
                           fontWeight={700}
                         >
-                          {callout.lines[0]}
+                          {renderSvgLabel(callout.lines[0], 12)}
                         </text>
                       )}
                     </g>

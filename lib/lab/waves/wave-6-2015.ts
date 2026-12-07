@@ -324,25 +324,54 @@ export const WAVE_6_2015: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "連半徑 $OC = r$，由 $\\triangle OCE \\sim \\triangle ABE$（AAA）求 $r = 3\\text{ cm}$", en: "Join radius $OC = r$: $\\triangle OCE \\sim \\triangle ABE$ (AAA) gives $r = 3\\text{ cm}$" },
+        title: { "zh-HK": "連半徑 $OC$ 得直角 $\\angle OCE = 90^{\\circ}$，證得 $\\triangle OCE \\sim \\triangle ABE$（AAA）", en: "Join radius $OC$ for $\\angle OCE = 90^{\\circ}$ and prove $\\triangle OCE \\sim \\triangle ABE$ (AAA)" },
         latex: [
-          "\\angle OCE = 90^{\\circ} = \\angle ABE \\; (\\text{切線垂直於半徑}),\\; \\angle E \\text{ 為公共角} \\implies \\triangle OCE \\sim \\triangle ABE \\; (\\text{AAA})",
-          "\\dfrac{OC}{AB} = \\dfrac{CE}{BE} \\implies \\dfrac{r}{6} = \\dfrac{4}{8} \\implies r = 3\\text{ cm} \\quad (\\text{相似三角形對應邊})",
+          "\\angle OCE = 90^{\\circ} = \\angle ABE \\quad (\\text{切線垂直於半徑})",
+          "\\angle OEC = \\angle AEB \\; (\\text{公共角}) \\implies \\triangle OCE \\sim \\triangle ABE \\quad (\\text{AAA})",
         ],
         explanation: {
-          "zh-HK": "連圓心與切點 $OC$，由切線垂直於半徑得 $\\angle OCE = 90^{\\circ}$，兩直角三角形共角 $\\angle E$ 成 AAA 相似，由對應邊比例立即解出半徑 $r = 3\\text{ cm}$。",
-          en: "Joining $OC$ gives $\\angle OCE = 90^{\\circ}$ (tangent $\\perp$ radius), so $\\triangle OCE \\sim \\triangle ABE$ (AAA) yields $\\frac{r}{6} = \\frac{4}{8} \\implies r = 3\\text{ cm}$.",
+          "zh-HK": "連接圓心 $O$ 至切點 $C$。由切線垂直於半徑得 $\\angle OCE = 90^{\\circ} = \\angle ABE$，加上兩直角三角形共用銳角 $\\angle E$，故 $\\triangle OCE \\sim \\triangle ABE$（AAA）。",
+          en: "Join centre $O$ to tangent point $C$. By tangent $\\perp$ radius, $\\angle OCE = 90^{\\circ} = \\angle ABE$, and with common $\\angle E$ we obtain $\\triangle OCE \\sim \\triangle ABE$ (AAA).",
         },
-        highlightId: "h-fwd-15q40-3",
+        highlightId: "h-fwd-15q40-3a",
+        proofReasons: [
+          { id: "tangent-perp-radius", zh: "切線垂直於半徑", en: "tangent ⊥ radius" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
         reasonChips: [
           {
-            id: "rc-15q40-f3",
-            label: { "zh-HK": "相似三角形對應邊 (r = 3 cm)", en: "AAA + corr. sides (r = 3)" },
-            highlightId: "h-fwd-15q40-3",
+            id: "rc-15q40-f3a",
+            label: { "zh-HK": "切線垂直於半徑＋相似三角形 (AAA)", en: "tangent ⊥ radius + similar △s (AAA)" },
+            highlightId: "h-fwd-15q40-3a",
             derivedOverlay: {
               angles: [
                 { vertex: "C", arm1: "O", arm2: "E", tone: "derived", rightAngle: true, radius: 13 },
               ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "由相似三角形對應邊列比例，解出半徑 $r = 3\\text{ cm}$", en: "Set up corresponding sides of $\\triangle OCE \\sim \\triangle ABE$ to find $r = 3\\text{ cm}$" },
+        latex: [
+          "\\text{設半徑 } OC = r,\\quad \\dfrac{OC}{AB} = \\dfrac{CE}{BE} \\quad (\\text{相似三角形對應邊})",
+          "\\dfrac{r}{6} = \\dfrac{4}{8} \\implies r = 3\\text{ cm}",
+        ],
+        explanation: {
+          "zh-HK": "由 $\\triangle OCE \\sim \\triangle ABE$ 的相似三角形對應邊成比例，代入 $AB = 6$、$CE = 4$ 與 $BE = 8$，解出半徑 $r = 3\\text{ cm}$。",
+          en: "By corresponding sides of similar triangles $\\triangle OCE \\sim \\triangle ABE$, $\\frac{r}{6} = \\frac{4}{8}$, yielding radius $r = 3\\text{ cm}$.",
+        },
+        highlightId: "h-fwd-15q40-3",
+        proofReasons: [
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-15q40-f3",
+            label: { "zh-HK": "相似三角形對應邊 (r = 3 cm)", en: "corr. sides, ~ △s (r = 3)" },
+            highlightId: "h-fwd-15q40-3",
+            derivedOverlay: {
               segments: [
                 { a: "O", b: "C", tone: "derived", strokeHidden: true, label: "r = 3", labelOffset: [22, -6] },
               ],
@@ -351,7 +380,7 @@ export const WAVE_6_2015: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
+        step: 5,
         title: { "zh-HK": "乘以 $2$ 得出直徑 $BD = 6\\text{ cm}$", en: "Double the radius to conclude $BD = 6\\text{ cm}$" },
         latex: "BD = 2r = 2 \\times 3 = 6\\text{ cm} \\quad (\\text{選 C})",
         explanation: {
@@ -440,9 +469,22 @@ export const WAVE_6_2015: LabPrototype[] = [
           { a: "C", b: "E", tone: "derived", label: "4", labelOffset: [-12, -14] },
         ],
       },
+      "h-fwd-15q40-3a": {
+        id: "h-fwd-15q40-3a",
+        caption: { "zh-HK": "連半徑 $OC$ 得 $\\angle OCE = 90^{\\circ} = \\angle ABE$ 與公共角 $\\angle E \\implies \\triangle OCE \\sim \\triangle ABE$（AAA）", en: "$\\angle OCE = \\angle ABE = 90^{\\circ}$ & common $\\angle E \\implies \\triangle OCE \\sim \\triangle ABE$ (AAA)" },
+        polygons: [
+          { points: ["A", "B", "E"], tone: "secondary" },
+          { points: ["O", "C", "E"], tone: "derived" },
+        ],
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "E", tone: "secondary", rightAngle: true, radius: 13 },
+          { vertex: "C", arm1: "O", arm2: "E", tone: "derived", rightAngle: true, radius: 13 },
+          { vertex: "E", arm1: "C", arm2: "O", tone: "derived", radius: 26 },
+        ],
+      },
       "h-fwd-15q40-3": {
         id: "h-fwd-15q40-3",
-        caption: { "zh-HK": "連 $OC$ 得 $\\triangle OCE \\sim \\triangle ABE$（AAA），解得 $r = 3$", en: "$\\triangle OCE \\sim \\triangle ABE \\implies r = 3$" },
+        caption: { "zh-HK": "由 $\\triangle OCE \\sim \\triangle ABE$ 對應邊比 $\\frac{r}{6} = \\frac{4}{8}$ 解得 $r = 3$", en: "Corr. sides of $\\triangle OCE \\sim \\triangle ABE \\implies r = 3$" },
         polygons: [{ points: ["O", "C", "E"], tone: "secondary" }],
         angles: [{ vertex: "C", arm1: "O", arm2: "E", tone: "derived", rightAngle: true, radius: 13 }],
         segments: [{ a: "O", b: "C", tone: "derived", label: "r = 3", labelOffset: [22, -6] }],
@@ -1189,6 +1231,7 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "Butterfly $\\triangle ADE \\sim \\triangle GCE$ gives $AD:CG = 2:3$, and $BC = AD$ gives $BC:CG = 2:3$.",
         },
         highlightId: "h-fwd-15q17-2",
+        calloutOffset: [135, 4],
         reasonChips: [
           {
             id: "rc-15q17-f2",

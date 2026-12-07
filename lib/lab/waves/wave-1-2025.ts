@@ -135,6 +135,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Draw chord $AD$ to unlock right angle $\\angle ADC = 90^{\\circ}$ at $D$",
         },
         highlightId: "h-semicircle",
+        calloutOffset: [32, -7],
         reasonChips: [
           {
             id: "rc-q38-25-t1",
@@ -966,6 +967,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Join chord $TV$ and let $\\angle VTR = x$; angles in the same segment give $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$.",
         },
         highlightId: "h-fwd-q22-25-step1",
+        calloutOffset: [-22, -22],
         reasonChips: [
           {
             id: "rc-q22-25-f1a",
@@ -1540,6 +1542,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           to: { "zh-HK": "轉化目標：求直角 △EGD 的直角邊 EG", en: "Goal becomes leg EG of right △EGD" },
         },
         highlightId: "h-draw-eg",
+        calloutOffset: [20, -98],
         reasonChips: [
           {
             id: "rc-q21-25-l0",
@@ -1606,6 +1609,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           to: { "zh-HK": "先鎖定 DE 再求出斜邊 AD", en: "Determine leg DE, then hypotenuse AD" },
         },
         highlightId: "h-tri-ade-sides",
+        calloutOffset: [-89, -74],
         reasonChips: [
           {
             id: "rc-q21-25-l2",
@@ -1668,6 +1672,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Since $\\angle EDG = \\angle EAD$, $\\triangle EGD \\sim \\triangle DEA$ (AAA), yielding $EG = 9\\text{ cm}$ (Option B).",
         },
         highlightId: "h-sim-egd",
+        calloutOffset: [98, 89],
         reasonChips: [
           {
             id: "rc-q21-25-f3",
@@ -1799,8 +1804,8 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$\\triangle EGD \\sim \\triangle DEA$ (AAA): $\\frac{EG}{DE} = \\frac{DE}{AD}$",
         },
         polygons: [
-          { points: ["E", "G", "D"], tone: "derived", label: "小直角" },
-          { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "大直角" },
+          { points: ["E", "G", "D"], tone: "derived", label: "△EDG", labelOffset: [9, 0] },
+          { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "△ADE", labelOffset: [10, 4] },
         ],
         segments: [
           { a: "E", b: "G", tone: "target", dashed: true, label: "EG = ?", labelOffset: [0, -14] },
@@ -1851,8 +1856,8 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Complementary angles give $\\triangle EGD \\sim \\triangle DEA$: $EG = 9$",
         },
         polygons: [
-          { points: ["E", "G", "D"], tone: "derived", label: "小直角" },
-          { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "大直角" },
+          { points: ["E", "G", "D"], tone: "derived", label: "△EDG", labelOffset: [9, 0] },
+          { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "△ADE", labelOffset: [10, 4] },
         ],
         segments: [
           { a: "E", b: "G", tone: "target", dashed: true, label: "EG = 9", labelOffset: [0, -14] },
@@ -2119,6 +2124,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Checking $25^2 + 60^2 = 65^2$ confirms $\\angle XZW = 90^{\\circ}$ (converse of Pyth. theorem), and adjacent angles on straight line $WZY$ give $\\angle XZY = 90^{\\circ}$.",
         },
         highlightId: "h-converse",
+        calloutOffset: [138, 96],
         reasonChips: [
           {
             id: "rc-q18-25-f1",
@@ -2145,6 +2151,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Side proportion plus shared $\\angle Y$ shows $\\triangle WXY \\sim \\triangle XZY$ (ratio of 2 sides, inc. ∠), transferring Step 1's $\\angle XZY = 90^{\\circ}$ to $\\angle WXY = 90^{\\circ}$.",
         },
         highlightId: "h-sas-sim",
+        calloutOffset: [263, -22],
         reasonChips: [
           {
             id: "rc-q18-25-f2",
@@ -2168,6 +2175,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Using both proved right angles from Steps 1–2, complementary acute angles give $\\triangle WXZ \\sim \\triangle XYZ$ (AAA), and corresponding sides yield $XY = 65 \\times \\frac{60}{25} = 156\\text{ cm}$ (Option C).",
         },
         highlightId: "h-mother-child",
+        calloutOffset: [11, 29],
         reasonChips: [
           {
             id: "rc-q18-25-f3",
@@ -2281,8 +2289,8 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Right similarity $\\triangle WXZ \\sim \\triangle XYZ$ (AAA): $\\frac{XY}{65} = \\frac{60}{25} \\implies XY = 156$",
         },
         polygons: [
-          { points: ["W", "X", "Z"], tone: "secondary", label: "△WXZ", labelOffset: [4, 24] },
-          { points: ["X", "Z", "Y"], tone: "derived", label: "XY/65 = 60/25", labelOffset: [10, 14] },
+          { points: ["W", "X", "Z"], tone: "secondary", label: "△WXZ", labelOffset: [-3, 10] },
+          { points: ["X", "Z", "Y"], tone: "derived", label: "XY/65 = 60/25", labelOffset: [41, -134] },
         ],
         segments: [{ a: "X", b: "Y", tone: "target", label: "156", labelOffset: [16, -14] }],
         angles: [

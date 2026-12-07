@@ -34,6 +34,8 @@ export type SvgCalloutData = {
   /** Joined display string for accessibility and assertions. */
   text: string;
   tone: SvgCalloutTone;
+  /** Optional saved viewBox offset [dx, dy] applied on top of automatic collision-avoidance placement. */
+  calloutOffset?: [number, number];
 };
 
 export type SvgCalloutPlacement = {
@@ -63,38 +65,39 @@ const NUMERIC_ARITHMETIC_RE =
 export function stripLatexToUnicode(raw: string): string {
   return String(raw || "")
     .replace(/\$/g, "")
+    .replace(/\\left\b|\\right\b/g, "")
     .replace(/\\because\s*/g, "")
     .replace(/\\therefore\s*/g, "")
     .replace(/\\implies\s*/g, " ⟹ ")
     .replace(/\\Rightarrow\s*/g, " ⟹ ")
-    .replace(/\\to\s*/g, " → ")
+    .replace(/\\to\b\s*/g, " → ")
     .replace(/\\rightarrow\s*/g, " → ")
     .replace(/\\angle\s*/g, "∠")
     .replace(/\\triangle\s*/g, "△")
     .replace(/\\perp\s*/g, " ⊥ ")
     .replace(/\\parallel\s*/g, " // ")
     .replace(/\s*∥\s*/g, " // ")
-    .replace(/\\sim\s*/g, " ∼ ")
-    .replace(/\\cong\s*/g, " ≅ ")
+    .replace(/\\sim\b\s*/g, " ∼ ")
+    .replace(/\\cong\b\s*/g, " ≅ ")
     .replace(/\\cdot\s*/g, "·")
     .replace(/\\times\s*/g, " × ")
-    .replace(/\\div\s*/g, " ÷ ")
-    .replace(/\\neq\s*/g, " ≠ ")
-    .replace(/\\le\s*/g, " ≤ ")
-    .replace(/\\ge\s*/g, " ≥ ")
+    .replace(/\\div\b\s*/g, " ÷ ")
+    .replace(/\\neq\b\s*/g, " ≠ ")
+    .replace(/\\le\b\s*/g, " ≤ ")
+    .replace(/\\ge\b\s*/g, " ≥ ")
     .replace(/\\pi\b/g, "π")
     .replace(/\^\{\s*\\circ\s*\}/g, "°")
     .replace(/\^\\circ/g, "°")
-    .replace(/\\circ/g, "°")
+    .replace(/\\circ\b/g, "°")
     .replace(/\^\{2\}/g, "²")
     .replace(/\^2\b/g, "²")
     .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
-    .replace(/\\left|\\right/g, "")
-    .replace(/\\d?frac\{1\}\{2\}/g, "½")
-    .replace(/\\d?frac\{([^}]+)\}\{([^}]+)\}/g, "$1/$2")
+    .replace(/\\[dt]?frac\{1\}\{2\}/g, "½")
+    .replace(/\\[dt]?frac12\b/g, "½")
+    .replace(/\\[dt]?frac\{([^}]+)\}\{([^}]+)\}/g, "$1/$2")
     .replace(/\\mathrm\{([^}]+)\}/g, "$1")
     .replace(/\\text\{([^}]+)\}/g, "$1")
-    .replace(/\\quad|\\;|\\,|\\!/g, " ")
+    .replace(/\\quad|\\;|\\,|\\!|\\ /g, " ")
     .replace(/[{}]/g, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -333,7 +336,7 @@ function inferSemanticStepReason(
         ? "面積相加"
         : "Sum of areas";
   }
-  if (/兩角|相加|合併|拆成|相減|∠|\\angle/.test(zhHint)) {
+  if (/兩角|∠|\\angle|角/.test(zhHint) && /相加|合併|拆成|相減|差/.test(zhHint)) {
     return /相減|差/.test(zhHint)
       ? zhOnly
         ? "兩角相減"
@@ -342,10 +345,13 @@ function inferSemanticStepReason(
         ? "兩角相加"
         : "Sum of angles";
   }
+  if (/相減|差/.test(zhHint)) {
+    return zhOnly ? "線段相減" : "Difference of lengths";
+  }
   if (/輔助|連|作垂線/.test(zhHint)) {
     return zhOnly ? "添輔助線" : "Auxiliary line";
   }
-  if (/周界|邊長|相加/.test(zhHint)) {
+  if (/周界|邊長|相加|合併/.test(zhHint)) {
     return zhOnly ? "線段合併" : "Sum of lengths";
   }
   return zhOnly ? "代入計算" : "Substitute & solve";
@@ -431,6 +437,34 @@ export function buildSvgCalloutForCard(options: {
           ? "auxiliary"
           : "primary";
 
+  const calloutOffset =
+    translationItem?.calloutOffset ??
+    backwardNode?.calloutOffset ??
+    forwardStep?.calloutOffset ??
+    highlight?.calloutOffset;
+
+  // 0. Explicit per-card custom callout label override (single-language)
+  const customLabel =
+    translationItem?.calloutLabel ??
+    backwardNode?.calloutLabel ??
+    forwardStep?.calloutLabel;
+  if (customLabel) {
+    const rawCustom = stripLatexToUnicode(customLabel[calloutLocale]);
+    const customLines = rawCustom
+      .split(/\s*\/\s*/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 2);
+    if (customLines.length > 0) {
+      return {
+        lines: customLines,
+        text: customLines.join(" / "),
+        tone,
+        calloutOffset,
+      };
+    }
+  }
+
   // 1. Primary source: official HKDSE GeometryProofReason list (single-language, up to 2 stacked lines)
   if (proofReasons.length > 0) {
     const maxChars = zhOnly ? 13 : 26;
@@ -444,7 +478,7 @@ export function buildSvgCalloutForCard(options: {
       if (lines.length >= 2) break;
     }
     if (lines.length > 0) {
-      return { lines, text: lines.join(" / "), tone };
+      return { lines, text: lines.join(" / "), tone, calloutOffset };
     }
   }
 
@@ -499,6 +533,7 @@ export function buildSvgCalloutForCard(options: {
     lines: fallbackLines,
     text: fallbackLines.join(" / "),
     tone,
+    calloutOffset,
   };
 }
 

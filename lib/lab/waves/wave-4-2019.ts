@@ -313,6 +313,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Adding adjacent angles at $A$ gives the tangent-chord angle $\\angle DAT = 22^{\\circ} + 38^{\\circ} = 60^{\\circ}$.",
         },
         highlightId: "h-fwd-19q39-2",
+        calloutOffset: [45, 2],
         reasonChips: [
           {
             id: "rc-19q39-f2",
@@ -335,6 +336,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Since $TA$ is tangent at $A$, angle in the alternate segment gives $\\angle ABD = \\angle DAT = 60^{\\circ}$.",
         },
         highlightId: "h-fwd-19q39-3",
+        calloutOffset: [-122, -71],
         reasonChips: [
           {
             id: "rc-19q39-f3",
@@ -357,6 +359,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "In $\\triangle ABD$, $\\angle ADB = 180^{\\circ} - 64^{\\circ} - 60^{\\circ} = 56^{\\circ}$ by angle sum of triangle (Option B).",
         },
         highlightId: "h-fwd-19q39-4",
+        calloutOffset: [-15, -20],
         reasonChips: [
           {
             id: "rc-19q39-f4",
@@ -469,6 +472,12 @@ export const WAVE_4_2019: LabPrototype[] = [
         id: "h-fwd-19q39-1",
         caption: { "zh-HK": "同弓形內的圓周角得 $\\angle DAE = 22^{\\circ}$", en: "$\\angle DAE = 22^{\\circ}$ (same segment)" },
         circleArcs: [{ centerId: "O", from: "D", to: "E", tone: "secondary" }],
+        segments: [
+          { a: "C", b: "D", tone: "secondary" },
+          { a: "C", b: "E", tone: "secondary" },
+          { a: "A", b: "D", tone: "derived" },
+          { a: "A", b: "E", tone: "derived" },
+        ],
         angles: [{ vertex: "A", arm1: "D", arm2: "E", tone: "derived", radius: 48, label: "22°", labelOffset: [-6, -12] }],
       },
       "h-fwd-19q39-2": {
@@ -1363,7 +1372,7 @@ export const WAVE_4_2019: LabPrototype[] = [
             highlightId: "h-fwd-19q16-1",
             derivedOverlay: {
               segments: [
-                { a: "A", b: "D", tone: "secondary", strokeHidden: true, label: "12", labelOffset: [-108, 18] },
+                { a: "A", b: "D", tone: "secondary", strokeHidden: true, label: "12", labelOffset: [-40, 14] },
                 { a: "E", b: "X", tone: "derived", strokeHidden: true, label: "1", labelOffset: [-14, 0] },
                 { a: "X", b: "A", tone: "derived", strokeHidden: true, label: "6", labelOffset: [-14, 6] },
               ],
@@ -1384,6 +1393,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Sharing height from $A$ with $BX:BD = 1:7$, $\\mathrm{Area}(\\triangle ABD) = 24 \\times 7 = 168$; diagonal bisection gives $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-19q16-2",
+        calloutOffset: [-13, -36],
         reasonChips: [
           {
             id: "rc-19q16-f2",
@@ -1433,6 +1443,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Square parallel sides $EX \\parallel FY$ give $\\triangle BEX \\sim \\triangle BFY$ with side ratio $2:9$, so $\\mathrm{Area}(\\triangle BFY) = 4 \\times (\\frac{9}{2})^2 = 81\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-19q16-4",
+        calloutOffset: [0, -9],
         reasonChips: [
           {
             id: "rc-19q16-f4",
@@ -1440,7 +1451,7 @@ export const WAVE_4_2019: LabPrototype[] = [
             highlightId: "h-fwd-19q16-4",
             derivedOverlay: {
               polygons: [
-                { points: ["B", "F", "Y"], tone: "derived", strokeHidden: true, label: "81 cm²", labelOffset: [-34, 6] },
+                { points: ["B", "F", "Y"], tone: "derived", strokeHidden: true, label: "81 cm²", labelOffset: [-42, 0] },
               ],
             },
           },
@@ -1455,6 +1466,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Subtracting $\\triangle BFY = 81$ from $\\triangle BCD = 168$ leaves $\\mathrm{Area}(CDYF) = 87\\text{ cm}^2$ (Option D).",
         },
         highlightId: "h-fwd-19q16-5",
+        calloutOffset: [-86, -83],
         reasonChips: [
           {
             id: "rc-19q16-f5",
@@ -1529,7 +1541,7 @@ export const WAVE_4_2019: LabPrototype[] = [
         caption: { "zh-HK": "補減策略：$\\mathrm{Area}(CDYF) = \\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BFY)$", en: "Subtraction plan: $CDYF = \\triangle BCD - \\triangle BFY$" },
         polygons: [
           { points: ["C", "D", "Y", "F"], tone: "target", label: "?" },
-          { points: ["B", "F", "Y"], tone: "secondary", dashed: true, label: "扣去 △BFY", labelOffset: [-34, 6] },
+          { points: ["B", "F", "Y"], tone: "secondary", dashed: true, label: "扣去 △BFY", labelOffset: [-42, 0] },
         ],
       },
       "h-t-bf-16": {
@@ -1540,14 +1552,14 @@ export const WAVE_4_2019: LabPrototype[] = [
           { points: ["D", "A", "X"], tone: "secondary" },
         ],
         segments: [
-          { a: "A", b: "D", tone: "secondary", label: "12", labelOffset: [-108, 18] },
+          { a: "A", b: "D", tone: "secondary", label: "12", labelOffset: [-40, 14] },
         ],
       },
       "h-t-nested": {
         id: "h-t-nested",
         caption: { "zh-HK": "母子相似 $\\triangle BEX \\sim \\triangle BFY$（$2:9$）：$4 \\times (\\frac{9}{2})^2 = 81$", en: "Nested $\\triangle BEX \\sim \\triangle BFY$ ($2:9$): $81\\text{ cm}^2$" },
         polygons: [
-          { points: ["B", "F", "Y"], tone: "derived", label: "81 cm²", labelOffset: [-34, 6] },
+          { points: ["B", "F", "Y"], tone: "derived", label: "81 cm²", labelOffset: [-42, 0] },
           { points: ["B", "E", "X"], tone: "secondary", label: "4", labelOffset: [-2, -6] },
         ],
       },
@@ -1559,7 +1571,7 @@ export const WAVE_4_2019: LabPrototype[] = [
           { points: ["D", "A", "X"], tone: "secondary" },
         ],
         segments: [
-          { a: "A", b: "D", tone: "secondary", label: "12", labelOffset: [-108, 18] },
+          { a: "A", b: "D", tone: "secondary", label: "12", labelOffset: [-40, 14] },
           { a: "E", b: "X", tone: "derived", label: "1", labelOffset: [-14, 0] },
           { a: "X", b: "A", tone: "derived", label: "6", labelOffset: [-14, 6] },
         ],
@@ -1584,7 +1596,7 @@ export const WAVE_4_2019: LabPrototype[] = [
         id: "h-fwd-19q16-4",
         caption: { "zh-HK": "母子相似 $2:9$ 放大面積得 $\\triangle BFY = 81\\text{ cm}^2$", en: "Nested similarity $2:9$ gives $\\triangle BFY = 81\\text{ cm}^2$" },
         polygons: [
-          { points: ["B", "F", "Y"], tone: "derived", label: "81 cm²", labelOffset: [-34, 6] },
+          { points: ["B", "F", "Y"], tone: "derived", label: "81 cm²", labelOffset: [-42, 0] },
           { points: ["B", "E", "X"], tone: "secondary" },
         ],
       },
@@ -1593,7 +1605,7 @@ export const WAVE_4_2019: LabPrototype[] = [
         caption: { "zh-HK": "相減得四邊形 $CDYF = 168 - 81 = 87\\text{ cm}^2$", en: "$\\mathrm{Area}(CDYF) = 168 - 81 = 87\\text{ cm}^2$" },
         polygons: [
           { points: ["C", "D", "Y", "F"], tone: "target", label: "87 cm²" },
-          { points: ["B", "F", "Y"], tone: "secondary", dashed: true, label: "81", labelOffset: [-34, 6] },
+          { points: ["B", "F", "Y"], tone: "secondary", dashed: true, label: "81", labelOffset: [-42, 0] },
         ],
       },
     },

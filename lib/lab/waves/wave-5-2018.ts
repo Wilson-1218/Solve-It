@@ -1905,6 +1905,7 @@ export const WAVE_5_2018: LabPrototype[] = [
           en: "Since $AB = AD$ and $AE = AF$, $BE = DF$. With $\\angle B = \\angle D$ and $BC = DC$, $\\triangle EBC \\cong \\triangle FDC$ (SAS).",
         },
         highlightId: "h-fwd-18q18-2",
+        calloutOffset: [133, -20],
         reasonChips: [
           {
             id: "rc-18q18-f2",

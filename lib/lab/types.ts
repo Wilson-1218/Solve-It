@@ -68,6 +68,7 @@ export type HighlightSpec = {
   angles?: HighlightAngle[];
   circleArcs?: HighlightCircleArc[];
   points?: HighlightPoint[];
+  calloutOffset?: [number, number];
 };
 
 export type LabOverlaySpec = Omit<HighlightSpec, "id" | "caption">;
@@ -119,6 +120,8 @@ export type LabTranslationItem = {
   highlightId: string;
   reasonChips: LabReasonChip[];
   proofReasons?: GeometryProofReason[];
+  calloutOffset?: [number, number];
+  calloutLabel?: LabLocaleText;
 };
 
 export type LabReasoningLink = {
@@ -141,6 +144,8 @@ export type LabBackwardNode = {
   reasonChips: LabReasonChip[];
   proofReasons?: GeometryProofReason[];
   unlockAuxOps?: Array<Record<string, unknown>>;
+  calloutOffset?: [number, number];
+  calloutLabel?: LabLocaleText;
 };
 
 export type LabForwardStep = {
@@ -151,6 +156,8 @@ export type LabForwardStep = {
   highlightId: string;
   reasonChips: LabReasonChip[];
   proofReasons?: GeometryProofReason[];
+  calloutOffset?: [number, number];
+  calloutLabel?: LabLocaleText;
 };
 
 export type LabDistractor = {

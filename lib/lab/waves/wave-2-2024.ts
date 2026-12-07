@@ -735,6 +735,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           },
         },
         highlightId: "h-t-p-line",
+        calloutOffset: [156, 37],
         reasonChips: [
           {
             id: "rc-24q22-l0",
@@ -775,6 +776,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           },
         },
         highlightId: "h-t-diam",
+        calloutOffset: [-10, 13],
         reasonChips: [
           {
             id: "rc-24q22-l1",
@@ -852,6 +854,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Along straight diameter $AOC$, $\\angle BOP$ is the exterior angle of $\\triangle OAB$.",
         },
         highlightId: "h-fwd-24q22-2",
+        calloutOffset: [-58, -5],
         reasonChips: [
           {
             id: "rc-24q22-f2",
@@ -874,6 +877,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "In $\\triangle OPB$, exterior angle $\\angle APD = 92^{\\circ} + 16^{\\circ} = 108^{\\circ}$ (Option B).",
         },
         highlightId: "h-fwd-24q22-3",
+        calloutOffset: [160, 24],
         reasonChips: [
           {
             id: "rc-24q22-f3",
@@ -1381,6 +1385,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Parallelogram $AMFE$ gives $MF = AE = 3$ parts, so $CF = 1$ and $BF = 5$ parts.",
         },
         highlightId: "h-fwd-24q17-1",
+        calloutOffset: [20, 2],
         reasonChips: [
           {
             id: "rc-24q17-f1",
@@ -1406,6 +1411,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Side ratio $2:5$ scales area by $(5/2)^2$, giving $\\mathrm{Area}(\\triangle BFG)=25$ and $\\mathrm{Area}(MFGH)=21$.",
         },
         highlightId: "h-fwd-24q17-2",
+        calloutOffset: [-8, -18],
         reasonChips: [
           {
             id: "rc-24q17-f2",
@@ -1413,7 +1419,7 @@ export const WAVE_2_2024: LabPrototype[] = [
             highlightId: "h-fwd-24q17-2",
             derivedOverlay: {
               polygons: [
-                { points: ["B", "F", "G"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BFG = 25", labelOffset: [28, 6] },
+                { points: ["B", "F", "G"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BFG = 25", labelOffset: [28, -10] },
               ],
             },
           },
@@ -1432,6 +1438,8 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Comparing unit-squares: $\\triangle BFG$ equals $\\frac{1}{2}(5)(2)=5$ square-units $=25$, so $1$ unit $=5\\text{ cm}^2$ and $AMFE$ ($3\\times 4=12$ units) $= 60\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-24q17-3",
+        calloutOffset: [8, 4],
+        calloutLabel: { "zh-HK": "面積相加", en: "Sum of areas" },
         reasonChips: [
           {
             id: "rc-24q17-f3",
@@ -1598,7 +1606,7 @@ export const WAVE_2_2024: LabPrototype[] = [
         caption: { "zh-HK": "相似面積比 $(5/2)^2$ 得 $\\mathrm{Area}(\\triangle BFG) = 25\\text{ cm}^2$", en: "Area scaling gives $\\mathrm{Area}(\\triangle BFG) = 25\\text{ cm}^2$" },
         polygons: [
           { points: ["B", "M", "H"], tone: "secondary", label: "4" },
-          { points: ["B", "F", "G"], tone: "derived", label: "△BFG = 25", labelOffset: [28, 6] },
+          { points: ["B", "F", "G"], tone: "derived", label: "△BFG = 25", labelOffset: [28, -10] },
         ],
       },
       "h-fwd-24q17-3": {

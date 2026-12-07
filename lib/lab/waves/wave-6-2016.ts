@@ -1265,6 +1265,7 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "Three congruent squares give $AD:AE:AH = 1:2:3$ and AAA similarity, so areas are $m$, $4m$, and $9m$.",
         },
         highlightId: "h-fwd-16q20-1",
+        calloutOffset: [-47, -118],
         reasonChips: [
           {
             id: "rc-16q20-f1",
@@ -1287,6 +1288,7 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "Subtracting $\\triangle ADP = m$ from $\\triangle AEQ = 4m$ leaves $\\mathrm{Area}(DEQP) = 3m$.",
         },
         highlightId: "h-fwd-16q20-2",
+        calloutOffset: [128, -141],
         reasonChips: [
           {
             id: "rc-16q20-f2",
@@ -1302,6 +1304,34 @@ export const WAVE_6_2016: LabPrototype[] = [
       },
       {
         step: 3,
+        title: { "zh-HK": "由 $\\triangle ADP \\sim \\triangle AHG$（邊比 $1:3$）求出 $\\mathrm{Area}(\\triangle AHG) = 9m$", en: "From $\\triangle ADP \\sim \\triangle AHG$ ($1:3$), find $\\mathrm{Area}(\\triangle AHG) = 9m$" },
+        latex: [
+          "\\dfrac{\\mathrm{Area}(\\triangle AHG)}{\\mathrm{Area}(\\triangle ADP)} = \\left(\\dfrac{AH}{AD}\\right)^2 = \\left(\\dfrac{3}{1}\\right)^2 = 9 \\quad (\\text{相似三角形面積比})",
+          "\\therefore \\mathrm{Area}(\\triangle AHG) = 9 \\times \\mathrm{Area}(\\triangle ADP) = 9m",
+        ],
+        explanation: {
+          "zh-HK": "在母子相似 $\\triangle ADP \\sim \\triangle AHG$ 中，對應邊比 $AD : AH = 1 : 3$，故面積比等於邊比平方 $1 : 9$，立得大直角三角形 $\\mathrm{Area}(\\triangle AHG) = 9m$。",
+          en: "Since $\\triangle ADP \\sim \\triangle AHG$ with side ratio $AD : AH = 1 : 3$, the ratio of areas is $1^2 : 3^2 = 1 : 9$, giving $\\mathrm{Area}(\\triangle AHG) = 9m$.",
+        },
+        highlightId: "h-fwd-16q20-ahg",
+        proofReasons: [
+          { id: "area-ratio-sim", zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-16q20-f3a",
+            label: { "zh-HK": "相似三角形面積比 (△AHG = 9m)", en: "ratio of areas (△AHG = 9m)" },
+            highlightId: "h-fwd-16q20-ahg",
+            derivedOverlay: {
+              polygons: [
+                { points: ["A", "H", "G"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△AHG = 9m", labelOffset: [85, -14] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
         title: { "zh-HK": "由 $\\triangle AHG = 9m$ 推算每個正方形面積為 $6m$", en: "$\\mathrm{Area}(\\triangle AHG) = 9m$ gives each square area $= 6m$" },
         latex: [
           "\\mathrm{Area}(ABGH) = 2 \\times \\mathrm{Area}(\\triangle AHG) = 2 \\times 9m = 18m",
@@ -1326,7 +1356,7 @@ export const WAVE_6_2016: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
+        step: 5,
         title: { "zh-HK": "求出 $\\mathrm{Area}(ABCP) = 5m$ 並寫出面積比 $3 : 5$", en: "Find $\\mathrm{Area}(ABCP) = 5m$ and conclude $3 : 5$" },
         latex: [
           "\\mathrm{Area}(ABCP) = \\mathrm{Area}(ABCD) - \\mathrm{Area}(\\triangle ADP) = 6m - m = 5m",
@@ -1337,6 +1367,7 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "Subtracting $m$ from $6m$ leaves $\\mathrm{Area}(ABCP) = 5m$, giving ratio $3m : 5m = 3 : 5$ (Option C).",
         },
         highlightId: "h-fwd-16q20-4",
+        calloutOffset: [10, -5],
         reasonChips: [
           {
             id: "rc-16q20-f4",
@@ -1421,6 +1452,13 @@ export const WAVE_6_2016: LabPrototype[] = [
         polygons: [
           { points: ["A", "D", "P"], tone: "secondary", label: "m" },
           { points: ["D", "E", "Q", "P"], tone: "target", label: "3m" },
+        ],
+      },
+      "h-fwd-16q20-ahg": {
+        id: "h-fwd-16q20-ahg",
+        caption: { "zh-HK": "$\\triangle ADP \\sim \\triangle AHG$（邊比 $1:3$）$\\implies \\mathrm{Area}(\\triangle AHG) = 9m$", en: "$\\triangle ADP \\sim \\triangle AHG$ ($1:3$) $\\implies \\mathrm{Area}(\\triangle AHG) = 9m$" },
+        polygons: [
+          { points: ["A", "H", "G"], tone: "derived", label: "△AHG = 9m", labelOffset: [85, -14] },
         ],
       },
       "h-fwd-16q20-3": {

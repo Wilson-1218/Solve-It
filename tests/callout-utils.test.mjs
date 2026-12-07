@@ -67,6 +67,7 @@ test("2026 P2 Q38 SVG callout bubbles show pure single-language geometry theorem
     });
 
   const zhCallouts = calloutsFor("zh-HK");
+  assert.equal(zhCallouts.length, 5);
   assert.deepEqual(zhCallouts[0]?.lines, ["直線上的鄰角"]);
   assert.deepEqual(zhCallouts[1]?.lines, ["三角形內角和"]);
   assert.equal(zhCallouts[2]?.lines.length, 2);
@@ -75,7 +76,8 @@ test("2026 P2 Q38 SVG callout bubbles show pure single-language geometry theorem
       zhCallouts[2]?.lines.includes("交錯弓形的圓周角"),
     `Expected 2 stacked theorems on Step 3, got: ${JSON.stringify(zhCallouts[2])}`,
   );
-  assert.deepEqual(zhCallouts[3]?.lines, ["同弓形內的圓周角"]);
+  assert.deepEqual(zhCallouts[3]?.lines, ["三角形內角和"]);
+  assert.deepEqual(zhCallouts[4]?.lines, ["同弓形內的圓周角"]);
   // No numeric angle value duplication in theorem bubbles
   for (const c of zhCallouts) {
     assert.ok(!/\b(?:95|62|56)\b/.test(c?.text || ""), `Unexpected angle number in theorem bubble: ${c?.text}`);
@@ -83,6 +85,7 @@ test("2026 P2 Q38 SVG callout bubbles show pure single-language geometry theorem
   }
 
   const enCallouts = calloutsFor("en");
+  assert.equal(enCallouts.length, 5);
   assert.deepEqual(enCallouts[0]?.lines, ["adj. ∠s on st. line"]);
   assert.deepEqual(enCallouts[1]?.lines, ["∠ sum of △"]);
   assert.equal(enCallouts[2]?.lines.length, 2);
@@ -91,7 +94,8 @@ test("2026 P2 Q38 SVG callout bubbles show pure single-language geometry theorem
       enCallouts[2]?.lines.includes("∠ in alt. segment"),
     `Expected 2 stacked EN reasons on Step 3, got: ${JSON.stringify(enCallouts[2])}`,
   );
-  assert.deepEqual(enCallouts[3]?.lines, ["∠s in the same segment"]);
+  assert.deepEqual(enCallouts[3]?.lines, ["∠ sum of △"]);
+  assert.deepEqual(enCallouts[4]?.lines, ["∠s in the same segment"]);
   for (const c of enCallouts) {
     assert.ok(!/[\u4e00-\u9fff]/.test(c?.text || ""), `EN bubble should not mix Chinese: ${c?.text}`);
   }

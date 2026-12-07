@@ -1790,6 +1790,7 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Diagonal $PR$ halves $PQRS$, so $\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-23q17-1",
+        calloutOffset: [1, -8],
         reasonChips: [
           {
             id: "rc-23q17-f1",
@@ -1797,7 +1798,7 @@ export const WAVE_2_2023: LabPrototype[] = [
             highlightId: "h-fwd-23q17-1",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "S", "R"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [40, -121] },
+                { points: ["P", "S", "R"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-18, 2] },
               ],
             },
           },
@@ -1815,6 +1816,7 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Alternate and vertical angles prove $\\triangle PXY \\sim \\triangle RSY$, linking $XY/SY = PY/RY$.",
         },
         highlightId: "h-fwd-23q17-2",
+        calloutOffset: [114, -75],
         reasonChips: [
           {
             id: "rc-23q17-f2",
@@ -1972,7 +1974,7 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "h-t-half",
         caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$", en: "Diagonal $PR$ halves area: $\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "derived", dashed: true, label: "△PSR = 90", labelOffset: [40, -121] },
+          { points: ["P", "S", "R"], tone: "derived", dashed: true, label: "△PSR = 90", labelOffset: [-18, 2] },
           { points: ["P", "Q", "R"], tone: "secondary", dashed: true },
         ],
         segments: [{ a: "P", b: "R", tone: "derived" }],
@@ -2002,7 +2004,7 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "h-b-23q17-l0",
         caption: { "zh-HK": "因 $\\triangle PSR = 90$，設 $\\mathrm{Area}(\\triangle PSY) = m$，故 $\\mathrm{Area}(\\triangle RSY) = 90 - m$", en: "Since $\\triangle PSR = 90$, let $\\mathrm{Area}(\\triangle PSY) = m$ so $\\mathrm{Area}(\\triangle RSY) = 90 - m$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [40, -121] },
+          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-18, 2] },
           { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
           { points: ["R", "S", "Y"], tone: "target", label: "90 − m" },
         ],
@@ -2012,7 +2014,7 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "h-b-23q17-l1",
         caption: { "zh-HK": "在圖中同時看三塊面積 $32$、$m$ 與 $90 - m$，沿 $SX$ 與 $PR$ 取同高面積比", en: "Compare $32$, $m$, and $90 - m$ along lines $SX$ and $PR$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [40, -121] },
+          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-18, 2] },
           { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
           { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
           { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "90 − m" },
@@ -2062,7 +2064,7 @@ export const WAVE_2_2023: LabPrototype[] = [
       "h-fwd-23q17-1": {
         id: "h-fwd-23q17-1",
         caption: { "zh-HK": "對角線平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$", en: "$\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$" },
-        polygons: [{ points: ["P", "S", "R"], tone: "derived", label: "△PSR = 90", labelOffset: [40, -121] }],
+        polygons: [{ points: ["P", "S", "R"], tone: "derived", label: "△PSR = 90", labelOffset: [-18, 2] }],
       },
       "h-fwd-23q17-2": {
         id: "h-fwd-23q17-2",

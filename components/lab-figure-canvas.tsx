@@ -586,13 +586,24 @@ export function LabFigureCanvas({
     [templateOps, allPossibleMarkOps, fixedCrop, model.pointsById],
   );
 
+  const effectiveAllowedNumbers = useMemo(() => {
+    if (!model.figureTexts?.length) return allowedGivenNumbers;
+    const merged = new Set(allowedGivenNumbers);
+    for (const tx of model.figureTexts) {
+      for (const m of tx.matchAll(/\d+(?:\.\d+)?/g)) {
+        merged.add(m[0]);
+      }
+    }
+    return merged;
+  }, [allowedGivenNumbers, model.figureTexts]);
+
   const normalizedHighlight = useMemo(
     () =>
       normalizeHighlightForStage(activeHighlight, {
         stage,
-        allowedGivenNumbers,
+        allowedGivenNumbers: effectiveAllowedNumbers,
       }),
-    [activeHighlight, stage, allowedGivenNumbers],
+    [activeHighlight, stage, effectiveAllowedNumbers],
   );
 
   const activeVertexLabels = useMemo(() => {

@@ -25,6 +25,7 @@ import {
   extractGeometryProofReasons,
   resolveCardProofReasons,
 } from "../lib/lab/geometry-reasons.ts";
+import { extractAllowedGivenNumbers } from "../lib/lab/highlight-sanitize.ts";
 import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
@@ -636,4 +637,79 @@ test("geometry proof reason extractor maps HKDSE reasons accurately and covers a
     assert.ok(cardsWithReasons >= 4, `${proto.id}: expected >= 4 cards with proof reasons, got ${cardsWithReasons}`);
   }
 });
+
+test("every Stage 3 backwardNode across all 64 questions has plain-Unicode bilingual reasoning and Stages 2–3 have zero computed numeric spoilers", () => {
+  const numRe = /\b\d+(?:\.\d+)?\b/g;
+  const universalConstants = new Set(["0", "1", "2", "3", "4", "5", "60", "90", "180", "360"]);
+  let totalBackwardNodes = 0;
+
+  for (const proto of LAB_PROTOTYPES) {
+    const q = bank.find((item) => item.id === proto.questionId);
+    assert.ok(q, `Missing bank question for ${proto.questionId}`);
+    const model = buildLabFigureModel(q.figure?.ops || []);
+    const allowed = extractAllowedGivenNumbers(proto.directMarks, [
+      q.stem,
+      q.stemZh,
+      ...(model.figureTexts || []),
+    ]);
+
+    const assertNoComputedSpoiler = (label, text) => {
+      const unexpected = [...String(text || "").matchAll(numRe)]
+        .map((m) => m[0])
+        .filter((n) => !allowed.has(n) && !universalConstants.has(n));
+      assert.equal(
+        unexpected.length,
+        0,
+        `${proto.questionId} ${label} leaks computed numeric spoiler(s) ${JSON.stringify(unexpected)}: ${text}`,
+      );
+    };
+
+    for (const t of proto.translations) {
+      assertNoComputedSpoiler(`T:${t.id}.translation.zh`, t.translation["zh-HK"]);
+      assertNoComputedSpoiler(`T:${t.id}.translation.en`, t.translation.en);
+      assertNoComputedSpoiler(`T:${t.id}.figureAction.zh`, t.figureAction["zh-HK"]);
+      assertNoComputedSpoiler(`T:${t.id}.figureAction.en`, t.figureAction.en);
+      for (const chip of t.reasonChips) {
+        assertNoComputedSpoiler(`T:${t.id}.chip.${chip.id}.zh`, chip.label["zh-HK"]);
+        assertNoComputedSpoiler(`T:${t.id}.chip.${chip.id}.en`, chip.label.en);
+      }
+    }
+
+    for (const node of proto.backwardNodes) {
+      totalBackwardNodes += 1;
+      assert.ok(node.reasoning, `${proto.questionId} ${node.id}: missing bilingual reasoning link`);
+      for (const slot of ["from", "theorem", "to"]) {
+        for (const loc of ["zh-HK", "en"]) {
+          const val = node.reasoning[slot]?.[loc];
+          assert.ok(
+            typeof val === "string" && val.trim().length > 0,
+            `${proto.questionId} ${node.id}: empty reasoning.${slot}.${loc}`,
+          );
+          assert.ok(
+            !/[$\\]/.test(val),
+            `${proto.questionId} ${node.id}: reasoning.${slot}.${loc} must use plain Unicode (no $ or \\): ${val}`,
+          );
+          assertNoComputedSpoiler(`B:${node.id}.reasoning.${slot}.${loc}`, val);
+        }
+      }
+      assertNoComputedSpoiler(`B:${node.id}.targetExpr.zh`, node.targetExpr["zh-HK"]);
+      assertNoComputedSpoiler(`B:${node.id}.targetExpr.en`, node.targetExpr.en);
+      assertNoComputedSpoiler(`B:${node.id}.questionPrompt.zh`, node.questionPrompt["zh-HK"]);
+      assertNoComputedSpoiler(`B:${node.id}.questionPrompt.en`, node.questionPrompt.en);
+      assertNoComputedSpoiler(`B:${node.id}.move.zh`, node.move["zh-HK"]);
+      assertNoComputedSpoiler(`B:${node.id}.move.en`, node.move.en);
+      if (node.needsLabel) {
+        assertNoComputedSpoiler(`B:${node.id}.needsLabel.zh`, node.needsLabel["zh-HK"]);
+        assertNoComputedSpoiler(`B:${node.id}.needsLabel.en`, node.needsLabel.en);
+      }
+      for (const chip of node.reasonChips) {
+        assertNoComputedSpoiler(`B:${node.id}.chip.${chip.id}.zh`, chip.label["zh-HK"]);
+        assertNoComputedSpoiler(`B:${node.id}.chip.${chip.id}.en`, chip.label.en);
+      }
+    }
+  }
+
+  assert.ok(totalBackwardNodes >= 200, `Expected >= 200 backward nodes across 64 questions, got ${totalBackwardNodes}`);
+});
+
 

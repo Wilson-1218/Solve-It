@@ -101,18 +101,18 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "$I$ is the in-centre of $\\triangle QRS \\implies RI$ bisects $\\angle QRS$",
         },
         translation: {
-          "zh-HK": "三角形的內心是三條內角平分線的交點！所以 $RI$ 直接把 $\\angle QRS$ 一分為二，立即得到 $\\angle QRS = 2 \\times 12^{\\circ} = 24^{\\circ}$！",
-          en: "The in-centre lies on the angle bisectors, so $RI$ bisects $\\angle QRS$, giving $\\angle QRS = 2 \\times 12^{\\circ} = 24^{\\circ}$!",
+          "zh-HK": "三角形的內心是三條內角平分線的交點！所以 $RI$ 直接把 $\\angle QRS$ 一分為二，立即得到 $\\angle QRS = 2\\angle IRQ$！",
+          en: "The in-centre lies on the angle bisectors, so $RI$ bisects $\\angle QRS$, giving $\\angle QRS = 2\\angle IRQ$!",
         },
         figureAction: {
-          "zh-HK": "把 $12^{\\circ}$ 放大兩倍，在頂點 $R$ 標出整個 $\\angle SRQ = 24^{\\circ}$",
-          en: "Double $12^{\\circ}$ to mark the full $\\angle SRQ = 24^{\\circ}$ at $R$",
+          "zh-HK": "由角平分線 $RI$ 把 $\\angle IRQ = 12^{\\circ}$ 翻倍對應到整個 $\\angle SRQ$",
+          en: "Double $\\angle IRQ = 12^{\\circ}$ via angle bisector $RI$ to represent the full $\\angle SRQ$",
         },
         highlightId: "h-fwd-14q41-1",
         reasonChips: [
           {
             id: "rc-14q41-t1",
-            label: { "zh-HK": "內心角平分線 (∠QRS = 24°)", en: "angle bisector (24°)" },
+            label: { "zh-HK": "內心角平分線 (∠QRS = 2∠IRQ)", en: "angle bisector (∠QRS = 2∠IRQ)" },
             highlightId: "h-fwd-14q41-1",
           },
         ],
@@ -143,22 +143,22 @@ export const WAVE_7_2014: LabPrototype[] = [
       {
         id: "t-prs-sum",
         cue: {
-          "zh-HK": "大三角形 $\\triangle PRS$ 內角和：$x + (70^{\\circ} + x) + 24^{\\circ} = 180^{\\circ}$",
-          en: "Angle sum of $\\triangle PRS$: $x + (70^{\\circ} + x) + 24^{\\circ} = 180^{\\circ}$",
+          "zh-HK": "大三角形 $\\triangle PRS$ 內角和：$x + (70^{\\circ} + x) + \\angle QRS = 180^{\\circ}$",
+          en: "Angle sum of $\\triangle PRS$: $x + (70^{\\circ} + x) + \\angle QRS = 180^{\\circ}$",
         },
         translation: {
-          "zh-HK": "因為 $P$-$Q$-$R$ 共線，$\\triangle PRS$ 的三隻內角分別是 $x$、$70^{\\circ} + x$ 及 $24^{\\circ}$！一步列出三角形內角和方程即解出 $x = 43^{\\circ}$！",
-          en: "Since $PQR$ is straight, the angles of $\\triangle PRS$ are $x$, $70^{\\circ} + x$, and $24^{\\circ}$, solving cleanly to $x = 43^{\\circ}$!",
+          "zh-HK": "因為 $P$-$Q$-$R$ 共線，$\\triangle PRS$ 的三隻內角分別是 $x$、$70^{\\circ} + x$ 及 $\\angle QRS$！一步列出三角形內角和方程即可解出 $x$！",
+          en: "Since $PQR$ is straight, the angles of $\\triangle PRS$ are $x$, $70^{\\circ} + x$, and $\\angle QRS$, setting up one clean equation for $x$!",
         },
         figureAction: {
-          "zh-HK": "標亮大三角形 $\\triangle PRS$ 解方程得 $43^{\\circ}$",
-          en: "Highlight $\\triangle PRS$ and solve $2x = 86^{\\circ} \\implies 43^{\\circ}$",
+          "zh-HK": "標亮大三角形 $\\triangle PRS$，將三隻內角代入 $180^{\\circ}$ 列方程求 $x$",
+          en: "Highlight $\\triangle PRS$ and form the $180^{\\circ}$ angle-sum equation for $x$",
         },
         highlightId: "h-fwd-14q41-3",
         reasonChips: [
           {
             id: "rc-14q41-t3",
-            label: { "zh-HK": "△PRS 內角和 (43°)", en: "∠ sum of △PRS (43°)" },
+            label: { "zh-HK": "△PRS 內角和列方程", en: "∠ sum of △PRS equation" },
             highlightId: "h-fwd-14q41-3",
           },
         ],
@@ -185,6 +185,11 @@ export const WAVE_7_2014: LabPrototype[] = [
           "zh-HK": "分兩支求 $\\angle PRS$ 與 $\\angle RSQ$",
           en: "Find $\\angle PRS$ (A) and $\\angle RSQ$ (B)",
         },
+        reasoning: {
+          from: { "zh-HK": "△PRS 內設 ∠QPS = x、已知 ∠PSQ = 70°、待求 ∠PRS 與 ∠RSQ", en: "In △PRS: let ∠QPS = x, given ∠PSQ = 70°, plus ∠PRS & ∠RSQ" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "Angle sum of △PRS (∠ sum of △)" },
+          to: { "zh-HK": "以 x 列出方程求解 ∠QPS", en: "Equation in x to solve for ∠QPS" },
+        },
         highlightId: "h-fwd-14q41-3",
         reasonChips: [
           {
@@ -200,22 +205,27 @@ export const WAVE_7_2014: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：由內心角平分線得 $\\angle PRS = 2 \\times 12^{\\circ} = 24^{\\circ}$",
-          en: "Branch A reaches givens: in-centre bisector gives $\\angle PRS = 24^{\\circ}$",
+          "zh-HK": "支線 A 到達已知：由內心角平分線得 $\\angle PRS = 2\\angle IRQ$",
+          en: "Branch A reaches givens: in-centre bisector gives $\\angle PRS = 2\\angle IRQ$",
         },
         questionPrompt: {
-          "zh-HK": "$I$ 是 $\\triangle QRS$ 的內心，且 $\\angle IRQ = 12^{\\circ}$，那麼整個 $\\angle QRS$（即 $\\angle PRS$）是多少度？",
-          en: "Since $I$ is the in-centre of $\\triangle QRS$ and $\\angle IRQ = 12^{\\circ}$, what is $\\angle PRS$?",
+          "zh-HK": "$I$ 是 $\\triangle QRS$ 的內心，且 $\\angle IRQ = 12^{\\circ}$，那麼整個 $\\angle QRS$（即 $\\angle PRS$）與 $\\angle IRQ$ 有甚麼關係？",
+          en: "Since $I$ is the in-centre of $\\triangle QRS$ and $\\angle IRQ = 12^{\\circ}$, how does $\\angle PRS$ relate to $\\angle IRQ$?",
         },
         move: {
-          "zh-HK": "內心平分內角，所以 $RI$ 是 $\\angle QRS$ 的角平分線，直接得 $\\angle PRS = 2 \\times 12^{\\circ} = 24^{\\circ}$！",
-          en: "As $RI$ is the angle bisector of $\\angle QRS$, $\\angle PRS = 2 \\times 12^{\\circ} = 24^{\\circ}$!",
+          "zh-HK": "內心平分內角，所以 $RI$ 是 $\\angle QRS$ 的角平分線，直接得 $\\angle PRS = 2\\angle IRQ$（已知 $\\angle IRQ = 12^{\\circ}$）！",
+          en: "As $RI$ bisects $\\angle QRS$, $\\angle PRS = 2\\angle IRQ$ (with given $\\angle IRQ = 12^{\\circ}$)!",
+        },
+        reasoning: {
+          from: { "zh-HK": "I 為 △QRS 內心，已知 ∠IRQ = 12°", en: "In-centre I of △QRS & given ∠IRQ = 12°" },
+          theorem: { "zh-HK": "內心角平分線性質 (in-centre angle bisector)", en: "In-centre lies on angle bisectors" },
+          to: { "zh-HK": "∠PRS = ∠QRS = 2∠IRQ", en: "∠PRS = ∠QRS = 2∠IRQ" },
         },
         highlightId: "h-fwd-14q41-1",
         reasonChips: [
           {
             id: "rc-14q41-l1a",
-            label: { "zh-HK": "角平分線 (∠PRS = 24°)", en: "angle bisector (24°)" },
+            label: { "zh-HK": "角平分線 (∠PRS = 2∠IRQ)", en: "angle bisector (∠PRS = 2∠IRQ)" },
             highlightId: "h-fwd-14q41-1",
           },
         ],
@@ -234,8 +244,13 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "How does tangent-chord angle $\\angle RSQ$ relate to $\\angle QPS = x$?",
         },
         move: {
-          "zh-HK": "由交錯弓形的圓周角知 $\\angle RSQ = \\angle QPS = x$，代入 $\\triangle PRS$ 內角和即得 $x + (70^{\\circ} + x) + 24^{\\circ} = 180^{\\circ} \\implies x = 43^{\\circ}$！",
-          en: "By $\\angle$ in alt. segment, $\\angle RSQ = x$, so $x + (70^{\\circ} + x) + 24^{\\circ} = 180^{\\circ} \\implies x = 43^{\\circ}$!",
+          "zh-HK": "由交錯弓形的圓周角知 $\\angle RSQ = \\angle QPS = x$，代入 $\\triangle PRS$ 內角和即可列出 $x + (70^{\\circ} + x) + \\angle PRS = 180^{\\circ}$ 求解 $x$！",
+          en: "By $\\angle$ in alt. segment, $\\angle RSQ = x$, completing the equation $x + (70^{\\circ} + x) + \\angle PRS = 180^{\\circ}$ for $x$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "切線 RS、弦 QS 與圓周角 ∠QPS = x", en: "Tangent RS, chord QS & inscribed ∠QPS = x" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment)", en: "Angle in alternate segment (∠ in alt. segment)" },
+          to: { "zh-HK": "∠RSQ = ∠QPS = x", en: "∠RSQ = ∠QPS = x" },
         },
         highlightId: "h-fwd-14q41-2",
         reasonChips: [
@@ -509,8 +524,8 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Same arc $AE$: $\\angle ABE = \\angle ADE = 28^{\\circ}$ ($\\angle$s in the same segment)",
         },
         translation: {
-          "zh-HK": "連出 $AB$ 後，你會驚喜發現 $\\angle ABE$ 和已知的 $\\angle ADE = 28^{\\circ}$ 剛好站在同一段劣弧 $AE$ 上！由同弓形內的圓周角立得 $\\angle ABE = 28^{\\circ}$，與 $90^{\\circ}$ 一減即得 $62^{\\circ}$！",
-          en: "Joining $AB$ also puts $\\angle ABE$ on the same arc $AE$ as $\\angle ADE = 28^{\\circ}$ ($\\angle$s in the same segment), so $\\angle CBE = 90^{\\circ} - 28^{\\circ} = 62^{\\circ}$!",
+          "zh-HK": "連出 $AB$ 後，你會驚喜發現 $\\angle ABE$ 和已知的 $\\angle ADE = 28^{\\circ}$ 剛好站在同一段劣弧 $AE$ 上！由同弓形內的圓周角立得 $\\angle ABE = \\angle ADE$，再從半圓直角 $\\angle ABC$ 減去即可求出 $\\angle CBE$！",
+          en: "Joining $AB$ also puts $\\angle ABE$ on the same arc $AE$ as $\\angle ADE = 28^{\\circ}$ ($\\angle$s in the same segment), so $\\angle ABE = \\angle ADE$, and subtracting from $\\angle ABC = 90^{\\circ}$ yields $\\angle CBE$!",
         },
         figureAction: {
           "zh-HK": "把底部的 $28^{\\circ}$ 沿同弧 $AE$ 搬到頂點 $B$ 上側",
@@ -547,6 +562,11 @@ export const WAVE_7_2014: LabPrototype[] = [
           "zh-HK": "分兩支求 $\\angle ABC$ 與 $\\angle ABE$",
           en: "Find $\\angle ABC$ (A) and $\\angle ABE$ (B)",
         },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 AB 分割出的 ∠ABC 與 ∠ABE", en: "Auxiliary chord AB splitting ∠ABC into ∠ABE and ∠CBE" },
+          theorem: { "zh-HK": "角度差關係 (∠CBE = ∠ABC − ∠ABE)", en: "Angle subtraction (∠CBE = ∠ABC − ∠ABE)" },
+          to: { "zh-HK": "目標角 ∠CBE", en: "Target angle ∠CBE" },
+        },
         unlockAuxOps: [
           { op: "addSegment", a: "A", b: "B", role: "solution", solutionStep: 1 },
         ],
@@ -576,6 +596,11 @@ export const WAVE_7_2014: LabPrototype[] = [
           "zh-HK": "由半圓上的圓周角直接得 $\\angle ABC = 90^{\\circ}$！",
           en: "By $\\angle$ in semi-circle, $\\angle ABC = 90^{\\circ}$!",
         },
+        reasoning: {
+          from: { "zh-HK": "直徑 AC 與圓周點 B（已連弦 AB）", en: "Diameter AC & point B on circle (chord AB joined)" },
+          theorem: { "zh-HK": "半圓上的圓周角 (∠ in semi-circle)", en: "Angle in semi-circle (∠ in semi-circle)" },
+          to: { "zh-HK": "∠ABC = 90°", en: "∠ABC = 90°" },
+        },
         highlightId: "h-fwd-14q20-1",
         reasonChips: [
           {
@@ -595,12 +620,17 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Branch B reaches givens: $\\angle$s in the same segment give $\\angle ABE = 28^{\\circ}$",
         },
         questionPrompt: {
-          "zh-HK": "$\\angle ABE$ 與已知的 $\\angle ADE = 28^{\\circ}$ 同對哪一段弧？相減後得 $\\angle CBE$ 是多少度？",
-          en: "Both $\\angle ABE$ and $\\angle ADE$ stand on arc $AE$—subtract from $90^{\\circ}$!",
+          "zh-HK": "$\\angle ABE$ 與已知的 $\\angle ADE = 28^{\\circ}$ 同對哪一段弧？如何與 $\\angle ABC = 90^{\\circ}$ 結合求 $\\angle CBE$？",
+          en: "Which arc do $\\angle ABE$ and $\\angle ADE = 28^{\\circ}$ share, and how do we combine it with $\\angle ABC = 90^{\\circ}$?",
         },
         move: {
-          "zh-HK": "同對劣弧 $AE$，由同弓形內的圓周角得 $\\angle ABE = 28^{\\circ}$，故 $\\angle CBE = 90^{\\circ} - 28^{\\circ} = 62^{\\circ}$！",
-          en: "Standing on arc $AE$, $\\angle ABE = 28^{\\circ}$, so $\\angle CBE = 90^{\\circ} - 28^{\\circ} = 62^{\\circ}$!",
+          "zh-HK": "同對劣弧 $AE$，由同弓形內的圓周角得 $\\angle ABE = \\angle ADE = 28^{\\circ}$，最後由 $\\angle CBE = \\angle ABC - \\angle ABE$ 即可算出答案！",
+          en: "Standing on arc $AE$, $\\angle$s in the same segment give $\\angle ABE = \\angle ADE = 28^{\\circ}$, so $\\angle CBE = \\angle ABC - \\angle ABE$ completes the chain!",
+        },
+        reasoning: {
+          from: { "zh-HK": "同對劣弧 AE 的圓周角 ∠ADE = 28°", en: "Inscribed ∠ADE = 28° on minor arc AE" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "Angles in the same segment (∠s in the same segment)" },
+          to: { "zh-HK": "∠ABE = ∠ADE = 28°", en: "∠ABE = ∠ADE = 28°" },
         },
         highlightId: "h-fwd-14q20-2",
         reasonChips: [
@@ -882,22 +912,22 @@ export const WAVE_7_2014: LabPrototype[] = [
       {
         id: "t-parallel-slide",
         cue: {
-          "zh-HK": "平行線 $AE \\parallel BD$ 觸發「同底等高」：$\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6$",
-          en: "Parallel $AE \\parallel BD$ gives equal area: $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 6$",
+          "zh-HK": "平行線 $AE \\parallel BD$ 觸發「同底等高」：$\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$",
+          en: "Parallel $AE \\parallel BD$ gives equal area: $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$",
         },
         translation: {
-          "zh-HK": "連出輔助線 $BE$！因為 $\\triangle BDE$ 與 $\\triangle ABD$ 共底 $BD$ 且夾在平行線 $AE \\parallel BD$ 之間，兩者面積完全相等！而 $\\triangle ABD$ 與 $\\triangle BCD$ 同高且底邊比 $3:2$，故面積同為 $4 \\times \\frac{3}{2} = 6\\,\\mathrm{cm}^{2}$！",
-          en: "Join $BE$! Sharing base $BD$ between $AE \\parallel BD$, $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$. By $AB:BC = 3:2$ (equal heights from $D$), both equal $4 \\times \\frac{3}{2} = 6\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "連出輔助線 $BE$！因為 $\\triangle BDE$ 與 $\\triangle ABD$ 共底 $BD$ 且夾在平行線 $AE \\parallel BD$ 之間，兩者面積完全相等！而 $\\triangle ABD$ 與已知 $\\triangle BCD$（$4\\,\\mathrm{cm}^{2}$）同高且底邊比 $AB:BC = 3:2$，故可直接按比例求出 $\\mathrm{Area}(\\triangle BDE)$！",
+          en: "Join $BE$! Sharing base $BD$ between $AE \\parallel BD$, $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$. Since $\\triangle ABD$ and given $\\triangle BCD$ ($4\\,\\mathrm{cm}^{2}$) share the height from $D$ with base ratio $AB:BC = 3:2$, $\\mathrm{Area}(\\triangle BDE)$ follows directly!",
         },
         figureAction: {
-          "zh-HK": "預覽 $BE$，把面積 $6$ 標進狹長三角形 $\\triangle BDE$",
-          en: "Preview $BE$ and mark $\\mathrm{Area}(\\triangle BDE) = 6$",
+          "zh-HK": "預覽 $BE$，把 $\\triangle ABD$ 的面積等積搬進狹長三角形 $\\triangle BDE$",
+          en: "Preview $BE$ and transfer $\\mathrm{Area}(\\triangle ABD)$ onto $\\triangle BDE$",
         },
         highlightId: "h-t-bde",
         reasonChips: [
           {
             id: "rc-14q17-t1",
-            label: { "zh-HK": "同高面積比＋平行線等積 (6)", en: "equal heights + // area (6)" },
+            label: { "zh-HK": "同高面積比＋平行線等積 (△BDE = △ABD)", en: "equal heights + // area (△BDE = △ABD)" },
             highlightId: "h-t-bde",
           },
         ],
@@ -905,22 +935,22 @@ export const WAVE_7_2014: LabPrototype[] = [
       {
         id: "t-sum-bce",
         cue: {
-          "zh-HK": "三塊拼出大塊 $\\triangle BCE$：$4 + 8 + 6 = 18\\,\\mathrm{cm}^{2}$",
-          en: "Sum three pieces to form $\\triangle BCE = 4 + 8 + 6 = 18\\,\\mathrm{cm}^{2}$",
+          "zh-HK": "三塊拼出大塊 $\\triangle BCE = \\triangle BCD + \\triangle CDE + \\triangle BDE$",
+          en: "Combine three pieces to form $\\triangle BCE = \\triangle BCD + \\triangle CDE + \\triangle BDE$",
         },
         translation: {
-          "zh-HK": "連了 $BE$ 之後，$\\triangle BCE$ 剛好被無縫分成三塊已知三角形：$\\triangle BCD (4)$、$\\triangle CDE (8)$ 和剛算出的 $\\triangle BDE (6)$，相加立得 $18\\,\\mathrm{cm}^{2}$！",
-          en: "With $BE$ drawn, $\\triangle BCE$ splits cleanly into $4 + 8 + 6 = 18\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "連了 $BE$ 之後，$\\triangle BCE$ 剛好被無縫分成三塊三角形：已知的 $\\triangle BCD$（$4\\,\\mathrm{cm}^{2}$）、$\\triangle CDE$（$8\\,\\mathrm{cm}^{2}$）和剛連通的 $\\triangle BDE$，相加即得整塊 $\\triangle BCE$ 的面積！",
+          en: "With $BE$ drawn, $\\triangle BCE$ splits cleanly into given $\\triangle BCD$ ($4$), $\\triangle CDE$ ($8$), and $\\triangle BDE$, summing directly to $\\mathrm{Area}(\\triangle BCE)$!",
         },
         figureAction: {
-          "zh-HK": "標亮整塊右側三角形 $\\triangle BCE = 18$",
-          en: "Highlight $\\triangle BCE = 18$",
+          "zh-HK": "標亮整塊右側三角形 $\\triangle BCE$，由三小塊相加得出",
+          en: "Highlight right triangle $\\triangle BCE$ as the sum of its three parts",
         },
         highlightId: "h-fwd-14q17-2",
         reasonChips: [
           {
             id: "rc-14q17-t2",
-            label: { "zh-HK": "△BCE = 4 + 8 + 6 = 18", en: "△BCE = 18" },
+            label: { "zh-HK": "三塊合併求 △BCE", en: "Sum 3 pieces for △BCE" },
             highlightId: "h-fwd-14q17-2",
           },
         ],
@@ -928,22 +958,22 @@ export const WAVE_7_2014: LabPrototype[] = [
       {
         id: "t-base-ratio",
         cue: {
-          "zh-HK": "沿底邊 $AC$ 再用一次 $3:2$ 同高面積比：$\\triangle ABE = 27 \\implies ABDE = 33$",
-          en: "Apply $3:2$ equal-height ratio along $AC$: $\\triangle ABE = 27 \\implies ABDE = 33$",
+          "zh-HK": "沿底邊 $AC$ 再用一次 $AB:BC = 3:2$ 同高面積比，由 $\\triangle BCE$ 推出 $\\triangle ABE$",
+          en: "Apply $AB:BC = 3:2$ equal-height ratio along $AC$ to link $\\triangle BCE$ to $\\triangle ABE$",
         },
         translation: {
-          "zh-HK": "$\\triangle ABE$ 與 $\\triangle BCE$ 共頂點 $E$、底邊在同一直線 $AC$ 上，由同高三角形面積比等於底邊比 $3:2$，得 $\\triangle ABE = 18 \\times \\frac{3}{2} = 27\\,\\mathrm{cm}^{2}$，加上 $\\triangle BDE = 6$ 立得 $33\\,\\mathrm{cm}^{2}$！",
-          en: "$\\triangle ABE$ and $\\triangle BCE$ share vertex $E$ along $AC$ ($3:2$), so $\\mathrm{Area}(\\triangle ABE) = 27\\,\\mathrm{cm}^{2}$, giving $\\mathrm{Area}(ABDE) = 27 + 6 = 33\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "$\\triangle ABE$ 與 $\\triangle BCE$ 共頂點 $E$、底邊在同一直線 $AC$ 上，由同高三角形面積比等於底邊比 $AB:BC = 3:2$，即可由 $\\triangle BCE$ 算出 $\\triangle ABE$，再加上 $\\triangle BDE$ 就得梯形 $ABDE$ 面積！",
+          en: "$\\triangle ABE$ and $\\triangle BCE$ share vertex $E$ along $AC$ ($3:2$), so equal heights determine $\\mathrm{Area}(\\triangle ABE)$ from $\\mathrm{Area}(\\triangle BCE)$; adding $\\mathrm{Area}(\\triangle BDE)$ yields $\\mathrm{Area}(ABDE)$!",
         },
         figureAction: {
-          "zh-HK": "標出 $\\triangle ABE = 27$，拼合梯形得 $33\\,\\mathrm{cm}^{2}$",
-          en: "Mark $\\triangle ABE = 27$ and sum to $33\\,\\mathrm{cm}^{2}$",
+          "zh-HK": "沿 $AC$ 按 $3:2$ 推出 $\\triangle ABE$，再與 $\\triangle BDE$ 拼合梯形 $ABDE$",
+          en: "Scale $\\triangle BCE$ by $3:2$ to $\\triangle ABE$, then combine with $\\triangle BDE$",
         },
         highlightId: "h-fwd-14q17-3",
         reasonChips: [
           {
             id: "rc-14q17-t3",
-            label: { "zh-HK": "同高三角形面積比 (27)", en: "equal heights (27)" },
+            label: { "zh-HK": "同高三角形面積比 (3:2)", en: "equal heights (3:2)" },
             highlightId: "h-fwd-14q17-3",
           },
         ],
@@ -969,6 +999,11 @@ export const WAVE_7_2014: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "先求 $\\triangle BDE$，再由 $\\triangle BCE$ 推 $\\triangle ABE$",
           en: "Find $\\triangle BDE$, then $\\triangle BCE \\to \\triangle ABE$",
+        },
+        reasoning: {
+          from: { "zh-HK": "連輔助線 BE 分割出的 △ABE 與 △BDE", en: "Auxiliary diagonal BE splitting ABDE into △ABE & △BDE" },
+          theorem: { "zh-HK": "圖形面積分割相加 (area partition)", en: "Area addition by diagonal partition" },
+          to: { "zh-HK": "目標梯形面積 Area(ABDE) = △ABE + △BDE", en: "Target Area(ABDE) = Area(△ABE) + Area(△BDE)" },
         },
         unlockAuxOps: [
           { op: "addSegment", a: "B", b: "E", role: "solution", solutionStep: 1 },
@@ -1002,6 +1037,11 @@ export const WAVE_7_2014: LabPrototype[] = [
           "zh-HK": "用平行線 $AE \\parallel BD$ 搬面積求 $\\triangle BDE$",
           en: "Use $AE \\parallel BD$ to find $\\triangle BDE$",
         },
+        reasoning: {
+          from: { "zh-HK": "共頂點 E、底邊比 AB : BC = 3 : 2，且 △BCE = 4 + 8 + △BDE", en: "Common vertex E, AB : BC = 3 : 2 & △BCE = 4 + 8 + △BDE" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, ratio of bases)", en: "Triangles with equal heights (ratio of bases)" },
+          to: { "zh-HK": "由 △BDE 推出 △BCE，再按 3 : 2 推出 △ABE", en: "△BDE determines △BCE, scaling 3 : 2 to △ABE" },
+        },
         highlightId: "h-fwd-14q17-2",
         reasonChips: [
           {
@@ -1016,22 +1056,27 @@ export const WAVE_7_2014: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：$AE \\parallel BD \\implies \\triangle BDE = \\triangle ABD = 4 \\times \\frac{3}{2} = 6$",
-          en: "Reaches givens: $AE \\parallel BD \\implies \\triangle BDE = \\triangle ABD = 6$",
+          "zh-HK": "到達已知：$AE \\parallel BD \\implies \\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = \\frac{3}{2}\\mathrm{Area}(\\triangle BCD)$",
+          en: "Reaches givens: $AE \\parallel BD \\implies \\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = \\frac{3}{2}\\mathrm{Area}(\\triangle BCD)$",
         },
         questionPrompt: {
           "zh-HK": "平行線 $AE \\parallel BD$ 讓 $\\triangle BDE$ 等於哪個以 $AB$ 為底的三角形？它與 $\\triangle BCD = 4$ 的面積比是多少？",
           en: "Which triangle on base $AB$ has the same area as $\\triangle BDE$ via $AE \\parallel BD$?",
         },
         move: {
-          "zh-HK": "共底 $BD$ 夾於平行線 $AE \\parallel BD$，故 $\\triangle BDE = \\triangle ABD$！又 $\\triangle ABD$ 與 $\\triangle BCD$ 同高比 $3:2$，立得 $6\\,\\mathrm{cm}^{2}$！",
-          en: "Sharing base $BD$ between $AE \\parallel BD$, $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD) = 4 \\times \\frac{3}{2} = 6\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "共底 $BD$ 夾於平行線 $AE \\parallel BD$，故 $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$！又 $\\triangle ABD$ 與已知 $\\triangle BCD$（$4\\,\\mathrm{cm}^{2}$）同高且底邊比 $3:2$，全鏈至此接通已知！",
+          en: "Sharing base $BD$ between $AE \\parallel BD$, $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$, which scales $3:2$ from given $\\mathrm{Area}(\\triangle BCD) = 4\\,\\mathrm{cm}^{2}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "AE ∥ BD、AB : BC = 3 : 2 及已知 Area(△BCD) = 4 cm²", en: "AE ∥ BD, AB : BC = 3 : 2 & given Area(△BCD) = 4 cm²" },
+          theorem: { "zh-HK": "同高三角形面積比 + 平行線同底等高 (equal heights + same base & height)", en: "Equal-height ratio + same base between parallel lines" },
+          to: { "zh-HK": "Area(△BDE) = Area(△ABD)", en: "Area(△BDE) = Area(△ABD)" },
         },
         highlightId: "h-fwd-14q17-1",
         reasonChips: [
           {
             id: "rc-14q17-l2",
-            label: { "zh-HK": "平行線同底等高＋同高比 (6)", en: "equal heights (6)" },
+            label: { "zh-HK": "平行線同底等高＋同高比 (3:2)", en: "parallel equal area + equal heights (3:2)" },
             highlightId: "h-fwd-14q17-1",
           },
         ],
@@ -1393,22 +1438,22 @@ export const WAVE_7_2014: LabPrototype[] = [
       {
         id: "t-sas-2",
         cue: {
-          "zh-HK": "神奇 $45^{\\circ}$ 夾角啟動第二對全等 $\\triangle DEF \\cong \\triangle DGF$（SAS）$\\implies \\angle DFE = 70^{\\circ}$",
-          en: "Matching $45^{\\circ}$ triggers second SAS $\\triangle DEF \\cong \\triangle DGF \\implies \\angle DFE = 70^{\\circ}$",
+          "zh-HK": "比對夾角 $\\angle EDF$ 與 $\\angle GDF$ 啟動第二對全等 $\\triangle DEF \\cong \\triangle DGF$（SAS）$\\implies \\angle DFE = \\angle DFC$",
+          en: "Matching included angles $\\angle EDF = \\angle GDF$ triggers second SAS $\\triangle DEF \\cong \\triangle DGF \\implies \\angle DFE = \\angle DFC$",
         },
         translation: {
-          "zh-HK": "一減一加：$\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ} = 45^{\\circ}$，而 $\\angle GDF = 20^{\\circ} + 25^{\\circ} = 45^{\\circ}$！加上 $DE = DG$ 與公共邊 $DF$，由 SAS 得 $\\triangle DEF \\cong \\triangle DGF$，故 $\\angle DFE = \\angle DFC = 90^{\\circ} - 20^{\\circ} = 70^{\\circ}$！",
-          en: "Both $\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ} = 45^{\\circ}$ and $\\angle GDF = 20^{\\circ} + 25^{\\circ} = 45^{\\circ}$! With $DE = DG$ and shared $DF$, $\\triangle DEF \\cong \\triangle DGF$ (SAS), so $\\angle DFE = \\angle DFC = 70^{\\circ}$!",
+          "zh-HK": "比較頂點 $D$ 旁的兩隻夾角：$\\angle EDF = 90^{\\circ} - \\angle ADE - \\angle CDF$，而 $\\angle GDF = \\angle CDF + \\angle CDG$——代入已知 $25^{\\circ}$ 與 $20^{\\circ}$ 會發現兩隻夾角完全相等！加上 $DE = DG$ 與公共邊 $DF$，由 SAS 得 $\\triangle DEF \\cong \\triangle DGF$，故目標 $\\angle DFE = \\angle DFC$，在直角 $\\triangle CDF$ 中即可一步求出！",
+          en: "Compare the two included angles at $D$: $\\angle EDF = 90^{\\circ} - \\angle ADE - \\angle CDF$ and $\\angle GDF = \\angle CDF + \\angle CDG$—both are equal! With $DE = DG$ and shared $DF$, $\\triangle DEF \\cong \\triangle DGF$ (SAS), so $\\angle DFE = \\angle DFC$, found directly in right $\\triangle CDF$!",
         },
         figureAction: {
-          "zh-HK": "標亮對稱全等的 $\\triangle DEF$ 與 $\\triangle DGF$，送出 $70^{\\circ}$",
-          en: "Highlight $\\triangle DEF \\cong \\triangle DGF$ and copy $70^{\\circ}$ to $\\angle DFE$",
+          "zh-HK": "標亮對稱全等的 $\\triangle DEF$ 與 $\\triangle DGF$，把 $\\angle DFC$ 搬到目標 $\\angle DFE$",
+          en: "Highlight $\\triangle DEF \\cong \\triangle DGF$ and transfer $\\angle DFC$ to $\\angle DFE$",
         },
         highlightId: "h-fwd-14q16-3",
         reasonChips: [
           {
             id: "rc-14q16-t2",
-            label: { "zh-HK": "第二次全等 (SAS) → ∠DFE = 70°", en: "Second SAS → 70°" },
+            label: { "zh-HK": "第二次全等 (SAS) → ∠DFE = ∠DFC", en: "Second SAS → ∠DFE = ∠DFC" },
             highlightId: "h-fwd-14q16-3",
           },
         ],
@@ -1424,16 +1469,21 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Goal: copy $\\angle DFE$ to $\\angle DFC$ via congruence $\\triangle DEF \\cong \\triangle DGF$",
         },
         questionPrompt: {
-          "zh-HK": "$\\triangle CDF$ 已經是直角三角形（已知 $20^{\\circ}$），$\angle DFC = 70^{\\circ}$ 垂手可得——怎樣證明 $\\angle DFE = \\angle DFG$？",
-          en: "In right $\\triangle CDF$, $\\angle DFC = 70^{\\circ}$ is instant—how do we show $\\angle DFE = \\angle DFG$?",
+          "zh-HK": "$\\triangle CDF$ 已經是直角三角形（已知 $\\angle CDF = 20^{\\circ}$），$\\angle DFC$ 垂手可得——怎樣證明 $\\angle DFE = \\angle DFG$？",
+          en: "In right $\\triangle CDF$ (given $\\angle CDF = 20^{\\circ}$), $\\angle DFC$ is immediate—how do we show $\\angle DFE = \\angle DFG$?",
         },
         move: {
           "zh-HK": "只要證明 $\\triangle DEF \\cong \\triangle DGF$（SAS）！兩者已經共用公共邊 $DF$，只差證明 $DE = DG$ 和夾角 $\\angle EDF = \\angle GDF$！",
           en: "Prove $\\triangle DEF \\cong \\triangle DGF$ (SAS)! Sharing side $DF$, we just need $DE = DG$ and $\\angle EDF = \\angle GDF$!",
         },
         needsLabel: {
-          "zh-HK": "先證 $DE = DG$ 與 $\\angle EDF = \\angle GDF = 45^{\\circ}$",
-          en: "Prove $DE = DG$ and $\\angle EDF = \\angle GDF = 45^{\\circ}$",
+          "zh-HK": "先證 $DE = DG$ 與夾角 $\\angle EDF = \\angle GDF$",
+          en: "Prove $DE = DG$ and included angles $\\angle EDF = \\angle GDF$",
+        },
+        reasoning: {
+          from: { "zh-HK": "DE = DG、∠EDF = ∠GDF、公共邊 DF 及直角 △CDF（∠CDF = 20°）", en: "DE = DG, ∠EDF = ∠GDF, shared DF & right △CDF (∠CDF = 20°)" },
+          theorem: { "zh-HK": "全等三角形 (SAS) + 全等三角形對應角 + 三角形內角和", en: "Congruent triangles (SAS) + corr. ∠s + ∠ sum of △" },
+          to: { "zh-HK": "目標角 ∠DFE = ∠DFG = ∠DFC", en: "Target ∠DFE = ∠DFG = ∠DFC" },
         },
         highlightId: "h-fwd-14q16-3",
         reasonChips: [
@@ -1457,8 +1507,13 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Rotating $\\triangle ADE$ by $90^{\\circ}$ about $D$ matches which triangle by SAS?",
         },
         move: {
-          "zh-HK": "正方形性質給出 $AD = CD$ 與兩個 $90^{\\circ}$，配已知 $AE = CG$ 立證 $\\triangle ADE \\cong \\triangle CDG$（SAS），同時給出 $DE = DG$ 及 $\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ} = 45^{\\circ} = \\angle GDF$！",
-          en: "By SAS ($AD = CD$, $90^{\\circ}$, $AE = CG$), $\\triangle ADE \\cong \\triangle CDG$, yielding $DE = DG$ and $\\angle EDF = 45^{\\circ} = \\angle GDF$!",
+          "zh-HK": "正方形性質給出 $AD = CD$ 與兩個 $90^{\\circ}$，配已知 $AE = CG$ 立證 $\\triangle ADE \\cong \\triangle CDG$（SAS），同時給出 $DE = DG$ 及 $\\angle ADE = \\angle CDG = 25^{\\circ}$，從而驗出夾角 $\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ}$ 與 $\\angle GDF = 20^{\\circ} + 25^{\\circ}$ 相等！",
+          en: "By SAS ($AD = CD$, $90^{\\circ}$, $AE = CG$), $\\triangle ADE \\cong \\triangle CDG$, yielding $DE = DG$ and $\\angle ADE = 25^{\\circ}$, which confirms $\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ}$ equals $\\angle GDF = 20^{\\circ} + 25^{\\circ}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "正方形 AD = CD、∠DAE = ∠DCG = 90° 及已知 AE = CG、∠CDG = 25°", en: "Square AD = CD, ∠DAE = ∠DCG = 90°, given AE = CG & ∠CDG = 25°" },
+          theorem: { "zh-HK": "正方形性質 + 全等三角形 (SAS)", en: "Properties of square + congruent triangles (SAS)" },
+          to: { "zh-HK": "DE = DG 及 ∠ADE = 25°（進而 ∠EDF = ∠GDF）", en: "DE = DG & ∠ADE = 25° (confirming ∠EDF = ∠GDF)" },
         },
         highlightId: "h-fwd-14q16-1",
         reasonChips: [

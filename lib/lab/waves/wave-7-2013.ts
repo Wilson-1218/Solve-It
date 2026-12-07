@@ -85,22 +85,22 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-centre-bac",
         cue: {
-          "zh-HK": "圓心角 $\\angle BOC = 124^{\\circ}$ 一石二鳥：送圓周角 $\\angle BAC = 62^{\\circ}$ ＋ 等腰底角 $28^{\\circ}$",
-          en: "Centre $\\angle BOC = 124^{\\circ}$ gives both $\\angle BAC = 62^{\\circ}$ and base angle $28^{\\circ}$",
+          "zh-HK": "圓心角 $\\angle BOC = 124^{\\circ}$ 一石二鳥：送圓周角 $\\angle BAC$ ＋ 等腰 $\\triangle OBC$ 底角 $\\angle OCB$",
+          en: "Centre $\\angle BOC = 124^{\\circ}$ gives both inscribed $\\angle BAC$ and base angle $\\angle OCB$",
         },
         translation: {
-          "zh-HK": "$O$ 是圓心，劣弧 $BC$ 的圓心角 $124^{\\circ}$ 除以 $2$ 立得底部圓周角 $\\angle BAC = 62^{\\circ}$（圓心角兩倍於圓周角）；同時連起輔助弦 $BC$，雙半徑 $OB = OC$ 立刻送來等腰底角 $\\angle OCB = (180^{\\circ} - 124^{\\circ}) \\div 2 = 28^{\\circ}$！",
-          en: "Angle at centre twice angle at circumference gives $\\angle BAC = 62^{\\circ}$; joining chord $BC$, equal radii $OB = OC$ give isosceles base angle $\\angle OCB = 28^{\\circ}$!",
+          "zh-HK": "$O$ 是圓心，由圓心角兩倍於圓周角立得底部圓周角 $\\angle BAC = \\frac{1}{2}\\angle BOC$；同時連起輔助弦 $BC$，雙半徑 $OB = OC$ 立刻把 $\\triangle OBC$ 變成等腰三角形，可由頂角 $124^{\\circ}$ 求出底角 $\\angle OCB$！",
+          en: "Angle at centre twice angle at circumference gives $\\angle BAC = \\frac{1}{2}\\angle BOC$; joining chord $BC$, equal radii $OB = OC$ form isosceles $\\triangle OBC$, fixing base angle $\\angle OCB$ from apex $124^{\\circ}$!",
         },
         figureAction: {
-          "zh-HK": "在底部標出 $\\angle BAC = 62^{\\circ}$",
-          en: "Mark $\\angle BAC = 62^{\\circ}$ at $A$",
+          "zh-HK": "在底部標出圓周角 $\\angle BAC = \\frac{1}{2}\\angle BOC$",
+          en: "Mark inscribed angle $\\angle BAC = \\frac{1}{2}\\angle BOC$ at $A$",
         },
         highlightId: "h-fwd-13q41-1",
         reasonChips: [
           {
             id: "rc-13q41-t1",
-            label: { "zh-HK": "圓心角兩倍於圓周角 (62°)", en: "∠ at centre twice ∠ at ⊙ce (62°)" },
+            label: { "zh-HK": "圓心角兩倍於圓周角 (∠BAC = ½∠BOC)", en: "∠ at centre twice ∠ at ⊙ce (∠BAC)" },
             highlightId: "h-fwd-13q41-1",
           },
         ],
@@ -108,22 +108,22 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-bisector-bae",
         cue: {
-          "zh-HK": "$AB$ 平分 $\\angle CAE \\implies \\angle BAE = \\angle BAC = 62^{\\circ}$",
-          en: "$AB$ bisects $\\angle CAE \\implies \\angle BAE = \\angle BAC = 62^{\\circ}$",
+          "zh-HK": "$AB$ 平分 $\\angle CAE \\implies \\angle BAE = \\angle BAC$",
+          en: "$AB$ bisects $\\angle CAE \\implies \\angle BAE = \\angle BAC$",
         },
         translation: {
-          "zh-HK": "因為 $AB$ 是 $\\angle CAE$ 的角平分線，所以切線旁夾角 $\\angle BAE$ 直接複製 $\\angle BAC = 62^{\\circ}$！",
-          en: "Since $AB$ bisects $\\angle CAE$, tangent-chord angle $\\angle BAE$ equals $\\angle BAC = 62^{\\circ}$!",
+          "zh-HK": "因為 $AB$ 是 $\\angle CAE$ 的角平分線，所以切線旁夾角 $\\angle BAE$ 直接等於剛連通的 $\\angle BAC$！",
+          en: "Since $AB$ bisects $\\angle CAE$, tangent-chord angle $\\angle BAE$ directly equals $\\angle BAC$!",
         },
         figureAction: {
-          "zh-HK": "在切點 $A$ 右側標出 $\\angle BAE = 62^{\\circ}$",
-          en: "Label $\\angle BAE = 62^{\\circ}$ beside tangent $AE$",
+          "zh-HK": "在切點 $A$ 右側標出與 $\\angle BAC$ 相等的 $\\angle BAE$",
+          en: "Mark $\\angle BAE = \\angle BAC$ beside tangent $AE$",
         },
         highlightId: "h-fwd-13q41-2",
         reasonChips: [
           {
             id: "rc-13q41-t2",
-            label: { "zh-HK": "角平分線 (∠BAE = 62°)", en: "angle bisector (62°)" },
+            label: { "zh-HK": "角平分線 (∠BAE = ∠BAC)", en: "angle bisector (∠BAE = ∠BAC)" },
             highlightId: "h-fwd-13q41-2",
           },
         ],
@@ -131,22 +131,22 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-alt-seg-acb",
         cue: {
-          "zh-HK": "連弦 $BC$ 用交錯弓形的圓周角：$\\angle ACB = \\angle BAE = 62^{\\circ}$",
-          en: "Join $BC$ for $\\angle$ in alt. segment: $\\angle ACB = \\angle BAE = 62^{\\circ}$",
+          "zh-HK": "連弦 $BC$ 用交錯弓形的圓周角：$\\angle ACB = \\angle BAE$",
+          en: "Join $BC$ for $\\angle$ in alt. segment: $\\angle ACB = \\angle BAE$",
         },
         translation: {
-          "zh-HK": "切線 $AE$ 與弦 $AB$ 夾角是 $62^{\\circ}$，只要連起輔助弦 $BC$，由交錯弓形的圓周角立刻把它搬成頂點 $C$ 的整隻 $\\angle ACB = 62^{\\circ}$，再扣掉等腰底角 $\\angle OCB = 28^{\\circ}$ 即得 $34^{\\circ}$！",
-          en: "Joining $BC$, $\\angle$ in alt. segment moves $\\angle BAE = 62^{\\circ}$ to $\\angle ACB = 62^{\\circ}$, and subtracting $\\angle OCB = 28^{\\circ}$ yields $34^{\\circ}$!",
+          "zh-HK": "切線 $AE$ 與弦 $AB$ 夾出 $\\angle BAE$，只要連起輔助弦 $BC$，由交錯弓形的圓周角立刻把它搬成頂點 $C$ 的整隻 $\\angle ACB = \\angle BAE$，再扣掉等腰底角 $\\angle OCB$ 即得目標 $\\angle ACO$！",
+          en: "Joining $BC$, $\\angle$ in alt. segment moves $\\angle BAE$ onto $\\angle ACB$, and subtracting base angle $\\angle OCB$ yields target $\\angle ACO$!",
         },
         figureAction: {
-          "zh-HK": "虛線預覽輔助弦 $BC$，把 $62^{\\circ}$ 搬到頂點 $C$",
-          en: "Preview chord $BC$ and carry $62^{\\circ}$ to $\\angle ACB$",
+          "zh-HK": "虛線預覽輔助弦 $BC$，把 $\\angle BAE$ 搬到頂點 $C$ 的 $\\angle ACB$",
+          en: "Preview chord $BC$ and transfer $\\angle BAE$ to $\\angle ACB$",
         },
         highlightId: "h-t-alt-bc",
         reasonChips: [
           {
             id: "rc-13q41-t3",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠ACB = 62°)", en: "∠ in alt. segment (62°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠ACB = ∠BAE)", en: "∠ in alt. segment (∠ACB = ∠BAE)" },
             highlightId: "h-t-alt-bc",
           },
         ],
@@ -172,6 +172,11 @@ export const WAVE_7_2013: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "分兩支求 $\\angle ACB$ 與 $\\angle OCB$",
           en: "Find $\\angle ACB$ (A) and $\\angle OCB$ (B)",
+        },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 BC 分割出的整角 ∠ACB 與底角 ∠OCB", en: "Auxiliary chord BC splitting ∠ACB into ∠OCB and ∠ACO" },
+          theorem: { "zh-HK": "角度差關係 (∠ACO = ∠ACB − ∠OCB)", en: "Angle subtraction (∠ACO = ∠ACB − ∠OCB)" },
+          to: { "zh-HK": "目標角 ∠ACO", en: "Target angle ∠ACO" },
         },
         unlockAuxOps: [
           { op: "addSegment", a: "B", b: "C", role: "solution", solutionStep: 1 },
@@ -203,8 +208,13 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "$\\angle ACB = \\angle BAE = \\angle BAC$, which is simply half of centre angle $124^{\\circ}$!",
         },
         needsLabel: {
-          "zh-HK": "由圓心角 $124^{\\circ}$ 求 $\\angle BAC = 62^{\\circ}$",
-          en: "Halve $124^{\\circ}$ for $\\angle BAC = 62^{\\circ}$",
+          "zh-HK": "由圓心角 $\\angle BOC = 124^{\\circ}$ 減半求 $\\angle BAC$",
+          en: "Halve centre angle $124^{\\circ}$ to find $\\angle BAC$",
+        },
+        reasoning: {
+          from: { "zh-HK": "切線 DE、弦 AB 及角平分線 AB（平分 ∠CAE）", en: "Tangent DE, chord AB & angle bisector AB of ∠CAE" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment) + 角平分線", en: "∠ in alt. segment + angle bisector" },
+          to: { "zh-HK": "∠ACB = ∠BAE = ∠BAC", en: "∠ACB = ∠BAE = ∠BAC" },
         },
         highlightId: "h-fwd-13q41-3",
         reasonChips: [
@@ -221,22 +231,27 @@ export const WAVE_7_2013: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：由圓心角兩倍於圓周角得 $\\angle BAC = 124^{\\circ} \\div 2 = 62^{\\circ}$",
-          en: "Branch A reaches givens: $\\angle BAC = 124^{\\circ} / 2 = 62^{\\circ}$",
+          "zh-HK": "支線 A 到達已知：由圓心角兩倍於圓周角得 $\\angle BAC = \\frac{1}{2}\\angle BOC$",
+          en: "Branch A reaches givens: $\\angle BAC = \\frac{1}{2}\\angle BOC$",
         },
         questionPrompt: {
-          "zh-HK": "原圖已標圓心角 $\\angle BOC = 124^{\\circ}$，除以 $2$ 立刻得到 $\\angle BAC = \\angle BAE = \\angle ACB$ 是多少度？",
-          en: "Halve given centre angle $124^{\\circ}$ to get $\\angle ACB$!",
+          "zh-HK": "原圖已標圓心角 $\\angle BOC = 124^{\\circ}$，由圓心角兩倍於圓周角怎樣把 $\\angle BAC = \\angle BAE = \\angle ACB$ 接通已知？",
+          en: "With given centre angle $\\angle BOC = 124^{\\circ}$, how does $\\angle$ at centre twice $\\angle$ at circumference determine $\\angle ACB$?",
         },
         move: {
-          "zh-HK": "$\\angle BAC = 62^{\\circ} \\implies \\angle BAE = 62^{\\circ} \\implies \\angle ACB = 62^{\\circ}$！",
-          en: "$\\angle BAC = \\angle BAE = \\angle ACB = 62^{\\circ}$!",
+          "zh-HK": "由圓心角兩倍於圓周角知 $\\angle BAC = \\frac{1}{2}\\angle BOC$，連同角平分線與交錯弓形的圓周角即鎖定 $\\angle ACB = \\angle BAE = \\angle BAC$！",
+          en: "By $\\angle$ at centre twice $\\angle$ at circumference, $\\angle BAC = \\frac{1}{2}\\angle BOC$, fixing $\\angle ACB = \\angle BAE = \\angle BAC$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓心 O 與已知圓心角 ∠BOC = 124°", en: "Centre O & given centre angle ∠BOC = 124°" },
+          theorem: { "zh-HK": "圓心角兩倍於圓周角 (∠ at centre twice ∠ at ⊙ce)", en: "Angle at centre twice angle at circumference" },
+          to: { "zh-HK": "∠BAC = ½∠BOC（即 ∠ACB）", en: "∠BAC = ½∠BOC (hence ∠ACB)" },
         },
         highlightId: "h-fwd-13q41-1",
         reasonChips: [
           {
             id: "rc-13q41-l2a",
-            label: { "zh-HK": "圓心角兩倍於圓周角 (62°)", en: "∠ at centre twice ∠ at ⊙ce (62°)" },
+            label: { "zh-HK": "圓心角兩倍於圓周角 (∠BAC)", en: "∠ at centre twice ∠ at ⊙ce (∠BAC)" },
             highlightId: "h-fwd-13q41-1",
           },
         ],
@@ -247,22 +262,27 @@ export const WAVE_7_2013: LabPrototype[] = [
         branch: "B",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 B 到達已知：同圓半徑 $OB = OC \\implies \\angle OCB = (180^{\\circ} - 124^{\\circ})/2 = 28^{\\circ}$",
-          en: "Branch B reaches givens: equal radii $OB = OC \\implies \\angle OCB = 28^{\\circ}$",
+          "zh-HK": "支線 B 到達已知：同圓半徑 $OB = OC \\implies \\angle OCB = \\frac{180^{\\circ} - \\angle BOC}{2}$",
+          en: "Branch B reaches givens: equal radii $OB = OC \\implies \\angle OCB = \\frac{180^{\\circ} - \\angle BOC}{2}$",
         },
         questionPrompt: {
-          "zh-HK": "在等腰 $\\triangle OBC$ 中頂角為 $124^{\\circ}$，底角 $\\angle OCB$ 是多少度？從 $62^{\\circ}$ 減去它就收工！",
-          en: "What is base angle $\\angle OCB$ in isosceles $\\triangle OBC$? Subtract it from $62^{\\circ}$!",
+          "zh-HK": "在等腰 $\\triangle OBC$ 中頂角為 $124^{\\circ}$，怎樣求底角 $\\angle OCB$ 並與 $\\angle ACB$ 相減求 $\\angle ACO$？",
+          en: "In isosceles $\\triangle OBC$ with apex $124^{\\circ}$, how do we find base angle $\\angle OCB$ and combine it with $\\angle ACB$?",
         },
         move: {
-          "zh-HK": "由同圓半徑相等與等腰三角形底角得 $\\angle OCB = 28^{\\circ}$，故 $\\angle ACO = 62^{\\circ} - 28^{\\circ} = 34^{\\circ}$！",
-          en: "Equal radii give $\\angle OCB = 28^{\\circ}$, so $\\angle ACO = 62^{\\circ} - 28^{\\circ} = 34^{\\circ}$!",
+          "zh-HK": "由同圓半徑相等 $OB = OC$ 與等腰三角形底角得 $\\angle OCB = \\frac{180^{\\circ} - 124^{\\circ}}{2}$，最後由 $\\angle ACO = \\angle ACB - \\angle OCB$ 即可算出答案！",
+          en: "Equal radii $OB = OC$ give base angle $\\angle OCB = \\frac{180^{\\circ} - 124^{\\circ}}{2}$, and $\\angle ACO = \\angle ACB - \\angle OCB$ finishes the chain!",
+        },
+        reasoning: {
+          from: { "zh-HK": "同圓半徑 OB = OC 及已知頂角 ∠BOC = 124°", en: "Equal radii OB = OC & given apex ∠BOC = 124°" },
+          theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △) + 三角形內角和", en: "Base angles of isosceles △ + ∠ sum of △" },
+          to: { "zh-HK": "底角 ∠OCB = (180° − 124°) ÷ 2", en: "Base angle ∠OCB = (180° − 124°) ÷ 2" },
         },
         highlightId: "h-fwd-13q41-4",
         reasonChips: [
           {
             id: "rc-13q41-l1b",
-            label: { "zh-HK": "等腰三角形底角 (28°) → 34°", en: "base ∠s, isos. △ (28°) → 34°" },
+            label: { "zh-HK": "等腰三角形底角 (∠OCB) → 相減求 ∠ACO", en: "base ∠s, isos. △ (∠OCB) → ∠ACO" },
             highlightId: "h-fwd-13q41-4",
           },
         ],
@@ -582,12 +602,12 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-par-same",
         cue: {
-          "zh-HK": "平行線內錯角＋同弓形圓周角：把 $x$ 搬進 $\\triangle ADE$，由外角秒解 $2x = 74^{\\circ}$",
+          "zh-HK": "平行線內錯角＋同弓形圓周角：把 $x$ 搬進 $\\triangle ADE$，由外角列出 $2x = 74^{\\circ}$",
           en: "Alt. angles + same segment carry $x$ into $\\triangle ADE$, so ext. angle gives $2x = 74^{\\circ}$",
         },
         translation: {
-          "zh-HK": "先由平行線內錯角（$AD \\parallel BC$）得 $\\angle CBD = \\angle ADB = x$；再由同弓形內的圓周角（劣弧 $CD$）把 $\\angle CBD$ 搬到 $\\angle CAD = x$！於是 $\\triangle ADE$ 兩底角都是 $x$，外角 $74^{\\circ} = x + x \\implies x = 37^{\\circ}$！",
-          en: "By alt. $\\angle$s ($AD \\parallel BC$), $\\angle CBD = x$, and $\\angle$s in the same segment (arc $CD$) give $\\angle CAD = x$! Exterior angle of $\\triangle ADE$ yields $2x = 74^{\\circ} \\implies x = 37^{\\circ}$!",
+          "zh-HK": "先由平行線內錯角（$AD \\parallel BC$）得 $\\angle CBD = \\angle ADB = x$；再由同弓形內的圓周角（劣弧 $CD$）把 $\\angle CBD$ 搬到 $\\angle CAD = x$！於是 $\\triangle ADE$ 兩底角都是 $x$，由三角形外角立刻列出 $x + x = 74^{\\circ}$ 解出 $x$！",
+          en: "By alt. $\\angle$s ($AD \\parallel BC$), $\\angle CBD = x$, and $\\angle$s in the same segment (arc $CD$) give $\\angle CAD = x$! Exterior angle of $\\triangle ADE$ then sets up $x + x = 74^{\\circ}$ to solve for $x$!",
         },
         figureAction: {
           "zh-HK": "把 $x$ 經 $B$ 搬到 $A$ 上側，鎖定 $\\triangle ADE$ 外角 $74^{\\circ}$",
@@ -624,6 +644,11 @@ export const WAVE_7_2013: LabPrototype[] = [
           "zh-HK": "利用 $\\triangle ADE$ 外角 $74^{\\circ}$ 解出 $x$",
           en: "Solve for $x$ using exterior angle $74^{\\circ}$ of $\\triangle ADE$",
         },
+        reasoning: {
+          from: { "zh-HK": "對頂角 ∠AEB = ∠CED = 74° 及 △ABE 內的底角 ∠ABE = x", en: "Vert. opp. ∠AEB = ∠CED = 74° & ∠ABE = x in △ABE" },
+          theorem: { "zh-HK": "對頂角 (vert. opp. ∠s) + 三角形內角和 (∠ sum of △)", en: "Vert. opp. ∠s + angle sum of △ABE" },
+          to: { "zh-HK": "目標角 ∠BAE = 180° − 74° − x", en: "Target ∠BAE = 180° − 74° − x" },
+        },
         highlightId: "h-fwd-13q19-4",
         reasonChips: [
           {
@@ -646,14 +671,19 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "How do $AD \\parallel BC$ and arc $CD$ make $\\angle CAD = x$ so $2x = 74^{\\circ}$?",
         },
         move: {
-          "zh-HK": "平行線內錯角給出 $\\angle CBD = x$，同弓形內的圓周角再搬成 $\\angle CAD = x$！由 $\\triangle ADE$ 外角得 $x + x = 74^{\\circ} \\implies x = 37^{\\circ}$，故 $\\angle BAE = 180^{\\circ} - 74^{\\circ} - 37^{\\circ} = 69^{\\circ}$！",
-          en: "Alt. $\\angle$s give $\\angle CBD = x$ and same segment gives $\\angle CAD = x$; ext. $\\angle$ of $\\triangle ADE$ gives $2x = 74^{\\circ} \\implies x = 37^{\\circ} \\implies \\angle BAE = 69^{\\circ}$!",
+          "zh-HK": "平行線內錯角給出 $\\angle CBD = x$，同弓形內的圓周角再搬成 $\\angle CAD = x$！由 $\\triangle ADE$ 外角得 $x + x = 74^{\\circ}$ 解出 $x$，再代回 $\\triangle ABE$ 內角和 $180^{\\circ} - 74^{\\circ} - x$ 即求得 $\\angle BAE$！",
+          en: "Alt. $\\angle$s give $\\angle CBD = x$ and same segment gives $\\angle CAD = x$; ext. $\\angle$ of $\\triangle ADE$ gives $2x = 74^{\\circ}$ to find $x$, then $180^{\\circ} - 74^{\\circ} - x$ yields $\\angle BAE$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "AD ∥ BC、AB = AD（設 ∠ADB = x）及外角 ∠CED = 74°", en: "AD ∥ BC, AB = AD (let ∠ADB = x) & ext. ∠CED = 74°" },
+          theorem: { "zh-HK": "內錯角 (alt. ∠s) + 同弓形內的圓周角 + 三角形外角 (ext. ∠ of △)", en: "Alt. ∠s + ∠s in the same segment + ext. ∠ of △" },
+          to: { "zh-HK": "∠CAD = ∠ADB = x，列出 2x = 74° 求 x", en: "∠CAD = ∠ADB = x, giving 2x = 74° for x" },
         },
         highlightId: "h-fwd-13q19-3",
         reasonChips: [
           {
             id: "rc-13q19-l1",
-            label: { "zh-HK": "△ADE 外角 (2x = 74° → x = 37°)", en: "ext. ∠ of △ (x = 37°)" },
+            label: { "zh-HK": "△ADE 外角 (2x = 74°)", en: "ext. ∠ of △ (2x = 74°)" },
             highlightId: "h-fwd-13q19-3",
           },
         ],
@@ -951,8 +981,8 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Double $2:3$ to $4:6$ so midpoint $E$ splits $BC$ cleanly into $3 + 3$",
         },
         translation: {
-          "zh-HK": "遇到奇數底邊 $3$ 取中點，先同乘 $2$ 避免小數 $1.5$！立刻得到整數比例 $AD = 4$、$BE = 3$、$EC = 3$，蝴蝶邊比就是乾乾淨淨的 $4:3$！",
-          en: "Doubling $2:3$ to $4:6$ avoids decimals ($1.5$) and gives clean integer parts $AD = 4$, $BE = EC = 3$, making the butterfly ratio $4:3$!",
+          "zh-HK": "遇到奇數底邊 $3$ 取中點，先同乘 $2$ 避免分數！立刻得到整數比例 $AD = 4$、$BE = 3$、$EC = 3$，蝴蝶邊比就是乾乾淨淨的 $4:3$！",
+          en: "Doubling $2:3$ to $4:6$ avoids fractions and gives clean integer parts $AD = 4$, $BE = EC = 3$, making the butterfly ratio $4:3$!",
         },
         figureAction: {
           "zh-HK": "核對頂底比例 $4$、$3$、$3$",
@@ -970,22 +1000,22 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-butterfly-169",
         cue: {
-          "zh-HK": "蝴蝶 $\\triangle AFD \\sim \\triangle CFE$（$4:3 \\implies$ 面積比 $16:9$）連推 $64 \\to 48 \\to 168$",
-          en: "Butterfly $\\triangle AFD \\sim \\triangle CFE$ ($16:9$) cascades $64 \\to 48 \\to 168$",
+          "zh-HK": "蝴蝶 $\\triangle AFD \\sim \\triangle CFE$（邊比 $4:3$）連推 $\\triangle AFD \\to \\triangle DFC \\to \\triangle ABC$",
+          en: "Butterfly $\\triangle AFD \\sim \\triangle CFE$ ($4:3$) chains $\\triangle AFD \\to \\triangle DFC \\to \\triangle ABC$",
         },
         translation: {
-          "zh-HK": "由 $AD \\parallel EC$ 得蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）：面積比 $16:9$ 立刻給出 $\\triangle AFD = 64$，同時對應邊 $AF:FC = 4:3$ 用同高面積比送出 $\\triangle DFC = 48$，最後沿平行線同高比 $BC:AD = 6:4$ 一次算出整個 $\\triangle ABC = 168$！",
-          en: "Butterfly AAA similarity ($4:3$) gives $\\triangle AFD = 64$ ($16:9$) and $AF:FC = 4:3 \\implies \\triangle DFC = 48$; then $\\triangle ACD = 112$ scales by $BC:AD = 6:4$ to $\\triangle ABC = 168$!",
+          "zh-HK": "由 $AD \\parallel EC$ 得蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）：由相似三角形面積比（邊比平方）可先由 $\\triangle CFE = 36$ 求出 $\\triangle AFD$，再由對應邊比 $AF:FC = 4:3$ 用同高面積比求出 $\\triangle DFC$ 湊成 $\\triangle ACD$，最後沿平行線同高比 $BC:AD = 6:4$ 推出整個 $\\triangle ABC$！",
+          en: "Butterfly AAA similarity ($4:3$) links given $\\triangle CFE = 36$ to $\\triangle AFD$ via squared area ratio and gives $AF:FC = 4:3$ for $\\triangle DFC$ (equal heights); then $\\triangle ACD$ scales by $BC:AD = 6:4$ to $\\triangle ABC$!",
         },
         figureAction: {
-          "zh-HK": "標亮上下蝴蝶 $\\triangle AFD (64)$ 與 $\\triangle CFE (36)$",
-          en: "Highlight butterfly $\\triangle AFD (64)$ and $\\triangle CFE (36)$",
+          "zh-HK": "標亮上下蝴蝶 $\\triangle AFD$ 與已知 $\\triangle CFE$（$36$）",
+          en: "Highlight butterfly $\\triangle AFD$ and given $\\triangle CFE$ ($36$)",
         },
         highlightId: "h-fwd-13q18-1",
         reasonChips: [
           {
             id: "rc-13q18-t2",
-            label: { "zh-HK": "蝴蝶相似 (AAA) 面積比 16:9", en: "AAA butterfly ratio 16:9" },
+            label: { "zh-HK": "蝴蝶相似 (AAA) 面積比等於邊比平方", en: "AAA butterfly area ratio = (4:3)²" },
             highlightId: "h-fwd-13q18-1",
           },
         ],
@@ -1012,6 +1042,11 @@ export const WAVE_7_2013: LabPrototype[] = [
           "zh-HK": "先用蝴蝶相似算 $\\triangle AFD$ 與 $\\triangle DFC$",
           en: "Find $\\triangle AFD$ and $\\triangle DFC$ via butterfly similarity",
         },
+        reasoning: {
+          from: { "zh-HK": "對角線 AC 分割梯形，AD ∥ BC 且底邊比 BC : AD = 6 : 4", en: "Diagonal AC splitting ABCD, AD ∥ BC with BC : AD = 6 : 4" },
+          theorem: { "zh-HK": "平行線同高三角形面積比 (equal heights, ratio of bases)", en: "Triangles with equal heights between parallel lines" },
+          to: { "zh-HK": "由 △ACD 按 6 : 4 推 △ABC，相加得目標 Area(ABCD)", en: "△ACD scales 6 : 4 to △ABC, summing to target Area(ABCD)" },
+        },
         highlightId: "h-fwd-13q18-3",
         reasonChips: [
           {
@@ -1026,22 +1061,27 @@ export const WAVE_7_2013: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：蝴蝶 $\\triangle AFD \\sim \\triangle CFE$（$4:3$）直接送出 $64$ 與 $48$",
-          en: "Reaches givens: butterfly $\\triangle AFD \\sim \\triangle CFE$ ($4:3$) yields $64$ and $48$",
+          "zh-HK": "到達已知：蝴蝶 $\\triangle AFD \\sim \\triangle CFE$（$4:3$）直接連通 $\\triangle AFD$ 與 $\\triangle DFC$",
+          en: "Reaches givens: butterfly $\\triangle AFD \\sim \\triangle CFE$ ($4:3$) determines $\\triangle AFD$ and $\\triangle DFC$",
         },
         questionPrompt: {
           "zh-HK": "由 $AD:EC = 4:3$ 配已知 $\\triangle CFE = 36$，怎樣立刻讀出 $\\triangle AFD$ 和旁邊的 $\\triangle DFC$？",
           en: "With $AD:EC = 4:3$ and $\\mathrm{Area}(\\triangle CFE) = 36$, how do we get $\\triangle AFD$ and $\\triangle DFC$?",
         },
         move: {
-          "zh-HK": "由相似三角形面積比 $16:9$ 得 $\\triangle AFD = 36 \\times \\frac{16}{9} = 64$；沿 $AC$ 由對應邊比 $AF:FC = 4:3$ 同高面積比得 $\\triangle DFC = 36 \\times \\frac{4}{3} = 48$，合得 $\\triangle ACD = 112$！",
-          en: "Area ratio $16:9$ gives $\\triangle AFD = 64$, and $AF:FC = 4:3$ (equal heights) gives $\\triangle DFC = 48$, so $\\triangle ACD = 112$!",
+          "zh-HK": "由相似三角形面積比等於邊比平方（$4:3$ 的平方）可從 $\\triangle CFE = 36$ 算出 $\\triangle AFD$；再沿 $AC$ 由對應邊比 $AF:FC = 4:3$ 用同高面積比算出 $\\triangle DFC$，相加即得 $\\triangle ACD$，全鏈接通！",
+          en: "Squared area ratio from $4:3$ gives $\\triangle AFD$ from $\\triangle CFE = 36$, and $AF:FC = 4:3$ (equal heights) gives $\\triangle DFC$, summing to $\\triangle ACD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "AD ∥ EC、邊比 AD : EC = 4 : 3 及已知 Area(△CFE) = 36 cm²", en: "AD ∥ EC, AD : EC = 4 : 3 & given Area(△CFE) = 36 cm²" },
+          theorem: { "zh-HK": "相似三角形 (AAA) 面積比平方 + 同高三角形面積比", en: "Similar △s (AAA) squared area ratio + equal heights" },
+          to: { "zh-HK": "求出 △AFD 與 △DFC，合併成 △ACD", en: "Find △AFD & △DFC, combining into △ACD" },
         },
         highlightId: "h-fwd-13q18-1",
         reasonChips: [
           {
             id: "rc-13q18-l1",
-            label: { "zh-HK": "相似面積比 16:9 (64) ＋ 同高比 (48)", en: "16:9 (64) + equal heights (48)" },
+            label: { "zh-HK": "相似面積比平方 ＋ 同高比 (4:3)", en: "squared area ratio + equal heights (4:3)" },
             highlightId: "h-fwd-13q18-1",
           },
         ],
@@ -1321,22 +1361,22 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-poq-62",
         cue: {
-          "zh-HK": "在 $O$ 點南北直線用鄰角求夾角：$\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ} = 62^{\\circ}$",
-          en: "Adjacent angles on the N–S line at $O$ give $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ} = 62^{\\circ}$",
+          "zh-HK": "在 $O$ 點南北直線用鄰角求夾角：$\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$",
+          en: "Adjacent angles on the N–S line at $O$ give $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$",
         },
         translation: {
-          "zh-HK": "正北與正南成一條 $180^{\\circ}$ 的豎直線！把北偏東 $32^{\\circ}$ 與南偏東 $86^{\\circ}$ 從 $180^{\\circ}$ 減去，立刻得出 $\\triangle OPQ$ 的頂角 $\\angle POQ = 62^{\\circ}$！",
-          en: "North and South form a $180^{\\circ}$ straight line! Subtracting $32^{\\circ}$ and $86^{\\circ}$ gives $\\angle POQ = 62^{\\circ}$!",
+          "zh-HK": "正北與正南成一條 $180^{\\circ}$ 的豎直線！把北偏東 $32^{\\circ}$ 與南偏東 $86^{\\circ}$ 從 $180^{\\circ}$ 減去，即可得出 $\\triangle OPQ$ 的頂角 $\\angle POQ$！",
+          en: "North and South form a $180^{\\circ}$ straight line! Subtracting $32^{\\circ}$ and $86^{\\circ}$ from $180^{\\circ}$ gives apex angle $\\angle POQ$ of $\\triangle OPQ$!",
         },
         figureAction: {
-          "zh-HK": "在頂點 $O$ 標出夾角 $\\angle POQ = 62^{\\circ}$",
-          en: "Mark $\\angle POQ = 62^{\\circ}$ at $O$",
+          "zh-HK": "在頂點 $O$ 標出由 $180^{\\circ}$ 扣除兩方位角所得的夾角 $\\angle POQ$",
+          en: "Mark included angle $\\angle POQ$ at $O$ along the N–S line",
         },
         highlightId: "h-fwd-13q20-1",
         reasonChips: [
           {
             id: "rc-13q20-t1",
-            label: { "zh-HK": "直線上的鄰角 (∠POQ = 62°)", en: "adj. ∠s on st. line (62°)" },
+            label: { "zh-HK": "直線上的鄰角 (求 ∠POQ)", en: "adj. ∠s on st. line (find ∠POQ)" },
             highlightId: "h-fwd-13q20-1",
           },
         ],
@@ -1344,22 +1384,22 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-isos-oqp",
         cue: {
-          "zh-HK": "$OP = OQ$ 得等腰底角 $59^{\\circ}$，過 $Q$ 畫正南線用內錯角 $32^{\\circ}$ 相減得 $\\mathrm{S}27^{\\circ}\\mathrm{E}$",
-          en: "Isosceles $OP = OQ$ gives $59^{\\circ}$; South ray at $Q$ gives alt. angle $32^{\\circ} \\implies \\mathrm{S}27^{\\circ}\\mathrm{E}$",
+          "zh-HK": "$OP = OQ$ 得等腰底角 $\\angle OQP$，過 $Q$ 畫正南線用內錯角 $\\angle SQO = 32^{\\circ}$ 相減求方位",
+          en: "Isosceles $OP = OQ$ gives $\\angle OQP$; South ray at $Q$ gives alt. angle $\\angle SQO = 32^{\\circ}$ to find the bearing",
         },
         translation: {
-          "zh-HK": "先由等腰 $\\triangle OPQ$ 底角得 $\\angle OQP = (180^{\\circ} - 62^{\\circ}) \\div 2 = 59^{\\circ}$；再過 $Q$ 畫一條平行於南北軸的正南輔助線 $QS$，平行線內錯角立得 $\\angle SQO = 32^{\\circ}$，一減即得 $\\angle SQP = 59^{\\circ} - 32^{\\circ} = 27^{\\circ}$（即 $\\mathrm{S}27^{\\circ}\\mathrm{E}$）！",
-          en: "Isosceles $\\triangle OPQ$ gives $\\angle OQP = 59^{\\circ}$. Drawing South ray $QS$ at $Q$, alt. $\\angle$s give $\\angle SQO = 32^{\\circ}$, leaving $\\angle SQP = 59^{\\circ} - 32^{\\circ} = 27^{\\circ}$ ($\\mathrm{S}27^{\\circ}\\mathrm{E}$)!",
+          "zh-HK": "先由等腰 $\\triangle OPQ$ 底角從頂角 $\\angle POQ$ 算出 $\\angle OQP$；再過 $Q$ 畫一條平行於南北軸的正南輔助線 $QS$，平行線內錯角立得 $\\angle SQO = 32^{\\circ}$，一減即得夾角 $\\angle SQP$，從而讀出由 $Q$ 測得 $P$ 的南偏東方位！",
+          en: "Isosceles $\\triangle OPQ$ gives base angle $\\angle OQP$ from $\\angle POQ$. Drawing South ray $QS$ at $Q$, alt. $\\angle$s give $\\angle SQO = 32^{\\circ}$, and subtracting yields $\\angle SQP$ for the South-East bearing!",
         },
         figureAction: {
-          "zh-HK": "預覽 $Q$ 點正南線 $QS$，把 $59^{\\circ}$ 減去內錯角 $32^{\\circ}$ 得 $27^{\\circ}$",
-          en: "Preview South ray $QS$ and compute $59^{\\circ} - 32^{\\circ} = 27^{\\circ}$",
+          "zh-HK": "預覽 $Q$ 點正南線 $QS$，把 $\\angle OQP$ 減去內錯角 $32^{\\circ}$ 求 $\\angle SQP$",
+          en: "Preview South ray $QS$ and subtract alt. angle $32^{\\circ}$ from $\\angle OQP$",
         },
         highlightId: "h-t-south",
         reasonChips: [
           {
             id: "rc-13q20-t2",
-            label: { "zh-HK": "等腰底角 (59°) ＋ 內錯角 (32°)", en: "isos. (59°) + alt. ∠s (32°)" },
+            label: { "zh-HK": "等腰底角 (∠OQP) ＋ 內錯角 (32°)", en: "isos. (∠OQP) + alt. ∠s (32°)" },
             highlightId: "h-t-south",
           },
         ],
@@ -1386,6 +1426,11 @@ export const WAVE_7_2013: LabPrototype[] = [
           "zh-HK": "分兩支求 $\\angle OQP$ 與 $\\angle SQO$",
           en: "Find $\\angle OQP$ (A) and $\\angle SQO$ (B)",
         },
+        reasoning: {
+          from: { "zh-HK": "過 Q 畫正南輔助線 QS 分割出的 ∠OQP 與 ∠SQO", en: "South ray QS at Q splitting ∠OQP into ∠SQO and ∠SQP" },
+          theorem: { "zh-HK": "方位角定義 + 角度差關係 (∠SQP = ∠OQP − ∠SQO)", en: "Bearing definition + angle subtraction (∠OQP − ∠SQO)" },
+          to: { "zh-HK": "目標夾角 ∠SQP（由 Q 測得 P 的南偏東方位）", en: "Target ∠SQP (South-East bearing of P from Q)" },
+        },
         unlockAuxOps: [
           { op: "addPoint", id: "SQ", x: 355, y: 230, label: "S", labelOffset: [-14, 4], role: "solution", solutionStep: 1 },
           { op: "addSegment", a: "Q", b: "SQ", role: "solution", solutionStep: 1 },
@@ -1405,22 +1450,27 @@ export const WAVE_7_2013: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：由 $\\angle POQ = 62^{\\circ}$ 與等腰 $OP = OQ$ 得 $\\angle OQP = 59^{\\circ}$",
-          en: "Branch A reaches givens: $\\angle POQ = 62^{\\circ}$ + $OP = OQ \\implies \\angle OQP = 59^{\\circ}$",
+          "zh-HK": "支線 A 到達已知：由南北直線求頂角 $\\angle POQ$，再由等腰 $OP = OQ$ 求底角 $\\angle OQP$",
+          en: "Branch A reaches givens: N–S line gives $\\angle POQ$, then $OP = OQ$ gives $\\angle OQP$",
         },
         questionPrompt: {
-          "zh-HK": "先由 $180^{\\circ} - 32^{\\circ} - 86^{\\circ}$ 算頂角 $\\angle POQ$，再由等腰三角形底角算出 $\\angle OQP$ 是多少度？",
-          en: "Compute $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$, then find isosceles base angle $\\angle OQP$!",
+          "zh-HK": "先由 $180^{\\circ} - 32^{\\circ} - 86^{\\circ}$ 算頂角 $\\angle POQ$，再怎樣由等腰三角形底角求出 $\\angle OQP$？",
+          en: "After finding $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$, how does isosceles $\\triangle OPQ$ give base angle $\\angle OQP$?",
         },
         move: {
-          "zh-HK": "直線上的鄰角得 $\\angle POQ = 62^{\\circ}$，等腰三角形底角立得 $\\angle OQP = (180^{\\circ} - 62^{\\circ}) \\div 2 = 59^{\\circ}$！",
-          en: "Adj. $\\angle$s on st. line give $\\angle POQ = 62^{\\circ}$, and base $\\angle$s of isos. $\\triangle OPQ$ give $\\angle OQP = 59^{\\circ}$!",
+          "zh-HK": "直線上的鄰角得 $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$，再由等腰三角形底角得 $\\angle OQP = \\frac{180^{\\circ} - \\angle POQ}{2}$！",
+          en: "Adj. $\\angle$s on st. line give $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$, and base $\\angle$s of isos. $\\triangle OPQ$ give $\\angle OQP = \\frac{180^{\\circ} - \\angle POQ}{2}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "O 點方位 N32°E、S86°E 及等距 OP = OQ", en: "Bearings N32°E & S86°E at O + equal distances OP = OQ" },
+          theorem: { "zh-HK": "直線上的鄰角 (adj. ∠s on st. line) + 等腰三角形底角 (base ∠s, isos. △)", en: "Adj. ∠s on st. line + base ∠s of isos. △" },
+          to: { "zh-HK": "先求頂角 ∠POQ，再求底角 ∠OQP", en: "Find apex ∠POQ, then base angle ∠OQP" },
         },
         highlightId: "h-fwd-13q20-2",
         reasonChips: [
           {
             id: "rc-13q20-l1a",
-            label: { "zh-HK": "直線鄰角 (62°) → 等腰底角 (59°)", en: "adj. ∠s (62°) → isos. (59°)" },
+            label: { "zh-HK": "直線鄰角 (∠POQ) → 等腰底角 (∠OQP)", en: "adj. ∠s (∠POQ) → isos. (∠OQP)" },
             highlightId: "h-fwd-13q20-2",
           },
         ],
@@ -1431,22 +1481,27 @@ export const WAVE_7_2013: LabPrototype[] = [
         branch: "B",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 B 到達已知：南北線平行內錯角得 $\\angle SQO = 32^{\\circ} \\implies \\mathrm{S}27^{\\circ}\\mathrm{E}$",
-          en: "Branch B reaches givens: parallel N–S lines give $\\angle SQO = 32^{\\circ} \\implies \\mathrm{S}27^{\\circ}\\mathrm{E}$",
+          "zh-HK": "支線 B 到達已知：南北線平行內錯角得 $\\angle SQO = 32^{\\circ}$，與 $\\angle OQP$ 相減求方位",
+          en: "Branch B reaches givens: parallel N–S lines give $\\angle SQO = 32^{\\circ}$, completing $\\angle SQP$",
         },
         questionPrompt: {
-          "zh-HK": "$QS$ 與 $O$ 的正北線平行，平行線內錯角給出 $\\angle SQO$ 是多少度？從 $59^{\\circ}$ 減去即得方位！",
-          en: "Since $QS$ is parallel to North at $O$, what is alt. angle $\\angle SQO$? Subtract from $59^{\\circ}$!",
+          "zh-HK": "$QS$ 與 $O$ 的正北線平行，平行線內錯角把哪隻已知角搬成 $\\angle SQO$？最後怎樣求 $\\angle SQP$？",
+          en: "Since $QS$ is parallel to North at $O$, which given angle equals $\\angle SQO$, and how does that yield $\\angle SQP$?",
         },
         move: {
-          "zh-HK": "由平行線內錯角得 $\\angle SQO = 32^{\\circ}$，故 $\\angle SQP = 59^{\\circ} - 32^{\\circ} = 27^{\\circ}$，方位為 $\\mathrm{S}27^{\\circ}\\mathrm{E}$！",
-          en: "Alt. $\\angle$s give $\\angle SQO = 32^{\\circ}$, so $\\angle SQP = 59^{\\circ} - 32^{\\circ} = 27^{\\circ}$, bearing $\\mathrm{S}27^{\\circ}\\mathrm{E}$!",
+          "zh-HK": "由平行線內錯角得 $\\angle SQO = 32^{\\circ}$，故 $\\angle SQP = \\angle OQP - 32^{\\circ}$，即可讀出由 $Q$ 測得 $P$ 的南偏東方位！",
+          en: "Alt. $\\angle$s give $\\angle SQO = 32^{\\circ}$, so $\\angle SQP = \\angle OQP - 32^{\\circ}$ directly gives the South-East bearing of $P$ from $Q$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "正南輔助線 QS ∥ O 點南北軸，及已知 N32°E", en: "South ray QS ∥ N–S axis at O & given N32°E" },
+          theorem: { "zh-HK": "內錯角，平行線 (alt. ∠s, // lines)", en: "Alternate angles, parallel lines (alt. ∠s, // lines)" },
+          to: { "zh-HK": "∠SQO = 32°（進而 ∠SQP = ∠OQP − 32°）", en: "∠SQO = 32° (hence ∠SQP = ∠OQP − 32°)" },
         },
         highlightId: "h-fwd-13q20-3",
         reasonChips: [
           {
             id: "rc-13q20-l1b",
-            label: { "zh-HK": "平行線內錯角 (32°) → S27°E", en: "alt. ∠s (32°) → S27°E" },
+            label: { "zh-HK": "平行線內錯角 (∠SQO = 32°) → 求方位", en: "alt. ∠s (∠SQO = 32°) → bearing" },
             highlightId: "h-fwd-13q20-3",
           },
         ],

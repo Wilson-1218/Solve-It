@@ -46,6 +46,7 @@ declare module "@/lib/lab/figure-render.mjs" {
     crop: LabCrop;
     pointsById: Record<string, LabFigurePoint>;
     labelsByPointId: Record<string, LabFigureLabel>;
+    figureTexts: string[];
     circles: LabFigureCircle[];
   };
 

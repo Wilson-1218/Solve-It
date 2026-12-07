@@ -118,18 +118,18 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Tangent $DE$ meets radius $OA \\implies \\angle OAD = 90^{\\circ}$",
         },
         translation: {
-          "zh-HK": "切線垂直於半徑（tangent $\\perp$ radius）直接送出直角 $\\angle OAD = 90^{\\circ}$！減去已知的 $\\angle BAD = 68^{\\circ}$，立即得出 $\\angle OAB = 22^{\\circ}$！",
-          en: "Tangent $\\perp$ radius gives $\\angle OAD = 90^{\\circ}$, so $\\angle OAB = 90^{\\circ} - 68^{\\circ} = 22^{\\circ}$!",
+          "zh-HK": "切線垂直於半徑（tangent $\\perp$ radius）直接送出直角 $\\angle OAD = 90^{\\circ}$！減去已知的 $\\angle BAD = 68^{\\circ}$，即可得出夾角 $\\angle OAB = 90^{\\circ} - 68^{\\circ}$！",
+          en: "Tangent $\\perp$ radius gives $\\angle OAD = 90^{\\circ}$, so subtracting given $\\angle BAD = 68^{\\circ}$ determines $\\angle OAB = 90^{\\circ} - 68^{\\circ}$!",
         },
         figureAction: {
-          "zh-HK": "在點 $A$ 標直角 $90^{\\circ}$ 並讀出夾角 $\\angle OAB = 22^{\\circ}$",
-          en: "Mark $90^{\\circ}$ at $A$ and deduce $\\angle OAB = 22^{\\circ}$",
+          "zh-HK": "在點 $A$ 標直角 $90^{\\circ}$，以 $90^{\\circ} - \\angle BAD$ 讀出夾角 $\\angle OAB$",
+          en: "Mark $90^{\\circ}$ at $A$ to express $\\angle OAB = 90^{\\circ} - \\angle BAD$",
         },
         highlightId: "h-fwd-17q40-1",
         reasonChips: [
           {
             id: "rc-17q40-t1",
-            label: { "zh-HK": "切線垂直於半徑 (∠OAB = 22°)", en: "tangent ⊥ radius (22°)" },
+            label: { "zh-HK": "切線垂直於半徑 (∠OAD = 90°)", en: "tangent ⊥ radius (90°)" },
             highlightId: "h-fwd-17q40-1",
           },
         ],
@@ -160,22 +160,22 @@ export const WAVE_5_2017: LabPrototype[] = [
       {
         id: "t-sum-48",
         cue: {
-          "zh-HK": "兩隻等腰底角分別是 $22^{\\circ}$ 與 $26^{\\circ}$，直接相加",
-          en: "Add the two isosceles base angles $22^{\\circ} + 26^{\\circ}$",
+          "zh-HK": "將兩隻等腰底角 $\\angle OBA$ 與 $\\angle OBC$ 直接相加",
+          en: "Add the two isosceles base angles $\\angle OBA + \\angle OBC$",
         },
         translation: {
-          "zh-HK": "在 $\\triangle OAB$ 得 $\\angle OBA = 22^{\\circ}$；在 $\\triangle OBC$ 得 $\\angle OBC = 26^{\\circ}$；相加 $\\angle ABC = 22^{\\circ} + 26^{\\circ} = 48^{\\circ}$！",
-          en: "$\\angle OBA = 22^{\\circ}$ and $\\angle OBC = 26^{\\circ}$ add straight to $\\angle ABC = 48^{\\circ}$!",
+          "zh-HK": "在等腰 $\\triangle OAB$ 得 $\\angle OBA = \\angle OAB$；在等腰 $\\triangle OBC$ 得 $\\angle OBC = \\angle BCO = 26^{\\circ}$；把兩隻底角相加即得目標角 $\\angle ABC = \\angle OBA + \\angle OBC$！",
+          en: "Isosceles $\\triangle OAB$ gives $\\angle OBA = \\angle OAB$ and isosceles $\\triangle OBC$ gives $\\angle OBC = \\angle BCO = 26^{\\circ}$, so adding them yields $\\angle ABC = \\angle OBA + \\angle OBC$!",
         },
         figureAction: {
-          "zh-HK": "在頂點 $B$ 標出 $22^{\\circ}$ 與 $26^{\\circ}$，合併得 $48^{\\circ}$",
-          en: "Mark $22^{\\circ}$ and $26^{\\circ}$ at $B$ to get $48^{\\circ}$",
+          "zh-HK": "在頂點 $B$ 標出等腰底角 $\\angle OBA$ 與 $\\angle OBC = 26^{\\circ}$，合併得 $\\angle ABC$",
+          en: "Mark base angles $\\angle OBA$ and $\\angle OBC = 26^{\\circ}$ at $B$ and combine them for $\\angle ABC$",
         },
         highlightId: "h-fwd-17q40-4",
         reasonChips: [
           {
             id: "rc-17q40-t3",
-            label: { "zh-HK": "等腰底角相加 (22° + 26° = 48°)", en: "base ∠s sum (48°)" },
+            label: { "zh-HK": "等腰底角相加 (∠OBA + ∠OBC)", en: "base ∠s sum (∠OBA + ∠OBC)" },
             highlightId: "h-fwd-17q40-4",
           },
         ],
@@ -201,6 +201,11 @@ export const WAVE_5_2017: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "分兩支求 $\\angle OBA$ 與 $\\angle OBC$",
           en: "Find $\\angle OBA$ (A) and $\\angle OBC$ (B)",
+        },
+        reasoning: {
+          from: { "zh-HK": "輔助半徑 OB 把目標角拆成 ∠OBA 與 ∠OBC", en: "Aux radius OB splitting target into ∠OBA & ∠OBC" },
+          theorem: { "zh-HK": "相鄰角合併 (adjacent angle sum)", en: "Adjacent angle sum" },
+          to: { "zh-HK": "目標角 ∠ABC = ∠OBA + ∠OBC", en: "Target ∠ABC = ∠OBA + ∠OBC" },
         },
         highlightId: "h-fwd-17q40-4",
         unlockAuxOps: [
@@ -235,6 +240,11 @@ export const WAVE_5_2017: LabPrototype[] = [
           "zh-HK": "由切線垂直半徑算 $\\angle OAB$",
           en: "Use tangent $\\perp$ radius to find $\\angle OAB$",
         },
+        reasoning: {
+          from: { "zh-HK": "同圓半徑 OA = OB 與待求 ∠OAB", en: "Equal radii OA = OB & needed ∠OAB" },
+          theorem: { "zh-HK": "同圓半徑相等 (radii) + 等腰三角形底角 (base ∠s, isos. △)", en: "Equal radii + base ∠s, isos. △" },
+          to: { "zh-HK": "∠OBA = ∠OAB", en: "∠OBA = ∠OAB" },
+        },
         highlightId: "h-fwd-17q40-2",
         reasonChips: [
           {
@@ -261,6 +271,11 @@ export const WAVE_5_2017: LabPrototype[] = [
           "zh-HK": "同圓半徑相等 $OB = OC$，等腰三角形底角立得 $\\angle OBC = \\angle BCO = 26^{\\circ}$！",
           en: "Since $OB = OC$ (radii), base $\\angle$s of isosceles $\\triangle OBC$ give $\\angle OBC = 26^{\\circ}$ directly!",
         },
+        reasoning: {
+          from: { "zh-HK": "同圓半徑 OB = OC 與已知 ∠BCO = 26°", en: "Equal radii OB = OC & given ∠BCO = 26°" },
+          theorem: { "zh-HK": "同圓半徑相等 (radii) + 等腰三角形底角 (base ∠s, isos. △)", en: "Equal radii + base ∠s, isos. △" },
+          to: { "zh-HK": "∠OBC = ∠BCO = 26°", en: "∠OBC = ∠BCO = 26°" },
+        },
         highlightId: "h-fwd-17q40-3",
         reasonChips: [
           {
@@ -276,22 +291,27 @@ export const WAVE_5_2017: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：切線 $DE \\perp OA \\implies \\angle OAB = 90^{\\circ} - 68^{\\circ} = 22^{\\circ}$",
-          en: "Branch A reaches givens: tangent $DE \\perp OA \\implies \\angle OAB = 22^{\\circ}$",
+          "zh-HK": "支線 A 到達已知：切線 $DE \\perp OA \\implies \\angle OAB = 90^{\\circ} - 68^{\\circ}$",
+          en: "Branch A reaches givens: tangent $DE \\perp OA \\implies \\angle OAB = 90^{\\circ} - 68^{\\circ}$",
         },
         questionPrompt: {
-          "zh-HK": "切線 $DE$ 與半徑 $OA$ 的夾角 $\\angle OAD$ 是多少度？減去 $68^{\\circ}$ 剩多少？",
-          en: "What is $\\angle OAD$, and what remains after subtracting $\\angle BAD = 68^{\\circ}$?",
+          "zh-HK": "切線 $DE$ 與半徑 $OA$ 夾出多少度的角？怎樣用它與已知的 $\\angle BAD = 68^{\\circ}$ 表達 $\\angle OAB$？",
+          en: "What angle does tangent $DE$ make with radius $OA$, and how does that give $\\angle OAB$ from $\\angle BAD = 68^{\\circ}$?",
         },
         move: {
-          "zh-HK": "切線垂直於半徑得 $\\angle OAD = 90^{\\circ}$，故 $\\angle OAB = 90^{\\circ} - 68^{\\circ} = 22^{\\circ} = \\angle OBA$；合起來 $\\angle ABC = 22^{\\circ} + 26^{\\circ} = 48^{\\circ}$！",
-          en: "Tangent $\\perp$ radius gives $\\angle OAD = 90^{\\circ} \\implies \\angle OAB = 22^{\\circ} = \\angle OBA$, so $\\angle ABC = 22^{\\circ} + 26^{\\circ} = 48^{\\circ}$!",
+          "zh-HK": "切線垂直於半徑得 $\\angle OAD = 90^{\\circ}$，故 $\\angle OAB = 90^{\\circ} - 68^{\\circ}$ 並傳到 $\\angle OBA$；與支線 B 的 $\\angle OBC = 26^{\\circ}$ 相加即求得 $\\angle ABC$！",
+          en: "Tangent $\\perp$ radius gives $\\angle OAD = 90^{\\circ}$, so $\\angle OAB = 90^{\\circ} - 68^{\\circ}$ transfers to $\\angle OBA$ and adds with $\\angle OBC = 26^{\\circ}$ for $\\angle ABC$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "切線 DE、半徑 OA 與已知 ∠BAD = 68°", en: "Tangent DE, radius OA & given ∠BAD = 68°" },
+          theorem: { "zh-HK": "切線垂直於半徑 (tangent ⊥ radius)", en: "Tangent perpendicular to radius (tangent ⊥ radius)" },
+          to: { "zh-HK": "∠OAD = 90° → ∠OAB = 90° − 68°", en: "∠OAD = 90° → ∠OAB = 90° − 68°" },
         },
         highlightId: "h-fwd-17q40-1",
         reasonChips: [
           {
             id: "rc-17q40-l2a",
-            label: { "zh-HK": "切線垂直半徑 → 22° → 48°", en: "tangent ⊥ radius → 22° → 48°" },
+            label: { "zh-HK": "切線垂直於半徑 (∠OAD = 90°)", en: "tangent ⊥ radius (90°)" },
             highlightId: "h-fwd-17q40-1",
           },
         ],
@@ -606,12 +626,12 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Diameter $AD$ + chord $BD \\implies \\angle ABD = 90^{\\circ}$",
         },
         translation: {
-          "zh-HK": "圓內看到直徑 $AD$，立刻連 $BD$！由半圓上的圓周角得 $\\angle ABD = 90^{\\circ}$，剛好把已知的 $110^{\\circ}$ 切開成 $90^{\\circ} + 20^{\\circ}$！",
-          en: "Join $BD$ to trigger $\\angle ABD = 90^{\\circ}$ ($\\angle$ in semi-circle), splitting $110^{\\circ}$ cleanly into $90^{\\circ} + 20^{\\circ}$!",
+          "zh-HK": "圓內看到直徑 $AD$，立刻連 $BD$！由半圓上的圓周角得 $\\angle ABD = 90^{\\circ}$，剛好把已知的 $\\angle ABC = 110^{\\circ}$ 切出剩餘角 $\\angle CBD = 110^{\\circ} - 90^{\\circ}$！",
+          en: "Join $BD$ to trigger $\\angle ABD = 90^{\\circ}$ ($\\angle$ in semi-circle), splitting $\\angle ABC = 110^{\\circ}$ to give $\\angle CBD = 110^{\\circ} - 90^{\\circ}$!",
         },
         figureAction: {
-          "zh-HK": "連虛線弦 $BD$，在 $B$ 標出直角 $90^{\\circ}$ 與剩餘角 $20^{\\circ}$",
-          en: "Draw dashed chord $BD$ and mark $90^{\\circ}$ and $20^{\\circ}$ at $B$",
+          "zh-HK": "連虛線弦 $BD$，在 $B$ 標出直角 $90^{\\circ}$ 與剩餘角 $\\angle CBD$",
+          en: "Draw dashed chord $BD$ and mark $90^{\\circ}$ and remaining angle $\\angle CBD$ at $B$",
         },
         highlightId: "h-fwd-17q21-1",
         reasonChips: [
@@ -625,22 +645,22 @@ export const WAVE_5_2017: LabPrototype[] = [
       {
         id: "t-isos-bcd",
         cue: {
-          "zh-HK": "等腰 $\\triangle BCD$（$BC = CD$）從 $20^{\\circ}$ 鎖定頂角 $\\angle BCD = 140^{\\circ}$",
-          en: "Isosceles $\\triangle BCD$ ($BC = CD$) gives $\\angle BCD = 140^{\\circ}$",
+          "zh-HK": "等腰 $\\triangle BCD$（$BC = CD$）從底角 $\\angle CBD$ 鎖定頂角 $\\angle BCD$",
+          en: "Isosceles $\\triangle BCD$ ($BC = CD$) determines vertex $\\angle BCD$ from base $\\angle CBD$",
         },
         translation: {
-          "zh-HK": "連了 $BD$ 同時封出等腰 $\\triangle BCD$！底角 $\\angle CDB = \\angle CBD = 20^{\\circ}$，內角和立得頂角 $\\angle BCD = 180^{\\circ} - 20^{\\circ} - 20^{\\circ} = 140^{\\circ}$！",
-          en: "Since $BC = CD$, base angles $\\angle CDB = \\angle CBD = 20^{\\circ}$, so $\\angle BCD = 180^{\\circ} - 40^{\\circ} = 140^{\\circ}$!",
+          "zh-HK": "連了 $BD$ 同時封出等腰 $\\triangle BCD$！底角 $\\angle CDB = \\angle CBD$，再用三角形內角和即可由 $180^{\\circ} - 2\\angle CBD$ 推出頂角 $\\angle BCD$！",
+          en: "Since $BC = CD$, base angles $\\angle CDB = \\angle CBD$, so angle sum of $\\triangle BCD$ determines vertex $\\angle BCD = 180^{\\circ} - 2\\angle CBD$!",
         },
         figureAction: {
-          "zh-HK": "在 $\\triangle BCD$ 標出底角 $20^{\\circ}$ 與頂角 $140^{\\circ}$",
-          en: "Label $20^{\\circ}$ and $140^{\\circ}$ in $\\triangle BCD$",
+          "zh-HK": "在等腰 $\\triangle BCD$ 標出等底角 $\\angle CDB = \\angle CBD$，鎖定頂角 $\\angle BCD$",
+          en: "Mark equal base angles $\\angle CDB = \\angle CBD$ in $\\triangle BCD$ to lock $\\angle BCD$",
         },
         highlightId: "h-fwd-17q21-2",
         reasonChips: [
           {
             id: "rc-17q21-t2",
-            label: { "zh-HK": "等腰底角＋△內角和 (140°)", en: "isos. △ + ∠ sum (140°)" },
+            label: { "zh-HK": "等腰底角＋△BCD 內角和", en: "base ∠s, isos. △ + ∠ sum" },
             highlightId: "h-fwd-17q21-2",
           },
         ],
@@ -652,18 +672,18 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Cyclic quadrilateral $BCDE$ gives $\\angle BED$ directly",
         },
         translation: {
-          "zh-HK": "四點 $B, C, D, E$ 全在圓上！由圓內接四邊形對角互補得 $\\angle BED = 180^{\\circ} - \\angle BCD = 180^{\\circ} - 140^{\\circ} = 40^{\\circ}$！",
-          en: "Points $B, C, D, E$ are concyclic, so opp. $\\angle$s of cyclic quad $BCDE$ give $\\angle BED = 180^{\\circ} - 140^{\\circ} = 40^{\\circ}$!",
+          "zh-HK": "四點 $B, C, D, E$ 全在圓上！由圓內接四邊形對角互補得 $\\angle BED = 180^{\\circ} - \\angle BCD$，代入頂角即可求得目標！",
+          en: "Points $B, C, D, E$ are concyclic, so opp. $\\angle$s of cyclic quad $BCDE$ give $\\angle BED = 180^{\\circ} - \\angle BCD$!",
         },
         figureAction: {
-          "zh-HK": "框出圓內接四邊形 $BCDE$，由 $180^{\\circ} - 140^{\\circ}$ 得 $40^{\\circ}$",
-          en: "Highlight cyclic quad $BCDE$ to get $\\angle BED = 40^{\\circ}$",
+          "zh-HK": "框出圓內接四邊形 $BCDE$，由對角互補 $180^{\\circ} - \\angle BCD$ 求 $\\angle BED$",
+          en: "Highlight cyclic quad $BCDE$ to find $\\angle BED = 180^{\\circ} - \\angle BCD$",
         },
         highlightId: "h-fwd-17q21-3",
         reasonChips: [
           {
             id: "rc-17q21-t3",
-            label: { "zh-HK": "圓內接四邊形對角 (40°)", en: "opp. ∠s, cyclic quad. (40°)" },
+            label: { "zh-HK": "圓內接四邊形對角互補", en: "opp. ∠s, cyclic quad." },
             highlightId: "h-fwd-17q21-3",
           },
         ],
@@ -689,6 +709,11 @@ export const WAVE_5_2017: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "需要先求頂角 $\\angle BCD$",
           en: "Need $\\angle BCD$ first",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 BCDE 與待求對角 ∠BCD", en: "Cyclic quad BCDE & needed opp. ∠BCD" },
+          theorem: { "zh-HK": "圓內接四邊形對角 (opp. ∠s, cyclic quad.)", en: "Opposite angles of cyclic quad (opp. ∠s, cyclic quad.)" },
+          to: { "zh-HK": "目標角 ∠BED = 180° − ∠BCD", en: "Target ∠BED = 180° − ∠BCD" },
         },
         highlightId: "h-fwd-17q21-3",
         reasonChips: [
@@ -719,6 +744,11 @@ export const WAVE_5_2017: LabPrototype[] = [
           "zh-HK": "用 $\\angle ABC = 110^{\\circ}$ 與 $\\angle ABD = 90^{\\circ}$ 求 $\\angle CBD$",
           en: "Subtract $90^{\\circ}$ from $110^{\\circ}$ to get $\\angle CBD$",
         },
+        reasoning: {
+          from: { "zh-HK": "輔助弦 BD、等弦 BC = CD 與待求底角 ∠CBD", en: "Chord BD, equal chords BC = CD & needed base ∠CBD" },
+          theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △) + △內角和", en: "Base ∠s, isos. △ + ∠ sum of △BCD" },
+          to: { "zh-HK": "∠BCD = 180° − 2∠CBD", en: "∠BCD = 180° − 2∠CBD" },
+        },
         highlightId: "h-fwd-17q21-2",
         unlockAuxOps: [
           { op: "addSegment", a: "B", b: "D", role: "solution", solutionStep: 1 },
@@ -736,22 +766,27 @@ export const WAVE_5_2017: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：半圓上的圓周角得 $\\angle ABD = 90^{\\circ} \\implies \\angle CBD = 20^{\\circ}$",
-          en: "Reaches givens: $\\angle ABD = 90^{\\circ} \\implies \\angle CBD = 20^{\\circ}$",
+          "zh-HK": "到達已知：半圓上的圓周角得 $\\angle ABD = 90^{\\circ} \\implies \\angle CBD = 110^{\\circ} - 90^{\\circ}$",
+          en: "Reaches givens: $\\angle ABD = 90^{\\circ} \\implies \\angle CBD = 110^{\\circ} - 90^{\\circ}$",
         },
         questionPrompt: {
-          "zh-HK": "已知 $\\angle ABC = 110^{\\circ}$、剛得 $\\angle ABD = 90^{\\circ}$，相減後順推兩步得出 $\\angle BED$！",
-          en: "Subtract $90^{\\circ}$ from $110^{\\circ}$, then cascade through $\\triangle BCD$ to $\\angle BED$!",
+          "zh-HK": "已知 $\\angle ABC = 110^{\\circ}$、直徑所對 $\\angle ABD = 90^{\\circ}$，相減得到 $\\angle CBD$ 後怎樣順推到 $\\angle BED$？",
+          en: "How does $\\angle CBD = 110^{\\circ} - 90^{\\circ}$ cascade through $\\triangle BCD$ to $\\angle BED$?",
         },
         move: {
-          "zh-HK": "$\\angle CBD = 110^{\\circ} - 90^{\\circ} = 20^{\\circ} \\implies \\angle BCD = 180^{\\circ} - 20^{\\circ} - 20^{\\circ} = 140^{\\circ} \\implies \\angle BED = 180^{\\circ} - 140^{\\circ} = 40^{\\circ}$！",
-          en: "$\\angle CBD = 20^{\\circ} \\implies \\angle BCD = 140^{\\circ} \\implies \\angle BED = 40^{\\circ}$!",
+          "zh-HK": "由 $\\angle CBD = \\angle ABC - \\angle ABD = 110^{\\circ} - 90^{\\circ}$ 切出等腰 $\\triangle BCD$ 的底角，再經內角和推出頂角 $\\angle BCD$，最後用圓內接四邊形對角互補即求得 $\\angle BED$！",
+          en: "Subtracting $\\angle ABD = 90^{\\circ}$ from $\\angle ABC = 110^{\\circ}$ yields base $\\angle CBD$, which determines $\\angle BCD$ in isosceles $\\triangle BCD$ and then $\\angle BED = 180^{\\circ} - \\angle BCD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直徑 AD、輔助弦 BD 與已知 ∠ABC = 110°", en: "Diameter AD, chord BD & given ∠ABC = 110°" },
+          theorem: { "zh-HK": "半圓上的圓周角 (∠ in semi-circle)", en: "Angle in semi-circle (∠ in semi-circle)" },
+          to: { "zh-HK": "∠ABD = 90° → ∠CBD = 110° − 90°", en: "∠ABD = 90° → ∠CBD = 110° − 90°" },
         },
         highlightId: "h-fwd-17q21-1",
         reasonChips: [
           {
             id: "rc-17q21-l2",
-            label: { "zh-HK": "半圓直角 90° → 20° → 140° → 40°", en: "90° → 20° → 140° → 40°" },
+            label: { "zh-HK": "半圓上的圓周角 (∠ABD = 90°)", en: "∠ in semi-circle (90°)" },
             highlightId: "h-fwd-17q21-1",
           },
         ],
@@ -1034,12 +1069,12 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Twin parallelograms supply $DF : FA = 2 : 3$ and $FG \\parallel DH$",
         },
         translation: {
-          "zh-HK": "由平行四邊形 $BEDF$ 對邊相等且平行得 $DF = BE = 2$ 份、$BF \\parallel DE$；再由 $AD = BC = 5$ 份得 $AF = 5 - 2 = 3$ 份！目標 $DFGH$ 正好是大減小 $\\triangle ADH - \\triangle AFG$！",
-          en: "Parallelogram $BEDF$ gives $DF = BE = 2$ parts and $BF \\parallel DE$, so $AF = 5 - 2 = 3$ parts—and target $DFGH = \\triangle ADH - \\triangle AFG$!",
+          "zh-HK": "由平行四邊形 $BEDF$ 對邊相等且平行得 $DF = BE$、$BF \\parallel DE$；再由 $AD = BC = BE + EC$ 相減得 $AF = EC$（故 $DF : FA = BE : EC = 2 : 3$）！目標 $DFGH$ 正好是大減小 $\\triangle ADH - \\triangle AFG$！",
+          en: "Parallelogram $BEDF$ gives $DF = BE$ and $BF \\parallel DE$; with $AD = BC = BE + EC$, subtracting leaves $AF = EC$ (so $DF : FA = 2 : 3$)—and target $DFGH = \\triangle ADH - \\triangle AFG$!",
         },
         figureAction: {
-          "zh-HK": "在頂邊標 $DF = 2, FA = 3$，鎖定補減策略 $\\triangle ADH - \\triangle AFG$",
-          en: "Label $DF = 2, FA = 3$ and plan $\\triangle ADH - \\triangle AFG$",
+          "zh-HK": "在頂邊標 $DF = BE$、$AF = EC$（比 $2:3$），鎖定補減策略 $\\triangle ADH - \\triangle AFG$",
+          en: "Mark $DF = BE$, $AF = EC$ ($2:3$) and plan $\\triangle ADH - \\triangle AFG$",
         },
         highlightId: "h-t-subtract",
         reasonChips: [
@@ -1053,22 +1088,22 @@ export const WAVE_5_2017: LabPrototype[] = [
       {
         id: "t-bf-afg",
         cue: {
-          "zh-HK": "蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$（$3:5$）連同高比切出 $\\triangle AFG = 81$",
-          en: "Butterfly $\\triangle AFG \\sim \\triangle CBG$ ($3:5$) + equal heights give $\\triangle AFG = 81$",
+          "zh-HK": "蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$ 配同高比連通 $\\triangle AFG$",
+          en: "Butterfly $\\triangle AFG \\sim \\triangle CBG$ + equal heights link $\\triangle AFG$",
         },
         translation: {
-          "zh-HK": "因 $AF \\parallel CB$，蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$（AAA）給出 $FG : BG = AF : BC = 3 : 5$！沿 $BF$ 同高比立得 $\\mathrm{Area}(\\triangle AFG) = 135 \\times \\frac{3}{5} = 81\\text{ cm}^2$！",
-          en: "Since $AF \\parallel CB$, butterfly $\\triangle AFG \\sim \\triangle CBG$ (AAA) gives $FG : BG = 3 : 5$, so equal heights yield $\\mathrm{Area}(\\triangle AFG) = 135 \\times \\frac{3}{5} = 81\\text{ cm}^2$!",
+          "zh-HK": "因 $AF \\parallel CB$，蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$（AAA）給出 $FG : BG = AF : BC$！沿 $BF$ 用同高比配已知的 $\\mathrm{Area}(\\triangle ABG) = 135\\,\\mathrm{cm}^2$，即可推出 $\\mathrm{Area}(\\triangle AFG)$！",
+          en: "Since $AF \\parallel CB$, butterfly $\\triangle AFG \\sim \\triangle CBG$ (AAA) gives $FG : BG = AF : BC$, so equal heights from $\\mathrm{Area}(\\triangle ABG) = 135\\,\\mathrm{cm}^2$ determine $\\mathrm{Area}(\\triangle AFG)$!",
         },
         figureAction: {
-          "zh-HK": "由 $3:5$ 蝴蝶得 $FG:BG = 3:5$，沿 $BF$ 算出 $\\triangle AFG = 81$",
-          en: "Use $3:5$ butterfly + equal heights to get $\\triangle AFG = 81$",
+          "zh-HK": "由蝴蝶相似得 $FG : BG = AF : BC$，沿 $BF$ 用同高比推算 $\\mathrm{Area}(\\triangle AFG)$",
+          en: "Use butterfly ratio $FG : BG = AF : BC$ and equal heights along $BF$ to find $\\mathrm{Area}(\\triangle AFG)$",
         },
         highlightId: "h-fwd-17q16-2",
         reasonChips: [
           {
             id: "rc-17q16-t2",
-            label: { "zh-HK": "蝴蝶相似 (3:5)＋同高比 (81)", en: "AAA (3:5) + equal heights (81)" },
+            label: { "zh-HK": "蝴蝶相似 (AAA)＋同高比", en: "AAA butterfly + equal heights" },
             highlightId: "h-fwd-17q16-2",
           },
         ],
@@ -1076,22 +1111,22 @@ export const WAVE_5_2017: LabPrototype[] = [
       {
         id: "t-nested-adh",
         cue: {
-          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3:5 \\implies$ 面積比 $9:25$）",
-          en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($3:5 \\implies$ area ratio $9:25$)",
+          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$：邊比平方得面積比",
+          en: "Nested $\\triangle AFG \\sim \\triangle ADH$: squared side ratio gives area ratio",
         },
         translation: {
-          "zh-HK": "因 $FG \\parallel DH$，母子相似邊比 $AF : AD = 3 : 5$，面積比等於平方 $9 : 25$！所以 $\\triangle ADH = 81 \\times \\frac{25}{9} = 225$，梯形 $DFGH = 225 - 81 = 144\\text{ cm}^2$（即佔 $25 - 9 = 16$ 份）！",
-          en: "Since $FG \\parallel DH$, nested similarity $3:5$ gives area ratio $9:25$, so $\\mathrm{Area}(\\triangle ADH) = 81 \\times \\frac{25}{9} = 225$ and $\\mathrm{Area}(DFGH) = 225 - 81 = 144\\text{ cm}^2$!",
+          "zh-HK": "因 $FG \\parallel DH$，母子相似 $\\triangle AFG \\sim \\triangle ADH$ 的面積比等於對應邊比 $(AF : AD)^2$！由 $\\mathrm{Area}(\\triangle AFG)$ 按平方比例放大得 $\\mathrm{Area}(\\triangle ADH)$，最後相減即得 $\\mathrm{Area}(DFGH)$！",
+          en: "Since $FG \\parallel DH$, nested similarity $\\triangle AFG \\sim \\triangle ADH$ gives area ratio $(AF : AD)^2$: scale $\\mathrm{Area}(\\triangle AFG)$ up to $\\mathrm{Area}(\\triangle ADH)$ and subtract for $\\mathrm{Area}(DFGH)$!",
         },
         figureAction: {
-          "zh-HK": "將 $81$ 依 $9:25$ 放大成 $\\triangle ADH = 225$，相減得 $144$",
-          en: "Scale $81$ by $25/9$ to $225$, then subtract $225 - 81 = 144$",
+          "zh-HK": "把 $\\mathrm{Area}(\\triangle AFG)$ 依 $(AD / AF)^2$ 放大成 $\\mathrm{Area}(\\triangle ADH)$，再相減求 $DFGH$",
+          en: "Scale $\\mathrm{Area}(\\triangle AFG)$ by $(AD / AF)^2$ to $\\mathrm{Area}(\\triangle ADH)$, then subtract",
         },
         highlightId: "h-fwd-17q16-4",
         reasonChips: [
           {
             id: "rc-17q16-t3",
-            label: { "zh-HK": "相似三角形面積比 (9:25 → 144)", en: "ratio of areas (9:25 → 144)" },
+            label: { "zh-HK": "相似三角形面積比 (△AFG ~ △ADH)", en: "ratio of areas (△AFG ~ △ADH)" },
             highlightId: "h-fwd-17q16-4",
           },
         ],
@@ -1115,8 +1150,13 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "$DFGH = \\triangle ADH - \\triangle AFG$, and $FG \\parallel DH$ makes $\\triangle AFG \\sim \\triangle ADH$!",
         },
         needsLabel: {
-          "zh-HK": "先求邊比 $AF : AD$（得面積比 $9:25$）與尖端面積 $\\mathrm{Area}(\\triangle AFG)$",
+          "zh-HK": "先求邊比 $AF : AD$（平方得面積比）與尖端面積 $\\mathrm{Area}(\\triangle AFG)$",
           en: "Find ratio $AF : AD$ and tip area $\\mathrm{Area}(\\triangle AFG)$",
+        },
+        reasoning: {
+          from: { "zh-HK": "大三角形 Area(△ADH) 與尖端 Area(△AFG)", en: "Area(△ADH) & tip Area(△AFG)" },
+          theorem: { "zh-HK": "面積補減拆解 (area subtraction)", en: "Area subtraction" },
+          to: { "zh-HK": "Area(DFGH) = Area(△ADH) − Area(△AFG)", en: "Area(DFGH) = Area(△ADH) − Area(△AFG)" },
         },
         highlightId: "h-t-subtract",
         reasonChips: [
@@ -1132,26 +1172,31 @@ export const WAVE_5_2017: LabPrototype[] = [
         layer: 1,
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3:5 \\implies$ 面積比 $9:25$），只差先找 $\\mathrm{Area}(\\triangle AFG)$",
-          en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($9:25$): only need $\\mathrm{Area}(\\triangle AFG)$",
+          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（面積比等於 $(AF : AD)^2$），只差先找 $\\mathrm{Area}(\\triangle AFG)$",
+          en: "Nested $\\triangle AFG \\sim \\triangle ADH$ (area ratio $(AF : AD)^2$): only need $\\mathrm{Area}(\\triangle AFG)$",
         },
         questionPrompt: {
-          "zh-HK": "由雙平行四邊形知 $DF = BE = 2$、$AD = BC = 5$，母子相似邊比 $AF:AD$ 是多少？還缺哪一塊面積就能推出 $DFGH$？",
-          en: "What is $AF : AD$, and which single triangle area unlocks $\\triangle ADH$ and $DFGH$?",
+          "zh-HK": "由雙平行四邊形對邊知 $DF = BE$、$AD = BC = BE + EC$，邊比 $AF : AD$ 怎樣定出面積比？還缺哪一塊面積就能推出 $DFGH$？",
+          en: "How does $AF : AD$ (from opposite sides of both parallelograms) fix the area ratio, and which single triangle area unlocks $\\triangle ADH$ and $DFGH$?",
         },
         move: {
-          "zh-HK": "$AF = 5 - 2 = 3$ 份，所以 $AF : AD = 3 : 5$，面積比為 $9 : 25$（即 $DFGH$ 佔 $25 - 9 = 16$ 份）！只要先算出緊貼已知 $135$ 的 $\\mathrm{Area}(\\triangle AFG)$ 就全部打通！",
-          en: "$AF : AD = 3 : 5$ gives area ratio $9 : 25$ (so $DFGH$ is $16/9$ of $\\triangle AFG$). We only need $\\mathrm{Area}(\\triangle AFG)$!",
+          "zh-HK": "因 $AF = AD - DF = EC$，邊比 $AF : AD = EC : (BE + EC)$ 平方即得 $\\triangle AFG$ 與 $\\triangle ADH$ 的面積比！只要先算出緊貼已知 $135\\,\\mathrm{cm}^2$ 的 $\\mathrm{Area}(\\triangle AFG)$ 就全部打通！",
+          en: "Since $AF = EC$ and $AD = BE + EC$, squaring $AF : AD$ links $\\mathrm{Area}(\\triangle AFG)$ directly to $\\mathrm{Area}(\\triangle ADH)$ and $DFGH$—we only need $\\mathrm{Area}(\\triangle AFG)$!",
         },
         needsLabel: {
           "zh-HK": "從已知 $\\mathrm{Area}(\\triangle ABG) = 135$ 求出 $\\mathrm{Area}(\\triangle AFG)$",
           en: "Derive $\\mathrm{Area}(\\triangle AFG)$ from $\\mathrm{Area}(\\triangle ABG) = 135$",
         },
+        reasoning: {
+          from: { "zh-HK": "平行線 FG ∥ DH、頂邊比 AF : AD 與待求 Area(△AFG)", en: "FG ∥ DH, ratio AF : AD & needed Area(△AFG)" },
+          theorem: { "zh-HK": "相似三角形面積比 (ratio of areas of ∼ △s)", en: "Ratio of areas of similar △s (△AFG ∼ △ADH)" },
+          to: { "zh-HK": "Area(△ADH) = Area(△AFG) × (AD / AF)²", en: "Area(△ADH) = Area(△AFG) × (AD / AF)²" },
+        },
         highlightId: "h-fwd-17q16-4",
         reasonChips: [
           {
             id: "rc-17q16-l1",
-            label: { "zh-HK": "母子相似面積比 (9:25)", en: "ratio of areas (9:25)" },
+            label: { "zh-HK": "母子相似面積比 (AF : AD)²", en: "ratio of areas (AF : AD)²" },
             highlightId: "h-fwd-17q16-4",
           },
         ],
@@ -1176,6 +1221,11 @@ export const WAVE_5_2017: LabPrototype[] = [
           "zh-HK": "用 $G$ 點蝴蝶相似求 $FG : BG$",
           en: "Find $FG : BG$ via butterfly at $G$",
         },
+        reasoning: {
+          from: { "zh-HK": "共頂點 A 的 Area(△ABG) = 135 cm² 與比 FG : BG", en: "Area(△ABG) = 135 cm² & ratio FG : BG from vertex A" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "Equal heights along BF (area ratio = base ratio)" },
+          to: { "zh-HK": "Area(△AFG) = 135 × (FG / BG)", en: "Area(△AFG) = 135 × (FG / BG)" },
+        },
         highlightId: "h-fwd-17q16-3",
         reasonChips: [
           {
@@ -1190,22 +1240,27 @@ export const WAVE_5_2017: LabPrototype[] = [
         layer: 3,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$ 送來 $FG : BG = 3 : 5$",
-          en: "Reaches givens: butterfly $\\triangle AFG \\sim \\triangle CBG$ gives $FG : BG = 3 : 5$",
+          "zh-HK": "到達已知：蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$ 送來 $FG : BG = AF : CB$",
+          en: "Reaches givens: butterfly $\\triangle AFG \\sim \\triangle CBG$ gives $FG : BG = AF : CB$",
         },
         questionPrompt: {
-          "zh-HK": "在交點 $G$ 處，平行線 $AF \\parallel CB$ 夾出哪對蝴蝶相似？比例是多少？",
-          en: "Which butterfly at $G$ uses $AF \\parallel CB$, and what is its ratio?",
+          "zh-HK": "在交點 $G$ 處，平行線 $AF \\parallel CB$ 夾出哪對蝴蝶相似？邊比怎樣由已知 $BE : EC = 2 : 3$ 定出？",
+          en: "Which butterfly at $G$ uses $AF \\parallel CB$, and how does $BE : EC = 2 : 3$ fix its ratio?",
         },
         move: {
-          "zh-HK": "$\\triangle AFG \\sim \\triangle CBG$（AAA），邊比 $AF : CB = 3 : 5 \\implies FG : BG = 3 : 5$！於是 $\\triangle AFG = 135 \\times \\frac{3}{5} = 81$、$\\triangle ADH = 81 \\times \\frac{25}{9} = 225$，相減得 $144\\text{ cm}^2$！",
-          en: "Butterfly $\\triangle AFG \\sim \\triangle CBG$ gives $FG:BG = 3:5 \\implies \\triangle AFG = 81 \\implies \\triangle ADH = 225 \\implies \\mathrm{Area}(DFGH) = 144\\text{ cm}^2$!",
+          "zh-HK": "$\\triangle AFG \\sim \\triangle CBG$（AAA），邊比 $FG : BG = AF : CB = EC : (BE + EC)$！由此可從 $135\\,\\mathrm{cm}^2$ 依同高比推出 $\\mathrm{Area}(\\triangle AFG)$，再由母子相似面積比放大得 $\\mathrm{Area}(\\triangle ADH)$ 並相減求出 $\\mathrm{Area}(DFGH)$！",
+          en: "Butterfly $\\triangle AFG \\sim \\triangle CBG$ (AAA) gives $FG : BG = AF : CB = EC : (BE + EC)$, letting equal heights find $\\mathrm{Area}(\\triangle AFG)$ and nested similarity finish $\\mathrm{Area}(DFGH)$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "平行線 AF ∥ CB、AF = EC 且 BE : EC = 2 : 3", en: "AF ∥ CB, AF = EC & BE : EC = 2 : 3" },
+          theorem: { "zh-HK": "平行四邊形對邊 + 相似三角形 (AAA)", en: "Opp. sides of //gram + AAA similarity (△AFG ∼ △CBG)" },
+          to: { "zh-HK": "FG : BG = AF : CB", en: "FG : BG = AF : CB" },
         },
         highlightId: "h-fwd-17q16-2",
         reasonChips: [
           {
             id: "rc-17q16-l3",
-            label: { "zh-HK": "蝴蝶 3:5 → 81 → 225 → 144", en: "3:5 → 81 → 225 → 144" },
+            label: { "zh-HK": "對邊相等＋蝴蝶相似 (AAA)", en: "opp. sides of //gram + AAA butterfly" },
             highlightId: "h-fwd-17q16-2",
           },
         ],
@@ -1538,22 +1593,22 @@ export const WAVE_5_2017: LabPrototype[] = [
       {
         id: "t-equil-60",
         cue: {
-          "zh-HK": "等邊三角形 $ABC$（邊長 $16$）送來 $\\angle A = \\angle B = 60^{\\circ}$ 與 $BD = 12$",
-          en: "Equilateral $\\triangle ABC$ (side $16$) supplies $\\angle A = \\angle B = 60^{\\circ}$ and $BD = 12$",
+          "zh-HK": "等邊三角形 $ABC$（邊長 $16\\,\\mathrm{cm}$）送來 $\\angle A = \\angle B = 60^{\\circ}$ 與底邊 $BD = AB - AD$",
+          en: "Equilateral $\\triangle ABC$ (side $16\\,\\mathrm{cm}$) supplies $\\angle A = \\angle B = 60^{\\circ}$ and $BD = AB - AD$",
         },
         translation: {
-          "zh-HK": "等邊三角形性質給出所有內角都是 $60^{\\circ}$、三邊都是 $16\\text{ cm}$！從 $AB = 16$ 減去 $AD = 4$ 立即得 $BD = 12\\text{ cm}$；求 $CE$ 只需先算出 $BE$ 再用 $16 - BE$！",
-          en: "Prop. of equilateral $\\triangle$ gives $\\angle A = \\angle B = 60^{\\circ}$ and $BD = 16 - 4 = 12\\text{ cm}$; finding $BE$ instantly gives $CE = 16 - BE$!",
+          "zh-HK": "等邊三角形性質給出所有內角都是 $60^{\\circ}$、三邊都是 $16\\,\\mathrm{cm}$！由 $AB = 16\\,\\mathrm{cm}$ 與 $AD = 4\\,\\mathrm{cm}$ 相減即可得 $BD = AB - AD$；而求 $CE$ 只需先算出 $BE$ 再用 $16 - BE$！",
+          en: "Prop. of equilateral $\\triangle$ gives $\\angle A = \\angle B = 60^{\\circ}$ and $AB = BC = AC = 16\\,\\mathrm{cm}$, so $BD = AB - AD$ is known and $CE = 16 - BE$!",
         },
         figureAction: {
-          "zh-HK": "標出 $\\angle A = \\angle B = 60^{\\circ}$ 及 $BD = 12$",
-          en: "Label $\\angle A = \\angle B = 60^{\\circ}$ and $BD = 12$",
+          "zh-HK": "標出 $\\angle A = \\angle B = 60^{\\circ}$ 及剩餘底邊 $BD = AB - AD$",
+          en: "Label $\\angle A = \\angle B = 60^{\\circ}$ and remaining base $BD = AB - AD$",
         },
         highlightId: "h-fwd-17q17-1",
         reasonChips: [
           {
             id: "rc-17q17-t1",
-            label: { "zh-HK": "等邊三角形性質 (60° 與 BD = 12)", en: "prop. of equil. △ (60°, 12)" },
+            label: { "zh-HK": "等邊三角形性質 (60° 與三邊相等)", en: "prop. of equil. △ (60° & equal sides)" },
             highlightId: "h-fwd-17q17-1",
           },
         ],
@@ -1565,12 +1620,12 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Three $60^{\\circ}$ angles on line $AB$ force AAA similarity $\\triangle ACD \\sim \\triangle BDE$",
         },
         translation: {
-          "zh-HK": "設 $\\angle ADC = x$：直線上的鄰角得 $\\angle BDE = 180^{\\circ} - 60^{\\circ} - x = 120^{\\circ} - x$；在 $\\triangle ACD$ 內角和也是 $\\angle ACD = 120^{\\circ} - x$！故 $\\triangle ACD \\sim \\triangle BDE$（AAA），馬上用對應邊比例解出 $BE = 3$！",
-          en: "Let $\\angle ADC = x$: both $\\angle BDE$ (adj. $\\angle$s on st. line) and $\\angle ACD$ ($\\angle$ sum of $\\triangle$) equal $120^{\\circ} - x$, so $\\triangle ACD \\sim \\triangle BDE$ (AAA)!",
+          "zh-HK": "設 $\\angle ADC = x$：直線上的鄰角得 $\\angle BDE = 180^{\\circ} - 60^{\\circ} - x$；在 $\\triangle ACD$ 內角和也是 $\\angle ACD = 180^{\\circ} - 60^{\\circ} - x$！兩組角相等即證得 $\\triangle ACD \\sim \\triangle BDE$（AAA），馬上可用對應邊比例解出 $BE$！",
+          en: "Let $\\angle ADC = x$: both $\\angle BDE$ (adj. $\\angle$s on st. line) and $\\angle ACD$ ($\\angle$ sum of $\\triangle$) equal $180^{\\circ} - 60^{\\circ} - x$, proving $\\triangle ACD \\sim \\triangle BDE$ (AAA) to find $BE$!",
         },
         figureAction: {
-          "zh-HK": "在點 $D$ 標出 $x$ 與 $120^{\\circ}-x$，鎖定相似對 $\\triangle ACD \\sim \\triangle BDE$",
-          en: "Mark $x$ and $120^{\\circ}-x$ to pair $\\triangle ACD \\sim \\triangle BDE$",
+          "zh-HK": "在點 $D$ 設 $\\angle ADC = x$ 並對照 $\\angle BDE = \\angle ACD$，鎖定相似對 $\\triangle ACD \\sim \\triangle BDE$",
+          en: "Mark $\\angle ADC = x$ and match $\\angle BDE = \\angle ACD$ to pair $\\triangle ACD \\sim \\triangle BDE$",
         },
         highlightId: "h-fwd-17q17-2",
         reasonChips: [
@@ -1592,7 +1647,7 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Goal: write $CE = 16 - BE$ and find $BE$ first",
         },
         questionPrompt: {
-          "zh-HK": "$CE$ 屬於右邊整條邊 $BC = 16$，怎樣把目標換成更靠近已知 $BD = 12$ 的短線段？",
+          "zh-HK": "$CE$ 屬於右邊整條邊 $BC = 16\\,\\mathrm{cm}$，怎樣把目標換成更靠近底邊 $BD$ 的短線段？",
           en: "How can we switch target $CE$ to a shorter segment sitting right inside $\\triangle BDE$?",
         },
         move: {
@@ -1602,6 +1657,11 @@ export const WAVE_5_2017: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "找與 $\\triangle BDE$ 相似的大三角形以求出 $BE$",
           en: "Find a triangle similar to $\\triangle BDE$ to solve $BE$",
+        },
+        reasoning: {
+          from: { "zh-HK": "等邊邊長 BC = 16 cm 與待求短邊 BE", en: "Equilateral side BC = 16 cm & needed segment BE" },
+          theorem: { "zh-HK": "線段相減 (segment subtraction)", en: "Segment subtraction" },
+          to: { "zh-HK": "目標 CE = 16 − BE", en: "Target CE = 16 − BE" },
         },
         highlightId: "h-fwd-17q17-4",
         reasonChips: [
@@ -1629,8 +1689,13 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Use the middle $\\angle CDE = 60^{\\circ}$ on line $AB$! Setting $\\angle ADC = x$ matches adj. $\\angle$s on st. line with $\\angle$ sum of $\\triangle ACD$!",
         },
         needsLabel: {
-          "zh-HK": "以 $x$ 推出 $\\angle ACD = \\angle BDE = 120^{\\circ} - x$",
-          en: "Show $\\angle ACD = \\angle BDE = 120^{\\circ} - x$",
+          "zh-HK": "以 $x$ 推出 $\\angle ACD = \\angle BDE = 180^{\\circ} - 60^{\\circ} - x$",
+          en: "Show $\\angle ACD = \\angle BDE = 180^{\\circ} - 60^{\\circ} - x$",
+        },
+        reasoning: {
+          from: { "zh-HK": "相似三角形 △ACD ∼ △BDE 及已知 AD = 4、AC = 16、BD = AB − AD", en: "△ACD ∼ △BDE with AD = 4, AC = 16 & BD = AB − AD" },
+          theorem: { "zh-HK": "相似三角形對應邊 (corr. sides, ∼ △s)", en: "Corresponding sides of similar △s (corr. sides, ∼ △s)" },
+          to: { "zh-HK": "BE / AD = BD / AC（解出 BE）", en: "BE / AD = BD / AC (solves BE)" },
         },
         highlightId: "h-fwd-17q17-3",
         reasonChips: [
@@ -1650,18 +1715,23 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Reaches givens: three $60^{\\circ}$ angles prove $\\triangle ACD \\sim \\triangle BDE$ (AAA)",
         },
         questionPrompt: {
-          "zh-HK": "把 $AD = 4$、$BD = 12$、$AC = 16$ 代入對應邊比例，算 $BE$ 再扣出 $CE$！",
-          en: "Substitute $AD = 4$, $BD = 12$, $AC = 16$ into the similarity ratio to get $BE$ and $CE$!",
+          "zh-HK": "怎樣用直線 $AB$ 上三個 $60^{\\circ}$ 角證得 $\\triangle ACD \\sim \\triangle BDE$，再由對應邊比例把 $BE$ 與 $CE$ 串起來？",
+          en: "How do the three $60^{\\circ}$ angles on line $AB$ prove $\\triangle ACD \\sim \\triangle BDE$ so the side ratio unlocks $BE$ and $CE$?",
         },
         move: {
-          "zh-HK": "$\\frac{BE}{4} = \\frac{12}{16} = \\frac{3}{4} \\implies BE = 3\\text{ cm}$，故 $CE = 16 - 3 = 13\\text{ cm}$！",
-          en: "$\\frac{BE}{4} = \\frac{12}{16} \\implies BE = 3\\text{ cm}$, so $CE = 16 - 3 = 13\\text{ cm}$!",
+          "zh-HK": "設 $\\angle ADC = x$，直線上的鄰角與 $\\triangle ACD$ 內角和同時給出 $\\angle BDE = \\angle ACD = 180^{\\circ} - 60^{\\circ} - x$，配 $\\angle A = \\angle B = 60^{\\circ}$ 得 $\\triangle ACD \\sim \\triangle BDE$（AAA）！再代入 $AD = 4$、$AC = 16$ 與 $BD = AB - AD$ 即可由比例求出 $BE$ 並扣出 $CE$！",
+          en: "Setting $\\angle ADC = x$ shows $\\angle BDE = \\angle ACD = 180^{\\circ} - 60^{\\circ} - x$, which with $\\angle A = \\angle B = 60^{\\circ}$ proves $\\triangle ACD \\sim \\triangle BDE$ (AAA)—letting $\\frac{BE}{AD} = \\frac{BD}{AC}$ solve $BE$ and then $CE = 16 - BE$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "同線三等角 ∠A = ∠B = ∠CDE = 60° 與設角 ∠ADC = x", en: "Three 60° angles ∠A = ∠B = ∠CDE on line AB & ∠ADC = x" },
+          theorem: { "zh-HK": "直線上的鄰角 (adj. ∠s on st. line) + △內角和 + 相似三角形 (AAA)", en: "Adj. ∠s on st. line + ∠ sum of △ + AAA similarity" },
+          to: { "zh-HK": "△ACD ∼ △BDE", en: "△ACD ∼ △BDE" },
         },
         highlightId: "h-fwd-17q17-2",
         reasonChips: [
           {
             id: "rc-17q17-l2",
-            label: { "zh-HK": "AAA 相似 → BE = 3 → CE = 13", en: "AAA → BE = 3 → CE = 13" },
+            label: { "zh-HK": "直線鄰角＋內角和 → AAA 相似", en: "adj. ∠s + ∠ sum → AAA" },
             highlightId: "h-fwd-17q17-2",
           },
         ],

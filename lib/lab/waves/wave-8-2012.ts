@@ -76,22 +76,22 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-semi-obp",
         cue: {
-          "zh-HK": "$O$ 是半圓圓心：連半徑 $OB$ 得等腰 $\\triangle OBP$（$12^{\\circ}$），外角立出 $\\angle BOQ = 24^{\\circ}$",
-          en: "$O$ is semicircle centre: join radius $OB$ for isos. $\\triangle OBP$ ($12^{\\circ}$) $\\implies \\angle BOQ = 24^{\\circ}$",
+          "zh-HK": "$O$ 是半圓 $PBQ$ 的圓心，$\\angle BPQ = 12^{\\circ}$",
+          en: "$O$ is the centre of semicircle $PBQ$, $\\angle BPQ = 12^{\\circ}$",
         },
         translation: {
-          "zh-HK": "半圓 $PBQ$ 的半徑 $OP = OB$！連起輔助線 $OB$ 後，由等腰三角形底角得 $\\angle OBP = 12^{\\circ}$，再由 $\\triangle OBP$ 外角立得切線旁夾角 $\\angle BOQ = 12^{\\circ} + 12^{\\circ} = 24^{\\circ}$！",
-          en: "Joining semicircle radius $OB$, equal radii $OP = OB$ give $\\angle OBP = 12^{\\circ}$, and exterior angle of $\\triangle OBP$ gives $\\angle BOQ = 24^{\\circ}$!",
+          "zh-HK": "半圓 $PBQ$ 的半徑 $OP = OB$！連起輔助線 $OB$ 後，由等腰三角形底角得 $\\angle OBP = \\angle BPQ = 12^{\\circ}$，再由 $\\triangle OBP$ 外角立即把切線旁夾角 $\\angle BOQ$ 表示為 $\\angle OPB + \\angle OBP$（即兩倍於已知底角）！",
+          en: "Joining semicircle radius $OB$, equal radii $OP = OB$ give $\\angle OBP = \\angle BPQ = 12^{\\circ}$, and the exterior angle of $\\triangle OBP$ expresses tangent-chord angle $\\angle BOQ = \\angle OPB + \\angle OBP$!",
         },
         figureAction: {
-          "zh-HK": "預覽半徑 $OB$，標出 $\\angle OBP = 12^{\\circ}$ 與外角 $\\angle BOQ = 24^{\\circ}$",
-          en: "Preview $OB$ and mark $12^{\\circ}$ and $\\angle BOQ = 24^{\\circ}$",
+          "zh-HK": "預覽半徑 $OB$，標出等腰底角 $\\angle OBP$ 與外角 $\\angle BOQ$",
+          en: "Preview $OB$ and mark base angle $\\angle OBP$ and exterior angle $\\angle BOQ$",
         },
         highlightId: "h-t-obp",
         reasonChips: [
           {
             id: "rc-12q41-t1",
-            label: { "zh-HK": "等腰底角＋△外角 (24°)", en: "isos. + ext. ∠ of △ (24°)" },
+            label: { "zh-HK": "等腰底角＋△外角 (∠BOQ)", en: "isos. △ + ext. ∠ of △ (∠BOQ)" },
             highlightId: "h-t-obp",
           },
         ],
@@ -99,16 +99,16 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-alt-ocb",
         cue: {
-          "zh-HK": "連弦 $OC$：交錯弓形的圓周角得 $\\angle OCB = 24^{\\circ}$，圓內接四邊形 $ABOC$ 對角秒出 $36^{\\circ}$",
-          en: "Join $OC$: $\\angle$ in alt. segment gives $\\angle OCB = 24^{\\circ}$, then cyclic quad $ABOC$ gives $36^{\\circ}$",
+          "zh-HK": "$PQ$ 是圓 $ABC$ 在 $O$ 的切線，連弦 $OC$ 構建圓內接四邊形 $ABOC$",
+          en: "$PQ$ is tangent to circle $ABC$ at $O$; join chord $OC$ to form cyclic quad $ABOC$",
         },
         translation: {
-          "zh-HK": "$O$ 也在圓 $ABC$ 上且 $PQ$ 是切線！補上弦 $OC$ 後，由交錯弓形的圓周角知 $\\angle OCB = \\angle BOQ = 24^{\\circ}$；於 $\\triangle OBC$ 算出 $\\angle BOC = 144^{\\circ}$，最後由圓內接四邊形 $ABOC$ 對角互補即得 $\\angle BAC = 180^{\\circ} - 144^{\\circ} = 36^{\\circ}$！",
-          en: "Joining $OC$, $\\angle$ in alt. segment gives $\\angle OCB = 24^{\\circ}$, so $\\angle BOC = 144^{\\circ}$ in $\\triangle OBC$, and opposite angles of cyclic quad $ABOC$ give $\\angle BAC = 36^{\\circ}$!",
+          "zh-HK": "$O$ 也在圓 $ABC$ 上且 $PQ$ 是切線！補上弦 $OC$ 後，由交錯弓形的圓周角直接把切線夾角搬到 $\\angle OCB = \\angle BOQ$；於 $\\triangle OBC$ 內角和可得 $\\angle BOC$，最後由圓內接四邊形 $ABOC$ 對角互補即解出 $\\angle BAC = 180^{\\circ} - \\angle BOC$！",
+          en: "Joining chord $OC$, $\\angle$ in alt. segment transfers the tangent-chord angle to $\\angle OCB = \\angle BOQ$; angle sum of $\\triangle OBC$ then determines $\\angle BOC$, and opposite angles of cyclic quad $ABOC$ give $\\angle BAC = 180^{\\circ} - \\angle BOC$!",
         },
         figureAction: {
-          "zh-HK": "預覽 $OC$，搬出 $\\angle OCB = 24^{\\circ}$ 與對角 $144^{\\circ} \\to 36^{\\circ}$",
-          en: "Preview $OC$ and trace $24^{\\circ} \\to 144^{\\circ} \\to 36^{\\circ}$",
+          "zh-HK": "預覽弦 $OC$，把 $\\angle BOQ$ 搬到 $\\angle OCB$ 並標亮圓內接四邊形 $ABOC$",
+          en: "Preview $OC$, transfer $\\angle BOQ$ to $\\angle OCB$, and highlight cyclic quad $ABOC$",
         },
         highlightId: "h-t-alt-ocb",
         reasonChips: [
@@ -141,6 +141,11 @@ export const WAVE_8_2012: LabPrototype[] = [
           "zh-HK": "在 $\\triangle OBC$ 求 $\\angle OBC$ 與 $\\angle OCB$",
           en: "Find $\\angle OBC$ and $\\angle OCB$ in $\\triangle OBC$",
         },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 ABOC 的對角 ∠BOC", en: "Opposite angle ∠BOC of cyclic quad ABOC" },
+          theorem: { "zh-HK": "圓內接四邊形對角 (opp. ∠s, cyclic quad.)", en: "Opposite angles of cyclic quad (opp. ∠s, cyclic quad.)" },
+          to: { "zh-HK": "目標角 ∠BAC = 180° − ∠BOC", en: "Target angle ∠BAC = 180° − ∠BOC" },
+        },
         unlockAuxOps: [
           { op: "addSegment", a: "O", b: "B", role: "solution", solutionStep: 1 },
           { op: "addSegment", a: "O", b: "C", role: "solution", solutionStep: 1 },
@@ -160,22 +165,27 @@ export const WAVE_8_2012: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：半圓半徑 $OP = OB \\implies \\angle OBC = 12^{\\circ}$ 與外角 $\\angle BOQ = 24^{\\circ}$",
-          en: "Branch A reaches givens: $OP = OB \\implies \\angle OBC = 12^{\\circ}$ and $\\angle BOQ = 24^{\\circ}$",
+          "zh-HK": "支線 A 到達已知：半圓半徑 $OP = OB \\implies \\angle OBC = \\angle BPQ = 12^{\\circ}$ 與外角 $\\angle BOQ = \\angle OPB + \\angle OBP$",
+          en: "Branch A reaches givens: $OP = OB \\implies \\angle OBC = \\angle BPQ = 12^{\\circ}$ and ext. $\\angle BOQ = \\angle OPB + \\angle OBP$",
         },
         questionPrompt: {
-          "zh-HK": "在等腰 $\\triangle OBP$（$OP = OB$）中，$\\angle OPB = 12^{\\circ}$ 立即給出 $\\angle OBC$ 與外角 $\\angle BOQ$ 各是多少度？",
-          en: "In isosceles $\\triangle OBP$ ($OP = OB$), what are $\\angle OBC$ and exterior angle $\\angle BOQ$?",
+          "zh-HK": "在等腰 $\\triangle OBP$（$OP = OB$）中，由已知 $\\angle OPB = 12^{\\circ}$ 如何分別推出 $\\angle OBC$ 與切線旁外角 $\\angle BOQ$？",
+          en: "In isosceles $\\triangle OBP$ ($OP = OB$), how does given $\\angle OPB = 12^{\\circ}$ determine $\\angle OBC$ and exterior angle $\\angle BOQ$?",
         },
         move: {
-          "zh-HK": "等腰三角形底角得 $\\angle OBC = 12^{\\circ}$，三角形外角得 $\\angle BOQ = 12^{\\circ} + 12^{\\circ} = 24^{\\circ}$！",
-          en: "Base angles give $\\angle OBC = 12^{\\circ}$, and exterior angle of $\\triangle OBP$ gives $\\angle BOQ = 24^{\\circ}$!",
+          "zh-HK": "等腰三角形底角得 $\\angle OBC = \\angle OPB = 12^{\\circ}$，再由 $\\triangle OBP$ 外角把 $\\angle BOQ$ 表示為兩隻底角之和！",
+          en: "Base angles of isosceles $\\triangle OBP$ give $\\angle OBC = \\angle OPB = 12^{\\circ}$, and the exterior angle expresses $\\angle BOQ$ as the sum of the two base angles!",
+        },
+        reasoning: {
+          from: { "zh-HK": "半圓半徑 OP = OB 與已知 ∠BPQ = 12°", en: "Semicircle radii OP = OB & given ∠BPQ = 12°" },
+          theorem: { "zh-HK": "等腰△底角 (base ∠s, isos. △) + △外角 (ext. ∠ of △)", en: "Base ∠s of isos. △ + exterior ∠ of △" },
+          to: { "zh-HK": "∠OBC = 12° 及 ∠BOQ = ∠OPB + ∠OBP", en: "∠OBC = 12° & ∠BOQ = ∠OPB + ∠OBP" },
         },
         highlightId: "h-fwd-12q41-1",
         reasonChips: [
           {
             id: "rc-12q41-l1a",
-            label: { "zh-HK": "等腰底角 (12°) ＋ △外角 (24°)", en: "isos. (12°) + ext. ∠ (24°)" },
+            label: { "zh-HK": "等腰底角＋△外角 (∠OBC, ∠BOQ)", en: "base ∠s, isos. △ + ext. ∠ of △" },
             highlightId: "h-fwd-12q41-1",
           },
         ],
@@ -186,22 +196,27 @@ export const WAVE_8_2012: LabPrototype[] = [
         branch: "B",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 B 到達已知：交錯弓形的圓周角得 $\\angle OCB = \\angle BOQ = 24^{\\circ} \\implies \\angle BAC = 36^{\\circ}$",
-          en: "Branch B reaches givens: $\\angle$ in alt. segment gives $\\angle OCB = 24^{\\circ} \\implies 36^{\\circ}$",
+          "zh-HK": "支線 B 到達已知：交錯弓形的圓周角得 $\\angle OCB = \\angle BOQ$，串起 $\\triangle OBC$ 與圓內接四邊形 $ABOC$",
+          en: "Branch B reaches givens: $\\angle$ in alt. segment gives $\\angle OCB = \\angle BOQ$, completing $\\triangle OBC$ and cyclic quad $ABOC$",
         },
         questionPrompt: {
-          "zh-HK": "切線 $OQ$ 與弦 $OB$ 夾角是 $24^{\\circ}$，由交錯弓形的圓周角得 $\\angle OCB$ 是多少度？放進 $\\triangle OBC$ 後對角互補即收工！",
-          en: "Use $\\angle$ in alt. segment for $\\angle OCB$, find $\\angle BOC$, and take its supplement!",
+          "zh-HK": "拿到切線 $OQ$ 與弦 $OB$ 的夾角 $\\angle BOQ$ 後，哪個圓定理能把它搬進 $\\triangle OBC$ 成為 $\\angle OCB$，進而接通 $\\angle BAC$？",
+          en: "Once we have tangent-chord angle $\\angle BOQ$, which circle theorem moves it to $\\angle OCB$ inside $\\triangle OBC$ to reach $\\angle BAC$?",
         },
         move: {
-          "zh-HK": "$\\angle OCB = 24^{\\circ} \\implies \\angle BOC = 180^{\\circ} - 12^{\\circ} - 24^{\\circ} = 144^{\\circ} \\implies \\angle BAC = 180^{\\circ} - 144^{\\circ} = 36^{\\circ}$！",
-          en: "$\\angle OCB = 24^{\\circ} \\implies \\angle BOC = 144^{\\circ} \\implies \\angle BAC = 36^{\\circ}$!",
+          "zh-HK": "由交錯弓形的圓周角得 $\\angle OCB = \\angle BOQ$，配合 $\\angle OBC$ 在 $\\triangle OBC$ 用內角和求 $\\angle BOC$，再由圓內接四邊形對角互補即得 $\\angle BAC$！",
+          en: "Angle in the alternate segment gives $\\angle OCB = \\angle BOQ$; angle sum of $\\triangle OBC$ yields $\\angle BOC$, and its supplement in cyclic quad $ABOC$ gives $\\angle BAC$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "切線 PQ 切圓於 O、弦 OB 與夾角 ∠BOQ", en: "Tangent PQ at O, chord OB & angle ∠BOQ" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment) + △內角和", en: "∠ in alt. segment + ∠ sum of △OBC" },
+          to: { "zh-HK": "∠OCB = ∠BOQ，鎖定 ∠BOC 並解出 ∠BAC", en: "∠OCB = ∠BOQ, fixing ∠BOC and ∠BAC" },
         },
         highlightId: "h-fwd-12q41-2",
         reasonChips: [
           {
             id: "rc-12q41-l1b",
-            label: { "zh-HK": "交錯弓形的圓周角 (24°)", en: "∠ in alt. segment (24°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠OCB = ∠BOQ)", en: "∠ in alt. segment (∠OCB = ∠BOQ)" },
             highlightId: "h-fwd-12q41-2",
           },
         ],
@@ -492,12 +507,12 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-radius-6",
         cue: {
-          "zh-HK": "直徑 $AB = 12 \\implies r = 6$，整個下半圓面積是 $\\frac{1}{2}\\pi(6)^2 = 18\\pi$",
-          en: "Diameter $AB = 12 \\implies r = 6$, semicircle area $= \\frac{1}{2}\\pi(6)^2 = 18\\pi$",
+          "zh-HK": "直徑 $AB = 12\\,\\mathrm{cm}$（半徑 $r = 6\\,\\mathrm{cm}$），陰影為下半圓扣去底部弓形",
+          en: "Diameter $AB = 12\\,\\mathrm{cm}$ ($r = 6\\,\\mathrm{cm}$): shaded region is semicircle minus minor segment",
         },
         translation: {
-          "zh-HK": "陰影區域是整個下半圓（面積 $18\\pi$）切掉最底下那小塊白色弓形！所以只要求出白色弓形面積再相減即可。",
-          en: "The shaded region is the whole lower semicircle ($18\\pi$) minus the white minor segment under chord $CD$!",
+          "zh-HK": "半徑 $r = 6\\,\\mathrm{cm}$ 決定整個下半圓的面積 $\\frac{1}{2}\\pi r^2$，而陰影區域正好是「整個下半圓」切掉最底下那小塊白色弓形！只要求出白色弓形面積再相減即可。",
+          en: "Radius $r = 6\\,\\mathrm{cm}$ fixes the lower semicircle area $\\frac{1}{2}\\pi r^2$, and the shaded region is that semicircle minus the white minor segment under chord $CD$!",
         },
         figureAction: {
           "zh-HK": "標出圓心 $O$ 與兩條半徑 $6$",
@@ -507,7 +522,7 @@ export const WAVE_8_2012: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-12q21-t1",
-            label: { "zh-HK": "半圓面積 = 18π", en: "Semicircle = 18π" },
+            label: { "zh-HK": "半圓面積 − 白色弓形", en: "Semicircle − minor segment" },
             highlightId: "h-fwd-12q21-1",
           },
         ],
@@ -515,12 +530,12 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-equil-60",
         cue: {
-          "zh-HK": "弦長 $CD = 6 = r$：連半徑 $OC, OD$ 立得等邊三角形 $\\triangle OCD$（$60^{\\circ}$）",
-          en: "Chord $CD = 6 = r$: join radii $OC, OD$ for equilateral $\\triangle OCD$ ($60^{\\circ}$)",
+          "zh-HK": "弦長 $CD = 6\\,\\mathrm{cm} = r$：連半徑 $OC, OD$ 造等邊三角形 $\\triangle OCD$",
+          en: "Chord $CD = 6\\,\\mathrm{cm} = r$: join radii $OC, OD$ for equilateral $\\triangle OCD$",
         },
         translation: {
-          "zh-HK": "因為 $OC = OD = CD = 6\\,\\mathrm{cm}$，三邊相等必是等邊三角形（等邊三角形性質），所以圓心角 $\\angle COD = 60^{\\circ}$！白色弓形就是 $60^{\\circ}$ 扇形（$6\\pi$）減去等邊 $\\triangle OCD$（$9\\sqrt{3}$）！",
-          en: "Since $OC = OD = CD = 6$, $\\triangle OCD$ is equilateral ($\\angle COD = 60^{\\circ}$)! The minor segment equals sector $OCD$ ($6\\pi$) minus $\\triangle OCD$ ($9\\sqrt{3}$).",
+          "zh-HK": "因為 $OC = OD = CD = 6\\,\\mathrm{cm}$，三邊相等必是等邊三角形（等邊三角形性質），所以圓心角 $\\angle COD = 60^{\\circ}$！白色弓形就是「$60^{\\circ}$ 扇形 $OCD$ 減去等邊 $\\triangle OCD$」！",
+          en: "Since $OC = OD = CD = 6\\,\\mathrm{cm}$, $\\triangle OCD$ is equilateral ($\\angle COD = 60^{\\circ}$)! The minor segment equals $60^{\\circ}$ sector $OCD$ minus equilateral $\\triangle OCD$.",
         },
         figureAction: {
           "zh-HK": "預覽半徑 $OC, OD$，標出等邊 $\\triangle OCD$ 與 $60^{\\circ}$",
@@ -542,20 +557,25 @@ export const WAVE_8_2012: LabPrototype[] = [
         layer: 0,
         kind: "goal",
         targetExpr: {
-          "zh-HK": "目標：把陰影面積拆成「半圓面積 $18\\pi$ $-$ 底部白色弓形 $CD$」",
-          en: "Goal: write shaded area as semicircle ($18\\pi$) minus minor segment $CD$",
+          "zh-HK": "目標：把陰影面積拆成「半圓面積 $-$ 底部白色弓形 $CD$」",
+          en: "Goal: write shaded area as semicircle area minus minor segment $CD$",
         },
         questionPrompt: {
           "zh-HK": "陰影形狀不規則，但加上底部那塊白色弓形剛好變成甚麼標準圖形？要怎麼連輔助線去算那塊白色弓形？",
           en: "What standard shape does the shaded region plus the white segment form, and which lines measure that segment?",
         },
         move: {
-          "zh-HK": "合起來就是整個半圓（面積 $18\\pi$）！由同圓半徑相等連起輔助半徑 $OC$ 和 $OD$，就可以用「扇形 $OCD - \\triangle OCD$」算出白色弓形！",
-          en: "Together they form a semicircle ($18\\pi$)! Join equal radii $OC$ and $OD$ so minor segment $CD =$ sector $OCD - \\triangle OCD$!",
+          "zh-HK": "合起來就是整個半圓！由同圓半徑相等連起輔助半徑 $OC$ 和 $OD$，就可以把白色弓形寫成「扇形 $OCD - \\triangle OCD$」！",
+          en: "Together they form the whole semicircle! Join equal radii $OC$ and $OD$ so minor segment $CD =$ sector $OCD - \\triangle OCD$!",
         },
         needsLabel: {
           "zh-HK": "先由等邊三角形 $\\triangle OCD$ 求扇形與三角形面積",
           en: "Find sector $OCD$ and equilateral $\\triangle OCD$",
+        },
+        reasoning: {
+          from: { "zh-HK": "半圓面積與半徑 OC, OD 圍成的扇形及 △OCD", en: "Semicircle area, sector OCD & △OCD via radii OC, OD" },
+          theorem: { "zh-HK": "面積割補法 (半圓 − 弓形，弓形 = 扇形 − △)", en: "Area decomposition (semicircle − segment; segment = sector − △)" },
+          to: { "zh-HK": "陰影面積 = 半圓 − (扇形 OCD − △OCD)", en: "Shaded area = semicircle − (sector OCD − △OCD)" },
         },
         unlockAuxOps: [
           { op: "addSegment", a: "O", b: "C", role: "solution", solutionStep: 1 },
@@ -575,16 +595,21 @@ export const WAVE_8_2012: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：$OC = OD = CD = 6 \\implies \\angle COD = 60^{\\circ} \\implies 18\\pi - (6\\pi - 9\\sqrt{3})$",
-          en: "Reaches givens: $OC = OD = CD = 6 \\implies 60^{\\circ} \\implies 12\\pi + 9\\sqrt{3}$",
+          "zh-HK": "到達已知：$OC = OD = CD = 6\\,\\mathrm{cm} \\implies \\angle COD = 60^{\\circ}$，鎖定扇形與等邊三角形面積",
+          en: "Reaches givens: $OC = OD = CD = 6\\,\\mathrm{cm} \\implies \\angle COD = 60^{\\circ}$, fixing sector & triangle areas",
         },
         questionPrompt: {
-          "zh-HK": "三邊同為 $6\\,\\mathrm{cm}$ 令 $\\angle COD$ 是多少度？特別留意減去 $(6\\pi - 9\\sqrt{3})$ 時負負得甚麼號？",
-          en: "With all sides equal to $6$, find $\\angle COD$ and watch the double minus sign when subtracting the segment!",
+          "zh-HK": "三邊同為 $6\\,\\mathrm{cm}$ 令 $\\triangle OCD$ 是甚麼三角形、圓心角 $\\angle COD$ 是多少度？特別留意半圓減去「扇形 $-$ 三角形」時去括號會怎樣變號？",
+          en: "With all three sides equal to $6\\,\\mathrm{cm}$, what angle $\\angle COD$ follows, and what happens to the signs when subtracting (sector $-$ triangle) from the semicircle?",
         },
         move: {
-          "zh-HK": "等邊三角形性質給出 $60^{\\circ}$，扇形 $= 6\\pi$、三角形 $= 9\\sqrt{3}$，所以 $18\\pi - (6\\pi - 9\\sqrt{3}) = 12\\pi + 9\\sqrt{3}$！",
-          en: "Equilateral $\\triangle OCD$ gives $60^{\\circ}$, sector $6\\pi$, triangle $9\\sqrt{3}$, so $18\\pi - (6\\pi - 9\\sqrt{3}) = 12\\pi + 9\\sqrt{3}$!",
+          "zh-HK": "等邊三角形性質給出 $\\angle COD = 60^{\\circ}$，代入公式即可算半圓、扇形 $OCD$ 與 $\\triangle OCD$ 面積；去括號負負得正，變成「半圓 $-$ 扇形 $+ \\triangle OCD$」！",
+          en: "Equilateral $\\triangle OCD$ gives $\\angle COD = 60^{\\circ}$, determining the semicircle, sector $OCD$, and $\\triangle OCD$; distributing the minus sign gives semicircle $-$ sector $+ \\triangle OCD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "半徑 OC = OD = 6 cm 及已知弦長 CD = 6 cm", en: "Radii OC = OD = 6 cm & given chord CD = 6 cm" },
+          theorem: { "zh-HK": "等邊三角形性質 (prop. of equil. △)", en: "Property of equilateral triangle (prop. of equil. △)" },
+          to: { "zh-HK": "∠COD = 60°，決定扇形 OCD 與 △OCD 面積", en: "∠COD = 60°, determining sector OCD & △OCD areas" },
         },
         highlightId: "h-fwd-12q21-1",
         reasonChips: [
@@ -852,18 +877,18 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "Join chord $AD$ to close cyclic quad $ABCD$ and apply opposite angles twice",
         },
         translation: {
-          "zh-HK": "補上輔助弦 $AD$ 後，圓內接四邊形 $ABCD$ 對角互補立即送出 $\\angle BAD = 180^{\\circ} - 114^{\\circ} = 66^{\\circ}$，扣掉 $28^{\\circ}$ 就得到 $\\angle OAD = 38^{\\circ}$！",
-          en: "Joining $AD$, opposite angles of cyclic quad $ABCD$ give $\\angle BAD = 180^{\\circ} - 114^{\\circ} = 66^{\\circ}$, so $\\angle OAD = 38^{\\circ}$!",
+          "zh-HK": "補上輔助弦 $AD$ 後，圓內接四邊形 $ABCD$ 對角互補立即由已知 $\\angle BCD = 114^{\\circ}$ 鎖定 $\\angle BAD = 180^{\\circ} - \\angle BCD$，再扣掉已知 $\\angle BAO = 28^{\\circ}$ 就能求出 $\\angle OAD$！",
+          en: "Joining $AD$, opposite angles of cyclic quad $ABCD$ fix $\\angle BAD = 180^{\\circ} - \\angle BCD$ from given $114^{\\circ}$, and subtracting $\\angle BAO = 28^{\\circ}$ gives $\\angle OAD$!",
         },
         figureAction: {
-          "zh-HK": "預覽輔助弦 $AD$，在左下標出 $\\angle OAD = 38^{\\circ}$",
-          en: "Preview chord $AD$ and mark $\\angle OAD = 38^{\\circ}$",
+          "zh-HK": "預覽輔助弦 $AD$，標出待求內角 $\\angle OAD$",
+          en: "Preview chord $AD$ and mark $\\angle OAD$",
         },
         highlightId: "h-t-ad",
         reasonChips: [
           {
             id: "rc-12q20-t1",
-            label: { "zh-HK": "圓內接四邊形對角 (∠OAD = 38°)", en: "opp. ∠s, cyclic quad. (38°)" },
+            label: { "zh-HK": "圓內接四邊形對角 (∠BAD → ∠OAD)", en: "opp. ∠s, cyclic quad. (∠BAD → ∠OAD)" },
             highlightId: "h-t-ad",
           },
         ],
@@ -871,22 +896,22 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-isos-oad",
         cue: {
-          "zh-HK": "半徑相等 $OA = OD \\implies$ 等腰底角 $\\angle ODA = 38^{\\circ} \\implies \\angle ABC = 100^{\\circ}$",
-          en: "Equal radii $OA = OD \\implies \\angle ODA = 38^{\\circ} \\implies \\angle ADC = 80^{\\circ} \\implies 100^{\\circ}$",
+          "zh-HK": "半徑相等 $OA = OD \\implies$ 等腰底角 $\\angle ODA = \\angle OAD$，合角後再用對角互補",
+          en: "Equal radii $OA = OD \\implies$ base angles $\\angle ODA = \\angle OAD$, then cyclic quad for $\\angle ABC$",
         },
         translation: {
-          "zh-HK": "在等腰 $\\triangle OAD$ 裡，底角 $\\angle ODA = \\angle OAD = 38^{\\circ}$！加上 $42^{\\circ}$ 得 $\\angle ADC = 80^{\\circ}$，再用圓內接四邊形對角互補即得 $\\angle ABC = 100^{\\circ}$！",
-          en: "Base angles of isosceles $\\triangle OAD$ give $\\angle ODA = 38^{\\circ}$, so $\\angle ADC = 80^{\\circ}$ and $\\angle ABC = 180^{\\circ} - 80^{\\circ} = 100^{\\circ}$!",
+          "zh-HK": "在等腰 $\\triangle OAD$ 裡，底角 $\\angle ODA = \\angle OAD$！加上已知 $\\angle CDO = 42^{\\circ}$ 拼出完整 $\\angle ADC$，再用一次圓內接四邊形對角互補即得 $\\angle ABC = 180^{\\circ} - \\angle ADC$！",
+          en: "Base angles of isosceles $\\triangle OAD$ give $\\angle ODA = \\angle OAD$; adding given $\\angle CDO = 42^{\\circ}$ forms $\\angle ADC$, and opposite angles of cyclic quad $ABCD$ give $\\angle ABC = 180^{\\circ} - \\angle ADC$!",
         },
         figureAction: {
-          "zh-HK": "在右下標出 $\\angle ODA = 38^{\\circ}$，對角互補推出 $100^{\\circ}$",
-          en: "Label $\\angle ODA = 38^{\\circ}$ and conclude $\\angle ABC = 100^{\\circ}$",
+          "zh-HK": "標出等腰底角 $\\angle ODA = \\angle OAD$，再用對角互補接通 $\\angle ABC$",
+          en: "Mark equal base angles $\\angle ODA = \\angle OAD$ and link $\\angle ADC$ to $\\angle ABC$",
         },
         highlightId: "h-fwd-12q20-2",
         reasonChips: [
           {
             id: "rc-12q20-t2",
-            label: { "zh-HK": "同圓半徑相等＋等腰底角 (38°)", en: "radii + base ∠s, isos. △ (38°)" },
+            label: { "zh-HK": "同圓半徑相等＋等腰底角 (∠ODA = ∠OAD)", en: "radii + base ∠s, isos. △" },
             highlightId: "h-fwd-12q20-2",
           },
         ],
@@ -913,6 +938,11 @@ export const WAVE_8_2012: LabPrototype[] = [
           "zh-HK": "在等腰 $\\triangle OAD$ 求底角 $\\angle ODA$",
           en: "Find base angle $\\angle ODA$ in isosceles $\\triangle OAD$",
         },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 ABCD 的對角 ∠ADC = 42° + ∠ODA", en: "Opposite angle ∠ADC = 42° + ∠ODA in cyclic quad ABCD" },
+          theorem: { "zh-HK": "圓內接四邊形對角 (opp. ∠s, cyclic quad.)", en: "Opposite angles of cyclic quad (opp. ∠s, cyclic quad.)" },
+          to: { "zh-HK": "目標角 ∠ABC = 180° − ∠ADC", en: "Target angle ∠ABC = 180° − ∠ADC" },
+        },
         unlockAuxOps: [
           { op: "addSegment", a: "A", b: "D", role: "solution", solutionStep: 1 },
         ],
@@ -930,22 +960,27 @@ export const WAVE_8_2012: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：對角互補得 $\\angle BAD = 66^{\\circ} \\implies \\angle OAD = \\angle ODA = 38^{\\circ}$",
-          en: "Reaches givens: $\\angle BAD = 66^{\\circ} \\implies \\angle OAD = \\angle ODA = 38^{\\circ}$",
+          "zh-HK": "到達已知：對角互補由 $\\angle BCD = 114^{\\circ}$ 得 $\\angle BAD$，減 $28^{\\circ}$ 得 $\\angle OAD = \\angle ODA$",
+          en: "Reaches givens: cyclic quad gives $\\angle BAD$ from $114^{\\circ}$, subtract $28^{\\circ}$ for $\\angle OAD = \\angle ODA$",
         },
         questionPrompt: {
-          "zh-HK": "由已知 $\\angle BCD = 114^{\\circ}$ 與對角互補算出 $\\angle BAD$，減去 $28^{\\circ}$ 後等腰底角 $\\angle ODA$ 是多少度？",
-          en: "Use $180^{\\circ} - 114^{\\circ} = 66^{\\circ}$, subtract $28^{\\circ}$, and mirror across isosceles $\\triangle OAD$!",
+          "zh-HK": "由已知 $\\angle BCD = 114^{\\circ}$ 與對角互補求出 $\\angle BAD$，再減去已知 $28^{\\circ}$ 後，怎樣把 $\\angle OAD$ 傳到等腰底角 $\\angle ODA$？",
+          en: "From given $\\angle BCD = 114^{\\circ}$, use cyclic quad and subtract $28^{\\circ}$ to get $\\angle OAD$—how does it mirror to $\\angle ODA$?",
         },
         move: {
-          "zh-HK": "$\\angle BAD = 66^{\\circ} \\implies \\angle OAD = 38^{\\circ} = \\angle ODA$（等腰底角），所以 $\\angle ADC = 80^{\\circ} \\implies \\angle ABC = 100^{\\circ}$！",
-          en: "$\\angle OAD = \\angle ODA = 38^{\\circ}$, so $\\angle ADC = 80^{\\circ}$ and $\\angle ABC = 100^{\\circ}$!",
+          "zh-HK": "由對角互補求出 $\\angle BAD = 180^{\\circ} - 114^{\\circ}$ 並減去 $28^{\\circ}$ 得 $\\angle OAD$，同圓半徑 $OA = OD$ 給出等腰底角 $\\angle ODA = \\angle OAD$，加 $42^{\\circ}$ 得 $\\angle ADC$ 後再互補即得 $\\angle ABC$！",
+          en: "Cyclic quad gives $\\angle BAD = 180^{\\circ} - 114^{\\circ}$, subtracting $28^{\\circ}$ gives $\\angle OAD = \\angle ODA$ (isosceles radii), adding $42^{\\circ}$ gives $\\angle ADC$, and its supplement yields $\\angle ABC$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "已知 ∠BCD = 114°、∠BAO = 28° 與等長半徑 OA = OD", en: "Given ∠BCD = 114°, ∠BAO = 28° & radii OA = OD" },
+          theorem: { "zh-HK": "圓內接四邊形對角 (opp. ∠s, cyclic quad.) + 等腰△底角 (base ∠s, isos. △)", en: "Opp. ∠s of cyclic quad + base ∠s of isos. △" },
+          to: { "zh-HK": "∠OAD = ∠ODA，串接 ∠ADC 與目標 ∠ABC", en: "∠OAD = ∠ODA, completing ∠ADC and target ∠ABC" },
         },
         highlightId: "h-fwd-12q20-1",
         reasonChips: [
           {
             id: "rc-12q20-l1",
-            label: { "zh-HK": "對角互補 (66°) → 等腰底角 (38°)", en: "cyclic quad (66°) → isos. (38°)" },
+            label: { "zh-HK": "對角互補 → 等腰底角 (∠ODA = ∠OAD)", en: "cyclic quad → base ∠s, isos. △" },
             highlightId: "h-fwd-12q20-1",
           },
         ],
@@ -1196,22 +1231,22 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-ratio-ag",
         cue: {
-          "zh-HK": "連輔助線 $AF$：沿 $ADG$ 同高且 $AD = DG \\implies \\mathrm{Area}(\\triangle ADF) = 3\\,\\mathrm{cm}^{2}$",
-          en: "Join $AF$: equal heights along $ADG$ ($AD = DG$) give $\\mathrm{Area}(\\triangle ADF) = 3$",
+          "zh-HK": "$AD:DG = 1:1$ 且 $\\mathrm{Area}(\\triangle DFG) = 3\\,\\mathrm{cm}^{2}$：連輔助線 $AF$ 傳遞同高面積",
+          en: "$AD:DG = 1:1$ and $\\mathrm{Area}(\\triangle DFG) = 3\\,\\mathrm{cm}^{2}$: join $AF$ for equal-height triangles",
         },
         translation: {
-          "zh-HK": "連起 $AF$ 把頂端面積搬進平行四邊形！$\\triangle ADF$ 與 $\\triangle DFG$ 共頂點 $F$ 且等底 $AD = DG$，由同高三角形面積比立得 $\\triangle ADF = 3\\,\\mathrm{cm}^{2}$！",
-          en: "Join $AF$! Sharing vertex $F$ with equal bases $AD = DG$, $\\mathrm{Area}(\\triangle ADF) = \\mathrm{Area}(\\triangle DFG) = 3\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "連起 $AF$ 把頂端面積搬進平行四邊形！$\\triangle ADF$ 與 $\\triangle DFG$ 共頂點 $F$ 且底邊 $AD = DG$（$1:1$），由同高三角形面積比立得 $\\mathrm{Area}(\\triangle ADF) = \\mathrm{Area}(\\triangle DFG)$！",
+          en: "Join $AF$ to bring the area inside the parallelogram! Sharing vertex $F$ with equal bases $AD = DG$ ($1:1$), $\\mathrm{Area}(\\triangle ADF) = \\mathrm{Area}(\\triangle DFG)$!",
         },
         figureAction: {
-          "zh-HK": "預覽 $AF$，把面積 $3$ 搬進 $\\triangle ADF$",
-          en: "Preview $AF$ and mark $\\mathrm{Area}(\\triangle ADF) = 3$",
+          "zh-HK": "預覽 $AF$，標亮沿 $ADG$ 同高的 $\\triangle DFG$ 與 $\\triangle ADF$",
+          en: "Preview $AF$ and highlight equal-height $\\triangle DFG$ and $\\triangle ADF$",
         },
         highlightId: "h-t-af",
         reasonChips: [
           {
             id: "rc-12q17-t1",
-            label: { "zh-HK": "同高三角形面積比 (1:1 → 3)", en: "equal heights (1:1 → 3)" },
+            label: { "zh-HK": "同高三角形面積比 (AD:DG = 1:1)", en: "equal heights (AD:DG = 1:1)" },
             highlightId: "h-t-af",
           },
         ],
@@ -1219,22 +1254,22 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-ratio-dc",
         cue: {
-          "zh-HK": "連對角線 $AC$：沿 $DFC$ 同高比 $3:4$ 得 $\\triangle AFC = 4 \\implies \\triangle ADC = 7 \\implies 14$",
-          en: "Join $AC$: $DF:FC = 3:4$ gives $\\triangle AFC = 4 \\implies \\triangle ADC = 7 \\implies 14$",
+          "zh-HK": "$DF:FC = 3:4$：連對角線 $AC$ 切出同高比，再由對角線平分平行四邊形",
+          en: "$DF:FC = 3:4$: join diagonal $AC$ for equal-height ratio, then double half-parallelogram",
         },
         translation: {
-          "zh-HK": "補上對角線 $AC$ 後，$\\triangle ADF$ 與 $\\triangle AFC$ 共頂點 $A$ 且底邊比 $DF:FC = 3:4$，由同高三角形面積比立刻得 $4\\,\\mathrm{cm}^{2}$，半塊平行四邊形 $\\triangle ADC = 7\\,\\mathrm{cm}^{2}$，乘 $2$ 即得 $14\\,\\mathrm{cm}^{2}$！",
-          en: "Joining diagonal $AC$, $DF:FC = 3:4$ gives $\\mathrm{Area}(\\triangle AFC) = 4$, so half-parallelogram $\\triangle ADC = 7$ and $\\mathrm{Area}(ABCD) = 14\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "補上對角線 $AC$ 後，$\\triangle ADF$ 與 $\\triangle AFC$ 共頂點 $A$ 且底邊比 $DF:FC = 3:4$，由同高三角形面積比可求出 $\\mathrm{Area}(\\triangle AFC)$ 並合出半塊平行四邊形 $\\triangle ADC$，最後乘以 $2$ 即得平行四邊形 $ABCD$ 面積！",
+          en: "Joining diagonal $AC$, $\\triangle ADF$ and $\\triangle AFC$ share vertex $A$ with base ratio $DF:FC = 3:4$, determining $\\mathrm{Area}(\\triangle AFC)$ and half-parallelogram $\\triangle ADC$, which doubles to $\\mathrm{Area}(ABCD)$!",
         },
         figureAction: {
-          "zh-HK": "預覽 $AC$，標出 $\\triangle AFC = 4$ 並翻倍得 $14\\,\\mathrm{cm}^{2}$",
-          en: "Preview $AC$, mark $4$, and double $7 \\to 14$",
+          "zh-HK": "預覽對角線 $AC$，標亮 $\\triangle ADF$、$\\triangle AFC$ 與平行四邊形 $ABCD$",
+          en: "Preview diagonal $AC$ and highlight $\\triangle ADF$, $\\triangle AFC$, and $ABCD$",
         },
         highlightId: "h-t-ac",
         reasonChips: [
           {
             id: "rc-12q17-t2",
-            label: { "zh-HK": "同高面積比 (3:4) ＋ 對角線平分平行四邊形", en: "equal heights + prop. of //gram" },
+            label: { "zh-HK": "同高面積比 (3:4) ＋ 對角線平分平行四邊形", en: "equal heights (3:4) + prop. of //gram" },
             highlightId: "h-t-ac",
           },
         ],
@@ -1258,8 +1293,13 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "Draw $AF$ and $AC$! $\\triangle ADC$ splits into $3:4$ along $DF:FC$, so finding $\\mathrm{Area}(\\triangle ADF)$ solves everything!",
         },
         needsLabel: {
-          "zh-HK": "沿 $ADG$ 用 $1:1$ 同高比把 $3$ 搬進 $\\triangle ADF$",
-          en: "Transfer area $3$ into $\\triangle ADF$ via $AD = DG$",
+          "zh-HK": "沿 $ADG$ 用 $1:1$ 同高比把已知面積搬進 $\\triangle ADF$",
+          en: "Transfer given area into $\\triangle ADF$ via $AD = DG$",
+        },
+        reasoning: {
+          from: { "zh-HK": "對角線 AC 平分平行四邊形 ABCD 成兩半，△ADC = △ADF + △AFC", en: "Diagonal AC halves //gram ABCD; △ADC = △ADF + △AFC" },
+          theorem: { "zh-HK": "平行四邊形對角線平分面積 (prop. of //gram)", en: "Diagonal halves parallelogram area (prop. of //gram)" },
+          to: { "zh-HK": "目標 Area(ABCD) = 2 × Area(△ADC)", en: "Target Area(ABCD) = 2 × Area(△ADC)" },
         },
         unlockAuxOps: [
           { op: "addSegment", a: "A", b: "F", role: "solution", solutionStep: 1 },
@@ -1279,22 +1319,27 @@ export const WAVE_8_2012: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：$AD = DG \\implies \\triangle ADF = 3 \\implies \\triangle AFC = 4 \\implies ABCD = 14$",
-          en: "Reaches givens: $AD = DG \\implies \\triangle ADF = 3 \\implies \\triangle AFC = 4 \\implies 14$",
+          "zh-HK": "到達已知：$AD:DG = 1:1$ 把 $\\mathrm{Area}(\\triangle DFG)$ 搬進 $\\triangle ADF$，再沿 $DF:FC = 3:4$ 推至 $\\triangle AFC$ 與 $ABCD$",
+          en: "Reaches givens: $AD:DG = 1:1$ transfers $\\triangle DFG$ to $\\triangle ADF$, then $DF:FC = 3:4$ reaches $\\triangle AFC$ and $ABCD$",
         },
         questionPrompt: {
-          "zh-HK": "$\\triangle ADF$ 與已知 $\\triangle DFG = 3$ 的面積比是 $1:1$，按 $3:4$ 推出 $\\triangle AFC$ 後，整個 $ABCD$ 是多少？",
-          en: "With $\\triangle ADF = 3$ and $DF:FC = 3:4$, find $\\triangle AFC$ and double $\\triangle ADC$!",
+          "zh-HK": "$\\triangle ADF$ 與已知 $\\triangle DFG$（$3\\,\\mathrm{cm}^{2}$）底邊比為 $1:1$，接著沿 $DF:FC = 3:4$ 怎樣一路把面積推到整個平行四邊形 $ABCD$？",
+          en: "With $AD:DG = 1:1$ from given $\\triangle DFG$ ($3\\,\\mathrm{cm}^{2}$) and $DF:FC = 3:4$, how do equal-height ratios chain to $\\mathrm{Area}(ABCD)$?",
         },
         move: {
-          "zh-HK": "兩次同高三角形面積比給出 $3 \\to 3 \\to 4$，所以 $\\triangle ADC = 7\\,\\mathrm{cm}^{2}$，平行四邊形面積 $= 2 \\times 7 = 14\\,\\mathrm{cm}^{2}$！",
-          en: "Equal heights twice give $3 \\to 3 \\to 4$, so $\\triangle ADC = 7$ and $\\mathrm{Area}(ABCD) = 14\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "先沿 $ADG$ 由 $1:1$ 同高比得 $\\mathrm{Area}(\\triangle ADF) = \\mathrm{Area}(\\triangle DFG)$，再沿 $DFC$ 由 $3:4$ 同高比求 $\\mathrm{Area}(\\triangle AFC)$，兩塊相加得 $\\triangle ADC$，最後乘以 $2$ 即出 $ABCD$！",
+          en: "Equal heights along $ADG$ ($1:1$) give $\\mathrm{Area}(\\triangle ADF) = \\mathrm{Area}(\\triangle DFG)$; equal heights along $DFC$ ($3:4$) give $\\mathrm{Area}(\\triangle AFC)$; sum for $\\triangle ADC$ and double for $ABCD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "已知 Area(△DFG) = 3 cm²、AD:DG = 1:1 及 DF:FC = 3:4", en: "Given Area(△DFG) = 3 cm², AD:DG = 1:1 & DF:FC = 3:4" },
+          theorem: { "zh-HK": "同高三角形面積比 (area ratio of △s with equal height)", en: "Area ratio of triangles with equal height" },
+          to: { "zh-HK": "依序推得 Area(△ADF)、Area(△AFC) 與 Area(△ADC)", en: "Chain Area(△ADF), Area(△AFC) & Area(△ADC)" },
         },
         highlightId: "h-fwd-12q17-1",
         reasonChips: [
           {
             id: "rc-12q17-l1",
-            label: { "zh-HK": "同高三角形面積比 (3 → 3 → 4)", en: "equal heights (3 → 3 → 4)" },
+            label: { "zh-HK": "同高三角形面積比 (1:1 → 3:4)", en: "equal heights (1:1 → 3:4)" },
             highlightId: "h-fwd-12q17-1",
           },
         ],
@@ -1538,22 +1583,22 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "t-split-two",
         cue: {
-          "zh-HK": "先破右側 $\\triangle ACD$（$6$-$8$-$10$）得公共邊 $AC = 10$，再破左側 $\\triangle ABC$（$10$-$24$-$26$）",
-          en: "Crack right $\\triangle ACD$ ($6$-$8$-$10$) for $AC = 10$, then $\\triangle ABC$ ($10$-$24$-$26$)",
+          "zh-HK": "兩個相連的直角三角形 $\\triangle ACD$（兩邊 $6, 8$）與 $\\triangle ABC$（斜邊 $26$）共用邊 $AC$",
+          en: "Two linked right triangles $\\triangle ACD$ (legs $6, 8$) and $\\triangle ABC$ (hypotenuse $26$) share bridge $AC$",
         },
         translation: {
-          "zh-HK": "兩塊直角三角形靠公共邊 $AC$ 相連！先用畢氏定理算出 $AC = \\sqrt{6^2 + 8^2} = 10\\,\\mathrm{cm}$，就能進軍左側算出 $AB = \\sqrt{26^2 - 10^2} = 24\\,\\mathrm{cm}$，最後把兩塊直角三角形面積 $24 + 120 = 144\\,\\mathrm{cm}^{2}$ 相加！",
-          en: "Both right triangles share side $AC$: Pythagoras gives $AC = 10$ and then $AB = 24$, so total area $= 24 + 120 = 144\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "兩塊直角三角形靠公共邊 $AC$ 相連！先在直角 $\\triangle ACD$ 用畢氏定理求出斜邊 $AC$，就能進入左側直角 $\\triangle ABC$ 配斜邊 $26$ 再用畢氏定理求另一直角邊 $AB$，最後把兩塊直角三角形的面積相加即得四邊形 $ABCD$ 面積！",
+          en: "Both right triangles share bridge $AC$: apply Pythagoras in $\\triangle ACD$ for $AC$, then again in $\\triangle ABC$ with hypotenuse $26$ for leg $AB$, and sum both triangle areas!",
         },
         figureAction: {
-          "zh-HK": "先在公共邊 $AC$ 標出 $10$，再在底邊 $AB$ 標出 $24$",
-          en: "Label $AC = 10$ and $AB = 24$",
+          "zh-HK": "先標亮公共邊 $AC$，再鎖定底邊 $AB$ 與兩塊直角三角形",
+          en: "Highlight shared bridge $AC$, then leg $AB$ and both right triangles",
         },
         highlightId: "h-fwd-12q15-2",
         reasonChips: [
           {
             id: "rc-12q15-t1",
-            label: { "zh-HK": "畢氏定理 (6-8-10 與 10-24-26)", en: "Pyth. theorem (10 & 24)" },
+            label: { "zh-HK": "雙次畢氏定理 (AC → AB)", en: "Pyth. theorem twice (AC → AB)" },
             highlightId: "h-fwd-12q15-2",
           },
         ],
@@ -1565,20 +1610,25 @@ export const WAVE_8_2012: LabPrototype[] = [
         layer: 0,
         kind: "goal",
         targetExpr: {
-          "zh-HK": "目標：分別算 $\\mathrm{Area}(\\triangle ACD) = 24$ 與 $\\mathrm{Area}(\\triangle ABC) = \\frac{1}{2} \\times AB \\times AC$",
-          en: "Goal: sum $\\mathrm{Area}(\\triangle ACD) = 24$ and $\\mathrm{Area}(\\triangle ABC) = \\frac{1}{2} \\cdot AB \\cdot AC$",
+          "zh-HK": "目標：分別寫出 $\\mathrm{Area}(\\triangle ACD) = \\frac{1}{2} \\times AD \\times CD$ 與 $\\mathrm{Area}(\\triangle ABC) = \\frac{1}{2} \\times AB \\times AC$",
+          en: "Goal: sum $\\mathrm{Area}(\\triangle ACD) = \\frac{1}{2} \\cdot AD \\cdot CD$ and $\\mathrm{Area}(\\triangle ABC) = \\frac{1}{2} \\cdot AB \\cdot AC$",
         },
         questionPrompt: {
           "zh-HK": "$\\triangle ACD$ 兩條直角邊 $6, 8$ 都有了，但左側 $\\triangle ABC$ 只知斜邊 $26$——要先找哪條公共邊？",
           en: "To find the legs of right $\\triangle ABC$, which shared bridge segment must we find first?",
         },
         move: {
-          "zh-HK": "必須先找公共邊 $AC$！一旦算出 $AC = 10$，就能用畢氏定理求 $AB = 24$！",
-          en: "Find bridge $AC$ first! Once $AC = 10$, Pythagoras in $\\triangle ABC$ gives $AB = 24$!",
+          "zh-HK": "必須先找公共邊 $AC$！一旦求得 $AC$，就能在直角 $\\triangle ABC$ 配合斜邊 $26$ 用畢氏定理算出另一直角邊 $AB$！",
+          en: "Find shared bridge $AC$ first! Once $AC$ is known, Pythagoras in right $\\triangle ABC$ with hypotenuse $26$ determines leg $AB$!",
         },
         needsLabel: {
           "zh-HK": "在右側直角 $\\triangle ACD$ 用畢氏定理求 $AC$",
           en: "Apply Pythagoras in $\\triangle ACD$ for $AC$",
+        },
+        reasoning: {
+          from: { "zh-HK": "直角 △ABC 的斜邊 BC = 26 與待求公共邊 AC", en: "Hypotenuse BC = 26 & needed bridge AC in right △ABC" },
+          theorem: { "zh-HK": "畢氏定理 (Pyth. theorem) + 直角三角形面積公式", en: "Pythagoras' theorem + right triangle area" },
+          to: { "zh-HK": "直角邊 AB 及目標 Area(ABCD) = Area(△ABC) + Area(△ACD)", en: "Leg AB & target Area(ABCD) = Area(△ABC) + Area(△ACD)" },
         },
         highlightId: "h-fwd-12q15-2",
         reasonChips: [
@@ -1594,22 +1644,27 @@ export const WAVE_8_2012: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：$\\triangle ACD$（$6, 8$）由畢氏定理得 $AC = 10 \\implies AB = 24 \\implies 144$",
-          en: "Reaches givens: $\\triangle ACD$ ($6, 8$) gives $AC = 10 \\implies AB = 24 \\implies 144$",
+          "zh-HK": "到達已知：在直角 $\\triangle ACD$（兩邊 $6, 8$）用畢氏定理求公共邊 $AC$，貫通兩塊面積",
+          en: "Reaches givens: right $\\triangle ACD$ (legs $6, 8$) gives bridge $AC$ via Pythagoras, unlocking both areas",
         },
         questionPrompt: {
-          "zh-HK": "$6$-$8$-$?$ 和 $?$-$24$-$26$ 都是熟悉畢氏數組，兩塊面積加起來是多少？",
-          en: "Use $6$-$8$-$10$ and $10$-$24$-$26$, then add both triangle areas!",
+          "zh-HK": "右側 $\\triangle ACD$ 已知兩直角邊 $6$ 與 $8$，如何經由公共邊 $AC$ 連續兩次用畢氏定理求出 $AB$ 並合算四邊形面積？",
+          en: "From legs $6$ and $8$ in right $\\triangle ACD$, how does double Pythagoras via bridge $AC$ unlock $AB$ and the total area?",
         },
         move: {
-          "zh-HK": "兩次畢氏定理得 $AC = 10$、$AB = 24$，兩塊面積 $24 + 120 = 144\\,\\mathrm{cm}^{2}$！",
-          en: "Pythagoras twice gives $AC = 10$ and $AB = 24$, summing $24 + 120 = 144\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "先在 $\\triangle ACD$ 用畢氏定理求 $AC$，再在 $\\triangle ABC$ 用畢氏定理配斜邊 $26$ 求 $AB$，最後用「$\\frac{1}{2} \\times \\text{底} \\times \\text{高}$」把兩塊直角三角形面積相加！",
+          en: "Apply Pythagoras in $\\triangle ACD$ for $AC$, then in $\\triangle ABC$ with hypotenuse $26$ for $AB$, and add both right-triangle areas using $\\frac{1}{2} \\times \\text{base} \\times \\text{height}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直角 △ACD 的已知兩直角邊 6 與 8", en: "Given legs 6 & 8 of right △ACD" },
+          theorem: { "zh-HK": "畢氏定理 (Pyth. theorem)", en: "Pythagoras' theorem (Pyth. theorem)" },
+          to: { "zh-HK": "公共邊 AC（進而由 BC = 26 求 AB）", en: "Bridge AC (which yields AB with BC = 26)" },
         },
         highlightId: "h-fwd-12q15-1",
         reasonChips: [
           {
             id: "rc-12q15-l1",
-            label: { "zh-HK": "畢氏定理 (AC = 10)", en: "Pyth. theorem (AC = 10)" },
+            label: { "zh-HK": "畢氏定理求公共邊 AC", en: "Pyth. theorem for bridge AC" },
             highlightId: "h-fwd-12q15-1",
           },
         ],

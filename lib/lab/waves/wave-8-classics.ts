@@ -104,16 +104,16 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
       {
         id: "t-pyth-ae",
         cue: {
-          "zh-HK": "連輔助線 $AE$：兩次畢氏定理秒出 $AE = 715 \\to DE = 429$，相似比 $13:20$ 解 $CD = 728$",
-          en: "Join $AE$: double Pythagoras gives $AE = 715 \\to DE = 429$; ratio $13:20$ solves $CD = 728$",
+          "zh-HK": "$\\angle ABC = \\angle ADE = 90^{\\circ}$：連公共斜邊 $AE$ 用兩次畢氏定理求 $DE$，再由相似列比例解 $CD$",
+          en: "$\\angle ABC = \\angle ADE = 90^{\\circ}$: join shared hypotenuse $AE$ for double Pythagoras ($DE$), then AAA similarity for $CD$",
         },
         translation: {
-          "zh-HK": "連接 $AE$ 作為兩個直角三角形的公共斜邊：先在 $\\triangle ABE$ 用畢氏定理求 $AE = \\sqrt{660^2 + 275^2} = 715$，再在 $\\triangle ADE$ 求 $DE = \\sqrt{715^2 - 572^2} = 429$；最後用相似三角形 $\\triangle CDE \\sim \\triangle CBA$ 邊比 $\\frac{429}{660} = \\frac{13}{20}$ 列出兩條比例式即可解出 $CD = 728\\,\\mathrm{cm}$！",
-          en: "Joining shared hypotenuse $AE$, Pythagoras gives $AE = 715$ and $DE = 429$; then $\\triangle CDE \\sim \\triangle CBA$ ($13:20$) solves $CD = 728\\,\\mathrm{cm}$!",
+          "zh-HK": "連接 $AE$ 作為兩個直角三角形的公共斜邊：先在 $\\triangle ABE$ 配已知邊 $660, 275$ 用畢氏定理求 $AE$，再在 $\\triangle ADE$ 配 $AD = 572$ 求 $DE$；最後用相似三角形 $\\triangle CDE \\sim \\triangle CBA$（AAA）的對應邊比 $\\frac{DE}{AB}$ 列出兩條比例式即可消元解出 $CD$！",
+          en: "Joining shared hypotenuse $AE$, Pythagoras in $\\triangle ABE$ ($660, 275$) finds $AE$ and in $\\triangle ADE$ ($AD = 572$) finds $DE$; then $\\triangle CDE \\sim \\triangle CBA$ (AAA) uses ratio $DE/AB$ to solve for $CD$!",
         },
         figureAction: {
-          "zh-HK": "預覽 $AE$，標出 $715$ 與 $DE = 429$",
-          en: "Preview $AE$ and mark $715$ and $DE = 429$",
+          "zh-HK": "預覽公共斜邊 $AE$，標亮直角 $\\triangle ABE$、$\\triangle ADE$ 與對應邊 $DE$",
+          en: "Preview hypotenuse $AE$ and highlight right $\\triangle ABE$, $\\triangle ADE$, and side $DE$",
         },
         highlightId: "h-t-ae",
         reasonChips: [
@@ -146,6 +146,11 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           "zh-HK": "連輔助線 $AE$，用兩次畢氏定理求 $DE$",
           en: "Join $AE$ and apply Pythagoras twice for $DE$",
         },
+        reasoning: {
+          from: { "zh-HK": "∠EDC = ∠ABC = 90°、共角 ∠C、已知 AB = 660 與待求 DE", en: "∠EDC = ∠ABC = 90°, common ∠C, given AB = 660 & needed DE" },
+          theorem: { "zh-HK": "相似三角形 (AAA) + 相似△對應邊 (corr. sides, ~ △s)", en: "Similar triangles (AAA) + corr. sides, ~ △s" },
+          to: { "zh-HK": "比例式聯立消元解出目標 CD", en: "Linear ratio system solving target CD" },
+        },
         unlockAuxOps: [
           { op: "addSegment", a: "A", b: "E", role: "solution", solutionStep: 1 },
         ],
@@ -163,16 +168,21 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：連 $AE$ 得 $AE = 715 \\to DE = 429$，相似比 $13:20$ 解出 $CD = 728$",
-          en: "Reaches givens: $AE = 715 \\to DE = 429$, ratio $13:20 \\implies CD = 728$",
+          "zh-HK": "到達已知：對角互補證 $\\angle ADE = 90^{\\circ}$，連 $AE$ 經兩次畢氏定理求 $DE$，接通相似比",
+          en: "Reaches givens: cyclic quad gives $\\angle ADE = 90^{\\circ}$; join $AE$ for double Pythagoras ($DE$) to unlock similarity",
         },
         questionPrompt: {
-          "zh-HK": "直角 $\\triangle ABE$（$660, 275$）和直角 $\\triangle ADE$（$AD = 572$）共用斜邊 $AE$，兩次畢氏定理算出 $DE$ 是多少？",
-          en: "Shared hypotenuse $AE$ links $\\triangle ABE$ and $\\triangle ADE$—apply Pythagoras twice for $DE$!",
+          "zh-HK": "直角 $\\triangle ABE$（$660, 275$）和直角 $\\triangle ADE$（$AD = 572$）共用斜邊 $AE$，如何用兩次畢氏定理推出 $DE$ 並代入相似比例？",
+          en: "Shared hypotenuse $AE$ links $\\triangle ABE$ ($660, 275$) and $\\triangle ADE$ ($AD = 572$)—how does double Pythagoras unlock $DE$ and $CD$?",
         },
         move: {
-          "zh-HK": "$AE = 715$、$DE = 429$，相似比 $\\frac{429}{660} = \\frac{13}{20}$，代回 $\\triangle CDE \\sim \\triangle CBA$ 兩式消元即得 $CD = 728\\,\\mathrm{cm}$！",
-          en: "$AE = 715$, $DE = 429$, ratio $13:20$, giving $CD = 728\\,\\mathrm{cm}$!",
+          "zh-HK": "先由圓內接四邊形對角得 $\\angle ADE = 90^{\\circ}$，再連 $AE$ 在 $\\triangle ABE$ 求斜邊 $AE$、在 $\\triangle ADE$ 求 $DE$，最後以相似比 $\\frac{DE}{AB}$ 代入 $\\triangle CDE \\sim \\triangle CBA$ 兩式消元解出 $CD$！",
+          en: "Opposite angles of cyclic quad $ABED$ give $\\angle ADE = 90^{\\circ}$; double Pythagoras via $AE$ finds $AE$ then $DE$, and ratio $DE/AB$ in $\\triangle CDE \\sim \\triangle CBA$ solves $CD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 ABED (∠B = 90°)、已知邊 660, 275, 572 與輔助斜邊 AE", en: "Cyclic quad ABED (∠B = 90°), given sides 660, 275, 572 & hypotenuse AE" },
+          theorem: { "zh-HK": "圓內接四邊形對角 (opp. ∠s, cyclic quad.) + 畢氏定理 (Pyth. theorem)", en: "Opp. ∠s of cyclic quad + Pythagoras' theorem" },
+          to: { "zh-HK": "∠ADE = 90°，依序求得公共斜邊 AE 與邊長 DE", en: "∠ADE = 90°, sequentially yielding AE and side DE" },
         },
         highlightId: "h-fwd-22q22-2",
         reasonChips: [
@@ -424,12 +434,12 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           en: "$8^2 + 15^2 = 17^2 \\implies$ converse of Pythagoras proves $\\angle BEC = 90^{\\circ}$",
         },
         translation: {
-          "zh-HK": "一眼認出經典 $8$-$15$-$17$ 畢氏數組！由畢氏定理的逆定理立得 $\\angle BEC = 90^{\\circ}$，於是不用找高就能直接算 $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\times 8 \\times 15 = 60\\,\\mathrm{cm}^{2}$！",
-          en: "By the converse of Pythagoras ($8^2 + 15^2 = 17^2$), $\\angle BEC = 90^{\\circ}$, giving $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2}(8)(15) = 60\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "一眼認出經典 $8$-$15$-$17$ 畢氏數組！由畢氏定理的逆定理立得 $\\angle BEC = 90^{\\circ}$，於是不用找長方形的高就能直接以兩條直角邊 $BE, CE$ 寫出 $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\times BE \\times CE$！",
+          en: "Spot the $8$-$15$-$17$ triple! The converse of Pythagoras proves $\\angle BEC = 90^{\\circ}$, so perpendicular legs $BE$ and $CE$ directly give $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\cdot BE \\cdot CE$!",
         },
         figureAction: {
-          "zh-HK": "在頂點 $E$ 標出直角符號與面積 $60$",
-          en: "Mark right angle at $E$ and $\\mathrm{Area}(\\triangle BCE) = 60$",
+          "zh-HK": "在頂點 $E$ 標出直角符號，鎖定直角 $\\triangle BCE$",
+          en: "Mark right angle at $E$ and highlight right $\\triangle BCE$",
         },
         highlightId: "h-fwd-20q21-1",
         reasonChips: [
@@ -443,22 +453,22 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
       {
         id: "t-double-rect",
         cue: {
-          "zh-HK": "長方形對邊 $AD \\parallel BC$：$\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle BCE) = 120\\,\\mathrm{cm}^{2}$",
-          en: "Opposite side $AD \\parallel BC$: $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle BCE) = 120$",
+          "zh-HK": "長方形對邊 $AD \\parallel BC$：$\\triangle BCE$ 與長方形同底等高，面積為一半",
+          en: "Opposite sides $AD \\parallel BC$: $\\triangle BCE$ shares base and height with rectangle $ABCD$",
         },
         translation: {
-          "zh-HK": "因為 $E$ 在長方形對邊 $AD$ 上，$\\triangle BCE$ 的底就是長方形的長 $BC$、高就是長方形的寬 $AB$！因此長方形面積正好是 $\\triangle BCE$ 的 $2$ 倍，立得 $2 \\times 60 = 120\\,\\mathrm{cm}^{2}$！",
-          en: "Since $E$ lies on $AD$, $\\triangle BCE$ has base $BC$ and height $AB$, so $\\mathrm{Area}(ABCD) = 2 \\times 60 = 120\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "因為 $E$ 在長方形對邊 $AD$ 上，$\\triangle BCE$ 的底就是長方形的長 $BC$、高就是長方形的寬 $AB$！因此長方形面積正好是 $\\triangle BCE$ 的 $2$ 倍：$\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle BCE)$！",
+          en: "Since $E$ lies on opposite side $AD$, $\\triangle BCE$ has base $BC$ and height $AB$, so $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle BCE)$!",
         },
         figureAction: {
-          "zh-HK": "把 $\\triangle BCE = 60$ 翻倍得出整個長方形 $120\\,\\mathrm{cm}^{2}$",
-          en: "Double $\\triangle BCE = 60$ to get rectangle $120\\,\\mathrm{cm}^{2}$",
+          "zh-HK": "標亮 $\\triangle BCE$ 與整個長方形 $ABCD$ 的兩倍面積關係",
+          en: "Highlight the $2\\times$ area relation between $\\triangle BCE$ and rectangle $ABCD$",
         },
         highlightId: "h-fwd-20q21-3",
         reasonChips: [
           {
             id: "rc-20q21-t2",
-            label: { "zh-HK": "長方形對邊等高翻倍 (120 cm²)", en: "prop. of rectangle (120 cm²)" },
+            label: { "zh-HK": "長方形對邊等高翻倍", en: "prop. of rectangle (2× area)" },
             highlightId: "h-fwd-20q21-3",
           },
         ],
@@ -478,12 +488,17 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           en: "Since $\\mathrm{Area}(ABCD) = BC \\cdot AB$ and $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} BC \\cdot AB$, what is all we need?",
         },
         move: {
-          "zh-HK": "只要先求 $\\mathrm{Area}(\\triangle BCE)$ 再乘以 $2$！完全不用去算難看的寬度 $AB = \\frac{120}{17}$！",
-          en: "Just find $\\mathrm{Area}(\\triangle BCE)$ and double it—no need to compute $AB = 120/17$!",
+          "zh-HK": "只要先求 $\\mathrm{Area}(\\triangle BCE)$ 再乘以 $2$！完全不用去硬算長方形的寬度 $AB$！",
+          en: "Just find $\\mathrm{Area}(\\triangle BCE)$ and double it—no need to compute the rectangle's width $AB$!",
         },
         needsLabel: {
           "zh-HK": "檢驗 $8^2 + 15^2 = 17^2$ 證明直角 $\\angle BEC = 90^{\\circ}$",
           en: "Check $8^2 + 15^2 = 17^2$ to prove $\\angle BEC = 90^{\\circ}$",
+        },
+        reasoning: {
+          from: { "zh-HK": "點 E 在長方形對邊 AD 上，△BCE 與 ABCD 同底 BC 等高", en: "E lies on AD; △BCE shares base BC & height with rectangle ABCD" },
+          theorem: { "zh-HK": "長方形對邊平行等高 (prop. of rectangle)", en: "Rectangle parallel sides & equal height (prop. of rectangle)" },
+          to: { "zh-HK": "目標 Area(ABCD) = 2 × Area(△BCE)", en: "Target Area(ABCD) = 2 × Area(△BCE)" },
         },
         highlightId: "h-fwd-20q21-3",
         reasonChips: [
@@ -499,16 +514,21 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：由畢氏定理的逆定理證 $\\angle BEC = 90^{\\circ} \\implies \\triangle BCE = 60 \\implies 120$",
-          en: "Reaches givens: converse of Pythagoras gives $90^{\\circ} \\implies 60 \\implies 120$",
+          "zh-HK": "到達已知：由 $BE = 8, CE = 15, BC = 17$ 用畢氏定理的逆定理證 $\\angle BEC = 90^{\\circ}$",
+          en: "Reaches givens: $BE = 8, CE = 15, BC = 17$ prove $\\angle BEC = 90^{\\circ}$ via converse of Pythagoras",
         },
         questionPrompt: {
-          "zh-HK": "檢查 $8^2 + 15^2$ 是否等於 $17^2$？證得直角後，面積翻倍是多少？",
-          en: "Verify $8^2 + 15^2 = 17^2$, compute $\\mathrm{Area}(\\triangle BCE)$, and double!",
+          "zh-HK": "檢查 $8^2 + 15^2$ 是否等於 $17^2$？證得 $\\angle BEC = 90^{\\circ}$ 後，如何由兩條直角邊推出整個長方形面積？",
+          en: "Check whether $8^2 + 15^2 = 17^2$—once $\\angle BEC = 90^{\\circ}$ is proved, how do the two legs give $\\mathrm{Area}(ABCD)$?",
         },
         move: {
-          "zh-HK": "$64 + 225 = 289 = 17^2$，由畢氏定理的逆定理證得 $\\angle BEC = 90^{\\circ}$，故 $\\triangle BCE = 60$、長方形面積 $= 120\\,\\mathrm{cm}^{2}$！",
-          en: "$64 + 225 = 289 = 17^2$ proves $\\angle BEC = 90^{\\circ}$, giving $60 \\times 2 = 120\\,\\mathrm{cm}^{2}$!",
+          "zh-HK": "檢驗 $BE^2 + CE^2 = BC^2$，由畢氏定理的逆定理證得 $\\angle BEC = 90^{\\circ}$，於是 $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\times BE \\times CE$，再乘以 $2$ 即得長方形面積！",
+          en: "Verifying $BE^2 + CE^2 = BC^2$ proves $\\angle BEC = 90^{\\circ}$ (converse of Pythagoras), giving $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\cdot BE \\cdot CE$, and doubling yields $\\mathrm{Area}(ABCD)$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "△BCE 已知三邊 BE = 8、CE = 15、BC = 17", en: "Given sides BE = 8, CE = 15 & BC = 17 of △BCE" },
+          theorem: { "zh-HK": "畢氏定理的逆定理 (converse of Pyth. theorem)", en: "Converse of Pythagoras' theorem (converse of Pyth. theorem)" },
+          to: { "zh-HK": "∠BEC = 90°，直接算出 Area(△BCE)", en: "∠BEC = 90°, directly giving Area(△BCE)" },
         },
         highlightId: "h-fwd-20q21-1",
         reasonChips: [
@@ -770,22 +790,22 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
       {
         id: "t-sum-ab",
         cue: {
-          "zh-HK": "大三角形 $\\triangle PQR$ 算 $a + b = 71^{\\circ}$，小三角形 $\\triangle OQR$ 算 $\\angle QOR = 109^{\\circ}$",
-          en: "$\\triangle PQR$ gives $a + b = 71^{\\circ}$, then $\\triangle OQR$ gives $\\angle QOR = 109^{\\circ}$",
+          "zh-HK": "已知頂角 $\\angle QPR = 38^{\\circ}$：大三角形 $\\triangle PQR$ 整體求 $a + b$，再代入 $\\triangle OQR$",
+          en: "Given $\\angle QPR = 38^{\\circ}$: use $\\triangle PQR$ for the sum $a + b$, then substitute into $\\triangle OQR$",
         },
         translation: {
-          "zh-HK": "不必分別求 $a$ 和 $b$，整體代入就夠！大三角形內角和給出 $2(a + b) = 180^{\\circ} - 38^{\\circ} = 142^{\\circ} \\implies a + b = 71^{\\circ}$，立即代入 $\\triangle OQR$ 內角和得 $180^{\\circ} - 71^{\\circ} = 109^{\\circ}$！",
-          en: "No need to find $a$ and $b$ individually: $2(a + b) = 142^{\\circ} \\implies a + b = 71^{\\circ}$, so $\\angle QOR = 180^{\\circ} - 71^{\\circ} = 109^{\\circ}$!",
+          "zh-HK": "不必分別求 $a$ 和 $b$，整體代入就夠！大三角形 $\\triangle PQR$ 內角和給出 $2(a + b) = 180^{\\circ} - \\angle QPR$，除以 $2$ 得出 $a + b$，立即代入 $\\triangle OQR$ 內角和即可求出 $\\angle QOR = 180^{\\circ} - (a + b)$！",
+          en: "No need to find $a$ and $b$ individually: angle sum of $\\triangle PQR$ gives $2(a + b) = 180^{\\circ} - \\angle QPR$, halving gives $a + b$, and $\\triangle OQR$ yields $\\angle QOR = 180^{\\circ} - (a + b)$!",
         },
         figureAction: {
-          "zh-HK": "標亮 $\\triangle OQR$ 並標出 $\\angle QOR = 109^{\\circ}$",
-          en: "Highlight $\\triangle OQR$ and conclude $109^{\\circ}$",
+          "zh-HK": "標亮 $\\triangle PQR$ 與 $\\triangle OQR$，建立整體和 $a + b$ 與 $\\angle QOR$ 的關係",
+          en: "Highlight $\\triangle PQR$ and $\\triangle OQR$ to link the sum $a + b$ to $\\angle QOR$",
         },
         highlightId: "h-fwd-14q21-3",
         reasonChips: [
           {
             id: "rc-14q21-t2",
-            label: { "zh-HK": "三角形內角和 (109°)", en: "∠ sum of △ (109°)" },
+            label: { "zh-HK": "三角形內角和 (整體求 a + b)", en: "∠ sum of △ (sum a + b)" },
             highlightId: "h-fwd-14q21-3",
           },
         ],
@@ -812,6 +832,11 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           "zh-HK": "用等弦 $AB = CD = EF$ 證明 $OQ, OR$ 是角平分線",
           en: "Show $OQ, OR$ bisect $\\angle Q, \\angle R$ via $AB = CD = EF$",
         },
+        reasoning: {
+          from: { "zh-HK": "△OQR 內兩隻底角之和 ∠OQR + ∠ORQ (= a + b)", en: "Sum of base angles ∠OQR + ∠ORQ (= a + b) in △OQR" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "Angle sum of △OQR (∠ sum of △)" },
+          to: { "zh-HK": "目標角 ∠QOR = 180° − (a + b)", en: "Target angle ∠QOR = 180° − (a + b)" },
+        },
         highlightId: "h-fwd-14q21-3",
         reasonChips: [
           {
@@ -826,16 +851,21 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
         layer: 1,
         kind: "given",
         targetExpr: {
-          "zh-HK": "到達已知：等弦與圓心等距 $\\implies O$ 為內心 $\\implies a + b = \\frac{180^{\\circ} - 38^{\\circ}}{2} = 71^{\\circ}$",
-          en: "Reaches givens: equal chords equidistant $\\implies O$ is in-centre $\\implies a + b = 71^{\\circ}$",
+          "zh-HK": "到達已知：等弦與圓心等距 $\\implies O$ 為內心，$\\triangle PQR$ 內角和整體決定 $a + b$",
+          en: "Reaches givens: equal chords equidistant $\\implies O$ is in-centre; $\\triangle PQR$ fixes the sum $a + b$",
         },
         questionPrompt: {
           "zh-HK": "三條弦 $AB = CD = EF$ 相等，推導出圓心 $O$ 到三邊距離怎樣？所以 $O$ 是 $\\triangle PQR$ 的甚麼心？",
           en: "Since $AB = CD = EF$, what does equal distance from $O$ tell us about $O$ in $\\triangle PQR$?",
         },
         move: {
-          "zh-HK": "等弦與圓心等距 $\\implies O$ 是 $\\triangle PQR$ 內心！故 $a + b = (180^{\\circ} - 38^{\\circ}) \\div 2 = 71^{\\circ}$，立得 $\\angle QOR = 180^{\\circ} - 71^{\\circ} = 109^{\\circ}$！",
-          en: "Equal chords equidistant from centre $\\implies O$ is in-centre, so $a + b = 71^{\\circ}$ and $\\angle QOR = 109^{\\circ}$!",
+          "zh-HK": "等弦與圓心等距 $\\implies O$ 是 $\\triangle PQR$ 內心（$OQ, OR$ 平分兩底角）！於是在 $\\triangle PQR$ 由 $38^{\\circ} + 2a + 2b = 180^{\\circ}$ 整體求出 $a + b$，代入 $\\triangle OQR$ 內角和即解出 $\\angle QOR$！",
+          en: "Equal chords equidistant from centre $\\implies O$ is the in-centre ($OQ, OR$ bisect $\\angle Q, \\angle R$); $38^{\\circ} + 2a + 2b = 180^{\\circ}$ fixes $a + b$, and $\\triangle OQR$ yields $\\angle QOR$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "三條等弦 AB = CD = EF 與已知頂角 ∠QPR = 38°", en: "Three equal chords AB = CD = EF & given ∠QPR = 38°" },
+          theorem: { "zh-HK": "等弦與圓心等距 (equal chords, equidistant from centre) + △內角和", en: "Equal chords equidistant from centre + ∠ sum of △PQR" },
+          to: { "zh-HK": "O 為內心 (角平分線)，整體決定 a + b", en: "O is in-centre (angle bisectors), fixing a + b" },
         },
         highlightId: "h-fwd-14q21-1",
         reasonChips: [

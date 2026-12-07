@@ -1474,13 +1474,13 @@ export function LabFigureCanvas({
                       ))}
                     </g>
                   ) : null}
-                  {callout && !sketchMode
+                  {callout && callout.lines.length > 0 && !sketchMode
                     ? (() => {
                         const placement = computeSvgCalloutPlacement(
                           normalizedHighlight,
                           pts,
                           viewBoxBounds,
-                          callout.text,
+                          callout.lines,
                           Object.values(model.labelsByPointId || {}),
                         );
                         if (!placement) return null;
@@ -1493,6 +1493,7 @@ export function LabFigureCanvas({
                               : callout.tone === "derived"
                                 ? "#f5f3ff"
                                 : "#eff6ff";
+                        const isTwoLine = callout.lines.length >= 2;
                         return (
                           <g
                             key={`callout-${normalizedHighlight.id}-${callout.text}`}
@@ -1520,22 +1521,49 @@ export function LabFigureCanvas({
                               y={placement.boxY}
                               width={placement.boxW}
                               height={placement.boxH}
-                              rx={14}
+                              rx={isTwoLine ? 11 : 14}
                               fill={bgFill}
                               stroke={style.ink}
                               strokeWidth={1.6}
                             />
-                            <text
-                              x={placement.boxX + placement.boxW / 2}
-                              y={placement.boxY + placement.boxH / 2 + 0.5}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                              fill={style.badgeText}
-                              fontSize={12.5}
-                              fontWeight={700}
-                            >
-                              {callout.text}
-                            </text>
+                            {isTwoLine ? (
+                              <>
+                                <text
+                                  x={placement.boxX + placement.boxW / 2}
+                                  y={placement.boxY + 14.5}
+                                  textAnchor="middle"
+                                  dominantBaseline="middle"
+                                  fill={style.badgeText}
+                                  fontSize={11.5}
+                                  fontWeight={700}
+                                >
+                                  {callout.lines[0]}
+                                </text>
+                                <text
+                                  x={placement.boxX + placement.boxW / 2}
+                                  y={placement.boxY + 29.5}
+                                  textAnchor="middle"
+                                  dominantBaseline="middle"
+                                  fill={style.badgeText}
+                                  fontSize={11.5}
+                                  fontWeight={700}
+                                >
+                                  {callout.lines[1]}
+                                </text>
+                              </>
+                            ) : (
+                              <text
+                                x={placement.boxX + placement.boxW / 2}
+                                y={placement.boxY + placement.boxH / 2 + 0.5}
+                                textAnchor="middle"
+                                dominantBaseline="middle"
+                                fill={style.badgeText}
+                                fontSize={12}
+                                fontWeight={700}
+                              >
+                                {callout.lines[0]}
+                              </text>
+                            )}
                           </g>
                         );
                       })()

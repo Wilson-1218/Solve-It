@@ -16,6 +16,9 @@ type Point2D = { x: number; y: number };
 export type SvgCalloutTone = "primary" | "target" | "auxiliary" | "derived";
 
 export type SvgCalloutData = {
+  /** 1 or 2 compact single-language theorem lines (never mixed ZH+EN). */
+  lines: string[];
+  /** Joined display string for accessibility and assertions. */
   text: string;
   tone: SvgCalloutTone;
 };
@@ -42,6 +45,7 @@ const NUMERIC_ARITHMETIC_RE =
 
 /**
  * Convert inline LaTeX math into clean, readable plain Unicode math.
+ * Parallel lines always use Hong Kong DSE slanted "//" notation (never vertical "∥").
  */
 export function stripLatexToUnicode(raw: string): string {
   return String(raw || "")
@@ -55,7 +59,8 @@ export function stripLatexToUnicode(raw: string): string {
     .replace(/\\angle\s*/g, "∠")
     .replace(/\\triangle\s*/g, "△")
     .replace(/\\perp\s*/g, " ⊥ ")
-    .replace(/\\parallel\s*/g, " ∥ ")
+    .replace(/\\parallel\s*/g, " // ")
+    .replace(/\s*∥\s*/g, " // ")
     .replace(/\\sim\s*/g, " ∼ ")
     .replace(/\\cong\s*/g, " ≅ ")
     .replace(/\\cdot\s*/g, "·")
@@ -78,7 +83,6 @@ export function stripLatexToUnicode(raw: string): string {
     .replace(/\\text\{([^}]+)\}/g, "$1")
     .replace(/\\quad|\\;|\\,|\\!/g, " ")
     .replace(/[{}]/g, "")
-    .replace(/\/\//g, "∥")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -88,7 +92,7 @@ export function stripLatexToUnicode(raw: string): string {
  * - Strips computed non-given numeric results (e.g. "= 22°", "= 48°", "= 375 cm²").
  * - Strips explicit numeric arithmetic expressions (e.g. "90° − 68°", "180° − 85°", "√(10² − 6²)")
  *   so students do the arithmetic mentally until the final "順向計算" stage.
- * - Preserves pure geometric symbols (DE ⊥ OA, OA = OB = OC, ∠ABC = ∠OBA + ∠OBC),
+ * - Preserves pure geometric symbols (DE ⊥ OA, AB // TC, OA = OB = OC, ∠ABC = ∠OBA + ∠OBC),
  *   universal theorem constants (90°, 180°, 360°, 60°), and stem-given ratios (3 : 5).
  */
 export function sanitizePreForwardFormula(
@@ -110,18 +114,15 @@ export function sanitizePreForwardFormula(
     /([∠△A-Za-z][A-Za-z0-9()]*)\s*=\s*[^,，;；→⟹且及與和]+/g,
     (full, lhs: string) => {
       const rhs = full.slice(full.indexOf("=") + 1).trim();
-      // Preserve pure right-angle / straight-angle / equilateral theorem constant equalities
       if (/^(?:90°|180°|360°|60°)$/.test(rhs)) {
         return full;
       }
-      // If RHS has numeric-op-numeric arithmetic (e.g. "90° − 68°", "(180° − 56°)/2", "180° − 85°")
       if (NUMERIC_ARITHMETIC_RE.test(rhs)) {
         NUMERIC_ARITHMETIC_RE.lastIndex = 0;
         return `${lhs.trim()} = ?`;
       }
       NUMERIC_ARITHMETIC_RE.lastIndex = 0;
 
-      // If RHS has chained "= <number>" (e.g. "∠OBC = ∠BCO = 26°" -> "∠OBC = ∠BCO")
       const parts = rhs.split(/\s*=\s*/).map((s) => s.trim());
       if (parts.length > 1) {
         const cleanedParts = parts.filter((part) => {
@@ -138,7 +139,6 @@ export function sanitizePreForwardFormula(
         return `${lhs.trim()} = ?`;
       }
 
-      // Single RHS: check if any non-given computed number appears
       const nums = [...rhs.matchAll(NUMBER_TOKEN_RE)].map((m) => m[0]);
       const hasComputed = nums.some(
         (n) => !allowedGivenNumbers.has(n) && !UNIVERSAL_CONSTANTS.has(n),
@@ -182,33 +182,18 @@ export function sanitizePreForwardFormula(
   return text;
 }
 
-function compactMathForCallout(text: string): string {
-  return text
-    .replace(/\bArea\(([^)]+)\)/g, "$1")
-    .replace(/^(?:目標角\s*|目標\s*[:：]?\s*|轉化目標\s*[:：]?\s*|Goal\s*:\s*|鎖定\s*|尋找\s*|求\s*)/i, "")
-    .replace(/（[^）]*閉合[^）]*）/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function truncatePillText(text: string, maxChars: number): string {
+function truncatePillLine(text: string, maxChars: number): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= maxChars) return clean;
   const slice = clean.slice(0, maxChars);
   const breakIdx = Math.max(
-    slice.lastIndexOf(" ⟹ "),
-    slice.lastIndexOf(" ⇒ "),
-    slice.lastIndexOf(" → "),
     slice.lastIndexOf("，"),
     slice.lastIndexOf(", "),
     slice.lastIndexOf("；"),
+    slice.lastIndexOf(" "),
   );
-  if (breakIdx >= Math.floor(maxChars * 0.42)) {
-    return slice.slice(0, breakIdx).trim();
-  }
-  const spaceIdx = slice.lastIndexOf(" ");
-  if (spaceIdx >= Math.floor(maxChars * 0.55)) {
-    return `${slice.slice(0, spaceIdx).trim()}…`;
+  if (breakIdx >= Math.floor(maxChars * 0.5)) {
+    return `${slice.slice(0, breakIdx).trim()}…`;
   }
   return `${slice.slice(0, maxChars - 1).replace(/\d+$/, "").trim()}…`;
 }
@@ -225,7 +210,7 @@ function extractChipParenthetical(label: string): string | null {
   if (!m) return null;
   const inner = m[1].trim();
   if (REASON_ABBR_RE.test(inner)) return null;
-  if (/[∠△⊥∥∼≅=:]|\b[A-Z]{2,3}\b/.test(inner)) {
+  if (/[∠△⊥∼≅=:]|\/\/|\b[A-Z]{2,3}\b/.test(inner)) {
     return inner;
   }
   return null;
@@ -279,51 +264,55 @@ export function buildBackwardFormulaLine(
 }
 
 /**
- * Extract the punchiest calculation equation from a Stage "forward" step's LaTeX
- * for the left-SVG floating callout pill, ALWAYS preserving LHS and final computed result.
+ * Clean a fallback theorem phrase into 1 or 2 compact single-language lines
+ * (never mixing Chinese + English inside the same bubble, never including numeric results).
  */
-export function extractForwardCalloutEquation(step: LabForwardStep): string {
-  const lines = Array.isArray(step.latex) ? step.latex : [step.latex];
-  for (let i = lines.length - 1; i >= 0; i -= 1) {
-    const cleaned = stripLatexToUnicode(lines[i])
-      .replace(/\s*\([^)]*(?:選|Option|Choice|alt\.|corr\.|int\.|opp\.|ext\.|adj\.|vert\.|sum|isos\.|base|radii|tangent|cyclic|segment|Pyth|AAA|SAS|SSS|RHS|equal|同|角|線|圓|相似|全等|半徑|切線|畢氏)[^)]*\)/gi, "")
-      .replace(/\s*（[^）]*）/g, "")
-      .replace(/\bArea\(([^)]+)\)/g, "$1")
-      .trim();
-    if (!cleaned.includes("=")) continue;
-    // If there is an implication `A ⟹ B = C`, take the final conclusion after `⟹`
-    const afterImpl = cleaned.includes("⟹")
-      ? cleaned.split("⟹").pop()!.trim()
-      : cleaned;
-    if (afterImpl.length <= 24) return afterImpl;
-
-    // For chained equalities like `∠OAB = 90° - ∠BAD = 90° - 68° = 22°`:
-    // try `LHS = lastMid = result`, else `LHS = result`
-    const eqParts = afterImpl.split(/\s*=\s*/).map((s) => s.trim()).filter(Boolean);
-    if (eqParts.length >= 3) {
-      const lhs = eqParts[0];
-      const prev = eqParts[eqParts.length - 2];
-      const last = eqParts[eqParts.length - 1];
-      const withMid = `${lhs} = ${prev} = ${last}`;
-      if (withMid.length <= 26) return withMid;
-      const direct = `${lhs} = ${last}`;
-      if (direct.length <= 26) return direct;
+function formatFallbackTheoremLines(
+  raw: string,
+  calloutLocale: "zh-HK" | "en",
+  allowedGivenNumbers: ReadonlySet<string>,
+): string[] {
+  let cleaned = stripLatexToUnicode(raw);
+  if (calloutLocale === "zh-HK") {
+    // Strip parenthetical English abbreviations or formula tails like "(tangent ⊥ radius)" or "(∠OAD = 90°)"
+    cleaned = cleaned.replace(/\s*[（(][^）)]*[）)]/g, "").trim();
+  } else {
+    // If the string has an English abbreviation inside parentheses, prefer it when concise
+    const parenMatch = cleaned.match(/\(([^)]+)\)/);
+    if (parenMatch && /^[A-Za-z∠△⊥∼≅/.,\s-]+$/.test(parenMatch[1].trim())) {
+      cleaned = parenMatch[1].trim();
+    } else {
+      cleaned = cleaned.replace(/\s*\([^)]*=[^)]*\)/g, "").trim();
     }
-    return truncatePillText(afterImpl, 24);
   }
-  const fallback = compactMathForCallout(
-    stripLatexToUnicode(lines[lines.length - 1] || step.title["zh-HK"]),
-  );
-  return truncatePillText(fallback, 24);
+  cleaned = sanitizePreForwardFormula(cleaned, allowedGivenNumbers);
+
+  // Split composite reasons joined by "+" or "＋" into at most 2 compact lines
+  const rawParts = cleaned
+    .split(/\s*[+＋]\s*/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0 && s !== "?");
+
+  const maxChars = calloutLocale === "zh-HK" ? 13 : 22;
+  const unique: string[] = [];
+  for (const part of rawParts) {
+    const t = truncatePillLine(part, maxChars);
+    if (t && !unique.includes(t)) unique.push(t);
+    if (unique.length >= 2) break;
+  }
+  return unique;
 }
 
 /**
- * Build the short spatial-contiguity SVG Floating Callout Pill data for the active card.
- * Strictly obeys the Anti-Spoiler Iron Rule in non-forward stages!
+ * Build the compact single-language **Geometry Theorem / Reason** SVG Floating Callout Pill
+ * for ANY stage (`translate`, `backward`, `forward`).
+ * - Always shows the geometric reason/theorem (NOT duplicate angle values already shown on arcs).
+ * - Single-language only: ZH when `calloutLocale === "zh-HK"`, EN abbreviation when `calloutLocale === "en"`.
+ * - Up to 2 stacked compact lines when a step uses 2 theorems.
  */
 export function buildSvgCalloutForCard(options: {
   stage: "translate" | "backward" | "forward";
-  locale: "zh-HK" | "en";
+  calloutLocale: "zh-HK" | "en";
   allowedGivenNumbers: ReadonlySet<string>;
   translationItem?: LabTranslationItem | null;
   backwardNode?: LabBackwardNode | null;
@@ -333,14 +322,16 @@ export function buildSvgCalloutForCard(options: {
 }): SvgCalloutData | null {
   const {
     stage,
-    locale,
+    calloutLocale,
     allowedGivenNumbers,
     translationItem,
     backwardNode,
     forwardStep,
+    proofReasons = [],
     highlight,
   } = options;
 
+  const zhOnly = calloutLocale === "zh-HK";
   const hasAuxSeg = Boolean(
     highlight?.segments?.some((s) => s.tone === "auxiliary" || s.dashed),
   );
@@ -351,92 +342,93 @@ export function buildSvgCalloutForCard(options: {
       highlight?.points?.some((pt) => pt.tone === "target"),
   );
 
-  if (stage === "forward" && forwardStep) {
-    const eq = extractForwardCalloutEquation(forwardStep);
-    if (!eq) return null;
-    return {
-      text: eq,
-      tone: hasTarget ? "target" : "derived",
-    };
-  }
-
-  if (stage === "backward" && backwardNode) {
-    const rawTarget = backwardNode.reasoning
-      ? backwardNode.reasoning.to[locale]
-      : backwardNode.targetExpr[locale];
-    const cleanTarget = compactMathForCallout(
-      sanitizePreForwardFormula(rawTarget, allowedGivenNumbers),
-    );
-
-    if (!cleanTarget) return null;
-    const tone: SvgCalloutTone =
-      backwardNode.kind === "goal" || hasTarget
+  const tone: SvgCalloutTone =
+    stage === "forward"
+      ? hasTarget
         ? "target"
-        : backwardNode.unlockAuxOps?.length || hasAuxSeg
+        : "derived"
+      : backwardNode?.kind === "goal" || hasTarget
+        ? "target"
+        : backwardNode?.unlockAuxOps?.length || hasAuxSeg
           ? "auxiliary"
           : "primary";
 
-    return {
-      text: truncatePillText(cleanTarget, 22),
-      tone,
-    };
-  }
-
-  if (stage === "translate" && translationItem) {
-    const chipLabel = translationItem.reasonChips[0]?.label[locale] || "";
-    const chipParen = chipLabel ? extractChipParenthetical(stripLatexToUnicode(chipLabel)) : null;
-    let text = chipParen
-      ? compactMathForCallout(sanitizePreForwardFormula(chipParen, allowedGivenNumbers))
-      : compactMathForCallout(
-          sanitizePreForwardFormula(translationItem.cue[locale], allowedGivenNumbers),
-        );
-
-    if (!text || text === "?") {
-      text = compactMathForCallout(
-        sanitizePreForwardFormula(translationItem.cue[locale], allowedGivenNumbers),
-      );
+  // 1. Primary source: official HKDSE GeometryProofReason list (single-language, up to 2 stacked lines)
+  if (proofReasons.length > 0) {
+    const maxChars = zhOnly ? 13 : 22;
+    const lines: string[] = [];
+    for (const reason of proofReasons) {
+      const label = stripLatexToUnicode(zhOnly ? reason.zh : reason.en);
+      const compact = truncatePillLine(label, maxChars);
+      if (compact && !lines.includes(compact)) {
+        lines.push(compact);
+      }
+      if (lines.length >= 2) break;
     }
-    if (!text) return null;
-
-    const tone: SvgCalloutTone = hasAuxSeg
-      ? "auxiliary"
-      : hasTarget
-        ? "target"
-        : "primary";
-
-    return {
-      text: truncatePillText(text, 22),
-      tone,
-    };
+    if (lines.length > 0) {
+      return { lines, text: lines.join(" / "), tone };
+    }
   }
 
-  return null;
+  // 2. Fallback when no matched proof reason (e.g. auxiliary construction, area split, final sum)
+  let fallbackLines: string[] = [];
+  if (stage === "backward" && backwardNode?.reasoning?.theorem) {
+    fallbackLines = formatFallbackTheoremLines(
+      backwardNode.reasoning.theorem[calloutLocale],
+      calloutLocale,
+      allowedGivenNumbers,
+    );
+  } else if (stage === "translate" && translationItem) {
+    const chipText = translationItem.reasonChips[0]?.label[calloutLocale];
+    if (chipText) {
+      fallbackLines = formatFallbackTheoremLines(chipText, calloutLocale, allowedGivenNumbers);
+    }
+    if (fallbackLines.length === 0) {
+      fallbackLines = [zhOnly ? "幾何條件轉化" : "Geometric cue"];
+    }
+  } else if (stage === "forward" && forwardStep) {
+    const chipText = forwardStep.reasonChips[0]?.label[calloutLocale];
+    if (chipText) {
+      fallbackLines = formatFallbackTheoremLines(chipText, calloutLocale, allowedGivenNumbers);
+    }
+    if (fallbackLines.length === 0) {
+      fallbackLines = [zhOnly ? "代入計算" : "Calculate"];
+    }
+  }
+
+  if (fallbackLines.length === 0) return null;
+  return {
+    lines: fallbackLines,
+    text: fallbackLines.join(" / "),
+    tone,
+  };
 }
 
 /**
- * Estimate SVG pill width in viewBox pixels for plain Unicode text.
+ * Estimate SVG pill width in viewBox pixels for plain Unicode text (compact max width).
  */
 export function estimateCalloutWidth(text: string): number {
   let units = 0;
   for (const ch of text) {
-    units += /[\u3400-\u9fff]/.test(ch) ? 13 : 7.8;
+    units += /[\u3400-\u9fff]/.test(ch) ? 12.6 : 7.3;
   }
-  return Math.min(260, Math.max(66, units + 22));
+  return Math.min(188, Math.max(66, units + 20));
 }
 
 /**
- * Compute spatial-contiguity anchor & non-clipping placement for an SVG Floating Callout Pill.
+ * Compute spatial-contiguity anchor & non-clipping placement for a 1- or 2-line SVG Callout Pill.
  * Anchors to the most salient geometric primitive of the active highlight, offsets outward
- * 28–36 SVG units away from the diagram center, and clamps safely inside viewBoxBounds.
+ * away from the diagram center, avoids overlapping vertex letters, and clamps safely inside viewBoxBounds.
  */
 export function computeSvgCalloutPlacement(
   spec: HighlightSpec | null,
   pts: Record<string, Point2D | undefined>,
   viewBoxBounds: { x: number; y: number; w: number; h: number },
-  pillText: string,
+  pillLines: string | string[],
   avoidLabels: Array<{ x: number; y: number }> = [],
 ): SvgCalloutPlacement | null {
-  if (!spec || !pillText) return null;
+  const lines = Array.isArray(pillLines) ? pillLines.filter(Boolean) : pillLines ? [pillLines] : [];
+  if (!spec || lines.length === 0) return null;
 
   // 1. Compute diagram center for smart outward direction
   const allPts = Object.values(pts).filter(
@@ -582,8 +574,8 @@ export function computeSvgCalloutPlacement(
     outY = -1;
   }
 
-  const boxW = estimateCalloutWidth(pillText);
-  const boxH = 28;
+  const boxW = Math.max(...lines.map(estimateCalloutWidth));
+  const boxH = lines.length >= 2 ? 42 : 28;
   const pad = 10;
   const minX = viewBoxBounds.x + boxW / 2 + pad;
   const maxX = viewBoxBounds.x + viewBoxBounds.w - boxW / 2 - pad;
@@ -617,9 +609,7 @@ export function computeSvgCalloutPlacement(
     const by = clampedCY - boxH / 2;
 
     let score = cand.basePenalty;
-    // Penalize edge clamping displacement
     score += Math.hypot(clampedCX - rawX, clampedCY - rawY) * 0.35;
-    // Strongly penalize overlapping the anchor itself
     if (
       anchor.x >= bx - 8 &&
       anchor.x <= bx + boxW + 8 &&
@@ -628,7 +618,6 @@ export function computeSvgCalloutPlacement(
     ) {
       score += 180;
     }
-    // Strongly penalize overlapping any vertex letter label
     for (const lab of avoidLabels) {
       if (
         lab.x >= bx - 14 &&
@@ -650,7 +639,6 @@ export function computeSvgCalloutPlacement(
   const boxX = centerX - boxW / 2;
   const boxY = centerY - boxH / 2;
 
-  // Compute leader line from closest pill edge point to 8px before the anchor
   const clampedX = Math.max(boxX + 10, Math.min(boxX + boxW - 10, anchor.x));
   const clampedY = Math.max(boxY + 6, Math.min(boxY + boxH - 6, anchor.y));
   const vx = anchor.x - clampedX;

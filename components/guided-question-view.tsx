@@ -52,7 +52,9 @@ function InlineReasonPills({
   if (reasons.length === 0) {
     if (!fallback) return null;
     return (
-      <span className="truncate text-xs font-semibold text-slate-700">{fallback}</span>
+      <span className="truncate text-xs font-semibold text-slate-700">
+        {fallback.replace(/\s*∥\s*/g, " // ")}
+      </span>
     );
   }
   const shown = reasons.slice(0, 2);
@@ -353,18 +355,30 @@ export function GuidedQuestionView({
     ? prototype.highlights[effectiveHighlightId] || null
     : null;
 
-  // Spatial-contiguity SVG Floating Callout Pill for the active card
+  // Spatial-contiguity SVG Floating Callout Pill: single-language Geometry Theorem / Reason
+  // 中文 -> Chinese theorem only; 英題中解 / EN -> English abbreviation only
+  const calloutLocale: "zh-HK" | "en" = questionLocale === "en" ? "en" : "zh-HK";
+
   const activeCallout = useMemo(() => {
     if (stemHoverId || !activeCardKey) return null;
     if (stage === "translate" && activeCardKey.startsWith("t:")) {
       const id = activeCardKey.slice(2);
       const item = prototype.translations.find((t) => t.id === id) || null;
       if (!item) return null;
+      const proofReasons = resolveCardProofReasons({
+        proofReasons: item.proofReasons,
+        texts: [
+          item.cue["zh-HK"],
+          item.translation["zh-HK"],
+          ...item.reasonChips.map((c) => c.label["zh-HK"]),
+        ],
+      });
       return buildSvgCalloutForCard({
         stage: "translate",
-        locale,
+        calloutLocale,
         allowedGivenNumbers,
         translationItem: item,
+        proofReasons,
         highlight: prototype.highlights[item.highlightId] || null,
       });
     }
@@ -372,11 +386,20 @@ export function GuidedQuestionView({
       const id = activeCardKey.slice(2);
       const node = visibleBackwardNodes.find((n) => n.id === id) || null;
       if (!node) return null;
+      const proofReasons = resolveCardProofReasons({
+        proofReasons: node.proofReasons,
+        texts: [
+          node.targetExpr["zh-HK"],
+          node.move["zh-HK"],
+          ...node.reasonChips.map((c) => c.label["zh-HK"]),
+        ],
+      });
       return buildSvgCalloutForCard({
         stage: "backward",
-        locale,
+        calloutLocale,
         allowedGivenNumbers,
         backwardNode: node,
+        proofReasons,
         highlight: prototype.highlights[node.highlightId] || null,
       });
     }
@@ -384,11 +407,20 @@ export function GuidedQuestionView({
       const stepNum = Number(activeCardKey.slice(2));
       const step = prototype.forwardSteps.find((s) => s.step === stepNum) || null;
       if (!step) return null;
+      const proofReasons = resolveCardProofReasons({
+        proofReasons: step.proofReasons,
+        texts: [
+          step.title["zh-HK"],
+          step.explanation["zh-HK"],
+          ...step.reasonChips.map((c) => c.label["zh-HK"]),
+        ],
+      });
       return buildSvgCalloutForCard({
         stage: "forward",
-        locale,
+        calloutLocale,
         allowedGivenNumbers,
         forwardStep: step,
+        proofReasons,
         highlight: prototype.highlights[step.highlightId] || null,
       });
     }
@@ -399,7 +431,7 @@ export function GuidedQuestionView({
     stage,
     prototype,
     visibleBackwardNodes,
-    locale,
+    calloutLocale,
     allowedGivenNumbers,
   ]);
 

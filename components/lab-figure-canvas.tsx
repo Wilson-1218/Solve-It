@@ -566,9 +566,9 @@ export function LabFigureCanvas({
   locale: "zh-HK" | "en";
 }) {
   const zh = locale === "zh-HK";
-  const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(null);
-  const [spotlightEnabled, setSpotlightEnabled] = useState(true);
   const totalMarkCount = persistentItems.length + activeMarkOps.length;
+  const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(() => totalMarkCount);
+  const [spotlightEnabled, setSpotlightEnabled] = useState(true);
   const showMarks = totalMarkCount > 0 && hiddenAtCount !== totalMarkCount;
 
   const fixedCrop = useMemo(
@@ -1119,6 +1119,7 @@ export function LabFigureCanvas({
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={!showMarks}
             className={cn(
               "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
               !showMarks
@@ -1133,13 +1134,16 @@ export function LabFigureCanvas({
           <button
             type="button"
             disabled={totalMarkCount === 0}
+            aria-pressed={showMarks}
             className={cn(
               "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
               showMarks
                 ? auxLineCount > 0
                   ? "border-[#059669] bg-[#059669] text-white"
                   : "border-[#2563eb] bg-[#2563eb] text-white"
-                : "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]",
+                : auxLineCount > 0
+                  ? "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]"
+                  : "border-[#bfdbfe] bg-white text-[#1d4ed8] hover:bg-[#eff6ff]",
             )}
             onClick={() => setHiddenAtCount(null)}
           >

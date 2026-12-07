@@ -21,7 +21,7 @@ export const WAVE_8_2012: LabPrototype[] = [
     summary: {
       "zh-HK":
         "2012 乙部壓軸雙圓題，連起底部兩條短短的輔助線 $OB$ 和 $OC$ 立即四步破關！第一，$O$ 是半圓 $PBQ$ 的圓心，半徑相等 $OP = OB$ 得等腰底角 $\\angle OBP = 12^{\\circ}$，由 $\\triangle OBP$ 外角得 $\\angle BOQ = 24^{\\circ}$；第二，切線 $PQ$ 切圓 $ABC$ 於 $O$，由交錯弓形的圓周角把 $\\angle BOQ = 24^{\\circ}$ 直接搬成 $\\angle OCB = 24^{\\circ}$；第三，在 $\\triangle OBC$ 內角和得 $\\angle BOC = 180^{\\circ} - 12^{\\circ} - 24^{\\circ} = 144^{\\circ}$；第四，$A, B, O, C$ 共圓，圓內接四邊形對角互補立得 $\\angle BAC = 180^{\\circ} - 144^{\\circ} = 36^{\\circ}$！",
-      en: "Join two short auxiliary chords $OB$ and $OC$ to unlock the whole figure! First, semicircle radii $OP = OB$ give $\\angle OBP = 12^{\\circ}$ and exterior angle $\\angle BOQ = 24^{\\circ}$. Second, tangent $PQ$ to circle $ABCO$ at $O$ gives $\\angle OCB = \\angle BOQ = 24^{\\circ}$ ($\\angle$ in alt. segment). Third, in $\\triangle OBC$, $\\angle BOC = 180^{\\circ} - 12^{\\circ} - 24^{\\circ} = 144^{\\circ}$. Fourth, opposite angles of cyclic quadrilateral $ABOC$ give $\\angle BAC = 180^{\\circ} - 144^{\\circ} = 36^{\\circ}$!",
+      en: "Join two short auxiliary chords $OB$ and $OC$ to unlock the whole figure! First, semicircle radii $OP = OB$ give $\\angle OBP = 12^{\\circ}$ and exterior angle $\\angle BOQ = 24^{\\circ}$. Second, tangent $PQ$ to circle $ABOC$ at $O$ gives $\\angle OCB = \\angle BOQ = 24^{\\circ}$ ($\\angle$ in alt. segment). Third, in $\\triangle OBC$, $\\angle BOC = 180^{\\circ} - 12^{\\circ} - 24^{\\circ} = 144^{\\circ}$. Fourth, opposite angles of cyclic quadrilateral $ABOC$ give $\\angle BAC = 180^{\\circ} - 144^{\\circ} = 36^{\\circ}$!",
     },
     stemSegments: [
       { text: { "zh-HK": "圖中，", en: "In the figure, " } },
@@ -134,12 +134,12 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "Which two auxiliary chords connect $B$ and $C$ to point of tangency $O$ to form a cyclic quad?",
         },
         move: {
-          "zh-HK": "連 $OB$ 和 $OC$！四點 $A, B, O, C$ 共圓，由圓內接四邊形對角知 $\\angle BAC = 180^{\\circ} - \\angle BOC$，只要在 $\\triangle OBC$ 找兩隻底角就完事！",
-          en: "Join $OB$ and $OC$! Opposite angles of cyclic quad $ABOC$ give $\\angle BAC = 180^{\\circ} - \\angle BOC$, reducing the problem to $\\triangle OBC$!",
+          "zh-HK": "連 $OB$ 和 $OC$！四點 $A, B, O, C$ 共圓，由圓內接四邊形對角知 $\\angle BAC = 180^{\\circ} - \\angle BOC$，只要先求出對角 $\\angle BOC$ 就完事！",
+          en: "Join $OB$ and $OC$! Opposite angles of cyclic quad $ABOC$ give $\\angle BAC = 180^{\\circ} - \\angle BOC$, so we only need $\\angle BOC$!",
         },
         needsLabel: {
-          "zh-HK": "在 $\\triangle OBC$ 求 $\\angle OBC$ 與 $\\angle OCB$",
-          en: "Find $\\angle OBC$ and $\\angle OCB$ in $\\triangle OBC$",
+          "zh-HK": "在 $\\triangle OBC$ 中求 $\\angle BOC$",
+          en: "Find $\\angle BOC$ inside $\\triangle OBC$",
         },
         reasoning: {
           from: { "zh-HK": "圓內接四邊形 ABOC 的對角 ∠BOC", en: "Opposite angle ∠BOC of cyclic quad ABOC" },
@@ -160,64 +160,70 @@ export const WAVE_8_2012: LabPrototype[] = [
         ],
       },
       {
-        id: "12q41-l1-a",
+        id: "12q41-l1",
         layer: 1,
-        branch: "A",
-        kind: "given",
+        kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：半圓半徑 $OP = OB \\implies \\angle OBC = \\angle BPQ = 12^{\\circ}$ 與外角 $\\angle BOQ = \\angle OPB + \\angle OBP$",
-          en: "Branch A reaches givens: $OP = OB \\implies \\angle OBC = \\angle BPQ = 12^{\\circ}$ and ext. $\\angle BOQ = \\angle OPB + \\angle OBP$",
+          "zh-HK": "在 $\\triangle OBC$ 由內角和寫出 $\\angle BOC = 180^{\\circ} - \\angle OBC - \\angle OCB$，再由交錯弓形的圓周角轉化 $\\angle OCB = \\angle BOQ$",
+          en: "In $\\triangle OBC$, $\\angle BOC = 180^{\\circ} - \\angle OBC - \\angle OCB$, with $\\angle OCB = \\angle BOQ$ by $\\angle$ in alt. segment",
         },
         questionPrompt: {
-          "zh-HK": "在等腰 $\\triangle OBP$（$OP = OB$）中，由已知 $\\angle OPB = 12^{\\circ}$ 如何分別推出 $\\angle OBC$ 與切線旁外角 $\\angle BOQ$？",
-          en: "In isosceles $\\triangle OBP$ ($OP = OB$), how does given $\\angle OPB = 12^{\\circ}$ determine $\\angle OBC$ and exterior angle $\\angle BOQ$?",
+          "zh-HK": "在 $\\triangle OBC$ 中求 $\\angle BOC$ 需要 $\\angle OBC$ 與 $\\angle OCB$——切線 $PQ$ 切圓於 $O$，哪個圓定理能把 $\\angle OCB$ 接到切線旁的 $\\angle BOQ$？",
+          en: "To find $\\angle BOC$ in $\\triangle OBC$, which circle theorem links $\\angle OCB$ to tangent-chord angle $\\angle BOQ$?",
         },
         move: {
-          "zh-HK": "等腰三角形底角得 $\\angle OBC = \\angle OPB = 12^{\\circ}$，再由 $\\triangle OBP$ 外角把 $\\angle BOQ$ 表示為兩隻底角之和！",
-          en: "Base angles of isosceles $\\triangle OBP$ give $\\angle OBC = \\angle OPB = 12^{\\circ}$, and the exterior angle expresses $\\angle BOQ$ as the sum of the two base angles!",
+          "zh-HK": "由三角形內角和得 $\\angle BOC = 180^{\\circ} - \\angle OBC - \\angle OCB$；又 $PQ$ 切圓 $ABOC$ 於 $O$，由交錯弓形的圓周角得 $\\angle OCB = \\angle BOQ$，只差先求 $\\angle OBC$ 與 $\\angle BOQ$！",
+          en: "Angle sum of $\\triangle OBC$ gives $\\angle BOC = 180^{\\circ} - \\angle OBC - \\angle OCB$, and $\\angle$ in alt. segment gives $\\angle OCB = \\angle BOQ$, leaving only $\\angle OBC$ and $\\angle BOQ$!",
+        },
+        needsLabel: {
+          "zh-HK": "在等腰 $\\triangle OBP$ 求 $\\angle OBC$ 與外角 $\\angle BOQ$",
+          en: "Find $\\angle OBC$ and exterior $\\angle BOQ$ in isosceles $\\triangle OBP$",
         },
         reasoning: {
-          from: { "zh-HK": "半圓半徑 OP = OB 與已知 ∠BPQ = 12°", en: "Semicircle radii OP = OB & given ∠BPQ = 12°" },
-          theorem: { "zh-HK": "等腰△底角 (base ∠s, isos. △) + △外角 (ext. ∠ of △)", en: "Base ∠s of isos. △ + exterior ∠ of △" },
+          from: { "zh-HK": "切線 PQ 切圓於 O、弦 OB 及待求的 ∠OBC 與 ∠BOQ", en: "Tangent PQ at O, chord OB & needed angles ∠OBC and ∠BOQ" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △) + 交錯弓形的圓周角 (∠ in alt. segment)", en: "Angle sum of △OBC + ∠ in alt. segment" },
+          to: { "zh-HK": "∠OCB = ∠BOQ 且 ∠BOC = 180° − ∠OBC − ∠OCB", en: "∠OCB = ∠BOQ & ∠BOC = 180° − ∠OBC − ∠OCB" },
+        },
+        highlightId: "h-fwd-12q41-2",
+        reasonChips: [
+          {
+            id: "rc-12q41-l1",
+            label: { "zh-HK": "△OBC 內角和＋交錯弓形的圓周角 (∠OCB = ∠BOQ)", en: "∠ sum of △ + ∠ in alt. segment" },
+            highlightId: "h-fwd-12q41-2",
+          },
+        ],
+        proofReasons: [
+          { id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" },
+          { id: "alt-segment", zh: "交錯弓形的圓周角", en: "∠ in alt. segment" },
+        ],
+      },
+      {
+        id: "12q41-l2",
+        layer: 2,
+        kind: "given",
+        targetExpr: {
+          "zh-HK": "到達已知：半圓半徑 $OP = OB$ 配 $\\angle BPQ = 12^{\\circ}$，同時推出 $\\angle OBC$ 與外角 $\\angle BOQ$",
+          en: "Reaches givens: semicircle radii $OP = OB$ and $\\angle BPQ = 12^{\\circ}$ determine both $\\angle OBC$ and ext. $\\angle BOQ$",
+        },
+        questionPrompt: {
+          "zh-HK": "在等腰 $\\triangle OBP$（$OP = OB$）中，由題幹已知 $\\angle BPQ = 12^{\\circ}$ 如何同時推出 $\\angle OBC$ 與外角 $\\angle BOQ$？",
+          en: "In isosceles $\\triangle OBP$ ($OP = OB$), how does given $\\angle BPQ = 12^{\\circ}$ determine both $\\angle OBC$ and exterior angle $\\angle BOQ$?",
+        },
+        move: {
+          "zh-HK": "由同圓半徑相等 $OP = OB$ 與等腰三角形底角得 $\\angle OBC = \\angle OPB = 12^{\\circ}$，再由 $\\triangle OBP$ 的三角形外角把 $\\angle BOQ$ 寫成 $\\angle OPB + \\angle OBP$，全鏈至此接通已知！",
+          en: "Equal radii $OP = OB$ and base angles of isosceles $\\triangle OBP$ give $\\angle OBC = \\angle OPB = 12^{\\circ}$, and exterior angle of $\\triangle OBP$ gives $\\angle BOQ = \\angle OPB + \\angle OBP$, connecting the chain to the givens!",
+        },
+        reasoning: {
+          from: { "zh-HK": "半圓半徑 OP = OB 與題幹已知 ∠BPQ = 12°", en: "Semicircle radii OP = OB & given ∠BPQ = 12°" },
+          theorem: { "zh-HK": "同圓半徑相等 (radii) + 等腰△底角 (base ∠s, isos. △) + △外角 (ext. ∠ of △)", en: "Equal radii + base ∠s of isos. △ + ext. ∠ of △" },
           to: { "zh-HK": "∠OBC = 12° 及 ∠BOQ = ∠OPB + ∠OBP", en: "∠OBC = 12° & ∠BOQ = ∠OPB + ∠OBP" },
         },
         highlightId: "h-fwd-12q41-1",
         reasonChips: [
           {
-            id: "rc-12q41-l1a",
-            label: { "zh-HK": "等腰底角＋△外角 (∠OBC, ∠BOQ)", en: "base ∠s, isos. △ + ext. ∠ of △" },
+            id: "rc-12q41-l2",
+            label: { "zh-HK": "同圓半徑相等＋等腰底角＋△外角 (∠OBC, ∠BOQ)", en: "radii + base ∠s, isos. △ + ext. ∠" },
             highlightId: "h-fwd-12q41-1",
-          },
-        ],
-      },
-      {
-        id: "12q41-l1-b",
-        layer: 1,
-        branch: "B",
-        kind: "given",
-        targetExpr: {
-          "zh-HK": "支線 B 到達已知：交錯弓形的圓周角得 $\\angle OCB = \\angle BOQ$，串起 $\\triangle OBC$ 與圓內接四邊形 $ABOC$",
-          en: "Branch B reaches givens: $\\angle$ in alt. segment gives $\\angle OCB = \\angle BOQ$, completing $\\triangle OBC$ and cyclic quad $ABOC$",
-        },
-        questionPrompt: {
-          "zh-HK": "拿到切線 $OQ$ 與弦 $OB$ 的夾角 $\\angle BOQ$ 後，哪個圓定理能把它搬進 $\\triangle OBC$ 成為 $\\angle OCB$，進而接通 $\\angle BAC$？",
-          en: "Once we have tangent-chord angle $\\angle BOQ$, which circle theorem moves it to $\\angle OCB$ inside $\\triangle OBC$ to reach $\\angle BAC$?",
-        },
-        move: {
-          "zh-HK": "由交錯弓形的圓周角得 $\\angle OCB = \\angle BOQ$，配合 $\\angle OBC$ 在 $\\triangle OBC$ 用內角和求 $\\angle BOC$，再由圓內接四邊形對角互補即得 $\\angle BAC$！",
-          en: "Angle in the alternate segment gives $\\angle OCB = \\angle BOQ$; angle sum of $\\triangle OBC$ yields $\\angle BOC$, and its supplement in cyclic quad $ABOC$ gives $\\angle BAC$!",
-        },
-        reasoning: {
-          from: { "zh-HK": "切線 PQ 切圓於 O、弦 OB 與夾角 ∠BOQ", en: "Tangent PQ at O, chord OB & angle ∠BOQ" },
-          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment) + △內角和", en: "∠ in alt. segment + ∠ sum of △OBC" },
-          to: { "zh-HK": "∠OCB = ∠BOQ，鎖定 ∠BOC 並解出 ∠BAC", en: "∠OCB = ∠BOQ, fixing ∠BOC and ∠BAC" },
-        },
-        highlightId: "h-fwd-12q41-2",
-        reasonChips: [
-          {
-            id: "rc-12q41-l1b",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠OCB = ∠BOQ)", en: "∠ in alt. segment (∠OCB = ∠BOQ)" },
-            highlightId: "h-fwd-12q41-2",
           },
         ],
       },
@@ -254,8 +260,8 @@ export const WAVE_8_2012: LabPrototype[] = [
         title: { "zh-HK": "連弦 $OC$，由交錯弓形的圓周角得 $\\angle OCB = 24^{\\circ}$", en: "Join $OC$: angle in alternate segment gives $\\angle OCB = 24^{\\circ}$" },
         latex: "\\angle OCB = \\angle BOQ = 24^{\\circ} \\quad (\\text{交錯弓形的圓周角})",
         explanation: {
-          "zh-HK": "連接弦 $OC$。$PQ$ 為圓 $ABCO$ 在 $O$ 的切線，由交錯弓形的圓周角立得 $\\angle OCB = \\angle BOQ = 24^{\\circ}$。",
-          en: "Join $OC$. Since $PQ$ is tangent at $O$, $\\angle$ in alt. segment gives $\\angle OCB = \\angle BOQ = 24^{\\circ}$.",
+          "zh-HK": "連接弦 $OC$。$PQ$ 為圓 $ABOC$ 在 $O$ 的切線，由交錯弓形的圓周角立得 $\\angle OCB = \\angle BOQ = 24^{\\circ}$。",
+          en: "Join $OC$. Since $PQ$ is tangent to circle $ABOC$ at $O$, $\\angle$ in alt. segment gives $\\angle OCB = \\angle BOQ = 24^{\\circ}$.",
         },
         highlightId: "h-fwd-12q41-2",
         reasonChips: [
@@ -317,8 +323,8 @@ export const WAVE_8_2012: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "這題藏了雙重身份：點 $O$ 既是半圓 $PBQ$ 的圓心（送等腰 $OP = OB$），又是圓 $ABCO$ 上的切點！連 $OB, OC$ 後直接轉進圓內接四邊形對角互補，比算弧度快一倍！",
-      en: "Point $O$ plays two roles: centre of semicircle $PBQ$ ($OP = OB$) and point of tangency on circle $ABCO$—joining $OB, OC$ closes the loop via cyclic quad $ABOC$!",
+      "zh-HK": "這題藏了雙重身份：點 $O$ 既是半圓 $PBQ$ 的圓心（送等腰 $OP = OB$），又是圓 $ABOC$ 上的切點！連 $OB, OC$ 後直接轉進圓內接四邊形對角互補，比算弧度快一倍！",
+      en: "Point $O$ plays two roles: centre of semicircle $PBQ$ ($OP = OB$) and point of tangency on circle $ABOC$—joining $OB, OC$ closes the loop via cyclic quad $ABOC$!",
     },
     commonTrap: {
       "zh-HK": "把 $\\angle BOQ = 24^{\\circ}$ 誤當 $\\angle BAC$（選 B），忘記 $24^{\\circ}$ 只是 $\\angle OAB$（還缺 $\\angle OAC = 12^{\\circ}$），或停在 $24^{\\circ}$ 的一半 $18^{\\circ}$（選 A）！",
@@ -931,7 +937,7 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "Which single chord closes cyclic quad $ABCD$ so $\\angle ABC = 180^{\\circ} - \\angle ADC$?",
         },
         move: {
-          "zh-HK": "連輔助弦 $AD$！由圓內接四邊形對角知 $\\angle ABC = 180^{\\circ} - \\angle ADC$，而 $\\angle ADC = 42^{\\circ} + \\angle ODA$，只差求等腰底角 $\\angle ODA$！",
+          "zh-HK": "連輔助弦 $AD$！由圓內接四邊形對角知 $\\angle ABC = 180^{\\circ} - \\angle ADC$，而 $\\angle ADC = 42^{\\circ} + \\angle ODA$，只差先求出 $\\angle ODA$！",
           en: "Join $AD$! By opp. $\\angle$s of cyclic quad $ABCD$, $\\angle ABC = 180^{\\circ} - (42^{\\circ} + \\angle ODA)$, leaving only $\\angle ODA$!",
         },
         needsLabel: {
@@ -968,8 +974,8 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "From given $\\angle BCD = 114^{\\circ}$, use cyclic quad and subtract $28^{\\circ}$ to get $\\angle OAD$—how does it mirror to $\\angle ODA$?",
         },
         move: {
-          "zh-HK": "由對角互補求出 $\\angle BAD = 180^{\\circ} - 114^{\\circ}$ 並減去 $28^{\\circ}$ 得 $\\angle OAD$，同圓半徑 $OA = OD$ 給出等腰底角 $\\angle ODA = \\angle OAD$，加 $42^{\\circ}$ 得 $\\angle ADC$ 後再互補即得 $\\angle ABC$！",
-          en: "Cyclic quad gives $\\angle BAD = 180^{\\circ} - 114^{\\circ}$, subtracting $28^{\\circ}$ gives $\\angle OAD = \\angle ODA$ (isosceles radii), adding $42^{\\circ}$ gives $\\angle ADC$, and its supplement yields $\\angle ABC$!",
+          "zh-HK": "由對角互補求出 $\\angle BAD = 180^{\\circ} - \\angle BCD$ 並減去 $\\angle BAO$ 得 $\\angle OAD$，同圓半徑 $OA = OD$ 給出等腰底角 $\\angle ODA = \\angle OAD$，加上 $\\angle CDO$ 得 $\\angle ADC$ 後再互補即得 $\\angle ABC$！",
+          en: "Cyclic quad gives $\\angle BAD = 180^{\\circ} - \\angle BCD$, subtracting $\\angle BAO$ gives $\\angle OAD = \\angle ODA$ (isosceles radii), adding $\\angle CDO$ gives $\\angle ADC$, and its supplement yields $\\angle ABC$!",
         },
         reasoning: {
           from: { "zh-HK": "已知 ∠BCD = 114°、∠BAO = 28° 與等長半徑 OA = OD", en: "Given ∠BCD = 114°, ∠BAO = 28° & radii OA = OD" },

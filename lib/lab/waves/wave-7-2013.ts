@@ -204,12 +204,12 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "By $\\angle$ in alt. segment and bisector $AB$, $\\angle ACB$ equals which inscribed angle?",
         },
         move: {
-          "zh-HK": "$\\angle ACB = \\angle BAE$（交錯弓形的圓周角）$= \\angle BAC$（角平分線），只差用圓心角 $124^{\\circ}$ 除以 $2$！",
-          en: "$\\angle ACB = \\angle BAE = \\angle BAC$, which is simply half of centre angle $124^{\\circ}$!",
+          "zh-HK": "$\\angle ACB = \\angle BAE$（交錯弓形的圓周角）$= \\angle BAC$（角平分線），只差把 $\\angle BAC$ 寫成 $\\frac{1}{2}\\angle BOC$！",
+          en: "$\\angle ACB = \\angle BAE = \\angle BAC$, leaving only $\\angle BAC = \\frac{1}{2}\\angle BOC$!",
         },
         needsLabel: {
-          "zh-HK": "由圓心角 $\\angle BOC = 124^{\\circ}$ 減半求 $\\angle BAC$",
-          en: "Halve centre angle $124^{\\circ}$ to find $\\angle BAC$",
+          "zh-HK": "由已知圓心角 $\\angle BOC$ 求 $\\angle BAC = \\frac{1}{2}\\angle BOC$",
+          en: "Use given centre angle $\\angle BOC$ to find $\\angle BAC = \\frac{1}{2}\\angle BOC$",
         },
         reasoning: {
           from: { "zh-HK": "切線 DE、弦 AB 及角平分線 AB（平分 ∠CAE）", en: "Tangent DE, chord AB & angle bisector AB of ∠CAE" },
@@ -223,6 +223,10 @@ export const WAVE_7_2013: LabPrototype[] = [
             label: { "zh-HK": "交錯弓形的圓周角＋角平分線", en: "∠ in alt. segment + bisector" },
             highlightId: "h-fwd-13q41-3",
           },
+        ],
+        proofReasons: [
+          { id: "alt-segment", zh: "交錯弓形的圓周角", en: "∠ in alt. segment" },
+          { id: "angle-bisector", zh: "角平分線", en: "angle bisector" },
         ],
       },
       {
@@ -255,6 +259,9 @@ export const WAVE_7_2013: LabPrototype[] = [
             highlightId: "h-fwd-13q41-1",
           },
         ],
+        proofReasons: [
+          { id: "centre-twice", zh: "圓心角兩倍於圓周角", en: "∠ at centre twice ∠ at circumference" },
+        ],
       },
       {
         id: "13q41-l1-b",
@@ -270,13 +277,13 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "In isosceles $\\triangle OBC$ with apex $124^{\\circ}$, how do we find base angle $\\angle OCB$ and combine it with $\\angle ACB$?",
         },
         move: {
-          "zh-HK": "由同圓半徑相等 $OB = OC$ 與等腰三角形底角得 $\\angle OCB = \\frac{180^{\\circ} - 124^{\\circ}}{2}$，最後由 $\\angle ACO = \\angle ACB - \\angle OCB$ 即可算出答案！",
-          en: "Equal radii $OB = OC$ give base angle $\\angle OCB = \\frac{180^{\\circ} - 124^{\\circ}}{2}$, and $\\angle ACO = \\angle ACB - \\angle OCB$ finishes the chain!",
+          "zh-HK": "由同圓半徑相等 $OB = OC$ 與等腰三角形底角得 $\\angle OCB = (180^{\\circ} - \\angle BOC) \\div 2$，最後由 $\\angle ACO = \\angle ACB - \\angle OCB$ 即可算出答案！",
+          en: "Equal radii $OB = OC$ give base angle $\\angle OCB = (180^{\\circ} - \\angle BOC) \\div 2$, and $\\angle ACO = \\angle ACB - \\angle OCB$ finishes the chain!",
         },
         reasoning: {
           from: { "zh-HK": "同圓半徑 OB = OC 及已知頂角 ∠BOC = 124°", en: "Equal radii OB = OC & given apex ∠BOC = 124°" },
           theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △) + 三角形內角和", en: "Base angles of isosceles △ + ∠ sum of △" },
-          to: { "zh-HK": "底角 ∠OCB = (180° − 124°) ÷ 2", en: "Base angle ∠OCB = (180° − 124°) ÷ 2" },
+          to: { "zh-HK": "底角 ∠OCB = (180° − ∠BOC) ÷ 2", en: "Base angle ∠OCB = (180° − ∠BOC) ÷ 2" },
         },
         highlightId: "h-fwd-13q41-4",
         reasonChips: [
@@ -637,8 +644,8 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Vertically opposite angles already give $\\angle AEB = 74^{\\circ}$—which angle of $\\triangle ABE$ remains?",
         },
         move: {
-          "zh-HK": "只差求 $\\angle ABE$（即等腰 $\\triangle ABD$ 的底角 $x$）！只要算出 $x$，用 $180^{\\circ} - 74^{\\circ} - x$ 就收工！",
-          en: "We only need $\\angle ABE = x$! Once $x$ is known, $\\angle BAE = 180^{\\circ} - 74^{\\circ} - x$!",
+          "zh-HK": "只差求 $\\angle ABE$（即等腰 $\\triangle ABD$ 的底角 $x$）！只要算出 $x$，用 $180^{\\circ} - \\angle AEB - x$ 就收工！",
+          en: "We only need $\\angle ABE = x$! Once $x$ is known, $\\angle BAE = 180^{\\circ} - \\angle AEB - x$!",
         },
         needsLabel: {
           "zh-HK": "利用 $\\triangle ADE$ 外角 $74^{\\circ}$ 解出 $x$",
@@ -647,7 +654,7 @@ export const WAVE_7_2013: LabPrototype[] = [
         reasoning: {
           from: { "zh-HK": "對頂角 ∠AEB = ∠CED = 74° 及 △ABE 內的底角 ∠ABE = x", en: "Vert. opp. ∠AEB = ∠CED = 74° & ∠ABE = x in △ABE" },
           theorem: { "zh-HK": "對頂角 (vert. opp. ∠s) + 三角形內角和 (∠ sum of △)", en: "Vert. opp. ∠s + angle sum of △ABE" },
-          to: { "zh-HK": "目標角 ∠BAE = 180° − 74° − x", en: "Target ∠BAE = 180° − 74° − x" },
+          to: { "zh-HK": "目標角 ∠BAE = 180° − ∠AEB − x", en: "Target ∠BAE = 180° − ∠AEB − x" },
         },
         highlightId: "h-fwd-13q19-4",
         reasonChips: [
@@ -671,12 +678,12 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "How do $AD \\parallel BC$ and arc $CD$ make $\\angle CAD = x$ so $2x = 74^{\\circ}$?",
         },
         move: {
-          "zh-HK": "平行線內錯角給出 $\\angle CBD = x$，同弓形內的圓周角再搬成 $\\angle CAD = x$！由 $\\triangle ADE$ 外角得 $x + x = 74^{\\circ}$ 解出 $x$，再代回 $\\triangle ABE$ 內角和 $180^{\\circ} - 74^{\\circ} - x$ 即求得 $\\angle BAE$！",
-          en: "Alt. $\\angle$s give $\\angle CBD = x$ and same segment gives $\\angle CAD = x$; ext. $\\angle$ of $\\triangle ADE$ gives $2x = 74^{\\circ}$ to find $x$, then $180^{\\circ} - 74^{\\circ} - x$ yields $\\angle BAE$!",
+          "zh-HK": "由等腰三角形底角得 $\\angle ABD = x$；平行線內錯角給出 $\\angle CBD = x$，同弓形內的圓周角再搬成 $\\angle CAD = x$！由 $\\triangle ADE$ 外角得 $x + x = 74^{\\circ}$ 解出 $x$，再代回 $\\triangle ABE$ 內角和 $180^{\\circ} - \\angle AEB - x$ 即求得 $\\angle BAE$！",
+          en: "Isosceles base angles give $\\angle ABD = x$, alt. $\\angle$s give $\\angle CBD = x$, and same segment gives $\\angle CAD = x$; ext. $\\angle$ of $\\triangle ADE$ gives $2x = 74^{\\circ}$ to find $x$, then $180^{\\circ} - \\angle AEB - x$ yields $\\angle BAE$!",
         },
         reasoning: {
-          from: { "zh-HK": "AD ∥ BC、AB = AD（設 ∠ADB = x）及外角 ∠CED = 74°", en: "AD ∥ BC, AB = AD (let ∠ADB = x) & ext. ∠CED = 74°" },
-          theorem: { "zh-HK": "內錯角 (alt. ∠s) + 同弓形內的圓周角 + 三角形外角 (ext. ∠ of △)", en: "Alt. ∠s + ∠s in the same segment + ext. ∠ of △" },
+          from: { "zh-HK": "AD // BC、AB = AD（設 ∠ADB = x）及外角 ∠CED = 74°", en: "AD // BC, AB = AD (let ∠ADB = x) & ext. ∠CED = 74°" },
+          theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △) + 內錯角 (alt. ∠s) + 同弓形內的圓周角 + 三角形外角 (ext. ∠ of △)", en: "Base ∠s, isos. △ + alt. ∠s + ∠s in the same segment + ext. ∠ of △" },
           to: { "zh-HK": "∠CAD = ∠ADB = x，列出 2x = 74° 求 x", en: "∠CAD = ∠ADB = x, giving 2x = 74° for x" },
         },
         highlightId: "h-fwd-13q19-3",
@@ -903,8 +910,8 @@ export const WAVE_7_2013: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "看到「$AD:BC = 2:3$」又「$E$ 是 $BC$ 中點」，先將比例乘 $2$ 寫成整數 $AD:BC = 4:6$，立即讀出 $BE = EC = 3$，故 $AD:EC = 4:3$！第一步，蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）面積比為 $4^2 : 3^2 = 16 : 9$，由 $\\triangle CFE = 36$ 算出 $\\triangle AFD = 64$；第二步，沿對角線 $AC$（$AF:FC = 4:3$）用同高面積比算出 $\\triangle DFC = 36 \\times \\frac{4}{3} = 48$，合得 $\\triangle ACD = 64 + 48 = 112$；第三步，$\\triangle ABC$ 與 $\\triangle ACD$ 同夾在平行線 $AD \\parallel BC$ 之間同高，底邊比 $6:4$，立得 $\\triangle ABC = 112 \\times \\frac{6}{4} = 168$，總面積 $112 + 168 = 280\\,\\mathrm{cm}^{2}$！",
-      en: "Scale $AD:BC = 2:3$ to $4:6$ so midpoint $E$ gives integer parts $BE = EC = 3$ and $AD:EC = 4:3$! Step 1: butterfly $\\triangle AFD \\sim \\triangle CFE$ (AAA) has area ratio $16:9$, giving $\\mathrm{Area}(\\triangle AFD) = 64$. Step 2: along $AC$ ($AF:FC = 4:3$), equal heights give $\\mathrm{Area}(\\triangle DFC) = 48$, so $\\mathrm{Area}(\\triangle ACD) = 112$. Step 3: between $AD \\parallel BC$, equal heights give $\\mathrm{Area}(\\triangle ABC) = 112 \\times \\frac{6}{4} = 168$, totalling $112 + 168 = 280\\,\\mathrm{cm}^{2}$!",
+        "看到「$AD:BC = 2:3$」又「$E$ 是 $BC$ 中點」，先將比例乘 $2$ 寫成整數 $AD:BC = 4:6$，立得 $AD$ 佔 $4$ 份、$BE$ 與 $EC$ 各佔 $3$ 份，故 $AD:EC = 4:3$！第一步，蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）面積比為 $4^2 : 3^2 = 16 : 9$，由 $\\triangle CFE = 36$ 算出 $\\triangle AFD = 64$；第二步，由相似對應邊得 $DF:FE = AD:EC = 4:3$，沿線段 $DE$（共頂點 $C$ 同高）用同高三角形面積比算出 $\\triangle DFC = 36 \\times \\frac{4}{3} = 48$，合得 $\\triangle ACD = 64 + 48 = 112$；第三步，$\\triangle ABC$ 與 $\\triangle ACD$ 同夾在平行線 $AD \\parallel BC$ 之間同高，底邊比 $6:4$，立得 $\\triangle ABC = 112 \\times \\frac{6}{4} = 168$，總面積 $112 + 168 = 280\\,\\mathrm{cm}^{2}$！",
+      en: "Scale $AD:BC = 2:3$ to $4:6$ so midpoint $E$ gives integer parts $AD:BE:EC = 4:3:3$ and $AD:EC = 4:3$! Step 1: butterfly $\\triangle AFD \\sim \\triangle CFE$ (AAA) has area ratio $16:9$, giving $\\mathrm{Area}(\\triangle AFD) = 64$. Step 2: along $DE$ ($DF:FE = AD:EC = 4:3$), equal heights from $C$ give $\\mathrm{Area}(\\triangle DFC) = 36 \\times \\frac{4}{3} = 48$, so $\\mathrm{Area}(\\triangle ACD) = 112$. Step 3: between $AD \\parallel BC$, equal heights give $\\mathrm{Area}(\\triangle ABC) = 112 \\times \\frac{6}{4} = 168$, totalling $112 + 168 = 280\\,\\mathrm{cm}^{2}$!",
     },
     stemSegments: [
       { text: { "zh-HK": "圖中，", en: "In the figure, " } },
@@ -926,10 +933,10 @@ export const WAVE_7_2013: LabPrototype[] = [
         id: "dm-q18-13-ratio",
         kind: "ratio",
         kindLabel: { "zh-HK": "整數比例", en: "Integer ratios" },
-        stemFact: { "zh-HK": "$AD : BC = 4 : 6$，$BE = EC = 3$", en: "$AD : BC = 4 : 6$, $BE = EC = 3$" },
+        stemFact: { "zh-HK": "$AD : BC = 4 : 6$，$BE : EC = 3 : 3$", en: "$AD : BC = 4 : 6$, $BE : EC = 3 : 3$" },
         markNote: {
-          "zh-HK": "把 $2:3$ 擴分為 $4:6$，標出 $AD = 4$、$BE = 3$、$EC = 3$",
-          en: "Scale $2:3 \\to 4:6$ and label $AD = 4$, $BE = 3$, $EC = 3$",
+          "zh-HK": "把 $2:3$ 擴分為 $4:6$，標出比例份數 $AD$（$4$）、$BE$（$3$）、$EC$（$3$）",
+          en: "Scale $2:3 \\to 4:6$ and label ratio parts $AD$ ($4$), $BE$ ($3$), $EC$ ($3$)",
         },
         highlightId: "h-given-ratio",
         persistentOverlay: {
@@ -977,12 +984,12 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-scale-43",
         cue: {
-          "zh-HK": "把 $AD:BC = 2:3$ 乘 $2$ 寫成 $4:6$，中點 $E$ 馬上切成 $BE = EC = 3$",
-          en: "Double $2:3$ to $4:6$ so midpoint $E$ splits $BC$ cleanly into $3 + 3$",
+          "zh-HK": "把 $AD:BC = 2:3$ 乘 $2$ 寫成 $4:6$，中點 $E$ 馬上切成 $BE$、$EC$ 各佔 $3$ 份",
+          en: "Double $2:3$ to $4:6$ so midpoint $E$ splits $BC$ cleanly into $3 + 3$ parts",
         },
         translation: {
-          "zh-HK": "遇到奇數底邊 $3$ 取中點，先同乘 $2$ 避免分數！立刻得到整數比例 $AD = 4$、$BE = 3$、$EC = 3$，蝴蝶邊比就是乾乾淨淨的 $4:3$！",
-          en: "Doubling $2:3$ to $4:6$ avoids fractions and gives clean integer parts $AD = 4$, $BE = EC = 3$, making the butterfly ratio $4:3$!",
+          "zh-HK": "遇到奇數比例 $3$ 份取中點，先同乘 $2$ 避免分數！立刻得到整數份數比例：$AD$ 佔 $4$ 份、$BE$ 與 $EC$ 各佔 $3$ 份（$BC$ 共 $6$ 份），蝴蝶邊比就是乾乾淨淨的 $AD:EC = 4:3$！",
+          en: "Doubling $2:3$ to $4:6$ avoids fractions and gives clean integer ratio parts: $AD$ is $4$ parts while $BE$ and $EC$ are $3$ parts each ($BC$ is $6$ parts), making the butterfly ratio $AD:EC = 4:3$!",
         },
         figureAction: {
           "zh-HK": "核對頂底比例 $4$、$3$、$3$",
@@ -1004,8 +1011,8 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Butterfly $\\triangle AFD \\sim \\triangle CFE$ ($4:3$) chains $\\triangle AFD \\to \\triangle DFC \\to \\triangle ABC$",
         },
         translation: {
-          "zh-HK": "由 $AD \\parallel EC$ 得蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）：由相似三角形面積比（邊比平方）可先由 $\\triangle CFE = 36$ 求出 $\\triangle AFD$，再由對應邊比 $AF:FC = 4:3$ 用同高面積比求出 $\\triangle DFC$ 湊成 $\\triangle ACD$，最後沿平行線同高比 $BC:AD = 6:4$ 推出整個 $\\triangle ABC$！",
-          en: "Butterfly AAA similarity ($4:3$) links given $\\triangle CFE = 36$ to $\\triangle AFD$ via squared area ratio and gives $AF:FC = 4:3$ for $\\triangle DFC$ (equal heights); then $\\triangle ACD$ scales by $BC:AD = 6:4$ to $\\triangle ABC$!",
+          "zh-HK": "由 $AD \\parallel EC$ 得蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）：由相似三角形面積比（邊比平方）可先由 $\\triangle CFE = 36$ 求出 $\\triangle AFD$，再沿線段 $DE$ 由對應邊比 $DF:FE = 4:3$（共頂點 $C$）用同高面積比求出 $\\triangle DFC$ 湊成 $\\triangle ACD$，最後沿平行線同高比 $BC:AD = 6:4$ 推出整個 $\\triangle ABC$！",
+          en: "Butterfly AAA similarity ($4:3$) links given $\\triangle CFE = 36$ to $\\triangle AFD$ via squared area ratio and gives $DF:FE = 4:3$ along $DE$ for $\\triangle DFC$ (equal heights from $C$); then $\\triangle ACD$ scales by $BC:AD = 6:4$ to $\\triangle ABC$!",
         },
         figureAction: {
           "zh-HK": "標亮上下蝴蝶 $\\triangle AFD$ 與已知 $\\triangle CFE$（$36$）",
@@ -1031,7 +1038,7 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Goal: split trapezium $ABCD$ along diagonal $AC$ into $\\triangle ACD + \\triangle ABC$",
         },
         questionPrompt: {
-          "zh-HK": "$\\triangle ACD$（底 $AD = 4$）與 $\\triangle ABC$（底 $BC = 6$）夾在平行線 $AD \\parallel BC$ 之間，它們面積比是多少？",
+          "zh-HK": "$\\triangle ACD$（底 $AD$ 佔 $4$ 份）與 $\\triangle ABC$（底 $BC$ 佔 $6$ 份）夾在平行線 $AD \\parallel BC$ 之間，它們面積比是多少？",
           en: "Sharing the trapezium's height between $AD \\parallel BC$, what is $\\mathrm{Area}(\\triangle ABC) : \\mathrm{Area}(\\triangle ACD)$?",
         },
         move: {
@@ -1043,7 +1050,7 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Find $\\triangle AFD$ and $\\triangle DFC$ via butterfly similarity",
         },
         reasoning: {
-          from: { "zh-HK": "對角線 AC 分割梯形，AD ∥ BC 且底邊比 BC : AD = 6 : 4", en: "Diagonal AC splitting ABCD, AD ∥ BC with BC : AD = 6 : 4" },
+          from: { "zh-HK": "對角線 AC 分割梯形，AD // BC 且底邊比 BC : AD = 6 : 4", en: "Diagonal AC splitting ABCD, AD // BC with BC : AD = 6 : 4" },
           theorem: { "zh-HK": "平行線同高三角形面積比 (equal heights, ratio of bases)", en: "Triangles with equal heights between parallel lines" },
           to: { "zh-HK": "由 △ACD 按 6 : 4 推 △ABC，相加得目標 Area(ABCD)", en: "△ACD scales 6 : 4 to △ABC, summing to target Area(ABCD)" },
         },
@@ -1069,11 +1076,11 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "With $AD:EC = 4:3$ and $\\mathrm{Area}(\\triangle CFE) = 36$, how do we get $\\triangle AFD$ and $\\triangle DFC$?",
         },
         move: {
-          "zh-HK": "由相似三角形面積比等於邊比平方（$4:3$ 的平方）可從 $\\triangle CFE = 36$ 算出 $\\triangle AFD$；再沿 $AC$ 由對應邊比 $AF:FC = 4:3$ 用同高面積比算出 $\\triangle DFC$，相加即得 $\\triangle ACD$，全鏈接通！",
-          en: "Squared area ratio from $4:3$ gives $\\triangle AFD$ from $\\triangle CFE = 36$, and $AF:FC = 4:3$ (equal heights) gives $\\triangle DFC$, summing to $\\triangle ACD$!",
+          "zh-HK": "由相似三角形面積比等於邊比平方（$4:3$ 的平方）可從 $\\triangle CFE = 36$ 算出 $\\triangle AFD$；再沿線段 $DE$ 由對應邊比 $DF:FE = 4:3$（共頂點 $C$）用同高面積比從 $\\triangle CEF$ 算出 $\\triangle DFC$，相加即得 $\\triangle ACD$，全鏈接通！",
+          en: "Squared area ratio from $4:3$ gives $\\triangle AFD$ from $\\triangle CFE = 36$, and along $DE$ the ratio $DF:FE = 4:3$ (equal heights from $C$) gives $\\triangle DFC$ from $\\triangle CEF$, summing to $\\triangle ACD$!",
         },
         reasoning: {
-          from: { "zh-HK": "AD ∥ EC、邊比 AD : EC = 4 : 3 及已知 Area(△CFE) = 36 cm²", en: "AD ∥ EC, AD : EC = 4 : 3 & given Area(△CFE) = 36 cm²" },
+          from: { "zh-HK": "AD // EC、邊比 AD : EC = 4 : 3 及已知 Area(△CFE) = 36 cm²", en: "AD // EC, AD : EC = 4 : 3 & given Area(△CFE) = 36 cm²" },
           theorem: { "zh-HK": "相似三角形 (AAA) 面積比平方 + 同高三角形面積比", en: "Similar △s (AAA) squared area ratio + equal heights" },
           to: { "zh-HK": "求出 △AFD 與 △DFC，合併成 △ACD", en: "Find △AFD & △DFC, combining into △ACD" },
         },
@@ -1092,7 +1099,7 @@ export const WAVE_7_2013: LabPrototype[] = [
         step: 1,
         title: { "zh-HK": "由蝴蝶相似 $\\triangle AFD \\sim \\triangle CFE$（$4:3$）求 $\\mathrm{Area}(\\triangle AFD) = 64\\,\\mathrm{cm}^{2}$", en: "Butterfly $\\triangle AFD \\sim \\triangle CFE$ ($4:3$) gives $\\mathrm{Area}(\\triangle AFD) = 64\\,\\mathrm{cm}^{2}$" },
         latex: [
-          "AD : BC = 4 : 6,\\; BE = EC = 3 \\implies AD : EC = 4 : 3",
+          "AD : BC = 4 : 6,\\; BE : EC = 3 : 3 \\implies AD : EC = 4 : 3",
           "\\triangle AFD \\sim \\triangle CFE \\; (\\text{AAA}) \\implies \\mathrm{Area}(\\triangle AFD) = 36 \\times \\left(\\dfrac{4}{3}\\right)^{2} = 64\\,\\mathrm{cm}^{2}",
         ],
         explanation: {
@@ -1115,14 +1122,14 @@ export const WAVE_7_2013: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "沿 $AC$ 用同高面積比求 $\\mathrm{Area}(\\triangle DFC) = 48\\,\\mathrm{cm}^{2}$，得 $\\triangle ACD = 112$", en: "Equal heights along $AC$ give $\\mathrm{Area}(\\triangle DFC) = 48$, so $\\triangle ACD = 112$" },
+        title: { "zh-HK": "沿 $DE$ 用同高面積比求 $\\mathrm{Area}(\\triangle DFC) = 48\\,\\mathrm{cm}^{2}$，得 $\\triangle ACD = 112$", en: "Equal heights along $DE$ give $\\mathrm{Area}(\\triangle DFC) = 48$, so $\\triangle ACD = 112$" },
         latex: [
-          "AF : FC = AD : EC = 4 : 3 \\quad (\\text{相似}\\triangle\\text{對應邊})",
-          "\\mathrm{Area}(\\triangle DFC) = 36 \\times \\dfrac{4}{3} = 48\\,\\mathrm{cm}^{2} \\implies \\mathrm{Area}(\\triangle ACD) = 64 + 48 = 112\\,\\mathrm{cm}^{2}",
+          "DF : FE = AD : EC = 4 : 3 \\quad (\\text{相似}\\triangle\\text{對應邊})",
+          "\\mathrm{Area}(\\triangle DFC) = \\mathrm{Area}(\\triangle CEF) \\times \\dfrac{DF}{FE} = 36 \\times \\dfrac{4}{3} = 48\\,\\mathrm{cm}^{2} \\implies \\mathrm{Area}(\\triangle ACD) = 64 + 48 = 112\\,\\mathrm{cm}^{2}",
         ],
         explanation: {
-          "zh-HK": "$\\triangle DFC$ 與 $\\triangle CEF$ 共頂點 $C$ 且底邊在 $DE$ 上（或沿 $AC$ 共頂點 $D$，邊比 $4:3$），由同高三角形面積比得 $48\\,\\mathrm{cm}^{2}$，故 $\\triangle ACD = 112\\,\\mathrm{cm}^{2}$。",
-          en: "Since $DF:FE = AF:FC = 4:3$, equal heights give $\\mathrm{Area}(\\triangle DFC) = 48$, making $\\mathrm{Area}(\\triangle ACD) = 112\\,\\mathrm{cm}^{2}$.",
+          "zh-HK": "由相似三角形對應邊得 $DF:FE = AD:EC = 4:3$。$\\triangle DFC$ 與 $\\triangle CEF$ 共頂點 $C$ 且底邊同在線段 $DE$ 上，由同高三角形面積比得 $36 \\times \\frac{4}{3} = 48\\,\\mathrm{cm}^{2}$，合得 $\\triangle ACD = 64 + 48 = 112\\,\\mathrm{cm}^{2}$。",
+          en: "Corresponding sides of similar triangles give $DF:FE = AD:EC = 4:3$. Sharing vertex $C$ along base $DE$, equal heights give $\\mathrm{Area}(\\triangle DFC) = 36 \\times \\frac{4}{3} = 48\\,\\mathrm{cm}^{2}$, making $\\mathrm{Area}(\\triangle ACD) = 64 + 48 = 112\\,\\mathrm{cm}^{2}$.",
         },
         highlightId: "h-fwd-13q18-2",
         reasonChips: [
@@ -1137,14 +1144,18 @@ export const WAVE_7_2013: LabPrototype[] = [
             },
           },
         ],
+        proofReasons: [
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
       },
       {
         step: 3,
         title: { "zh-HK": "由平行線同高面積比求 $\\mathrm{Area}(\\triangle ABC) = 168\\,\\mathrm{cm}^{2}$", en: "Equal heights between $AD \\parallel BC$ give $\\mathrm{Area}(\\triangle ABC) = 168\\,\\mathrm{cm}^{2}$" },
         latex: "\\mathrm{Area}(\\triangle ABC) = \\mathrm{Area}(\\triangle ACD) \\times \\dfrac{BC}{AD} = 112 \\times \\dfrac{6}{4} = 168\\,\\mathrm{cm}^{2} \\quad (\\text{同高三角形面積比})",
         explanation: {
-          "zh-HK": "$\\triangle ABC$（底 $BC = 6$）與 $\\triangle ACD$（底 $AD = 4$）同夾在平行線 $AD \\parallel BC$ 之間同高，故面積為 $112 \\times \\frac{3}{2} = 168\\,\\mathrm{cm}^{2}$。",
-          en: "Sharing the height between $AD \\parallel BC$, $\\mathrm{Area}(\\triangle ABC) = 112 \\times \\frac{6}{4} = 168\\,\\mathrm{cm}^{2}$.",
+          "zh-HK": "$\\triangle ABC$（底 $BC$ 佔 $6$ 份）與 $\\triangle ACD$（底 $AD$ 佔 $4$ 份）同夾在平行線 $AD \\parallel BC$ 之間同高，底邊比 $BC:AD = 6:4 = 3:2$，故面積為 $112 \\times \\frac{3}{2} = 168\\,\\mathrm{cm}^{2}$。",
+          en: "Sharing the height between $AD \\parallel BC$ with base ratio $BC:AD = 6:4$, $\\mathrm{Area}(\\triangle ABC) = 112 \\times \\frac{6}{4} = 168\\,\\mathrm{cm}^{2}$.",
         },
         highlightId: "h-fwd-13q18-3",
         reasonChips: [
@@ -1221,7 +1232,7 @@ export const WAVE_7_2013: LabPrototype[] = [
       },
       "h-given-ratio": {
         id: "h-given-ratio",
-        caption: { "zh-HK": "題幹直接資料：$AD \\parallel BC$、$AD = 4$、$BE = EC = 3$", en: "Direct stem data: $AD = 4$, $BE = EC = 3$" },
+        caption: { "zh-HK": "題幹直接資料：$AD \\parallel BC$，比例份數 $AD:BE:EC = 4:3:3$", en: "Direct stem data: $AD \\parallel BC$, ratio parts $AD:BE:EC = 4:3:3$" },
         segments: [
           { a: "A", b: "D", tone: "primary", parallelCount: 1, parallelPos: 0.34, label: "4", labelOffset: [16, -14] },
           { a: "B", b: "E", tone: "primary", label: "3", labelOffset: [0, 18] },
@@ -1361,8 +1372,8 @@ export const WAVE_7_2013: LabPrototype[] = [
       {
         id: "t-poq-62",
         cue: {
-          "zh-HK": "在 $O$ 點南北直線用鄰角求夾角：$\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$",
-          en: "Adjacent angles on the N–S line at $O$ give $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$",
+          "zh-HK": "由 $O$ 點南北直線上的鄰角求夾角 $\\angle POQ$",
+          en: "Adjacent angles on the N–S line at $O$ give included angle $\\angle POQ$",
         },
         translation: {
           "zh-HK": "正北與正南成一條 $180^{\\circ}$ 的豎直線！把北偏東 $32^{\\circ}$ 與南偏東 $86^{\\circ}$ 從 $180^{\\circ}$ 減去，即可得出 $\\triangle OPQ$ 的頂角 $\\angle POQ$！",
@@ -1419,8 +1430,8 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "To read the bearing of $P$ from $Q$, where do we draw the reference ray, and how do we split $\\angle OQP$?",
         },
         move: {
-          "zh-HK": "過觀測點 $Q$ 向下畫正南輔助線 $QS$！圖上立刻看到 $\\angle SQP = \\angle OQP - \\angle SQO$，分兩支求等腰底角 $\\angle OQP$（支線 A）和內錯角 $\\angle SQO$（支線 B）！",
-          en: "Draw South ray $QS$ from $Q$! Then $\\angle SQP = \\angle OQP - \\angle SQO$: find base angle $\\angle OQP$ (Branch A) and alt. angle $\\angle SQO$ (Branch B)!",
+          "zh-HK": "過觀測點 $Q$ 向下畫正南輔助線 $QS$！圖上立刻看到 $\\angle SQP = \\angle OQP - \\angle SQO$，分兩支分別求出 $\\angle OQP$（支線 A）與 $\\angle SQO$（支線 B）即可相減得方位！",
+          en: "Draw South ray $QS$ from $Q$! Then $\\angle SQP = \\angle OQP - \\angle SQO$: find $\\angle OQP$ (Branch A) and $\\angle SQO$ (Branch B), then subtract for the bearing!",
         },
         needsLabel: {
           "zh-HK": "分兩支求 $\\angle OQP$ 與 $\\angle SQO$",
@@ -1454,12 +1465,12 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Branch A reaches givens: N–S line gives $\\angle POQ$, then $OP = OQ$ gives $\\angle OQP$",
         },
         questionPrompt: {
-          "zh-HK": "先由 $180^{\\circ} - 32^{\\circ} - 86^{\\circ}$ 算頂角 $\\angle POQ$，再怎樣由等腰三角形底角求出 $\\angle OQP$？",
-          en: "After finding $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$, how does isosceles $\\triangle OPQ$ give base angle $\\angle OQP$?",
+          "zh-HK": "先由 $O$ 點南北直線上的鄰角算出頂角 $\\angle POQ$，再怎樣由等腰三角形底角求出 $\\angle OQP$？",
+          en: "After finding $\\angle POQ$ from adjacent angles on the N–S line at $O$, how does isosceles $\\triangle OPQ$ give base angle $\\angle OQP$?",
         },
         move: {
-          "zh-HK": "直線上的鄰角得 $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$，再由等腰三角形底角得 $\\angle OQP = \\frac{180^{\\circ} - \\angle POQ}{2}$！",
-          en: "Adj. $\\angle$s on st. line give $\\angle POQ = 180^{\\circ} - 32^{\\circ} - 86^{\\circ}$, and base $\\angle$s of isos. $\\triangle OPQ$ give $\\angle OQP = \\frac{180^{\\circ} - \\angle POQ}{2}$!",
+          "zh-HK": "由南北直線上的鄰角求夾角 $\\angle POQ$（從 $180^{\\circ}$ 扣除兩個已知方位角），再由等腰三角形底角得 $\\angle OQP = \\frac{180^{\\circ} - \\angle POQ}{2}$！",
+          en: "Adj. $\\angle$s on the N–S line give included angle $\\angle POQ$ ($180^{\\circ}$ minus the two given bearings), and base $\\angle$s of isos. $\\triangle OPQ$ give $\\angle OQP = \\frac{180^{\\circ} - \\angle POQ}{2}$!",
         },
         reasoning: {
           from: { "zh-HK": "O 點方位 N32°E、S86°E 及等距 OP = OQ", en: "Bearings N32°E & S86°E at O + equal distances OP = OQ" },
@@ -1493,7 +1504,7 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "Alt. $\\angle$s give $\\angle SQO = 32^{\\circ}$, so $\\angle SQP = \\angle OQP - 32^{\\circ}$ directly gives the South-East bearing of $P$ from $Q$!",
         },
         reasoning: {
-          from: { "zh-HK": "正南輔助線 QS ∥ O 點南北軸，及已知 N32°E", en: "South ray QS ∥ N–S axis at O & given N32°E" },
+          from: { "zh-HK": "正南輔助線 QS // O 點南北軸，及已知 N32°E", en: "South ray QS // N–S axis at O & given N32°E" },
           theorem: { "zh-HK": "內錯角，平行線 (alt. ∠s, // lines)", en: "Alternate angles, parallel lines (alt. ∠s, // lines)" },
           to: { "zh-HK": "∠SQO = 32°（進而 ∠SQP = ∠OQP − 32°）", en: "∠SQO = 32° (hence ∠SQP = ∠OQP − 32°)" },
         },

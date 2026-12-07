@@ -38,6 +38,16 @@ declare module "@/lib/lab/figure-render.mjs" {
     fontSize: number;
   };
 
+  export type LabObstacleBox = {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    kind?: "vertex" | "pill" | "angle" | "rightAngle" | "text" | "point";
+    weight?: number;
+    label?: string;
+  };
+
   export type LabFigureModel = {
     svg: string;
     viewBox: string;
@@ -46,6 +56,7 @@ declare module "@/lib/lab/figure-render.mjs" {
     crop: LabCrop;
     pointsById: Record<string, LabFigurePoint>;
     labelsByPointId: Record<string, LabFigureLabel>;
+    staticObstacleBoxes: LabObstacleBox[];
     figureTexts: string[];
     circles: LabFigureCircle[];
   };

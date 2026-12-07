@@ -524,8 +524,8 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Same arc $AE$: $\\angle ABE = \\angle ADE = 28^{\\circ}$ ($\\angle$s in the same segment)",
         },
         translation: {
-          "zh-HK": "連出 $AB$ 後，你會驚喜發現 $\\angle ABE$ 和已知的 $\\angle ADE = 28^{\\circ}$ 剛好站在同一段劣弧 $AE$ 上！由同弓形內的圓周角立得 $\\angle ABE = \\angle ADE$，再從半圓直角 $\\angle ABC$ 減去即可求出 $\\angle CBE$！",
-          en: "Joining $AB$ also puts $\\angle ABE$ on the same arc $AE$ as $\\angle ADE = 28^{\\circ}$ ($\\angle$s in the same segment), so $\\angle ABE = \\angle ADE$, and subtracting from $\\angle ABC = 90^{\\circ}$ yields $\\angle CBE$!",
+          "zh-HK": "連出 $AB$ 後，你會驚喜發現 $\\angle ABE$ 和已知的 $\\angle ADE = 28^{\\circ}$ 剛好站在同一段劣弧 $AE$ 上！由同弓形內的圓周角立得 $\\angle ABE = \\angle ADE$，再從整隻 $\\angle ABC$ 減去即可求出 $\\angle CBE$！",
+          en: "Joining $AB$ also puts $\\angle ABE$ on the same arc $AE$ as $\\angle ADE = 28^{\\circ}$ ($\\angle$s in the same segment), so $\\angle ABE = \\angle ADE$, and subtracting from $\\angle ABC$ yields $\\angle CBE$!",
         },
         figureAction: {
           "zh-HK": "把底部的 $28^{\\circ}$ 沿同弧 $AE$ 搬到頂點 $B$ 上側",
@@ -538,6 +538,9 @@ export const WAVE_7_2014: LabPrototype[] = [
             label: { "zh-HK": "同弓形內的圓周角 (28°)", en: "∠s in the same segment (28°)" },
             highlightId: "h-t-same-seg",
           },
+        ],
+        proofReasons: [
+          { id: "same-segment", zh: "同弓形內的圓周角", en: "∠s in the same segment" },
         ],
       },
     ],
@@ -555,8 +558,8 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Which single auxiliary chord connects diameter endpoint $A$ to target vertex $B$?",
         },
         move: {
-          "zh-HK": "連輔助弦 $AB$！整隻 $\\angle ABC$ 就是半圓直角（支線 A），而上半部 $\\angle ABE$ 剛好與已知 $28^{\\circ}$ 同對劣弧 $AE$（支線 B）！",
-          en: "Join chord $AB$! Full angle $\\angle ABC$ is $90^{\\circ}$ (Branch A), and upper slice $\\angle ABE$ equals $\\angle ADE$ on arc $AE$ (Branch B)!",
+          "zh-HK": "連輔助弦 $AB$！目標 $\\angle CBE$ 立刻拆成整隻 $\\angle ABC$（支線 A）減去上半部 $\\angle ABE$（支線 B），兩支都能直接接通已知！",
+          en: "Join chord $AB$! Target $\\angle CBE$ splits cleanly into full $\\angle ABC$ (Branch A) minus upper slice $\\angle ABE$ (Branch B), both linking directly to the givens!",
         },
         needsLabel: {
           "zh-HK": "分兩支求 $\\angle ABC$ 與 $\\angle ABE$",
@@ -993,8 +996,8 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Which diagonal splits $ABDE$ so we can combine $4$ and $8$ and use $AB:BC = 3:2$?",
         },
         move: {
-          "zh-HK": "連輔助線 $BE$！先把目標拆成 $\\mathrm{Area}(\\triangle BDE)$（支線 A）和 $\\mathrm{Area}(\\triangle ABE)$（支線 B），兩者都會乖乖聽 $3:2$ 的話！",
-          en: "Join $BE$! Then $\\mathrm{Area}(ABDE) = \\mathrm{Area}(\\triangle BDE) + \\mathrm{Area}(\\triangle ABE)$, both unlocked by the $3:2$ ratio!",
+          "zh-HK": "連輔助線 $BE$！先把梯形拆成 $\\mathrm{Area}(\\triangle ABE) + \\mathrm{Area}(\\triangle BDE)$，再沿 $\\triangle ABE \\to \\triangle BCE \\to \\triangle BDE$ 一條鏈追下去，全都能用 $3:2$ 接通！",
+          en: "Join $BE$! Splitting $ABDE$ into $\\mathrm{Area}(\\triangle ABE) + \\mathrm{Area}(\\triangle BDE)$, we chain $\\triangle ABE \\to \\triangle BCE \\to \\triangle BDE$ cleanly via the $3:2$ ratio!",
         },
         needsLabel: {
           "zh-HK": "先求 $\\triangle BDE$，再由 $\\triangle BCE$ 推 $\\triangle ABE$",
@@ -1022,23 +1025,23 @@ export const WAVE_7_2014: LabPrototype[] = [
         layer: 1,
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "用 $AB:BC = 3:2$ 同高面積比把 $\\triangle ABE$ 轉成先算 $\\triangle BCE = 4 + 8 + \\triangle BDE$",
-          en: "Use $AB:BC = 3:2$ equal-height ratio: $\\triangle ABE = \\frac{3}{2}\\triangle BCE$, so we only need $\\triangle BDE$",
+          "zh-HK": "用 $AB:BC = 3:2$ 同高面積比把 $\\triangle ABE$ 轉成先算 $\\triangle BCE = \\triangle BCD + \\triangle CDE + \\triangle BDE$",
+          en: "Use $AB:BC = 3:2$ equal-height ratio: $\\triangle ABE = \\frac{3}{2}\\triangle BCE$, where $\\triangle BCE = \\triangle BCD + \\triangle CDE + \\triangle BDE$",
         },
         questionPrompt: {
           "zh-HK": "$\\triangle ABE$ 與 $\\triangle BCE$ 共頂點 $E$、底邊比 $3:2$，還缺哪一塊小三角形就能算出 $\\triangle BCE$？",
-          en: "Which single missing triangle completes $\\triangle BCE = 4 + 8 + ?$?",
+          en: "Which single missing triangle completes $\\triangle BCE = \\triangle BCD + \\triangle CDE + ?$?",
         },
         move: {
-          "zh-HK": "整題的瓶頸只剩下 $\\triangle BDE$ 這一塊！只要算出 $\\mathrm{Area}(\\triangle BDE)$，就能立刻推出 $\\triangle BCE$ 和 $\\triangle ABE$！",
-          en: "Everything hinges on $\\mathrm{Area}(\\triangle BDE)$! Once we have it, $\\triangle BCE$ and $\\triangle ABE$ follow immediately!",
+          "zh-HK": "因 $\\triangle BCE = \\triangle BCD + \\triangle CDE + \\triangle BDE$，整題的瓶頸只剩下 $\\triangle BDE$ 這一塊！只要算出 $\\mathrm{Area}(\\triangle BDE)$，就能立刻推出 $\\triangle BCE$ 和 $\\triangle ABE$！",
+          en: "Since $\\triangle BCE = \\triangle BCD + \\triangle CDE + \\triangle BDE$, everything hinges on $\\mathrm{Area}(\\triangle BDE)$! Once we have it, $\\triangle BCE$ and $\\triangle ABE$ follow immediately!",
         },
         needsLabel: {
           "zh-HK": "用平行線 $AE \\parallel BD$ 搬面積求 $\\triangle BDE$",
           en: "Use $AE \\parallel BD$ to find $\\triangle BDE$",
         },
         reasoning: {
-          from: { "zh-HK": "共頂點 E、底邊比 AB : BC = 3 : 2，且 △BCE = 4 + 8 + △BDE", en: "Common vertex E, AB : BC = 3 : 2 & △BCE = 4 + 8 + △BDE" },
+          from: { "zh-HK": "共頂點 E、底邊比 AB : BC = 3 : 2，且 △BCE = △BCD + △CDE + △BDE", en: "Common vertex E, AB : BC = 3 : 2 & △BCE = △BCD + △CDE + △BDE" },
           theorem: { "zh-HK": "同高三角形面積比 (equal heights, ratio of bases)", en: "Triangles with equal heights (ratio of bases)" },
           to: { "zh-HK": "由 △BDE 推出 △BCE，再按 3 : 2 推出 △ABE", en: "△BDE determines △BCE, scaling 3 : 2 to △ABE" },
         },
@@ -1068,7 +1071,7 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Sharing base $BD$ between $AE \\parallel BD$, $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$, which scales $3:2$ from given $\\mathrm{Area}(\\triangle BCD) = 4\\,\\mathrm{cm}^{2}$!",
         },
         reasoning: {
-          from: { "zh-HK": "AE ∥ BD、AB : BC = 3 : 2 及已知 Area(△BCD) = 4 cm²", en: "AE ∥ BD, AB : BC = 3 : 2 & given Area(△BCD) = 4 cm²" },
+          from: { "zh-HK": "AE // BD、AB : BC = 3 : 2 及已知 Area(△BCD) = 4 cm²", en: "AE // BD, AB : BC = 3 : 2 & given Area(△BCD) = 4 cm²" },
           theorem: { "zh-HK": "同高三角形面積比 + 平行線同底等高 (equal heights + same base & height)", en: "Equal-height ratio + same base between parallel lines" },
           to: { "zh-HK": "Area(△BDE) = Area(△ABD)", en: "Area(△BDE) = Area(△ABD)" },
         },
@@ -1507,8 +1510,8 @@ export const WAVE_7_2014: LabPrototype[] = [
           en: "Rotating $\\triangle ADE$ by $90^{\\circ}$ about $D$ matches which triangle by SAS?",
         },
         move: {
-          "zh-HK": "正方形性質給出 $AD = CD$ 與兩個 $90^{\\circ}$，配已知 $AE = CG$ 立證 $\\triangle ADE \\cong \\triangle CDG$（SAS），同時給出 $DE = DG$ 及 $\\angle ADE = \\angle CDG = 25^{\\circ}$，從而驗出夾角 $\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ}$ 與 $\\angle GDF = 20^{\\circ} + 25^{\\circ}$ 相等！",
-          en: "By SAS ($AD = CD$, $90^{\\circ}$, $AE = CG$), $\\triangle ADE \\cong \\triangle CDG$, yielding $DE = DG$ and $\\angle ADE = 25^{\\circ}$, which confirms $\\angle EDF = 90^{\\circ} - 25^{\\circ} - 20^{\\circ}$ equals $\\angle GDF = 20^{\\circ} + 25^{\\circ}$!",
+          "zh-HK": "正方形性質給出 $AD = CD$ 與兩個 $90^{\\circ}$，配已知 $AE = CG$ 立證 $\\triangle ADE \\cong \\triangle CDG$（SAS），同時給出 $DE = DG$ 及 $\\angle ADE = \\angle CDG = 25^{\\circ}$，從而驗出夾角 $\\angle EDF = 90^{\\circ} - \\angle ADE - \\angle CDF$ 與 $\\angle GDF = \\angle CDF + \\angle CDG$ 相等！",
+          en: "By SAS ($AD = CD$, $90^{\\circ}$, $AE = CG$), $\\triangle ADE \\cong \\triangle CDG$, yielding $DE = DG$ and $\\angle ADE = 25^{\\circ}$, which confirms $\\angle EDF = 90^{\\circ} - \\angle ADE - \\angle CDF$ equals $\\angle GDF = \\angle CDF + \\angle CDG$!",
         },
         reasoning: {
           from: { "zh-HK": "正方形 AD = CD、∠DAE = ∠DCG = 90° 及已知 AE = CG、∠CDG = 25°", en: "Square AD = CD, ∠DAE = ∠DCG = 90°, given AE = CG & ∠CDG = 25°" },

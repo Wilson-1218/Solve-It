@@ -21,7 +21,7 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     zh: "同弓形內的圓周角",
     en: "∠s in the same segment",
     pattern:
-      /同弓形內的圓周角|同弧圓周角|同弧對等圓周角|同一段弧.*圓周角|對着同一段弧|(?:∠|\\angle)s?\s*in\s*(?:the\s*)?same\s*segment/i,
+      /同弓形內的?圓周角|同弧圓周角|同弧對等圓周角|(?:∠|\\angle)s?\s*in\s*(?:the\s*)?same\s*segment/i,
   },
   {
     id: "converse-semi-circle",
@@ -40,7 +40,8 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "centre-twice",
     zh: "圓心角兩倍於圓周角",
     en: "∠ at centre twice ∠ at circumference",
-    pattern: /圓心角兩倍於圓周角|圓心角.*圓周角|圓周角.*圓心角|(?:∠|\\angle)\s*at\s*centre\s*twice/i,
+    pattern:
+      /圓心角兩倍於圓周角|圓心角.*(?:兩倍|2\s*倍|二倍).*圓周角|圓周角.*(?:一半|為圓心角之半).*圓心角|(?:∠|\\angle)\s*at\s*centre\s*twice/i,
   },
   {
     id: "opp-cyclic",
@@ -143,14 +144,14 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     zh: "三角形內角和",
     en: "∠ sum of △",
     pattern:
-      /三角形內角和|內角和(?:解出|求|得|為|是|算|\s*\(|（|\/|$)|(?:∠|\\angle)\s*sum\s*of\s*(?:△|\\triangle)|\\angle\s*之和|\\triangle\s*內角和/i,
+      /三角形內角和|內角和(?:解出|求|得|為|是|算|\s*\(|（|\/|$)|(?:∠|\\angle)\s*sum\s*of\s*(?:△|\\triangle)|\\angle\s*之和|(?:△|\\triangle)\s*內角和/i,
   },
   {
     id: "ext-angle-tri",
     zh: "三角形外角",
     en: "ext. ∠ of △",
     pattern:
-      /三角形外角|外角定理|外角等於.*內對角|△[A-Z]{3}\s*外角|\\triangle\s*[A-Z]{3}\s*(?:的)?外角|ext\.?\s*(?:∠|\\angle)\s*of\s*(?:△|\\triangle)/i,
+      /三角形外角|外角定理|外角等於.*兩(?:隻|個)?內對角|△[A-Z]{3}\s*外角|\\triangle\s*[A-Z]{3}\s*(?:的)?外角|ext\.?\s*(?:∠|\\angle)\s*of\s*(?:△|\\triangle)/i,
   },
   {
     id: "base-isos",
@@ -206,13 +207,13 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     zh: "相似三角形對應邊",
     en: "corr. sides, ~ △s",
     pattern:
-      /相似三角形對應邊|對應邊成比例|對應邊比例|相似比|corr\.?\s*sides,?\s*(?:similar\s*(?:△|\\triangle)s|(?:\sim|~)\s*(?:△|\\triangle)s)/i,
+      /相似三角形對應邊|對應邊成比例|對應邊比例|相似對應邊|相似比|corr\.?\s*sides,?\s*(?:similar\s*(?:△|\\triangle)s|(?:\sim|~)\s*(?:△|\\triangle)s)/i,
   },
   {
     id: "area-ratio-sim",
     zh: "相似三角形面積比",
     en: "ratio of areas of ~ △s = (ratio of sides)²",
-    pattern: /相似.*面積比|面積比.*平方|邊比平方/,
+    pattern: /相似(?:三角形)?(?:的)?面積比|面積比.*(?:平方|二次)|邊比平方|相似比平方/,
   },
   {
     id: "cong-sas",
@@ -272,7 +273,7 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     id: "prop-rect",
     zh: "長方形性質",
     en: "prop. of rectangle",
-    pattern: /長方形對邊|長方形.*90|prop\.?\s*of\s*rect/i,
+    pattern: /長方形對邊|長方形(?:四個)?內角|長方形四角|長方形直角|prop\.?\s*of\s*rect/i,
   },
   {
     id: "prop-square",
@@ -311,8 +312,7 @@ export function extractGeometryProofReasons(
     .trim();
   if (!combined) return [];
 
-  // Strip converse phrases on clean copies before testing base theorems,
-  // so e.g. `畢氏定理的逆定理` never emits `Pyth. theorem` alongside the converse.
+  // Strip converse / cyclic-ext phrases on clean copies before testing base theorems
   const textWithoutConversePyth = combined
     .replace(/畢氏定理的?逆定理|畢氏逆定理|converse\s*of\s*Pyth\.?(?:\s*theorem)?/gi, " ");
   const textWithoutConverseSemiCircle = combined
@@ -320,18 +320,26 @@ export function extractGeometryProofReasons(
       /半圓上的圓周角(?:的)?逆定理|半圓直角逆定理|converse\s*of\s*(?:∠|\\angle)\s*in\s*semi-?circle/gi,
       " ",
     );
+  const textWithoutExtCyclic = combined
+    .replace(/圓內接四邊形外角[^。；;\n]*/g, " ");
 
   const seen = new Set<string>();
   const out: GeometryProofReason[] = [];
 
   for (const rule of GEOMETRY_REASON_RULES) {
     if (seen.has(rule.id)) continue;
+    // Prevent English `equal arcs, equal ∠s` from firing equal-arcs-angles when equal-arcs-centre already matched
+    if (rule.id === "equal-arcs-angles" && seen.has("equal-arcs-centre")) {
+      if (!/等弧對等圓周角|等弧.*圓周角/.test(combined)) continue;
+    }
     const targetText =
       rule.id === "pyth"
         ? textWithoutConversePyth
         : rule.id === "semi-circle"
           ? textWithoutConverseSemiCircle
-          : combined;
+          : rule.id === "ext-angle-tri"
+            ? textWithoutExtCyclic
+            : combined;
     if (rule.pattern.test(targetText)) {
       seen.add(rule.id);
       out.push({

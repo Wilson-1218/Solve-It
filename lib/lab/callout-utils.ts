@@ -1,6 +1,8 @@
 import {
+  angleWedgeGeometry,
   circleArcPath,
   polygonCentroid,
+  rightAngleSquarePath,
   segmentMidpoint,
 } from "./figure-render.mjs";
 import type {
@@ -8,10 +10,21 @@ import type {
   HighlightSpec,
   LabBackwardNode,
   LabForwardStep,
+  LabOverlaySpec,
   LabTranslationItem,
 } from "./types.ts";
 
 type Point2D = { x: number; y: number };
+
+export type SvgObstacleBox = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  kind?: "vertex" | "pill" | "angle" | "rightAngle" | "text" | "point";
+  weight?: number;
+  label?: string;
+};
 
 export type SvgCalloutTone = "primary" | "target" | "auxiliary" | "derived";
 
@@ -338,6 +351,36 @@ function inferSemanticStepReason(
   return zhOnly ? "代入計算" : "Substitute & solve";
 }
 
+const ISOLATED_EN_REASON_EXPANSIONS: Record<string, string> = {
+  AAA: "similar △s (AAA)",
+  SAS: "congruent △s (SAS)",
+  AAS: "congruent △s (AAS)",
+  ASA: "congruent △s (ASA)",
+  SSS: "congruent △s (SSS)",
+  RHS: "congruent △s (RHS)",
+};
+
+const EN_CALLOUT_OVERRIDES_BY_ID: Record<string, string> = {
+  "area-ratio-sim": "area ratio of ~ △s",
+  "equal-height-area": "equal heights, area ratio",
+  "centre-twice": "∠ at centre twice ∠ at circ.",
+};
+
+function formatProofReasonForCallout(
+  reason: GeometryProofReason,
+  zhOnly: boolean,
+): string {
+  if (!zhOnly && EN_CALLOUT_OVERRIDES_BY_ID[reason.id]) {
+    return EN_CALLOUT_OVERRIDES_BY_ID[reason.id];
+  }
+  const raw = stripLatexToUnicode(zhOnly ? reason.zh : reason.en);
+  if (zhOnly) {
+    // Strip parenthetical Latin acronym codes like "(AAA)", "(SAS)", "(RHS)" in Chinese callouts
+    return raw.replace(/\s*[（(]\s*[A-Z]{2,4}\s*[）)]/g, "").trim();
+  }
+  return ISOLATED_EN_REASON_EXPANSIONS[raw] || raw;
+}
+
 /**
  * Build the compact single-language **Geometry Theorem / Reason** SVG Floating Callout Pill
  * for ANY stage (`translate`, `backward`, `forward`).
@@ -390,10 +433,10 @@ export function buildSvgCalloutForCard(options: {
 
   // 1. Primary source: official HKDSE GeometryProofReason list (single-language, up to 2 stacked lines)
   if (proofReasons.length > 0) {
-    const maxChars = zhOnly ? 13 : 22;
+    const maxChars = zhOnly ? 13 : 26;
     const lines: string[] = [];
     for (const reason of proofReasons) {
-      const label = stripLatexToUnicode(zhOnly ? reason.zh : reason.en);
+      const label = formatProofReasonForCallout(reason, zhOnly);
       const compact = truncatePillLine(label, maxChars);
       if (compact && !lines.includes(compact)) {
         lines.push(compact);
@@ -467,23 +510,294 @@ export function estimateCalloutWidth(text: string): number {
   for (const ch of text) {
     units += /[\u3400-\u9fff]/.test(ch) ? 12.6 : 7.3;
   }
-  return Math.min(188, Math.max(66, units + 20));
+  return Math.min(212, Math.max(66, units + 20));
+}
+
+function estimateOverlayPillWidth(text: string): number {
+  let width = 18;
+  for (const ch of text) {
+    width += /[\u3400-\u9fff]/.test(ch) ? 12.2 : 7.4;
+  }
+  return Math.max(30, width);
 }
 
 /**
- * Compute spatial-contiguity anchor & non-clipping placement for a 1- or 2-line SVG Callout Pill.
- * Anchors to the most salient geometric primitive of the active highlight, offsets outward
- * away from the diagram center, avoids overlapping vertex letters, and clamps safely inside viewBoxBounds.
+ * Collect exact SVG bounding boxes for all visible overlay labels and marks
+ * (segment pills like "XY = ?" / "65", angle labels, right-angle squares, polygon pills,
+ * circle arc pills, and point markers/labels) so the floating callout never overlaps them.
+ */
+export function collectOverlayObstacleBoxes(
+  specs: Array<LabOverlaySpec | HighlightSpec | null | undefined>,
+  pts: Record<string, Point2D | undefined>,
+): SvgObstacleBox[] {
+  const boxes: SvgObstacleBox[] = [];
+
+  for (const spec of specs) {
+    if (!spec) continue;
+
+    for (const seg of spec.segments || []) {
+      if (!seg.label) continue;
+      const a = pts[seg.a];
+      const b = pts[seg.b];
+      if (!a || !b) continue;
+      const mid = segmentMidpoint(a, b, seg.labelOffset);
+      const w = estimateOverlayPillWidth(seg.label);
+      const h = 22;
+      boxes.push({
+        x: mid.x - w / 2,
+        y: mid.y - h / 2,
+        w,
+        h,
+        kind: "pill",
+        weight: seg.tone === "target" ? 3.5 : 3.0,
+        label: seg.label,
+      });
+    }
+
+    for (const poly of spec.polygons || []) {
+      if (!poly.label) continue;
+      const coords = poly.points
+        .map((id) => pts[id])
+        .filter((p): p is Point2D => Boolean(p));
+      if (coords.length < 3) continue;
+      const c = polygonCentroid(coords);
+      const lx = c.x + (poly.labelOffset?.[0] || 0);
+      const ly = c.y + (poly.labelOffset?.[1] || 0);
+      const w = estimateOverlayPillWidth(poly.label);
+      const h = 22;
+      boxes.push({
+        x: lx - w / 2,
+        y: ly - h / 2,
+        w,
+        h,
+        kind: "pill",
+        weight: 2.8,
+        label: poly.label,
+      });
+    }
+
+    for (const arc of spec.circleArcs || []) {
+      if (!arc.label) continue;
+      const center = pts[arc.centerId];
+      const from = pts[arc.from];
+      const to = pts[arc.to];
+      if (!center || !from || !to) continue;
+      const geom = circleArcPath(center, from, to, Boolean(arc.major));
+      const dx = geom.midX - center.x;
+      const dy = geom.midY - center.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const lx = geom.midX + (dx / len) * 18 + (arc.labelOffset?.[0] || 0);
+      const ly = geom.midY + (dy / len) * 18 + (arc.labelOffset?.[1] || 0);
+      const w = estimateOverlayPillWidth(arc.label);
+      const h = 22;
+      boxes.push({
+        x: lx - w / 2,
+        y: ly - h / 2,
+        w,
+        h,
+        kind: "pill",
+        weight: 2.8,
+        label: arc.label,
+      });
+    }
+
+    for (const ang of spec.angles || []) {
+      const v = pts[ang.vertex];
+      const a1 = pts[ang.arm1];
+      const a2 = pts[ang.arm2];
+      if (!v || !a1 || !a2) continue;
+
+      if (ang.rightAngle) {
+        const size = ang.radius ?? 14;
+        const sq = rightAngleSquarePath(v, a1, a2, size);
+        const rad1 = Math.atan2(a1.y - v.y, a1.x - v.x);
+        const rad2 = Math.atan2(a2.y - v.y, a2.x - v.x);
+        const xs = [
+          v.x,
+          v.x + Math.cos(rad1) * size,
+          v.x + Math.cos(rad2) * size,
+          v.x + (Math.cos(rad1) + Math.cos(rad2)) * size,
+        ];
+        const ys = [
+          v.y,
+          v.y + Math.sin(rad1) * size,
+          v.y + Math.sin(rad2) * size,
+          v.y + (Math.sin(rad1) + Math.sin(rad2)) * size,
+        ];
+        const minBx = Math.min(...xs);
+        const maxBx = Math.max(...xs);
+        const minBy = Math.min(...ys);
+        const maxBy = Math.max(...ys);
+        boxes.push({
+          x: minBx,
+          y: minBy,
+          w: Math.max(12, maxBx - minBx),
+          h: Math.max(12, maxBy - minBy),
+          kind: "rightAngle",
+          weight: 2.2,
+        });
+        if (ang.label) {
+          const lx = sq.labelX + (ang.labelOffset?.[0] || 0);
+          const ly = sq.labelY + (ang.labelOffset?.[1] || 0);
+          const w = Math.max(22, estimateOverlayPillWidth(ang.label) - 4);
+          const h = 18;
+          boxes.push({
+            x: lx - w / 2,
+            y: ly - h / 2,
+            w,
+            h,
+            kind: "angle",
+            weight: 2.8,
+            label: ang.label,
+          });
+        }
+        continue;
+      }
+
+      const geom = angleWedgeGeometry(
+        v,
+        a1,
+        a2,
+        ang.radius ?? 28,
+        20,
+        Boolean(ang.reflex),
+      );
+      if (ang.label) {
+        const lx = geom.labelX + (ang.labelOffset?.[0] || 0);
+        const ly = geom.labelY + (ang.labelOffset?.[1] || 0);
+        const w = Math.max(22, estimateOverlayPillWidth(ang.label) - 4);
+        const h = 18;
+        boxes.push({
+          x: lx - w / 2,
+          y: ly - h / 2,
+          w,
+          h,
+          kind: "angle",
+          weight: ang.tone === "target" ? 3.2 : 2.8,
+          label: ang.label,
+        });
+      }
+    }
+
+    for (const pt of spec.points || []) {
+      const coord = pts[pt.id];
+      if (!coord) continue;
+      if (!pt.dotHidden) {
+        boxes.push({
+          x: coord.x - 11,
+          y: coord.y - 11,
+          w: 22,
+          h: 22,
+          kind: "point",
+          weight: 1.4,
+        });
+      }
+      if (pt.label) {
+        const lx = coord.x + (pt.labelOffset ? pt.labelOffset[0] : 0);
+        const ly = coord.y + (pt.labelOffset ? pt.labelOffset[1] : -16);
+        const w = Math.max(18, estimateOverlayPillWidth(pt.label) - 6);
+        const h = 18;
+        boxes.push({
+          x: lx - w / 2,
+          y: ly - h / 2,
+          w,
+          h,
+          kind: "point",
+          weight: 2.4,
+          label: pt.label,
+        });
+      }
+    }
+  }
+
+  return boxes;
+}
+
+export function rectOverlapArea(
+  a: { x: number; y: number; w: number; h: number },
+  b: { x: number; y: number; w: number; h: number },
+  pad = 0,
+): number {
+  const ox = Math.min(a.x + a.w + pad, b.x + b.w) - Math.max(a.x - pad, b.x);
+  if (ox <= 0) return 0;
+  const oy = Math.min(a.y + a.h + pad, b.y + b.h) - Math.max(a.y - pad, b.y);
+  if (oy <= 0) return 0;
+  return ox * oy;
+}
+
+function segmentIntersectsBox(
+  p1: Point2D,
+  p2: Point2D,
+  box: { x: number; y: number; w: number; h: number },
+): boolean {
+  const minX = box.x;
+  const maxX = box.x + box.w;
+  const minY = box.y;
+  const maxY = box.y + box.h;
+  let t0 = 0;
+  let t1 = 1;
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  const checks: Array<[number, number]> = [
+    [-dx, p1.x - minX],
+    [dx, maxX - p1.x],
+    [-dy, p1.y - minY],
+    [dy, maxY - p1.y],
+  ];
+  for (const [p, q] of checks) {
+    if (Math.abs(p) < 1e-8) {
+      if (q < 0) return false;
+    } else {
+      const r = q / p;
+      if (p < 0) {
+        if (r > t1) return false;
+        if (r > t0) t0 = r;
+      } else {
+        if (r < t0) return false;
+        if (r < t1) t1 = r;
+      }
+    }
+  }
+  return t0 <= t1;
+}
+
+function normalizeObstacleInput(
+  items: Array<SvgObstacleBox | { x: number; y: number }>,
+): SvgObstacleBox[] {
+  return items.map((item) => {
+    if ("w" in item && "h" in item && Number.isFinite(item.w) && Number.isFinite(item.h)) {
+      return item;
+    }
+    return {
+      x: item.x - 10,
+      y: item.y - 10,
+      w: 20,
+      h: 20,
+      kind: "vertex",
+      weight: 2.5,
+    };
+  });
+}
+
+/**
+ * Compute spatial-contiguity anchor & 8-direction Bounding-Box collision-free placement
+ * for a 1- or 2-line SVG Callout Pill.
+ * - Anchors to the most salient geometric primitive of the active highlight.
+ * - Tests 8 cardinal/diagonal directions (+ outward vector & segment normals) across
+ *   multiple offset rings (28px–76px) and selects the placement with minimal obstacle
+ *   bounding-box overlap inside viewBoxBounds.
  */
 export function computeSvgCalloutPlacement(
   spec: HighlightSpec | null,
   pts: Record<string, Point2D | undefined>,
   viewBoxBounds: { x: number; y: number; w: number; h: number },
   pillLines: string | string[],
-  avoidLabels: Array<{ x: number; y: number }> = [],
+  avoidObstacles: Array<SvgObstacleBox | { x: number; y: number }> = [],
 ): SvgCalloutPlacement | null {
   const lines = Array.isArray(pillLines) ? pillLines.filter(Boolean) : pillLines ? [pillLines] : [];
   if (!spec || lines.length === 0) return null;
+
+  const obstacles = normalizeObstacleInput(avoidObstacles);
 
   // 1. Compute diagram center for smart outward direction
   const allPts = Object.values(pts).filter(
@@ -501,6 +815,7 @@ export function computeSvgCalloutPlacement(
   // 2. Pick highest-priority anchor from active highlight
   let anchor: Point2D | null = null;
   let preferredDir: Point2D | null = null;
+  let segmentNormals: Point2D[] = [];
 
   const angleAnchor = (ang: NonNullable<HighlightSpec["angles"]>[number]) => {
     const v = pts[ang.vertex];
@@ -527,7 +842,14 @@ export function computeSvgCalloutPlacement(
     const a = pts[seg.a];
     const b = pts[seg.b];
     if (!a || !b) return null;
-    return { point: segmentMidpoint(a, b), dir: null };
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const normals: Point2D[] = [
+      { x: -dy / len, y: dx / len },
+      { x: dy / len, y: -dx / len },
+    ];
+    return { point: segmentMidpoint(a, b), dir: null, normals };
   };
 
   const polyAnchor = (poly: NonNullable<HighlightSpec["polygons"]>[number]) => {
@@ -549,7 +871,13 @@ export function computeSvgCalloutPlacement(
   }
   if (!anchor) {
     const targetSeg = spec.segments?.find((s) => s.tone === "target");
-    if (targetSeg) anchor = segAnchor(targetSeg)?.point || null;
+    if (targetSeg) {
+      const res = segAnchor(targetSeg);
+      if (res) {
+        anchor = res.point;
+        segmentNormals = res.normals;
+      }
+    }
   }
   if (!anchor) {
     const targetPt = spec.points?.find((p) => p.tone === "target");
@@ -573,7 +901,13 @@ export function computeSvgCalloutPlacement(
   }
   if (!anchor) {
     const derivedSeg = spec.segments?.find((s) => s.tone === "derived");
-    if (derivedSeg) anchor = segAnchor(derivedSeg)?.point || null;
+    if (derivedSeg) {
+      const res = segAnchor(derivedSeg);
+      if (res) {
+        anchor = res.point;
+        segmentNormals = res.normals;
+      }
+    }
   }
   if (!anchor) {
     const derivedPoly = spec.polygons?.find((p) => p.tone === "derived");
@@ -583,7 +917,13 @@ export function computeSvgCalloutPlacement(
   // Priority 3: auxiliary segment -> any angle -> any segment -> arc -> polygon -> point
   if (!anchor) {
     const auxSeg = spec.segments?.find((s) => s.tone === "auxiliary" || s.dashed);
-    if (auxSeg) anchor = segAnchor(auxSeg)?.point || null;
+    if (auxSeg) {
+      const res = segAnchor(auxSeg);
+      if (res) {
+        anchor = res.point;
+        segmentNormals = res.normals;
+      }
+    }
   }
   if (!anchor && spec.angles?.[0]) {
     const res = angleAnchor(spec.angles[0]);
@@ -593,7 +933,11 @@ export function computeSvgCalloutPlacement(
     }
   }
   if (!anchor && spec.segments?.[0]) {
-    anchor = segAnchor(spec.segments[0])?.point || null;
+    const res = segAnchor(spec.segments[0]);
+    if (res) {
+      anchor = res.point;
+      segmentNormals = res.normals;
+    }
   }
   if (!anchor && spec.circleArcs?.[0]) {
     const arc = spec.circleArcs[0];
@@ -614,7 +958,7 @@ export function computeSvgCalloutPlacement(
 
   if (!anchor) return null;
 
-  // 3. Evaluate candidate outward directions to avoid overlapping vertex letters (A, B, C, D...)
+  // 3. Outward unit vector from diagram centroid
   let outX = anchor.x - cx;
   let outY = anchor.y - cy;
   const distC = Math.hypot(outX, outY);
@@ -631,7 +975,7 @@ export function computeSvgCalloutPlacement(
 
   const boxW = Math.max(...lines.map(estimateCalloutWidth));
   const boxH = lines.length >= 2 ? 42 : 28;
-  const pad = 10;
+  const pad = 8;
   const minX = viewBoxBounds.x + boxW / 2 + pad;
   const maxX = viewBoxBounds.x + viewBoxBounds.w - boxW / 2 - pad;
   const minY = viewBoxBounds.y + boxH / 2 + pad;
@@ -642,50 +986,108 @@ export function computeSvgCalloutPlacement(
     return { x: x / l, y: y / l };
   };
 
-  const candidates: Array<{ dir: Point2D; basePenalty: number }> = [
-    { dir: normDir(outX, outY), basePenalty: 0 },
-    { dir: normDir(outX * 0.7, outY - 0.85), basePenalty: 2 },
-    { dir: normDir(outX * 0.7, outY + 0.85), basePenalty: 3 },
-    { dir: normDir(0, -1), basePenalty: 6 },
-    { dir: normDir(0, 1), basePenalty: 7 },
-    { dir: normDir(-outX, -outY), basePenalty: 12 },
+  // 8 cardinal & diagonal directions + outward vector + segment perpendiculars
+  const S2 = Math.SQRT1_2;
+  const rawDirections: Point2D[] = [
+    normDir(outX, outY),
+    ...(preferredDir ? [normDir(preferredDir.x, preferredDir.y)] : []),
+    ...segmentNormals.map((n) => normDir(n.x, n.y)),
+    { x: 0, y: -1 }, // N
+    { x: S2, y: -S2 }, // NE
+    { x: 1, y: 0 }, // E
+    { x: S2, y: S2 }, // SE
+    { x: 0, y: 1 }, // S
+    { x: -S2, y: S2 }, // SW
+    { x: -1, y: 0 }, // W
+    { x: -S2, y: -S2 }, // NW
   ];
 
-  const offsetDist = 38;
+  // Deduplicate near-identical directions
+  const directions: Point2D[] = [];
+  for (const d of rawDirections) {
+    if (!directions.some((ex) => ex.x * d.x + ex.y * d.y > 0.985)) {
+      directions.push(d);
+    }
+  }
+
+  // Offset rings from 28px–48px primary, plus fallback escape rings 62px–80px when crowded
+  const ringConfigs: Array<{ dist: number; ringPenalty: number }> = [
+    { dist: 30, ringPenalty: 0 },
+    { dist: 40, ringPenalty: 5 },
+    { dist: 48, ringPenalty: 12 },
+    { dist: 64, ringPenalty: 28 },
+    { dist: 82, ringPenalty: 52 },
+  ];
+
   let bestCenter: Point2D | null = null;
   let bestScore = Infinity;
 
-  for (const cand of candidates) {
-    const rawX = anchor.x + cand.dir.x * (offsetDist + boxW * 0.22);
-    const rawY = anchor.y + cand.dir.y * (offsetDist + boxH * 0.55);
-    const clampedCX = Math.max(minX, Math.min(maxX, rawX));
-    const clampedCY = Math.max(minY, Math.min(maxY, rawY));
-    const bx = clampedCX - boxW / 2;
-    const by = clampedCY - boxH / 2;
+  for (const ring of ringConfigs) {
+    for (const dir of directions) {
+      // Push box center outward so the box's nearest edge sits ~ring.dist away from anchor
+      const halfSpanX = Math.abs(dir.x) * (boxW / 2);
+      const halfSpanY = Math.abs(dir.y) * (boxH / 2);
+      const rawX = anchor.x + dir.x * (ring.dist + halfSpanX * 0.72);
+      const rawY = anchor.y + dir.y * (ring.dist + halfSpanY * 0.85);
 
-    let score = cand.basePenalty;
-    score += Math.hypot(clampedCX - rawX, clampedCY - rawY) * 0.35;
-    if (
-      anchor.x >= bx - 8 &&
-      anchor.x <= bx + boxW + 8 &&
-      anchor.y >= by - 8 &&
-      anchor.y <= by + boxH + 8
-    ) {
-      score += 180;
-    }
-    for (const lab of avoidLabels) {
-      if (
-        lab.x >= bx - 14 &&
-        lab.x <= bx + boxW + 14 &&
-        lab.y >= by - 14 &&
-        lab.y <= by + boxH + 14
-      ) {
-        score += 140;
+      const clampedCX =
+        minX <= maxX
+          ? Math.max(minX, Math.min(maxX, rawX))
+          : viewBoxBounds.x + viewBoxBounds.w / 2;
+      const clampedCY =
+        minY <= maxY
+          ? Math.max(minY, Math.min(maxY, rawY))
+          : viewBoxBounds.y + viewBoxBounds.h / 2;
+
+      const boxRect = {
+        x: clampedCX - boxW / 2,
+        y: clampedCY - boxH / 2,
+        w: boxW,
+        h: boxH,
+      };
+
+      // Alignment bonus: slightly prefer outward direction away from diagram centroid
+      const outwardDot = dir.x * outX + dir.y * outY;
+      let score = ring.ringPenalty + (1 - outwardDot) * 9;
+
+      // Boundary clamping penalty (keep boxes naturally positioned inside viewBox)
+      const clampShift = Math.hypot(clampedCX - rawX, clampedCY - rawY);
+      score += clampShift * 0.9;
+
+      // Strong penalty if the callout box covers the anchor itself
+      const anchorBox = { x: anchor.x - 10, y: anchor.y - 10, w: 20, h: 20 };
+      const anchorOverlap = rectOverlapArea(boxRect, anchorBox, 2);
+      if (anchorOverlap > 0) {
+        score += 1800 + anchorOverlap * 10;
       }
-    }
-    if (score < bestScore) {
-      bestScore = score;
-      bestCenter = { x: clampedCX, y: clampedCY };
+
+      // Exact AABB collision penalty against every obstacle (vertices, pills, angle labels, right angles)
+      const tailStart = {
+        x: Math.max(boxRect.x + 10, Math.min(boxRect.x + boxRect.w - 10, anchor.x)),
+        y: Math.max(boxRect.y + 6, Math.min(boxRect.y + boxRect.h - 6, anchor.y)),
+      };
+
+      for (const obs of obstacles) {
+        const weight = obs.weight ?? 2.5;
+        const overlap = rectOverlapArea(boxRect, obs, 5);
+        if (overlap > 0) {
+          score += 900 * weight + overlap * 4.5 * weight;
+        } else if (obs.kind !== "point") {
+          // Very mild preference for not running the dotted pointer directly through another text pill
+          const distObsToAnchor = Math.hypot(
+            obs.x + obs.w / 2 - anchor.x,
+            obs.y + obs.h / 2 - anchor.y,
+          );
+          if (distObsToAnchor > 16 && segmentIntersectsBox(tailStart, anchor, obs)) {
+            score += 35 * weight;
+          }
+        }
+      }
+
+      if (score < bestScore) {
+        bestScore = score;
+        bestCenter = { x: clampedCX, y: clampedCY };
+      }
     }
   }
 

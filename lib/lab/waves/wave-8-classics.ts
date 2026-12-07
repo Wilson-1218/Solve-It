@@ -430,8 +430,8 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
       {
         id: "t-converse-81517",
         cue: {
-          "zh-HK": "三邊 $8, 15, 17$ 滿足 $8^2 + 15^2 = 17^2 \\implies$ 畢氏定理的逆定理證得 $\\angle BEC = 90^{\\circ}$",
-          en: "$8^2 + 15^2 = 17^2 \\implies$ converse of Pythagoras proves $\\angle BEC = 90^{\\circ}$",
+          "zh-HK": "三邊 $8, 15, 17$ 滿足 $BE^2 + CE^2 = BC^2 \\implies$ 畢氏定理的逆定理證得 $\\angle BEC = 90^{\\circ}$",
+          en: "Sides $8, 15, 17$ satisfy $BE^2 + CE^2 = BC^2 \\implies$ converse of Pythagoras proves $\\angle BEC = 90^{\\circ}$",
         },
         translation: {
           "zh-HK": "一眼認出經典 $8$-$15$-$17$ 畢氏數組！由畢氏定理的逆定理立得 $\\angle BEC = 90^{\\circ}$，於是不用找長方形的高就能直接以兩條直角邊 $BE, CE$ 寫出 $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\times BE \\times CE$！",
@@ -492,8 +492,8 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           en: "Just find $\\mathrm{Area}(\\triangle BCE)$ and double it—no need to compute the rectangle's width $AB$!",
         },
         needsLabel: {
-          "zh-HK": "檢驗 $8^2 + 15^2 = 17^2$ 證明直角 $\\angle BEC = 90^{\\circ}$",
-          en: "Check $8^2 + 15^2 = 17^2$ to prove $\\angle BEC = 90^{\\circ}$",
+          "zh-HK": "檢驗 $BE^2 + CE^2 = BC^2$ 證明直角 $\\angle BEC = 90^{\\circ}$",
+          en: "Check $BE^2 + CE^2 = BC^2$ to prove $\\angle BEC = 90^{\\circ}$",
         },
         reasoning: {
           from: { "zh-HK": "點 E 在長方形對邊 AD 上，△BCE 與 ABCD 同底 BC 等高", en: "E lies on AD; △BCE shares base BC & height with rectangle ABCD" },
@@ -518,8 +518,8 @@ export const WAVE_8_CLASSICS: LabPrototype[] = [
           en: "Reaches givens: $BE = 8, CE = 15, BC = 17$ prove $\\angle BEC = 90^{\\circ}$ via converse of Pythagoras",
         },
         questionPrompt: {
-          "zh-HK": "檢查 $8^2 + 15^2$ 是否等於 $17^2$？證得 $\\angle BEC = 90^{\\circ}$ 後，如何由兩條直角邊推出整個長方形面積？",
-          en: "Check whether $8^2 + 15^2 = 17^2$—once $\\angle BEC = 90^{\\circ}$ is proved, how do the two legs give $\\mathrm{Area}(ABCD)$?",
+          "zh-HK": "檢查 $BE^2 + CE^2$ 是否等於 $BC^2$？證得 $\\angle BEC = 90^{\\circ}$ 後，如何由兩條直角邊推出整個長方形面積？",
+          en: "Check whether $BE^2 + CE^2 = BC^2$—once $\\angle BEC = 90^{\\circ}$ is proved, how do the two legs give $\\mathrm{Area}(ABCD)$?",
         },
         move: {
           "zh-HK": "檢驗 $BE^2 + CE^2 = BC^2$，由畢氏定理的逆定理證得 $\\angle BEC = 90^{\\circ}$，於是 $\\mathrm{Area}(\\triangle BCE) = \\frac{1}{2} \\times BE \\times CE$，再乘以 $2$ 即得長方形面積！",

@@ -206,3 +206,85 @@ test("every card across all 64 questions produces valid single-language theorem 
     }
   }
 });
+
+test("2025 P2 Q18 uses non-circular SAS similarity chain and 8-dir bounding-box collision avoidance avoids XY = ? and all labels across all 64 questions", async () => {
+  const { collectOverlayObstacleBoxes, rectOverlapArea } = await import("../lib/lab/callout-utils.ts");
+  const { computeLabCrop, computeLabPoints } = await import("../lib/lab/figure-render.mjs");
+  const { normalizeHighlightForStage } = await import("../lib/lab/highlight-sanitize.ts");
+
+  // 1. Verify 2025 P2 Q18 backward chain order & non-circular theorems
+  const q18 = LAB_PROTOTYPES.find((p) => p.questionId === "dse-2025-p2-q18");
+  assert.ok(q18);
+  assert.equal(q18.backwardNodes.length, 3);
+  assert.equal(q18.backwardNodes[0].layer, 0);
+  assert.equal(q18.backwardNodes[1].layer, 1);
+  assert.equal(q18.backwardNodes[2].layer, 2);
+  const q18Bank = bank.find((x) => x.id === "dse-2025-p2-q18");
+  const q18Allowed = extractAllowedGivenNumbers(q18.directMarks, [q18Bank.stem, q18Bank.stemZh]);
+  const q18L0CalloutZh = buildSvgCalloutForCard({
+    stage: "backward",
+    calloutLocale: "zh-HK",
+    allowedGivenNumbers: q18Allowed,
+    backwardNode: q18.backwardNodes[0],
+    proofReasons: resolveCardProofReasons({ proofReasons: q18.backwardNodes[0].proofReasons, texts: [] }),
+    highlight: q18.highlights[q18.backwardNodes[0].highlightId],
+  });
+  const q18L1CalloutZh = buildSvgCalloutForCard({
+    stage: "backward",
+    calloutLocale: "zh-HK",
+    allowedGivenNumbers: q18Allowed,
+    backwardNode: q18.backwardNodes[1],
+    proofReasons: resolveCardProofReasons({ proofReasons: q18.backwardNodes[1].proofReasons, texts: [] }),
+    highlight: q18.highlights[q18.backwardNodes[1].highlightId],
+  });
+  assert.deepEqual(q18L0CalloutZh?.lines, ["相似三角形對應邊"]);
+  assert.deepEqual(q18L1CalloutZh?.lines, ["兩邊成比例且夾角相等"]);
+  assert.ok(!q18L0CalloutZh?.text.includes("AAA"), "L0 should not show isolated AAA");
+
+  // 2. Verify zero bounding-box overlap between SVG callout and all visible obstacles across all 64 questions
+  for (const proto of LAB_PROTOTYPES) {
+    const q = bank.find((x) => x.id === proto.questionId);
+    const templateOps = q?.figure?.ops || [];
+    if (!templateOps.length) continue;
+    const allAuxOps = proto.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
+    const crop = computeLabCrop(templateOps, allAuxOps);
+    const model = buildLabFigureModel(templateOps, [], crop);
+    const pts = allAuxOps.length ? computeLabPoints(templateOps, allAuxOps, crop) : model.pointsById;
+    const bounds = { x: 0, y: 0, w: model.viewWidth, h: model.viewHeight };
+    const allowed = extractAllowedGivenNumbers(proto.directMarks, [q.stem, q.stemZh, ...(model.figureTexts || [])]);
+    const persistentOverlays = proto.directMarks.map((m) => m.persistentOverlay).filter(Boolean);
+    const staticBoxes = model.staticObstacleBoxes || [];
+
+    for (const n of proto.backwardNodes) {
+      const rawHl = proto.highlights[n.highlightId];
+      if (!rawHl) continue;
+      const hl = normalizeHighlightForStage(rawHl, { stage: "backward", allowedGivenNumbers: allowed });
+      const obstacles = [...staticBoxes, ...collectOverlayObstacleBoxes([hl, ...persistentOverlays], pts)];
+      const reasons = resolveCardProofReasons({
+        proofReasons: n.proofReasons,
+        texts: [n.targetExpr["zh-HK"], n.move["zh-HK"], ...n.reasonChips.map((c) => c.label["zh-HK"])],
+      });
+      for (const loc of ["zh-HK", "en"]) {
+        const callout = buildSvgCalloutForCard({
+          stage: "backward",
+          calloutLocale: loc,
+          allowedGivenNumbers: allowed,
+          backwardNode: n,
+          proofReasons: reasons,
+          highlight: hl,
+        });
+        if (!callout) continue;
+        const pos = computeSvgCalloutPlacement(hl, pts, bounds, callout.lines, obstacles);
+        if (!pos) continue;
+        const rect = { x: pos.boxX, y: pos.boxY, w: pos.boxW, h: pos.boxH };
+        for (const obs of obstacles) {
+          const area = rectOverlapArea(rect, obs, 0);
+          assert.ok(
+            area <= 12,
+            `${proto.questionId} B:${n.id}.${loc} callout "${callout.text}" overlapped ${obs.kind}:${obs.label || ""} by ${Math.round(area)}px²`,
+          );
+        }
+      }
+    }
+  }
+});

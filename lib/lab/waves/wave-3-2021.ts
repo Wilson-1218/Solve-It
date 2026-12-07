@@ -211,7 +211,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-21q39-t4",
-            label: { "zh-HK": "內錯角相等 (∠BAC = ∠ACE)", en: "alt. ∠s, AB ∥ EC" },
+            label: { "zh-HK": "內錯角相等 (∠BAC = ∠ACE)", en: "alt. ∠s, AB // EC" },
             highlightId: "h-t-parallel",
           },
         ],
@@ -267,8 +267,8 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Split $\\angle ACE = \\angle ACD - \\angle DCE$ at vertex $C$",
         },
         reasoning: {
-          from: { "zh-HK": "平行線 AB ∥ EC 與截線 AC 上的 ∠ACE", en: "Parallel lines AB ∥ EC with transversal AC & ∠ACE" },
-          theorem: { "zh-HK": "內錯角相等 (alt. ∠s, AB ∥ EC)", en: "alt. ∠s, AB ∥ EC" },
+          from: { "zh-HK": "平行線 AB // EC 與截線 AC 上的 ∠ACE", en: "Parallel lines AB // EC with transversal AC & ∠ACE" },
+          theorem: { "zh-HK": "內錯角相等 (alt. ∠s, AB // EC)", en: "alt. ∠s, AB // EC" },
           to: { "zh-HK": "∠BAC = ∠ACE", en: "∠BAC = ∠ACE" },
         },
         highlightId: "h-t-parallel",
@@ -1534,8 +1534,8 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "We only need $BF$ in terms of $k$ (giving $CF = BC - BF$) and the value of $k^2$—we don't even need a square root for $k$!",
         },
         needsLabel: {
-          "zh-HK": "利用已知 $\\mathrm{Area}(\\triangle DEF) = 25$ 與相似求出 $BF, EF$ 與 $k^2$",
-          en: "Use $\\mathrm{Area}(\\triangle DEF) = 25$ and similarity to solve $BF, EF, k^2$",
+          "zh-HK": "用 K 字相似表出 $BF, EF$，並以 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2$",
+          en: "Express $BF, EF$ via K-similarity and solve $k^2$ from $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$",
         },
         reasoning: {
           from: { "zh-HK": "正方形 ∠DCF = 90°、邊長 CD = BC 及缺邊 BF", en: "Square corner ∠DCF = 90°, side CD = BC & segment BF" },
@@ -1546,7 +1546,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-21q20-l0",
-            label: { "zh-HK": "設 BE = k，缺 CF 與 k²", en: "Let BE = k: need CF & k²" },
+            label: { "zh-HK": "設 BE = k，缺 BF 與 k²", en: "Let BE = k: need BF & k²" },
             highlightId: "h-t-target-tri",
           },
         ],
@@ -1555,29 +1555,29 @@ export const WAVE_3_2021: LabPrototype[] = [
         id: "21q20-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "由 $\\triangle EBF \\sim \\triangle DAE$（AAA）按對應邊比表出 $BF$ 與 $EF$", en: "Use $\\triangle EBF \\sim \\triangle DAE$ (AAA) to express $BF$ and $EF$ in $k$" },
+        targetExpr: { "zh-HK": "由 K 字相似 $\\triangle EBF \\sim \\triangle DAE$ 表出 $BF, EF$，並以 $\\frac{1}{2} \\cdot DE \\cdot EF = 25$ 解出 $k^2$", en: "Use $\\triangle EBF \\sim \\triangle DAE$ for $BF, EF$ and $\\frac{1}{2} \\cdot DE \\cdot EF = 25$ to solve $k^2$" },
         questionPrompt: {
-          "zh-HK": "在左邊直角 $\\triangle DAE$ 兩直角邊均可用 $k$ 表示（畢氏定理可求 $DE$）。右下小直角 $\\triangle EBF$ 與它為什麼相似？怎樣按相似比表出 $BF$ 與 $EF$？",
-          en: "Both legs of right $\\triangle DAE$ are expressible in $k$ (and Pythagoras gives $DE$). Why is $\\triangle EBF \\sim \\triangle DAE$, and how does the scale factor give $BF$ and $EF$?",
+          "zh-HK": "底邊 $AEB$ 上有三個直角，怎樣藉 K 字相似表出 $BF$ 與 $EF$，並配合已知面積 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2$？還欠哪一條斜邊？",
+          en: "With three right angles along $AEB$, how does K-similarity express $BF$ and $EF$ so $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ solves $k^2$? Which hypotenuse is still needed?",
         },
         move: {
-          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 在直線 $AEB$ 上推出互餘角相等，證得 $\\triangle EBF \\sim \\triangle DAE$（AAA），縮放比為 $BE : DA$！於是即可按比例以 $k$ 表出 $BF$ 與 $EF$！",
-          en: "$\\angle DEF = 90^{\\circ}$ on straight line $AEB$ gives complementary angles and $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale $BE : DA$, expressing both $BF$ and $EF$ in terms of $k$!",
+          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 證得 $\\triangle EBF \\sim \\triangle DAE$（AAA），由相似三角形對應邊按比例 $BE : DA$ 表出 $BF$ 與 $EF$；再代入 $\\frac{1}{2} \\cdot DE \\cdot EF = 25$ 即可解出 $k^2$——因此還欠以 $k$ 表示斜邊 $DE$！",
+          en: "$\\angle DEF = 90^{\\circ}$ proves $\\triangle EBF \\sim \\triangle DAE$ (AAA), so corresponding sides ($BE : DA$) express $BF$ and $EF$ in $k$; substituting into $\\frac{1}{2} \\cdot DE \\cdot EF = 25$ solves $k^2$ once $DE$ is expressed in $k$!",
         },
         needsLabel: {
-          "zh-HK": "將以 $k$ 表示的 $DE$ 與 $EF$ 代入 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2$",
-          en: "Substitute $DE$ and $EF$ (in $k$) into $25\\text{ cm}^2$ to solve $k^2$",
+          "zh-HK": "還欠在直角 $\\triangle DAE$ 中以 $k$ 表示斜邊 $DE$",
+          en: "Still need hypotenuse $DE$ in terms of $k$ from right $\\triangle DAE$",
         },
         reasoning: {
-          from: { "zh-HK": "直線 AEB 上 ∠A = ∠DEF = ∠B = 90° 與畢氏定理表出 DE", en: "∠A = ∠DEF = ∠B = 90° on AEB & DE via Pythagoras" },
-          theorem: { "zh-HK": "相似三角形 (AAA) + 對應邊成比例 (corr. sides, ∼ △s)", en: "Similar △s (AAA) + corr. sides, ∼ △s" },
-          to: { "zh-HK": "△EBF ∼ △DAE ⇒ 按 BE : DA 表出 BF 與 EF", en: "△EBF ∼ △DAE ⇒ BF & EF via ratio BE : DA" },
+          from: { "zh-HK": "直線 AEB 上 ∠A = ∠DEF = ∠B = 90°、Area(△DEF) = 25 cm² 與待求 DE", en: "∠A = ∠DEF = ∠B = 90° on AEB, Area(△DEF) = 25 cm² & needed DE" },
+          theorem: { "zh-HK": "相似三角形 (AAA) + 相似三角形對應邊 (corr. sides, ∼ △s)", en: "Similar △s (AAA) + corr. sides, ∼ △s" },
+          to: { "zh-HK": "表出 BF、EF 並由 ½·DE·EF = 25 解出 k²（缺 DE）", en: "Express BF, EF & solve k² via ½·DE·EF = 25 (needs DE)" },
         },
         highlightId: "h-t-k-sim",
         reasonChips: [
           {
             id: "rc-21q20-l1",
-            label: { "zh-HK": "相似比 BE : DA 表出 BF 與 EF", en: "Scale BE : DA → express BF & EF" },
+            label: { "zh-HK": "K字相似 △EBF ∼ △DAE + △DEF 面積方程", en: "K-similarity + Area(△DEF) = 25" },
             highlightId: "h-t-k-sim",
           },
         ],
@@ -1586,26 +1586,26 @@ export const WAVE_3_2021: LabPrototype[] = [
         id: "21q20-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "方程收口：由 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2$，代回求 $\\mathrm{Area}(\\triangle CDF)$", en: "Close chain: solve $k^2$ from $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ to find $\\mathrm{Area}(\\triangle CDF)$" },
+        targetExpr: { "zh-HK": "接通已知：由 $AE = 3BE$ 與正方形性質，在直角 $\\triangle DAE$ 用畢氏定理表出 $DE$", en: "Connected to givens: $AE = 3BE$, square property & Pythagoras in $\\triangle DAE$ express $DE$" },
         questionPrompt: {
-          "zh-HK": "把以 $k$ 表示的兩直角邊 $DE$ 與 $EF$ 代入已知面積 $25\\text{ cm}^2$，怎樣不開方就求出 $k^2$ 並接回 $\\mathrm{Area}(\\triangle CDF)$？",
-          en: "How does substituting $DE$ and $EF$ (in $k$) into $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ solve $k^2$ directly and close $\\mathrm{Area}(\\triangle CDF)$?",
+          "zh-HK": "已知 $AE = 3BE$ 且 $ABCD$ 是正方形（設 $BE = k$）。怎樣用 $k$ 表出 $AE$ 與 $AD$，並求得斜邊 $DE$ 來打通全鏈？",
+          en: "Given $AE = 3BE$ and square $ABCD$ (with $BE = k$), how do we express $AE$, $AD$, and hypotenuse $DE$ in terms of $k$?",
         },
         move: {
-          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 列 $\\frac{1}{2} \\cdot DE \\cdot EF = 25$ 即可直接解出 $k^2$；再由 $CF = BC - BF$ 把目標面積 $\\frac{1}{2} \\cdot CD \\cdot CF$ 寫成 $k^2$ 的倍數，代入 $k^2$ 即在下一步完成計算！",
-          en: "Right $\\triangle DEF$ gives $\\frac{1}{2} \\cdot DE \\cdot EF = 25$, solving $k^2$ directly; then $CF = BC - BF$ turns $\\frac{1}{2} \\cdot CD \\cdot CF$ into a multiple of $k^2$ ready to evaluate in Stage 4!",
+          "zh-HK": "設 $BE = k$，由 $AE = 3BE$ 與正方形四邊相等得 $AE = 3k$、$AD = AB = 4k$；在直角 $\\triangle DAE$ 由畢氏定理即得以 $k$ 表示的 $DE = \\sqrt{AD^2 + AE^2}$，整條推理鏈徹底閉合！",
+          en: "Letting $BE = k$, $AE = 3BE$ and square sides give $AE = 3k$ and $AD = AB = 4k$; Pythagoras in right $\\triangle DAE$ then expresses $DE = \\sqrt{AD^2 + AE^2}$ in $k$, closing the entire chain!",
         },
         reasoning: {
-          from: { "zh-HK": "已知 Area(△DEF) = 25 cm²、∠DEF = 90° 與 DE, EF（以 k 表示）", en: "Given Area(△DEF) = 25 cm², ∠DEF = 90° & DE, EF (in k)" },
-          theorem: { "zh-HK": "直角三角形面積方程 (area equation in k²)", en: "Right-triangle area equation in k²" },
-          to: { "zh-HK": "解出 k² 並代回 Area(△CDF) = ½ · CD · CF", en: "Solve k² & substitute into Area(△CDF) = ½ · CD · CF" },
+          from: { "zh-HK": "已知 AE = 3BE 與正方形性質（BE = k ⇒ AE = 3k, AD = 4k）", en: "Given AE = 3BE & prop. of square (BE = k ⇒ AE = 3k, AD = 4k)" },
+          theorem: { "zh-HK": "正方形性質 + 畢氏定理 (prop. of square + Pyth. theorem)", en: "prop. of square + Pyth. theorem" },
+          to: { "zh-HK": "在直角 △DAE 表出斜邊 DE = √(AD² + AE²)", en: "Express DE = √(AD² + AE²) in right △DAE" },
         },
-        highlightId: "h-t-def-k2",
+        highlightId: "h-t-345",
         reasonChips: [
           {
             id: "rc-21q20-l2",
-            label: { "zh-HK": "由 ½·DE·EF = 25 解 k² 再代回目標", en: "Solve k² from ½·DE·EF = 25" },
-            highlightId: "h-t-def-k2",
+            label: { "zh-HK": "正方形性質 + 畢氏定理表出 DE", en: "Prop. of square + Pyth. theorem for DE" },
+            highlightId: "h-t-345",
           },
         ],
       },
@@ -2045,7 +2045,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-21q18-t1",
-            label: { "zh-HK": "內錯角相等 (∠BAD = ∠ADC)", en: "alt. ∠s, AB ∥ CD (∠BAD = ∠ADC)" },
+            label: { "zh-HK": "內錯角相等 (∠BAD = ∠ADC)", en: "alt. ∠s, AB // CD (∠BAD = ∠ADC)" },
             highlightId: "h-t-alt",
           },
         ],
@@ -2108,15 +2108,15 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Target $\\angle CAD$ is the lower piece of corner $\\angle BAC$ below segment $AD$. How can we express $\\angle CAD$?",
         },
         move: {
-          "zh-HK": "寫成 $\\angle CAD = \\angle BAC - \\angle BAD$！其中上面那半 $\\angle BAD$ 可由平行線直接搬來，下面只需在等腰三角形求整隻底角 $\\angle BAC$！",
-          en: "Express $\\angle CAD = \\angle BAC - \\angle BAD$: upper $\\angle BAD$ follows from $AB \\parallel CD$, while $\\angle BAC$ comes from isosceles $\\triangle ABC$!",
+          "zh-HK": "寫成 $\\angle CAD = \\angle BAC - \\angle BAD$！其中上方 $\\angle BAD$ 靠平行線直接搬來，整隻 $\\angle BAC$ 則轉進 $\\triangle ABC$ 求解！",
+          en: "Express $\\angle CAD = \\angle BAC - \\angle BAD$: upper $\\angle BAD$ comes from $AB \\parallel CD$, while full corner $\\angle BAC$ comes from $\\triangle ABC$!",
         },
         needsLabel: {
-          "zh-HK": "分兩支求出 $\\angle BAD$ 與整隻等腰底角 $\\angle BAC$",
-          en: "Solve $\\angle BAD$ (Branch A) and base angle $\\angle BAC$ (Branch B)",
+          "zh-HK": "分兩支求出 $\\angle BAD$ 與整隻角 $\\angle BAC$",
+          en: "Solve $\\angle BAD$ (Branch A) and full angle $\\angle BAC$ (Branch B)",
         },
         reasoning: {
-          from: { "zh-HK": "頂點 A 處整隻底角 ∠BAC 與上半角 ∠BAD", en: "Full base angle ∠BAC and upper part ∠BAD at A" },
+          from: { "zh-HK": "頂點 A 處整隻角 ∠BAC 與上半角 ∠BAD", en: "Full angle ∠BAC and upper part ∠BAD at A" },
           theorem: { "zh-HK": "相鄰角相減 (angle splitting at A)", en: "Angle splitting at vertex A" },
           to: { "zh-HK": "∠CAD = ∠BAC − ∠BAD", en: "∠CAD = ∠BAC − ∠BAD" },
         },
@@ -2144,8 +2144,8 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "By alternate angles ($AB \\parallel CD$), $\\angle BAD = \\angle ADC$ directly links to the given angle!",
         },
         reasoning: {
-          from: { "zh-HK": "平行線 AB ∥ CD、截線 AD 與已知 ∠ADC = 28°", en: "Parallel AB ∥ CD, transversal AD & given ∠ADC = 28°" },
-          theorem: { "zh-HK": "內錯角相等 (alt. ∠s, AB ∥ CD)", en: "alt. ∠s, AB ∥ CD" },
+          from: { "zh-HK": "平行線 AB // CD、截線 AD 與已知 ∠ADC = 28°", en: "Parallel AB // CD, transversal AD & given ∠ADC = 28°" },
+          theorem: { "zh-HK": "內錯角相等 (alt. ∠s, AB // CD)", en: "alt. ∠s, AB // CD" },
           to: { "zh-HK": "∠BAD = ∠ADC", en: "∠BAD = ∠ADC" },
         },
         highlightId: "h-t-alt",
@@ -2194,14 +2194,14 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 2,
         branch: "B",
         kind: "given",
-        targetExpr: { "zh-HK": "閉合求解：由 $\\triangle ABE$ 內角和鎖定頂角 $\\angle ABC$，接通全鏈", en: "Close chain: angle sum of $\\triangle ABE$ fixes apex $\\angle ABC$" },
+        targetExpr: { "zh-HK": "閉合求解：由 $\\triangle ABE$ 三角形內角和鎖定頂角 $\\angle ABC$，接通全鏈", en: "Close chain: angle sum of $\\triangle ABE$ fixes apex $\\angle ABC$" },
         questionPrompt: {
-          "zh-HK": "現在 $\\triangle ABE$ 已有已知 $\\angle AEB = 94^{\\circ}$ 與支線 A 搬來的 $\\angle BAE$（$= \\angle ADC$）。怎樣由內角和鎖定 $\\angle ABC$ 並接通全題？",
+          "zh-HK": "現在 $\\triangle ABE$ 已有已知 $\\angle AEB = 94^{\\circ}$ 與支線 A 搬來的 $\\angle BAE$（$= \\angle ADC$）。怎樣由三角形內角和鎖定 $\\angle ABC$ 並接通全題？",
           en: "Inside $\\triangle ABE$ we have given $\\angle AEB = 94^{\\circ}$ and $\\angle BAE$ ($= \\angle ADC$). How does angle sum lock $\\angle ABC$ and close the chain?",
         },
         move: {
-          "zh-HK": "在 $\\triangle ABE$ 由內角和鎖定 $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$；代回等腰 $\\triangle ABC$ 得出整隻底角 $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$，最後減去 $\\angle BAD$ 即可在下一步算出 $\\angle CAD$！",
-          en: "Angle sum of $\\triangle ABE$ locks $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$; isosceles $\\triangle ABC$ then gives $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$, and subtracting $\\angle BAD$ yields $\\angle CAD$ in Stage 4!",
+          "zh-HK": "在 $\\triangle ABE$ 由三角形內角和鎖定 $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$，直接接通題幹與支線 A 已知角，整條推理鏈徹底閉合！",
+          en: "Angle sum of $\\triangle ABE$ locks $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$, directly closing the reasoning chain from the givens and Branch A!",
         },
         reasoning: {
           from: { "zh-HK": "△ABE 內已知 ∠AEB = 94° 及內錯角 ∠BAE = ∠ADC", en: "In △ABE: given ∠AEB = 94° & alt. angle ∠BAE = ∠ADC" },
@@ -2212,7 +2212,7 @@ export const WAVE_3_2021: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-21q18-l2a",
-            label: { "zh-HK": "△ABE 內角和 → 等腰底角收口", en: "∠ sum of △ABE → close chain" },
+            label: { "zh-HK": "三角形內角和 (求 ∠ABC)", en: "∠ sum of △ABE (find ∠ABC)" },
             highlightId: "h-b-21q18-l2b",
           },
         ],

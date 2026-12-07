@@ -314,8 +314,8 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "How do we read $\\angle CDE$ directly from straight line $ADC$ and $\\angle ADE = 100^{\\circ}$?",
         },
         move: {
-          "zh-HK": "由「直線上的鄰角」得出 $\\angle CDE = 180^{\\circ} - 100^{\\circ}$，瞬間同時送給 $\\angle ECQ$、$\\angle ECB$ 與 $\\angle BEC$，整條推理鏈貫通！",
-          en: "Adjacent angles on a straight line give $\\angle CDE = 180^{\\circ} - 100^{\\circ}$, unlocking $\\angle ECQ$, $\\angle ECB$, and $\\angle BEC$ together!",
+          "zh-HK": "由「直線上的鄰角」得出 $\\angle CDE = 180^{\\circ} - \\angle ADE$，瞬間同時送給 $\\angle ECQ$、$\\angle ECB$ 與 $\\angle BEC$，整條推理鏈貫通！",
+          en: "Adjacent angles on a straight line give $\\angle CDE = 180^{\\circ} - \\angle ADE$, unlocking $\\angle ECQ$, $\\angle ECB$, and $\\angle BEC$ together!",
         },
         reasoning: {
           from: { "zh-HK": "直線 ADC 與 ∠ADE = 100°", en: "Straight line ADC & ∠ADE = 100°" },
@@ -752,102 +752,98 @@ export const WAVE_4_2020: LabPrototype[] = [
         layer: 0,
         kind: "goal",
         targetExpr: {
-          "zh-HK": "目標：連直徑 $AC$，先用畢氏定理從直角 $\\triangle ABC$ 定出斜邊長度 $AC$",
-          en: "Goal step 1: draw diameter $AC$ and express its length via right $\\triangle ABC$",
+          "zh-HK": "目標：連輔助弦 $AC$、$AD$ 構成直角 $\\triangle ACD$，建立 $CD = AC \\sin \\angle CAD$",
+          en: "Goal: draw $AC, AD$ to put $CD$ in right $\\triangle ACD$, giving $CD = AC \\sin \\angle CAD$",
         },
         questionPrompt: {
-          "zh-HK": "要算右邊的弦長 $CD$，目前只有角度與左邊兩條直角邊 $AB = 10, BC = 5$。連起哪一條弦能馬上算到長度，兼鎖定圓的直徑？",
-          en: "We have legs $AB=10, BC=5$ around $\\angle ABC=90^{\\circ}$. Which chord immediately computes a length and reveals the circle's diameter?",
+          "zh-HK": "要算右側弦長 $CD$，圖中還沒有包含 $CD$ 的直角三角形。連起哪兩條輔助弦能把 $CD$ 放進直角 $\\triangle ACD$，再用哪個三角比表出 $CD$？",
+          en: "Target chord $CD$ is not yet inside a right triangle. Which two auxiliary chords frame $CD$ in right $\\triangle ACD$, and which trig ratio expresses $CD$?",
         },
         move: {
-          "zh-HK": "先連輔助弦 $AC$！在直角 $\\triangle ABC$ 由畢氏定理可算斜邊 $AC$，並由「半圓上的圓周角逆定理」確認 $AC$ 就是直徑！",
-          en: "Draw $AC$ first! $\\triangle ABC$ yields $AC$ by Pythagoras, and converse of angle in semi-circle confirms $AC$ is a diameter!",
+          "zh-HK": "連輔助弦 $AC$ 與 $AD$！只要證明 $AC$ 是直徑（令 $\\angle ADC = 90^{\\circ}$），目標 $CD$ 正對 $\\angle CAD$、斜邊為 $AC$，即可寫成 $CD = AC \\sin \\angle CAD$！",
+          en: "Draw auxiliary chords $AC$ and $AD$! Once $AC$ is shown to be a diameter ($\\angle ADC = 90^{\\circ}$), sine ratio in right $\\triangle ACD$ gives $CD = AC \\sin \\angle CAD$!",
         },
         needsLabel: {
-          "zh-HK": "再接通直徑 $AC$ 與目標邊 $CD$ 形成直角三角形",
-          en: "Connect $A$ to $D$ to put $CD$ into a right triangle",
+          "zh-HK": "分兩支找出 $\\angle CAD$（支線 A），以及證明 $AC$ 為直徑並表出長度 $AC$（支線 B）",
+          en: "Find $\\angle CAD$ (Branch A) and prove diameter $AC$ with its length (Branch B)",
         },
         reasoning: {
-          from: { "zh-HK": "∠ABC = 90°、AB = 10 cm、BC = 5 cm", en: "∠ABC = 90°, AB = 10 cm, BC = 5 cm" },
-          theorem: { "zh-HK": "畢氏定理 (Pyth. theorem) + 半圓上的圓周角逆定理 (converse of ∠ in semi-circle)", en: "Pyth. theorem + converse of ∠ in semi-circle" },
-          to: { "zh-HK": "AC 為直徑且可求斜邊長 AC", en: "AC is a diameter & length AC" },
-        },
-        highlightId: "h-t-diameter-ac",
-        reasonChips: [
-          {
-            id: "rc-20q22-l0",
-            label: { "zh-HK": "連 AC + 半圓上的圓周角逆定理", en: "Draw AC → diameter AC" },
-            highlightId: "h-t-diameter-ac",
-          },
-        ],
-        unlockAuxOps: [
-          { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 },
-        ],
-      },
-      {
-        id: "20q22-l1",
-        layer: 1,
-        kind: "subgoal",
-        targetExpr: {
-          "zh-HK": "連 $AD$ 圍出直角 $\\triangle ACD$（$\\angle ADC = 90^{\\circ}$），搬入 $\\angle CAD = 40^{\\circ}$",
-          en: "Draw $AD$ to form right $\\triangle ACD$ ($\\angle ADC = 90^{\\circ}$) with $\\angle CAD = 40^{\\circ}$",
-        },
-        questionPrompt: {
-          "zh-HK": "現在直徑 $AC$ 與目標弦 $CD$ 已經在圓上，還差哪一條輔助弦把 $A, C, D$ 連成直角三角形，好對接 $\\angle CED = 40^{\\circ}$？",
-          en: "Which chord connects diameter $AC$ with target $CD$ to form a right-angled triangle capturing $\\angle CED = 40^{\\circ}$?",
-        },
-        move: {
-          "zh-HK": "連輔助弦 $AD$！因為 $AC$ 是直徑，「半圓上的圓周角」給出 $\\angle ADC = 90^{\\circ}$；再由「同弓形內的圓周角」得 $\\angle CAD = \\angle CED = 40^{\\circ}$！",
-          en: "Draw $AD$! Since $AC$ is a diameter, angle in semi-circle gives $\\angle ADC = 90^{\\circ}$, and angles in the same segment bring $\\angle CAD = 40^{\\circ}$!",
-        },
-        needsLabel: {
-          "zh-HK": "最後用正弦比解出 $CD$",
-          en: "Finish $CD$ using $\\sin 40^{\\circ}$",
-        },
-        reasoning: {
-          from: { "zh-HK": "連弦 AD；直徑 AC 與同弧 CD 上的 ∠CED = 40°", en: "Draw AD; diameter AC & ∠CED = 40° on arc CD" },
-          theorem: { "zh-HK": "半圓上的圓周角 (∠ in semi-circle) + 同弓形內的圓周角 (∠s in the same segment)", en: "∠ in semi-circle + ∠s in the same segment" },
-          to: { "zh-HK": "直角 △ACD (∠ADC = 90°) 及 ∠CAD = ∠CED", en: "Right △ACD (∠ADC = 90°) & ∠CAD = ∠CED" },
+          from: { "zh-HK": "連弦 AC、AD 構成直角 △ACD（∠ADC = 90°）、斜邊 AC 與對角 ∠CAD", en: "Auxiliary chords AC, AD giving right △ACD (∠ADC = 90°), hyp. AC & ∠CAD" },
+          theorem: { "zh-HK": "直角三角形正弦比 (sin ratio = opp. / hyp.)", en: "Sine ratio in right △ACD (sin = opp. / hyp.)" },
+          to: { "zh-HK": "CD = AC sin ∠CAD", en: "CD = AC sin ∠CAD" },
         },
         highlightId: "h-t-semi-adc",
         reasonChips: [
           {
-            id: "rc-20q22-l1",
-            label: { "zh-HK": "連 AD + 半圓直角 + 同弓形角", en: "Draw AD → right △ACD" },
+            id: "rc-20q22-l0",
+            label: { "zh-HK": "連 AC, AD 構直角 △ACD：CD = AC sin ∠CAD", en: "Draw AC, AD → CD = AC sin ∠CAD" },
             highlightId: "h-t-semi-adc",
           },
         ],
         unlockAuxOps: [
+          { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 },
           { op: "addSegment", a: "A", b: "D", role: "solution", solutionStep: 2 },
         ],
       },
       {
-        id: "20q22-l2",
-        layer: 2,
+        id: "20q22-l1-a",
+        layer: 1,
+        branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "合流已知：在直角 $\\triangle ACD$ 用斜邊 $AC$ 與 $\\angle CAD = 40^{\\circ}$ 建立 $CD = AC \\sin 40^{\\circ}$",
-          en: "Converged: hypotenuse $AC$ & $\\angle CAD = 40^{\\circ}$ give $CD = AC\\sin 40^{\\circ}$",
+          "zh-HK": "支線 A：由同弓形內的圓周角直接鎖定 $\\angle CAD = \\angle CED$",
+          en: "Branch A: angles in the same segment give $\\angle CAD = \\angle CED$",
         },
         questionPrompt: {
-          "zh-HK": "在直角 $\\triangle ACD$（直角在 $D$），相對於 $\\angle CAD = 40^{\\circ}$，目標邊 $CD$ 是對邊，斜邊是 $AC$，應選哪個三角比？",
-          en: "In $\\triangle ACD$ ($\\angle ADC = 90^{\\circ}$), $CD$ is opposite $\\angle CAD = 40^{\\circ}$ and $AC$ is the hypotenuse. Which trig ratio gives $CD$?",
+          "zh-HK": "在圓上，$\\angle CAD$ 與題幹已知的 $\\angle CED = 40^{\\circ}$ 共對哪一段弧？怎樣直接把 $40^{\\circ}$ 搬過來？",
+          en: "Which arc do $\\angle CAD$ and given $\\angle CED = 40^{\\circ}$ both subtend, transferring $40^{\\circ}$ directly?",
         },
         move: {
-          "zh-HK": "選對邊／斜邊即正弦！建立關係 $CD = AC \\sin \\angle CAD$，把直徑 $AC$ 與 $40^{\\circ}$ 代入即可解出 $CD$！",
-          en: "Opposite over hypotenuse is sine: $CD = AC\\sin\\angle CAD$, ready to substitute $AC$ and $40^{\\circ}$!",
+          "zh-HK": "兩隻圓周角同對劣弧 $\\overset{\\frown}{CD}$！由「同弓形內的圓周角」直接得出 $\\angle CAD = \\angle CED$，接通題幹已知角！",
+          en: "Both inscribed angles stand on minor arc $\\overset{\\frown}{CD}$, so angles in the same segment directly give $\\angle CAD = \\angle CED$!",
         },
         reasoning: {
-          from: { "zh-HK": "直角 △ACD、斜邊 AC 與對角 ∠CAD = 40°", en: "Right △ACD, hypotenuse AC & ∠CAD = 40°" },
-          theorem: { "zh-HK": "直角三角形正弦比 (sin ratio = opp. / hyp.)", en: "Sine ratio in right △ACD (sin = opp. / hyp.)" },
-          to: { "zh-HK": "CD = AC sin ∠CAD", en: "CD = AC sin ∠CAD" },
+          from: { "zh-HK": "同對劣弧 CD 的題幹圓周角 ∠CED = 40°", en: "Given inscribed ∠CED = 40° on minor arc CD" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "∠s in the same segment" },
+          to: { "zh-HK": "∠CAD = ∠CED", en: "∠CAD = ∠CED" },
         },
-        highlightId: "h-fwd-20q22-4",
+        highlightId: "h-t-same-seg",
         reasonChips: [
           {
-            id: "rc-20q22-l2",
-            label: { "zh-HK": "直角三角形正弦比：CD = AC sin 40°", en: "Sine ratio: CD = AC sin 40°" },
-            highlightId: "h-fwd-20q22-4",
+            id: "rc-20q22-l1a",
+            label: { "zh-HK": "同弓形內的圓周角 (∠CAD = ∠CED)", en: "∠s in the same segment (∠CAD = ∠CED)" },
+            highlightId: "h-t-same-seg",
+          },
+        ],
+      },
+      {
+        id: "20q22-l1-b",
+        layer: 1,
+        branch: "B",
+        kind: "given",
+        targetExpr: {
+          "zh-HK": "支線 B：由 $\\angle ABC = 90^{\\circ}$ 證 $AC$ 為直徑（得 $\\angle ADC = 90^{\\circ}$）並用畢氏定理表出 $AC$",
+          en: "Branch B: $\\angle ABC = 90^{\\circ}$ proves diameter $AC$ ($\\angle ADC = 90^{\\circ}$) & Pythagoras gives $AC$",
+        },
+        questionPrompt: {
+          "zh-HK": "題幹給了 $\\angle ABC = 90^{\\circ}$ 及 $AB = 10\\text{ cm}, BC = 5\\text{ cm}$。怎樣同時證明 $AC$ 是直徑（保證 $\\angle ADC = 90^{\\circ}$）並表出 $AC$ 的長度？",
+          en: "Given $\\angle ABC = 90^{\\circ}$, $AB = 10\\text{ cm}$, and $BC = 5\\text{ cm}$, how do we prove $AC$ is a diameter (giving $\\angle ADC = 90^{\\circ}$) and express $AC$?",
+        },
+        move: {
+          "zh-HK": "由「半圓上的圓周角逆定理」從 $\\angle ABC = 90^{\\circ}$ 反推 $AC$ 是直徑（再由「半圓上的圓周角」保證 $\\angle ADC = 90^{\\circ}$）；同時在直角 $\\triangle ABC$ 由「畢氏定理」表出 $AC = \\sqrt{AB^2 + BC^2}$！",
+          en: "By converse of angle in semi-circle, $\\angle ABC = 90^{\\circ}$ proves $AC$ is a diameter (hence $\\angle ADC = 90^{\\circ}$ by angle in semi-circle), while Pythagoras in $\\triangle ABC$ gives $AC = \\sqrt{AB^2 + BC^2}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "已知 ∠ABC = 90°、AB = 10 cm、BC = 5 cm", en: "Given ∠ABC = 90°, AB = 10 cm, BC = 5 cm" },
+          theorem: { "zh-HK": "半圓上的圓周角逆定理 + 半圓上的圓周角 + 畢氏定理", en: "converse of ∠ in semi-circle + ∠ in semi-circle + Pyth. theorem" },
+          to: { "zh-HK": "AC 為直徑（∠ADC = 90°）且 AC = √(AB² + BC²)", en: "AC is diameter (∠ADC = 90°) & AC = √(AB² + BC²)" },
+        },
+        highlightId: "h-t-diameter-ac",
+        reasonChips: [
+          {
+            id: "rc-20q22-l1b",
+            label: { "zh-HK": "半圓上的圓周角逆定理 + 畢氏定理表出 AC", en: "converse semi-circle + Pyth. for AC" },
+            highlightId: "h-t-diameter-ac",
           },
         ],
       },
@@ -931,7 +927,7 @@ export const WAVE_4_2020: LabPrototype[] = [
         title: { "zh-HK": "在直角 $\\triangle ACD$ 求得 $CD \\approx 7\\text{ cm}$", en: "Compute $CD = \\sqrt{125}\\sin 40^{\\circ} \\approx 7\\text{ cm}$" },
         latex: [
           "\\text{在 } \\triangle ACD \\text{ 中，}\\sin 40^{\\circ} = \\dfrac{CD}{AC}",
-          "CD = \\sqrt{125}\\sin 40^{\\circ} \\approx 7.186\\text{ cm} \\approx 7\\text{ cm} \\quad (\\text{選 C})",
+          "CD = \\sqrt{125}\\sin 40^{\\circ} \\approx 7.187\\text{ cm} \\approx 7\\text{ cm} \\quad (\\text{選 C})",
         ],
         explanation: {
           "zh-HK": "在直角 $\\triangle ACD$ 中，$CD$ 為 $40^{\\circ}$ 的對邊、$AC$ 為斜邊，故 $CD = \\sqrt{125} \\sin 40^{\\circ} \\approx 7.19 \\approx 7\\text{ cm}$（選 C）。",
@@ -974,7 +970,7 @@ export const WAVE_4_2020: LabPrototype[] = [
       {
         choice: "C",
         why: { "zh-HK": "正確答案：約 $7\\text{ cm}$。", en: "Correct: $\\approx 7\\text{ cm}$." },
-        check: { "zh-HK": "$\\sqrt{125}\\sin 40^{\\circ} \\approx 7.186\\text{ cm}$，準確至最接近整數為 $7\\text{ cm}$。", en: "$\\sqrt{125}\\sin 40^{\\circ} \\approx 7.186\\text{ cm}$ rounds to $7\\text{ cm}$." },
+        check: { "zh-HK": "$\\sqrt{125}\\sin 40^{\\circ} \\approx 7.187\\text{ cm}$，準確至最接近整數為 $7\\text{ cm}$。", en: "$\\sqrt{125}\\sin 40^{\\circ} \\approx 7.187\\text{ cm}$ rounds to $7\\text{ cm}$." },
       },
       {
         choice: "D",
@@ -1228,6 +1224,7 @@ export const WAVE_4_2020: LabPrototype[] = [
             highlightId: "h-t-acd-40",
           },
         ],
+        proofReasons: [{ id: "sides-opp-eq-angles", zh: "等角對邊相等", en: "sides opp. eq. ∠s" }],
       },
       {
         id: "t-isos-chain",
@@ -1267,8 +1264,8 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "Triangle $\\triangle BCE$ appears empty at first glance! Which two facts unlock $\\angle CBE$?",
         },
         move: {
-          "zh-HK": "分兩支齊下：支線 A 靠 $BC = AC = CD = CE$ 證明 $\\triangle BCE$ 是等腰三角形；支線 B 繞頂點 $C$ 用同頂角 $360^{\\circ}$ 減出 $\\angle BCE$！",
-          en: "Two branches converge: Branch A chains $BC = AC = CD = CE$; Branch B computes $\\angle BCE$ using angles at point $C$!",
+          "zh-HK": "在 $\\triangle BCE$ 只要證明 $BC = CE$（等腰三角形底角相等）並求得頂角 $\\angle BCE$，即可由三角形內角和表出 $\\angle CBE = \\frac{180^{\\circ} - \\angle BCE}{2}$！",
+          en: "In $\\triangle BCE$, proving $BC = CE$ (equal base angles) and finding apex $\\angle BCE$ determine $\\angle CBE = (180^{\\circ} - \\angle BCE)/2$ by angle sum of triangle!",
         },
         needsLabel: {
           "zh-HK": "邊長連鎖（支線 A）＋ 繞點 $C$ 算角（支線 B）",
@@ -1286,6 +1283,10 @@ export const WAVE_4_2020: LabPrototype[] = [
             label: { "zh-HK": "鎖定等腰 △BCE", en: "Isolate isosceles △BCE" },
             highlightId: "h-t-bce-chain",
           },
+        ],
+        proofReasons: [
+          { id: "base-isos", zh: "等腰三角形底角", en: "base ∠s, isos. △" },
+          { id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" },
         ],
       },
       {
@@ -1333,8 +1334,8 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "How are the three neighbouring angles around point $C$ ($\\angle ACB$, $\\angle ACD$, $\\angle DCE$) determined?",
         },
         move: {
-          "zh-HK": "由等邊三角形得 $\\angle ACB = 60^{\\circ}$、由 $\\triangle ACD$ 內角和得 $\\angle ACD$、題幹給 $\\angle DCE = 78^{\\circ}$；再用同頂角 $360^{\\circ}$ 減出 $\\angle BCE$，最後在等腰 $\\triangle BCE$ 算出底角 $\\angle CBE$！",
-          en: "Combine equilateral $\\angle ACB = 60^{\\circ}$, $\\angle ACD$ from $\\triangle ACD$, and given $\\angle DCE = 78^{\\circ}$ via angles at point $C$ ($360^{\\circ}$) to find $\\angle BCE$, then solve base angle $\\angle CBE$!",
+          "zh-HK": "由等邊三角形得 $\\angle ACB = 60^{\\circ}$、由 $\\triangle ACD$ 三角形內角和得 $\\angle ACD$、題幹給 $\\angle DCE = 78^{\\circ}$；再於點 $C$ 用同頂角 $360^{\\circ}$ 減出 $\\angle BCE$！",
+          en: "Combine equilateral $\\angle ACB = 60^{\\circ}$, $\\angle ACD$ by angle sum of $\\triangle ACD$, and given $\\angle DCE = 78^{\\circ}$ via angles at point $C$ ($360^{\\circ}$) to find $\\angle BCE$!",
         },
         reasoning: {
           from: { "zh-HK": "∠ACB = 60°、∠ACD (由 △ACD) 及 ∠DCE = 78°", en: "∠ACB = 60°, ∠ACD (from △ACD) & ∠DCE = 78°" },
@@ -1348,6 +1349,10 @@ export const WAVE_4_2020: LabPrototype[] = [
             label: { "zh-HK": "三角形內角和 + 同頂角 → 求 ∠BCE", en: "∠ sum of △ + ∠s at a pt. → ∠BCE" },
             highlightId: "h-fwd-20q20-3",
           },
+        ],
+        proofReasons: [
+          { id: "angles-at-pt", zh: "同頂角", en: "∠s at a pt." },
+          { id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" },
         ],
       },
     ],
@@ -1377,6 +1382,7 @@ export const WAVE_4_2020: LabPrototype[] = [
             },
           },
         ],
+        proofReasons: [{ id: "sides-opp-eq-angles", zh: "等角對邊相等", en: "sides opp. eq. ∠s" }],
       },
       {
         step: 2,
@@ -1399,6 +1405,7 @@ export const WAVE_4_2020: LabPrototype[] = [
             },
           },
         ],
+        proofReasons: [{ id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" }],
       },
       {
         step: 3,
@@ -1777,7 +1784,7 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "Need $\\mathrm{Area}(\\triangle BGH)$ and side ratio $BG : CD$",
         },
         reasoning: {
-          from: { "zh-HK": "BG ∥ CD、相似比 BG : CD 與 Area(△BGH)", en: "BG ∥ CD, ratio BG : CD & Area(△BGH)" },
+          from: { "zh-HK": "BG // CD、相似比 BG : CD 與 Area(△BGH)", en: "BG // CD, ratio BG : CD & Area(△BGH)" },
           theorem: { "zh-HK": "相似三角形 (AAA) + 相似圖形面積比 (ratio of areas = square of side ratio)", en: "Similar △s (AAA) + area ratio = (side ratio)²" },
           to: { "zh-HK": "目標面積 Area(△CDH)", en: "Target Area(△CDH)" },
         },
@@ -1841,7 +1848,7 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$\\triangle AEG \\sim \\triangle BFG$ (AAA) yields both $\\mathrm{Area}(\\triangle BFG)$ (by squared side ratio) and $AG : GB = 2 : 5$ (fixing $BG : CD$), completing the full relay to $\\mathrm{Area}(\\triangle CDH)$!",
         },
         reasoning: {
-          from: { "zh-HK": "AE ∥ BF、AE : BF = 2 : 5 與 Area(△AEG) = 48 cm²", en: "AE ∥ BF, AE : BF = 2 : 5 & Area(△AEG) = 48 cm²" },
+          from: { "zh-HK": "AE // BF、AE : BF = 2 : 5 與 Area(△AEG) = 48 cm²", en: "AE // BF, AE : BF = 2 : 5 & Area(△AEG) = 48 cm²" },
           theorem: { "zh-HK": "相似三角形 (AAA) + 相似圖形面積比 (ratio of areas)", en: "Similar △s (AAA) + area ratio = (side ratio)²" },
           to: { "zh-HK": "AG : GB = 2 : 5 與 Area(△BFG)", en: "AG : GB = 2 : 5 & Area(△BFG)" },
         },
@@ -1947,7 +1954,7 @@ export const WAVE_4_2020: LabPrototype[] = [
           "\\mathrm{Area}(\\triangle CDH) = 175 \\times \\left(\\dfrac{7}{5}\\right)^2 = 175 \\times \\dfrac{49}{25} = 343\\text{ cm}^2 \\quad (\\text{選 B})",
         ],
         explanation: {
-          "zh-HK": "在相似蝴蝶 $\\triangle CDH \\sim \\triangle BGH$ 中，邊比為 $7:5$，把 $\\triangle BGH = 175$ 乘上面積比 $\\frac{49}{25}$ 即得 $343\\text{ cm}^2$（選 B）。",
+          "zh-HK": "在相似蝴蝶 $\\triangle DCH \\sim \\triangle BGH$ 中，邊比為 $7:5$，把 $\\triangle BGH = 175$ 乘上面積比 $\\frac{49}{25}$ 即得 $343\\text{ cm}^2$（選 B）。",
           en: "Scaling $\\mathrm{Area}(\\triangle BGH) = 175$ by the area ratio $(\\frac{7}{5})^2 = \\frac{49}{25}$ yields $343\\text{ cm}^2$ (Option B).",
         },
         highlightId: "h-fwd-20q18-4",

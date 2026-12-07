@@ -20,7 +20,7 @@ export const WAVE_3_2022: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "兩條切線 $PA, QB$ 分別接在 $A, B$ 兩點，而所求 $\\angle BCD$ 在頂點 $C$。只要連輔助弦 $AC$ 把目標劈成 $\\angle ACD + \\angle ACB$：左切線 $PA$ 靠交錯弓形的圓周角直接送來 $\\angle ACD = 42^{\\circ}$；再連弦 $AB$ 圍出 $\\triangle ABC$，由圓內接四邊形對角互補得 $\\angle ABC = 101^{\\circ}$，右切線 $QB$ 送來 $\\angle BAC = 39^{\\circ}$，得出 $\\angle ACB = 40^{\\circ}$，相加即得 $82^{\\circ}$。",
+        "兩條切線 $PA, QB$ 分別接在 $A, B$ 兩點，而所求 $\\angle BCD$ 在頂點 $C$。只要連輔助弦 $AC$ 把目標劈成 $\\angle ACD + \\angle ACB$：右切線 $PA$ 靠交錯弓形的圓周角直接送來 $\\angle ACD = 42^{\\circ}$；再連弦 $AB$ 圍出 $\\triangle ABC$，由圓內接四邊形對角互補得 $\\angle ABC = 101^{\\circ}$，左切線 $QB$ 送來 $\\angle BAC = 39^{\\circ}$，得出 $\\angle ACB = 40^{\\circ}$，相加即得 $82^{\\circ}$。",
       en: "With tangents $PA$ at $A$ and $QB$ at $B$, draw auxiliary chord $AC$ to split target $\\angle BCD = \\angle ACD + \\angle ACB$. Tangent $PA$ gives $\\angle ACD = 42^{\\circ}$ by angle in the alternate segment; drawing $AB$ closes $\\triangle ABC$ where cyclic opposite angles give $\\angle ABC = 101^{\\circ}$ and tangent $QB$ gives $\\angle BAC = 39^{\\circ}$, leaving $\\angle ACB = 40^{\\circ}$ and $\\angle BCD = 82^{\\circ}$.",
     },
     stemSegments: [
@@ -388,6 +388,7 @@ export const WAVE_3_2022: LabPrototype[] = [
             },
           },
         ],
+        proofReasons: [{ id: "alt-segment", zh: "交錯弓形的圓周角", en: "∠ in alt. segment" }],
       },
       {
         step: 4,
@@ -761,7 +762,7 @@ export const WAVE_3_2022: LabPrototype[] = [
       {
         id: "t-radii",
         cue: {
-          "zh-HK": "補畫半徑 $OA$，配 $\\angle ABO = 36^{\\circ}$（半徑全等）",
+          "zh-HK": "補畫半徑 $OA$，配 $\\angle ABO = 36^{\\circ}$（半徑相等）",
           en: "Draw radius $OA$ with $\\angle ABO = 36^{\\circ}$ (equal radii)",
         },
         translation: {
@@ -1355,29 +1356,32 @@ export const WAVE_3_2022: LabPrototype[] = [
         id: "22q17-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：連輔助線 $PN$，將四邊形 $MNRP$ 拆為兩隻三角形", en: "Goal: draw $PN$ to convert quad $MNRP$ into two triangles" },
+        targetExpr: {
+          "zh-HK": "目標：連輔助線 $PN$，以同一單位 $m$ 表出 $\\triangle MNQ$、$\\triangle MNP$、$\\triangle PNR$，由 $\\mathrm{Area}(MNRP) = 59$ 解 $m$",
+          en: "Goal: draw $PN$, express $\\triangle MNQ, \\triangle MNP, \\triangle PNR$ in a common unit $m$, and solve $m$ from $\\mathrm{Area}(MNRP) = 59$",
+        },
         questionPrompt: {
-          "zh-HK": "已知只有四邊形 $MNRP = 59\\text{ cm}^2$，卻要配合兩條邊比例。連哪條線段能同時製造共用頂點與完整三角比較？",
-          en: "Only quad $MNRP = 59\\text{ cm}^2$ is given alongside side ratios. Which segment turns $MNRP$ into equal-height triangles?",
+          "zh-HK": "要求 $\\mathrm{Area}(\\triangle MNQ)$，卻只知四邊形 $\\mathrm{Area}(MNRP) = 59\\text{ cm}^2$ 與兩組邊比。連起哪條線段能把四邊形拆成兩隻三角形，好讓三塊面積統一寫成單位 $m$ 的倍數來解方程？",
+          en: "To find $\\mathrm{Area}(\\triangle MNQ)$ from $\\mathrm{Area}(MNRP) = 59\\text{ cm}^2$ and two side ratios, which auxiliary segment splits $MNRP$ so all three triangles share one common unit $m$?",
         },
         move: {
-          "zh-HK": "連輔助線 $PN$！將已知的四邊形拆成 $\\triangle MNP$ 與 $\\triangle PNR$，同時把 $\\triangle MNQ$ 併入 $\\triangle PNQ$ 中以對接底邊比 $3 : 4$！",
-          en: "Draw auxiliary segment $PN$! It splits $MNRP = \\triangle MNP + \\triangle PNR$ and pairs $\\triangle PNQ$ with $\\triangle PNR$!",
+          "zh-HK": "連輔助線 $PN$！將已知四邊形拆成 $\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59$；只要把 $\\triangle MNQ$、$\\triangle MNP$、$\\triangle PNR$ 三塊面積通分寫成同一單位 $m$ 的倍數，即可解出 $m$ 並得 $\\mathrm{Area}(\\triangle MNQ)$！",
+          en: "Draw auxiliary segment $PN$! This splits $\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59$; expressing $\\triangle MNQ$, $\\triangle MNP$, and $\\triangle PNR$ in one common unit $m$ then solves $m$ and $\\mathrm{Area}(\\triangle MNQ)$!",
         },
         needsLabel: {
-          "zh-HK": "在圖中分別以相同單位 $m$ 表示 $\\triangle MNQ$、$\\triangle MNP$ 與 $\\triangle PNR$",
-          en: "Express all three triangles using one common unit $m$",
+          "zh-HK": "分兩支由邊比取得兩組面積比：$\\triangle MNP : \\triangle MNQ$（支線 A）與 $\\triangle PNQ : \\triangle PNR$（支線 B）",
+          en: "Obtain $\\triangle MNP : \\triangle MNQ$ (Branch A) and $\\triangle PNQ : \\triangle PNR$ (Branch B)",
         },
         reasoning: {
-          from: { "zh-HK": "連對角線 PN，將已知四邊形 MNRP = 59 cm² 分拆", en: "Auxiliary segment PN splitting given quad MNRP = 59 cm²" },
+          from: { "zh-HK": "連輔助線 PN；以同一單位 m 表出 △MNQ、△MNP、△PNR 並代入 Area(MNRP) = 59", en: "Draw PN; express △MNQ, △MNP, △PNR in common unit m & equate Area(MNRP) = 59" },
           theorem: { "zh-HK": "面積分割 (area decomposition)", en: "Area decomposition" },
-          to: { "zh-HK": "Area(MNRP) = Area(△MNP) + Area(△PNR)", en: "Area(MNRP) = Area(△MNP) + Area(△PNR)" },
+          to: { "zh-HK": "由 Area(△MNP) + Area(△PNR) = 59 解出 m 並求 Area(△MNQ)", en: "Solve m from Area(△MNP) + Area(△PNR) = 59 to get Area(△MNQ)" },
         },
         highlightId: "h-b-22q17-l0",
         reasonChips: [
           {
             id: "rc-22q17-l0",
-            label: { "zh-HK": "連 PN 分拆面積 (MNRP = △MNP + △PNR)", en: "Draw PN & split area" },
+            label: { "zh-HK": "連 PN 分拆並統一單位 m (△MNP + △PNR = 59)", en: "Draw PN & unify unit m (△MNP + △PNR = 59)" },
             highlightId: "h-b-22q17-l0",
           },
         ],
@@ -1386,59 +1390,63 @@ export const WAVE_3_2022: LabPrototype[] = [
         ],
       },
       {
-        id: "22q17-l1",
+        id: "22q17-l1-a",
         layer: 1,
-        kind: "subgoal",
-        targetExpr: { "zh-HK": "通分兩組比例：以同一單位 $m$ 表示 $\\triangle MNQ$ 與 $\\triangle MNP$", en: "Unify $5:6$ and $3:4$: express $\\triangle MNQ$ and $\\triangle MNP$ in a common unit $m$" },
+        branch: "A",
+        kind: "given",
+        targetExpr: {
+          "zh-HK": "支線 A：由題幹 $PM : MQ = 5 : 6$ 得 $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = PM : MQ$",
+          en: "Branch A: stem $PM : MQ = 5 : 6$ gives $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = PM : MQ$",
+        },
         questionPrompt: {
-          "zh-HK": "沿 $PQ$ 兩塊面積比是 $PM : MQ = 5 : 6$，而合起的 $\\triangle PNQ$ 沿 $QR$ 又要配合 $QN : NR = 3 : 4$。怎樣統一兩組比例，讓三塊面積都不帶分數？",
-          en: "Along $PQ$ the area split is $5:6$, while the combined $\\triangle PNQ$ must also match $QN : NR = 3 : 4$ along $QR$. How do we unify both ratios without fractions?",
+          "zh-HK": "沿左斜邊 $PQ$ 看，$\\triangle MNP$ 與 $\\triangle MNQ$ 共用哪一個頂點？由已知 $PM : MQ = 5 : 6$ 可得出什麼面積比？",
+          en: "Along side $PQ$, which vertex do $\\triangle MNP$ and $\\triangle MNQ$ share, and what area ratio follows from $PM : MQ = 5 : 6$?",
         },
         move: {
-          "zh-HK": "先由共頂點 $N$ 同高得 $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = 5 : 6$，再將份數按 $QN$ 的比例數（$3$）放大通分，令 $\\triangle PNQ$ 同時是兩組比例的公倍數，全部以整數倍 $m$ 表示！",
-          en: "Use equal height from $N$ for $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = 5 : 6$, then scale the parts to match $QN$'s ratio ($3$) so $\\triangle PNQ$ is a clean multiple of both ratios in one common unit $m$!",
-        },
-        needsLabel: {
-          "zh-HK": "接著利用底邊比 $3 : 4$ 寫出 $\\triangle PNR$",
-          en: "Now use base ratio $3:4$ to express $\\triangle PNR$",
+          "zh-HK": "$\\triangle MNP$ 與 $\\triangle MNQ$ 共頂點 $N$ 同高，由「同高三角形面積比」直接得 $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = PM : MQ = 5 : 6$，接通題幹已知比例！",
+          en: "Sharing vertex $N$ (equal height), $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = PM : MQ = 5 : 6$ directly from the given ratio!",
         },
         reasoning: {
-          from: { "zh-HK": "沿 PQ 底邊比 PM : MQ = 5 : 6（共頂點 N 同高）", en: "Base ratio PM : MQ = 5 : 6 along PQ (shared vertex N)" },
-          theorem: { "zh-HK": "同高三角形面積比 = 底邊比 (areas of △s with same height)", en: "Area ratio of △s with equal height" },
-          to: { "zh-HK": "Area(△MNP) : Area(△MNQ) = 5 : 6（通分設單位 m）", en: "Area(△MNP) : Area(△MNQ) = 5 : 6 (unified in unit m)" },
+          from: { "zh-HK": "題幹底邊比 PM : MQ = 5 : 6（共頂點 N 同高）", en: "Given base ratio PM : MQ = 5 : 6 (shared vertex N)" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "Equal heights, area ratio = base ratio" },
+          to: { "zh-HK": "Area(△MNP) : Area(△MNQ) = PM : MQ", en: "Area(△MNP) : Area(△MNQ) = PM : MQ" },
         },
-        highlightId: "h-b-22q17-l1",
+        highlightId: "h-t-ratio-pq",
         reasonChips: [
           {
-            id: "rc-22q17-l1",
-            label: { "zh-HK": "沿 PQ 同高比 (5 : 6) + 通分設單位 m", en: "Equal height along PQ (5 : 6) + unit m" },
-            highlightId: "h-b-22q17-l1",
+            id: "rc-22q17-l1a",
+            label: { "zh-HK": "沿 PQ 同高三角形面積比 (PM : MQ = 5 : 6)", en: "Equal height along PQ (PM : MQ = 5 : 6)" },
+            highlightId: "h-t-ratio-pq",
           },
         ],
       },
       {
-        id: "22q17-l2",
-        layer: 2,
+        id: "22q17-l1-b",
+        layer: 1,
+        branch: "B",
         kind: "given",
-        targetExpr: { "zh-HK": "沿 $QR$ 表出 $\\triangle PNR$，再由 $\\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59\\text{ cm}^2$ 建立方程", en: "Express $\\triangle PNR$ along $QR$ and equate $\\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59\\text{ cm}^2$" },
+        targetExpr: {
+          "zh-HK": "支線 B：由題幹 $QN : NR = 3 : 4$ 得 $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = QN : NR$",
+          en: "Branch B: stem $QN : NR = 3 : 4$ gives $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = QN : NR$",
+        },
         questionPrompt: {
-          "zh-HK": "既然 $\\triangle PNQ = \\triangle MNQ + \\triangle MNP$ 且 $QN : NR = 3 : 4$，怎樣由共頂點 $P$ 同高表出 $\\triangle PNR$，並用已知四邊形面積 $59\\text{ cm}^2$ 定出每份單位 $m$？",
-          en: "Since $\\triangle PNQ = \\triangle MNQ + \\triangle MNP$ and $QN : NR = 3 : 4$, how does equal height from $P$ give $\\triangle PNR$ in terms of $m$, and how does $59\\text{ cm}^2$ determine $m$?",
+          "zh-HK": "沿底邊 $QR$ 看，合體後的 $\\triangle PNQ$ 與右側 $\\triangle PNR$ 共用哪個頂點？怎樣由 $QN : NR = 3 : 4$ 得出它們的面積比？",
+          en: "Along base $QR$, which vertex do combined $\\triangle PNQ$ and $\\triangle PNR$ share, and what area ratio follows from $QN : NR = 3 : 4$?",
         },
         move: {
-          "zh-HK": "沿 $QR$ 由共頂點 $P$ 同高得 $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = 3 : 4$，進而以 $m$ 表出 $\\triangle PNR$；再把四邊形內的 $\\triangle MNP$ 與 $\\triangle PNR$ 相加等於已知的 $59\\text{ cm}^2$，即可在下一步解出 $m$ 並代回求 $\\mathrm{Area}(\\triangle MNQ)$！",
-          en: "Equal height from $P$ along $QR$ gives $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = 3 : 4$, expressing $\\triangle PNR$ in terms of $m$. Equating $\\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59\\text{ cm}^2$ then solves $m$ and yields $\\mathrm{Area}(\\triangle MNQ)$ in Stage 4!",
+          "zh-HK": "$\\triangle PNQ$ 與 $\\triangle PNR$ 共頂點 $P$ 同高，由「同高三角形面積比」直接得 $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = QN : NR = 3 : 4$，接通題幹第二組已知比例，通分設單位 $m$ 即貫通全題！",
+          en: "Sharing vertex $P$ (equal height), $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = QN : NR = 3 : 4$ directly from the second given ratio, unifying all three regions in unit $m$!",
         },
         reasoning: {
-          from: { "zh-HK": "底邊比 QN : NR = 3 : 4（共頂點 P）與 Area(MNRP) = 59 cm²", en: "Base ratio QN : NR = 3 : 4 (vertex P) & Area(MNRP) = 59 cm²" },
-          theorem: { "zh-HK": "同高三角形面積比 + 面積和方程 (same-height ratio + area sum)", en: "Same-height area ratio + area equation" },
-          to: { "zh-HK": "以 m 表出 △PNR 並由 △MNP + △PNR = 59 解出 m", en: "Express △PNR in m & solve m from △MNP + △PNR = 59" },
+          from: { "zh-HK": "題幹底邊比 QN : NR = 3 : 4（共頂點 P 同高）", en: "Given base ratio QN : NR = 3 : 4 (shared vertex P)" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "Equal heights, area ratio = base ratio" },
+          to: { "zh-HK": "Area(△PNQ) : Area(△PNR) = QN : NR", en: "Area(△PNQ) : Area(△PNR) = QN : NR" },
         },
         highlightId: "h-t-ratio-qr",
         reasonChips: [
           {
-            id: "rc-22q17-l2",
-            label: { "zh-HK": "沿 QR 同高比 (3 : 4) + 四邊形面積方程", en: "Equal height along QR (3 : 4) + area equation" },
+            id: "rc-22q17-l1b",
+            label: { "zh-HK": "沿 QR 同高三角形面積比 (QN : NR = 3 : 4)", en: "Equal height along QR (QN : NR = 3 : 4)" },
             highlightId: "h-t-ratio-qr",
           },
         ],
@@ -1499,20 +1507,20 @@ export const WAVE_3_2022: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "將 $15m$ 與 $44m$ 相加解出 $m = 1\\text{ cm}^2$", en: "Sum $15m + 44m = 59$ to solve $m = 1$" },
+        title: { "zh-HK": "將 $15m$ 與 $44m$ 相加解出 $m = 1$", en: "Sum $15m + 44m = 59$ to solve $m = 1$" },
         latex: [
           "\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR)",
-          "15m + 44m = 59 \\implies 59m = 59 \\implies m = 1\\text{ cm}^2",
+          "15m + 44m = 59 \\implies 59m = 59 \\implies m = 1",
         ],
         explanation: {
-          "zh-HK": "把四邊形 $MNRP$ 內兩塊面積 $15m$ 與 $44m$ 相加，得 $59m = 59$，立即解出每份面積 $m = 1\\text{ cm}^2$。",
-          en: "Summing the two parts inside $MNRP$ gives $15m + 44m = 59m = 59$, yielding $m = 1\\text{ cm}^2$.",
+          "zh-HK": "把四邊形 $MNRP$ 內兩塊面積 $15m$ 與 $44m$ 相加，得 $59m = 59$，立即解出 $m = 1$。",
+          en: "Summing the two parts inside $MNRP$ gives $15m + 44m = 59m = 59$, yielding $m = 1$.",
         },
         highlightId: "h-fwd-22q17-3",
         reasonChips: [
           {
             id: "rc-22q17-f3",
-            label: { "zh-HK": "解出 m = 1 cm²", en: "Solve m = 1 cm²" },
+            label: { "zh-HK": "解出 m = 1", en: "Solve m = 1" },
             highlightId: "h-fwd-22q17-3",
             derivedOverlay: {
               polygons: [
@@ -1921,8 +1929,8 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Given equilateral $\\triangle ABC$ and $\\angle CBD = 38^{\\circ}$, how do we express $\\angle ABD$ to close the reasoning chain?",
         },
         move: {
-          "zh-HK": "由等邊三角形內角 $\\angle ABC = 60^{\\circ}$ 得 $\\angle ABD = 60^{\\circ} - \\angle CBD$；再經全等搬到 $\\angle CAE$ 並代入 $\\triangle ACE$ 外角公式 $\\angle AEB = 60^{\\circ} + \\angle CAE$，即可在下一步算出答案！",
-          en: "Equilateral angle $\\angle ABC = 60^{\\circ}$ gives $\\angle ABD = 60^{\\circ} - \\angle CBD$; congruence transfers it to $\\angle CAE$, and exterior angle $\\angle AEB = 60^{\\circ} + \\angle CAE$ finishes the calculation in Stage 4!",
+          "zh-HK": "由等邊三角形內角 $\\angle ABC = 60^{\\circ}$ 減去已知 $\\angle CBD$，直接表出 $\\angle ABD = 60^{\\circ} - \\angle CBD$，接通全題起點！",
+          en: "Equilateral corner $\\angle ABC = 60^{\\circ}$ minus given $\\angle CBD$ directly expresses $\\angle ABD = 60^{\\circ} - \\angle CBD$, closing the chain at the givens!",
         },
         reasoning: {
           from: { "zh-HK": "等邊 △ABC 內角 ∠ABC = 60° 與已知 ∠CBD = 38°", en: "Equilateral corner ∠ABC = 60° & given ∠CBD = 38°" },

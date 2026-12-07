@@ -722,8 +722,8 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "Since $ADE$ is straight, how does $\\angle EDF$ relate to given $\\angle ADC = 118^{\\circ}$?",
         },
         move: {
-          "zh-HK": "直線上的鄰角互補，直接寫出 $\\angle EDF = 180^{\\circ} - 118^{\\circ}$！",
-          en: "Adjacent angles on a straight line are supplementary, giving $\\angle EDF = 180^{\\circ} - 118^{\\circ}$!",
+          "zh-HK": "直線上的鄰角互補，直接寫出 $\\angle EDF = 180^{\\circ} - \\angle ADC$！",
+          en: "Adjacent angles on a straight line are supplementary, giving $\\angle EDF = 180^{\\circ} - \\angle ADC$!",
         },
         reasoning: {
           from: { "zh-HK": "直線 ADE 及已知 ∠ADC = 118°", en: "Straight line ADE & given ∠ADC = 118°" },
@@ -788,12 +788,12 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "How does rhombus $AD \\parallel BC$ connect given $\\angle ADC = 118^{\\circ}$ to centre angle $\\angle BCD$?",
         },
         move: {
-          "zh-HK": "同旁內角互補給出 $\\angle BCD = 180^{\\circ} - 118^{\\circ}$，除以 $2$ 得 $\\angle BED$，與支線 A 匯合於 $\\triangle DEF$ 內角和即貫通！",
-          en: "Interior angles give $\\angle BCD = 180^{\\circ} - 118^{\\circ}$; halving yields $\\angle BED$, which joins Branch A in $\\triangle DEF$!",
+          "zh-HK": "同旁內角互補給出 $\\angle BCD = 180^{\\circ} - \\angle ADC$，除以 $2$ 得 $\\angle BED$，與支線 A 匯合於 $\\triangle DEF$ 內角和即貫通！",
+          en: "Interior angles give $\\angle BCD = 180^{\\circ} - \\angle ADC$; halving yields $\\angle BED$, which joins Branch A in $\\triangle DEF$!",
         },
         reasoning: {
-          from: { "zh-HK": "菱形對邊 AD ∥ BC 及已知 ∠ADC = 118°", en: "Rhombus AD ∥ BC & given ∠ADC = 118°" },
-          theorem: { "zh-HK": "同旁內角 (int. ∠s, AD ∥ BC)", en: "Interior angles (int. ∠s, AD ∥ BC)" },
+          from: { "zh-HK": "菱形對邊 AD // BC 及已知 ∠ADC = 118°", en: "Rhombus AD // BC & given ∠ADC = 118°" },
+          theorem: { "zh-HK": "同旁內角 (int. ∠s, AD // BC)", en: "Interior angles (int. ∠s, AD // BC)" },
           to: { "zh-HK": "圓心角 ∠BCD = 180° − ∠ADC", en: "Centre angle ∠BCD = 180° − ∠ADC" },
         },
         highlightId: "h-fwd-16q22-2",
@@ -1133,8 +1133,8 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "With no side lengths given, which smallest corner triangle should we set as unit area $m$?",
         },
         move: {
-          "zh-HK": "設 $\\mathrm{Area}(\\triangle ADP) = m$！支線 A 用母子相似寫出 $\\mathrm{Area}(DEQP)$，支線 B 用單個正方形面積減去 $m$ 寫出 $\\mathrm{Area}(ABCP)$！",
-          en: "Let $\\mathrm{Area}(\\triangle ADP) = m$: Branch A gets $DEQP$ via nested similarity, Branch B gets $ABCP = \\text{square} - m$!",
+          "zh-HK": "設 $\\mathrm{Area}(\\triangle ADP) = m$！支線 A 用 $m$ 表示 $\\mathrm{Area}(DEQP)$，支線 B 用單個正方形面積減去 $m$ 表示 $\\mathrm{Area}(ABCP)$，兩者取比就能約去 $m$！",
+          en: "Let $\\mathrm{Area}(\\triangle ADP) = m$: Branch A expresses $\\mathrm{Area}(DEQP)$ in $m$, and Branch B expresses $\\mathrm{Area}(ABCP) = \\text{square} - m$, so taking their ratio cancels $m$!",
         },
         needsLabel: {
           "zh-HK": "分兩支用 $m$ 表示 $DEQP$ 與 $ABCP$",
@@ -1172,7 +1172,7 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "Ratio of areas equals $(AD:AE)^2$, giving $\\mathrm{Area}(\\triangle AEQ)$ in terms of $m$; subtracting $\\mathrm{Area}(\\triangle ADP) = m$ yields $\\mathrm{Area}(DEQP)$!",
         },
         reasoning: {
-          from: { "zh-HK": "DP ∥ EQ、AD : AE = 1 : 2 及 Area(△ADP) = m", en: "DP ∥ EQ, AD : AE = 1 : 2 & Area(△ADP) = m" },
+          from: { "zh-HK": "DP // EQ、AD : AE = 1 : 2 及 Area(△ADP) = m", en: "DP // EQ, AD : AE = 1 : 2 & Area(△ADP) = m" },
           theorem: { "zh-HK": "相似三角形面積比 (AAA) + 面積相減", en: "Ratio of areas of similar △s (AAA) + subtraction" },
           to: { "zh-HK": "Area(DEQP) = Area(△AEQ) − m", en: "Area(DEQP) = Area(△AEQ) − m" },
         },
@@ -1199,8 +1199,8 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "How does the largest triangle $\\triangle AHG$ give us the area of one square $ABCD$ in terms of $m$?",
         },
         move: {
-          "zh-HK": "對角線 $AG$ 把三個全等正方形拼成的大長方形 $ABGH$ 平分成兩個全等直角三角形！由相似三角形面積比 $(AD:AH)^2$ 先求 $\\mathrm{Area}(\\triangle AHG)$，乘以 $2$ 得整個長方形，再平分成 $3$ 份即得單個正方形面積！",
-          en: "Diagonal $AG$ halves the 3-square rectangle $ABGH$! Finding $\\mathrm{Area}(\\triangle AHG)$ via $(AD:AH)^2$, doubling for rectangle $ABGH$, and dividing by $3$ gives one square's area!",
+          "zh-HK": "對角線 $AG$ 把三個全等正方形拼成的大長方形 $ABGH$ 平分成兩個全等直角三角形！只要先求大三角形 $\\mathrm{Area}(\\triangle AHG)$，乘以 $2$ 得整個長方形，再平分成 $3$ 份即得單個正方形面積！",
+          en: "Diagonal $AG$ halves the 3-square rectangle $ABGH$! Once we find $\\mathrm{Area}(\\triangle AHG)$, doubling for rectangle $ABGH$ and dividing by $3$ gives one square's area!",
         },
         needsLabel: {
           "zh-HK": "由 $\\triangle ADP \\sim \\triangle AHG$ 求 $\\mathrm{Area}(\\triangle AHG)$，進而推算單個正方形面積",
@@ -1238,7 +1238,7 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "Subtracting $\\mathrm{Area}(\\triangle ADP) = m$ from one square gives $\\mathrm{Area}(ABCP)$; taking the ratio with Branch A's $\\mathrm{Area}(DEQP)$ cancels $m$!",
         },
         reasoning: {
-          from: { "zh-HK": "DP ∥ HG、AD : AH = 1 : 3 及 Area(△ADP) = m", en: "DP ∥ HG, AD : AH = 1 : 3 & Area(△ADP) = m" },
+          from: { "zh-HK": "DP // HG、AD : AH = 1 : 3 及 Area(△ADP) = m", en: "DP // HG, AD : AH = 1 : 3 & Area(△ADP) = m" },
           theorem: { "zh-HK": "相似三角形面積比 (AAA) + 面積相減", en: "Ratio of areas of similar △s (AAA) + subtraction" },
           to: { "zh-HK": "Area(△AHG) → Area(ABCD) → Area(ABCP)", en: "Area(△AHG) → Area(ABCD) → Area(ABCP)" },
         },
@@ -1654,8 +1654,8 @@ export const WAVE_6_2016: LabPrototype[] = [
           en: "With $AB = 24$, $BD = 32$, $AD = 40$, which theorem proves $\\angle ABD = 90^{\\circ}$ and unlocks right $\\triangle BCD$?",
         },
         move: {
-          "zh-HK": "由畢氏定理的逆定理驗證 $24^2 + 32^2 = 40^2$ 得 $\\angle ABD = 90^{\\circ}$，經直線鄰角傳至 $\\angle CBD = 90^{\\circ}$，最後在 $\\triangle BCD$ 用畢氏定理 $BC = \\sqrt{68^2 - 32^2}$ 即貫通！",
-          en: "Converse of Pyth. theorem confirms $24^2 + 32^2 = 40^2 \\implies \\angle ABD = \\angle CBD = 90^{\\circ}$, unlocking $BC = \\sqrt{68^2 - 32^2}$ and completing the chain!",
+          "zh-HK": "利用已知三邊 $AB$、$BD$、$AD$ 驗證 $AB^2 + BD^2 = AD^2$，由畢氏定理的逆定理即可證得 $\\angle ABD = 90^{\\circ}$！",
+          en: "Verify $AB^2 + BD^2 = AD^2$ from the three given sides of $\\triangle ABD$; by the converse of Pyth. theorem, this proves $\\angle ABD = 90^{\\circ}$!",
         },
         reasoning: {
           from: { "zh-HK": "△ABD 三邊 AB = 24、BD = 32、AD = 40", en: "Three sides of △ABD: AB = 24, BD = 32, AD = 40" },

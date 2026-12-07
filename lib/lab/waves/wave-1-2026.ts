@@ -345,8 +345,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Converges on bridge angle $\\angle TCE$",
         },
         reasoning: {
-          from: { "zh-HK": "AB ∥ TC，截線 AC", en: "AB ∥ TC with transversal AC" },
-          theorem: { "zh-HK": "平行線內錯角 (alt. ∠s, AB ∥ TC)", en: "alt. ∠s, AB ∥ TC" },
+          from: { "zh-HK": "AB // TC，截線 AC", en: "AB // TC with transversal AC" },
+          theorem: { "zh-HK": "平行線內錯角 (alt. ∠s, AB // TC)", en: "alt. ∠s, AB // TC" },
           to: { "zh-HK": "∠BAC = ∠TCE", en: "∠BAC = ∠TCE" },
         },
         highlightId: "h-alt-angles-ac",
@@ -1227,7 +1227,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Split into Branch A: $\\mathrm{Area}(\\triangle EDC)$ and Branch B: ratio $EF : CD$",
         },
         reasoning: {
-          from: { "zh-HK": "EF ∥ AB ∥ DC，△EFC 與 △EDC 同高", en: "EF ∥ DC gives equal height for △EFC & △EDC" },
+          from: { "zh-HK": "EF // AB // DC，△EFC 與 △EDC 同高", en: "EF // DC gives equal height for △EFC & △EDC" },
           theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "equal heights, area ratio = base ratio" },
           to: { "zh-HK": "Area(△EFC) : Area(△EDC) = EF : DC", en: "Area(△EFC) : Area(△EDC) = EF : DC" },
         },
@@ -1307,7 +1307,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "From two pairs of alternate angles, $\\triangle EBF \\sim \\triangle BDA$ (AAA), so $\\frac{EF}{AB} = \\frac{BE}{BD}$. Combining this with $AB : CD = 3 : 5$ (using a common integer multiple of $k$ in Stage 4) directly determines $EF : CD$!",
         },
         reasoning: {
-          from: { "zh-HK": "AB ∥ EF、AD ∥ BF、BE : ED = 2 : 3 與 AB : CD = 3 : 5", en: "AB ∥ EF, AD ∥ BF, BE : ED = 2 : 3 & AB : CD = 3 : 5" },
+          from: { "zh-HK": "AB // EF、AD // BF、BE : ED = 2 : 3 與 AB : CD = 3 : 5", en: "AB // EF, AD // BF, BE : ED = 2 : 3 & AB : CD = 3 : 5" },
           theorem: { "zh-HK": "平行線內錯角 + 相似三角形對應邊 (AAA + corr. sides, ∼ △s)", en: "alt. ∠s + AAA + corr. sides, ∼ △s" },
           to: { "zh-HK": "由 EF / AB = BE / BD 串連得出 EF : CD", en: "Link EF / AB = BE / BD to get EF : CD" },
         },
@@ -1348,7 +1348,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$\\triangle BCD$ and $\\triangle ABD$ sit between parallel lines $AB \\parallel DC$, sharing the same height! Thus $\\mathrm{Area}(\\triangle BCD) : \\mathrm{Area}(\\triangle ABD) = CD : AB = 5 : 3$, tying directly to the given $225\\text{ cm}^2$.",
         },
         reasoning: {
-          from: { "zh-HK": "AB ∥ DC、AB : CD = 3 : 5 與 Area(△ABD) = 225 cm²", en: "AB ∥ DC, AB : CD = 3 : 5 & Area(△ABD) = 225 cm²" },
+          from: { "zh-HK": "AB // DC、AB : CD = 3 : 5 與 Area(△ABD) = 225 cm²", en: "AB // DC, AB : CD = 3 : 5 & Area(△ABD) = 225 cm²" },
           theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "equal heights, area ratio = base ratio" },
           to: { "zh-HK": "鎖定 Area(△BCD)（支線 A 閉合）", en: "Determine Area(△BCD) (Branch A closes)" },
         },
@@ -2089,7 +2089,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$\\angle POT=82^{\\circ}$ & $\\angle PTQ=104^{\\circ}$ (same-segment shift)",
         },
         translation: {
-          "zh-HK": "目標 $\\angle QSR$ 對著弧 $QR$，只要連弦 $PQ$ 就等於同弓形的圓周角 $\\angle QPR$；而在頂點 $P$ 剛好夾出 $\\angle QPR = \\angle OPQ - \\angle OPT$！",
+          "zh-HK": "目標 $\\angle QSR$ 對著弧 $QR$，只要連弦 $PQ$ 就等於同弓形內的圓周角 $\\angle QPR$；而在頂點 $P$ 剛好夾出 $\\angle QPR = \\angle OPQ - \\angle OPT$！",
           en: "Target $\\angle QSR$ subtends arc $QR$; drawing $PQ$ shifts it to $\\angle QPR = \\angle OPQ - \\angle OPT$ right at vertex $P$!",
         },
         figureAction: {
@@ -2100,7 +2100,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-q25-t3",
-            label: { "zh-HK": "補連 PQ 與同弓形的圓周角", en: "Chord PQ & angles in the same segment" },
+            label: { "zh-HK": "補連 PQ 與同弓形內的圓周角", en: "Chord PQ & angles in the same segment" },
             highlightId: "h-s2-same-seg",
           },
         ],
@@ -2133,7 +2133,7 @@ export const WAVE_1_2026: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-q25-l0",
-            label: { "zh-HK": "連弦 PQ 與同弓形的圓周角", en: "Chord PQ & ∠s in the same segment" },
+            label: { "zh-HK": "連弦 PQ 與同弓形內的圓周角", en: "Chord PQ & ∠s in the same segment" },
             highlightId: "h-s2-same-seg",
           },
         ],
@@ -2154,12 +2154,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Ray $PR$ ($PT$) lies cleanly between $PO$ and $PQ$, so we just need $\\angle OPQ$ and $\\angle OPT$!",
         },
         move: {
-          "zh-HK": "拆成兩條支線：支線 A 找等腰底角 $\\angle OPQ$；支線 B 找小角 $\\angle OPT$。",
-          en: "Split into two branches: Branch A finds base angle $\\angle OPQ$; Branch B finds $\\angle OPT$.",
+          "zh-HK": "拆成兩條支線：支線 A 找大角 $\\angle OPQ$；支線 B 找小角 $\\angle OPT$。",
+          en: "Split into two branches: Branch A finds $\\angle OPQ$; Branch B finds $\\angle OPT$.",
         },
         needsLabel: {
-          "zh-HK": "分別對接等腰 $\\triangle OPQ$ 與 $\\triangle OPT$",
-          en: "Connect to isosceles $\\triangle OPQ$ and $\\triangle OPT$",
+          "zh-HK": "分別對接 $\\triangle OPQ$ 與 $\\triangle OPT$",
+          en: "Connect to $\\triangle OPQ$ and $\\triangle OPT$",
         },
         reasoning: {
           from: { "zh-HK": "射線 PR (PT) 位於 PO 與 PQ 之間", en: "Ray PR (PT) lies between PO and PQ" },
@@ -2763,7 +2763,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Apply Pythagoras in $\\triangle DCE$ for $DE$",
         },
         reasoning: {
-          from: { "zh-HK": "DC ∥ BF、對頂角與直角；已知 BE = 12、CE = 4", en: "DC ∥ BF, vert. opp. & right ∠s; BE = 12, CE = 4" },
+          from: { "zh-HK": "DC // BF、對頂角與直角；已知 BE = 12、CE = 4", en: "DC // BF, vert. opp. & right ∠s; BE = 12, CE = 4" },
           theorem: { "zh-HK": "沙漏相似 + 對應邊成比例 (AAA + corr. sides, ∼ △s)", en: "AAA + corr. sides, ∼ △s" },
           to: { "zh-HK": "EF / DE = BE / CE（轉求 DE）", en: "EF / DE = BE / CE (reduce to finding DE)" },
         },
@@ -2839,8 +2839,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           "\\dfrac{EF}{DE} = \\dfrac{BE}{CE} = \\dfrac{12}{4} = 3",
         ],
         explanation: {
-          "zh-HK": "因 $DC \\parallel AF$，$\\angle FBE = \\angle DCE = 90^{\\circ}$ 且對頂角相等，得相似比 $3:1$。",
-          en: "Since $DC \\parallel AF$, $\\triangle FBE \\sim \\triangle DCE$ (AAA) with scale factor $3:1$.",
+          "zh-HK": "因長方形內角及直線 $ABF$ 得 $\\angle FBE = \\angle DCE = 90^{\\circ}$、對頂角 $\\angle FEB = \\angle DEC$，且由 $DC \\parallel AF$ 得內錯角 $\\angle BFE = \\angle CDE$，故 $\\triangle FBE \\sim \\triangle DCE$（AAA），相似比 $3:1$。",
+          en: "Rectangle corner & straight line $ABF$ give $\\angle FBE = \\angle DCE = 90^{\\circ}$, vertically opposite $\\angle FEB = \\angle DEC$, and $DC \\parallel AF$ gives alternate angles, so $\\triangle FBE \\sim \\triangle DCE$ (AAA) with scale factor $3:1$.",
         },
         highlightId: "h-hourglass",
         reasonChips: [

@@ -183,63 +183,23 @@ export const WAVE_2_2024: LabPrototype[] = [
         id: "24q38-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：求 $\\angle CBE$", en: "Goal: find $\\angle CBE$" },
+        targetExpr: { "zh-HK": "目標：求 $\\angle CBE$（連弦 $CD$ 轉移成外角 $\\angle CDP$）", en: "Goal: find $\\angle CBE$ (join $CD$, transfer to $\\angle CDP$)" },
         questionPrompt: {
-          "zh-HK": "直接盯著 $\\angle CBE$，在 $\\triangle BCE$ 內只見 $\\angle ACB$ 並不完整，沒有切點 $A$ 的資料。",
-          en: "Looking only around $\\angle CBE$ leaves us isolated from the tangent at $A$.",
+          "zh-HK": "直接盯著 $\\angle CBE$ 與切點 $A$ 隔太遠；$B, C, D, E$ 四點共圓，連輔助弦 $CD$ 後外角 $\\angle CDP$ 與目標有何關係？",
+          en: "$\\angle CBE$ is isolated from tangent $TA$, yet $B, C, D, E$ are concyclic—if we join chord $CD$, how does exterior $\\angle CDP$ relate to $\\angle CBE$?",
         },
         move: {
-          "zh-HK": "留意 $B, C, D, E$ 都在圓周上——連起弦 $CD$ 把它包成圓內接四邊形，就能用外角搬家！",
-          en: "Points $B, C, D, E$ lie on the circle—join chord $CD$ to form a cyclic quadrilateral and move the angle!",
+          "zh-HK": "連輔助弦 $CD$ 構成圓內接四邊形 $BCDE$！由「圓內接四邊形外角」得 $\\angle CBE = \\angle CDP$，把目標搬進左側 $\\triangle PCD$。",
+          en: "Join auxiliary chord $CD$ to form cyclic quad $BCDE$! By ext. $\\angle$, cyclic quad., $\\angle CBE = \\angle CDP$, shifting our goal into $\\triangle PCD$.",
         },
         needsLabel: {
-          "zh-HK": "連輔助弦 $CD$ 形成圓內接四邊形 $BCDE$",
-          en: "Draw chord $CD$ to unlock cyclic quadrilateral $BCDE$",
+          "zh-HK": "轉進左側 $\\triangle PCD$ 求 $\\angle CDP$（已知 $\\angle CPD = 29^{\\circ}$）",
+          en: "Move into $\\triangle PCD$ to find $\\angle CDP$ (given $\\angle CPD = 29^{\\circ}$)",
         },
         reasoning: {
           from: {
-            "zh-HK": "連輔助弦 CD 形成圓內接四邊形 BCDE",
-            en: "Draw chord CD to form cyclic quad BCDE",
-          },
-          theorem: {
-            "zh-HK": "圓內接四邊形外角 (ext. ∠, cyclic quad.)",
-            en: "ext. ∠, cyclic quad.",
-          },
-          to: {
-            "zh-HK": "將目標 ∠CBE 轉化為求外角 ∠CDP",
-            en: "Reduce target ∠CBE to exterior ∠CDP",
-          },
-        },
-        highlightId: "h-target",
-        reasonChips: [
-          {
-            id: "rc-24q38-l0",
-            label: { "zh-HK": "所求角 ∠CBE", en: "Target ∠CBE" },
-            highlightId: "h-target",
-          },
-        ],
-      },
-      {
-        id: "24q38-l1",
-        layer: 1,
-        kind: "subgoal",
-        targetExpr: { "zh-HK": "圓內接四邊形搬家：求 $\\angle CDP$", en: "Cyclic transfer: find $\\angle CDP$" },
-        questionPrompt: {
-          "zh-HK": "連輔助線 $CD$ 後，$BCDE$ 變成圓內接四邊形，邊 $ED$ 延出去的 $\\angle CDP$ 對準目標 $\\angle CBE$。",
-          en: "With chord $CD$ drawn, $BCDE$ is cyclic and exterior angle $\\angle CDP$ mirrors $\\angle CBE$.",
-        },
-        move: {
-          "zh-HK": "由「圓內接四邊形外角等於內對角」，把求 $\\angle CBE$ 直接換成在左側求 $\\angle CDP$。",
-          en: "Convert $\\angle CBE$ to exterior angle $\\angle CDP$ on the left triangle $\\triangle PCD$.",
-        },
-        needsLabel: {
-          "zh-HK": "轉進左側 $\\triangle PCD$，配合已知 $\\angle CPD = 29^{\\circ}$",
-          en: "Move into $\\triangle PCD$ where $\\angle CPD = 29^{\\circ}$ is given",
-        },
-        reasoning: {
-          from: {
-            "zh-HK": "圓內接四邊形 BCDE 外角 ∠CDP",
-            en: "Exterior ∠CDP of cyclic quad BCDE",
+            "zh-HK": "連輔助弦 CD 形成圓內接四邊形 BCDE，外角為 ∠CDP",
+            en: "Draw chord CD to form cyclic quad BCDE with ext. ∠CDP",
           },
           theorem: {
             "zh-HK": "圓內接四邊形外角 (ext. ∠, cyclic quad.)",
@@ -253,8 +213,8 @@ export const WAVE_2_2024: LabPrototype[] = [
         highlightId: "h-t-cyclic",
         reasonChips: [
           {
-            id: "rc-24q38-l1",
-            label: { "zh-HK": "圓內接四邊形外角 / ext. ∠, cyclic quad.", en: "ext. ∠, cyclic quad." },
+            id: "rc-24q38-l0",
+            label: { "zh-HK": "連 CD + 圓內接四邊形外角", en: "Chord CD + ext. ∠, cyclic quad." },
             highlightId: "h-t-cyclic",
           },
         ],
@@ -263,8 +223,8 @@ export const WAVE_2_2024: LabPrototype[] = [
         ],
       },
       {
-        id: "24q38-l2",
-        layer: 2,
+        id: "24q38-l1",
+        layer: 1,
         kind: "subgoal",
         targetExpr: { "zh-HK": "在 $\\triangle PCD$ 用外角：求 $\\angle BCD$", en: "In $\\triangle PCD$: find $\\angle BCD$" },
         questionPrompt: {
@@ -296,15 +256,15 @@ export const WAVE_2_2024: LabPrototype[] = [
         highlightId: "h-t-produced",
         reasonChips: [
           {
-            id: "rc-24q38-l2",
+            id: "rc-24q38-l1",
             label: { "zh-HK": "三角形外角 / ext. ∠ of △PCD", en: "ext. ∠ of △PCD" },
             highlightId: "h-t-produced",
           },
         ],
       },
       {
-        id: "24q38-l3",
-        layer: 3,
+        id: "24q38-l2",
+        layer: 2,
         kind: "given",
         targetExpr: { "zh-HK": "切線收尾：由 $\\angle DAT$ 求 $\\angle ACD$", en: "Tangent link: find $\\angle ACD$" },
         questionPrompt: {
@@ -332,7 +292,7 @@ export const WAVE_2_2024: LabPrototype[] = [
         highlightId: "h-t-tangent",
         reasonChips: [
           {
-            id: "rc-24q38-l3",
+            id: "rc-24q38-l2",
             label: { "zh-HK": "交錯弓形的圓周角 / ∠ in alt. segment", en: "∠ in alt. segment" },
             highlightId: "h-t-tangent",
           },
@@ -345,7 +305,7 @@ export const WAVE_2_2024: LabPrototype[] = [
         title: { "zh-HK": "連 $CD$，由交錯弓形的圓周角求 $\\angle ACD$", en: "Join $CD$ and find $\\angle ACD$" },
         latex: "\\angle ACD = \\angle DAT = 55^{\\circ}",
         explanation: {
-          "zh-HK": "$TA$ 切圓於 $A$，弦 $AD$ 與切線夾出 $55^{\\circ}$，同弧圓周角 $\\angle ACD$ 相等。",
+          "zh-HK": "$TA$ 切圓於 $A$，弦 $AD$ 與切線夾出 $55^{\\circ}$，交錯弓形的圓周角 $\\angle ACD$ 相等。",
           en: "Tangent $TA$ and chord $AD$ give alternate-segment angle $\\angle ACD = \\angle DAT = 55^{\\circ}$.",
         },
         highlightId: "h-fwd-24q38-1",
@@ -833,7 +793,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Since $O$ is the centre, radii $OA = OB$!",
         },
         move: {
-          "zh-HK": "等腰 $\\triangle OAB$ 兩底角相等，直接讀出 $\\angle OAB = \\angle OBA$（已知 $46^{\\circ}$），由此沿兩次三角形外角一路推回 $\\angle BOP$ 與目標 $\\angle APD$！",
+          "zh-HK": "等腰 $\\triangle OAB$ 兩底角相等，直接讀出 $\\angle OAB = \\angle OBA$（已知 $46^{\\circ}$），由此代回上層鎖定 $\\angle BOP$ 與目標 $\\angle APD$！",
           en: "Base angles of isosceles $\\triangle OAB$ give $\\angle OAB = \\angle OBA$ (given $46^{\\circ}$), closing the chain back through $\\angle BOP$ to target $\\angle APD$!",
         },
         reasoning: {
@@ -1335,38 +1295,38 @@ export const WAVE_2_2024: LabPrototype[] = [
         id: "24q17-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "右支線：求 $\\mathrm{Area}(MFGH)$ 與 $\\mathrm{Area}(\\triangle BFG)$", en: "Branch B: find Area($MFGH$) via △BFG" },
+        targetExpr: { "zh-HK": "以 $\\mathrm{Area}(\\triangle BFG)$ 為橋樑：同時串連 $MFGH$ 與 $AMFE$", en: "Bridge via $\\mathrm{Area}(\\triangle BFG)$ for both $MFGH$ and $AMFE$" },
         questionPrompt: {
-          "zh-HK": "注意 $\\mathrm{Area}(MFGH) = \\mathrm{Area}(\\triangle BFG) - \\mathrm{Area}(\\triangle BMH)$，而題目已經給了 $\\mathrm{Area}(\\triangle BMH) = 4$。",
-          en: "$\\mathrm{Area}(MFGH) = \\mathrm{Area}(\\triangle BFG) - \\mathrm{Area}(\\triangle BMH)$, where $\\triangle BMH = 4$.",
+          "zh-HK": "上層拆出 $\\mathrm{Area}(AMFE)$ 與 $\\mathrm{Area}(MFGH)$，如何把兩塊面積都掛到同一基準 $\\mathrm{Area}(\\triangle BFG)$ 上？",
+          en: "How can both $\\mathrm{Area}(MFGH)$ and $\\mathrm{Area}(AMFE)$ be expressed directly from $\\mathrm{Area}(\\triangle BFG)$?",
         },
         move: {
-          "zh-HK": "由 $AM \\parallel EF$ 得 $\\triangle BMH \\sim \\triangle BFG$，一旦算出 $BF:BM$ 邊長份數比，平方就得出 $\\mathrm{Area}(\\triangle BFG)$！",
-          en: "Since $AM \\parallel EF$, $\\triangle BMH \\sim \\triangle BFG$: once $BF:BM$ is found, squaring it gives $\\mathrm{Area}(\\triangle BFG)$!",
+          "zh-HK": "一邊由 $AM \\parallel EF$ 得 $\\triangle BMH \\sim \\triangle BFG$，用相似面積比 $(BF:BM)^2$ 配合已知 $\\mathrm{Area}(\\triangle BMH) = 4$ 鎖定 $\\mathrm{Area}(\\triangle BFG)$（扣 $4$ 即得 $MFGH$）；另一邊由全等 $\\triangle EDG \\cong \\triangle FCG$（AAS）定出高比 $CG:CD$，把 $\\mathrm{Area}(\\triangle BFG)$ 換算成 $\\mathrm{Area}(AMFE)$！",
+          en: "$AM \\parallel EF$ gives $\\triangle BMH \\sim \\triangle BFG$ so $(BF:BM)^2$ locks $\\mathrm{Area}(\\triangle BFG)$ (and $MFGH = \\triangle BFG - 4$), while $\\triangle EDG \\cong \\triangle FCG$ (AAS) fixes height ratio $CG:CD$ to scale $\\triangle BFG$ to $\\mathrm{Area}(AMFE)$!",
         },
         needsLabel: {
-          "zh-HK": "從平行四邊形 $AMFE$ 對邊相等得出 $MF = AE$，進而定出底邊比 $BF:BM$",
-          en: "Use parallelogram $AMFE$ ($MF = AE$) to determine side ratio $BF:BM$",
+          "zh-HK": "還欠各段份數比（$BF:BM$ 及驗證 $CF = ED$），從正方形與平行四邊形對邊推出",
+          en: "Still need segment part ratios ($BF:BM$ and $CF = ED$) from square & parallelogram givens",
         },
         reasoning: {
           from: {
-            "zh-HK": "AM ∥ EF 得 △BMH ∼ △BFG，配合底邊比 BF:BM 及已知 Area(△BMH) = 4",
-            en: "AM ∥ EF gives △BMH ∼ △BFG with ratio BF:BM & given Area(△BMH) = 4",
+            "zh-HK": "AM // EF 得 △BMH ∼ △BFG（已知 △BMH = 4），及待證 △EDG ≅ △FCG 定出高比 CG:CD",
+            en: "AM // EF gives △BMH ∼ △BFG (given △BMH = 4) & △EDG ≅ △FCG fixes height ratio CG:CD",
           },
           theorem: {
-            "zh-HK": "相似三角形面積比 = 邊長比平方",
-            en: "Area ratio of similar △s = (side ratio)²",
+            "zh-HK": "相似三角形面積比 + 全等三角形 (AAS)",
+            en: "Area ratio of similar △s + congruent △s (AAS)",
           },
           to: {
-            "zh-HK": "先求 Area(△BFG)，再扣去 Area(△BMH) 得 Area(MFGH)",
-            en: "Find Area(△BFG), then subtract Area(△BMH) for Area(MFGH)",
+            "zh-HK": "由 Area(△BFG) 同時決定 Area(MFGH) 與 Area(AMFE)（轉求份數比 BF:BM 及 CF = ED）",
+            en: "Determine both Area(MFGH) & Area(AMFE) from Area(△BFG) (need BF:BM & CF = ED)",
           },
         },
         highlightId: "h-t-sim",
         reasonChips: [
           {
             id: "rc-24q17-l1",
-            label: { "zh-HK": "相似面積比 = 邊比平方", en: "Area ratio = (side ratio)²" },
+            label: { "zh-HK": "相似面積比 + △EDG ≅ △FCG (AAS)", en: "Area ratio of ~ △s + AAS" },
             highlightId: "h-t-sim",
           },
         ],
@@ -1375,34 +1335,34 @@ export const WAVE_2_2024: LabPrototype[] = [
         id: "24q17-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "左支線：用一份面積鎖定 $\\mathrm{Area}(AMFE)$", en: "Branch A: scale from △BFG to Area(AMFE)" },
+        targetExpr: { "zh-HK": "接通已知：設邊長份數，算出 $BF:BM$ 與 $CF = ED$", en: "Reach givens: derive part ratios $BF:BM$ and $CF = ED$" },
         questionPrompt: {
-          "zh-HK": "知道了 $\\mathrm{Area}(\\triangle BFG)$ 後，怎麼換算到平行四邊形 $AMFE$ 的真實面積？",
-          en: "How does $\\mathrm{Area}(\\triangle BFG)$ give the true scale of parallelogram $AMFE$?",
+          "zh-HK": "題幹只給 $AE:ED = 3:1$、$M$ 為 $BC$ 中點及 $EF \\parallel AM$，如何一次定出 $BF:BM$ 與 $CF = ED$？",
+          en: "From $AE:ED = 3:1$, midpoint $M$ of $BC$, and $EF \\parallel AM$, how do we fix $BF:BM$ and $CF = ED$?",
         },
         move: {
-          "zh-HK": "由平行四邊形對邊相等推出 $CF = ED$，配 $AD \\parallel BF$ 得 $\\triangle EDG \\cong \\triangle FCG$（AAS），鎖定 $G$ 為 $CD$ 中點（$CG = DG$）！由此比較 $\\triangle BFG$（底 $BF$、高 $CG$）與平行四邊形 $AMFE$（底 $AE$、高 $CD$）的份數乘積，即可由 $\\mathrm{Area}(\\triangle BFG)$ 換算 $\\mathrm{Area}(AMFE)$！",
-          en: "Parallelogram opposite sides give $CF = ED$, so $AD \\parallel BF$ yields $\\triangle EDG \\cong \\triangle FCG$ (AAS) and fixes $G$ as the midpoint of $CD$ ($CG = DG$). Comparing base-height part products of $\\triangle BFG$ (base $BF$, height $CG$) and parallelogram $AMFE$ (base $AE$, height $CD$) converts $\\mathrm{Area}(\\triangle BFG)$ straight to $\\mathrm{Area}(AMFE)$!",
+          "zh-HK": "設正方形邊長為 $4$ 份（$AE = 3,\\ ED = 1,\\ BM = MC = 2$）；由「平行四邊形對邊相等」（$AMFE$）得 $MF = AE = 3$ 份，立即算出 $CF = MF - MC = 1$ 份 $= ED$，且 $BF = BM + MF = 5$ 份，上層所有比例與全等條件全部接通！",
+          en: "Take square side $= 4$ parts ($AE=3, ED=1, BM=MC=2$); parallelogram opposite sides ($AMFE$) give $MF = AE = 3$, yielding $CF = 1 = ED$ and $BF = 5$, closing every ratio above!",
         },
         reasoning: {
           from: {
-            "zh-HK": "CF = ED 與 AD ∥ BF 證出 G 為 CD 中點，比較 △BFG 與 AMFE 的底高比例",
-            en: "CF = ED & AD ∥ BF fix midpoint G of CD; compare base × height of △BFG & AMFE",
+            "zh-HK": "正方形對邊相等、AE : ED = 3 : 1、M 為 BC 中點與平行四邊形 AMFE",
+            en: "Square equal sides, AE : ED = 3 : 1, midpoint M & parallelogram AMFE",
           },
           theorem: {
-            "zh-HK": "全等三角形 (AAS) 與底高面積比例",
-            en: "Congruent △s (AAS) & base-height area scaling",
+            "zh-HK": "平行四邊形對邊 (opp. sides of //gram) + 正方形性質",
+            en: "opp. sides of //gram + prop. of square",
           },
           to: {
-            "zh-HK": "由 Area(△BFG) 換算 Area(AMFE)，閉合整條推導鏈",
-            en: "Scale Area(△BFG) to Area(AMFE), closing the chain",
+            "zh-HK": "MF = AE ⇒ 定出 BF : BM 與 CF = ED，閉合全鏈",
+            en: "MF = AE fixes BF : BM & CF = ED, closing the chain",
           },
         },
         highlightId: "h-t-pgram",
         reasonChips: [
           {
             id: "rc-24q17-l2",
-            label: { "zh-HK": "△EDG ≅ △FCG (AAS) 定高", en: "△EDG ≅ △FCG (AAS) gives height" },
+            label: { "zh-HK": "平行四邊形對邊 (MF = AE → 定 BF:BM 與 CF=ED)", en: "opp. sides of //gram (MF = AE)" },
             highlightId: "h-t-pgram",
           },
         ],

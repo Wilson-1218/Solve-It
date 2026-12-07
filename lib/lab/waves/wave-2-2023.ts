@@ -127,8 +127,8 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Circle points $P, Q, R$ with tangent $ST$ (chord $PR$ unlocks alternate segment)",
         },
         translation: {
-          "zh-HK": "切線 $SP$ 與輔助弦 $PR$ 夾住劣弧 $PR$，立刻觸發「交錯弓形的圓周角」：另一側對着同一段弧 $PR$ 的圓周角 $\\angle PQR$，必定等於切線與弦的夾角 $\\angle SPR$！這樣就把左側等腰三角形的底角直接送到右邊的頂點 $Q$！",
-          en: "Tangent $SP$ and chord $PR$ enclose minor arc $PR$, triggering the alternate segment theorem: inscribed angle $\\angle PQR$ standing on the same arc $PR$ equals $\\angle SPR$—moving the left base angle straight to vertex $Q$!",
+          "zh-HK": "切線 $SP$ 與輔助弦 $PR$ 夾住劣弧 $PR$，立刻觸發「交錯弓形的圓周角」：另一側所對的圓周角 $\\angle PQR$，必定等於切線與弦的夾角 $\\angle SPR$！這樣就把左側的 $\\angle SPR$ 直接送到右邊的頂點 $Q$！",
+          en: "Tangent $SP$ and chord $PR$ enclose minor arc $PR$, triggering the alternate segment theorem: inscribed angle $\\angle PQR$ equals $\\angle SPR$—moving $\\angle SPR$ straight to vertex $Q$!",
         },
         figureAction: {
           "zh-HK": "對比劣弧 $PR$ 所對的交錯弓形的圓周角：$\\angle PQR = \\angle SPR$",
@@ -301,8 +301,8 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "In isosceles $\\triangle SPR$ with $\\angle PSR = 34^{\\circ}$, what is $\\angle SPR$ and how does it finish $\\angle PVQ$?",
         },
         move: {
-          "zh-HK": "由三角形內角和列式 $2\\angle SPR + 34^{\\circ} = 180^{\\circ}$ 即可唯一解出底角 $\\angle SPR$；再經交錯弓形的圓周角送到 $\\angle PQR$，最後用 $\\triangle PQV$ 外角減去已知的 $46^{\\circ}$ 即得 $\\angle PVQ$，全條倒推鏈完滿閉合！",
-          en: "Angle sum gives $2\\angle SPR + 34^{\\circ} = 180^{\\circ}$, uniquely fixing $\\angle SPR$. Alternate segment carries it to $\\angle PQR$, and subtracting given $46^{\\circ}$ in $\\triangle PQV$ finishes $\\angle PVQ$!",
+          "zh-HK": "由三角形內角和列式 $2\\angle SPR + 34^{\\circ} = 180^{\\circ}$ 即可唯一鎖定底角 $\\angle SPR$，沿上層一路帶回目標角 $\\angle PVQ$，全條倒推鏈完滿閉合！",
+          en: "Angle sum gives $2\\angle SPR + 34^{\\circ} = 180^{\\circ}$, uniquely fixing $\\angle SPR$ and closing the entire chain back to $\\angle PVQ$!",
         },
         reasoning: {
           from: {
@@ -874,8 +874,8 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Diagonal $US$ splits quadrilateral corner $\\angle RST$ into left target $\\angle RSU$ and right base angle $\\angle TSU$. How do we express $\\angle RSU$?",
         },
         move: {
-          "zh-HK": "寫成 $\\angle RSU = \\angle RST - \\angle TSU$！因此只要先後算出「整隻四邊形內角 $\\angle RST$」和「等腰底角 $\\angle TSU$」，兩者相減就是答案！",
-          en: "Write $\\angle RSU = \\angle RST - \\angle TSU$! If we express and solve both the full corner $\\angle RST$ and base angle $\\angle TSU$, subtracting finishes the question.",
+          "zh-HK": "寫成 $\\angle RSU = \\angle RST - \\angle TSU$！因此只要先後算出「整隻四邊形內角 $\\angle RST$」和「小角 $\\angle TSU$」，兩者相減就是答案！",
+          en: "Write $\\angle RSU = \\angle RST - \\angle TSU$! If we express and solve both the full corner $\\angle RST$ and $\\angle TSU$, subtracting finishes the question.",
         },
         needsLabel: {
           "zh-HK": "題中沒直接給任何內角，需要設一個未知數串連 $\\angle RST$ 與 $\\angle TSU$",
@@ -908,18 +908,18 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q22-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "設共用角 $\\angle SRU = x$：同時串連 $\\angle STU$ 與 $\\angle TSU$", en: "Let $\\angle SRU = x$ to unlock $\\angle STU$ and $\\angle TSU$" },
+        targetExpr: { "zh-HK": "設共用角 $\\angle SRU = x$：先以 $x$ 表達 $\\angle TSU$", en: "Let $\\angle SRU = x$ to express $\\angle TSU$ in $x$" },
         questionPrompt: {
           "zh-HK": "為什麼設左下角 $\\angle SRU = x$ 最關鍵？一方面它同時落在 $\\triangle RUV$ 與 $\\triangle RSW$ 內，另一方面它在圓內接四邊形中正對哪一隻角？",
           en: "Why let bottom-left $\\angle SRU = x$? It belongs to both outer triangles AND sits opposite which corner of cyclic $RSTU$?",
         },
         move: {
-          "zh-HK": "設 $\\angle SRU = x$ 後，由圓內接四邊形對角互補立刻得到對面頂角 $\\angle STU = 180^{\\circ} - x$；再由等腰 $\\triangle STU$（$ST = TU$）便能把底角寫成 $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ} - x)}{2} = \\frac{x}{2}$！換言之，只要解出 $x$，$\\angle TSU$ 就自然到手！",
-          en: "Let $\\angle SRU = x$: opposite angles of cyclic quad $RSTU$ give $\\angle STU = 180^{\\circ} - x$, and isosceles $\\triangle STU$ ($ST = TU$) gives $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ}-x)}{2} = \\frac{x}{2}$. Finding $x$ immediately gives $\\angle TSU$!",
+          "zh-HK": "設 $\\angle SRU = x$ 後，由圓內接四邊形對角互補立刻得到對面頂角 $\\angle STU = 180^{\\circ} - x$；再由等腰 $\\triangle STU$（$ST = TU$）便能把底角寫成 $\\angle TSU = \\frac{180^{\\circ} - (180^{\\circ} - x)}{2} = \\frac{x}{2}$！換言之，還欠把 $\\angle RST$ 也寫成 $x$ 的式子並解出 $x$！",
+          en: "Let $\\angle SRU = x$: opposite angles of cyclic quad $RSTU$ give $\\angle STU = 180^{\\circ} - x$, and isosceles $\\triangle STU$ ($ST = TU$) gives $\\angle TSU = \\frac{x}{2}$. Now we still need $\\angle RST$ in $x$ and an equation for $x$!",
         },
         needsLabel: {
-          "zh-HK": "接下來要把外點 $48^{\\circ}$ 與 $32^{\\circ}$ 也用 $x$ 串進來解出 $x$",
-          en: "Now bring exterior $48^{\\circ}$ and $32^{\\circ}$ in to form an equation in $x$",
+          "zh-HK": "回到第 0 層還缺的 $\\angle RST$：將它連往外角與 $\\triangle RSW$ 方程",
+          en: "Return to L0's missing $\\angle RST$: link it to exterior angles & $\\triangle RSW$",
         },
         reasoning: {
           from: {
@@ -953,18 +953,58 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q22-l2",
         layer: 2,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "在 $\\triangle RUV$ 用外角推出 $\\angle TUW = x + 48^{\\circ}$", en: "Exterior angle of $\\triangle RUV$ gives $\\angle TUW = x + 48^{\\circ}$" },
+        targetExpr: { "zh-HK": "找回第 0 層缺的 $\\angle RST$：轉成外角 $\\angle TUW$ 並在 $\\triangle RSW$ 列方程", en: "Link L0's missing $\\angle RST$ to exterior $\\angle TUW$ & $\\triangle RSW$" },
         questionPrompt: {
-          "zh-HK": "先看已知 $\\angle RVU = 48^{\\circ}$ 與剛設好的 $\\angle SRU = x$（即 $\\angle VRW$）：沿直線 $R-U-W$ 與 $U-T-V$ 看 $\\triangle RUV$，哪一隻外角可以直接寫成它們的和？",
-          en: "Look at $\\triangle RUV$ containing $\\angle SRU = x$ and $\\angle RVU = 48^{\\circ}$: along straight line $R-U-W$, what does exterior angle $\\angle TUW$ equal?",
+          "zh-HK": "在 $\\triangle RSW$ 中已有 $\\angle SRW = x$ 與 $\\angle RWS = 32^{\\circ}$，只差 $\\angle RST$！而在圓內接四邊形 $RSTU$ 中，$\\angle RST$ 等於哪一隻外角？",
+          en: "In $\\triangle RSW$ we have $\\angle SRW = x$ and $\\angle RWS = 32^{\\circ}$ — only $\\angle RST$ is missing! Which exterior angle of cyclic quad $RSTU$ equals $\\angle RST$?",
         },
         move: {
-          "zh-HK": "沿直線 $R-U-W$，頂點 $U$ 外側的 $\\angle TUW$（即 $\\angle VUW$）正好是 $\\triangle RUV$ 的外角！由三角形外角等於兩內對角之和直接得出 $\\angle TUW = x + 48^{\\circ}$！",
-          en: "Along straight line $R-U-W$, exterior $\\angle TUW$ of $\\triangle RUV$ equals the sum of the two opposite interior angles: $\\angle TUW = x + 48^{\\circ}$!",
+          "zh-HK": "由「圓內接四邊形外角」，內角 $\\angle RST$ 直接等於沿邊 $RU$ 延伸出的外角 $\\angle TUW$；同時在 $\\triangle RSW$ 裡 $x + \\angle RST + 32^{\\circ} = 180^{\\circ}$，因此只要把 $\\angle TUW$ 用 $x$ 表示出來，方程立刻成立！",
+          en: "By ext. $\\angle$, cyclic quad., $\\angle RST = \\angle TUW$; meanwhile in $\\triangle RSW$, $x + \\angle RST + 32^{\\circ} = 180^{\\circ}$ — so expressing $\\angle TUW$ in terms of $x$ immediately closes the equation!",
         },
         needsLabel: {
-          "zh-HK": "再把剛得到的 $\\angle TUW = x + 48^{\\circ}$ 送往頂點 $S$ 的 $\\angle RST$",
-          en: "Transfer $\\angle TUW = x + 48^{\\circ}$ down to interior angle $\\angle RST$",
+          "zh-HK": "只差在 $\\triangle RUV$ 中以 $x$ 和已知 $48^{\\circ}$ 表達 $\\angle TUW$",
+          en: "Now express $\\angle TUW$ in terms of $x$ and given $48^{\\circ}$ inside $\\triangle RUV$",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "待求 ∠RST（在 △RSW 內與 x、32° 共組內角和）；圓內接四邊形 RSTU",
+            en: "Needed ∠RST (with x & 32° in △RSW); cyclic quad RSTU",
+          },
+          theorem: {
+            "zh-HK": "圓內接四邊形外角 (ext. ∠, cyclic quad.)",
+            en: "ext. ∠, cyclic quad.",
+          },
+          to: {
+            "zh-HK": "∠RST = ∠TUW（轉以 x 表示 ∠TUW 即列方程）",
+            en: "∠RST = ∠TUW (express ∠TUW in x to close equation)",
+          },
+        },
+        highlightId: "h-b-23q22-l3",
+        reasonChips: [
+          {
+            id: "rc-23q22-l2",
+            label: { "zh-HK": "圓內接四邊形外角 (∠RST = ∠TUW)", en: "ext. ∠, cyclic quad (∠RST = ∠TUW)" },
+            highlightId: "h-b-23q22-l3",
+          },
+        ],
+      },
+      {
+        id: "23q22-l3",
+        layer: 3,
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "在 $\\triangle RUV$ 用外角以 $x$ 表達 $\\angle TUW = x + 48^{\\circ}$", en: "Express $\\angle TUW = x + 48^{\\circ}$ via exterior angle of $\\triangle RUV$" },
+        questionPrompt: {
+          "zh-HK": "看頂點 $U$ 外側的 $\\angle TUW$：它剛好是 $\\triangle RUV$ 沿直線 $RUW$ 延伸的外角，對應哪兩隻已知內角？",
+          en: "Look at $\\angle TUW$ outside $U$: it is the exterior angle of $\\triangle RUV$ along $RUW$ — which two interior angles does it equal?",
+        },
+        move: {
+          "zh-HK": "由「三角形外角」（$\\triangle RUV$）直接得出 $\\angle TUW = x + 48^{\\circ}$，故上層的 $\\angle RST = x + 48^{\\circ}$ 也完全以 $x$ 表示！",
+          en: "By ext. $\\angle$ of $\\triangle RUV$, $\\angle TUW = x + 48^{\\circ}$, expressing $\\angle RST = x + 48^{\\circ}$ in terms of $x$!",
+        },
+        needsLabel: {
+          "zh-HK": "代回 $\\triangle RSW$ 內角和方程即解出 $x$",
+          en: "Substitute into $\\triangle RSW$ angle sum to solve $x$",
         },
         reasoning: {
           from: {
@@ -976,56 +1016,16 @@ export const WAVE_2_2023: LabPrototype[] = [
             en: "ext. ∠ of △RUV",
           },
           to: {
-            "zh-HK": "沿直線 RUW 得外角 ∠TUW = x + 48°",
-            en: "Exterior ∠TUW = x + 48° along straight line RUW",
+            "zh-HK": "∠TUW = x + 48° ⇒ ∠RST = x + 48°",
+            en: "∠TUW = x + 48° ⇒ ∠RST = x + 48°",
           },
         },
         highlightId: "h-t-tri-ruv",
         reasonChips: [
           {
-            id: "rc-23q22-l2",
+            id: "rc-23q22-l3",
             label: { "zh-HK": "△RUV 外角 (∠TUW = x + 48°)", en: "ext. ∠ of △RUV (x + 48°)" },
             highlightId: "h-t-tri-ruv",
-          },
-        ],
-      },
-      {
-        id: "23q22-l3",
-        layer: 3,
-        kind: "subgoal",
-        targetExpr: { "zh-HK": "由圓內接四邊形外角把 $x + 48^{\\circ}$ 搬到 $\\angle RST$", en: "Move $x + 48^{\\circ}$ to $\\angle RST$ via cyclic exterior angle" },
-        questionPrompt: {
-          "zh-HK": "有了圓內接四邊形 $RSTU$ 邊 $RU$ 延長出的外角 $\\angle TUW = x + 48^{\\circ}$，它與四邊形內哪一隻角完全相等？",
-          en: "In cyclic quadrilateral $RSTU$, exterior $\\angle TUW = x + 48^{\\circ}$ equals which interior opposite angle?",
-        },
-        move: {
-          "zh-HK": "由「圓內接四邊形外角 $=$ 內對角」，直接得 $\\angle RST = \\angle TUW = x + 48^{\\circ}$！而因為 $S-T-W$ 共線，大三角形 $\\triangle RSW$ 底邊的內角 $\\angle RSW$ 也就是 $x + 48^{\\circ}$！",
-          en: "By 「ext. ∠ of cyclic quad」, $\\angle RST = \\angle TUW = x + 48^{\\circ}$! Since $S-T-W$ is straight, interior angle $\\angle RSW$ of $\\triangle RSW$ is also $x + 48^{\\circ}$!",
-        },
-        needsLabel: {
-          "zh-HK": "大三角形 $\\triangle RSW$ 三隻內角現在全部以 $x$ 或已知度數表示",
-          en: "All three angles of $\\triangle RSW$ are now known—solve $x$!",
-        },
-        reasoning: {
-          from: {
-            "zh-HK": "圓內接四邊形 RSTU 沿 RU 延伸的外角 ∠TUW = x + 48°",
-            en: "Exterior ∠TUW = x + 48° of cyclic quad RSTU",
-          },
-          theorem: {
-            "zh-HK": "圓內接四邊形外角 (ext. ∠, cyclic quad.)",
-            en: "ext. ∠, cyclic quad.",
-          },
-          to: {
-            "zh-HK": "內對角 ∠RST = ∠TUW = x + 48°（帶入 △RSW）",
-            en: "Interior opposite ∠RST = x + 48° (into △RSW)",
-          },
-        },
-        highlightId: "h-b-23q22-l3",
-        reasonChips: [
-          {
-            id: "rc-23q22-l3",
-            label: { "zh-HK": "圓內接四邊形外角 (∠RST = x + 48°)", en: "ext. ∠, cyclic quad (x + 48°)" },
-            highlightId: "h-b-23q22-l3",
           },
         ],
       },
@@ -1753,13 +1753,13 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Why must $XY:SY = PY:RY$, and how does solving for $m$ finish the target area?",
         },
         move: {
-          "zh-HK": "平行四邊形給出 $PQ \\parallel SR$，令沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA），對應邊成比例即得 $\\frac{XY}{SY} = \\frac{PY}{RY}$！由此把兩個同高面積比畫等號，列出關於 $m$ 的一元二次方程，解出正根 $m$ 再由 $\\mathrm{Area}(\\triangle PSR) - m$ 即得目標面積！",
-          en: "Parallel lines give hourglass $\\triangle PXY \\sim \\triangle RSY$ (AAA), so $\\frac{XY}{SY} = \\frac{PY}{RY}$! Equating the two equal-height area ratios forms a quadratic equation in $m$, whose positive root gives target $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR) - m$!",
+          "zh-HK": "平行四邊形給出 $PQ \\parallel SR$，令沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA），對應邊成比例即得 $\\frac{XY}{SY} = \\frac{PY}{RY}$！由此把上層兩組面積比畫等號，列出關於 $m$ 的一元二次方程，解出正根 $m$ 再由 $\\mathrm{Area}(\\triangle PSR) - m$ 即得目標面積！",
+          en: "Parallel lines give hourglass $\\triangle PXY \\sim \\triangle RSY$ (AAA), so $\\frac{XY}{SY} = \\frac{PY}{RY}$! Equating the two area ratios from above forms a quadratic equation in $m$, whose positive root gives target $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR) - m$!",
         },
         reasoning: {
           from: {
-            "zh-HK": "平行四邊形對邊 PX ∥ RS 構成沙漏 △PXY 與 △RSY",
-            en: "Parallel sides PX ∥ RS forming hourglass △PXY & △RSY",
+            "zh-HK": "平行四邊形對邊 PX // RS 構成沙漏 △PXY 與 △RSY",
+            en: "Parallel sides PX // RS forming hourglass △PXY & △RSY",
           },
           theorem: {
             "zh-HK": "相似三角形 (AAA) 與對應邊成比例",

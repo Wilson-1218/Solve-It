@@ -880,30 +880,35 @@ export const WAVE_1_2025: LabPrototype[] = [
         layer: 2,
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "由同弓形內的圓周角得知 $\\angle VUR = x$",
-          en: "Angles in the same segment give $\\angle VUR = x$",
+          "zh-HK": "補齊第 0 層缺的 $\\angle URT$：用平行線與同弓形角以 $x$ 表示",
+          en: "Express L0's missing $\\angle URT$ in $x$ via parallels & same segment",
         },
         questionPrompt: {
-          "zh-HK": "剛剛設了 $\\angle VTR = x$（對着弧 $VR$），圓周上還有哪一隻角也對着同一段弧 $VR$？",
-          en: "We set $\\angle VTR = x$ on arc $VR$; which other inscribed angle stands on the same arc $VR$?",
+          "zh-HK": "第 0 層還缺 $\\angle URT$！如何借助平行弦 $RT \\parallel VU$ 把 $\\angle URT$ 連回剛設的 $\\angle VTR = x$？",
+          en: "L0 still needs $\\angle URT$! How does $RT \\parallel VU$ link $\\angle URT$ back to $\\angle VTR = x$?",
         },
         move: {
-          "zh-HK": "由「同弓形內的圓周角」（同對弧 $VR$），直接得知 $\\angle VUR = \\angle VTR = x$！這隻角剛好靠在平行弦 $VU$ 上。",
-          en: "By angles in the same segment (arc $VR$), $\\angle VUR = \\angle VTR = x$, right next to parallel chord $VU$!",
+          "zh-HK": "由「平行線內錯角」（$RT \\parallel VU$）得 $\\angle URT = \\angle VUR$；再由「同弓形內的圓周角」（同對弧 $VR$）得 $\\angle VUR = \\angle VTR = x$，故 $\\angle URT = x$！",
+          en: "Alternate angles ($RT \\parallel VU$) give $\\angle URT = \\angle VUR$, and angles in the same segment (arc $VR$) give $\\angle VUR = \\angle VTR = x$, so $\\angle URT = x$!",
         },
         needsLabel: {
-          "zh-HK": "已有 $\\angle VUR = x$，下一步配合 $RT \\parallel VU$ 推出 $\\angle URT$ 與 $\\angle SRT$",
-          en: "With $\\angle VUR = x$, use $RT \\parallel VU$ to deduce $\\angle URT$ and $\\angle SRT$",
+          "zh-HK": "兩隻缺角已表成 $x + 33^{\\circ}$ 與 $x$，只差列方程解出 $x$",
+          en: "Both missing angles are in terms of $x$; now form an equation to solve $x$",
         },
         reasoning: {
-          from: { "zh-HK": "∠VTR = x 與 ∠VUR 同對弧 VR", en: "∠VTR = x & ∠VUR subtend the same arc VR" },
-          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "∠s in the same segment" },
-          to: { "zh-HK": "∠VUR = ∠VTR = x", en: "∠VUR = ∠VTR = x" },
+          from: { "zh-HK": "待求 ∠URT；平行弦 RT // VU 與同對弧 VR 的 ∠VTR = x", en: "Needed ∠URT; RT // VU & ∠VTR = x on arc VR" },
+          theorem: { "zh-HK": "平行線內錯角 + 同弓形內的圓周角 (alt. ∠s, // lines + ∠s in the same segment)", en: "alt. ∠s, // lines + ∠s in the same segment" },
+          to: { "zh-HK": "∠URT = ∠VUR = ∠VTR = x", en: "∠URT = ∠VUR = ∠VTR = x" },
         },
         highlightId: "h-s3-q22-vur",
         reasonChips: [
           {
-            id: "rc-q22-25-l2",
+            id: "rc-q22-25-l2a",
+            label: { "zh-HK": "平行線內錯角 (∠URT = ∠VUR)", en: "alt. ∠s (∠URT = ∠VUR)" },
+            highlightId: "h-alt-x",
+          },
+          {
+            id: "rc-q22-25-l2b",
             label: { "zh-HK": "同弓形內的圓周角 (∠VUR = x)", en: "∠s in same segment (∠VUR = x)" },
             highlightId: "h-s3-q22-vur",
           },
@@ -912,67 +917,33 @@ export const WAVE_1_2025: LabPrototype[] = [
       {
         id: "q22-25-l3",
         layer: 3,
-        kind: "subgoal",
-        targetExpr: {
-          "zh-HK": "由內錯角與角平分線得知 $\\angle URT = \\angle SRT = x$",
-          en: "Alt. angles & bisector give $\\angle URT = \\angle SRT = x$",
-        },
-        questionPrompt: {
-          "zh-HK": "已知 $\\angle VUR = x$、$RT \\parallel VU$ 且 $RT$ 平分 $\\angle SRU$，可以把頂點 $R$ 處兩隻角寫成什麼？",
-          en: "Given $\\angle VUR = x$, $RT \\parallel VU$, and $RT$ bisecting $\\angle SRU$, what do both halves at $R$ equal?",
-        },
-        move: {
-          "zh-HK": "由平行線內錯角（$RT \\parallel VU$）得 $\\angle URT = \\angle VUR = x$；再由角平分線得 $\\angle SRT = \\angle URT = x$，所以整隻 $\\angle SRU = 2x$！",
-          en: "Alternate angles ($RT \\parallel VU$) give $\\angle URT = x$; angle bisector gives $\\angle SRT = \\angle URT = x$, so $\\angle SRU = 2x$!",
-        },
-        needsLabel: {
-          "zh-HK": "圖中各角都已用 $x$ 表達，只差列出方程解出 $x$",
-          en: "All required angles are in terms of $x$; close the equation to solve $x$",
-        },
-        reasoning: {
-          from: { "zh-HK": "∠VUR = x、RT ∥ VU 及 RT 平分 ∠SRU", en: "∠VUR = x, RT ∥ VU & RT bisects ∠SRU" },
-          theorem: { "zh-HK": "平行線內錯角 + 角平分線 (alt. ∠s, RT ∥ VU + bisector)", en: "alt. ∠s, RT ∥ VU + angle bisector" },
-          to: { "zh-HK": "∠URT = ∠SRT = x ⇒ ∠SRU = 2x", en: "∠URT = ∠SRT = x ⇒ ∠SRU = 2x" },
-        },
-        highlightId: "h-s3-q22-urt-srt",
-        reasonChips: [
-          {
-            id: "rc-q22-25-l3a",
-            label: { "zh-HK": "平行線內錯角 (∠URT = x)", en: "alt. ∠s (∠URT = x)" },
-            highlightId: "h-alt-x",
-          },
-          {
-            id: "rc-q22-25-l3b",
-            label: { "zh-HK": "角平分線 (∠SRT = ∠URT = x)", en: "bisector (∠SRT = ∠URT = x)" },
-            highlightId: "h-let-x",
-          },
-        ],
-      },
-      {
-        id: "q22-25-l4",
-        layer: 4,
         kind: "given",
         targetExpr: {
-          "zh-HK": "閉合方程：用圓內接四邊形 $RSTU$ 解出 $x$",
-          en: "Close equation: solve $x$ via cyclic quad $RSTU$",
+          "zh-HK": "閉合方程：用角平分線與圓內接四邊形 $RSTU$ 解出 $x$",
+          en: "Close equation: solve $x$ via bisector & cyclic quad $RSTU$",
         },
         questionPrompt: {
-          "zh-HK": "把 $R, S, T, U$ 視為圓內接四邊形：對角 $\\angle SRU = 2x$，對面的 $\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU$ 是多少？",
-          en: "In cyclic quad $RSTU$: $\\angle SRU = 2x$ sits opposite $\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU$ — what is $\\angle STU$?",
+          "zh-HK": "如何為 $x$ 列出方程？把角平分線 $RT$ 與圓內接四邊形 $RSTU$ 的對角配在一起看看！",
+          en: "How do we form an equation for $x$ using bisector $RT$ and cyclic quad $RSTU$?",
         },
         move: {
-          "zh-HK": "$\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU = 33^{\\circ} + x + 33^{\\circ}$！由圓內接四邊形對角互補列方程 $\\angle SRU + \\angle STU = 180^{\\circ}$ 即可唯一解出 $x$，全部倒推閉合！",
-          en: "$\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU = 33^{\\circ} + x + 33^{\\circ}$; opposite angles of cyclic quad $RSTU$ sum to $180^{\\circ}$, forming one linear equation to solve $x$!",
+          "zh-HK": "由角平分線得 $\\angle SRU = 2\\angle URT = 2x$，對角 $\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU = 33^{\\circ} + x + 33^{\\circ}$；由「圓內接四邊形對角」列方程 $\\angle SRU + \\angle STU = 180^{\\circ}$ 即可唯一解出 $x$，全部接通已知！",
+          en: "Angle bisector gives $\\angle SRU = 2\\angle URT = 2x$, opposite $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$; opposite angles of cyclic quad $RSTU$ sum to $180^{\\circ}$, uniquely solving $x$!",
         },
         reasoning: {
-          from: { "zh-HK": "圓內接四邊形 RSTU 對角 ∠SRU = 2x 與 ∠STU = 33° + x + 33°", en: "Cyclic quad RSTU: ∠SRU = 2x & ∠STU = 33° + x + 33°" },
-          theorem: { "zh-HK": "圓內接四邊形對角互補 (opp. ∠s, cyclic quad.)", en: "opp. ∠s, cyclic quad." },
-          to: { "zh-HK": "列方程 ∠SRU + ∠STU = 180° 鎖定 x", en: "Set ∠SRU + ∠STU = 180° to solve x" },
+          from: { "zh-HK": "角平分線 RT 與圓內接四邊形 RSTU（∠SRU = 2x、∠STU = ∠RTS + ∠RTU）", en: "Bisector RT & cyclic quad RSTU (∠SRU = 2x, ∠STU = ∠RTS + ∠RTU)" },
+          theorem: { "zh-HK": "圓內接四邊形對角 + 角平分線 (opp. ∠s, cyclic quad. + angle bisector)", en: "opp. ∠s, cyclic quad. + angle bisector" },
+          to: { "zh-HK": "∠SRU + ∠STU = 180° 鎖定 x", en: "∠SRU + ∠STU = 180° solves x" },
         },
         highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
           {
-            id: "rc-q22-25-l4",
+            id: "rc-q22-25-l3a",
+            label: { "zh-HK": "角平分線 (∠SRU = 2x)", en: "angle bisector (∠SRU = 2x)" },
+            highlightId: "h-let-x",
+          },
+          {
+            id: "rc-q22-25-l3b",
             label: { "zh-HK": "圓內接四邊形對角 / opp. ∠s, cyclic quad", en: "opp. ∠s, cyclic quad RSTU" },
             highlightId: "h-s2-cyclic-rstu",
           },
@@ -1393,8 +1364,8 @@ export const WAVE_1_2025: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "看到「$E$ 到 $CD$ 的垂直距離」要先畫出垂足 $G$（$EG \\perp CD$）。由 $\\triangle ADE$ 的面積 $150$ 與 $AE=20$ 先解出 $DE=15$ 和 $AD=25$，長方形角 $\\angle ADC=90^{\\circ}$ 立即互餘出 $\\triangle EGD \\sim \\triangle AED$，一口氣求得 $EG=9$。",
-      en: "Drop perpendicular $EG \\perp CD$. Using $\\mathrm{Area}(\\triangle ADE) = 150$ and $AE = 20$ gives $DE = 15$ and $AD = 25$. Complementary angles at $D$ give $\\triangle EGD \\sim \\triangle AED$ (AAA), yielding $EG = 9$.",
+        "看到「$E$ 到 $CD$ 的垂直距離」要先畫出垂足 $G$（$EG \\perp CD$）。由 $\\triangle ADE$ 的面積 $150$ 與 $AE=20$ 先解出 $DE=15$ 和 $AD=25$，長方形角 $\\angle ADC=90^{\\circ}$ 立即互餘出 $\\triangle EGD \\sim \\triangle DEA$，一口氣求得 $EG=9$。",
+      en: "Drop perpendicular $EG \\perp CD$. Using $\\mathrm{Area}(\\triangle ADE) = 150$ and $AE = 20$ gives $DE = 15$ and $AD = 25$. Complementary angles at $D$ give $\\triangle EGD \\sim \\triangle DEA$ (AAA), yielding $EG = 9$.",
     },
     stemSegments: [
       { text: { "zh-HK": "在圖中，", en: "In the figure, " } },
@@ -1512,7 +1483,7 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "The right angle sits at $E$; dropping $EG \\perp CD$ matches $\\angle EGD = 90^{\\circ}$ with $\\angle AED = 90^{\\circ}$!",
         },
         figureAction: {
-          "zh-HK": "觀察相似直角三角形 $\\triangle EGD \\sim \\triangle AED$",
+          "zh-HK": "觀察相似直角三角形 $\\triangle EGD \\sim \\triangle DEA$",
           en: "Compare right $\\triangle EGD$ and $\\triangle AED$",
         },
         highlightId: "h-s2-right",
@@ -1528,8 +1499,8 @@ export const WAVE_1_2025: LabPrototype[] = [
         id: "t-rect",
         cue: { "zh-HK": "$ABCD$ 為一長方形 ($\\angle ADC = 90^{\\circ}$)", en: "$ABCD$ is a rectangle ($\\angle ADC = 90^{\\circ}$)" },
         translation: {
-          "zh-HK": "在頂點 $D$ 處 $\\angle ADE + \\angle EDG = 90^{\\circ}$，而直角 $\\triangle ADE$ 裡 $\\angle ADE + \\angle EAD = 90^{\\circ}$，於是 $\\angle EDG = \\angle EAD$，立刻證出 $\\triangle EGD \\sim \\triangle AED$（AAA）！",
-          en: "At corner $D$, $\\angle ADE + \\angle EDG = 90^{\\circ} = \\angle ADE + \\angle EAD$, so $\\angle EDG = \\angle EAD$ and $\\triangle EGD \\sim \\triangle AED$ (AAA)!",
+          "zh-HK": "在頂點 $D$ 處 $\\angle ADE + \\angle EDG = 90^{\\circ}$，而直角 $\\triangle ADE$ 裡 $\\angle ADE + \\angle EAD = 90^{\\circ}$，於是 $\\angle EDG = \\angle EAD$，立刻證出 $\\triangle EGD \\sim \\triangle DEA$（AAA）！",
+          en: "At corner $D$, $\\angle ADE + \\angle EDG = 90^{\\circ} = \\angle ADE + \\angle EAD$, so $\\angle EDG = \\angle EAD$ and $\\triangle EGD \\sim \\triangle DEA$ (AAA)!",
         },
         figureAction: {
           "zh-HK": "對比直角旁的互餘角 $\\angle EDG = \\angle EAD$，接通相似比",
@@ -1592,7 +1563,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         },
         questionPrompt: {
           "zh-HK": "$\\triangle EGD$ 與 $\\triangle AED$ 同為直角三角形且在頂點 $D$ 互餘（$\\angle EDG = \\angle EAD$），所以相似！",
-          en: "Right triangles $\\triangle EGD$ and $\\triangle AED$ share complementary acute angles at $D$, so $\\triangle EGD \\sim \\triangle AED$ (AAA)!",
+          en: "Right triangles $\\triangle EGD$ and $\\triangle AED$ share complementary acute angles at $D$, so $\\triangle EGD \\sim \\triangle DEA$ (AAA)!",
         },
         move: {
           "zh-HK": "寫出對應邊比：$\\dfrac{EG}{DE} = \\dfrac{DE}{AD} \\implies EG = \\dfrac{DE^2}{AD}$，所以只要算出 $\\triangle ADE$ 的另兩邊 $DE$ 與 $AD$！",
@@ -1611,7 +1582,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-q21-25-l1",
-            label: { "zh-HK": "相似三角形對應邊比例", en: "corr. sides, △EGD ~ △AED" },
+            label: { "zh-HK": "相似三角形對應邊比例", en: "corr. sides, △EGD ~ △DEA" },
             highlightId: "h-s3-sim-egd",
           },
         ],
@@ -1689,12 +1660,12 @@ export const WAVE_1_2025: LabPrototype[] = [
         step: 3,
         title: { "zh-HK": "作垂線 $EG \\perp CD$ 並由相似三角形出 $EG$", en: "Solve $EG$ via similar triangles" },
         latex: [
-          "\\triangle EGD \\sim \\triangle AED \\quad (\\text{AAA})",
+          "\\triangle EGD \\sim \\triangle DEA \\quad (\\text{AAA})",
           "\\dfrac{EG}{DE} = \\dfrac{DE}{AD} \\implies EG = \\dfrac{15^{2}}{25} = 9\\text{ cm}\\quad (\\text{選 B})",
         ],
         explanation: {
           "zh-HK": "在 $D$ 處 $\\angle EDG = 90^{\\circ} - \\angle ADE = \\angle EAD$，得相似比算出 $EG = 9\\text{ cm}$（選 B）。",
-          en: "Since $\\angle EDG = \\angle EAD$, $\\triangle EGD \\sim \\triangle AED$ (AAA), yielding $EG = 9\\text{ cm}$ (Option B).",
+          en: "Since $\\angle EDG = \\angle EAD$, $\\triangle EGD \\sim \\triangle DEA$ (AAA), yielding $EG = 9\\text{ cm}$ (Option B).",
         },
         highlightId: "h-sim-egd",
         reasonChips: [
@@ -1727,7 +1698,7 @@ export const WAVE_1_2025: LabPrototype[] = [
       {
         choice: "B",
         why: { "zh-HK": "正確答案：$EG = \\frac{15^2}{25} = 9\\text{ cm}$。", en: "Correct: $EG = \\frac{15^2}{25} = 9\\text{ cm}$." },
-        check: { "zh-HK": "$DE=15,\\ AD=25$，由 $\\triangle EGD \\sim \\triangle AED$ 得 $EG = 9$。", en: "$DE=15, AD=25 \\implies EG = 9$." },
+        check: { "zh-HK": "$DE=15,\\ AD=25$，由 $\\triangle EGD \\sim \\triangle DEA$ 得 $EG = 9$。", en: "$DE=15, AD=25 \\implies EG = 9$." },
       },
       {
         choice: "C",
@@ -1824,8 +1795,8 @@ export const WAVE_1_2025: LabPrototype[] = [
       "h-s3-sim-egd": {
         id: "h-s3-sim-egd",
         caption: {
-          "zh-HK": "$\\triangle EGD \\sim \\triangle AED$（AAA）：對應邊 $\\frac{EG}{DE} = \\frac{DE}{AD}$",
-          en: "$\\triangle EGD \\sim \\triangle AED$ (AAA): $\\frac{EG}{DE} = \\frac{DE}{AD}$",
+          "zh-HK": "$\\triangle EGD \\sim \\triangle DEA$（AAA）：對應邊 $\\frac{EG}{DE} = \\frac{DE}{AD}$",
+          en: "$\\triangle EGD \\sim \\triangle DEA$ (AAA): $\\frac{EG}{DE} = \\frac{DE}{AD}$",
         },
         polygons: [
           { points: ["E", "G", "D"], tone: "derived", label: "小直角" },
@@ -1876,8 +1847,8 @@ export const WAVE_1_2025: LabPrototype[] = [
       "h-sim-egd": {
         id: "h-sim-egd",
         caption: {
-          "zh-HK": "互餘角使 $\\triangle EGD \\sim \\triangle AED$（AAA）：$\\frac{EG}{DE} = \\frac{DE}{AD} \\implies EG = 9$",
-          en: "Complementary angles give $\\triangle EGD \\sim \\triangle AED$: $EG = 9$",
+          "zh-HK": "互餘角使 $\\triangle EGD \\sim \\triangle DEA$（AAA）：$\\frac{EG}{DE} = \\frac{DE}{AD} \\implies EG = 9$",
+          en: "Complementary angles give $\\triangle EGD \\sim \\triangle DEA$: $EG = 9$",
         },
         polygons: [
           { points: ["E", "G", "D"], tone: "derived", label: "小直角" },
@@ -1994,8 +1965,8 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$WX=65,\\ WZ=25,\\ XZ=60$",
         },
         translation: {
-          "zh-HK": "$\\triangle WXZ$ 已知全部三邊 $WZ = 25,\\ XZ = 60,\\ WX = 65$，馬上檢驗兩短邊平方和是否等於最長邊平方（$WZ^2 + XZ^2 = WX^2$），用「畢氏定理的逆定理」即可驗出 $\\angle XZW = 90^{\\circ}$（垂線）！",
-          en: "With all three sides $WZ = 25,\\ XZ = 60,\\ WX = 65$ of $\\triangle WXZ$ given, test whether $WZ^2 + XZ^2 = WX^2$ — the converse of Pythagoras' theorem unlocks $\\angle XZW = 90^{\\circ}$ ($XZ \\perp WY$)!",
+          "zh-HK": "$\\triangle WXZ$ 已知全部三邊 $WZ = 25,\\ XZ = 60,\\ WX = 65$，檢驗兩短邊平方和是否等於最長邊平方（$WZ^2 + XZ^2 = WX^2$），由「畢氏定理的逆定理」得 $\\angle XZW = 90^{\\circ}$，再由「直線上的鄰角」得 $\\angle XZY = 90^{\\circ}$！",
+          en: "With all three sides $WZ = 25,\\ XZ = 60,\\ WX = 65$ of $\\triangle WXZ$ given, checking $WZ^2 + XZ^2 = WX^2$ via the converse of Pythagoras' theorem yields $\\angle XZW = 90^{\\circ}$, and adjacent angles on straight line $WZY$ give $\\angle XZY = 90^{\\circ}$!",
         },
         figureAction: {
           "zh-HK": "在點 $Z$ 兩側亮出隱藏直角 $\\angle XZW = \\angle XZY = 90^{\\circ}$",
@@ -2005,7 +1976,7 @@ export const WAVE_1_2025: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-q18-25-t1",
-            label: { "zh-HK": "畢氏定理逆定理 → ∠XZW = 90°", en: "Converse of Pyth. → 90° at Z" },
+            label: { "zh-HK": "畢氏定理的逆定理 + 直線上的鄰角 → ∠XZY = 90°", en: "Converse of Pyth. + adj. ∠s → 90° at Z" },
             highlightId: "h-converse",
           },
         ],
@@ -2017,18 +1988,18 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$WY:XY = XY:YZ$",
         },
         translation: {
-          "zh-HK": "比例寫成 $\\frac{WY}{XY}=\\frac{XY}{ZY}$ 再配公共角 $\\angle Y$，「兩邊成比例且夾角相等」立證 $\\triangle WXY \\sim \\triangle XZY$，令大頂角 $\\angle WXY = \\angle XZY = 90^{\\circ}$！",
-          en: "$\\frac{WY}{XY}=\\frac{XY}{ZY}$ plus common angle $\\angle Y$ gives $\\triangle WXY \\sim \\triangle XZY$ (ratio of 2 sides, inc. ∠), so $\\angle WXY = 90^{\\circ}$!",
+          "zh-HK": "比例寫成 $\\frac{WY}{XY}=\\frac{XY}{ZY}$ 再配公共角 $\\angle Y$，由「兩邊成比例且夾角相等」直接證出 $\\triangle WXY \\sim \\triangle XZY$，故對應角 $\\angle WXY = \\angle XZY$（配合 $\\angle XZY = 90^{\\circ}$ 即得大直角）！",
+          en: "$\\frac{WY}{XY}=\\frac{XY}{ZY}$ plus common angle $\\angle Y$ directly proves $\\triangle WXY \\sim \\triangle XZY$ (ratio of 2 sides, inc. ∠), so $\\angle WXY = \\angle XZY$!",
         },
         figureAction: {
-          "zh-HK": "順勢把 $90^{\\circ}$ 送到大三角形頂點 $\\angle WXY$",
-          en: "Transfer right angle to $\\angle WXY$ via similarity",
+          "zh-HK": "以兩邊成比例且夾角相等證出 $\\triangle WXY \\sim \\triangle XZY$，推出 $\\angle WXY = \\angle XZY$",
+          en: "Show $\\triangle WXY \\sim \\triangle XZY$ (ratio of 2 sides, inc. ∠) so $\\angle WXY = \\angle XZY$",
         },
         highlightId: "h-sas-sim",
         reasonChips: [
           {
             id: "rc-q18-25-t2",
-            label: { "zh-HK": "兩邊成比例且夾角相等 → ∠WXY = 90°", en: "SAS similarity → ∠WXY = 90°" },
+            label: { "zh-HK": "兩邊成比例且夾角相等 → △WXY ∼ △XZY", en: "ratio of 2 sides, inc. ∠ → △WXY ∼ △XZY" },
             highlightId: "h-sas-sim",
           },
         ],
@@ -2041,84 +2012,96 @@ export const WAVE_1_2025: LabPrototype[] = [
         kind: "goal",
         targetExpr: { "zh-HK": "目標：求 $XY$", en: "Goal: find $XY$" },
         questionPrompt: {
-          "zh-HK": "$XY$ 所在右側的 $\\triangle XZY$ 目前只有 $XZ=60$，能跟左側已知三邊的 $\\triangle WXZ$ 聯繫上嗎？",
-          en: "Right triangle $\\triangle XZY$ only has $XZ=60$. How can it tie to left $\\triangle WXZ$?",
+          "zh-HK": "$XY$ 位於右側 $\\triangle XZY$，如何與左側已知三邊的 $\\triangle WXZ$ 透過相似三角形對應邊比例掛鉤？",
+          en: "$XY$ lies in right-side $\\triangle XZY$. How can we link it to left-side $\\triangle WXZ$ via corresponding sides?",
         },
         move: {
-          "zh-HK": "只要知道 $XZ \\perp WY$ 且大角 $\\angle WXY = 90^{\\circ}$，就是標準的子母相似直角三角形：$\\triangle WXZ \\sim \\triangle XYZ$（AAA）！",
-          en: "Once both $\\angle XZY = 90^{\\circ}$ and $\\angle WXY = 90^{\\circ}$ hold, right triangles $\\triangle WXZ \\sim \\triangle XYZ$ (AAA) immediately give $XY$!",
+          "zh-HK": "若能證明 $\\angle XZW = \\angle XZY = 90^{\\circ}$ 與大角 $\\angle WXY = 90^{\\circ}$，便得子母相似 $\\triangle WXZ \\sim \\triangle XYZ$，由「相似三角形對應邊」直接列出 $\\frac{XY}{WX} = \\frac{XZ}{WZ}$ 鎖定 $XY$！",
+          en: "Once both $\\angle XZY = 90^{\\circ}$ and $\\angle WXY = 90^{\\circ}$ are proved, $\\triangle WXZ \\sim \\triangle XYZ$ gives corresponding-sides ratio $\\frac{XY}{WX} = \\frac{XZ}{WZ}$ to determine $XY$!",
         },
         needsLabel: {
-          "zh-HK": "分兩支驗證這兩個隱藏直角（從題幹已知推出）",
-          en: "Split into two branches to prove both right angles",
+          "zh-HK": "尚欠證明兩個隱藏直角：先證 $\\angle WXY = \\angle XZY$，再證 $\\angle XZY = 90^{\\circ}$",
+          en: "Still need both right angles: first prove $\\angle WXY = \\angle XZY$, then $\\angle XZY = 90^{\\circ}$",
         },
+        proofReasons: [
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
         reasoning: {
-          from: { "zh-HK": "兩個直角 ∠XZY = 90° 與 ∠WXY = 90°（互餘角相等）", en: "Both right angles ∠XZY = 90° & ∠WXY = 90°" },
-          theorem: { "zh-HK": "子母直角相似 + 對應邊成比例 (AAA + corr. sides, ∼ △s)", en: "AAA (△WXZ ∼ △XYZ) + corr. sides" },
+          from: { "zh-HK": "目標 XY 連回已知三邊 △WXZ（待證 ∠XZY = 90° 與 ∠WXY = 90°）", en: "Link target XY to known △WXZ (need ∠XZY = 90° & ∠WXY = 90°)" },
+          theorem: { "zh-HK": "相似三角形對應邊 (corr. sides, ∼ △s)", en: "corr. sides, ∼ △s" },
           to: { "zh-HK": "XY / WX = XZ / WZ（鎖定 XY）", en: "XY / WX = XZ / WZ (solve XY)" },
         },
         highlightId: "h-s3-q18-l0",
         reasonChips: [
           {
             id: "rc-q18-25-l0",
-            label: { "zh-HK": "子母直角相似 △WXZ ~ △XYZ", en: "△WXZ ~ △XYZ (AAA)" },
+            label: { "zh-HK": "相似三角形對應邊比例 (XY / WX = XZ / WZ)", en: "corr. sides, ~ △s (XY / WX = XZ / WZ)" },
             highlightId: "h-s3-q18-l0",
           },
         ],
       },
       {
-        id: "q18-25-l1a",
+        id: "q18-25-l1",
         layer: 1,
-        branch: "A",
-        kind: "given",
-        targetExpr: { "zh-HK": "支線 A：證明 $\\angle XZW = \\angle XZY = 90^{\\circ}$", en: "Branch A: prove $\\angle XZW = 90^{\\circ}$" },
+        kind: "subgoal",
+        targetExpr: { "zh-HK": "先證明 $\\triangle WXY \\sim \\triangle XZY$，把兩隻角連成 $\\angle WXY = \\angle XZY$", en: "Prove $\\triangle WXY \\sim \\triangle XZY$ so $\\angle WXY = \\angle XZY$" },
         questionPrompt: {
-          "zh-HK": "左邊 $\\triangle WXZ$ 已知全部三邊 $25, 60, 65$，怎麼證明它有直角？",
-          en: "Left $\\triangle WXZ$ has all three sides $25, 60, 65$. How do we test for $90^{\\circ}$?",
+          "zh-HK": "題幹給出 $WY:XY = XY:YZ$，這組連比配公共角 $\\angle Y$ 能直接證出哪兩個三角形相似？",
+          en: "Given $WY:XY = XY:YZ$ with common angle $\\angle Y$, which two triangles are similar?",
         },
         move: {
-          "zh-HK": "檢驗 $WZ^2 + XZ^2 = WX^2$（即 $25^2 + 60^2 = 65^2$），由「畢氏定理的逆定理」確認 $\\angle XZW = \\angle XZY = 90^{\\circ}$（從已知直接成立）！",
-          en: "Check $WZ^2 + XZ^2 = WX^2$ (using $25, 60, 65$): the converse of Pythagoras' theorem confirms $\\angle XZW = \\angle XZY = 90^{\\circ}$!",
+          "zh-HK": "由 $\\frac{WY}{XY} = \\frac{XY}{ZY}$ 與公共角 $\\angle Y$，「兩邊成比例且夾角相等」直接證出 $\\triangle WXY \\sim \\triangle XZY$，故對應角 $\\angle WXY = \\angle XZY$！如此兩隻隱藏直角全部收斂成只需證明 $\\angle XZY = 90^{\\circ}$。",
+          en: "By $\\frac{WY}{XY} = \\frac{XY}{ZY}$ and common $\\angle Y$, ratio of 2 sides, inc. $\\angle$ directly proves $\\triangle WXY \\sim \\triangle XZY$, so $\\angle WXY = \\angle XZY$ — reducing both right angles to proving $\\angle XZY = 90^{\\circ}$!",
         },
-        reasoning: {
-          from: { "zh-HK": "△WXZ 三邊 WZ = 25、XZ = 60、WX = 65", en: "Sides WZ = 25, XZ = 60, WX = 65 of △WXZ" },
-          theorem: { "zh-HK": "畢氏定理的逆定理 (converse of Pyth. theorem)", en: "converse of Pyth. theorem" },
-          to: { "zh-HK": "∠XZW = ∠XZY = 90°", en: "∠XZW = ∠XZY = 90°" },
+        needsLabel: {
+          "zh-HK": "兩角已連通，最後只需從 $\\triangle WXZ$ 三邊證明 $\\angle XZY = 90^{\\circ}$",
+          en: "Both angles linked; now only need to prove $\\angle XZY = 90^{\\circ}$ from $\\triangle WXZ$",
         },
-        highlightId: "h-converse",
-        reasonChips: [
-          {
-            id: "rc-q18-25-l1a",
-            label: { "zh-HK": "畢氏定理的逆定理", en: "Converse of Pyth. theorem" },
-            highlightId: "h-converse",
-          },
+        proofReasons: [
+          { id: "similar-2sides", zh: "兩邊成比例且夾角相等", en: "ratio of 2 sides, inc. ∠" },
         ],
-      },
-      {
-        id: "q18-25-l1b",
-        layer: 1,
-        branch: "B",
-        kind: "given",
-        targetExpr: { "zh-HK": "支線 B：證明大角 $\\angle WXY = 90^{\\circ}$", en: "Branch B: prove $\\angle WXY = 90^{\\circ}$" },
-        questionPrompt: {
-          "zh-HK": "已知 $WY:XY = XY:YZ$ 這組奇特的連比，它想指出哪兩個三角形相似？",
-          en: "What two triangles are compared by the proportion $\\frac{WY}{XY} = \\frac{XY}{YZ}$?",
-        },
-        move: {
-          "zh-HK": "配公共角 $\\angle Y$，「兩邊成比例且夾角相等」得 $\\triangle WXY \\sim \\triangle XZY \\implies \\angle WXY = \\angle XZY = 90^{\\circ}$！",
-          en: "With common angle $\\angle Y$, $\\triangle WXY \\sim \\triangle XZY$ (SAS), so $\\angle WXY = 90^{\\circ}$!",
-        },
         reasoning: {
           from: { "zh-HK": "WY : XY = XY : YZ 與公共角 ∠Y", en: "WY : XY = XY : YZ & common ∠Y" },
           theorem: { "zh-HK": "兩邊成比例且夾角相等 (ratio of 2 sides, inc. ∠)", en: "ratio of 2 sides, inc. ∠" },
-          to: { "zh-HK": "△WXY ∼ △XZY ⇒ ∠WXY = ∠XZY = 90°", en: "△WXY ∼ △XZY ⇒ ∠WXY = ∠XZY = 90°" },
+          to: { "zh-HK": "△WXY ∼ △XZY ⟹ ∠WXY = ∠XZY", en: "△WXY ∼ △XZY ⟹ ∠WXY = ∠XZY" },
         },
         highlightId: "h-sas-sim",
         reasonChips: [
           {
-            id: "rc-q18-25-l1b",
-            label: { "zh-HK": "兩邊成比例且夾角相等", en: "ratio of 2 sides, inc. ∠" },
+            id: "rc-q18-25-l1",
+            label: { "zh-HK": "兩邊成比例且夾角相等 (△WXY ∼ △XZY)", en: "ratio of 2 sides, inc. ∠ (△WXY ∼ △XZY)" },
             highlightId: "h-sas-sim",
+          },
+        ],
+      },
+      {
+        id: "q18-25-l2",
+        layer: 2,
+        kind: "given",
+        targetExpr: { "zh-HK": "接通已知：證明 $\\angle XZW = 90^{\\circ}$ 及鄰角 $\\angle XZY = 90^{\\circ}$", en: "Reach givens: prove $\\angle XZW = 90^{\\circ}$ & $\\angle XZY = 90^{\\circ}$" },
+        questionPrompt: {
+          "zh-HK": "左邊 $\\triangle WXZ$ 已知全部三邊 $25, 60, 65$，如何證明 $XZ \\perp WY$？",
+          en: "Left $\\triangle WXZ$ has all three sides $25, 60, 65$. How do we prove $XZ \\perp WY$?",
+        },
+        move: {
+          "zh-HK": "檢驗 $WZ^2 + XZ^2 = WX^2$，由「畢氏定理的逆定理」得 $\\angle XZW = 90^{\\circ}$；再由直線 $WZY$ 上的鄰角得 $\\angle XZY = 90^{\\circ}$，立即令上層 $\\angle WXY = \\angle XZY = 90^{\\circ}$ 一併成立！",
+          en: "Check $WZ^2 + XZ^2 = WX^2$: converse of Pythagoras' theorem confirms $\\angle XZW = 90^{\\circ}$, and adjacent angles on straight line $WZY$ give $\\angle XZY = 90^{\\circ}$, unlocking $\\angle WXY = 90^{\\circ}$ above!",
+        },
+        proofReasons: [
+          { id: "converse-pyth", zh: "畢氏定理的逆定理", en: "converse of Pyth. theorem" },
+          { id: "adj-st-line", zh: "直線上的鄰角", en: "adj. ∠s on st. line" },
+        ],
+        reasoning: {
+          from: { "zh-HK": "△WXZ 三邊 WZ = 25、XZ = 60、WX = 65 與直線 WZY", en: "Sides WZ = 25, XZ = 60, WX = 65 of △WXZ & line WZY" },
+          theorem: { "zh-HK": "畢氏定理的逆定理 + 直線上的鄰角 (converse of Pyth. theorem + adj. ∠s on st. line)", en: "converse of Pyth. theorem + adj. ∠s on st. line" },
+          to: { "zh-HK": "∠XZW = 90° ⟹ ∠XZY = 90°", en: "∠XZW = 90° ⟹ ∠XZY = 90°" },
+        },
+        highlightId: "h-converse",
+        reasonChips: [
+          {
+            id: "rc-q18-25-l2",
+            label: { "zh-HK": "畢氏定理的逆定理 + 直線上的鄰角", en: "converse of Pyth. theorem + adj. ∠s" },
+            highlightId: "h-converse",
           },
         ],
       },
@@ -2126,20 +2109,20 @@ export const WAVE_1_2025: LabPrototype[] = [
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "畢氏定理逆定理定出底部直角", en: "Prove $XZ \\perp WY$ via converse of Pythagoras" },
+        title: { "zh-HK": "畢氏定理逆定理＋鄰角定出底部直角", en: "Prove $XZ \\perp WY$ via converse of Pythagoras & adj. ∠s" },
         latex: [
           "WZ^{2} + XZ^{2} = 25^{2} + 60^{2} = 4225 = 65^{2} = WX^{2}",
-          "\\therefore \\angle XZW = 90^{\\circ},\\quad \\angle XZY = 90^{\\circ}",
+          "\\therefore \\angle XZW = 90^{\\circ}\\ (\\text{畢氏定理的逆定理}),\\quad \\angle XZY = 180^{\\circ}-90^{\\circ}=90^{\\circ}\\ (\\text{直線上的鄰角})",
         ],
         explanation: {
-          "zh-HK": "驗證兩短邊平方和等於最長邊平方，確認 $XZ \\perp WY$。",
-          en: "Checking $25^2 + 60^2 = 65^2$ confirms $\\angle XZW = \\angle XZY = 90^{\\circ}$.",
+          "zh-HK": "驗證兩短邊平方和等於最長邊平方得 $\\angle XZW = 90^{\\circ}$，再由直線 $WZY$ 上的鄰角確認 $\\angle XZY = 90^{\\circ}$。",
+          en: "Checking $25^2 + 60^2 = 65^2$ confirms $\\angle XZW = 90^{\\circ}$ (converse of Pyth. theorem), and adjacent angles on straight line $WZY$ give $\\angle XZY = 90^{\\circ}$.",
         },
         highlightId: "h-converse",
         reasonChips: [
           {
             id: "rc-q18-25-f1",
-            label: { "zh-HK": "畢氏定理的逆定理 / converse of Pyth.", en: "Converse of Pyth. theorem" },
+            label: { "zh-HK": "畢氏定理的逆定理 + 直線上的鄰角", en: "converse of Pyth. + adj. ∠s on st. line" },
             highlightId: "h-converse",
             derivedOverlay: {
               angles: [
@@ -2155,11 +2138,11 @@ export const WAVE_1_2025: LabPrototype[] = [
         title: { "zh-HK": "由比例相似證出大角 $\\angle WXY = 90^{\\circ}$", en: "Show $\\angle WXY = 90^{\\circ}$ via SAS similarity" },
         latex: [
           "\\dfrac{WY}{XY} = \\dfrac{XY}{ZY} \\text{ 且 } \\angle WYX = \\angle XYZ",
-          "\\therefore \\triangle WXY \\sim \\triangle XZY \\implies \\angle WXY = \\angle XZY = 90^{\\circ}",
+          "\\therefore \\triangle WXY \\sim \\triangle XZY\\ (\\text{兩邊成比例且夾角相等}) \\implies \\angle WXY = \\angle XZY = 90^{\\circ}",
         ],
         explanation: {
-          "zh-HK": "題幹比例配合公共角 $\\angle Y$（兩邊成比例且夾角相等），把 $90^{\\circ}$ 對應到大頂角 $\\angle WXY$。",
-          en: "Side proportion plus shared $\\angle Y$ shows $\\triangle WXY \\sim \\triangle XZY$, giving $\\angle WXY = 90^{\\circ}$.",
+          "zh-HK": "題幹比例配合公共角 $\\angle Y$（兩邊成比例且夾角相等），把第 1 步已證的 $\\angle XZY = 90^{\\circ}$ 對應到大頂角 $\\angle WXY$。",
+          en: "Side proportion plus shared $\\angle Y$ shows $\\triangle WXY \\sim \\triangle XZY$ (ratio of 2 sides, inc. ∠), transferring Step 1's $\\angle XZY = 90^{\\circ}$ to $\\angle WXY = 90^{\\circ}$.",
         },
         highlightId: "h-sas-sim",
         reasonChips: [
@@ -2175,14 +2158,14 @@ export const WAVE_1_2025: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "利用子母相似直角 $\\triangle$ 算出 $XY$", en: "Compute $XY$ via $\\triangle WXZ \\sim \\triangle XYZ$" },
+        title: { "zh-HK": "利用已證雙直角推出相似三角形並算出 $XY$", en: "Compute $XY$ via $\\triangle WXZ \\sim \\triangle XYZ$" },
         latex: [
-          "\\triangle WXZ \\sim \\triangle XYZ \\quad (\\text{AAA})",
+          "\\angle WXZ + \\angle ZXY = 90^{\\circ} = \\angle ZXY + \\angle Y \\implies \\triangle WXZ \\sim \\triangle XYZ \\quad (\\text{AAA})",
           "\\dfrac{XY}{WX} = \\dfrac{XZ}{WZ} \\implies XY = 65 \\times \\dfrac{60}{25} = 156\\text{ cm}\\quad (\\text{選 C})",
         ],
         explanation: {
-          "zh-HK": "由 $\\angle WXZ + \\angle ZXY = 90^{\\circ} = \\angle ZXY + \\angle Y$ 得三對角相等，比例立出 $XY = 156\\text{ cm}$（選 C）。",
-          en: "Complementary acute angles establish $\\triangle WXZ \\sim \\triangle XYZ$ (AAA), giving $XY = 65 \\times \\frac{60}{25} = 156\\text{ cm}$ (Option C).",
+          "zh-HK": "由第 1、2 步已證的兩隻直角互餘得三對角相等（$\\triangle WXZ \\sim \\triangle XYZ$，AAA），再由相似三角形對應邊成比例立出 $XY = 156\\text{ cm}$（選 C）。",
+          en: "Using both proved right angles from Steps 1–2, complementary acute angles give $\\triangle WXZ \\sim \\triangle XYZ$ (AAA), and corresponding sides yield $XY = 65 \\times \\frac{60}{25} = 156\\text{ cm}$ (Option C).",
         },
         highlightId: "h-mother-child",
         reasonChips: [

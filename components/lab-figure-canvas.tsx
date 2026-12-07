@@ -39,6 +39,7 @@ import {
   segmentMidpoint,
 } from "@/lib/lab/figure-render.mjs";
 import {
+  collectOverlayObstacleBoxes,
   computeSvgCalloutPlacement,
   type SvgCalloutData,
 } from "@/lib/lab/callout-utils";
@@ -1476,12 +1477,24 @@ export function LabFigureCanvas({
                   ) : null}
                   {callout && callout.lines.length > 0 && !sketchMode
                     ? (() => {
+                        const obstacleBoxes = [
+                          ...(model.staticObstacleBoxes || []),
+                          ...collectOverlayObstacleBoxes(
+                            [
+                              normalizedHighlight,
+                              ...(showMarks
+                                ? filteredPersistent.map((item) => item.overlay)
+                                : []),
+                            ],
+                            pts,
+                          ),
+                        ];
                         const placement = computeSvgCalloutPlacement(
                           normalizedHighlight,
                           pts,
                           viewBoxBounds,
                           callout.lines,
-                          Object.values(model.labelsByPointId || {}),
+                          obstacleBoxes,
                         );
                         if (!placement) return null;
                         const style = TONE_STYLE[callout.tone];

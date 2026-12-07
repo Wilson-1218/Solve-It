@@ -180,8 +180,8 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "Which auxiliary radius puts $r$ inside a right triangle similar to $\\triangle ABE$?",
         },
         move: {
-          "zh-HK": "連輔助半徑 $OC$（至切點 $C$）！由切線垂直於半徑得 $\\angle OCE = 90^{\\circ}$，馬上觸發 $\\triangle OCE \\sim \\triangle ABE$（AAA），只要先算出 $BE$ 與 $CE$ 就能解出 $r$！",
-          en: "Join radius $OC$ to tangent point $C$! Tangent $\\perp$ radius gives $\\angle OCE = 90^{\\circ}$ and $\\triangle OCE \\sim \\triangle ABE$ (AAA)—just find $BE$ and $CE$!",
+          "zh-HK": "連輔助半徑 $OC$（至切點 $C$）！由切線垂直於半徑得 $\\angle OCE = 90^{\\circ}$，馬上觸發 $\\triangle OCE \\sim \\triangle ABE$（AAA），再用相似三角形對應邊列比例 $\\frac{OC}{AB} = \\frac{CE}{BE}$，只要先算出 $BE$ 與 $CE$ 就能解出 $r$！",
+          en: "Join radius $OC$ to tangent point $C$! Tangent $\\perp$ radius gives $\\angle OCE = 90^{\\circ}$ and $\\triangle OCE \\sim \\triangle ABE$ (AAA), so corresponding sides of similar triangles give $\\frac{OC}{AB} = \\frac{CE}{BE}$—just find $BE$ and $CE$!",
         },
         needsLabel: {
           "zh-HK": "分兩支求底邊 $BE$（支線 A）與線段 $CE$（支線 B）",
@@ -189,7 +189,7 @@ export const WAVE_6_2015: LabPrototype[] = [
         },
         reasoning: {
           from: { "zh-HK": "連半徑 OC = r；∠OCE = ∠ABE = 90° 及公共角 ∠E", en: "Join radius OC = r; ∠OCE = ∠ABE = 90° & common ∠E" },
-          theorem: { "zh-HK": "切線垂直於半徑 (tangent ⊥ radius) + 相似三角形 (AAA)", en: "Tangent ⊥ radius + similar △s (AAA)" },
+          theorem: { "zh-HK": "切線垂直於半徑 (tangent ⊥ radius) + 相似三角形 (AAA) + 相似三角形對應邊 (corr. sides, ∼ △s)", en: "Tangent ⊥ radius + similar △s (AAA) + corr. sides, ∼ △s" },
           to: { "zh-HK": "OC / AB = CE / BE → 求 r 並得 BD = 2r", en: "OC / AB = CE / BE → find r & BD = 2r" },
         },
         highlightId: "h-fwd-15q40-3",
@@ -249,8 +249,8 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "With $AB = 6\\text{ cm}$ and $AE = 10\\text{ cm}$, how do tangent properties give $CE$?",
         },
         move: {
-          "zh-HK": "切線性質得 $AC = AB = 6\\text{ cm}$，故 $CE = AE - AC$；代回相似比例 $\\frac{r}{AB} = \\frac{CE}{BE}$ 即可解出 $r$ 並乘 $2$ 求直徑 $BD$，整條推理鏈貫通！",
-          en: "Tangent properties give $AC = AB = 6\\text{ cm}$ so $CE = AE - AC$; substituting into $\\frac{r}{AB} = \\frac{CE}{BE}$ solves for $r$ and $BD = 2r$!",
+          "zh-HK": "由切線性質得 $AC = AB = 6\\text{ cm}$，沿斜邊 $AE$ 相減即鎖定 $CE = AE - AC$！",
+          en: "By tangent properties, $AC = AB = 6\\text{ cm}$, so subtracting along $AE$ directly determines $CE = AE - AC$!",
         },
         reasoning: {
           from: { "zh-HK": "圓外一點雙切線 AB、AC 及已知 AB = 6、AE = 10", en: "Tangents AB, AC from A & given AB = 6, AE = 10" },
@@ -261,7 +261,7 @@ export const WAVE_6_2015: LabPrototype[] = [
         reasonChips: [
           {
             id: "rc-15q40-l1b",
-            label: { "zh-HK": "切線性質 → 求 CE → 相似解 BD", en: "tangent prop. → CE → solve BD" },
+            label: { "zh-HK": "切線性質 → 求 CE", en: "tangent prop. → find CE" },
             highlightId: "h-fwd-15q40-2",
           },
         ],
@@ -330,8 +330,8 @@ export const WAVE_6_2015: LabPrototype[] = [
           "\\dfrac{OC}{AB} = \\dfrac{CE}{BE} \\implies \\dfrac{r}{6} = \\dfrac{4}{8} \\implies r = 3\\text{ cm} \\quad (\\text{相似三角形對應邊})",
         ],
         explanation: {
-          "zh-HK": "連圓心與切點 $OC$ 得直角，兩直角三角形共角 $\\angle E$ 成 AAA 相似，立即解出半徑 $r = 3\\text{ cm}$。",
-          en: "Joining $OC$ gives $\\angle OCE = 90^{\\circ}$, so $\\triangle OCE \\sim \\triangle ABE$ (AAA) yields $\\frac{r}{6} = \\frac{4}{8} \\implies r = 3\\text{ cm}$.",
+          "zh-HK": "連圓心與切點 $OC$，由切線垂直於半徑得 $\\angle OCE = 90^{\\circ}$，兩直角三角形共角 $\\angle E$ 成 AAA 相似，由對應邊比例立即解出半徑 $r = 3\\text{ cm}$。",
+          en: "Joining $OC$ gives $\\angle OCE = 90^{\\circ}$ (tangent $\\perp$ radius), so $\\triangle OCE \\sim \\triangle ABE$ (AAA) yields $\\frac{r}{6} = \\frac{4}{8} \\implies r = 3\\text{ cm}$.",
         },
         highlightId: "h-fwd-15q40-3",
         reasonChips: [
@@ -1106,7 +1106,7 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "Since $DF \\parallel CB$, butterfly $\\triangle DEF \\sim \\triangle CEB$ (AAA) scales area by $(EC/DE)^2$, determining $\\mathrm{Area}(\\triangle CEB)$ from $8\\text{ cm}^2$!",
         },
         reasoning: {
-          from: { "zh-HK": "DF ∥ CB、DE : EC = 2 : 3 及已知 Area(△DEF) = 8 cm²", en: "DF ∥ CB, DE : EC = 2 : 3 & given Area(△DEF) = 8 cm²" },
+          from: { "zh-HK": "DF // CB、DE : EC = 2 : 3 及已知 Area(△DEF) = 8 cm²", en: "DF // CB, DE : EC = 2 : 3 & given Area(△DEF) = 8 cm²" },
           theorem: { "zh-HK": "相似三角形面積比 (AAA, ratio of areas)", en: "Ratio of areas of similar △s (AAA)" },
           to: { "zh-HK": "Area(△CEB) = Area(△DEF) × (EC / DE)²", en: "Area(△CEB) = Area(△DEF) × (EC / DE)²" },
         },
@@ -1137,7 +1137,7 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "Butterfly $\\triangle ADE \\sim \\triangle GCE$ gives $CG : AD = CE : DE = 3 : 2$; since $AD = BC$, we get $CG : BC = 3 : 2$, uniting with Branch A for $\\mathrm{Area}(\\triangle CEG)$!",
         },
         reasoning: {
-          from: { "zh-HK": "AD ∥ CG、DE : EC = 2 : 3 及平行四邊形對邊 AD = BC", en: "AD ∥ CG, DE : EC = 2 : 3 & opp. sides AD = BC" },
+          from: { "zh-HK": "AD // CG、DE : EC = 2 : 3 及平行四邊形對邊 AD = BC", en: "AD // CG, DE : EC = 2 : 3 & opp. sides AD = BC" },
           theorem: { "zh-HK": "相似三角形 (AAA) + 平行四邊形對邊相等 (opp. sides of //gram)", en: "Similar △s (AAA) + opp. sides of //gram" },
           to: { "zh-HK": "底邊比 CG : BC = CE : DE = 3 : 2", en: "Base ratio CG : BC = CE : DE = 3 : 2" },
         },
@@ -1483,8 +1483,8 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "With $CD = 10\\text{ cm}$ and $DN = 6\\text{ cm}$ in right $\\triangle CDN$, how do we express $CN$?",
         },
         move: {
-          "zh-HK": "由畢氏定理立即鎖定 $CN = \\sqrt{CD^2 - DN^2} = \\sqrt{10^2 - 6^2}$！",
-          en: "By Pyth. theorem, $CN = \\sqrt{CD^2 - DN^2} = \\sqrt{10^2 - 6^2}$!",
+          "zh-HK": "由畢氏定理立即鎖定 $CN = \\sqrt{CD^2 - DN^2}$！",
+          en: "By Pyth. theorem, $CN = \\sqrt{CD^2 - DN^2}$!",
         },
         reasoning: {
           from: { "zh-HK": "∠DNC = 90° 及已知 CD = 10、DN = 6", en: "∠DNC = 90° & given CD = 10, DN = 6" },
@@ -1514,8 +1514,8 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "With $\\angle ANE = 90^{\\circ}$, $AE = 13\\text{ cm}$, and $EN = 5\\text{ cm}$, how do we find $AN$ and finish?",
         },
         move: {
-          "zh-HK": "由畢氏定理鎖定 $AN = \\sqrt{13^2 - 5^2}$！與支線 A 合併得斜邊 $AC = AN + CN$，再於直角 $\\triangle ABC$ 求高 $AB$ 與面積 $\\frac{1}{2} \\times BC \\times AB$，整條推理鏈貫通！",
-          en: "By Pyth. theorem, $AN = \\sqrt{13^2 - 5^2}$; combining with $CN$ gives hypotenuse $AC$, unlocking height $AB$ and $\\mathrm{Area}(\\triangle ABC) = \\frac{1}{2} \\times BC \\times AB$!",
+          "zh-HK": "由畢氏定理鎖定 $AN = \\sqrt{AE^2 - EN^2}$！與支線 A 合併得斜邊 $AC = AN + CN$，再於直角 $\\triangle ABC$ 求高 $AB$ 與面積 $\\frac{1}{2} \\times BC \\times AB$，整條推理鏈貫通！",
+          en: "By Pyth. theorem, $AN = \\sqrt{AE^2 - EN^2}$; combining with $CN$ gives hypotenuse $AC$, unlocking height $AB$ and $\\mathrm{Area}(\\triangle ABC) = \\frac{1}{2} \\times BC \\times AB$!",
         },
         reasoning: {
           from: { "zh-HK": "直線 AC 得 ∠ANE = 90°，及已知 AE = 13、EN = 5", en: "Straight line AC gives ∠ANE = 90°; given AE = 13, EN = 5" },

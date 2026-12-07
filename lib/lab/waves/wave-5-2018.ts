@@ -268,8 +268,8 @@ export const WAVE_5_2018: LabPrototype[] = [
           en: "Inside $\\triangle ACE$, how are $\\angle ACD$ and $\\angle CAD$ determined by the givens?",
         },
         move: {
-          "zh-HK": "對弦 $AD$ 用交錯弓形的圓周角得 $\\angle ACD = x$；對弦 $AB$ 用交錯弓形＋等弦 $AB = CD$ 得 $\\angle CAD = \\angle ACB = 24^{\\circ}$！於是 $\\triangle ACE$ 內角和列出 $72^{\\circ} + x + (x + 24^{\\circ}) = 180^{\\circ}$，解出 $x$ 後沿外角與對角互補即求得 $\\angle ABC$！",
-          en: "By $\\angle$ in alt. segment, $\\angle ACD = x$ and $\\angle ACB = 24^{\\circ}$; equal chords give $\\angle CAD = 24^{\\circ}$. Angle sum of $\\triangle ACE$ sets up $72^{\\circ} + x + (x + 24^{\\circ}) = 180^{\\circ}$ to solve for $x$ and chain to $\\angle ABC$!",
+          "zh-HK": "對弦 $AD$ 用交錯弓形的圓周角得 $\\angle ACD = x$；對弦 $AB$ 用交錯弓形＋等弦 $AB = CD$ 得 $\\angle CAD = \\angle ACB = 24^{\\circ}$！於是 $\\triangle ACE$ 內角和列出 $72^{\\circ} + x + (x + 24^{\\circ}) = 180^{\\circ}$，即可解出 $x$！",
+          en: "By $\\angle$ in alt. segment, $\\angle ACD = x$ and $\\angle ACB = 24^{\\circ}$; equal chords give $\\angle CAD = 24^{\\circ}$. Angle sum of $\\triangle ACE$ sets up $72^{\\circ} + x + (x + 24^{\\circ}) = 180^{\\circ}$ to solve for $x$!",
         },
         reasoning: {
           from: { "zh-HK": "切線 EAT、等弦 AB = CD、∠BAT = 24° 與 ∠AED = 72°", en: "Tangent EAT, AB = CD, ∠BAT = 24° & ∠AED = 72°" },
@@ -1050,8 +1050,8 @@ export const WAVE_5_2018: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "求右下不規則四邊形 $CDFE$ 的面積，把它看成半個平行四邊形 $\\triangle BCD$ 減去左下角 $\\triangle BEF$！由 $BE:EC = 5:3$ 知對邊 $AD = BC = 8$ 份；蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）直接給出比例 $BF:FD = EF:FA = 5:8$。從已知 $\\triangle ABF = 120$ 用兩次同高比：沿 $AE$ 得 $\\triangle BEF = 120 \\times \\frac{5}{8} = 75$，沿 $BD$（$BF:BD = 5:13$）得 $\\triangle ABD = 120 \\times \\frac{13}{5} = 312 = \\triangle BCD$，最後 $312 - 75 = 237\\text{ cm}^2$！",
-      en: "Rewrite irregular quad $CDFE$ as $\\triangle BCD - \\triangle BEF$. Since $AD = BC = 5 + 3 = 8$ parts, butterfly $\\triangle BEF \\sim \\triangle DAF$ gives $BF:FD = EF:FA = 5:8$. Using equal heights from $\\mathrm{Area}(\\triangle ABF) = 120$: $\\mathrm{Area}(\\triangle BEF) = 120 \\times \\frac{5}{8} = 75$, and $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 120 \\times \\frac{13}{5} = 312$. Subtracting yields $312 - 75 = 237\\text{ cm}^2$.",
+        "求右下不規則四邊形 $CDFE$ 的面積，把它看成半個平行四邊形 $\\triangle BCD$ 減去左下角 $\\triangle BEF$！由 $BE:EC = 5:3$ 知對邊 $AD = BC = 8$ 份；蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）直接給出比例 $BF:FD = EF:FA = 5:8$。從已知 $\\triangle ABF = 120$ 用兩次同高比：沿 $BD$ 先由同高比得 $\\triangle ADF = 120 \\times \\frac{8}{5} = 192$，故 $\\triangle ABD = 120 + 192 = 312 = \\triangle BCD$；沿 $AE$ 得 $\\triangle BEF = 120 \\times \\frac{5}{8} = 75$，最後 $312 - 75 = 237\\text{ cm}^2$！",
+      en: "Rewrite irregular quad $CDFE$ as $\\triangle BCD - \\triangle BEF$. Since $AD = BC = 5 + 3 = 8$ parts, butterfly $\\triangle BEF \\sim \\triangle DAF$ gives $BF:FD = EF:FA = 5:8$. Using equal heights from $\\mathrm{Area}(\\triangle ABF) = 120$: along $BD$, $\\mathrm{Area}(\\triangle ADF) = 120 \\times \\frac{8}{5} = 192$, so $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 120 + 192 = 312$; along $AE$, $\\mathrm{Area}(\\triangle BEF) = 120 \\times \\frac{5}{8} = 75$. Subtracting yields $312 - 75 = 237\\text{ cm}^2$.",
     },
     stemSegments: [
       { text: { "zh-HK": "圖中，", en: "In the figure, " } },
@@ -1334,7 +1334,7 @@ export const WAVE_5_2018: LabPrototype[] = [
           en: "Opposite sides give $AD = BC = BE + EC$ and $BE \\parallel AD$, so butterfly $\\triangle BEF \\sim \\triangle DAF$ (AAA) yields $BF : FD = EF : FA = BE : AD$, linking $120\\,\\mathrm{cm}^2$ to both $\\triangle BCD$ and $\\triangle BEF$!",
         },
         reasoning: {
-          from: { "zh-HK": "平行四邊形 BE ∥ AD、AD = BC 且 BE : EC = 5 : 3", en: "Parallelogram BE ∥ AD, AD = BC & BE : EC = 5 : 3" },
+          from: { "zh-HK": "平行四邊形 BE // AD、AD = BC 且 BE : EC = 5 : 3", en: "Parallelogram BE // AD, AD = BC & BE : EC = 5 : 3" },
           theorem: { "zh-HK": "平行四邊形對邊 + 相似三角形 (AAA)", en: "Opp. sides of //gram + AAA similarity (△BEF ∼ △DAF)" },
           to: { "zh-HK": "BF : FD = EF : FA = BE : AD", en: "BF : FD = EF : FA = BE : AD" },
         },
@@ -1385,8 +1385,8 @@ export const WAVE_5_2018: LabPrototype[] = [
           "\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 120 + 192 = 312\\text{ cm}^2 \\quad (\\text{平行四邊形對角線平分面積})",
         ],
         explanation: {
-          "zh-HK": "$\\triangle ABF$ 與 $\\triangle ADF$ 同高（共頂點 $A$），底邊比 $5:8$ 得 $\\triangle ADF = 192$，合起來整半邊 $\\triangle ABD = 312$，對角線平分即得 $\\triangle BCD = 312\\text{ cm}^2$。",
-          en: "Equal heights from $A$ give $\\mathrm{Area}(\\triangle ADF) = 120 \\times \\frac{8}{5} = 192$, so $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 312\\text{ cm}^2$.",
+          "zh-HK": "$\\triangle ABF$ 與 $\\triangle ADF$ 同高（共頂點 $A$），底邊比 $5:8$ 得 $\\triangle ADF = 192$，合起來整半邊 $\\triangle ABD = 312$，由平行四邊形對角線平分面積即得 $\\triangle BCD = 312\\text{ cm}^2$。",
+          en: "Equal heights from $A$ give $\\mathrm{Area}(\\triangle ADF) = 120 \\times \\frac{8}{5} = 192$, so by diagonal bisection of parallelogram $ABCD$, $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 312\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-18q16-2",
         reasonChips: [
@@ -1712,12 +1712,12 @@ export const WAVE_5_2018: LabPrototype[] = [
       {
         id: "t-split-110",
         cue: {
-          "zh-HK": "對應角 $\\angle BCE = \\angle DCF$ 平分 $110^{\\circ} - 42^{\\circ}$",
-          en: "Corresponding angles split $110^{\\circ} - 42^{\\circ}$ equally",
+          "zh-HK": "對應角 $\\angle BCE = \\angle DCF$ 平分 $\\angle BCD - \\angle ECF$",
+          en: "Corresponding angles split $\\angle BCD - \\angle ECF$ equally",
         },
         translation: {
-          "zh-HK": "全等三角形對應角得 $\\angle BCE = \\angle DCF$，兩隻等角夾住中間的 $42^{\\circ}$ 組成 $\\angle BCD = 110^{\\circ}$，因此可用 $\\frac{110^{\\circ} - 42^{\\circ}}{2}$ 求出 $\\angle BCE$，再放回 $\\triangle EBC$ 用內角和即可求得 $\\angle BEC$！",
-          en: "Corresponding angles give $\\angle BCE = \\angle DCF$ flanking $42^{\\circ}$ inside $\\angle BCD = 110^{\\circ}$, so halving $110^{\\circ} - 42^{\\circ}$ gives $\\angle BCE$, and angle sum of $\\triangle EBC$ finishes $\\angle BEC$!",
+          "zh-HK": "全等三角形對應角得 $\\angle BCE = \\angle DCF$，兩隻等角夾住中間的 $\\angle ECF = 42^{\\circ}$ 組成 $\\angle BCD = 110^{\\circ}$，因此可用 $\\frac{\\angle BCD - \\angle ECF}{2}$ 求出 $\\angle BCE$，再放回 $\\triangle EBC$ 用內角和即可求得 $\\angle BEC$！",
+          en: "Corresponding angles give $\\angle BCE = \\angle DCF$ flanking $\\angle ECF = 42^{\\circ}$ inside $\\angle BCD = 110^{\\circ}$, so halving $\\angle BCD - \\angle ECF$ gives $\\angle BCE$, and angle sum of $\\triangle EBC$ finishes $\\angle BEC$!",
         },
         figureAction: {
           "zh-HK": "在 $C$ 標出等角 $\\angle BCE = \\angle DCF$，再於 $\\triangle EBC$ 用內角和求 $\\angle BEC$",
@@ -1782,19 +1782,19 @@ export const WAVE_5_2018: LabPrototype[] = [
           en: "How does $\\angle B$ relate to $\\angle BAD = 110^{\\circ}$ in rhombus $ABCD$?",
         },
         move: {
-          "zh-HK": "同旁內角互補：$BC \\parallel AD$ 給出 $\\angle B = 180^{\\circ} - 110^{\\circ}$（同理 $\\angle D = \\angle B$），直接打通支線 A！",
-          en: "Interior angles ($BC \\parallel AD$) directly determine $\\angle B = 180^{\\circ} - 110^{\\circ}$ (and $\\angle D = \\angle B$)!",
+          "zh-HK": "同旁內角互補：$BC \\parallel AD$ 給出 $\\angle B = 180^{\\circ} - \\angle BAD$（同理 $\\angle D = \\angle B$），直接打通支線 A！",
+          en: "Interior angles ($BC \\parallel AD$) directly determine $\\angle B = 180^{\\circ} - \\angle BAD$ (and $\\angle D = \\angle B$)!",
         },
         reasoning: {
-          from: { "zh-HK": "菱形對邊 BC ∥ AD 與已知 ∠BAD = 110°", en: "Rhombus side BC ∥ AD & given ∠BAD = 110°" },
-          theorem: { "zh-HK": "同旁內角互補 (int. ∠s, BC ∥ AD)", en: "Interior angles on parallel lines (int. ∠s, BC ∥ AD)" },
-          to: { "zh-HK": "∠B = ∠D = 180° − 110°", en: "∠B = ∠D = 180° − 110°" },
+          from: { "zh-HK": "菱形對邊 BC // AD 與已知 ∠BAD = 110°", en: "Rhombus side BC // AD & given ∠BAD = 110°" },
+          theorem: { "zh-HK": "同旁內角互補 (int. ∠s, BC // AD)", en: "Interior angles on parallel lines (int. ∠s, BC // AD)" },
+          to: { "zh-HK": "∠B = ∠D = 180° − ∠BAD", en: "∠B = ∠D = 180° − ∠BAD" },
         },
         highlightId: "h-fwd-18q18-1",
         reasonChips: [
           {
             id: "rc-18q18-l1a",
-            label: { "zh-HK": "同旁內角互補 (BC ∥ AD)", en: "int. ∠s, BC ∥ AD" },
+            label: { "zh-HK": "同旁內角互補 (BC // AD)", en: "int. ∠s, BC // AD" },
             highlightId: "h-fwd-18q18-1",
           },
         ],
@@ -1805,16 +1805,16 @@ export const WAVE_5_2018: LabPrototype[] = [
         branch: "B",
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 B：由 $\\angle BCD = 110^{\\circ}$ 扣掉 $42^{\\circ}$，需要證明 $\\angle BCE = \\angle DCF$",
-          en: "Branch B: show $\\angle BCE = \\angle DCF$ to split $110^{\\circ} - 42^{\\circ}$",
+          "zh-HK": "支線 B：由 $\\angle BCD = 110^{\\circ}$ 扣掉 $\\angle ECF = 42^{\\circ}$，需要證明 $\\angle BCE = \\angle DCF$",
+          en: "Branch B: show $\\angle BCE = \\angle DCF$ to split $\\angle BCD - \\angle ECF$",
         },
         questionPrompt: {
           "zh-HK": "$\\angle BCD = 110^{\\circ}$ 被分成三隻角，中間已知 $42^{\\circ}$，怎樣說明兩側的 $\\angle BCE$ 與 $\\angle DCF$ 相等？",
           en: "How can we prove that the two outer angles $\\angle BCE$ and $\\angle DCF$ inside $\\angle BCD = 110^{\\circ}$ are equal?",
         },
         move: {
-          "zh-HK": "只要證明 $\\triangle EBC \\cong \\triangle FDC$，全等三角形對應角就立刻保證 $\\angle BCE = \\angle DCF$！",
-          en: "Proving $\\triangle EBC \\cong \\triangle FDC$ immediately guarantees $\\angle BCE = \\angle DCF$!",
+          "zh-HK": "只要證明 $\\triangle EBC \\cong \\triangle FDC$，全等三角形對應角就立刻保證 $\\angle BCE = \\angle DCF$，從而用 $(\\angle BCD - \\angle ECF) \\div 2$ 求出 $\\angle BCE$！",
+          en: "Proving $\\triangle EBC \\cong \\triangle FDC$ immediately guarantees $\\angle BCE = \\angle DCF$, giving $\\angle BCE = (\\angle BCD - \\angle ECF) \\div 2$!",
         },
         needsLabel: {
           "zh-HK": "用 SAS 條件證明 $\\triangle EBC \\cong \\triangle FDC$",
@@ -1823,7 +1823,7 @@ export const WAVE_5_2018: LabPrototype[] = [
         reasoning: {
           from: { "zh-HK": "菱形對角 ∠BCD = 110°、已知 ∠ECF = 42° 與待證 ∠BCE = ∠DCF", en: "∠BCD = 110°, ∠ECF = 42° & needed ∠BCE = ∠DCF" },
           theorem: { "zh-HK": "菱形對角相等 (prop. of rhombus) + 全等三角形對應角 (corr. ∠s, ≅ △s)", en: "Prop. of rhombus + corr. ∠s, ≅ △s" },
-          to: { "zh-HK": "∠BCE = (110° − 42°) ÷ 2", en: "∠BCE = (110° − 42°) ÷ 2" },
+          to: { "zh-HK": "∠BCE = (∠BCD − ∠ECF) ÷ 2", en: "∠BCE = (∠BCD − ∠ECF) ÷ 2" },
         },
         highlightId: "h-fwd-18q18-3",
         reasonChips: [

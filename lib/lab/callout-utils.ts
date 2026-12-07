@@ -277,9 +277,8 @@ function formatFallbackTheoremLines(
     // Strip parenthetical English abbreviations or formula tails like "(tangent ⊥ radius)" or "(∠OAD = 90°)"
     cleaned = cleaned.replace(/\s*[（(][^）)]*[）)]/g, "").trim();
   } else {
-    // If the string has an English abbreviation inside parentheses, prefer it when concise
     const parenMatch = cleaned.match(/\(([^)]+)\)/);
-    if (parenMatch && /^[A-Za-z∠△⊥∼≅/.,\s-]+$/.test(parenMatch[1].trim())) {
+    if (parenMatch && /^[A-Za-z∠△⊥∼≅/.,\s-]+$/.test(parenMatch[1].trim()) && !parenMatch[1].includes("=")) {
       cleaned = parenMatch[1].trim();
     } else {
       cleaned = cleaned.replace(/\s*\([^)]*=[^)]*\)/g, "").trim();
@@ -287,11 +286,16 @@ function formatFallbackTheoremLines(
   }
   cleaned = sanitizePreForwardFormula(cleaned, allowedGivenNumbers);
 
+  // Reject pure equation / arithmetic fallback strings (never render "? = ?" or "A = B" as a theorem name)
+  if (!cleaned || /[?=]/.test(cleaned) || /^\d/.test(cleaned)) {
+    return [];
+  }
+
   // Split composite reasons joined by "+" or "＋" into at most 2 compact lines
   const rawParts = cleaned
     .split(/\s*[+＋]\s*/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 0 && s !== "?");
+    .filter((s) => s.length > 0 && !/[?=]/.test(s));
 
   const maxChars = calloutLocale === "zh-HK" ? 13 : 22;
   const unique: string[] = [];
@@ -301,6 +305,37 @@ function formatFallbackTheoremLines(
     if (unique.length >= 2) break;
   }
   return unique;
+}
+
+function inferSemanticStepReason(
+  zhHint: string,
+  zhOnly: boolean,
+): string {
+  if (/面積|Area/i.test(zhHint)) {
+    return /減|扣|剩|差/.test(zhHint)
+      ? zhOnly
+        ? "面積補減"
+        : "Area subtraction"
+      : zhOnly
+        ? "面積相加"
+        : "Sum of areas";
+  }
+  if (/兩角|相加|合併|拆成|相減|∠|\\angle/.test(zhHint)) {
+    return /相減|差/.test(zhHint)
+      ? zhOnly
+        ? "兩角相減"
+        : "Angle difference"
+      : zhOnly
+        ? "兩角相加"
+        : "Sum of angles";
+  }
+  if (/輔助|連|作垂線/.test(zhHint)) {
+    return zhOnly ? "添輔助線" : "Auxiliary line";
+  }
+  if (/周界|邊長|相加/.test(zhHint)) {
+    return zhOnly ? "線段合併" : "Sum of lengths";
+  }
+  return zhOnly ? "代入計算" : "Substitute & solve";
 }
 
 /**
@@ -372,19 +407,34 @@ export function buildSvgCalloutForCard(options: {
 
   // 2. Fallback when no matched proof reason (e.g. auxiliary construction, area split, final sum)
   let fallbackLines: string[] = [];
-  if (stage === "backward" && backwardNode?.reasoning?.theorem) {
-    fallbackLines = formatFallbackTheoremLines(
-      backwardNode.reasoning.theorem[calloutLocale],
-      calloutLocale,
-      allowedGivenNumbers,
-    );
+  if (stage === "backward" && backwardNode) {
+    if (backwardNode.reasoning?.theorem) {
+      fallbackLines = formatFallbackTheoremLines(
+        backwardNode.reasoning.theorem[calloutLocale],
+        calloutLocale,
+        allowedGivenNumbers,
+      );
+    }
+    if (fallbackLines.length === 0) {
+      fallbackLines = [
+        inferSemanticStepReason(
+          `${backwardNode.targetExpr["zh-HK"]} ${backwardNode.move["zh-HK"]}`,
+          zhOnly,
+        ),
+      ];
+    }
   } else if (stage === "translate" && translationItem) {
     const chipText = translationItem.reasonChips[0]?.label[calloutLocale];
     if (chipText) {
       fallbackLines = formatFallbackTheoremLines(chipText, calloutLocale, allowedGivenNumbers);
     }
     if (fallbackLines.length === 0) {
-      fallbackLines = [zhOnly ? "幾何條件轉化" : "Geometric cue"];
+      fallbackLines = [
+        inferSemanticStepReason(
+          `${translationItem.cue["zh-HK"]} ${translationItem.translation["zh-HK"]}`,
+          zhOnly,
+        ),
+      ];
     }
   } else if (stage === "forward" && forwardStep) {
     const chipText = forwardStep.reasonChips[0]?.label[calloutLocale];
@@ -392,7 +442,12 @@ export function buildSvgCalloutForCard(options: {
       fallbackLines = formatFallbackTheoremLines(chipText, calloutLocale, allowedGivenNumbers);
     }
     if (fallbackLines.length === 0) {
-      fallbackLines = [zhOnly ? "代入計算" : "Calculate"];
+      fallbackLines = [
+        inferSemanticStepReason(
+          `${forwardStep.title["zh-HK"]} ${forwardStep.explanation["zh-HK"]}`,
+          zhOnly,
+        ),
+      ];
     }
   }
 

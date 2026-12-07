@@ -176,7 +176,31 @@ test("every card across all 64 questions produces valid single-language theorem 
         });
         if (callout) {
           assert.ok(callout.lines.length >= 1 && callout.lines.length <= 2);
+          assert.ok(!/[?=]/.test(callout.text), `${proto.questionId} B:${n.id}.${loc}: invalid theorem callout "${callout.text}"`);
           assertClean(`B:${n.id}.callout.${loc}`, callout.text);
+        }
+      }
+    }
+
+    for (const s of proto.forwardSteps) {
+      const reasons = resolveCardProofReasons({
+        proofReasons: s.proofReasons,
+        texts: [s.title["zh-HK"], s.explanation["zh-HK"], ...s.reasonChips.map((c) => c.label["zh-HK"])],
+      });
+      const hl = proto.highlights[s.highlightId];
+      for (const loc of ["zh-HK", "en"]) {
+        const callout = buildSvgCalloutForCard({
+          stage: "forward",
+          calloutLocale: loc,
+          allowedGivenNumbers: allowed,
+          forwardStep: s,
+          proofReasons: reasons,
+          highlight: hl,
+        });
+        if (callout) {
+          assert.ok(callout.lines.length >= 1 && callout.lines.length <= 2);
+          assert.ok(!callout.text.includes("∥"), `${proto.questionId} F:${s.step}.${loc} used ∥`);
+          assert.ok(!/[?=]/.test(callout.text), `${proto.questionId} F:${s.step}.${loc}: invalid theorem callout "${callout.text}"`);
         }
       }
     }

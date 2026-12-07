@@ -530,7 +530,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
 
         await drawerTrigger.hover();
         await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="false"]').waitFor({ state: "visible" });
-        await page.mouse.move(720, 520);
+        await page.mouse.move(720, 860);
         await page.locator('[data-testid="lab-drawer-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
         await drawerTrigger.click();

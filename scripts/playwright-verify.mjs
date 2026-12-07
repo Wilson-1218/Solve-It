@@ -624,20 +624,20 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
             "[/lab sketch] Expected 1 freehand pen path after drawing",
           );
 
-          // 2. Blue straight line
+          // 2. Green straight line (harmonized sketch palette: black / orange / green)
           await page.getByTestId("sketch-tool-line").click();
-          await page.getByTestId("sketch-color-blue").click();
+          await page.getByTestId("sketch-color-green").click();
           const lY = sbox.y + sbox.height * 0.62;
           await page.mouse.move(sbox.x + sbox.width * 0.25, lY);
           await page.mouse.down();
           await page.mouse.move(sbox.x + sbox.width * 0.72, lY, { steps: 5 });
           await page.mouse.up();
-          const lineCount = await page.locator('.lab-sketch-layer line[stroke="#2563eb"]').count();
-          assert(lineCount === 1, `[/lab sketch] Expected 1 blue straight line, got ${lineCount}`);
+          const lineCount = await page.locator('.lab-sketch-layer line[stroke="#15803d"]').count();
+          assert(lineCount === 1, `[/lab sketch] Expected 1 green straight line, got ${lineCount}`);
 
           await maybeScreenshot(page, screenshotDir, "pw-lab-sketch.png");
 
-          // 3. Vector rubber / eraser swipe across the blue line
+          // 3. Vector rubber / eraser swipe across the green line
           await page.getByTestId("sketch-tool-eraser").click();
           const midX = sbox.x + sbox.width * 0.48;
           await page.mouse.move(midX, lY - 30);
@@ -732,7 +732,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
         );
         await assertPageHealth(page, `${label} Stage 1`);
 
-        // Stage 2: Translate cues
+        // Stage 2: Translate cues + Spotlight + Click-to-Lock check
         await page.getByRole("tab", { name: /② 審題翻譯/ }).click();
         assert(
           (await page.locator(".lab-persistent-layer > g").count()) > 0,
@@ -745,10 +745,43 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           (await page.locator(".lab-hl-layer > *").count()) > 0,
           `[${label}] Hovering Stage 2 chip did not render .lab-hl-layer`,
         );
+        if (label === labLabels[0]) {
+          // Verify Spotlight dim + Color Legend + Card click-to-lock + Stepper
+          assert(
+            (await page.locator('.lab-base-svg[data-spotlight-dim="true"]').count()) === 1,
+            `[${label}] Expected Spotlight focus mode to dim base SVG on hover`,
+          );
+          await page.getByTestId("lab-color-legend").waitFor({ state: "visible" });
+          await page.getByTestId("card-step-next").click();
+          assert(
+            (await page.locator('article[data-card-locked="true"]').count()) === 1,
+            `[${label}] Expected card stepper Next to lock the first Stage 2 card`,
+          );
+          await page.getByTestId("lab-spotlight-toggle").click();
+          assert(
+            (await page.locator('.lab-base-svg[data-spotlight-dim="false"]').count()) === 1,
+            `[${label}] Expected toggling Focus off to remove base SVG dim`,
+          );
+          await page.getByTestId("lab-spotlight-toggle").click();
+        }
         await assertPageHealth(page, `${label} Stage 2`);
 
-        // Stage 3: Work backwards layer by layer
+        // Stage 3: Work backwards layer by layer + Progressive Hints + Reasoning Banner
         await page.getByRole("tab", { name: /③ 從所求倒推/ }).click();
+        if (label === labLabels[0]) {
+          const hint1Btn = page.getByTestId("stage3-hint-1").first();
+          await hint1Btn.waitFor({ state: "visible" });
+          await hint1Btn.click();
+          const banner = page.getByTestId("lab-reasoning-banner");
+          await banner.waitFor({ state: "visible" });
+          const hint2Btn = page.getByTestId("stage3-hint-2").first();
+          await hint2Btn.waitFor({ state: "visible" });
+          await hint2Btn.click();
+          // Verify zero purple (#7c3aed) derived highlights appear in Stage 3
+          const purpleDerived = await page.locator('.lab-hl-layer [stroke="#7c3aed"]').count();
+          assert(purpleDerived === 0, `[${label}] Unexpected purple derived stroke in Stage 3`);
+          await maybeScreenshot(page, screenshotDir, "pw-lab-stage3-spotlight-banner.png");
+        }
         for (let step = 0; step < 10; step += 1) {
           const nextLayerBtn = page.getByRole("button", { name: /再倒推一層/ }).first();
           if ((await nextLayerBtn.count()) === 0) break;

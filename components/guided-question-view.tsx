@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Eye,
   Lightbulb,
+  Lock,
   Pin,
   RotateCcw,
   Sparkles,
@@ -21,6 +24,11 @@ import { useLocale } from "@/components/locale-provider";
 import { RichMathText, StepProse } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
 import { resolveCardProofReasons } from "@/lib/lab/geometry-reasons";
+import {
+  buildStage3ReasoningBanner,
+  extractAllowedGivenNumbers,
+  type GuidedStage,
+} from "@/lib/lab/highlight-sanitize";
 import type {
   DirectMarkKind,
   GeometryProofReason,
@@ -31,7 +39,76 @@ import type {
 } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 
-type Stage = "mark" | "translate" | "backward" | "forward";
+type Stage = GuidedStage;
+
+function CardStepperBar({
+  currentIndex,
+  total,
+  hasLocked,
+  onPrev,
+  onNext,
+  onUnlock,
+  zh,
+}: {
+  currentIndex: number;
+  total: number;
+  hasLocked: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  onUnlock: () => void;
+  zh: boolean;
+}) {
+  if (total === 0) return null;
+  return (
+    <div
+      data-testid="card-stepper-bar"
+      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-white px-3 py-1.5 text-xs"
+    >
+      <span className="text-[11px] text-muted-foreground">
+        {hasLocked
+          ? zh
+            ? `已鎖定第 ${currentIndex + 1} / ${total} 張 · 可按 ↑↓ 鍵切換或再點卡片解鎖`
+            : `Locked ${currentIndex + 1} / ${total} · Use ↑↓ keys or click card to unlock`
+          : zh
+            ? "點選任何卡片可鎖定左圖聚焦 · 或按 ↑↓ 逐步檢視"
+            : "Click any card to lock spotlight focus · or use ↑↓ keys"}
+      </span>
+      <div className="flex items-center gap-1">
+        {hasLocked ? (
+          <button
+            type="button"
+            onClick={onUnlock}
+            className="rounded border border-border bg-white px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted"
+          >
+            {zh ? "解鎖" : "Unlock"}
+          </button>
+        ) : null}
+        <button
+          type="button"
+          data-testid="card-step-prev"
+          onClick={onPrev}
+          disabled={total <= 1 && hasLocked}
+          className="inline-flex items-center gap-0.5 rounded border border-border bg-white px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+          title={zh ? "上一張卡片 (↑)" : "Previous card (↑)"}
+        >
+          <ChevronUp className="size-3.5" aria-hidden="true" />
+          {zh ? "上一張" : "Prev"}
+        </button>
+        <button
+          type="button"
+          data-testid="card-step-next"
+          onClick={onNext}
+          disabled={total <= 1 && hasLocked}
+          className="inline-flex items-center gap-0.5 rounded border border-border bg-white px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+          title={zh ? "下一張卡片 (↓)" : "Next card (↓)"}
+        >
+          {zh ? "下一張" : "Next"}
+          <ChevronDown className="size-3.5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 const DIRECT_KIND_STYLE: Record<DirectMarkKind, string> = {
   parallel: "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]",
@@ -141,14 +218,28 @@ export function GuidedQuestionView({
   const [revealedLayer, setRevealedLayer] = useState(0);
   const [chipHoverId, setChipHoverId] = useState<string | null>(null);
   const [cardHoverId, setCardHoverId] = useState<string | null>(null);
+  const [hoveredBackwardNodeId, setHoveredBackwardNodeId] = useState<string | null>(null);
   const [pinnedHighlightId, setPinnedHighlightId] = useState<string | null>(null);
+  const [lockedCardKey, setLockedCardKey] = useState<string | null>(null);
   const [pinnedForwardChipIds, setPinnedForwardChipIds] = useState<string[]>([]);
   const [hoveredTranslationId, setHoveredTranslationId] = useState<string | null>(null);
+  const [progressiveHints, setProgressiveHints] = useState(true);
+  const [hintLevelByNodeId, setHintLevelByNodeId] = useState<Record<string, 0 | 1 | 2>>({});
   const [localPickedChoice, setLocalPickedChoice] = useState<string | null>(
     () => initialPickedChoice,
   );
   const pickedChoice =
     controlledPickedChoice !== undefined ? controlledPickedChoice : localPickedChoice;
+  const rightPaneRef = useRef<HTMLElement>(null);
+
+  const allowedGivenNumbers = useMemo(
+    () =>
+      extractAllowedGivenNumbers(prototype.directMarks, [
+        question.stem,
+        question.stemZh,
+      ]),
+    [prototype.directMarks, question.stem, question.stemZh],
+  );
 
   const maxLayer = useMemo(
     () => Math.max(0, ...prototype.backwardNodes.map((node) => node.layer)),
@@ -217,14 +308,6 @@ export function GuidedQuestionView({
     [auxOps],
   );
 
-  const effectiveHighlightId =
-    stage === "forward"
-      ? chipHoverId ?? cardHoverId
-      : chipHoverId ?? pinnedHighlightId ?? cardHoverId;
-  const activeHighlight = effectiveHighlightId
-    ? prototype.highlights[effectiveHighlightId] || null
-    : null;
-
   const layers = useMemo(() => {
     const map = new Map<number, LabBackwardNode[]>();
     for (const node of prototype.backwardNodes) {
@@ -236,14 +319,172 @@ export function GuidedQuestionView({
     return [...map.entries()].sort((a, b) => a[0] - b[0]);
   }, [prototype, revealedLayer]);
 
+  const visibleBackwardNodes = useMemo(
+    () => layers.flatMap(([, nodes]) => nodes),
+    [layers],
+  );
+
+  const stageCards = useMemo(() => {
+    if (stage === "translate") {
+      return prototype.translations.map((item) => ({
+        cardKey: `t:${item.id}`,
+        highlightId: item.highlightId,
+      }));
+    }
+    if (stage === "backward") {
+      return visibleBackwardNodes.map((node) => ({
+        cardKey: `b:${node.id}`,
+        highlightId: node.highlightId,
+      }));
+    }
+    if (stage === "forward") {
+      return prototype.forwardSteps.map((step) => ({
+        cardKey: `f:${step.step}`,
+        highlightId: step.highlightId,
+      }));
+    }
+    return [];
+  }, [stage, prototype.translations, prototype.forwardSteps, visibleBackwardNodes]);
+
+  const lockedCardIndex = useMemo(
+    () => (lockedCardKey ? stageCards.findIndex((c) => c.cardKey === lockedCardKey) : -1),
+    [stageCards, lockedCardKey],
+  );
+
+  const lockedCardHighlightId =
+    lockedCardIndex >= 0 ? stageCards[lockedCardIndex].highlightId : null;
+
+  const effectiveHighlightId =
+    stage === "forward"
+      ? chipHoverId ?? cardHoverId ?? lockedCardHighlightId
+      : chipHoverId ?? cardHoverId ?? pinnedHighlightId ?? lockedCardHighlightId;
+  const activeHighlight = effectiveHighlightId
+    ? prototype.highlights[effectiveHighlightId] || null
+    : null;
+
+  const getNodeHintLevel = useCallback(
+    (node: LabBackwardNode): 0 | 1 | 2 => {
+      if (!progressiveHints || node.kind === "given") return 2;
+      return hintLevelByNodeId[node.id] ?? 0;
+    },
+    [progressiveHints, hintLevelByNodeId],
+  );
+
+  const activeBackwardNode = useMemo(() => {
+    if (stage !== "backward") return null;
+    if (hoveredBackwardNodeId) {
+      return visibleBackwardNodes.find((n) => n.id === hoveredBackwardNodeId) || null;
+    }
+    if (lockedCardKey?.startsWith("b:")) {
+      const id = lockedCardKey.slice(2);
+      return visibleBackwardNodes.find((n) => n.id === id) || null;
+    }
+    if (effectiveHighlightId) {
+      return (
+        visibleBackwardNodes.find(
+          (n) =>
+            n.highlightId === effectiveHighlightId ||
+            n.reasonChips.some((c) => c.highlightId === effectiveHighlightId),
+        ) || null
+      );
+    }
+    return null;
+  }, [stage, hoveredBackwardNodeId, lockedCardKey, effectiveHighlightId, visibleBackwardNodes]);
+
+  const reasoningBanner = useMemo(() => {
+    if (!activeBackwardNode) return null;
+    const proofReasons = resolveCardProofReasons({
+      proofReasons: activeBackwardNode.proofReasons,
+      texts: [
+        activeBackwardNode.targetExpr["zh-HK"],
+        activeBackwardNode.move["zh-HK"],
+        ...activeBackwardNode.reasonChips.map((c) => c.label["zh-HK"]),
+      ],
+    });
+    return buildStage3ReasoningBanner({
+      node: activeBackwardNode,
+      proofReasons,
+      locale,
+      allowedGivenNumbers,
+      hintLevel: getNodeHintLevel(activeBackwardNode),
+    });
+  }, [activeBackwardNode, locale, allowedGivenNumbers, getNodeHintLevel]);
+
+  const scrollCardIntoView = useCallback((cardKey: string) => {
+    const pane = rightPaneRef.current;
+    if (!pane) return;
+    const target = pane.querySelector<HTMLElement>(`[data-card-key="${cardKey}"]`);
+    target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, []);
+
+  const stepCard = useCallback(
+    (delta: -1 | 1) => {
+      if (stageCards.length === 0) return;
+      const nextIndex =
+        lockedCardIndex < 0
+          ? delta > 0
+            ? 0
+            : stageCards.length - 1
+          : (lockedCardIndex + delta + stageCards.length) % stageCards.length;
+      const nextKey = stageCards[nextIndex].cardKey;
+      setPinnedHighlightId(null);
+      setCardHoverId(null);
+      setChipHoverId(null);
+      setLockedCardKey(nextKey);
+      scrollCardIntoView(nextKey);
+    },
+    [stageCards, lockedCardIndex, scrollCardIntoView],
+  );
+
+  useEffect(() => {
+    if (stageCards.length === 0) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        stepCard(1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        stepCard(-1);
+      } else if (event.key === "Escape" && (lockedCardKey || pinnedHighlightId)) {
+        setLockedCardKey(null);
+        setPinnedHighlightId(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [stageCards.length, stepCard, lockedCardKey, pinnedHighlightId]);
+
   function toggleDirectMark(id: string) {
     setMarkedDirectIds((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
     );
   }
 
+  function toggleCardLock(cardKey: string) {
+    setPinnedHighlightId(null);
+    setLockedCardKey((current) => (current === cardKey ? null : cardKey));
+  }
+
   function togglePin(highlightId: string) {
+    setLockedCardKey(null);
     setPinnedHighlightId((current) => (current === highlightId ? null : highlightId));
+  }
+
+  function setNodeHintLevel(nodeId: string, level: 0 | 1 | 2) {
+    setHintLevelByNodeId((current) => ({
+      ...current,
+      [nodeId]: level,
+    }));
   }
 
   function toggleForwardChipPin(chipId: string) {
@@ -275,7 +516,9 @@ export function GuidedQuestionView({
   function enterStage(next: Stage) {
     setChipHoverId(null);
     setCardHoverId(null);
+    setHoveredBackwardNodeId(null);
     setPinnedHighlightId(null);
+    setLockedCardKey(null);
     if (next !== "mark") {
       setMarkedDirectIds(allDirectIds);
     }
@@ -292,7 +535,6 @@ export function GuidedQuestionView({
   const sectionLabel = qZh
     ? question.sectionZh || question.section
     : `Section ${question.section}`;
-  const rightPaneRef = useRef<HTMLElement>(null);
 
   return (
     <div className="lab-split-pane mt-2 grid grid-cols-1 items-start gap-6 md:mt-0 md:min-h-0 md:flex-1 md:grid-cols-12 md:grid-rows-[minmax(0,1fr)] md:items-stretch md:overflow-hidden xl:gap-8">
@@ -306,12 +548,16 @@ export function GuidedQuestionView({
           directMarkCount={allPersistentItems.length}
           auxLineCount={auxSegmentCount}
           activeHighlight={activeHighlight}
+          stage={stage}
+          allowedGivenNumbers={allowedGivenNumbers}
+          reasoningBanner={reasoningBanner}
           isPinned={
             stage === "forward"
-              ? pinnedForwardChipIds.length > 0
-              : Boolean(pinnedHighlightId)
+              ? pinnedForwardChipIds.length > 0 || Boolean(lockedCardKey)
+              : Boolean(pinnedHighlightId || lockedCardKey)
           }
           onClearPin={() => {
+            setLockedCardKey(null);
             if (stage === "forward") {
               setPinnedForwardChipIds([]);
             } else {
@@ -642,29 +888,54 @@ export function GuidedQuestionView({
               </p>
             </div>
 
+            <CardStepperBar
+              currentIndex={lockedCardIndex}
+              total={stageCards.length}
+              hasLocked={lockedCardIndex >= 0}
+              onPrev={() => stepCard(-1)}
+              onNext={() => stepCard(1)}
+              onUnlock={() => setLockedCardKey(null)}
+              zh={zh}
+            />
+
             {prototype.translations.map((item, idx) => {
+              const cardKey = `t:${item.id}`;
+              const isLocked = lockedCardKey === cardKey;
               const isLinkedHover = hoveredTranslationId === item.id;
               return (
                 <article
                   key={item.id}
+                  data-card-key={cardKey}
+                  data-card-locked={isLocked ? "true" : "false"}
+                  onClick={() => toggleCardLock(cardKey)}
                   onMouseEnter={() => setCardHoverId(item.highlightId)}
                   onMouseLeave={() => setCardHoverId(null)}
                   className={cn(
-                    "rounded-lg border bg-white p-3.5 transition-all",
-                    isLinkedHover
-                      ? "border-[#7c3aed] ring-2 ring-[#7c3aed]/25"
-                      : "border-border/80 hover:border-[#7c3aed]/60",
+                    "cursor-pointer rounded-lg border bg-white p-3.5 transition-all",
+                    isLocked
+                      ? "border-indigo-600 bg-indigo-50/25 ring-2 ring-indigo-500/25"
+                      : isLinkedHover
+                        ? "border-indigo-500 ring-2 ring-indigo-500/20"
+                        : "border-border/80 hover:border-indigo-400",
                   )}
                 >
-                  <span className="text-xs font-semibold text-[#6d28d9]">
-                    {zh ? `線索 ${idx + 1}` : `Cue ${idx + 1}`}
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-indigo-700">
+                      {zh ? `線索 ${idx + 1}` : `Cue ${idx + 1}`}
+                    </span>
+                    {isLocked ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                        <Lock className="size-2.5" aria-hidden="true" />
+                        {zh ? "已鎖定聚焦" : "Locked"}
+                      </span>
+                    ) : null}
+                  </div>
 
                   <p className="mt-1 text-sm font-semibold text-foreground">
                     <RichMathText text={item.cue[questionLocale]} />
                   </p>
                   <p className="mt-1.5 text-sm leading-6 text-foreground/90">
-                    <span className="mr-1.5 rounded bg-[#f5f3ff] px-1.5 py-0.5 text-xs font-semibold text-[#6d28d9]">
+                    <span className="mr-1.5 rounded bg-indigo-50 px-1.5 py-0.5 text-xs font-semibold text-indigo-700">
                       {zh ? "翻譯" : "Means"}
                     </span>
                     <RichMathText text={item.translation[locale]} />
@@ -719,14 +990,40 @@ export function GuidedQuestionView({
         ) : null}
 
         {stage === "backward" ? (
-          <section className="space-y-4">
+          <section className="space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-white px-3.5 py-2.5">
               <span className="text-xs font-medium text-muted-foreground tabular-nums">
                 {zh
                   ? `已展開第 0–${revealedLayer} 層（共 ${maxLayer} 層）· 點每步右下角「再倒推一層」`
                   : `Layers 0–${revealedLayer} of ${maxLayer} · Click the card corner to step`}
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  data-testid="stage3-hint-mode-toggle"
+                  aria-pressed={progressiveHints}
+                  onClick={() => setProgressiveHints((v) => !v)}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
+                    progressiveHints
+                      ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100/80"
+                      : "border-border bg-white text-muted-foreground hover:bg-muted",
+                  )}
+                  title={
+                    zh
+                      ? "開啟後每張倒推卡先問「用哪條定理」，再逐步揭曉依據"
+                      : "When on, each card reveals theorem first and basis second"
+                  }
+                >
+                  <Lightbulb className="size-3" aria-hidden="true" />
+                  {progressiveHints
+                    ? zh
+                      ? "逐層提示：開"
+                      : "Hints: On"
+                    : zh
+                      ? "全部直出"
+                      : "Show All"}
+                </button>
                 <button
                   type="button"
                   disabled={revealedLayer >= maxLayer}
@@ -744,6 +1041,9 @@ export function GuidedQuestionView({
                   onClick={() => {
                     setChipHoverId(null);
                     setCardHoverId(null);
+                    setHoveredBackwardNodeId(null);
+                    setLockedCardKey(null);
+                    setHintLevelByNodeId({});
                     setRevealedLayer(0);
                   }}
                   className="inline-flex items-center gap-1 rounded border border-border bg-white px-2 py-1 text-xs text-muted-foreground hover:bg-muted"
@@ -753,6 +1053,16 @@ export function GuidedQuestionView({
                 </button>
               </div>
             </div>
+
+            <CardStepperBar
+              currentIndex={lockedCardIndex}
+              total={stageCards.length}
+              hasLocked={lockedCardIndex >= 0}
+              onPrev={() => stepCard(-1)}
+              onNext={() => stepCard(1)}
+              onUnlock={() => setLockedCardKey(null)}
+              zh={zh}
+            />
 
             <div className="space-y-3">
               {layers.map(([layerNum, nodes]) => {
@@ -767,7 +1077,7 @@ export function GuidedQuestionView({
                       <div className="flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground">
                         <span className="h-px flex-1 bg-border" />
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-white px-2.5 py-0.5">
-                          <ArrowDown className="size-3 text-[#dc2626]" aria-hidden="true" />
+                          <ArrowDown className="size-3 text-[#e11d48]" aria-hidden="true" />
                           {zh
                             ? `倒推第 ${layerNum} 層：要得到上一步，需要先找`
                             : `Backward Layer ${layerNum}: to get the step above, find`}
@@ -785,8 +1095,19 @@ export function GuidedQuestionView({
                       )}
                     >
                       {nodes.map((node, nodeIndex) => {
+                        const cardKey = `b:${node.id}`;
+                        const isLocked = lockedCardKey === cardKey;
                         const isGoal = node.kind === "goal";
                         const isGiven = node.kind === "given";
+                        const hintLevel = getNodeHintLevel(node);
+                        const nodeProofReasons = resolveCardProofReasons({
+                          proofReasons: node.proofReasons,
+                          texts: [
+                            node.targetExpr["zh-HK"],
+                            node.move["zh-HK"],
+                            ...node.reasonChips.map((c) => c.label["zh-HK"]),
+                          ],
+                        });
                         const showNextButton =
                           isFrontierLayer &&
                           (hasOpenBranch
@@ -796,49 +1117,76 @@ export function GuidedQuestionView({
                         return (
                           <article
                             key={node.id}
-                            onMouseEnter={() => setCardHoverId(node.highlightId)}
-                            onMouseLeave={() => setCardHoverId(null)}
+                            data-card-key={cardKey}
+                            data-card-locked={isLocked ? "true" : "false"}
+                            data-hint-level={hintLevel}
+                            onClick={() => toggleCardLock(cardKey)}
+                            onMouseEnter={() => {
+                              setCardHoverId(node.highlightId);
+                              setHoveredBackwardNodeId(node.id);
+                            }}
+                            onMouseLeave={() => {
+                              setCardHoverId(null);
+                              setHoveredBackwardNodeId(null);
+                            }}
                             className={cn(
-                              "flex flex-col rounded-lg border p-3.5 transition-all",
-                              isGoal
-                                ? "border-[#fecaca] bg-[#fef2f2]"
-                                : isGiven
-                                  ? "border-emerald-300 bg-emerald-50/70"
-                                  : "border-[#ddd6fe] bg-white hover:border-[#7c3aed]",
+                              "flex cursor-pointer flex-col rounded-lg border p-3.5 transition-all",
+                              isLocked
+                                ? "border-indigo-600 ring-2 ring-indigo-500/25"
+                                : isGoal
+                                  ? "border-[#fecdd3] bg-[#fff1f2]/80 hover:border-[#e11d48]"
+                                  : isGiven
+                                    ? "border-emerald-300 bg-emerald-50/70 hover:border-emerald-500"
+                                    : "border-border/80 bg-white hover:border-indigo-400",
+                              isLocked && isGoal
+                                ? "bg-[#fff1f2]/90"
+                                : isLocked && isGiven
+                                  ? "bg-emerald-50/85"
+                                  : isLocked
+                                    ? "bg-indigo-50/20"
+                                    : undefined,
                             )}
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span
-                                className={cn(
-                                  "rounded px-2 py-0.5 text-[11px] font-semibold",
-                                  isGoal
-                                    ? "bg-[#dc2626] text-white"
-                                    : isGiven
-                                      ? "bg-emerald-600 text-white"
-                                      : "bg-[#7c3aed] text-white",
-                                )}
-                              >
-                                {isGoal
-                                  ? zh
-                                    ? "所求目標"
-                                    : "Goal"
-                                  : isGiven
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span
+                                  className={cn(
+                                    "rounded px-2 py-0.5 text-[11px] font-semibold",
+                                    isGoal
+                                      ? "bg-[#e11d48] text-white"
+                                      : isGiven
+                                        ? "bg-[#059669] text-white"
+                                        : "bg-[#2563eb] text-white",
+                                  )}
+                                >
+                                  {isGoal
                                     ? zh
-                                      ? "✓ 已接通已知條件"
-                                      : "✓ Reached Givens"
-                                    : node.branch
+                                      ? "所求目標"
+                                      : "Goal"
+                                    : isGiven
                                       ? zh
-                                        ? `倒推支線 ${node.branch}`
-                                        : `Branch ${node.branch}`
-                                      : zh
-                                        ? "關鍵轉化"
-                                        : "Key Subgoal"}
-                              </span>
+                                        ? "✓ 已接通已知條件"
+                                        : "✓ Reached Givens"
+                                      : node.branch
+                                        ? zh
+                                          ? `倒推支線 ${node.branch}`
+                                          : `Branch ${node.branch}`
+                                        : zh
+                                          ? "關鍵轉化"
+                                          : "Key Subgoal"}
+                                </span>
+                                {isLocked ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                                    <Lock className="size-2.5" aria-hidden="true" />
+                                    {zh ? "已鎖定聚焦" : "Locked"}
+                                  </span>
+                                ) : null}
+                              </div>
 
                               {node.unlockAuxOps?.length ? (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
                                   <Sparkles className="size-3" aria-hidden="true" />
-                                  {zh ? "已添輔助線到左圖" : "Aux line added"}
+                                  {zh ? "已添輔助線（綠虛線）" : "Aux line added"}
                                 </span>
                               ) : null}
                             </div>
@@ -849,41 +1197,98 @@ export function GuidedQuestionView({
                             <p className="mt-1 text-xs leading-5 text-muted-foreground">
                               <RichMathText text={node.questionPrompt[locale]} />
                             </p>
-                            <p className="mt-2 text-sm leading-6 text-foreground">
-                              <RichMathText text={node.move[locale]} />
-                            </p>
 
-                            {zh ? (
-                              <ProofReasonStrip
-                                reasons={resolveCardProofReasons({
-                                  proofReasons: node.proofReasons,
-                                  texts: [
-                                    node.targetExpr["zh-HK"],
-                                    node.move["zh-HK"],
-                                    ...node.reasonChips.map((c) => c.label["zh-HK"]),
-                                  ],
-                                })}
-                              />
+                            {hintLevel === 0 ? (
+                              <div className="mt-2.5 flex flex-wrap items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/70 px-2.5 py-2">
+                                <button
+                                  type="button"
+                                  data-testid="stage3-hint-1"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    setLockedCardKey(cardKey);
+                                    setNodeHintLevel(node.id, 1);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded bg-amber-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-700"
+                                >
+                                  <Lightbulb className="size-3" aria-hidden="true" />
+                                  {zh ? "提示 1：看用哪條定理" : "Hint 1: Which theorem?"}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    setLockedCardKey(cardKey);
+                                    setNodeHintLevel(node.id, 2);
+                                  }}
+                                  className="text-xs font-medium text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-slate-900"
+                                >
+                                  {zh ? "直接看完整思路" : "Show full reasoning"}
+                                </button>
+                              </div>
                             ) : null}
 
-                            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                              {node.reasonChips.map((chip) => (
-                                <ReasonChipButton
-                                  key={chip.id}
-                                  chip={chip}
-                                  locale={locale}
-                                  isActive={effectiveHighlightId === chip.highlightId}
-                                  isPinned={pinnedHighlightId === chip.highlightId}
-                                  onHover={() => setChipHoverId(chip.highlightId)}
-                                  onLeave={() => setChipHoverId(null)}
-                                  onTogglePin={() => togglePin(chip.highlightId)}
-                                />
-                              ))}
-                            </div>
+                            {hintLevel >= 1 ? (
+                              zh ? (
+                                <ProofReasonStrip reasons={nodeProofReasons} />
+                              ) : nodeProofReasons.length > 0 ? (
+                                <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50/75 px-2.5 py-1.5 text-[11px]">
+                                  <span className="font-semibold text-amber-800">Reason</span>
+                                  {nodeProofReasons.map((r) => (
+                                    <span
+                                      key={r.id}
+                                      className="rounded border border-amber-200 bg-white px-2 py-0.5 font-mono text-[10.5px] font-medium text-indigo-700"
+                                    >
+                                      {r.en}
+                                    </span>
+                                  ))}
+                                </div>
+                              ) : null
+                            ) : null}
 
-                            {node.needsLabel || showNextButton ? (
+                            {hintLevel === 1 ? (
+                              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-dashed border-indigo-200 bg-indigo-50/60 px-2.5 py-2">
+                                <button
+                                  type="button"
+                                  data-testid="stage3-hint-2"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    setLockedCardKey(cardKey);
+                                    setNodeHintLevel(node.id, 2);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-700"
+                                >
+                                  <Eye className="size-3" aria-hidden="true" />
+                                  {zh ? "提示 2：看依據與關鍵轉化" : "Hint 2: Show basis & move"}
+                                </button>
+                              </div>
+                            ) : null}
+
+                            {hintLevel >= 2 ? (
+                              <>
+                                <p className="mt-2 text-sm leading-6 text-foreground">
+                                  <RichMathText text={node.move[locale]} />
+                                </p>
+
+                                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                                  {node.reasonChips.map((chip) => (
+                                    <ReasonChipButton
+                                      key={chip.id}
+                                      chip={chip}
+                                      locale={locale}
+                                      isActive={effectiveHighlightId === chip.highlightId}
+                                      isPinned={pinnedHighlightId === chip.highlightId}
+                                      onHover={() => setChipHoverId(chip.highlightId)}
+                                      onLeave={() => setChipHoverId(null)}
+                                      onTogglePin={() => togglePin(chip.highlightId)}
+                                    />
+                                  ))}
+                                </div>
+                              </>
+                            ) : null}
+
+                            {(hintLevel >= 2 && node.needsLabel) || showNextButton ? (
                               <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
-                                {node.needsLabel ? (
+                                {hintLevel >= 2 && node.needsLabel ? (
                                   <p className="min-w-0 flex-1 text-xs font-medium text-foreground/80">
                                     ⇒ <RichMathText text={node.needsLabel[locale]} />
                                   </p>
@@ -901,7 +1306,7 @@ export function GuidedQuestionView({
                                         Math.min(maxLayer, current + 1),
                                       );
                                     }}
-                                    className="ml-auto inline-flex shrink-0 items-center gap-1 rounded bg-[#dc2626] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#b91c1c]"
+                                    className="ml-auto inline-flex shrink-0 items-center gap-1 rounded bg-[#e11d48] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#be123c]"
                                   >
                                     <ArrowDown className="size-3.5" aria-hidden="true" />
                                     {zh ? "再倒推一層" : "Next Layer"}
@@ -947,7 +1352,7 @@ export function GuidedQuestionView({
         ) : null}
 
         {stage === "forward" ? (
-          <section className="space-y-4">
+          <section className="space-y-3.5">
             <div className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-[#ddd6fe] bg-[#f5f3ff] p-3.5 text-xs leading-6 text-[#4c1d95]">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">
@@ -957,8 +1362,8 @@ export function GuidedQuestionView({
                 </p>
                 <p className="mt-0.5">
                   {zh
-                    ? "左圖保留直接資料（藍）與輔助線（紅）；訂選任何一步或理由膠囊，會把計出的數值（紫）持續疊留在圖上，不會取消上一步。"
-                    : "Direct marks stay blue and aux lines stay red; pinning any step or pill keeps all computed values (purple) together on the figure."}
+                    ? "左圖保留直接資料（藍）與輔助線（綠虛線）；訂選任何一步或理由膠囊，會把計出的數值（紫）持續疊留在圖上，不會取消上一步。"
+                    : "Direct marks stay blue and aux lines stay green dashed; pinning any step or pill keeps all computed values (purple) together on the figure."}
                 </p>
               </div>
               {pinnedForwardChipIds.length > 0 ? (
@@ -974,7 +1379,19 @@ export function GuidedQuestionView({
               ) : null}
             </div>
 
+            <CardStepperBar
+              currentIndex={lockedCardIndex}
+              total={stageCards.length}
+              hasLocked={lockedCardIndex >= 0}
+              onPrev={() => stepCard(-1)}
+              onNext={() => stepCard(1)}
+              onUnlock={() => setLockedCardKey(null)}
+              zh={zh}
+            />
+
             {prototype.forwardSteps.map((step) => {
+              const cardKey = `f:${step.step}`;
+              const isLocked = lockedCardKey === cardKey;
               const stepChipIds = step.reasonChips
                 .filter((chip) => Boolean(chip.derivedOverlay))
                 .map((chip) => chip.id);
@@ -988,23 +1405,34 @@ export function GuidedQuestionView({
               return (
                 <article
                   key={step.step}
+                  data-card-key={cardKey}
+                  data-card-locked={isLocked ? "true" : "false"}
+                  onClick={() => toggleCardLock(cardKey)}
                   onMouseEnter={() => setCardHoverId(step.highlightId)}
                   onMouseLeave={() => setCardHoverId(null)}
                   className={cn(
-                    "rounded-lg border p-4 transition-colors",
-                    hasPinnedInStep
-                      ? "border-[#7c3aed] bg-[#f5f3ff]/35"
-                      : "border-border bg-white hover:border-[#7c3aed]",
+                    "cursor-pointer rounded-lg border p-4 transition-all",
+                    isLocked
+                      ? "border-indigo-600 bg-indigo-50/20 ring-2 ring-indigo-500/25"
+                      : hasPinnedInStep
+                        ? "border-[#7c3aed] bg-[#f5f3ff]/35"
+                        : "border-border bg-white hover:border-[#7c3aed]",
                   )}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2">
                       <span className="rounded bg-[#7c3aed] px-2 py-0.5 text-xs font-semibold text-white">
                         {zh ? `第 ${step.step} 步` : `Step ${step.step}`}
                       </span>
                       <h3 className="font-heading text-lg font-medium text-foreground">
                         <RichMathText text={step.title[locale]} />
                       </h3>
+                      {isLocked ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                          <Lock className="size-2.5" aria-hidden="true" />
+                          {zh ? "已鎖定聚焦" : "Locked"}
+                        </span>
+                      ) : null}
                     </div>
 
                     {stepChipIds.length > 0 ? (

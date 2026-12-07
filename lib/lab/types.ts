@@ -121,6 +121,12 @@ export type LabTranslationItem = {
   proofReasons?: GeometryProofReason[];
 };
 
+export type LabReasoningLink = {
+  from: LabLocaleText;
+  theorem: LabLocaleText;
+  to: LabLocaleText;
+};
+
 export type LabBackwardNode = {
   id: string;
   layer: number;
@@ -130,6 +136,7 @@ export type LabBackwardNode = {
   questionPrompt: LabLocaleText;
   move: LabLocaleText;
   needsLabel?: LabLocaleText;
+  reasoning?: LabReasoningLink;
   highlightId: string;
   reasonChips: LabReasonChip[];
   proofReasons?: GeometryProofReason[];

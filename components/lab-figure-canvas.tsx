@@ -9,10 +9,12 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
+  ArrowRight,
   Check,
   Eraser,
   Eye,
   EyeOff,
+  Focus,
   Layers,
   Pen,
   Pencil,
@@ -38,6 +40,12 @@ import {
   segmentMidpoint,
 } from "@/lib/lab/figure-render.mjs";
 import {
+  extractHighlightVertexIds,
+  normalizeHighlightForStage,
+  type GuidedStage,
+  type Stage3ReasoningBanner,
+} from "@/lib/lab/highlight-sanitize";
+import {
   hitTestStroke,
   pointsToSmoothSvgPath,
   SKETCH_COLORS,
@@ -56,15 +64,17 @@ export type PersistentOverlayItem = {
   overlay: LabOverlaySpec;
 };
 
+const EMPTY_GIVEN_NUMBERS: ReadonlySet<string> = new Set();
+
 const TONE_STYLE: Record<
   HighlightTone,
   { ink: string; fill: string; glow: string; badgeText: string }
 > = {
   target: {
-    ink: "#dc2626",
-    fill: "rgba(220, 38, 38, 0.16)",
-    glow: "rgba(220, 38, 38, 0.28)",
-    badgeText: "#b91c1c",
+    ink: "#e11d48",
+    fill: "rgba(225, 29, 72, 0.16)",
+    glow: "rgba(225, 29, 72, 0.28)",
+    badgeText: "#be123c",
   },
   primary: {
     ink: "#2563eb",
@@ -80,14 +90,14 @@ const TONE_STYLE: Record<
   },
   secondary: {
     ink: "#d97706",
-    fill: "rgba(217, 119, 6, 0.15)",
-    glow: "rgba(217, 119, 6, 0.24)",
+    fill: "rgba(245, 158, 11, 0.16)",
+    glow: "rgba(245, 158, 11, 0.22)",
     badgeText: "#b45309",
   },
   auxiliary: {
     ink: "#059669",
     fill: "rgba(5, 150, 105, 0.14)",
-    glow: "rgba(5, 150, 105, 0.25)",
+    glow: "rgba(5, 150, 105, 0.24)",
     badgeText: "#047857",
   },
 };
@@ -531,6 +541,9 @@ export function LabFigureCanvas({
   directMarkCount = 0,
   auxLineCount = 0,
   activeHighlight,
+  stage = "mark",
+  allowedGivenNumbers = EMPTY_GIVEN_NUMBERS,
+  reasoningBanner = null,
   isPinned,
   onClearPin,
   locale,
@@ -542,12 +555,16 @@ export function LabFigureCanvas({
   directMarkCount?: number;
   auxLineCount?: number;
   activeHighlight: HighlightSpec | null;
+  stage?: GuidedStage;
+  allowedGivenNumbers?: ReadonlySet<string>;
+  reasoningBanner?: Stage3ReasoningBanner | null;
   isPinned: boolean;
   onClearPin: () => void;
   locale: "zh-HK" | "en";
 }) {
   const zh = locale === "zh-HK";
   const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(null);
+  const [spotlightEnabled, setSpotlightEnabled] = useState(true);
   const totalMarkCount = persistentItems.length + activeMarkOps.length;
   const showMarks = totalMarkCount > 0 && hiddenAtCount !== totalMarkCount;
 
@@ -569,6 +586,23 @@ export function LabFigureCanvas({
     [templateOps, allPossibleMarkOps, fixedCrop, model.pointsById],
   );
 
+  const normalizedHighlight = useMemo(
+    () =>
+      normalizeHighlightForStage(activeHighlight, {
+        stage,
+        allowedGivenNumbers,
+      }),
+    [activeHighlight, stage, allowedGivenNumbers],
+  );
+
+  const activeVertexLabels = useMemo(() => {
+    if (!normalizedHighlight) return [];
+    const ids = extractHighlightVertexIds(normalizedHighlight);
+    return ids
+      .map((id) => model.labelsByPointId?.[id])
+      .filter((lab): lab is NonNullable<typeof lab> => Boolean(lab));
+  }, [normalizedHighlight, model.labelsByPointId]);
+
   const filteredPersistent = useMemo(() => {
     const claimedAngles = new Set<string>();
     const claimedSegChevrons = new Set<string>();
@@ -577,19 +611,19 @@ export function LabFigureCanvas({
     const claimedPolyLabels = new Set<string>();
     const claimedPoints = new Set<string>();
 
-    if (activeHighlight) {
-      for (const a of activeHighlight.angles || []) {
+    if (normalizedHighlight) {
+      for (const a of normalizedHighlight.angles || []) {
         claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
       }
-      for (const s of activeHighlight.segments || []) {
+      for (const s of normalizedHighlight.segments || []) {
         if (s.parallelCount) claimedSegChevrons.add(segmentKey(s.a, s.b));
         if (s.tickCount) claimedSegTicks.add(segmentKey(s.a, s.b));
         if (s.label) claimedSegLabels.add(segmentKey(s.a, s.b));
       }
-      for (const p of activeHighlight.polygons || []) {
+      for (const p of normalizedHighlight.polygons || []) {
         if (p.label) claimedPolyLabels.add(polygonKey(p.points));
       }
-      for (const pt of activeHighlight.points || []) {
+      for (const pt of normalizedHighlight.points || []) {
         claimedPoints.add(pt.id);
       }
     }
@@ -603,7 +637,7 @@ export function LabFigureCanvas({
     const revOut: PersistentOverlayItem[] = [];
     for (let i = persistentItems.length - 1; i >= 0; i -= 1) {
       const item = persistentItems[i];
-      if (activeHighlight && item.highlightId === activeHighlight.id) continue;
+      if (normalizedHighlight && item.highlightId === normalizedHighlight.id) continue;
 
       const angles = (item.overlay.angles || []).filter(
         (a) => !claimedAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
@@ -662,7 +696,7 @@ export function LabFigureCanvas({
       });
     }
     return revOut.reverse();
-  }, [persistentItems, activeHighlight, overlayPts, activeMarkOps]);
+  }, [persistentItems, normalizedHighlight, overlayPts, activeMarkOps]);
 
   const dualMarkSegments = useMemo(() => {
     const hasParallel = new Set<string>();
@@ -680,13 +714,13 @@ export function LabFigureCanvas({
         scanSpec(item.overlay);
       }
     }
-    scanSpec(activeHighlight);
+    scanSpec(normalizedHighlight);
     const dual = new Set<string>();
     for (const key of hasParallel) {
       if (hasTick.has(key)) dual.add(key);
     }
     return dual;
-  }, [filteredPersistent, activeHighlight, showMarks]);
+  }, [filteredPersistent, normalizedHighlight, showMarks]);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -710,7 +744,7 @@ export function LabFigureCanvas({
   const [showUserSketch, setShowUserSketch] = useState(true);
   const [sketchTool, setSketchTool] = useState<SketchTool>("pen");
   const [lastDrawTool, setLastDrawTool] = useState<"pen" | "line">("pen");
-  const [sketchColor, setSketchColor] = useState<SketchColor>("red");
+  const [sketchColor, setSketchColor] = useState<SketchColor>("orange");
   const [strokes, setStrokes] = useState<SketchStroke[]>([]);
   const [history, setHistory] = useState<SketchStroke[][]>([]);
   const [draftStroke, setDraftStroke] = useState<SketchStroke | null>(null);
@@ -1063,9 +1097,10 @@ export function LabFigureCanvas({
 
   const eraserRadiusSvg = 13 / Math.max(0.65, view.scale);
   const allRenderedStrokes = draftStroke ? [...strokes, draftStroke] : strokes;
+  const spotlightActive = spotlightEnabled && Boolean(normalizedHighlight) && !sketchMode;
 
   return (
-    <div className="lab-figure-stage sketch flex flex-col gap-3 p-3 sm:p-4 md:min-h-0 md:max-h-full">
+    <div className="lab-figure-stage sketch flex flex-col gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
@@ -1088,14 +1123,34 @@ export function LabFigureCanvas({
               "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
               showMarks
                 ? auxLineCount > 0
-                  ? "border-[#dc2626] bg-[#dc2626] text-white"
+                  ? "border-[#059669] bg-[#059669] text-white"
                   : "border-[#2563eb] bg-[#2563eb] text-white"
-                : "border-[#fecaca] bg-white text-[#b91c1c] hover:bg-[#fef2f2]",
+                : "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]",
             )}
             onClick={() => setHiddenAtCount(null)}
           >
             <Layers className="size-3.5" aria-hidden="true" />
             {markedLabel}
+          </button>
+          <button
+            type="button"
+            data-testid="lab-spotlight-toggle"
+            aria-pressed={spotlightEnabled}
+            onClick={() => setSpotlightEnabled((v) => !v)}
+            className={cn(
+              "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
+              spotlightEnabled
+                ? "border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100/80"
+                : "border-border bg-white text-muted-foreground hover:bg-muted",
+            )}
+            title={
+              zh
+                ? "聚焦模式：檢視卡片時柔焦淡化非重點線條"
+                : "Spotlight mode: soften non-focused lines when inspecting a card"
+            }
+          >
+            <Focus className="size-3.5" aria-hidden="true" />
+            {zh ? "聚焦" : "Focus"}
           </button>
           <button
             type="button"
@@ -1140,17 +1195,6 @@ export function LabFigureCanvas({
               {zh ? `我的草稿 (${strokes.length})` : `My sketch (${strokes.length})`}
             </button>
           ) : null}
-          {showMarks && auxLineCount > 0 && !sketchMode && strokes.length === 0 ? (
-            <span className="hidden text-[11px] text-muted-foreground sm:inline">
-              {persistentItems.some((item) => item.id.startsWith("fwd-"))
-                ? zh
-                  ? "🔵 直接資料 · 🟣 訂選推導 · 🔴 新添輔助線"
-                  : "🔵 Givens · 🟣 Pinned derived · 🔴 New aux"
-                : zh
-                  ? "🔵 直接資料 · 🔴 新添輔助線"
-                  : "🔵 Givens · 🔴 New aux"}
-            </span>
-          ) : null}
         </div>
 
         <div className="flex items-center gap-1">
@@ -1161,7 +1205,7 @@ export function LabFigureCanvas({
               className="inline-flex h-7 items-center gap-1 rounded border border-border bg-white px-2 text-xs font-medium text-foreground hover:bg-muted"
             >
               <PinOff className="size-3" aria-hidden="true" />
-              {zh ? "取消釘選" : "Unpin"}
+              {zh ? "解除鎖定" : "Unlock"}
             </button>
           ) : null}
           <button
@@ -1265,7 +1309,7 @@ export function LabFigureCanvas({
 
             <span className="mx-0.5 h-4 w-px bg-slate-200" aria-hidden="true" />
 
-            {(["red", "blue", "black"] as const).map((colorKey) => {
+            {(["black", "orange", "green"] as const).map((colorKey) => {
               const info = SKETCH_COLORS[colorKey];
               const isSelected = sketchTool !== "eraser" && sketchColor === colorKey;
               return (
@@ -1346,12 +1390,16 @@ export function LabFigureCanvas({
             className="relative mx-auto w-full"
             style={{
               aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
-              maxHeight: "min(calc(100dvh - 196px), 640px)",
-              maxWidth: `calc(min(calc(100dvh - 196px), 640px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
+              maxHeight: "min(calc(100dvh - 238px), 600px)",
+              maxWidth: `calc(min(calc(100dvh - 238px), 600px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
             }}
           >
             <div
-              className="lab-base-svg w-full select-none"
+              className={cn(
+                "lab-base-svg w-full select-none",
+                spotlightActive ? "lab-spotlight-dim" : undefined,
+              )}
+              data-spotlight-dim={spotlightActive ? "true" : "false"}
               dangerouslySetInnerHTML={{ __html: model.svg }}
             />
             <svg
@@ -1362,8 +1410,11 @@ export function LabFigureCanvas({
             >
               {showMarks && filteredPersistent.length > 0 ? (
                 <g
-                  className="lab-persistent-layer transition-opacity duration-150"
-                  style={activeHighlight ? { opacity: 0.85 } : undefined}
+                  className={cn(
+                    "lab-persistent-layer",
+                    spotlightActive ? "lab-spotlight-dim" : undefined,
+                  )}
+                  style={!spotlightActive && normalizedHighlight ? { opacity: 0.85 } : undefined}
                 >
                   {filteredPersistent.map((item) => (
                     <g key={item.id}>
@@ -1379,14 +1430,37 @@ export function LabFigureCanvas({
                 </g>
               ) : null}
 
-              {activeHighlight ? (
-                <g key={activeHighlight.id} className="lab-hl-layer">
+              {normalizedHighlight ? (
+                <g key={normalizedHighlight.id} className="lab-hl-layer">
                   <OverlayElements
-                    spec={activeHighlight}
+                    spec={normalizedHighlight}
                     pts={pts}
                     keyPrefix="hl"
                     dualMarkSegments={dualMarkSegments}
                   />
+                  {spotlightActive && activeVertexLabels.length > 0 ? (
+                    <g className="lab-spotlight-vertices">
+                      {activeVertexLabels.map((lab) => (
+                        <text
+                          key={`sv-${lab.pointId}`}
+                          x={lab.x}
+                          y={lab.y}
+                          fontFamily="STIX Two Text, Times New Roman, serif"
+                          fontStyle="italic"
+                          fontSize={lab.fontSize}
+                          fill="#111827"
+                          stroke="#ffffff"
+                          strokeWidth={3.6}
+                          strokeLinejoin="round"
+                          paintOrder="stroke fill"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                        >
+                          {lab.text}
+                        </text>
+                      ))}
+                    </g>
+                  ) : null}
                 </g>
               ) : null}
 
@@ -1450,6 +1524,89 @@ export function LabFigureCanvas({
             </svg>
           </div>
         </div>
+      </div>
+
+      {reasoningBanner && !sketchMode ? (
+        <div
+          data-testid="lab-reasoning-banner"
+          className="flex shrink-0 flex-wrap items-center gap-1.5 rounded-lg border border-indigo-200/90 bg-indigo-50/75 px-3 py-2 text-xs leading-5"
+        >
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded border px-2 py-0.5 font-medium",
+              reasoningBanner.fromHidden
+                ? "border-dashed border-slate-300 bg-white/80 text-slate-500"
+                : "border-[#bfdbfe] bg-[#eff6ff] text-[#1d4ed8]",
+            )}
+          >
+            <span className="text-[10px] font-semibold opacity-75">
+              {zh ? "依據" : "From"}
+            </span>
+            <span>{reasoningBanner.from}</span>
+          </span>
+          <ArrowRight className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded border px-2 py-0.5 font-medium",
+              reasoningBanner.theoremHidden
+                ? "border-dashed border-amber-300 bg-white/80 text-amber-700"
+                : "border-amber-300 bg-amber-50 text-amber-900",
+            )}
+          >
+            <span className="text-[10px] font-semibold opacity-75">
+              {zh ? "定理" : "Reason"}
+            </span>
+            <span>{reasoningBanner.theorem}</span>
+          </span>
+          <ArrowRight className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded border border-[#fecdd3] bg-[#fff1f2] px-2 py-0.5 font-semibold text-[#be123c]">
+            <span className="text-[10px] font-semibold opacity-75">
+              {zh ? "目標" : "Target"}
+            </span>
+            <span>{reasoningBanner.to}</span>
+          </span>
+        </div>
+      ) : null}
+
+      <div
+        data-testid="lab-color-legend"
+        className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5 text-[11px] text-muted-foreground"
+      >
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="inline-flex items-center gap-1">
+            <span className="size-2 rounded-full bg-[#2563eb]" aria-hidden="true" />
+            {zh ? "題幹已知" : "Given"}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="size-2 rounded-full bg-[#e11d48]" aria-hidden="true" />
+            {zh ? "所求目標" : "Target"}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#059669]"
+              aria-hidden="true"
+            />
+            {zh ? "輔助線" : "Aux line"}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              className="size-2.5 rounded-[2px] border border-[#d97706] bg-[#f59e0b]/25"
+              aria-hidden="true"
+            />
+            {zh ? "推理形狀" : "Reference shape"}
+          </span>
+          {stage === "forward" ? (
+            <span className="inline-flex items-center gap-1">
+              <span className="size-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
+              {zh ? "已算數值" : "Derived"}
+            </span>
+          ) : null}
+        </div>
+        {stage !== "forward" ? (
+          <span className="text-[10.5px] text-slate-500">
+            {zh ? "步驟④前不顯示計算結果" : "Numeric results hidden before Step ④"}
+          </span>
+        ) : null}
       </div>
     </div>
   );

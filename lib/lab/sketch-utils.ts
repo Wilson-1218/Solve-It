@@ -1,7 +1,7 @@
 import type { LabPoint2D } from "@/lib/lab/figure-render.mjs";
 
 export type SketchTool = "pen" | "line" | "eraser";
-export type SketchColor = "red" | "blue" | "black";
+export type SketchColor = "black" | "orange" | "green";
 
 export type SketchPoint = {
   x: number;
@@ -27,9 +27,9 @@ export const SKETCH_COLORS: Record<
   SketchColor,
   { hex: string; zh: string; en: string }
 > = {
-  red: { hex: "#dc2626", zh: "紅色", en: "Red" },
-  blue: { hex: "#2563eb", zh: "藍色", en: "Blue" },
   black: { hex: "#111827", zh: "黑色", en: "Black" },
+  orange: { hex: "#ea580c", zh: "橙色", en: "Orange" },
+  green: { hex: "#15803d", zh: "綠色", en: "Green" },
 };
 
 const VISIBLE_VERTEX_RE = /^[A-Z][0-9']?$/;

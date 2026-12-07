@@ -293,10 +293,37 @@ main:has(.lab-wide-page) {
   box-sizing: border-box;
 }
 
+.lab-base-svg {
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
 .lab-base-svg svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Unified semantic color (#4): unlocked auxiliary lines from Simple-Diagram render emerald green dashed instead of red */
+.lab-base-svg svg line[data-role="solution"],
+.lab-base-svg svg path[data-role="solution"] {
+  stroke: #059669 !important;
+  stroke-width: 2.2px !important;
+  stroke-dasharray: 7 4;
+}
+
+/* Spotlight focus mode (#3): gently dim and soft-blur non-focused base geometry while keeping .lab-hl-layer 100% sharp */
+.lab-base-svg.lab-spotlight-dim {
+  opacity: 0.28;
+  filter: blur(0.85px);
+}
+
+.lab-persistent-layer {
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.lab-persistent-layer.lab-spotlight-dim {
+  opacity: 0.22;
+  filter: blur(0.5px);
 }
 
 .lab-hl-layer {
@@ -311,6 +338,10 @@ main:has(.lab-wide-page) {
   animation: lab-hl-ring-pulse 1.5s ease-in-out infinite;
 }
 
+.lab-target-pulse {
+  animation: lab-target-pulse 1.8s ease-in-out infinite;
+}
+
 @keyframes lab-hl-fade {
   from { opacity: 0.25; }
   to { opacity: 1; }
@@ -323,4 +354,10 @@ main:has(.lab-wide-page) {
 @keyframes lab-hl-ring-pulse {
   50% { opacity: 0.45; }
 }
+
+@keyframes lab-target-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
 

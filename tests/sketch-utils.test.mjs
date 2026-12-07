@@ -61,7 +61,7 @@ test("hitTestStroke detects clicks and fast rubber swipes across lines and pen s
   const lineStroke = {
     id: "l1",
     kind: "line",
-    color: "red",
+    color: "orange",
     a: { x: 100, y: 100 },
     b: { x: 300, y: 100 },
   };
@@ -75,7 +75,7 @@ test("hitTestStroke detects clicks and fast rubber swipes across lines and pen s
   const penStroke = {
     id: "p1",
     kind: "pen",
-    color: "blue",
+    color: "green",
     points: [
       { x: 10, y: 10 },
       { x: 50, y: 50 },

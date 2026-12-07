@@ -30,6 +30,14 @@ declare module "@/lib/lab/figure-render.mjs" {
     r: number;
   };
 
+  export type LabFigureLabel = {
+    pointId: string;
+    text: string;
+    x: number;
+    y: number;
+    fontSize: number;
+  };
+
   export type LabFigureModel = {
     svg: string;
     viewBox: string;
@@ -37,6 +45,7 @@ declare module "@/lib/lab/figure-render.mjs" {
     viewHeight: number;
     crop: LabCrop;
     pointsById: Record<string, LabFigurePoint>;
+    labelsByPointId: Record<string, LabFigureLabel>;
     circles: LabFigureCircle[];
   };
 

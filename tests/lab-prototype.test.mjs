@@ -29,15 +29,16 @@ import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 
-test("Wave 1–6 contains 48 real 2015–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
-  assert.equal(WAVE_CATALOG.length, 6);
+test("Wave 1–7 contains 56 real 2013–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
+  assert.equal(WAVE_CATALOG.length, 7);
   assert.equal(WAVE_CATALOG[0].id, 1);
   assert.equal(WAVE_CATALOG[1].id, 2);
   assert.equal(WAVE_CATALOG[2].id, 3);
   assert.equal(WAVE_CATALOG[3].id, 4);
   assert.equal(WAVE_CATALOG[4].id, 5);
   assert.equal(WAVE_CATALOG[5].id, 6);
-  assert.equal(LAB_PROTOTYPES.length, 48);
+  assert.equal(WAVE_CATALOG[6].id, 7);
+  assert.equal(LAB_PROTOTYPES.length, 56);
   assert.deepEqual(
     LAB_PROTOTYPES.map((p) => p.questionId),
     [
@@ -89,18 +90,26 @@ test("Wave 1–6 contains 48 real 2015–2026 P2 MC questions with bilingual ste
       "dse-2015-p2-q20",
       "dse-2015-p2-q17",
       "dse-2015-p2-q15",
+      "dse-2014-p2-q41",
+      "dse-2014-p2-q20",
+      "dse-2014-p2-q17",
+      "dse-2014-p2-q16",
+      "dse-2013-p2-q41",
+      "dse-2013-p2-q19",
+      "dse-2013-p2-q18",
+      "dse-2013-p2-q20",
     ],
   );
 
   for (const proto of LAB_PROTOTYPES) {
-    assert.ok(proto.wave >= 1 && proto.wave <= 6, proto.id);
+    assert.ok(proto.wave >= 1 && proto.wave <= 7, proto.id);
     assert.ok(Array.isArray(proto.topicIds) && proto.topicIds.length > 0, proto.id);
     assert.equal(hasGuidedSolution(proto.questionId), true);
     assert.equal(GUIDED_BY_QUESTION_ID[proto.questionId]?.id, proto.id);
 
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(q, `missing question ${proto.questionId}`);
-    assert.ok(q.year >= 2015 && q.year <= 2026, proto.id);
+    assert.ok(q.year >= 2013 && q.year <= 2026, proto.id);
     assert.equal(q.paper, "P2");
     assert.equal(q.type, "mc");
     assert.equal(q.choices?.length, 4);
@@ -110,13 +119,14 @@ test("Wave 1–6 contains 48 real 2015–2026 P2 MC questions with bilingual ste
   }
 
   const counts = guidedCountsBySiteTopic();
-  assert.ok(counts["cp-11"] >= 24);
-  assert.ok(counts["j-19"] >= 9);
+  assert.ok(counts["cp-11"] >= 28);
+  assert.ok(counts["j-19"] >= 11);
   assert.ok(counts["j-21"] >= 2);
-  assert.ok(counts["j-22"] >= 9);
-  assert.ok(counts["j-23"] >= 14);
+  assert.ok(counts["j-22"] >= 12);
+  assert.ok(counts["j-23"] >= 16);
   assert.ok(counts["j-25"] >= 3);
   assert.ok(counts["cp-10"] >= 1);
+  assert.ok(counts["cp-14"] >= 1);
   assert.ok(counts["j-20"] >= 1);
 });
 
@@ -355,6 +365,12 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
     "dse-2016-p2-q40",
     "dse-2016-p2-q22",
     "dse-2015-p2-q20",
+    "dse-2014-p2-q41",
+    "dse-2014-p2-q20",
+    "dse-2014-p2-q16",
+    "dse-2013-p2-q41",
+    "dse-2013-p2-q19",
+    "dse-2013-p2-q20",
   ]) {
     const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
     assert.ok(proto);
@@ -374,7 +390,9 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
               angleId === "dse-2023-p2-q22" ||
               angleId === "dse-2021-p2-q22" ||
               angleId === "dse-2018-p2-q39" ||
-              angleId === "dse-2018-p2-q22") &&
+              angleId === "dse-2018-p2-q22" ||
+              angleId === "dse-2014-p2-q41" ||
+              angleId === "dse-2013-p2-q19") &&
             step.step < maxStep
           ) {
             assert.match(ang.label, /^(\d+°|\d*x(\+\d+°)?)$/, `${angleId} step ${step.step}: expected degree or algebraic x label, got ${ang.label}`);
@@ -531,7 +549,7 @@ test("Wave 1 respects Solve-It syllabus rules and forbids 弦切角 terminology"
   assert.ok(terminologyWarnings({ bad: "使用弦切角" }).length > 0);
 });
 
-test("geometry proof reason extractor maps HKDSE reasons accurately and covers all 48 guided walkthroughs", () => {
+test("geometry proof reason extractor maps HKDSE reasons accurately and covers all 56 guided walkthroughs", () => {
   const sampleChecks = [
     ["交錯弓形的圓周角與內錯角", "∠ in alt. segment"],
     ["平行線內錯角及同位角", "alt. ∠s, // lines"],

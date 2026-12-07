@@ -11,6 +11,8 @@ import { WAVE_5_2017 } from "./waves/wave-5-2017.ts";
 import { WAVE_5_2018 } from "./waves/wave-5-2018.ts";
 import { WAVE_6_2015 } from "./waves/wave-6-2015.ts";
 import { WAVE_6_2016 } from "./waves/wave-6-2016.ts";
+import { WAVE_7_2013 } from "./waves/wave-7-2013.ts";
+import { WAVE_7_2014 } from "./waves/wave-7-2014.ts";
 
 export type WaveMeta = {
   id: number;
@@ -85,6 +87,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · Double tangents & diameters, rhombus & centre angles, three-square area ratio, twin butterflies & Pythagorean chains",
     },
   },
+  {
+    id: 7,
+    title: {
+      "zh-HK": "Wave 7 · 2013–2014 平面幾何與圓形精講",
+      en: "Wave 7 · 2013–2014 Plane Geometry & Circles",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 內心與切線交錯弓形、半圓輔助弦、正方形雙 SAS 全等、梯形面積比與等腰方位角",
+      en: "8 questions · In-centre & alt. segment, diameter aux chord, square double-SAS, trapezium areas & bearing angle chase",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -100,6 +113,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   ...WAVE_5_2017,
   ...WAVE_6_2016,
   ...WAVE_6_2015,
+  ...WAVE_7_2014,
+  ...WAVE_7_2013,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

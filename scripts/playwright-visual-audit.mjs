@@ -55,6 +55,14 @@ const GUIDED_QUESTIONS = [
   { label: "2015 P2 Q20", slug: "2015-p2-q20" },
   { label: "2015 P2 Q17", slug: "2015-p2-q17" },
   { label: "2015 P2 Q15", slug: "2015-p2-q15" },
+  { label: "2014 P2 Q41", slug: "2014-p2-q41" },
+  { label: "2014 P2 Q20", slug: "2014-p2-q20" },
+  { label: "2014 P2 Q17", slug: "2014-p2-q17" },
+  { label: "2014 P2 Q16", slug: "2014-p2-q16" },
+  { label: "2013 P2 Q41", slug: "2013-p2-q41" },
+  { label: "2013 P2 Q19", slug: "2013-p2-q19" },
+  { label: "2013 P2 Q18", slug: "2013-p2-q18" },
+  { label: "2013 P2 Q20", slug: "2013-p2-q20" },
 ];
 
 function parseArgs(argv) {

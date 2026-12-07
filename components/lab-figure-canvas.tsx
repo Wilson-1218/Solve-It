@@ -13,6 +13,7 @@ import {
   Eraser,
   Eye,
   EyeOff,
+  Flag,
   Focus,
   Layers,
   Pen,
@@ -147,19 +148,55 @@ function polygonKey(points: string[]) {
   return [...points].sort().join("-");
 }
 
+export type QaOffsetCommitPayload = {
+  elementKey: string;
+  elementDesc: string;
+  labelText: string;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  dx: number;
+  dy: number;
+};
+
+type QaDragStartArgs = {
+  elementKey: string;
+  elementDesc: string;
+  labelText: string;
+  x0: number;
+  y0: number;
+};
+
+type QaDragController = {
+  enabled: boolean;
+  getOffset: (elementKey: string) => { dx: number; dy: number };
+  onPointerDown: (
+    event: ReactPointerEvent<SVGGElement | SVGTextElement>,
+    args: QaDragStartArgs,
+  ) => void;
+};
+
 function OverlayElements({
   spec,
   pts,
   keyPrefix,
   isPersistent = false,
   dualMarkSegments,
+  qaDrag,
 }: {
   spec: LabOverlaySpec;
   pts: Record<string, LabPoint2D | undefined>;
   keyPrefix: string;
   isPersistent?: boolean;
   dualMarkSegments?: Set<string>;
+  qaDrag?: QaDragController;
 }) {
+  const dragEnabled = Boolean(qaDrag?.enabled);
+  const qaStyle = dragEnabled
+    ? ({ pointerEvents: "all", cursor: "move" } as const)
+    : undefined;
+
   return (
     <>
       {(spec.polygons || []).map((poly, index) => {
@@ -172,8 +209,12 @@ function OverlayElements({
           .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
           .join(" ");
         const center = polygonCentroid(polyPts);
-        const lx = center.x + (poly.labelOffset?.[0] || 0);
-        const ly = center.y + (poly.labelOffset?.[1] || 0);
+        const baseX = center.x + (poly.labelOffset?.[0] || 0);
+        const baseY = center.y + (poly.labelOffset?.[1] || 0);
+        const elemKey = `${keyPrefix}:poly:${poly.points.join("")}:${poly.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const lx = baseX + off.dx;
+        const ly = baseY + off.dy;
         const pillW = poly.label ? estimatePillWidth(poly.label) : 0;
         const hideShape = Boolean(poly.strokeHidden && poly.fillHidden);
         return (
@@ -189,7 +230,23 @@ function OverlayElements({
               />
             ) : null}
             {poly.label ? (
-              <g transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}>
+              <g
+                transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}
+                style={qaStyle}
+                data-qa-draggable={dragEnabled ? elemKey : undefined}
+                onPointerDown={
+                  dragEnabled
+                    ? (e) =>
+                        qaDrag?.onPointerDown(e, {
+                          elementKey: elemKey,
+                          elementDesc: `形狀標籤 \`${poly.label}\` (多邊形 \`${poly.points.join("")}\`)`,
+                          labelText: poly.label!,
+                          x0: baseX,
+                          y0: baseY,
+                        })
+                    : undefined
+                }
+              >
                 <rect
                   x={-pillW / 2}
                   y={-11}
@@ -198,8 +255,9 @@ function OverlayElements({
                   rx={6}
                   fill="#ffffff"
                   fillOpacity={0.94}
-                  stroke={style.ink}
-                  strokeWidth={1.3}
+                  stroke={dragEnabled && (off.dx !== 0 || off.dy !== 0) ? "#d97706" : style.ink}
+                  strokeWidth={dragEnabled ? 1.8 : 1.3}
+                  strokeDasharray={dragEnabled ? "3 2" : undefined}
                 />
                 <text
                   x={0}
@@ -228,8 +286,12 @@ function OverlayElements({
         const dx = geom.midX - center.x;
         const dy = geom.midY - center.y;
         const len = Math.hypot(dx, dy) || 1;
-        const lx = geom.midX + (dx / len) * 18 + (arc.labelOffset?.[0] || 0);
-        const ly = geom.midY + (dy / len) * 18 + (arc.labelOffset?.[1] || 0);
+        const baseX = geom.midX + (dx / len) * 18 + (arc.labelOffset?.[0] || 0);
+        const baseY = geom.midY + (dy / len) * 18 + (arc.labelOffset?.[1] || 0);
+        const elemKey = `${keyPrefix}:arc:${arc.from}-${arc.to}:${arc.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const lx = baseX + off.dx;
+        const ly = baseY + off.dy;
         const pillW = arc.label ? estimatePillWidth(arc.label) : 0;
         return (
           <g key={`${keyPrefix}-carc-${index}`}>
@@ -248,7 +310,23 @@ function OverlayElements({
               strokeLinecap="round"
             />
             {arc.label ? (
-              <g transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}>
+              <g
+                transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}
+                style={qaStyle}
+                data-qa-draggable={dragEnabled ? elemKey : undefined}
+                onPointerDown={
+                  dragEnabled
+                    ? (e) =>
+                        qaDrag?.onPointerDown(e, {
+                          elementKey: elemKey,
+                          elementDesc: `圓弧標籤 \`${arc.label}\` (弧 \`${arc.from}${arc.to}\`)`,
+                          labelText: arc.label!,
+                          x0: baseX,
+                          y0: baseY,
+                        })
+                    : undefined
+                }
+              >
                 <rect
                   x={-pillW / 2}
                   y={-11}
@@ -257,8 +335,9 @@ function OverlayElements({
                   rx={6}
                   fill="#ffffff"
                   fillOpacity={0.95}
-                  stroke={style.ink}
-                  strokeWidth={1.3}
+                  stroke={dragEnabled && (off.dx !== 0 || off.dy !== 0) ? "#d97706" : style.ink}
+                  strokeWidth={dragEnabled ? 1.8 : 1.3}
+                  strokeDasharray={dragEnabled ? "3 2" : undefined}
                 />
                 <text
                   x={0}
@@ -295,6 +374,10 @@ function OverlayElements({
           ? equalTickPaths(a, b, seg.tickCount, 8, tPos)
           : [];
         const mid = segmentMidpoint(a, b, seg.labelOffset);
+        const elemKey = `${keyPrefix}:seg:${seg.a}-${seg.b}:${seg.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const mx = mid.x + off.dx;
+        const my = mid.y + off.dy;
         const pillW = seg.label ? estimatePillWidth(seg.label) : 0;
         return (
           <g key={`${keyPrefix}-seg-${index}`}>
@@ -369,7 +452,23 @@ function OverlayElements({
               </g>
             ))}
             {seg.label ? (
-              <g transform={`translate(${mid.x.toFixed(2)}, ${mid.y.toFixed(2)})`}>
+              <g
+                transform={`translate(${mx.toFixed(2)}, ${my.toFixed(2)})`}
+                style={qaStyle}
+                data-qa-draggable={dragEnabled ? elemKey : undefined}
+                onPointerDown={
+                  dragEnabled
+                    ? (e) =>
+                        qaDrag?.onPointerDown(e, {
+                          elementKey: elemKey,
+                          elementDesc: `線段/邊長標籤 \`${seg.label}\` (線段 \`${seg.a}${seg.b}\`)`,
+                          labelText: seg.label!,
+                          x0: mid.x,
+                          y0: mid.y,
+                        })
+                    : undefined
+                }
+              >
                 <rect
                   x={-pillW / 2}
                   y={-11}
@@ -378,8 +477,9 @@ function OverlayElements({
                   rx={6}
                   fill="#ffffff"
                   fillOpacity={0.95}
-                  stroke={style.ink}
-                  strokeWidth={1.3}
+                  stroke={dragEnabled && (off.dx !== 0 || off.dy !== 0) ? "#d97706" : style.ink}
+                  strokeWidth={dragEnabled ? 1.8 : 1.3}
+                  strokeDasharray={dragEnabled ? "3 2" : undefined}
                 />
                 <text
                   x={0}
@@ -404,10 +504,16 @@ function OverlayElements({
         const a2 = pts[ang.arm2];
         if (!v || !a1 || !a2) return null;
         const style = TONE_STYLE[ang.tone];
+        const elemKey = `${keyPrefix}:ang:${ang.vertex}:${ang.arm1}-${ang.arm2}:${ang.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const angleKindText = ang.tone === "derived" ? "已算數值標籤" : "角度標籤";
+
         if (ang.rightAngle) {
           const sq = rightAngleSquarePath(v, a1, a2, ang.radius ?? 14);
-          const lx = sq.labelX + (ang.labelOffset?.[0] || 0);
-          const ly = sq.labelY + (ang.labelOffset?.[1] || 0);
+          const baseX = sq.labelX + (ang.labelOffset?.[0] || 0);
+          const baseY = sq.labelY + (ang.labelOffset?.[1] || 0);
+          const lx = baseX + off.dx;
+          const ly = baseY + off.dy;
           return (
             <g key={`${keyPrefix}-ang-${index}`}>
               <path d={sq.wedgePath} fill={style.fill} stroke="none" />
@@ -420,21 +526,51 @@ function OverlayElements({
                 strokeLinejoin="round"
               />
               {ang.label ? (
-                <text
-                  x={lx}
-                  y={ly}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill={style.badgeText}
-                  stroke="#ffffff"
-                  strokeWidth={4.8}
-                  strokeLinejoin="round"
-                  paintOrder="stroke fill"
-                  fontSize={13.5}
-                  fontWeight={700}
+                <g
+                  style={qaStyle}
+                  data-qa-draggable={dragEnabled ? elemKey : undefined}
+                  onPointerDown={
+                    dragEnabled
+                      ? (e) =>
+                          qaDrag?.onPointerDown(e, {
+                            elementKey: elemKey,
+                            elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
+                            labelText: ang.label!,
+                            x0: baseX,
+                            y0: baseY,
+                          })
+                      : undefined
+                  }
                 >
-                  {ang.label}
-                </text>
+                  {dragEnabled ? (
+                    <rect
+                      x={lx - 18}
+                      y={ly - 11}
+                      width={36}
+                      height={22}
+                      rx={5}
+                      fill="rgba(254, 243, 199, 0.35)"
+                      stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
+                      strokeWidth={1.2}
+                      strokeDasharray="2 2"
+                    />
+                  ) : null}
+                  <text
+                    x={lx}
+                    y={ly}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={style.badgeText}
+                    stroke="#ffffff"
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                    paintOrder="stroke fill"
+                    fontSize={13.5}
+                    fontWeight={700}
+                  >
+                    {ang.label}
+                  </text>
+                </g>
               ) : null}
             </g>
           );
@@ -447,8 +583,11 @@ function OverlayElements({
           20,
           Boolean(ang.reflex),
         );
-        const lx = geom.labelX + (ang.labelOffset?.[0] || 0);
-        const ly = geom.labelY + (ang.labelOffset?.[1] || 0);
+        const baseX = geom.labelX + (ang.labelOffset?.[0] || 0);
+        const baseY = geom.labelY + (ang.labelOffset?.[1] || 0);
+        const lx = baseX + off.dx;
+        const ly = baseY + off.dy;
+        const dragW = ang.label ? Math.max(28, estimatePillWidth(ang.label) - 4) : 28;
         return (
           <g key={`${keyPrefix}-ang-${index}`}>
             <path d={geom.wedgePath} fill={style.fill} stroke="none" />
@@ -469,21 +608,51 @@ function OverlayElements({
               />
             ) : null}
             {ang.label ? (
-              <text
-                x={lx}
-                y={ly}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fill={style.badgeText}
-                stroke="#ffffff"
-                strokeWidth={4.8}
-                strokeLinejoin="round"
-                paintOrder="stroke fill"
-                fontSize={13.5}
-                fontWeight={700}
+              <g
+                style={qaStyle}
+                data-qa-draggable={dragEnabled ? elemKey : undefined}
+                onPointerDown={
+                  dragEnabled
+                    ? (e) =>
+                        qaDrag?.onPointerDown(e, {
+                          elementKey: elemKey,
+                          elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
+                          labelText: ang.label!,
+                          x0: baseX,
+                          y0: baseY,
+                        })
+                    : undefined
+                }
               >
-                {ang.label}
-              </text>
+                {dragEnabled ? (
+                  <rect
+                    x={lx - dragW / 2}
+                    y={ly - 11}
+                    width={dragW}
+                    height={22}
+                    rx={5}
+                    fill="rgba(254, 243, 199, 0.35)"
+                    stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
+                    strokeWidth={1.2}
+                    strokeDasharray="2 2"
+                  />
+                ) : null}
+                <text
+                  x={lx}
+                  y={ly}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  stroke="#ffffff"
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                  paintOrder="stroke fill"
+                  fontSize={13.5}
+                  fontWeight={700}
+                >
+                  {ang.label}
+                </text>
+              </g>
             ) : null}
           </g>
         );
@@ -493,8 +662,12 @@ function OverlayElements({
         const coord = pts[pt.id];
         if (!coord) return null;
         const style = TONE_STYLE[pt.tone];
-        const lx = coord.x + (pt.labelOffset ? pt.labelOffset[0] : 0);
-        const ly = coord.y + (pt.labelOffset ? pt.labelOffset[1] : -16);
+        const baseX = coord.x + (pt.labelOffset ? pt.labelOffset[0] : 0);
+        const baseY = coord.y + (pt.labelOffset ? pt.labelOffset[1] : -16);
+        const elemKey = `${keyPrefix}:pt:${pt.id}:${pt.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const lx = baseX + off.dx;
+        const ly = baseY + off.dy;
         return (
           <g key={`${keyPrefix}-pt-${index}`}>
             {!pt.dotHidden ? (
@@ -512,22 +685,52 @@ function OverlayElements({
               </>
             ) : null}
             {pt.label ? (
-              <text
-                x={lx}
-                y={ly}
-                textAnchor="middle"
-                dominantBaseline={pt.labelOffset ? "middle" : undefined}
-                fill={style.badgeText}
-                stroke="#ffffff"
-                strokeWidth={4}
-                paintOrder="stroke fill"
-                fontFamily={pt.dotHidden ? "var(--font-serif)" : undefined}
-                fontStyle={pt.dotHidden ? "italic" : undefined}
-                fontSize={pt.dotHidden ? 17 : 12.5}
-                fontWeight={pt.dotHidden ? 600 : 700}
+              <g
+                style={qaStyle}
+                data-qa-draggable={dragEnabled ? elemKey : undefined}
+                onPointerDown={
+                  dragEnabled
+                    ? (e) =>
+                        qaDrag?.onPointerDown(e, {
+                          elementKey: elemKey,
+                          elementDesc: `點標籤 \`${pt.label}\` (點 \`${pt.id}\`)`,
+                          labelText: pt.label!,
+                          x0: baseX,
+                          y0: baseY,
+                        })
+                    : undefined
+                }
               >
-                {pt.label}
-              </text>
+                {dragEnabled ? (
+                  <rect
+                    x={lx - 14}
+                    y={ly - 11}
+                    width={28}
+                    height={22}
+                    rx={5}
+                    fill="rgba(254, 243, 199, 0.35)"
+                    stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
+                    strokeWidth={1.2}
+                    strokeDasharray="2 2"
+                  />
+                ) : null}
+                <text
+                  x={lx}
+                  y={ly}
+                  textAnchor="middle"
+                  dominantBaseline={pt.labelOffset ? "middle" : undefined}
+                  fill={style.badgeText}
+                  stroke="#ffffff"
+                  strokeWidth={4}
+                  paintOrder="stroke fill"
+                  fontFamily={pt.dotHidden ? "var(--font-serif)" : undefined}
+                  fontStyle={pt.dotHidden ? "italic" : undefined}
+                  fontSize={pt.dotHidden ? 17 : 12.5}
+                  fontWeight={pt.dotHidden ? 600 : 700}
+                >
+                  {pt.label}
+                </text>
+              </g>
             ) : null}
           </g>
         );
@@ -550,6 +753,12 @@ export function LabFigureCanvas({
   isPinned,
   onClearPin,
   locale,
+  defaultShowMarks = false,
+  revealMarksNonce = 0,
+  qaMode = false,
+  qaOffsets,
+  onQaOffsetCommit,
+  onQaQuickFlag,
 }: {
   templateOps: unknown[];
   allPossibleMarkOps: Array<Record<string, unknown>>;
@@ -564,11 +773,28 @@ export function LabFigureCanvas({
   isPinned: boolean;
   onClearPin: () => void;
   locale: "zh-HK" | "en";
+  defaultShowMarks?: boolean;
+  revealMarksNonce?: number;
+  qaMode?: boolean;
+  qaOffsets?: Record<string, { dx: number; dy: number }>;
+  onQaOffsetCommit?: (payload: QaOffsetCommitPayload) => void;
+  onQaQuickFlag?: () => void;
 }) {
   const zh = locale === "zh-HK";
   const totalMarkCount = persistentItems.length + activeMarkOps.length;
-  const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(() => totalMarkCount);
+  const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(() =>
+    defaultShowMarks ? null : totalMarkCount,
+  );
   const [spotlightEnabled, setSpotlightEnabled] = useState(true);
+  const lastRevealNonceRef = useRef(revealMarksNonce);
+
+  useEffect(() => {
+    if (revealMarksNonce !== lastRevealNonceRef.current) {
+      lastRevealNonceRef.current = revealMarksNonce;
+      setHiddenAtCount(null);
+    }
+  }, [revealMarksNonce]);
+
   const showMarks = totalMarkCount > 0 && hiddenAtCount !== totalMarkCount;
 
   const fixedCrop = useMemo(
@@ -799,6 +1025,105 @@ export function LabFigureCanvas({
     },
     [viewBoxBounds],
   );
+
+  // QA direct drag-to-offset state (live SVG viewBox delta during drag)
+  const [liveQaDrag, setLiveQaDrag] = useState<{
+    elementKey: string;
+    dx: number;
+    dy: number;
+  } | null>(null);
+
+  const startQaDrag = useCallback(
+    (
+      event: ReactPointerEvent<SVGGElement | SVGTextElement>,
+      args: QaDragStartArgs,
+    ) => {
+      if (!qaMode || sketchMode) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const startPt = clientToSvgPoint(event.clientX, event.clientY);
+      if (!startPt) return;
+
+      const existing = qaOffsets?.[args.elementKey] || { dx: 0, dy: 0 };
+      let latestDx = existing.dx;
+      let latestDy = existing.dy;
+      setLiveQaDrag({ elementKey: args.elementKey, dx: latestDx, dy: latestDy });
+
+      const onMove = (moveEvent: PointerEvent) => {
+        const curPt = clientToSvgPoint(moveEvent.clientX, moveEvent.clientY);
+        if (!curPt) return;
+        latestDx = Math.round(existing.dx + (curPt.x - startPt.x));
+        latestDy = Math.round(existing.dy + (curPt.y - startPt.y));
+        setLiveQaDrag({ elementKey: args.elementKey, dx: latestDx, dy: latestDy });
+      };
+
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        setLiveQaDrag(null);
+        if (latestDx !== existing.dx || latestDy !== existing.dy) {
+          onQaOffsetCommit?.({
+            elementKey: args.elementKey,
+            elementDesc: args.elementDesc,
+            labelText: args.labelText,
+            x0: Math.round(args.x0),
+            y0: Math.round(args.y0),
+            x1: Math.round(args.x0 + latestDx),
+            y1: Math.round(args.y0 + latestDy),
+            dx: latestDx,
+            dy: latestDy,
+          });
+        }
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    },
+    [qaMode, sketchMode, clientToSvgPoint, qaOffsets, onQaOffsetCommit],
+  );
+
+  const getQaOffset = useCallback(
+    (elementKey: string): { dx: number; dy: number } => {
+      if (liveQaDrag && liveQaDrag.elementKey === elementKey) {
+        return { dx: liveQaDrag.dx, dy: liveQaDrag.dy };
+      }
+      return qaOffsets?.[elementKey] || { dx: 0, dy: 0 };
+    },
+    [liveQaDrag, qaOffsets],
+  );
+
+  const qaDragController: QaDragController = useMemo(
+    () => ({
+      enabled: Boolean(qaMode && !sketchMode),
+      getOffset: getQaOffset,
+      onPointerDown: startQaDrag,
+    }),
+    [qaMode, sketchMode, getQaOffset, startQaDrag],
+  );
+
+  // When a vertex label has a non-zero QA drag offset, hide its original static <text> in model.svg
+  // so it renders cleanly at the dragged position without a ghost duplicate.
+  const renderedBaseSvg = useMemo(() => {
+    const movedVertices = Object.values(model.labelsByPointId || []).filter((lab) => {
+      const off = getQaOffset(`vertex:${lab.pointId}`);
+      return off.dx !== 0 || off.dy !== 0;
+    });
+    if (movedVertices.length === 0) return model.svg;
+    return model.svg.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/g, (full, attrs, inner) => {
+      const text = String(inner || "").replace(/<[^>]+>/g, "").trim();
+      const xm = String(attrs || "").match(/\bx="([^"]+)"/);
+      const ym = String(attrs || "").match(/\by="([^"]+)"/);
+      if (!xm || !ym) return full;
+      const x = Number(xm[1]);
+      const y = Number(ym[1]);
+      const isMoved = movedVertices.some(
+        (lab) => lab.text === text && Math.hypot(lab.x - x, lab.y - y) < 6,
+      );
+      return isMoved ? "" : full;
+    });
+  }, [model.svg, model.labelsByPointId, getQaOffset]);
 
   const pushHistory = useCallback((snapshot: SketchStroke[]) => {
     setHistory((prev) => [...prev.slice(-49), snapshot]);
@@ -1113,6 +1438,77 @@ export function LabFigureCanvas({
   const allRenderedStrokes = draftStroke ? [...strokes, draftStroke] : strokes;
   const spotlightActive = spotlightEnabled && Boolean(normalizedHighlight) && !sketchMode;
 
+  const calloutLayout = useMemo(() => {
+    if (!normalizedHighlight || !callout || callout.lines.length === 0 || sketchMode) {
+      return null;
+    }
+    const obstacleBoxes = [
+      ...(model.staticObstacleBoxes || []),
+      ...collectOverlayObstacleBoxes(
+        [
+          normalizedHighlight,
+          ...(showMarks ? filteredPersistent.map((item) => item.overlay) : []),
+        ],
+        pts,
+      ),
+    ];
+    const placement = computeSvgCalloutPlacement(
+      normalizedHighlight,
+      pts,
+      viewBoxBounds,
+      callout.lines,
+      obstacleBoxes,
+    );
+    if (!placement) return null;
+    const calloutKey = `callout:${normalizedHighlight.id}`;
+    const cOff = getQaOffset(calloutKey);
+    const boxX = placement.boxX + cOff.dx;
+    const boxY = placement.boxY + cOff.dy;
+    const tailStartX = Math.max(
+      boxX + 10,
+      Math.min(boxX + placement.boxW - 10, placement.anchorX),
+    );
+    const tailStartY = Math.max(
+      boxY + 6,
+      Math.min(boxY + placement.boxH - 6, placement.anchorY),
+    );
+    const tvx = placement.anchorX - tailStartX;
+    const tvy = placement.anchorY - tailStartY;
+    const tvLen = Math.hypot(tvx, tvy) || 1;
+    const tipStop = Math.min(9, tvLen * 0.35);
+    return {
+      calloutKey,
+      placement,
+      boxX,
+      boxY,
+      tailStartX,
+      tailStartY,
+      tailTipX: placement.anchorX - (tvx / tvLen) * tipStop,
+      tailTipY: placement.anchorY - (tvy / tvLen) * tipStop,
+      style: TONE_STYLE[callout.tone],
+      bgFill:
+        callout.tone === "target"
+          ? "#fff1f2"
+          : callout.tone === "auxiliary"
+            ? "#ecfdf5"
+            : callout.tone === "derived"
+              ? "#f5f3ff"
+              : "#eff6ff",
+      isTwoLine: callout.lines.length >= 2,
+      calloutMoved: cOff.dx !== 0 || cOff.dy !== 0,
+    };
+  }, [
+    normalizedHighlight,
+    callout,
+    sketchMode,
+    model.staticObstacleBoxes,
+    showMarks,
+    filteredPersistent,
+    pts,
+    viewBoxBounds,
+    getQaOffset,
+  ]);
+
   return (
     <div className="lab-figure-stage sketch flex flex-col gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
@@ -1191,6 +1587,18 @@ export function LabFigureCanvas({
                 ? "試試看"
                 : "Try it"}
           </button>
+          {qaMode && onQaQuickFlag ? (
+            <button
+              type="button"
+              data-testid="qa-figure-flag-btn"
+              onClick={onQaQuickFlag}
+              className="inline-flex items-center gap-1 rounded border border-rose-300 bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+              title="針對當前圖形記一筆 QA 問題 (快捷鍵 F)"
+            >
+              <Flag className="size-3" aria-hidden="true" />
+              記一筆
+            </button>
+          ) : null}
           {!sketchMode && strokes.length > 0 ? (
             <button
               type="button"
@@ -1418,7 +1826,7 @@ export function LabFigureCanvas({
                 spotlightActive ? "lab-spotlight-dim" : undefined,
               )}
               data-spotlight-dim={spotlightActive ? "true" : "false"}
-              dangerouslySetInnerHTML={{ __html: model.svg }}
+              dangerouslySetInnerHTML={{ __html: renderedBaseSvg }}
             />
             <svg
               ref={svgRef}
@@ -1442,9 +1850,68 @@ export function LabFigureCanvas({
                         keyPrefix={item.id}
                         isPersistent
                         dualMarkSegments={dualMarkSegments}
+                        qaDrag={qaDragController}
                       />
                     </g>
                   ))}
+                </g>
+              ) : null}
+
+              {qaMode && !sketchMode ? (
+                <g className="qa-vertex-drag-layer">
+                  {Object.values(model.labelsByPointId || []).map((lab) => {
+                    const elemKey = `vertex:${lab.pointId}`;
+                    const off = getQaOffset(elemKey);
+                    const moved = off.dx !== 0 || off.dy !== 0;
+                    const vx = lab.x + off.dx;
+                    const vy = lab.y + off.dy;
+                    return (
+                      <g
+                        key={`qa-v-${lab.pointId}`}
+                        data-qa-draggable={elemKey}
+                        style={{ pointerEvents: "all", cursor: "move" }}
+                        onPointerDown={(e) =>
+                          startQaDrag(e, {
+                            elementKey: elemKey,
+                            elementDesc: `頂點字母 \`${lab.text}\``,
+                            labelText: lab.text,
+                            x0: lab.x,
+                            y0: lab.y,
+                          })
+                        }
+                      >
+                        <rect
+                          x={vx - 13}
+                          y={vy - 13}
+                          width={26}
+                          height={26}
+                          rx={5}
+                          fill={moved ? "rgba(254, 243, 199, 0.5)" : "rgba(254, 243, 199, 0.14)"}
+                          stroke={moved ? "#d97706" : "rgba(217, 119, 6, 0.45)"}
+                          strokeWidth={moved ? 1.5 : 1}
+                          strokeDasharray="2 2"
+                        />
+                        {moved ? (
+                          <text
+                            x={vx}
+                            y={vy}
+                            fontFamily="STIX Two Text, Times New Roman, serif"
+                            fontStyle="italic"
+                            fontSize={lab.fontSize}
+                            fill="#111827"
+                            stroke="#ffffff"
+                            strokeWidth={3.6}
+                            strokeLinejoin="round"
+                            paintOrder="stroke fill"
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                          >
+                            {lab.text}
+                          </text>
+                        ) : null}
+                      </g>
+                    );
+                  })}
                 </g>
               ) : null}
 
@@ -1455,136 +1922,125 @@ export function LabFigureCanvas({
                     pts={pts}
                     keyPrefix="hl"
                     dualMarkSegments={dualMarkSegments}
+                    qaDrag={qaDragController}
                   />
                   {spotlightActive && activeVertexLabels.length > 0 ? (
                     <g className="lab-spotlight-vertices">
-                      {activeVertexLabels.map((lab) => (
-                        <text
-                          key={`sv-${lab.pointId}`}
-                          x={lab.x}
-                          y={lab.y}
-                          fontFamily="STIX Two Text, Times New Roman, serif"
-                          fontStyle="italic"
-                          fontSize={lab.fontSize}
-                          fill="#111827"
-                          stroke="#ffffff"
-                          strokeWidth={3.6}
-                          strokeLinejoin="round"
-                          paintOrder="stroke fill"
-                          textAnchor="middle"
-                          dominantBaseline="middle"
-                        >
-                          {lab.text}
-                        </text>
-                      ))}
+                      {activeVertexLabels.map((lab) => {
+                        const off = getQaOffset(`vertex:${lab.pointId}`);
+                        return (
+                          <text
+                            key={`sv-${lab.pointId}`}
+                            x={lab.x + off.dx}
+                            y={lab.y + off.dy}
+                            fontFamily="STIX Two Text, Times New Roman, serif"
+                            fontStyle="italic"
+                            fontSize={lab.fontSize}
+                            fill="#111827"
+                            stroke="#ffffff"
+                            strokeWidth={3.6}
+                            strokeLinejoin="round"
+                            paintOrder="stroke fill"
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                          >
+                            {lab.text}
+                          </text>
+                        );
+                      })}
                     </g>
                   ) : null}
-                  {callout && callout.lines.length > 0 && !sketchMode
-                    ? (() => {
-                        const obstacleBoxes = [
-                          ...(model.staticObstacleBoxes || []),
-                          ...collectOverlayObstacleBoxes(
-                            [
-                              normalizedHighlight,
-                              ...(showMarks
-                                ? filteredPersistent.map((item) => item.overlay)
-                                : []),
-                            ],
-                            pts,
-                          ),
-                        ];
-                        const placement = computeSvgCalloutPlacement(
-                          normalizedHighlight,
-                          pts,
-                          viewBoxBounds,
-                          callout.lines,
-                          obstacleBoxes,
-                        );
-                        if (!placement) return null;
-                        const style = TONE_STYLE[callout.tone];
-                        const bgFill =
-                          callout.tone === "target"
-                            ? "#fff1f2"
-                            : callout.tone === "auxiliary"
-                              ? "#ecfdf5"
-                              : callout.tone === "derived"
-                                ? "#f5f3ff"
-                                : "#eff6ff";
-                        const isTwoLine = callout.lines.length >= 2;
-                        return (
-                          <g
-                            key={`callout-${normalizedHighlight.id}-${callout.text}`}
-                            data-testid="lab-svg-callout"
-                            className="lab-svg-callout"
+                  {callout && calloutLayout ? (
+                    <g
+                      key={`callout-${normalizedHighlight.id}-${callout.text}`}
+                      data-testid="lab-svg-callout"
+                      data-qa-draggable={qaMode ? calloutLayout.calloutKey : undefined}
+                      className="lab-svg-callout"
+                      style={qaMode ? { pointerEvents: "all", cursor: "move" } : undefined}
+                      onPointerDown={
+                        qaMode
+                          ? (e) =>
+                              startQaDrag(e, {
+                                elementKey: calloutLayout.calloutKey,
+                                elementDesc: `浮動定理氣泡 \`${callout.text}\``,
+                                labelText: callout.text,
+                                x0: calloutLayout.placement.boxX + calloutLayout.placement.boxW / 2,
+                                y0: calloutLayout.placement.boxY + calloutLayout.placement.boxH / 2,
+                              })
+                          : undefined
+                      }
+                    >
+                      <line
+                        x1={calloutLayout.tailStartX}
+                        y1={calloutLayout.tailStartY}
+                        x2={calloutLayout.tailTipX}
+                        y2={calloutLayout.tailTipY}
+                        stroke={calloutLayout.style.ink}
+                        strokeWidth={1.8}
+                        strokeDasharray="3 2"
+                        strokeLinecap="round"
+                      />
+                      <circle
+                        cx={calloutLayout.tailTipX}
+                        cy={calloutLayout.tailTipY}
+                        r={3}
+                        fill={calloutLayout.style.ink}
+                      />
+                      <rect
+                        x={calloutLayout.boxX}
+                        y={calloutLayout.boxY}
+                        width={calloutLayout.placement.boxW}
+                        height={calloutLayout.placement.boxH}
+                        rx={calloutLayout.isTwoLine ? 11 : 14}
+                        fill={calloutLayout.bgFill}
+                        stroke={
+                          qaMode && calloutLayout.calloutMoved
+                            ? "#d97706"
+                            : calloutLayout.style.ink
+                        }
+                        strokeWidth={qaMode ? 2 : 1.6}
+                        strokeDasharray={qaMode ? "4 2" : undefined}
+                      />
+                      {calloutLayout.isTwoLine ? (
+                        <>
+                          <text
+                            x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
+                            y={calloutLayout.boxY + 14.5}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                            fill={calloutLayout.style.badgeText}
+                            fontSize={11.5}
+                            fontWeight={700}
                           >
-                            <line
-                              x1={placement.tailStartX}
-                              y1={placement.tailStartY}
-                              x2={placement.tailTipX}
-                              y2={placement.tailTipY}
-                              stroke={style.ink}
-                              strokeWidth={1.8}
-                              strokeDasharray="3 2"
-                              strokeLinecap="round"
-                            />
-                            <circle
-                              cx={placement.tailTipX}
-                              cy={placement.tailTipY}
-                              r={3}
-                              fill={style.ink}
-                            />
-                            <rect
-                              x={placement.boxX}
-                              y={placement.boxY}
-                              width={placement.boxW}
-                              height={placement.boxH}
-                              rx={isTwoLine ? 11 : 14}
-                              fill={bgFill}
-                              stroke={style.ink}
-                              strokeWidth={1.6}
-                            />
-                            {isTwoLine ? (
-                              <>
-                                <text
-                                  x={placement.boxX + placement.boxW / 2}
-                                  y={placement.boxY + 14.5}
-                                  textAnchor="middle"
-                                  dominantBaseline="middle"
-                                  fill={style.badgeText}
-                                  fontSize={11.5}
-                                  fontWeight={700}
-                                >
-                                  {callout.lines[0]}
-                                </text>
-                                <text
-                                  x={placement.boxX + placement.boxW / 2}
-                                  y={placement.boxY + 29.5}
-                                  textAnchor="middle"
-                                  dominantBaseline="middle"
-                                  fill={style.badgeText}
-                                  fontSize={11.5}
-                                  fontWeight={700}
-                                >
-                                  {callout.lines[1]}
-                                </text>
-                              </>
-                            ) : (
-                              <text
-                                x={placement.boxX + placement.boxW / 2}
-                                y={placement.boxY + placement.boxH / 2 + 0.5}
-                                textAnchor="middle"
-                                dominantBaseline="middle"
-                                fill={style.badgeText}
-                                fontSize={12}
-                                fontWeight={700}
-                              >
-                                {callout.lines[0]}
-                              </text>
-                            )}
-                          </g>
-                        );
-                      })()
-                    : null}
+                            {callout.lines[0]}
+                          </text>
+                          <text
+                            x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
+                            y={calloutLayout.boxY + 29.5}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                            fill={calloutLayout.style.badgeText}
+                            fontSize={11.5}
+                            fontWeight={700}
+                          >
+                            {callout.lines[1]}
+                          </text>
+                        </>
+                      ) : (
+                        <text
+                          x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
+                          y={calloutLayout.boxY + calloutLayout.placement.boxH / 2 + 0.5}
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          fill={calloutLayout.style.badgeText}
+                          fontSize={12}
+                          fontWeight={700}
+                        >
+                          {callout.lines[0]}
+                        </text>
+                      )}
+                    </g>
+                  ) : null}
                 </g>
               ) : null}
 

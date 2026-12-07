@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  Flag,
   Lightbulb,
   Lock,
   Pin,
@@ -15,6 +16,7 @@ import {
 import {
   LabFigureCanvas,
   type PersistentOverlayItem,
+  type QaOffsetCommitPayload,
 } from "@/components/lab-figure-canvas";
 import { OfficialMarkingPanel } from "@/components/official-marking-panel";
 import { PaperStem } from "@/components/bank-stem";
@@ -25,9 +27,11 @@ import {
   buildBackwardFormulaLine,
   buildSvgCalloutForCard,
   buildTranslateFormulaLine,
+  stripLatexToUnicode,
 } from "@/lib/lab/callout-utils";
 import { resolveCardProofReasons } from "@/lib/lab/geometry-reasons";
 import { extractAllowedGivenNumbers } from "@/lib/lab/highlight-sanitize";
+import type { QaIssueContext } from "@/lib/lab/qa-store";
 import type {
   GeometryProofReason,
   LabBackwardNode,
@@ -37,6 +41,12 @@ import type {
 import { cn } from "@/lib/utils";
 
 type ActiveStage = "translate" | "backward" | "forward";
+
+const STAGE_TAB_LABELS: Record<ActiveStage, string> = {
+  translate: "① 審題線索",
+  backward: "② 從所求倒推",
+  forward: "③ 順向計算",
+};
 
 const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
 
@@ -203,6 +213,11 @@ export function GuidedQuestionView({
   pickedChoice: controlledPickedChoice,
   initialPickedChoice = null,
   onPickChoice,
+  qaMode = false,
+  qaStressTest = false,
+  qaOffsets,
+  onQaOffsetCommit,
+  onOpenQaLogger,
 }: {
   prototype: LabPrototype;
   question: BankQuestion;
@@ -210,18 +225,48 @@ export function GuidedQuestionView({
   pickedChoice?: string | null;
   initialPickedChoice?: string | null;
   onPickChoice?: (label: string) => void;
+  qaMode?: boolean;
+  qaStressTest?: boolean;
+  qaOffsets?: Record<string, { dx: number; dy: number }>;
+  onQaOffsetCommit?: (
+    payload: QaOffsetCommitPayload & { tabLabel: string; stepLabel: string },
+  ) => void;
+  onOpenQaLogger?: (ctx: QaIssueContext) => void;
 }) {
   const { locale, questionLocale, setQuestionLocale } = useLocale();
   const zh = locale === "zh-HK";
   const qZh = questionLocale === "zh-HK";
 
-  const [stage, setStage] = useState<ActiveStage>("translate");
-  const [revealedLayer, setRevealedLayer] = useState(0);
+  const maxLayer = useMemo(
+    () => Math.max(0, ...prototype.backwardNodes.map((node) => node.layer)),
+    [prototype],
+  );
+
+  const allDerivedChipIds = useMemo(
+    () =>
+      prototype.forwardSteps.flatMap((step) =>
+        step.reasonChips
+          .filter((chip) => Boolean(chip.derivedOverlay))
+          .map((chip) => chip.id),
+      ),
+    [prototype],
+  );
+
+  const stressOnMount = Boolean(qaMode && qaStressTest);
+  const [stage, setStage] = useState<ActiveStage>(() =>
+    stressOnMount ? "forward" : "translate",
+  );
+  const [revealedLayer, setRevealedLayer] = useState(() =>
+    stressOnMount ? maxLayer : 0,
+  );
   const [stemHoverId, setStemHoverId] = useState<string | null>(null);
   const [hoveredCardKey, setHoveredCardKey] = useState<string | null>(null);
   const [pinnedStemHighlightId, setPinnedStemHighlightId] = useState<string | null>(null);
   const [lockedCardKey, setLockedCardKey] = useState<string | null>(null);
-  const [pinnedForwardChipIds, setPinnedForwardChipIds] = useState<string[]>([]);
+  const [pinnedForwardChipIds, setPinnedForwardChipIds] = useState<string[]>(() =>
+    stressOnMount ? allDerivedChipIds : [],
+  );
+  const [revealMarksNonce, setRevealMarksNonce] = useState(0);
   const [hoveredTranslationId, setHoveredTranslationId] = useState<string | null>(null);
   const [expandedDetailKeys, setExpandedDetailKeys] = useState<Record<string, boolean>>({});
   const [localPickedChoice, setLocalPickedChoice] = useState<string | null>(
@@ -230,6 +275,23 @@ export function GuidedQuestionView({
   const pickedChoice =
     controlledPickedChoice !== undefined ? controlledPickedChoice : localPickedChoice;
   const rightPaneRef = useRef<HTMLElement>(null);
+
+  const triggerRevealMarks = useCallback(() => {
+    setRevealMarksNonce((n) => n + 1);
+  }, []);
+
+  // When QA Stress Test is toggled ON live, immediately reveal all aux lines + pin all forward values
+  const prevStressRef = useRef(stressOnMount);
+  useEffect(() => {
+    const activeStress = Boolean(qaMode && qaStressTest);
+    if (activeStress && !prevStressRef.current) {
+      setStage("forward");
+      setRevealedLayer(maxLayer);
+      setPinnedForwardChipIds(allDerivedChipIds);
+      setRevealMarksNonce((n) => n + 1);
+    }
+    prevStressRef.current = activeStress;
+  }, [qaMode, qaStressTest, maxLayer, allDerivedChipIds]);
 
   const allowedGivenNumbers = useMemo(
     () =>
@@ -240,18 +302,13 @@ export function GuidedQuestionView({
     [prototype.directMarks, question.stem, question.stemZh],
   );
 
-  const maxLayer = useMemo(
-    () => Math.max(0, ...prototype.backwardNodes.map((node) => node.layer)),
-    [prototype],
-  );
-
   const allPossibleMarkOps = useMemo(
     () => prototype.backwardNodes.flatMap((node) => node.unlockAuxOps || []),
     [prototype],
   );
 
-  // Direct marks from the question stem are always active on the left figure by default;
-  // users can toggle [原題圖] / [已標直接資料] on the figure toolbar at any time.
+  // Direct marks from the question stem are ready for toggle;
+  // left figure defaults to [原題圖] and auto-switches to marked view when user clicks cards / pins values.
   const directPersistentItems = useMemo(
     () =>
       prototype.directMarks.map((item) => ({
@@ -435,11 +492,114 @@ export function GuidedQuestionView({
     allowedGivenNumbers,
   ]);
 
+  const questionCode = `${question.year} ${question.paper} Q${question.qNo}`;
+  const topicCode = prototype.topicIds?.[0] || "";
+
+  const currentStepLabel = useMemo(() => {
+    if (activeCardKey?.startsWith("t:")) {
+      const idx = prototype.translations.findIndex((t) => `t:${t.id}` === activeCardKey);
+      return idx >= 0 ? `線索 ${idx + 1}` : "審題線索";
+    }
+    if (activeCardKey?.startsWith("b:")) {
+      const node = visibleBackwardNodes.find((n) => `b:${n.id}` === activeCardKey);
+      if (node) {
+        return node.branch ? `倒推第 ${node.layer} 層 (支線 ${node.branch})` : `倒推第 ${node.layer} 層`;
+      }
+    }
+    if (activeCardKey?.startsWith("f:")) {
+      return `Step ${activeCardKey.slice(2)}`;
+    }
+    return stage === "forward" ? "全圖壓力測試" : "圖面標記";
+  }, [activeCardKey, prototype.translations, visibleBackwardNodes, stage]);
+
+  const buildCurrentQaContext = useCallback((): QaIssueContext => {
+    if (activeCardKey?.startsWith("t:")) {
+      const idx = prototype.translations.findIndex((t) => `t:${t.id}` === activeCardKey);
+      const item = prototype.translations[idx];
+      if (item) {
+        const rs = resolveCardProofReasons({
+          proofReasons: item.proofReasons,
+          texts: [item.cue["zh-HK"], item.translation["zh-HK"], ...item.reasonChips.map((c) => c.label["zh-HK"])],
+        });
+        const formula = buildTranslateFormulaLine(item, "zh-HK", allowedGivenNumbers);
+        return {
+          questionId: prototype.questionId,
+          questionCode,
+          topicTag: topicCode,
+          tabLabel: STAGE_TAB_LABELS.translate,
+          stepLabel: `線索 ${idx + 1}`,
+          originalContent: `${rs.map((r) => r.zh).join(" / ") || `線索 ${idx + 1}`} | ${formula}`,
+        };
+      }
+    }
+    if (activeCardKey?.startsWith("b:")) {
+      const node = visibleBackwardNodes.find((n) => `b:${n.id}` === activeCardKey);
+      if (node) {
+        const rs = resolveCardProofReasons({
+          proofReasons: node.proofReasons,
+          texts: [node.targetExpr["zh-HK"], node.move["zh-HK"], ...node.reasonChips.map((c) => c.label["zh-HK"])],
+        });
+        const formula = buildBackwardFormulaLine(node, "zh-HK", allowedGivenNumbers);
+        return {
+          questionId: prototype.questionId,
+          questionCode,
+          topicTag: topicCode,
+          tabLabel: STAGE_TAB_LABELS.backward,
+          stepLabel: node.branch ? `倒推第 ${node.layer} 層 (支線 ${node.branch})` : `倒推第 ${node.layer} 層`,
+          originalContent: `${rs.map((r) => r.zh).join(" / ") || node.reasoning?.theorem["zh-HK"] || ""} | ${formula}`,
+        };
+      }
+    }
+    if (activeCardKey?.startsWith("f:")) {
+      const stepNum = Number(activeCardKey.slice(2));
+      const step = prototype.forwardSteps.find((s) => s.step === stepNum);
+      if (step) {
+        const rs = resolveCardProofReasons({
+          proofReasons: step.proofReasons,
+          texts: [step.title["zh-HK"], step.explanation["zh-HK"], ...step.reasonChips.map((c) => c.label["zh-HK"])],
+        });
+        const latexText = Array.isArray(step.latex) ? step.latex.join(" ; ") : step.latex;
+        return {
+          questionId: prototype.questionId,
+          questionCode,
+          topicTag: topicCode,
+          tabLabel: STAGE_TAB_LABELS.forward,
+          stepLabel: `Step ${step.step}`,
+          originalContent: `${rs.map((r) => r.zh).join(" / ") || stripLatexToUnicode(step.title["zh-HK"])} | ${stripLatexToUnicode(latexText)}`,
+        };
+      }
+    }
+    return {
+      questionId: prototype.questionId,
+      questionCode,
+      topicTag: topicCode,
+      tabLabel: STAGE_TAB_LABELS[stage],
+      stepLabel: "整體圖形／題目",
+      originalContent: stripLatexToUnicode(prototype.title["zh-HK"]),
+    };
+  }, [
+    activeCardKey,
+    prototype,
+    visibleBackwardNodes,
+    allowedGivenNumbers,
+    questionCode,
+    topicCode,
+    stage,
+  ]);
+
   const scrollCardIntoView = useCallback((cardKey: string) => {
     const pane = rightPaneRef.current;
     if (!pane) return;
     const target = pane.querySelector<HTMLElement>(`[data-card-key="${cardKey}"]`);
     target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, []);
+
+  const enterStage = useCallback((next: ActiveStage) => {
+    setStemHoverId(null);
+    setHoveredCardKey(null);
+    setPinnedStemHighlightId(null);
+    setLockedCardKey(null);
+    setStage(next);
   }, []);
 
   const stepCard = useCallback(
@@ -456,30 +616,44 @@ export function GuidedQuestionView({
       setHoveredCardKey(null);
       setStemHoverId(null);
       setLockedCardKey(nextKey);
+      triggerRevealMarks();
       scrollCardIntoView(nextKey);
     },
-    [stageCards, lockedCardIndex, scrollCardIntoView],
+    [stageCards, lockedCardIndex, scrollCardIntoView, triggerRevealMarks],
   );
 
   useEffect(() => {
-    if (stageCards.length === 0) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (
         target &&
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
-          target.isContentEditable)
+          target.isContentEditable ||
+          Boolean(target.closest('[role="dialog"]')))
       ) {
         return;
       }
-      if (event.key === "ArrowDown") {
+      if (event.key === "ArrowDown" && stageCards.length > 0) {
         event.preventDefault();
         stepCard(1);
-      } else if (event.key === "ArrowUp") {
+      } else if (event.key === "ArrowUp" && stageCards.length > 0) {
         event.preventDefault();
         stepCard(-1);
+      } else if (event.key === "1") {
+        event.preventDefault();
+        enterStage("translate");
+      } else if (event.key === "2") {
+        event.preventDefault();
+        enterStage("backward");
+      } else if (event.key === "3") {
+        event.preventDefault();
+        enterStage("forward");
+      } else if ((event.key === "f" || event.key === "F") && qaMode && onOpenQaLogger) {
+        event.preventDefault();
+        onOpenQaLogger(buildCurrentQaContext());
       } else if (event.key === "Escape" && (lockedCardKey || pinnedStemHighlightId)) {
         setLockedCardKey(null);
         setPinnedStemHighlightId(null);
@@ -487,16 +661,33 @@ export function GuidedQuestionView({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [stageCards.length, stepCard, lockedCardKey, pinnedStemHighlightId]);
+  }, [
+    stageCards.length,
+    stepCard,
+    enterStage,
+    lockedCardKey,
+    pinnedStemHighlightId,
+    qaMode,
+    onOpenQaLogger,
+    buildCurrentQaContext,
+  ]);
 
   function toggleCardLock(cardKey: string) {
     setPinnedStemHighlightId(null);
-    setLockedCardKey((current) => (current === cardKey ? null : cardKey));
+    setLockedCardKey((current) => {
+      const next = current === cardKey ? null : cardKey;
+      if (next) triggerRevealMarks();
+      return next;
+    });
   }
 
   function toggleStemPin(highlightId: string) {
     setLockedCardKey(null);
-    setPinnedStemHighlightId((current) => (current === highlightId ? null : highlightId));
+    setPinnedStemHighlightId((current) => {
+      const next = current === highlightId ? null : highlightId;
+      if (next) triggerRevealMarks();
+      return next;
+    });
   }
 
   function toggleDetail(cardKey: string) {
@@ -511,6 +702,7 @@ export function GuidedQuestionView({
       .filter((chip) => Boolean(chip.derivedOverlay))
       .map((chip) => chip.id);
     if (chipIds.length === 0) return;
+    triggerRevealMarks();
     setPinnedForwardChipIds((current) => {
       const allPinned = chipIds.every((id) => current.includes(id));
       if (allPinned) {
@@ -522,14 +714,6 @@ export function GuidedQuestionView({
       }
       return next;
     });
-  }
-
-  function enterStage(next: ActiveStage) {
-    setStemHoverId(null);
-    setHoveredCardKey(null);
-    setPinnedStemHighlightId(null);
-    setLockedCardKey(null);
-    setStage(next);
   }
 
   const choices =
@@ -572,6 +756,23 @@ export function GuidedQuestionView({
             }
           }}
           locale={locale}
+          defaultShowMarks={stressOnMount}
+          revealMarksNonce={revealMarksNonce}
+          qaMode={qaMode}
+          qaOffsets={qaOffsets}
+          onQaOffsetCommit={
+            onQaOffsetCommit
+              ? (payload) =>
+                  onQaOffsetCommit({
+                    ...payload,
+                    tabLabel: STAGE_TAB_LABELS[stage],
+                    stepLabel: currentStepLabel,
+                  })
+              : undefined
+          }
+          onQaQuickFlag={
+            onOpenQaLogger ? () => onOpenQaLogger(buildCurrentQaContext()) : undefined
+          }
         />
       </section>
 
@@ -838,11 +1039,35 @@ export function GuidedQuestionView({
                         <Lock className="size-3 shrink-0 text-indigo-600" aria-hidden="true" />
                       ) : null}
                     </div>
-                    <DetailToggleButton
-                      expanded={isExpanded}
-                      onToggle={() => toggleDetail(cardKey)}
-                      zh={zh}
-                    />
+                    <div className="flex shrink-0 items-center gap-1">
+                      {qaMode && onOpenQaLogger ? (
+                        <button
+                          type="button"
+                          data-testid={`qa-flag-${cardKey}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onOpenQaLogger({
+                              questionId: prototype.questionId,
+                              questionCode,
+                              topicTag: topicCode,
+                              tabLabel: STAGE_TAB_LABELS.translate,
+                              stepLabel: `線索 ${idx + 1}`,
+                              originalContent: `${reasons.map((r) => r.zh).join(" / ") || `線索 ${idx + 1}`} | ${formulaLine}`,
+                            });
+                          }}
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                          title="記一筆 QA 問題"
+                        >
+                          <Flag className="size-2.5" aria-hidden="true" />
+                          記一筆
+                        </button>
+                      ) : null}
+                      <DetailToggleButton
+                        expanded={isExpanded}
+                        onToggle={() => toggleDetail(cardKey)}
+                        zh={zh}
+                      />
+                    </div>
                   </div>
 
                   <p
@@ -898,6 +1123,7 @@ export function GuidedQuestionView({
                     setStemHoverId(null);
                     setHoveredCardKey(null);
                     setRevealedLayer(maxLayer);
+                    triggerRevealMarks();
                   }}
                   className="rounded border border-border bg-white px-2.5 py-0.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-45"
                 >
@@ -1054,11 +1280,37 @@ export function GuidedQuestionView({
                                   />
                                 ) : null}
                               </div>
-                              <DetailToggleButton
-                                expanded={isExpanded}
-                                onToggle={() => toggleDetail(cardKey)}
-                                zh={zh}
-                              />
+                              <div className="flex shrink-0 items-center gap-1">
+                                {qaMode && onOpenQaLogger ? (
+                                  <button
+                                    type="button"
+                                    data-testid={`qa-flag-${cardKey}`}
+                                    onClick={(event) => {
+                                      event.stopPropagation();
+                                      onOpenQaLogger({
+                                        questionId: prototype.questionId,
+                                        questionCode,
+                                        topicTag: topicCode,
+                                        tabLabel: STAGE_TAB_LABELS.backward,
+                                        stepLabel: node.branch
+                                          ? `倒推第 ${node.layer} 層 (支線 ${node.branch})`
+                                          : `倒推第 ${node.layer} 層`,
+                                        originalContent: `${nodeProofReasons.map((r) => r.zh).join(" / ") || node.reasoning?.theorem["zh-HK"] || ""} | ${formulaLine}`,
+                                      });
+                                    }}
+                                    className="inline-flex shrink-0 items-center gap-0.5 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                                    title="記一筆 QA 問題"
+                                  >
+                                    <Flag className="size-2.5" aria-hidden="true" />
+                                    記一筆
+                                  </button>
+                                ) : null}
+                                <DetailToggleButton
+                                  expanded={isExpanded}
+                                  onToggle={() => toggleDetail(cardKey)}
+                                  zh={zh}
+                                />
+                              </div>
                             </div>
 
                             <p
@@ -1099,6 +1351,7 @@ export function GuidedQuestionView({
                                     setRevealedLayer((current) =>
                                       Math.min(maxLayer, current + 1),
                                     );
+                                    triggerRevealMarks();
                                   }}
                                   className="inline-flex items-center gap-1 rounded bg-[#e11d48] px-2.5 py-1 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#be123c]"
                                 >
@@ -1233,6 +1486,31 @@ export function GuidedQuestionView({
                             : zh
                               ? "訂選數值"
                               : "Pin Values"}
+                        </button>
+                      ) : null}
+                      {qaMode && onOpenQaLogger ? (
+                        <button
+                          type="button"
+                          data-testid={`qa-flag-${cardKey}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            const latexText = Array.isArray(step.latex)
+                              ? step.latex.join(" ; ")
+                              : step.latex;
+                            onOpenQaLogger({
+                              questionId: prototype.questionId,
+                              questionCode,
+                              topicTag: topicCode,
+                              tabLabel: STAGE_TAB_LABELS.forward,
+                              stepLabel: `Step ${step.step}`,
+                              originalContent: `${stepReasons.map((r) => r.zh).join(" / ") || stripLatexToUnicode(step.title["zh-HK"])} | ${stripLatexToUnicode(latexText)}`,
+                            });
+                          }}
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                          title="記一筆 QA 問題"
+                        >
+                          <Flag className="size-2.5" aria-hidden="true" />
+                          記一筆
                         </button>
                       ) : null}
                       <DetailToggleButton

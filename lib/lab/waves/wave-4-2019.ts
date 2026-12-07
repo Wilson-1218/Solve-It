@@ -1146,8 +1146,8 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "How can we rewrite irregular quadrilateral $CDYF$ as the difference of two clean triangles?",
         },
         move: {
-          "zh-HK": "用半個平行四邊形 $\\triangle BCD$ 減去右上角 $\\triangle BFY$！支線 A 求 $\\triangle BCD$，支線 B 求 $\\triangle BFY$！",
-          en: "Subtract $\\triangle BFY$ from half-parallelogram $\\triangle BCD$: Branch A gets $\\triangle BCD$, Branch B gets $\\triangle BFY$!",
+          "zh-HK": "把目標放進上半邊大三角形 $\\triangle BCD$ 裡看：扣去右上角 $\\triangle BFY$ 就正好剩下 $CDYF$！所以分成兩支：支線 A 求 $\\mathrm{Area}(\\triangle BCD)$，支線 B 求 $\\mathrm{Area}(\\triangle BFY)$。",
+          en: "View $CDYF$ inside $\\triangle BCD$ minus the top-right triangle $\\triangle BFY$: Branch A finds $\\mathrm{Area}(\\triangle BCD)$, Branch B finds $\\mathrm{Area}(\\triangle BFY)$.",
         },
         needsLabel: {
           "zh-HK": "分兩支求 $\\mathrm{Area}(\\triangle BCD)$ 與 $\\mathrm{Area}(\\triangle BFY)$",
@@ -1166,24 +1166,28 @@ export const WAVE_4_2019: LabPrototype[] = [
         id: "19q16-l1-a",
         layer: 1,
         branch: "A",
-        kind: "given",
+        kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 A：由 $1:6$ 蝴蝶得 $BX:BD = 1:7 \\implies \\triangle BCD = \\triangle ABD = 168$",
-          en: "Branch A: $BX:BD = 1:7 \\implies \\mathrm{Area}(\\triangle BCD) = 168$",
+          "zh-HK": "支線 A：把 $\\mathrm{Area}(\\triangle BCD)$ 轉成求 $\\mathrm{Area}(\\triangle ABD)$",
+          en: "Branch A: convert $\\mathrm{Area}(\\triangle BCD)$ into $\\mathrm{Area}(\\triangle ABD)$",
         },
         questionPrompt: {
-          "zh-HK": "從 $\\triangle ABX = 24$ 怎樣一步放大到整半邊 $\\triangle ABD$（即 $\\triangle BCD$）？",
-          en: "How do we scale $\\mathrm{Area}(\\triangle ABX) = 24$ directly to $\\triangle ABD$ (and thus $\\triangle BCD$)?",
+          "zh-HK": "題目唯一給的面積 $\\mathrm{Area}(\\triangle ABX) = 24$ 落在右下方，怎麼把上方的 $\\triangle BCD$ 跟它接上線？",
+          en: "The only given area $\\mathrm{Area}(\\triangle ABX) = 24$ sits in the lower half—how do we link $\\triangle BCD$ to it?",
         },
         move: {
-          "zh-HK": "蝴蝶 $\\triangle BEX \\sim \\triangle DAX$ 給 $BX:XD = 2:12 = 1:6$，故 $BX:BD = 1:7$！同高比立即給出 $\\triangle BCD = \\triangle ABD = 24 \\times 7 = 168\\text{ cm}^2$！",
-          en: "Butterfly ratio $BX:XD = 1:6$ gives $BX:BD = 1:7$, so $\\mathrm{Area}(\\triangle BCD) = 24 \\times 7 = 168\\text{ cm}^2$!",
+          "zh-HK": "平行四邊形對角線 $BD$ 平分整個面積，所以 $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$！而 $\\triangle ABX$ 與 $\\triangle ABD$ 共頂點 $A$（同高），只要知道對角線比例 $BX : BD$，就能把 $24$ 放大成 $\\triangle ABD$！",
+          en: "Diagonal $BD$ bisects the parallelogram, so $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$. Since $\\triangle ABX$ and $\\triangle ABD$ share height from $A$, we just need $BX : BD$!",
+        },
+        needsLabel: {
+          "zh-HK": "沿對角線 $BD$ 找底邊比 $BX : XD$（從而得 $BX : BD$）",
+          en: "Find diagonal ratio $BX : XD$ (hence $BX : BD$)",
         },
         highlightId: "h-fwd-19q16-2",
         reasonChips: [
           {
             id: "rc-19q16-l1a",
-            label: { "zh-HK": "1:7 同高比 → △BCD = 168", en: "1:7 equal heights → 168" },
+            label: { "zh-HK": "對角線平分：△BCD = △ABD", en: "prop. of //gram: △BCD = △ABD" },
             highlightId: "h-fwd-19q16-2",
           },
         ],
@@ -1192,25 +1196,141 @@ export const WAVE_4_2019: LabPrototype[] = [
         id: "19q16-l1-b",
         layer: 1,
         branch: "B",
-        kind: "given",
+        kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 B：同高得 $\\triangle BEX = 4$，再由 $2:9$ 母子相似得 $\\triangle BFY = 81$",
-          en: "Branch B: $\\mathrm{Area}(\\triangle BEX) = 4 \\xrightarrow{(9/2)^2} \\mathrm{Area}(\\triangle BFY) = 81$",
+          "zh-HK": "支線 B：由正方形 $EX \\parallel FY$ 的 $2:9$ 母子相似，把 $\\triangle BFY$ 縮回 $\\triangle BEX$",
+          en: "Branch B: shrink $\\triangle BFY$ back to $\\triangle BEX$ via $2:9$ nested similarity",
         },
         questionPrompt: {
-          "zh-HK": "怎樣算出右上角 $\\triangle BFY$？先用哪個角落小三角形做跳板？",
-          en: "Which tiny corner triangle bridges $24$ into $\\triangle BFY$ via parallel lines $EX \\parallel FY$?",
+          "zh-HK": "右上角 $\\triangle BFY$ 裡哪對平行邊可以做相似三角形？縮小後對應到哪塊更靠近 $24$ 的小三角形？",
+          en: "Which parallel sides create a smaller similar triangle inside $\\triangle BFY$ adjacent to $\\triangle ABX = 24$?",
         },
         move: {
-          "zh-HK": "跳板是 $\\triangle BEX$！沿邊 $AE$ 同高比 $EX:AX = 1:6$ 得 $\\triangle BEX = 4$；再由母子相似 $BE:BF = 2:9$ 算得 $\\triangle BFY = 4 \\times (\\frac{9}{2})^2 = 81$，最後 $168 - 81 = 87$！",
-          en: "Along $AE$, $EX:AX = 1:6$ gives $\\triangle BEX = 4$; nested similarity $2:9$ gives $\\triangle BFY = 81$, leaving $168 - 81 = 87\\text{ cm}^2$!",
+          "zh-HK": "正方形 $AEFG$ 對邊平行給出 $EX \\parallel FY$，觸發母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）！邊比 $BE : BF = 2 : (2 + 7) = 2 : 9$，面積比等於邊比平方 $4 : 81$，所以只要先找到跳板 $\\mathrm{Area}(\\triangle BEX)$！",
+          en: "Square parallel sides $EX \\parallel FY$ give $\\triangle BEX \\sim \\triangle BFY$ (AAA) with side ratio $BE : BF = 2 : 9$ and area ratio $4 : 81$, so we only need $\\mathrm{Area}(\\triangle BEX)$!",
+        },
+        needsLabel: {
+          "zh-HK": "先求角落跳板面積 $\\mathrm{Area}(\\triangle BEX)$",
+          en: "Find bridge area $\\mathrm{Area}(\\triangle BEX)$ first",
         },
         highlightId: "h-t-nested",
         reasonChips: [
           {
             id: "rc-19q16-l1b",
-            label: { "zh-HK": "△BEX = 4 → △BFY = 81 → 87", en: "4 → 81 → 87 cm²" },
+            label: { "zh-HK": "母子相似 (2:9 → 面積比 4:81)", en: "AAA nested (2:9 → 4:81)" },
             highlightId: "h-t-nested",
+          },
+        ],
+      },
+      {
+        id: "19q16-l2-a",
+        layer: 2,
+        branch: "A",
+        kind: "subgoal",
+        targetExpr: {
+          "zh-HK": "支線 A：由對邊 $AD = 12$ 份與蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$ 找 $BX : XD$",
+          en: "Branch A: find $BX : XD$ from $AD = 12$ parts & butterfly $\\triangle BEX \\sim \\triangle DAX$",
+        },
+        questionPrompt: {
+          "zh-HK": "圖上哪兩條平行線在點 $X$ 夾出蝴蝶相似？它們的底邊份數比是多少？",
+          en: "Which parallel sides form a butterfly similarity at $X$, and what is their base ratio?",
+        },
+        move: {
+          "zh-HK": "平行四邊形對邊相等且平行：$AD = BC = 2 + 7 + 3 = 12$ 份且 $BE \\parallel AD$！因此 $\\triangle BEX \\sim \\triangle DAX$（AAA），邊比 $BE : AD = 2 : 12 = 1 : 6$，立即鎖定 $BX : XD = 1 : 6$（即 $BX : BD = 1 : 7$）！",
+          en: "Opposite sides give $AD = BC = 12$ parts and $BE \\parallel AD$. Butterfly $\\triangle BEX \\sim \\triangle DAX$ (AAA) has ratio $2 : 12 = 1 : 6$, giving $BX : XD = 1 : 6$ ($BX : BD = 1 : 7$)! ",
+        },
+        needsLabel: {
+          "zh-HK": "把 $BX : BD = 1 : 7$ 代回同高比求 $\\triangle ABD$",
+          en: "Apply $BX : BD = 1 : 7$ with equal heights",
+        },
+        highlightId: "h-fwd-19q16-1",
+        reasonChips: [
+          {
+            id: "rc-19q16-l2a",
+            label: { "zh-HK": "蝴蝶相似 (2:12 = 1:6)", en: "AAA butterfly (1:6)" },
+            highlightId: "h-fwd-19q16-1",
+          },
+        ],
+      },
+      {
+        id: "19q16-l2-b",
+        layer: 2,
+        branch: "B",
+        kind: "subgoal",
+        targetExpr: {
+          "zh-HK": "支線 B：沿邊 $AE$ 用同一對 $1:6$ 蝴蝶得 $EX : AX = 1 : 6$",
+          en: "Branch B: read $EX : AX = 1 : 6$ along $AE$ from the same butterfly",
+        },
+        questionPrompt: {
+          "zh-HK": "小三角形 $\\triangle BEX$ 緊貼已知的 $\\triangle ABX = 24$，它們共用哪個頂點、底邊比是多少？",
+          en: "How does $\\triangle BEX$ share a vertex and base ratio with the given $\\triangle ABX = 24$?",
+        },
+        move: {
+          "zh-HK": "$\\triangle BEX$ 與 $\\triangle ABX$ 共頂點 $B$、底邊共線於 $AE$（同高三角形面積比等於底邊比）！同一組 $1:6$ 蝴蝶相似同時給出 $EX : AX = 1 : 6$，馬上切出 $\\mathrm{Area}(\\triangle BEX) = 24 \\times \\frac{1}{6} = 4\\text{ cm}^2$！",
+          en: "$\\triangle BEX$ and $\\triangle ABX$ share vertex $B$ along line $AE$ (equal heights). The same $1:6$ butterfly gives $EX : AX = 1 : 6$, so $\\mathrm{Area}(\\triangle BEX) = 24 \\times \\frac{1}{6} = 4\\text{ cm}^2$!",
+        },
+        needsLabel: {
+          "zh-HK": "把 $\\triangle BEX = 4$ 放進 $2:9$ 母子相似算 $\\triangle BFY$",
+          en: "Feed $\\mathrm{Area}(\\triangle BEX) = 4$ into $2:9$ similarity",
+        },
+        highlightId: "h-fwd-19q16-3",
+        reasonChips: [
+          {
+            id: "rc-19q16-l2b",
+            label: { "zh-HK": "沿 AE 同高比 → △BEX = 4", en: "equal heights along AE → 4" },
+            highlightId: "h-fwd-19q16-3",
+          },
+        ],
+      },
+      {
+        id: "19q16-l3-a",
+        layer: 3,
+        branch: "A",
+        kind: "given",
+        targetExpr: {
+          "zh-HK": "支線 A 到達已知：$BX:BD = 1:7 \\implies \\mathrm{Area}(\\triangle BCD) = 24 \\times 7 = 168\\text{ cm}^2$",
+          en: "Branch A reaches givens: $BX:BD = 1:7 \\implies \\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$",
+        },
+        questionPrompt: {
+          "zh-HK": "把已知 $\\mathrm{Area}(\\triangle ABX) = 24$ 與比例 $BX : BD = 1 : 7$ 結合，得出上半邊面積！",
+          en: "Combine $\\mathrm{Area}(\\triangle ABX) = 24$ with $BX : BD = 1 : 7$ to get $\\mathrm{Area}(\\triangle BCD)$!",
+        },
+        move: {
+          "zh-HK": "沿對角線 $BD$ 同高比：$\\mathrm{Area}(\\triangle ABD) = 24 \\times \\frac{7}{1} = 168\\text{ cm}^2$，故 $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$！",
+          en: "By equal heights along $BD$, $\\mathrm{Area}(\\triangle ABD) = 24 \\times 7 = 168\\text{ cm}^2 = \\mathrm{Area}(\\triangle BCD)$!",
+        },
+        highlightId: "h-fwd-19q16-2",
+        reasonChips: [
+          {
+            id: "rc-19q16-l3a",
+            label: { "zh-HK": "同高比 1:7 → △BCD = 168", en: "1:7 equal heights → 168" },
+            highlightId: "h-fwd-19q16-2",
+          },
+        ],
+      },
+      {
+        id: "19q16-l3-b",
+        layer: 3,
+        branch: "B",
+        kind: "given",
+        targetExpr: {
+          "zh-HK": "支線 B 到達已知：$\\triangle BEX = 4 \\implies \\mathrm{Area}(\\triangle BFY) = 4 \\times (\\frac{9}{2})^2 = 81\\text{ cm}^2$",
+          en: "Branch B reaches givens: $\\triangle BEX = 4 \\implies \\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$",
+        },
+        questionPrompt: {
+          "zh-HK": "把剛算出的 $\\mathrm{Area}(\\triangle BEX) = 4$ 代入 $2:9$ 面積比，再與支線 A 相減收工！",
+          en: "Plug $\\mathrm{Area}(\\triangle BEX) = 4$ into the $2:9$ area ratio and subtract from Branch A!",
+        },
+        move: {
+          "zh-HK": "由相似三角形面積比：$\\mathrm{Area}(\\triangle BFY) = 4 \\times \\frac{81}{4} = 81\\text{ cm}^2$！兩支匯合：$\\mathrm{Area}(CDYF) = 168 - 81 = 87\\text{ cm}^2$！",
+          en: "By similar-triangle area ratio, $\\mathrm{Area}(\\triangle BFY) = 4 \\times \\frac{81}{4} = 81\\text{ cm}^2$, leaving $168 - 81 = 87\\text{ cm}^2$!",
+        },
+        highlightId: "h-fwd-19q16-4",
+        reasonChips: [
+          {
+            id: "rc-19q16-l3b",
+            label: { "zh-HK": "△BFY = 81 → 168 − 81 = 87", en: "81 → 168 − 81 = 87" },
+            highlightId: "h-fwd-19q16-4",
           },
         ],
       },
@@ -1246,24 +1366,24 @@ export const WAVE_4_2019: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "用兩次同高比算得 $\\triangle BEX = 4$ 及 $\\triangle BCD = 168\\text{ cm}^2$", en: "Equal-height ratios yield $\\triangle BEX = 4$ & $\\triangle BCD = 168\\text{ cm}^2$" },
+        title: { "zh-HK": "沿對角線 $BD$ 用同高比（$1:7$）求半個平行四邊形 $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$", en: "Equal-height ratio along $BD$ ($1:7$) gives $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$" },
         latex: [
-          "\\mathrm{Area}(\\triangle BEX) = 24 \\times \\dfrac{EX}{AX} = 24 \\times \\dfrac{1}{6} = 4\\text{ cm}^2 \\quad (\\text{同高面積比})",
-          "\\mathrm{Area}(\\triangle ABD) = 24 \\times \\dfrac{BD}{BX} = 24 \\times 7 = 168\\text{ cm}^2 \\implies \\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2",
+          "\\dfrac{BX}{BD} = \\dfrac{1}{1 + 6} = \\dfrac{1}{7}",
+          "\\mathrm{Area}(\\triangle ABD) = 24 \\times \\dfrac{BD}{BX} = 24 \\times 7 = 168\\text{ cm}^2 \\quad (\\text{同高面積比})",
+          "\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 168\\text{ cm}^2 \\quad (\\text{平行四邊形對角線平分面積})",
         ],
         explanation: {
-          "zh-HK": "沿 $AE$ 共高比得右上小角 $\\triangle BEX = 4$；沿對角線 $BD$（$BX:BD = 1:7$）得半個平行四邊形 $\\triangle ABD = 168$，由平行四邊形對角線平分面積得 $\\triangle BCD = 168\\text{ cm}^2$。",
-          en: "Along $AE$ ($1:6$), $\\mathrm{Area}(\\triangle BEX) = 4$; along $BD$ ($BX:BD = 1:7$), $\\mathrm{Area}(\\triangle ABD) = 168$, and by parallelogram diagonal bisection, $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$.",
+          "zh-HK": "$\\triangle ABX$ 與 $\\triangle ABD$ 共頂點 $A$（同高），底邊比 $BX:BD = 1:7$ 立即給出 $\\triangle ABD = 168$；再由平行四邊形對角線平分面積得 $\\triangle BCD = 168\\text{ cm}^2$。",
+          en: "Sharing height from $A$ with $BX:BD = 1:7$, $\\mathrm{Area}(\\triangle ABD) = 24 \\times 7 = 168$; diagonal bisection gives $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-19q16-2",
         reasonChips: [
           {
             id: "rc-19q16-f2",
-            label: { "zh-HK": "同高比＋平行四邊形性質 (4 與 168)", en: "equal heights → 4 & 168" },
+            label: { "zh-HK": "沿 BD 同高比＋對角線平分 (168 cm²)", en: "equal heights + //gram → 168" },
             highlightId: "h-fwd-19q16-2",
             derivedOverlay: {
               polygons: [
-                { points: ["B", "E", "X"], tone: "derived", strokeHidden: true, label: "4", labelOffset: [-2, -6] },
                 { points: ["B", "C", "D"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△BCD = 168", labelOffset: [-66, -34] },
               ],
             },
@@ -1272,7 +1392,31 @@ export const WAVE_4_2019: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "由母子相似 $\\triangle BEX \\sim \\triangle BFY$（$2:9$）求 $\\triangle BFY = 81\\text{ cm}^2$", en: "Nested $\\triangle BEX \\sim \\triangle BFY$ ($2:9$) gives $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$" },
+        title: { "zh-HK": "沿邊 $AE$ 用同高比（$1:6$）求小跳板 $\\mathrm{Area}(\\triangle BEX) = 4\\text{ cm}^2$", en: "Equal-height ratio along $AE$ ($1:6$) gives $\\mathrm{Area}(\\triangle BEX) = 4\\text{ cm}^2$" },
+        latex: [
+          "\\mathrm{Area}(\\triangle BEX) = \\mathrm{Area}(\\triangle ABX) \\times \\dfrac{EX}{AX} = 24 \\times \\dfrac{1}{6} = 4\\text{ cm}^2 \\quad (\\text{同高面積比})",
+        ],
+        explanation: {
+          "zh-HK": "$\\triangle BEX$ 與已知的 $\\triangle ABX$ 共頂點 $B$（同高），底邊比 $EX:AX = 1:6$，直接切出右上角小三角形 $\\mathrm{Area}(\\triangle BEX) = 4\\text{ cm}^2$。",
+          en: "$\\triangle BEX$ and $\\triangle ABX$ share height from $B$ along $AE$ with $EX:AX = 1:6$, so $\\mathrm{Area}(\\triangle BEX) = 24 \\times \\frac{1}{6} = 4\\text{ cm}^2$.",
+        },
+        highlightId: "h-fwd-19q16-3",
+        reasonChips: [
+          {
+            id: "rc-19q16-f3",
+            label: { "zh-HK": "沿 AE 同高比 (△BEX = 4)", en: "equal heights along AE (4)" },
+            highlightId: "h-fwd-19q16-3",
+            derivedOverlay: {
+              polygons: [
+                { points: ["B", "E", "X"], tone: "derived", strokeHidden: true, label: "4", labelOffset: [-2, -6] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        step: 4,
+        title: { "zh-HK": "由母子相似 $\\triangle BEX \\sim \\triangle BFY$（$2:9$）求 $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$", en: "Nested $\\triangle BEX \\sim \\triangle BFY$ ($2:9$) gives $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$" },
         latex: [
           "\\triangle BEX \\sim \\triangle BFY \\quad (\\text{AAA，因正方形對邊 } EX \\parallel FY)",
           "\\dfrac{BE}{BF} = \\dfrac{2}{2 + 7} = \\dfrac{2}{9} \\implies \\mathrm{Area}(\\triangle BFY) = 4 \\times \\left(\\dfrac{9}{2}\\right)^2 = 81\\text{ cm}^2",
@@ -1281,12 +1425,12 @@ export const WAVE_4_2019: LabPrototype[] = [
           "zh-HK": "正方形對邊平行得 $EX \\parallel FY$，母子相似邊比 $BE:BF = 2:9$，面積比為 $4:81$，故 $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$。",
           en: "Square parallel sides $EX \\parallel FY$ give $\\triangle BEX \\sim \\triangle BFY$ with side ratio $2:9$, so $\\mathrm{Area}(\\triangle BFY) = 4 \\times (\\frac{9}{2})^2 = 81\\text{ cm}^2$.",
         },
-        highlightId: "h-fwd-19q16-3",
+        highlightId: "h-fwd-19q16-4",
         reasonChips: [
           {
-            id: "rc-19q16-f3",
+            id: "rc-19q16-f4",
             label: { "zh-HK": "相似三角形面積比 (△BFY = 81)", en: "ratio of areas (81 cm²)" },
-            highlightId: "h-fwd-19q16-3",
+            highlightId: "h-fwd-19q16-4",
             derivedOverlay: {
               polygons: [
                 { points: ["B", "F", "Y"], tone: "derived", strokeHidden: true, label: "81 cm²", labelOffset: [-34, 6] },
@@ -1296,19 +1440,19 @@ export const WAVE_4_2019: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
+        step: 5,
         title: { "zh-HK": "相減得出四邊形 $\\mathrm{Area}(CDYF) = 87\\text{ cm}^2$", en: "Subtract to conclude $\\mathrm{Area}(CDYF) = 87\\text{ cm}^2$" },
         latex: "\\mathrm{Area}(CDYF) = \\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BFY) = 168 - 81 = 87\\text{ cm}^2 \\quad (\\text{選 D})",
         explanation: {
           "zh-HK": "從整個上左半邊 $\\triangle BCD = 168$ 減去右上角 $\\triangle BFY = 81$，立即得出目標四邊形面積為 $87\\text{ cm}^2$（選 D）。",
           en: "Subtracting $\\triangle BFY = 81$ from $\\triangle BCD = 168$ leaves $\\mathrm{Area}(CDYF) = 87\\text{ cm}^2$ (Option D).",
         },
-        highlightId: "h-fwd-19q16-4",
+        highlightId: "h-fwd-19q16-5",
         reasonChips: [
           {
-            id: "rc-19q16-f4",
+            id: "rc-19q16-f5",
             label: { "zh-HK": "168 − 81 = 87 cm²", en: "168 − 81 = 87 cm²" },
-            highlightId: "h-fwd-19q16-4",
+            highlightId: "h-fwd-19q16-5",
             derivedOverlay: {
               polygons: [
                 { points: ["C", "D", "Y", "F"], tone: "target", strokeHidden: true, label: "87 cm²" },
@@ -1319,7 +1463,7 @@ export const WAVE_4_2019: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "遇上「平行四邊形＋內嵌正方形＋斜對角線」求奇形四邊形面積，立刻用「半個平行四邊形減去對角線切出的母子相似三角形」，四行整數收工！",
+      "zh-HK": "遇上「平行四邊形＋內嵌正方形＋斜對角線」求奇形四邊形面積，立刻用「半個平行四邊形減去對角線切出的母子相似三角形」，五步拆解清晰無死角！",
       en: "For an irregular quad clipped by a parallelogram diagonal and embedded square, compute half the parallelogram minus the nested similar triangle!",
     },
     commonTrap: {
@@ -1339,7 +1483,7 @@ export const WAVE_4_2019: LabPrototype[] = [
       },
       {
         choice: "C",
-        why: { "zh-HK": "停在第 3 步算出的 $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$，忘記用 $168$ 相減。", en: "Stopped at $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$." },
+        why: { "zh-HK": "停在第 4 步算出的 $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$，忘記用 $168$ 相減。", en: "Stopped at $\\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$." },
         check: { "zh-HK": "還須由 $\\triangle BCD = 168$ 扣去 $81$ 得 $87\\text{ cm}^2$。", en: "Subtract from $\\mathrm{Area}(\\triangle BCD) = 168$ to get $87\\text{ cm}^2$." },
       },
       {
@@ -1415,22 +1559,30 @@ export const WAVE_4_2019: LabPrototype[] = [
       },
       "h-fwd-19q16-2": {
         id: "h-fwd-19q16-2",
-        caption: { "zh-HK": "同高比求得 $\\triangle BEX = 4$ 與 $\\triangle BCD = \\triangle ABD = 168$", en: "Equal heights give $\\triangle BEX = 4$ & $\\triangle BCD = 168$" },
+        caption: { "zh-HK": "沿 $BD$ 同高比 $1:7$ 得 $\\triangle ABD = 168$，對角線平分得 $\\triangle BCD = 168$", en: "Equal heights along $BD$ give $\\triangle ABD = \\triangle BCD = 168$" },
         polygons: [
-          { points: ["B", "E", "X"], tone: "derived", label: "4", labelOffset: [-2, -6] },
+          { points: ["A", "B", "D"], tone: "derived" },
           { points: ["B", "C", "D"], tone: "secondary", label: "△BCD = 168", labelOffset: [-66, -34] },
         ],
       },
       "h-fwd-19q16-3": {
         id: "h-fwd-19q16-3",
+        caption: { "zh-HK": "沿 $AE$ 同高比 $1:6$ 由 $\\triangle ABX = 24$ 切出 $\\triangle BEX = 4$", en: "Equal heights along $AE$ ($1:6$) give $\\triangle BEX = 4$" },
+        polygons: [
+          { points: ["B", "E", "X"], tone: "derived", label: "4", labelOffset: [-2, -6] },
+          { points: ["A", "B", "X"], tone: "secondary" },
+        ],
+      },
+      "h-fwd-19q16-4": {
+        id: "h-fwd-19q16-4",
         caption: { "zh-HK": "母子相似 $2:9$ 放大面積得 $\\triangle BFY = 81\\text{ cm}^2$", en: "Nested similarity $2:9$ gives $\\triangle BFY = 81\\text{ cm}^2$" },
         polygons: [
           { points: ["B", "F", "Y"], tone: "derived", label: "81 cm²", labelOffset: [-34, 6] },
           { points: ["B", "E", "X"], tone: "secondary" },
         ],
       },
-      "h-fwd-19q16-4": {
-        id: "h-fwd-19q16-4",
+      "h-fwd-19q16-5": {
+        id: "h-fwd-19q16-5",
         caption: { "zh-HK": "相減得四邊形 $CDYF = 168 - 81 = 87\\text{ cm}^2$", en: "$\\mathrm{Area}(CDYF) = 168 - 81 = 87\\text{ cm}^2$" },
         polygons: [
           { points: ["C", "D", "Y", "F"], tone: "target", label: "87 cm²" },

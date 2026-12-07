@@ -39,6 +39,14 @@ const GUIDED_QUESTIONS = [
   { label: "2019 P2 Q21", slug: "2019-p2-q21" },
   { label: "2019 P2 Q16", slug: "2019-p2-q16" },
   { label: "2019 P2 Q20", slug: "2019-p2-q20" },
+  { label: "2018 P2 Q39", slug: "2018-p2-q39" },
+  { label: "2018 P2 Q22", slug: "2018-p2-q22" },
+  { label: "2018 P2 Q16", slug: "2018-p2-q16" },
+  { label: "2018 P2 Q18", slug: "2018-p2-q18" },
+  { label: "2017 P2 Q40", slug: "2017-p2-q40" },
+  { label: "2017 P2 Q21", slug: "2017-p2-q21" },
+  { label: "2017 P2 Q16", slug: "2017-p2-q16" },
+  { label: "2017 P2 Q17", slug: "2017-p2-q17" },
 ];
 
 function parseArgs(argv) {

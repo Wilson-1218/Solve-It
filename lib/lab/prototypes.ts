@@ -7,6 +7,8 @@ import { WAVE_3_2021 } from "./waves/wave-3-2021.ts";
 import { WAVE_3_2022 } from "./waves/wave-3-2022.ts";
 import { WAVE_4_2019 } from "./waves/wave-4-2019.ts";
 import { WAVE_4_2020 } from "./waves/wave-4-2020.ts";
+import { WAVE_5_2017 } from "./waves/wave-5-2017.ts";
+import { WAVE_5_2018 } from "./waves/wave-5-2018.ts";
 
 export type WaveMeta = {
   id: number;
@@ -59,6 +61,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · Common tangents, converse of semi-circle, twin hourglasses & area subtraction, equilateral chain & rhombus",
     },
   },
+  {
+    id: 5,
+    title: {
+      "zh-HK": "Wave 5 · 2017–2018 平面幾何與圓形精講",
+      en: "Wave 5 · 2017–2018 Plane Geometry & Circles",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 切線等弦與半圓直徑、圓周角代數追蹤、平行四邊形面積差、菱形全等與一線三等角相似",
+      en: "8 questions · Tangent & equal chords, diameters, algebraic angle chasing, parallelogram areas, rhombus SAS & 60° similarity",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -70,6 +83,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   ...WAVE_3_2021,
   ...WAVE_4_2020,
   ...WAVE_4_2019,
+  ...WAVE_5_2018,
+  ...WAVE_5_2017,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

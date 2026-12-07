@@ -73,6 +73,12 @@ export const GEOMETRY_REASON_RULES: GeometryReasonRule[] = [
     pattern: /等弦對等弧|等弦.*等弧|equal\s*chords,\s*equal\s*arcs/i,
   },
   {
+    id: "equal-chords-angles",
+    zh: "等弦對等圓周角",
+    en: "equal chords, equal ∠s",
+    pattern: /等弦對等圓周角|等弦對等角|equal\s*chords,\s*equal\s*(?:∠|\\angle)s?/i,
+  },
+  {
     id: "equal-arcs-centre",
     zh: "等弧對等圓心角",
     en: "equal arcs, equal ∠s",

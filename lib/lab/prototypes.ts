@@ -13,6 +13,8 @@ import { WAVE_6_2015 } from "./waves/wave-6-2015.ts";
 import { WAVE_6_2016 } from "./waves/wave-6-2016.ts";
 import { WAVE_7_2013 } from "./waves/wave-7-2013.ts";
 import { WAVE_7_2014 } from "./waves/wave-7-2014.ts";
+import { WAVE_8_2012 } from "./waves/wave-8-2012.ts";
+import { WAVE_8_CLASSICS } from "./waves/wave-8-classics.ts";
 
 export type WaveMeta = {
   id: number;
@@ -98,6 +100,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "8 questions · In-centre & alt. segment, diameter aux chord, square double-SAS, trapezium areas & bearing angle chase",
     },
   },
+  {
+    id: 8,
+    title: {
+      "zh-HK": "Wave 8 · 2012 全收官＋圓形與畢氏經典精講",
+      en: "Wave 8 · 2012 Finale + Circle & Pythagoras Classics",
+    },
+    subtitle: {
+      "zh-HK": "8 題 · 補齊全 15 年（2012–2026）！雙圓切線、半圓減弓形、圓內接四邊形雙畢氏、8-15-17 逆定理與等弦內心",
+      en: "8 questions · Completes all 15 years (2012–2026)! Semicircle tangent, segment area, cyclic quad + AAA, 8-15-17 converse & equal-chord in-centre",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -115,6 +128,8 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   ...WAVE_6_2015,
   ...WAVE_7_2014,
   ...WAVE_7_2013,
+  ...WAVE_8_2012,
+  ...WAVE_8_CLASSICS,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

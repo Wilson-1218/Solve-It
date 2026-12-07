@@ -29,8 +29,8 @@ import { syllabusWarnings, terminologyWarnings } from "../lib/lab/syllabus.ts";
 
 const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
 
-test("Wave 1–7 contains 56 real 2013–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
-  assert.equal(WAVE_CATALOG.length, 7);
+test("Wave 1–8 contains 64 real 2012–2026 P2 MC questions with bilingual stems, choices, and figure ops", () => {
+  assert.equal(WAVE_CATALOG.length, 8);
   assert.equal(WAVE_CATALOG[0].id, 1);
   assert.equal(WAVE_CATALOG[1].id, 2);
   assert.equal(WAVE_CATALOG[2].id, 3);
@@ -38,7 +38,8 @@ test("Wave 1–7 contains 56 real 2013–2026 P2 MC questions with bilingual ste
   assert.equal(WAVE_CATALOG[4].id, 5);
   assert.equal(WAVE_CATALOG[5].id, 6);
   assert.equal(WAVE_CATALOG[6].id, 7);
-  assert.equal(LAB_PROTOTYPES.length, 56);
+  assert.equal(WAVE_CATALOG[7].id, 8);
+  assert.equal(LAB_PROTOTYPES.length, 64);
   assert.deepEqual(
     LAB_PROTOTYPES.map((p) => p.questionId),
     [
@@ -98,18 +99,26 @@ test("Wave 1–7 contains 56 real 2013–2026 P2 MC questions with bilingual ste
       "dse-2013-p2-q19",
       "dse-2013-p2-q18",
       "dse-2013-p2-q20",
+      "dse-2012-p2-q41",
+      "dse-2012-p2-q21",
+      "dse-2012-p2-q20",
+      "dse-2012-p2-q17",
+      "dse-2012-p2-q15",
+      "dse-2022-p2-q22",
+      "dse-2020-p2-q21",
+      "dse-2014-p2-q21",
     ],
   );
 
   for (const proto of LAB_PROTOTYPES) {
-    assert.ok(proto.wave >= 1 && proto.wave <= 7, proto.id);
+    assert.ok(proto.wave >= 1 && proto.wave <= 8, proto.id);
     assert.ok(Array.isArray(proto.topicIds) && proto.topicIds.length > 0, proto.id);
     assert.equal(hasGuidedSolution(proto.questionId), true);
     assert.equal(GUIDED_BY_QUESTION_ID[proto.questionId]?.id, proto.id);
 
     const q = bank.find((item) => item.id === proto.questionId);
     assert.ok(q, `missing question ${proto.questionId}`);
-    assert.ok(q.year >= 2013 && q.year <= 2026, proto.id);
+    assert.ok(q.year >= 2012 && q.year <= 2026, proto.id);
     assert.equal(q.paper, "P2");
     assert.equal(q.type, "mc");
     assert.equal(q.choices?.length, 4);
@@ -119,12 +128,12 @@ test("Wave 1–7 contains 56 real 2013–2026 P2 MC questions with bilingual ste
   }
 
   const counts = guidedCountsBySiteTopic();
-  assert.ok(counts["cp-11"] >= 28);
+  assert.ok(counts["cp-11"] >= 33);
   assert.ok(counts["j-19"] >= 11);
   assert.ok(counts["j-21"] >= 2);
-  assert.ok(counts["j-22"] >= 12);
-  assert.ok(counts["j-23"] >= 16);
-  assert.ok(counts["j-25"] >= 3);
+  assert.ok(counts["j-22"] >= 14);
+  assert.ok(counts["j-23"] >= 18);
+  assert.ok(counts["j-25"] >= 6);
   assert.ok(counts["cp-10"] >= 1);
   assert.ok(counts["cp-14"] >= 1);
   assert.ok(counts["j-20"] >= 1);
@@ -371,6 +380,9 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
     "dse-2013-p2-q41",
     "dse-2013-p2-q19",
     "dse-2013-p2-q20",
+    "dse-2012-p2-q41",
+    "dse-2012-p2-q20",
+    "dse-2014-p2-q21",
   ]) {
     const proto = LAB_PROTOTYPES.find((p) => p.id === angleId);
     assert.ok(proto);
@@ -392,10 +404,11 @@ test("Stages 2-4 avoid blue (primary), every Stage 4 chip has derivedOverlay, an
               angleId === "dse-2018-p2-q39" ||
               angleId === "dse-2018-p2-q22" ||
               angleId === "dse-2014-p2-q41" ||
-              angleId === "dse-2013-p2-q19") &&
+              angleId === "dse-2013-p2-q19" ||
+              angleId === "dse-2014-p2-q21") &&
             step.step < maxStep
           ) {
-            assert.match(ang.label, /^(\d+°|\d*x(\+\d+°)?)$/, `${angleId} step ${step.step}: expected degree or algebraic x label, got ${ang.label}`);
+            assert.match(ang.label, /^(\d+°|\d*[xab](\+\d+°)?)$/, `${angleId} step ${step.step}: expected degree or algebraic angle label, got ${ang.label}`);
           } else {
             assert.match(ang.label, /^\d+°$/, `${angleId} step ${step.step}: expected degree value label, got ${ang.label}`);
           }
@@ -549,7 +562,7 @@ test("Wave 1 respects Solve-It syllabus rules and forbids 弦切角 terminology"
   assert.ok(terminologyWarnings({ bad: "使用弦切角" }).length > 0);
 });
 
-test("geometry proof reason extractor maps HKDSE reasons accurately and covers all 56 guided walkthroughs", () => {
+test("geometry proof reason extractor maps HKDSE reasons accurately and covers all 64 guided walkthroughs", () => {
   const sampleChecks = [
     ["交錯弓形的圓周角與內錯角", "∠ in alt. segment"],
     ["平行線內錯角及同位角", "alt. ∠s, // lines"],
@@ -563,6 +576,7 @@ test("geometry proof reason extractor maps HKDSE reasons accurately and covers a
     ["$\\angle ACE=\\angle BDE\\ (\\angle$之和$\\triangle$)", "∠ sum of △"],
     ["等弧對等圓心角", "equal arcs, equal ∠s"],
     ["等弦對等圓周角", "equal chords, equal ∠s"],
+    ["等弦與圓心等距", "equal chords, equidistant from centre"],
     ["菱形性質與平行線內錯角", "prop. of rhombus"],
   ];
   for (const [input, expectedEn] of sampleChecks) {

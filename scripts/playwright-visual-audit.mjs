@@ -63,6 +63,14 @@ const GUIDED_QUESTIONS = [
   { label: "2013 P2 Q19", slug: "2013-p2-q19" },
   { label: "2013 P2 Q18", slug: "2013-p2-q18" },
   { label: "2013 P2 Q20", slug: "2013-p2-q20" },
+  { label: "2012 P2 Q41", slug: "2012-p2-q41" },
+  { label: "2012 P2 Q21", slug: "2012-p2-q21" },
+  { label: "2012 P2 Q20", slug: "2012-p2-q20" },
+  { label: "2012 P2 Q17", slug: "2012-p2-q17" },
+  { label: "2012 P2 Q15", slug: "2012-p2-q15" },
+  { label: "2022 P2 Q22", slug: "2022-p2-q22" },
+  { label: "2020 P2 Q21", slug: "2020-p2-q21" },
+  { label: "2014 P2 Q21", slug: "2014-p2-q21" },
 ];
 
 function parseArgs(argv) {

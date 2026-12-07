@@ -601,6 +601,91 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
         await page.mouse.move(10, 10);
         await page.locator('[data-testid="lab-pager-panel"][aria-hidden="true"]').waitFor({ state: "attached" });
 
+        // Interactive Try-It ("試試看") sketch pad E2E: pen, straight line, colors, rubber, undo, clear
+        {
+          const sketchSvg = page.locator(".lab-base-svg svg");
+          await sketchSvg.waitFor({ state: "visible" });
+          const sbox = await sketchSvg.boundingBox();
+          assert(sbox && sbox.width > 200 && sbox.height > 120, "[/lab sketch] Invalid SVG box");
+
+          await page.getByTestId("lab-sketch-toggle").click();
+          await page.getByTestId("lab-sketch-toolbar").waitFor({ state: "visible" });
+
+          // 1. Freehand red pen stroke
+          const pStartX = sbox.x + sbox.width * 0.25;
+          const pStartY = sbox.y + sbox.height * 0.35;
+          await page.mouse.move(pStartX, pStartY);
+          await page.mouse.down();
+          await page.mouse.move(pStartX + 45, pStartY + 18, { steps: 6 });
+          await page.mouse.move(pStartX + 90, pStartY + 8, { steps: 6 });
+          await page.mouse.up();
+          assert(
+            (await page.locator(".lab-sketch-layer path").count()) === 1,
+            "[/lab sketch] Expected 1 freehand pen path after drawing",
+          );
+
+          // 2. Blue straight line
+          await page.getByTestId("sketch-tool-line").click();
+          await page.getByTestId("sketch-color-blue").click();
+          const lY = sbox.y + sbox.height * 0.62;
+          await page.mouse.move(sbox.x + sbox.width * 0.25, lY);
+          await page.mouse.down();
+          await page.mouse.move(sbox.x + sbox.width * 0.72, lY, { steps: 5 });
+          await page.mouse.up();
+          const lineCount = await page.locator('.lab-sketch-layer line[stroke="#2563eb"]').count();
+          assert(lineCount === 1, `[/lab sketch] Expected 1 blue straight line, got ${lineCount}`);
+
+          await maybeScreenshot(page, screenshotDir, "pw-lab-sketch.png");
+
+          // 3. Vector rubber / eraser swipe across the blue line
+          await page.getByTestId("sketch-tool-eraser").click();
+          const midX = sbox.x + sbox.width * 0.48;
+          await page.mouse.move(midX, lY - 30);
+          await page.mouse.down();
+          await page.mouse.move(midX, lY + 30, { steps: 6 });
+          await page.mouse.up();
+          assert(
+            (await page.locator(".lab-sketch-layer line").count()) === 0,
+            "[/lab sketch] Expected rubber swipe to erase the straight line",
+          );
+          assert(
+            (await page.locator(".lab-sketch-layer path").count()) === 1,
+            "[/lab sketch] Expected rubber swipe to leave the untouched pen stroke intact",
+          );
+
+          // 4. Undo restores the erased line
+          await page.getByTestId("sketch-undo").click();
+          assert(
+            (await page.locator(".lab-sketch-layer line").count()) === 1,
+            "[/lab sketch] Expected Undo to restore erased line",
+          );
+
+          // 5. Exit sketch mode -> sketch persists with toggle button
+          await page.getByTestId("sketch-done").click();
+          await page.getByTestId("lab-sketch-toolbar").waitFor({ state: "hidden" });
+          const visBtn = page.getByTestId("lab-sketch-visibility");
+          await visBtn.waitFor({ state: "visible" });
+          await visBtn.click();
+          assert(
+            (await page.locator(".lab-sketch-layer").count()) === 0,
+            "[/lab sketch] Expected visibility toggle to hide sketch strokes",
+          );
+          await visBtn.click();
+          assert(
+            (await page.locator(".lab-sketch-layer > *").count()) === 2,
+            "[/lab sketch] Expected visibility toggle to re-show both strokes",
+          );
+
+          // 6. Clear all and exit cleanly
+          await page.getByTestId("lab-sketch-toggle").click();
+          await page.getByTestId("sketch-clear").click();
+          await page.getByTestId("sketch-done").click();
+          assert(
+            (await page.locator(".lab-sketch-layer").count()) === 0,
+            "[/lab sketch] Expected Clear to remove all sketch strokes",
+          );
+        }
+
         let altSegmentSeen = false;
 
         for (const label of labLabels) {

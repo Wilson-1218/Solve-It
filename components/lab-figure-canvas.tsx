@@ -1,7 +1,29 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Eye, Layers, PinOff, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import {
+  Check,
+  Eraser,
+  Eye,
+  EyeOff,
+  Layers,
+  Pen,
+  Pencil,
+  PinOff,
+  RotateCcw,
+  Slash,
+  Trash2,
+  Undo2,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import {
   angleWedgeGeometry,
   buildLabFigureModel,
@@ -15,6 +37,16 @@ import {
   rightAngleSquarePath,
   segmentMidpoint,
 } from "@/lib/lab/figure-render.mjs";
+import {
+  hitTestStroke,
+  pointsToSmoothSvgPath,
+  SKETCH_COLORS,
+  snapToNearestVertex,
+  type SketchColor,
+  type SketchPoint,
+  type SketchStroke,
+  type SketchTool,
+} from "@/lib/lab/sketch-utils";
 import type { HighlightSpec, HighlightTone, LabOverlaySpec } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 
@@ -657,6 +689,7 @@ export function LabFigureCanvas({
   }, [filteredPersistent, activeHighlight, showMarks]);
 
   const viewportRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const viewRef = useRef(view);
   useEffect(() => {
@@ -671,6 +704,129 @@ export function LabFigureCanvas({
     mx: number;
     my: number;
   } | null>(null);
+
+  // Interactive "試試看" (Try / Sketch) state — pure SVG strokes locked to model.viewBox
+  const [sketchMode, setSketchMode] = useState(false);
+  const [showUserSketch, setShowUserSketch] = useState(true);
+  const [sketchTool, setSketchTool] = useState<SketchTool>("pen");
+  const [lastDrawTool, setLastDrawTool] = useState<"pen" | "line">("pen");
+  const [sketchColor, setSketchColor] = useState<SketchColor>("red");
+  const [strokes, setStrokes] = useState<SketchStroke[]>([]);
+  const [history, setHistory] = useState<SketchStroke[][]>([]);
+  const [draftStroke, setDraftStroke] = useState<SketchStroke | null>(null);
+  const [hoverCursor, setHoverCursor] = useState<SketchPoint | null>(null);
+  const [snappedVertexId, setSnappedVertexId] = useState<string | null>(null);
+
+  const strokesRef = useRef(strokes);
+  useEffect(() => {
+    strokesRef.current = strokes;
+  }, [strokes]);
+  const draftStrokeRef = useRef(draftStroke);
+  useEffect(() => {
+    draftStrokeRef.current = draftStroke;
+  }, [draftStroke]);
+  const strokeSeqRef = useRef(0);
+  const activeDrawPointerIdRef = useRef<number | null>(null);
+  const eraserPrevRef = useRef<SketchPoint | null>(null);
+  const eraserSavedSnapshotRef = useRef(false);
+
+  const viewBoxBounds = useMemo(() => {
+    const parts = model.viewBox.trim().split(/\s+/).map(Number);
+    if (parts.length === 4 && parts.every(Number.isFinite)) {
+      return { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
+    }
+    return { x: 0, y: 0, w: model.viewWidth || 600, h: model.viewHeight || 400 };
+  }, [model.viewBox, model.viewWidth, model.viewHeight]);
+
+  const clientToSvgPoint = useCallback(
+    (clientX: number, clientY: number): SketchPoint | null => {
+      const svg = svgRef.current;
+      if (!svg) return null;
+      const rect = svg.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      return {
+        x: viewBoxBounds.x + ((clientX - rect.left) / rect.width) * viewBoxBounds.w,
+        y: viewBoxBounds.y + ((clientY - rect.top) / rect.height) * viewBoxBounds.h,
+      };
+    },
+    [viewBoxBounds],
+  );
+
+  const pushHistory = useCallback((snapshot: SketchStroke[]) => {
+    setHistory((prev) => [...prev.slice(-49), snapshot]);
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    setHistory((prev) => {
+      if (prev.length === 0) return prev;
+      const nextHistory = prev.slice(0, -1);
+      const restored = prev[prev.length - 1];
+      setStrokes(restored);
+      return nextHistory;
+    });
+  }, []);
+
+  const handleClearSketch = useCallback(() => {
+    if (strokesRef.current.length === 0) return;
+    pushHistory(strokesRef.current);
+    setStrokes([]);
+    setDraftStroke(null);
+  }, [pushHistory]);
+
+  const selectDrawTool = useCallback((tool: SketchTool) => {
+    setSketchTool(tool);
+    if (tool === "pen" || tool === "line") {
+      setLastDrawTool(tool);
+    }
+    setSnappedVertexId(null);
+  }, []);
+
+  const selectColor = useCallback(
+    (color: SketchColor) => {
+      setSketchColor(color);
+      if (sketchTool === "eraser") {
+        setSketchTool(lastDrawTool);
+      }
+    },
+    [sketchTool, lastDrawTool],
+  );
+
+  const toggleSketchMode = useCallback(() => {
+    setSketchMode((prev) => {
+      const next = !prev;
+      if (next) {
+        setShowUserSketch(true);
+      } else {
+        setDraftStroke(null);
+        setHoverCursor(null);
+        setSnappedVertexId(null);
+        activeDrawPointerIdRef.current = null;
+        eraserPrevRef.current = null;
+      }
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!sketchMode) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setSketchMode(false);
+        setDraftStroke(null);
+        setHoverCursor(null);
+        setSnappedVertexId(null);
+        activeDrawPointerIdRef.current = null;
+        return;
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z" && !event.shiftKey) {
+        event.preventDefault();
+        handleUndo();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [sketchMode, handleUndo]);
 
   useEffect(() => {
     const node = viewportRef.current;
@@ -709,11 +865,33 @@ export function LabFigureCanvas({
     });
   }
 
+  function eraseAlongSegment(from: SketchPoint, to: SketchPoint) {
+    const current = strokesRef.current;
+    if (current.length === 0) return;
+    const radius = 13 / Math.max(0.65, viewRef.current.scale);
+    const remaining = current.filter((s) => !hitTestStroke(s, from, to, radius));
+    if (remaining.length !== current.length) {
+      if (!eraserSavedSnapshotRef.current) {
+        pushHistory(current);
+        eraserSavedSnapshotRef.current = true;
+      }
+      strokesRef.current = remaining;
+      setStrokes(remaining);
+    }
+  }
+
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
     if (pointers.current.size === 2) {
+      // Cancel any in-progress single-finger sketch stroke and switch cleanly to pinch-zoom
+      activeDrawPointerIdRef.current = null;
+      eraserPrevRef.current = null;
+      setDraftStroke(null);
+      setSnappedVertexId(null);
+
       const [a, b] = [...pointers.current.values()];
       const rect = event.currentTarget.getBoundingClientRect();
       pinch.current = {
@@ -724,13 +902,65 @@ export function LabFigureCanvas({
         mx: (a.x + b.x) / 2 - rect.left,
         my: (a.y + b.y) / 2 - rect.top,
       };
+      return;
+    }
+
+    if (sketchMode && pointers.current.size === 1) {
+      const svgPt = clientToSvgPoint(event.clientX, event.clientY);
+      if (!svgPt) return;
+      activeDrawPointerIdRef.current = event.pointerId;
+      setHoverCursor(svgPt);
+
+      if (sketchTool === "eraser") {
+        eraserPrevRef.current = svgPt;
+        eraserSavedSnapshotRef.current = false;
+        eraseAlongSegment(svgPt, svgPt);
+        return;
+      }
+
+      strokeSeqRef.current += 1;
+      const strokeId = `sk-${strokeSeqRef.current}`;
+      if (sketchTool === "line") {
+        const snapThresh = 14 / Math.max(0.65, viewRef.current.scale);
+        const snapped = snapToNearestVertex(svgPt, model.pointsById, snapThresh);
+        setSnappedVertexId(snapped.snappedId);
+        setDraftStroke({
+          id: strokeId,
+          kind: "line",
+          color: sketchColor,
+          a: snapped.point,
+          b: snapped.point,
+        });
+      } else {
+        setDraftStroke({
+          id: strokeId,
+          kind: "pen",
+          color: sketchColor,
+          points: [svgPt],
+        });
+      }
     }
   }
 
   function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (sketchMode) {
+      const svgPt = clientToSvgPoint(event.clientX, event.clientY);
+      if (svgPt) {
+        setHoverCursor(svgPt);
+        if (sketchTool === "line" && activeDrawPointerIdRef.current !== event.pointerId) {
+          const snapThresh = 14 / Math.max(0.65, viewRef.current.scale);
+          const snapped = snapToNearestVertex(svgPt, model.pointsById, snapThresh);
+          setSnappedVertexId(snapped.snappedId);
+        } else if (sketchTool !== "line") {
+          setSnappedVertexId(null);
+        }
+      }
+    }
+
     const prev = pointers.current.get(event.pointerId);
     if (!prev) return;
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
     if (pointers.current.size >= 2 && pinch.current) {
       const [a, b] = [...pointers.current.values()];
       const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
@@ -746,6 +976,39 @@ export function LabFigureCanvas({
       });
       return;
     }
+
+    if (sketchMode) {
+      if (activeDrawPointerIdRef.current !== event.pointerId) return;
+      const svgPt = clientToSvgPoint(event.clientX, event.clientY);
+      if (!svgPt) return;
+
+      if (sketchTool === "eraser") {
+        const from = eraserPrevRef.current || svgPt;
+        eraseAlongSegment(from, svgPt);
+        eraserPrevRef.current = svgPt;
+        return;
+      }
+
+      if (sketchTool === "line") {
+        const snapThresh = 14 / Math.max(0.65, viewRef.current.scale);
+        const snapped = snapToNearestVertex(svgPt, model.pointsById, snapThresh);
+        setSnappedVertexId(snapped.snappedId);
+        setDraftStroke((current) =>
+          current && current.kind === "line" ? { ...current, b: snapped.point } : current,
+        );
+      } else {
+        setDraftStroke((current) => {
+          if (!current || current.kind !== "pen") return current;
+          const last = current.points[current.points.length - 1];
+          if (last && Math.hypot(svgPt.x - last.x, svgPt.y - last.y) < 1.8) {
+            return current;
+          }
+          return { ...current, points: [...current.points, svgPt] };
+        });
+      }
+      return;
+    }
+
     setView((current) => ({
       ...current,
       x: current.x + event.clientX - prev.x,
@@ -756,6 +1019,31 @@ export function LabFigureCanvas({
   function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
     pointers.current.delete(event.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
+
+    if (activeDrawPointerIdRef.current === event.pointerId) {
+      const committed = draftStrokeRef.current;
+      if (committed) {
+        const shouldKeep =
+          committed.kind === "pen"
+            ? committed.points.length > 0
+            : Math.hypot(committed.b.x - committed.a.x, committed.b.y - committed.a.y) >= 3;
+        if (shouldKeep) {
+          pushHistory(strokesRef.current);
+          setStrokes((prev) => [...prev, committed]);
+        }
+      }
+      setDraftStroke(null);
+      activeDrawPointerIdRef.current = null;
+      eraserPrevRef.current = null;
+      eraserSavedSnapshotRef.current = false;
+    }
+  }
+
+  function onPointerLeave() {
+    if (activeDrawPointerIdRef.current === null) {
+      setHoverCursor(null);
+      setSnappedVertexId(null);
+    }
   }
 
   const pts = overlayPts;
@@ -767,6 +1055,14 @@ export function LabFigureCanvas({
       : zh
         ? `已標直接資料 (${directMarkCount || persistentItems.length})`
         : `Marked Givens (${directMarkCount || persistentItems.length})`;
+
+  const snappedVertexPoint =
+    snappedVertexId && model.pointsById[snappedVertexId]
+      ? model.pointsById[snappedVertexId]
+      : null;
+
+  const eraserRadiusSvg = 13 / Math.max(0.65, view.scale);
+  const allRenderedStrokes = draftStroke ? [...strokes, draftStroke] : strokes;
 
   return (
     <div className="lab-figure-stage sketch flex flex-col gap-3 p-3 sm:p-4 md:min-h-0 md:max-h-full">
@@ -801,7 +1097,50 @@ export function LabFigureCanvas({
             <Layers className="size-3.5" aria-hidden="true" />
             {markedLabel}
           </button>
-          {showMarks && auxLineCount > 0 ? (
+          <button
+            type="button"
+            data-testid="lab-sketch-toggle"
+            aria-pressed={sketchMode}
+            onClick={toggleSketchMode}
+            className={cn(
+              "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
+              sketchMode
+                ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                : "border-emerald-300 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80",
+            )}
+          >
+            <Pencil className="size-3.5" aria-hidden="true" />
+            {sketchMode
+              ? zh
+                ? "試試看中"
+                : "Sketching"
+              : zh
+                ? "試試看"
+                : "Try it"}
+          </button>
+          {!sketchMode && strokes.length > 0 ? (
+            <button
+              type="button"
+              data-testid="lab-sketch-visibility"
+              aria-pressed={showUserSketch}
+              onClick={() => setShowUserSketch((v) => !v)}
+              className={cn(
+                "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
+                showUserSketch
+                  ? "border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200/80"
+                  : "border-border bg-white text-muted-foreground hover:bg-muted",
+              )}
+              title={zh ? "顯示或隱藏自己的手繪草稿" : "Show or hide your sketch"}
+            >
+              {showUserSketch ? (
+                <Eye className="size-3" aria-hidden="true" />
+              ) : (
+                <EyeOff className="size-3" aria-hidden="true" />
+              )}
+              {zh ? `我的草稿 (${strokes.length})` : `My sketch (${strokes.length})`}
+            </button>
+          ) : null}
+          {showMarks && auxLineCount > 0 && !sketchMode && strokes.length === 0 ? (
             <span className="hidden text-[11px] text-muted-foreground sm:inline">
               {persistentItems.some((item) => item.id.startsWith("fwd-"))
                 ? zh
@@ -854,12 +1193,149 @@ export function LabFigureCanvas({
 
       <div
         ref={viewportRef}
-        className="relative min-h-0 cursor-grab touch-none overflow-hidden rounded border border-border/60 bg-white active:cursor-grabbing"
+        className={cn(
+          "relative min-h-0 touch-none overflow-hidden rounded border bg-white",
+          sketchMode
+            ? sketchTool === "eraser"
+              ? "cursor-cell border-emerald-400 ring-2 ring-emerald-500/20"
+              : "cursor-crosshair border-emerald-400 ring-2 ring-emerald-500/20"
+            : "cursor-grab border-border/60 active:cursor-grabbing",
+        )}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={onPointerLeave}
       >
+        {sketchMode ? (
+          <div
+            data-testid="lab-sketch-toolbar"
+            onPointerDown={(event) => event.stopPropagation()}
+            onPointerMove={(event) => event.stopPropagation()}
+            className="absolute top-2 left-1/2 z-10 flex w-max max-w-[calc(100%-16px)] -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-full border border-slate-200 bg-white/95 px-2 py-1 shadow-sm backdrop-blur-xs sm:flex-nowrap"
+          >
+            <button
+              type="button"
+              data-testid="sketch-tool-pen"
+              aria-pressed={sketchTool === "pen"}
+              onClick={() => selectDrawTool("pen")}
+              className={cn(
+                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
+                sketchTool === "pen"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-700 hover:bg-slate-100",
+              )}
+              title={zh ? "自由畫筆" : "Freehand pen"}
+            >
+              <Pen className="size-3.5" aria-hidden="true" />
+              <span>{zh ? "自由畫" : "Pen"}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="sketch-tool-line"
+              aria-pressed={sketchTool === "line"}
+              onClick={() => selectDrawTool("line")}
+              className={cn(
+                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
+                sketchTool === "line"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-700 hover:bg-slate-100",
+              )}
+              title={zh ? "直線工具（靠近頂點會自動吸附）" : "Straight line (snaps to vertices)"}
+            >
+              <Slash className="size-3.5" aria-hidden="true" />
+              <span>{zh ? "直線" : "Line"}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="sketch-tool-eraser"
+              aria-pressed={sketchTool === "eraser"}
+              onClick={() => selectDrawTool("eraser")}
+              className={cn(
+                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
+                sketchTool === "eraser"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-700 hover:bg-slate-100",
+              )}
+              title={zh ? "橡皮擦（點擊或劃過筆跡即可擦除）" : "Rubber / eraser (click or swipe strokes)"}
+            >
+              <Eraser className="size-3.5" aria-hidden="true" />
+              <span>{zh ? "橡皮擦" : "Rubber"}</span>
+            </button>
+
+            <span className="mx-0.5 h-4 w-px bg-slate-200" aria-hidden="true" />
+
+            {(["red", "blue", "black"] as const).map((colorKey) => {
+              const info = SKETCH_COLORS[colorKey];
+              const isSelected = sketchTool !== "eraser" && sketchColor === colorKey;
+              return (
+                <button
+                  key={colorKey}
+                  type="button"
+                  data-testid={`sketch-color-${colorKey}`}
+                  aria-label={zh ? info.zh : info.en}
+                  aria-pressed={isSelected}
+                  onClick={() => selectColor(colorKey)}
+                  className={cn(
+                    "inline-flex size-6 items-center justify-center rounded-full border transition-transform",
+                    isSelected
+                      ? "scale-110 border-slate-900 ring-2 ring-slate-900/20"
+                      : "border-slate-200 hover:scale-105",
+                    sketchTool === "eraser" ? "opacity-55" : undefined,
+                  )}
+                >
+                  <span
+                    className="size-3.5 rounded-full"
+                    style={{ backgroundColor: info.hex }}
+                  />
+                </button>
+              );
+            })}
+
+            <span className="mx-0.5 h-4 w-px bg-slate-200" aria-hidden="true" />
+
+            <button
+              type="button"
+              data-testid="sketch-undo"
+              disabled={history.length === 0}
+              onClick={handleUndo}
+              className="inline-flex size-7 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
+              aria-label={zh ? "復原上一步" : "Undo"}
+              title={zh ? "復原 (Ctrl/Cmd+Z)" : "Undo (Ctrl/Cmd+Z)"}
+            >
+              <Undo2 className="size-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              data-testid="sketch-clear"
+              disabled={strokes.length === 0}
+              onClick={handleClearSketch}
+              className="inline-flex size-7 items-center justify-center rounded-full text-slate-700 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-35"
+              aria-label={zh ? "清空草稿" : "Clear sketch"}
+              title={zh ? "清空全部筆跡" : "Clear all strokes"}
+            >
+              <Trash2 className="size-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              data-testid="sketch-done"
+              onClick={toggleSketchMode}
+              className="inline-flex h-7 items-center gap-1 rounded-full bg-emerald-700 px-2.5 text-xs font-medium text-white hover:bg-emerald-800"
+            >
+              <Check className="size-3.5" aria-hidden="true" />
+              <span>{zh ? "完成" : "Done"}</span>
+            </button>
+          </div>
+        ) : null}
+
+        {sketchMode && strokes.length === 0 && !draftStroke ? (
+          <div className="pointer-events-none absolute bottom-2 left-1/2 z-10 -translate-x-1/2 rounded-full border border-emerald-200/80 bg-emerald-50/95 px-3 py-0.5 text-[11px] font-medium whitespace-nowrap text-emerald-900 shadow-2xs">
+            {zh
+              ? "直接在圖上畫線或標角 · 直線會自動吸附頂點 · 橡皮擦劃過即擦"
+              : "Draw or mark directly · Line snaps to vertices · Swipe rubber to erase"}
+          </div>
+        ) : null}
+
         <div
           style={{
             transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
@@ -879,6 +1355,7 @@ export function LabFigureCanvas({
               dangerouslySetInnerHTML={{ __html: model.svg }}
             />
             <svg
+              ref={svgRef}
               viewBox={model.viewBox}
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               aria-hidden="true"
@@ -911,6 +1388,64 @@ export function LabFigureCanvas({
                     dualMarkSegments={dualMarkSegments}
                   />
                 </g>
+              ) : null}
+
+              {(sketchMode || showUserSketch) && allRenderedStrokes.length > 0 ? (
+                <g className="lab-sketch-layer">
+                  {allRenderedStrokes.map((stroke) => {
+                    const colorHex = SKETCH_COLORS[stroke.color].hex;
+                    if (stroke.kind === "line") {
+                      return (
+                        <line
+                          key={stroke.id}
+                          x1={stroke.a.x}
+                          y1={stroke.a.y}
+                          x2={stroke.b.x}
+                          y2={stroke.b.y}
+                          stroke={colorHex}
+                          strokeWidth={2.8}
+                          strokeLinecap="round"
+                        />
+                      );
+                    }
+                    return (
+                      <path
+                        key={stroke.id}
+                        d={pointsToSmoothSvgPath(stroke.points)}
+                        fill="none"
+                        stroke={colorHex}
+                        strokeWidth={2.8}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    );
+                  })}
+                </g>
+              ) : null}
+
+              {sketchMode && sketchTool === "line" && snappedVertexPoint ? (
+                <g className="lab-sketch-snap-indicator">
+                  <circle
+                    cx={snappedVertexPoint.x}
+                    cy={snappedVertexPoint.y}
+                    r={7}
+                    fill="rgba(5, 150, 105, 0.16)"
+                    stroke="#059669"
+                    strokeWidth={2}
+                  />
+                </g>
+              ) : null}
+
+              {sketchMode && sketchTool === "eraser" && hoverCursor ? (
+                <circle
+                  cx={hoverCursor.x}
+                  cy={hoverCursor.y}
+                  r={eraserRadiusSvg}
+                  fill="rgba(239, 68, 68, 0.08)"
+                  stroke="#ef4444"
+                  strokeWidth={1.6}
+                  strokeDasharray="3 2"
+                />
               ) : null}
             </svg>
           </div>

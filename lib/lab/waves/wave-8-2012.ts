@@ -51,7 +51,7 @@ export const WAVE_8_2012: LabPrototype[] = [
         highlightId: "h-given-bpq",
         persistentOverlay: {
           angles: [
-            { vertex: "P", arm1: "B", arm2: "Q", tone: "primary", label: "12°", radius: 78, labelOffset: [-188, -14] },
+            { vertex: "P", arm1: "B", arm2: "Q", tone: "primary", label: "12°", radius: 78, labelOffset: [-34, 22] },
           ],
         },
       },
@@ -340,7 +340,7 @@ export const WAVE_8_2012: LabPrototype[] = [
       "h-given-bpq": {
         id: "h-given-bpq",
         caption: { "zh-HK": "題幹直接資料：$\\angle BPQ = 12^{\\circ}$", en: "Direct stem data: $\\angle BPQ = 12^{\\circ}$" },
-        angles: [{ vertex: "P", arm1: "B", arm2: "Q", tone: "primary", label: "12°", radius: 78, labelOffset: [-188, -14] }],
+        angles: [{ vertex: "P", arm1: "B", arm2: "Q", tone: "primary", label: "12°", radius: 78, labelOffset: [-34, 22] }],
       },
       "h-t-obp": {
         id: "h-t-obp",

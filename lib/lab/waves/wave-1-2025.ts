@@ -196,12 +196,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$\\angle BEC = 96^{\\circ}$ & $\\angle CDT = 41^{\\circ}$ converge in $\\triangle ADE$",
         },
         translation: {
-          "zh-HK": "在 $\\triangle ADE$ 裡 $96^{\\circ}$ 與 $41^{\\circ}$ 全齊了！立刻求出 $\\angle ADE = 43^{\\circ}$，再從直徑直角減去即得所求。",
-          en: "Inside $\\triangle ADE$, $96^{\\circ}$ and $41^{\\circ}$ yield $\\angle ADE = 43^{\\circ}$, giving $\\angle CDE = 90^{\\circ} - 43^{\\circ}$.",
+          "zh-HK": "在 $\\triangle ADE$ 裡已有 $\\angle AED = 96^{\\circ}$ 與 $\\angle DAE = 41^{\\circ}$，用內角和即可鎖定 $\\angle ADE$，再從直徑直角 $90^{\\circ}$ 減去即得所求 $\\angle CDE$。",
+          en: "Inside $\\triangle ADE$, $\\angle AED = 96^{\\circ}$ and $\\angle DAE = 41^{\\circ}$ determine $\\angle ADE$ by angle sum, and subtracting it from $90^{\\circ}$ gives $\\angle CDE$.",
         },
         figureAction: {
-          "zh-HK": "在 $\\triangle ADE$ 用內角和出 $43^{\\circ}$，並由 $90^{\\circ}$ 減掉得出答案",
-          en: "Use angle sum of $\\triangle ADE$ then subtract from $90^{\\circ}$",
+          "zh-HK": "在 $\\triangle ADE$ 用內角和鎖定 $\\angle ADE$，再由 $90^{\\circ}$ 減去即得 $\\angle CDE$",
+          en: "Use angle sum of $\\triangle ADE$ for $\\angle ADE$, then subtract from $90^{\\circ}$",
         },
         highlightId: "h-s2-tri-ade",
         reasonChips: [
@@ -230,6 +230,11 @@ export const WAVE_1_2025: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "轉化目標：先求隔壁的 $\\angle ADE$",
           en: "Shifted goal: find adjacent angle $\\angle ADE$",
+        },
+        reasoning: {
+          from: { "zh-HK": "直徑 AC，連輔助弦 AD", en: "Diameter AC with auxiliary chord AD" },
+          theorem: { "zh-HK": "半圓上的圓周角 (∠ in semi-circle)", en: "∠ in semi-circle" },
+          to: { "zh-HK": "∠ADC = 90° ⇒ ∠CDE = 90° − ∠ADE", en: "∠ADC = 90° ⇒ ∠CDE = 90° − ∠ADE" },
         },
         highlightId: "h-s3-q38-l0",
         reasonChips: [
@@ -263,6 +268,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "兩隻角分別直接對接切線與對頂角",
           en: "Both link straight to tangent and intersection givens",
         },
+        reasoning: {
+          from: { "zh-HK": "△ADE 中另外兩隻內角 ∠DAE 與 ∠AED", en: "Other two angles ∠DAE & ∠AED in △ADE" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △ADE)", en: "∠ sum of △ADE" },
+          to: { "zh-HK": "∠ADE = 180° − ∠DAE − ∠AED", en: "∠ADE = 180° − ∠DAE − ∠AED" },
+        },
         highlightId: "h-s2-tri-ade",
         reasonChips: [
           {
@@ -286,6 +296,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "用「交錯弓形的圓周角」：$\\angle CAD = \\angle CDT = 41^{\\circ}$，立刻搞定！",
           en: "By angle in the alternate segment: $\\angle CAD = \\angle CDT = 41^{\\circ}$!",
         },
+        reasoning: {
+          from: { "zh-HK": "切線 TD 於 D、弦 CD 與輔助弦 AD；∠CDT = 41°", en: "Tangent TD at D, chord CD & AD; ∠CDT = 41°" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment)", en: "∠ in alt. segment" },
+          to: { "zh-HK": "∠CAD = ∠CDT = 41°", en: "∠CAD = ∠CDT = 41°" },
+        },
         highlightId: "h-alt-seg",
         reasonChips: [
           {
@@ -308,6 +323,11 @@ export const WAVE_1_2025: LabPrototype[] = [
         move: {
           "zh-HK": "對頂角相等：$\\angle AED = \\angle BEC = 96^{\\circ}$，兩支線全部閉合！",
           en: "Vertically opposite angles: $\\angle AED = \\angle BEC = 96^{\\circ}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直線 AC 與 BD 相交於 E；∠BEC = 96°", en: "Lines AC & BD intersect at E; ∠BEC = 96°" },
+          theorem: { "zh-HK": "對頂角 (vert. opp. ∠s)", en: "vert. opp. ∠s" },
+          to: { "zh-HK": "∠AED = ∠BEC = 96°", en: "∠AED = ∠BEC = 96°" },
         },
         highlightId: "h-vert-opp",
         reasonChips: [
@@ -761,12 +781,12 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$\\angle RTS = \\angle URV = 33^{\\circ}$ (join $TV$, let $\\angle VTR = x$)",
         },
         translation: {
-          "zh-HK": "連輔助弦 $TV$ 並設 $\\angle VTR = x$：同弓形圓周角得 $\\angle VTU = \\angle URV = 33^{\\circ}$ 與 $\\angle VUR = \\angle VTR = x$，再用內錯角與角平分線得 $\\angle URT = \\angle SRT = x$，圓內接四邊形 $RSTU$ 對角 $\\angle SRU = 2x$ 與 $\\angle STU = x + 66^{\\circ}$ 立即互補！",
-          en: "Join $TV$ and let $\\angle VTR = x$: same-segment angles give $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$, then parallel chords + bisector yield $\\angle URT = \\angle SRT = x$, closing cyclic quad $RSTU$ ($2x + x + 66^{\\circ} = 180^{\\circ}$)!",
+          "zh-HK": "連輔助弦 $TV$ 並設 $\\angle VTR = x$：同弓形圓周角得 $\\angle VTU = \\angle URV = 33^{\\circ}$ 與 $\\angle VUR = \\angle VTR = x$，再用內錯角與角平分線得 $\\angle URT = \\angle SRT = x$，令圓內接四邊形 $RSTU$ 兩隻對角 $\\angle SRU = 2x$ 與 $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$ 立即互補！",
+          en: "Join $TV$ and let $\\angle VTR = x$: same-segment angles give $\\angle VTU = 33^{\\circ}$ and $\\angle VUR = x$, then parallel chords + bisector yield $\\angle URT = \\angle SRT = x$, so opposite angles $\\angle SRU = 2x$ and $\\angle STU = 33^{\\circ} + x + 33^{\\circ}$ in cyclic quad $RSTU$ sum to $180^{\\circ}$!",
         },
         figureAction: {
-          "zh-HK": "連弦 $TV$ 並閉合圓內接四邊形 $RSTU$ 對角 $2x$ 與 $x + 66^{\\circ}$",
-          en: "Join $TV$ and pair opposite angles $2x$ and $x + 66^{\\circ}$ in cyclic quad $RSTU$",
+          "zh-HK": "連弦 $TV$，配對圓內接四邊形 $RSTU$ 的一對對角 $\\angle SRU$（$2x$）與 $\\angle STU$",
+          en: "Join $TV$ and pair opposite angles $\\angle SRU$ ($2x$) and $\\angle STU$ in cyclic quad $RSTU$",
         },
         highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
@@ -799,6 +819,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "需要先解構頂點 $T$ 的 $\\angle RTU$ 與頂點 $R$ 的 $\\angle URT$",
           en: "Express $\\angle RTU$ at $T$ and $\\angle URT$ at $R$",
         },
+        reasoning: {
+          from: { "zh-HK": "△URT 的另外兩隻內角 ∠RTU 與 ∠URT", en: "Other two angles ∠RTU & ∠URT in △URT" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △URT)", en: "∠ sum of △URT" },
+          to: { "zh-HK": "∠RUT = 180° − ∠RTU − ∠URT", en: "∠RUT = 180° − ∠RTU − ∠URT" },
+        },
         highlightId: "h-s3-q22-l0",
         reasonChips: [
           {
@@ -827,6 +852,11 @@ export const WAVE_1_2025: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "已將 $\\angle RTU$ 表示成 $x + 33^{\\circ}$，接著把 $x$ 搬往 $\\angle URT$",
           en: "Now $\\angle RTU = x + 33^{\\circ}$; transfer $x$ toward $\\angle URT$",
+        },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 TV，設 ∠VTR = x；同弧 UV 上 ∠URV = 33°", en: "Join TV, let ∠VTR = x; ∠URV = 33° on arc UV" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "∠s in the same segment" },
+          to: { "zh-HK": "∠VTU = 33° ⇒ ∠RTU = x + 33°", en: "∠VTU = 33° ⇒ ∠RTU = x + 33°" },
         },
         highlightId: "h-same-seg-tv",
         reasonChips: [
@@ -865,6 +895,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "已有 $\\angle VUR = x$，下一步配合 $RT \\parallel VU$ 推出 $\\angle URT$ 與 $\\angle SRT$",
           en: "With $\\angle VUR = x$, use $RT \\parallel VU$ to deduce $\\angle URT$ and $\\angle SRT$",
         },
+        reasoning: {
+          from: { "zh-HK": "∠VTR = x 與 ∠VUR 同對弧 VR", en: "∠VTR = x & ∠VUR subtend the same arc VR" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "∠s in the same segment" },
+          to: { "zh-HK": "∠VUR = ∠VTR = x", en: "∠VUR = ∠VTR = x" },
+        },
         highlightId: "h-s3-q22-vur",
         reasonChips: [
           {
@@ -894,6 +929,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "圖中各角都已用 $x$ 表達，只差列出方程解出 $x$",
           en: "All required angles are in terms of $x$; close the equation to solve $x$",
         },
+        reasoning: {
+          from: { "zh-HK": "∠VUR = x、RT ∥ VU 及 RT 平分 ∠SRU", en: "∠VUR = x, RT ∥ VU & RT bisects ∠SRU" },
+          theorem: { "zh-HK": "平行線內錯角 + 角平分線 (alt. ∠s, RT ∥ VU + bisector)", en: "alt. ∠s, RT ∥ VU + angle bisector" },
+          to: { "zh-HK": "∠URT = ∠SRT = x ⇒ ∠SRU = 2x", en: "∠URT = ∠SRT = x ⇒ ∠SRU = 2x" },
+        },
         highlightId: "h-s3-q22-urt-srt",
         reasonChips: [
           {
@@ -921,8 +961,13 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "In cyclic quad $RSTU$: $\\angle SRU = 2x$ sits opposite $\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU$ — what is $\\angle STU$?",
         },
         move: {
-          "zh-HK": "$\\angle STU = 33^{\\circ} + x + 33^{\\circ} = x + 66^{\\circ}$！由圓內接四邊形對角互補得 $2x + (x + 66^{\\circ}) = 180^{\\circ} \\implies x = 38^{\\circ}$，全部倒推閉合！",
-          en: "$\\angle STU = 33^{\\circ} + x + 33^{\\circ} = x + 66^{\\circ}$; opposite angles sum to $180^{\\circ}$: $2x + (x + 66^{\\circ}) = 180^{\\circ} \\implies x = 38^{\\circ}$!",
+          "zh-HK": "$\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU = 33^{\\circ} + x + 33^{\\circ}$！由圓內接四邊形對角互補列方程 $\\angle SRU + \\angle STU = 180^{\\circ}$ 即可唯一解出 $x$，全部倒推閉合！",
+          en: "$\\angle STU = \\angle RTS + \\angle VTR + \\angle VTU = 33^{\\circ} + x + 33^{\\circ}$; opposite angles of cyclic quad $RSTU$ sum to $180^{\\circ}$, forming one linear equation to solve $x$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 RSTU 對角 ∠SRU = 2x 與 ∠STU = 33° + x + 33°", en: "Cyclic quad RSTU: ∠SRU = 2x & ∠STU = 33° + x + 33°" },
+          theorem: { "zh-HK": "圓內接四邊形對角互補 (opp. ∠s, cyclic quad.)", en: "opp. ∠s, cyclic quad." },
+          to: { "zh-HK": "列方程 ∠SRU + ∠STU = 180° 鎖定 x", en: "Set ∠SRU + ∠STU = 180° to solve x" },
         },
         highlightId: "h-s2-cyclic-rstu",
         reasonChips: [
@@ -1443,18 +1488,18 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$\\mathrm{Area}(\\triangle ADE) = 150\\text{ cm}^2$ (with $\\angle AED = 90^{\\circ}$ and $AE = 20$)",
         },
         translation: {
-          "zh-HK": "直角三角形面積就是兩直角邊乘積的一半！$150 = \\frac{1}{2}(20)(DE)$ 立即解出 $DE=15$，再用畢氏定理得 $AD=25$！",
-          en: "Area of a right triangle equals $\\frac{1}{2} \\times \\text{leg}_1 \\times \\text{leg}_2$: $150 = \\frac{1}{2}(20)(DE)$ unlocks $DE=15$, and Pythagoras gives $AD=25$!",
+          "zh-HK": "直角三角形面積就是兩直角邊乘積的一半！由 $\\frac{1}{2}(AE)(DE) = 150$ 與已知 $AE = 20$ 即可解出另一直角邊 $DE$，再由畢氏定理求出斜邊 $AD$！",
+          en: "Area of a right triangle equals $\\frac{1}{2} \\times \\text{leg}_1 \\times \\text{leg}_2$: combining $\\frac{1}{2}(AE)(DE) = 150$ with $AE = 20$ unlocks leg $DE$, and Pythagoras then yields hypotenuse $AD$!",
         },
         figureAction: {
-          "zh-HK": "把 $\\triangle ADE$ 三邊 $20, 15, 25$（3-4-5 放大 5 倍）全部補齊",
-          en: "Complete all three sides ($20, 15, 25$) of right $\\triangle ADE$",
+          "zh-HK": "由面積 $150$ 與 $AE = 20$ 順勢解出 $\\triangle ADE$ 其餘兩邊 $DE$ 與斜邊 $AD$",
+          en: "Use Area $= 150$ and $AE = 20$ to unlock the remaining sides $DE$ and $AD$ of right $\\triangle ADE$",
         },
         highlightId: "h-s2-area",
         reasonChips: [
           {
             id: "rc-q21-25-t1",
-            label: { "zh-HK": "直角 △ 面積與畢氏定理 (15, 20, 25)", en: "Area & Pyth. theorem (15, 20, 25)" },
+            label: { "zh-HK": "直角 △ 面積與畢氏定理（求 DE 與 AD）", en: "Right △ area & Pyth. theorem (DE, AD)" },
             highlightId: "h-s2-area",
           },
         ],
@@ -1518,6 +1563,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "怎樣用大三角形 $\\triangle AED$ 來求小直角邊 $EG$？",
           en: "Link $\\triangle EGD$ to $\\triangle AED$ via similarity",
         },
+        reasoning: {
+          from: { "zh-HK": "點 E 到邊 CD 的垂直距離（作垂足 G）", en: "Perp. distance from E to CD (drop foot G)" },
+          theorem: { "zh-HK": "作垂線構造直角三角形 (EG ⊥ CD)", en: "Construct perpendicular EG ⊥ CD" },
+          to: { "zh-HK": "轉化目標：求直角 △EGD 的直角邊 EG", en: "Goal becomes leg EG of right △EGD" },
+        },
         highlightId: "h-draw-eg",
         reasonChips: [
           {
@@ -1552,6 +1602,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "從面積 $150$ 與 $AE=20$ 推出 $DE$ 與 $AD$",
           en: "Compute $DE$ and $AD$ from Area $= 150$",
         },
+        reasoning: {
+          from: { "zh-HK": "∠EGD = ∠AED = 90°；長方形角 D 互餘得 ∠EDG = ∠EAD", en: "∠EGD = ∠AED = 90°; ∠EDG = ∠EAD at corner D" },
+          theorem: { "zh-HK": "相似三角形 + 對應邊成比例 (AAA + corr. sides, ∼ △s)", en: "AAA + corr. sides, ∼ △s" },
+          to: { "zh-HK": "EG / DE = DE / AD（轉求 DE 與 AD）", en: "EG / DE = DE / AD (need DE & AD)" },
+        },
         highlightId: "h-s3-sim-egd",
         reasonChips: [
           {
@@ -1565,14 +1620,19 @@ export const WAVE_1_2025: LabPrototype[] = [
         id: "q21-25-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "由已知直接求出 $DE=15$ 與 $AD=25$", en: "Solve $DE=15$ & $AD=25$" },
+        targetExpr: { "zh-HK": "由已知鎖定直角 $\\triangle ADE$ 的 $DE$ 與 $AD$", en: "Determine $DE$ and $AD$ in right $\\triangle ADE$" },
         questionPrompt: {
           "zh-HK": "題目給了直角邊 $AE=20$ 及面積 $150$，如何算出另一直角邊 $DE$ 與斜邊 $AD$？",
           en: "With leg $AE=20$ and area $150$, how do we get leg $DE$ and hypotenuse $AD$?",
         },
         move: {
-          "zh-HK": "$\\frac{1}{2}(20)(DE)=150 \\implies DE=15$；畢氏定理得 $AD = \\sqrt{20^2+15^2} = 25$，全題秒解 $EG = \\frac{15^2}{25} = 9$！",
-          en: "$\\frac{1}{2}(20)(DE)=150 \\implies DE=15$; Pythagoras gives $AD=25$, so $EG=\\frac{15^2}{25}=9$!",
+          "zh-HK": "先由直角三角形面積 $\\frac{1}{2}(AE)(DE) = 150$（$AE = 20$）解出 $DE$，再於直角 $\\triangle ADE$ 套畢氏定理 $AD = \\sqrt{AE^2 + DE^2}$，即可回頂層代入 $EG = \\frac{DE^2}{AD}$ 完成全題！",
+          en: "Use right-triangle area $\\frac{1}{2}(AE)(DE) = 150$ ($AE = 20$) to unlock $DE$, then apply Pythagoras $AD = \\sqrt{AE^2 + DE^2}$ — everything needed for $EG = \\frac{DE^2}{AD}$ is now closed!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直角 △ADE 中 AE = 20、∠AED = 90° 且面積 = 150 cm²", en: "Right △ADE with AE = 20, ∠AED = 90° & Area = 150 cm²" },
+          theorem: { "zh-HK": "三角形面積公式 + 畢氏定理 (Area of △ + Pyth. theorem)", en: "Area of △ + Pyth. theorem" },
+          to: { "zh-HK": "先鎖定 DE 再求出斜邊 AD", en: "Determine leg DE, then hypotenuse AD" },
         },
         highlightId: "h-tri-ade-sides",
         reasonChips: [
@@ -1934,8 +1994,8 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "$WX=65,\\ WZ=25,\\ XZ=60$",
         },
         translation: {
-          "zh-HK": "三個數正好都是 $5$ 的倍數：$25=5\\times 5,\\ 60=5\\times 12,\\ 65=5\\times 13$！用「畢氏定理的逆定理」馬上驗出 $\\angle XZW = 90^{\\circ}$（垂線）！",
-          en: "Notice $25, 60, 65$ is $5\\times(5, 12, 13)$! By the converse of Pythagoras' theorem, $\\angle XZW = 90^{\\circ}$ (so $XZ \\perp WY$)!",
+          "zh-HK": "$\\triangle WXZ$ 已知全部三邊 $WZ = 25,\\ XZ = 60,\\ WX = 65$，馬上檢驗兩短邊平方和是否等於最長邊平方（$WZ^2 + XZ^2 = WX^2$），用「畢氏定理的逆定理」即可驗出 $\\angle XZW = 90^{\\circ}$（垂線）！",
+          en: "With all three sides $WZ = 25,\\ XZ = 60,\\ WX = 65$ of $\\triangle WXZ$ given, test whether $WZ^2 + XZ^2 = WX^2$ — the converse of Pythagoras' theorem unlocks $\\angle XZW = 90^{\\circ}$ ($XZ \\perp WY$)!",
         },
         figureAction: {
           "zh-HK": "在點 $Z$ 兩側亮出隱藏直角 $\\angle XZW = \\angle XZY = 90^{\\circ}$",
@@ -1992,6 +2052,11 @@ export const WAVE_1_2025: LabPrototype[] = [
           "zh-HK": "分兩支驗證這兩個隱藏直角（從題幹已知推出）",
           en: "Split into two branches to prove both right angles",
         },
+        reasoning: {
+          from: { "zh-HK": "兩個直角 ∠XZY = 90° 與 ∠WXY = 90°（互餘角相等）", en: "Both right angles ∠XZY = 90° & ∠WXY = 90°" },
+          theorem: { "zh-HK": "子母直角相似 + 對應邊成比例 (AAA + corr. sides, ∼ △s)", en: "AAA (△WXZ ∼ △XYZ) + corr. sides" },
+          to: { "zh-HK": "XY / WX = XZ / WZ（鎖定 XY）", en: "XY / WX = XZ / WZ (solve XY)" },
+        },
         highlightId: "h-s3-q18-l0",
         reasonChips: [
           {
@@ -2012,8 +2077,13 @@ export const WAVE_1_2025: LabPrototype[] = [
           en: "Left $\\triangle WXZ$ has all three sides $25, 60, 65$. How do we test for $90^{\\circ}$?",
         },
         move: {
-          "zh-HK": "$25^2 + 60^2 = 4225 = 65^2$，「畢氏定理的逆定理」確認 $\\angle XZW = 90^{\\circ}$（從已知直接成立）！",
-          en: "$25^2 + 60^2 = 65^2$, so converse of Pythagoras confirms $\\angle XZW = 90^{\\circ}$!",
+          "zh-HK": "檢驗 $WZ^2 + XZ^2 = WX^2$（即 $25^2 + 60^2 = 65^2$），由「畢氏定理的逆定理」確認 $\\angle XZW = \\angle XZY = 90^{\\circ}$（從已知直接成立）！",
+          en: "Check $WZ^2 + XZ^2 = WX^2$ (using $25, 60, 65$): the converse of Pythagoras' theorem confirms $\\angle XZW = \\angle XZY = 90^{\\circ}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "△WXZ 三邊 WZ = 25、XZ = 60、WX = 65", en: "Sides WZ = 25, XZ = 60, WX = 65 of △WXZ" },
+          theorem: { "zh-HK": "畢氏定理的逆定理 (converse of Pyth. theorem)", en: "converse of Pyth. theorem" },
+          to: { "zh-HK": "∠XZW = ∠XZY = 90°", en: "∠XZW = ∠XZY = 90°" },
         },
         highlightId: "h-converse",
         reasonChips: [
@@ -2037,6 +2107,11 @@ export const WAVE_1_2025: LabPrototype[] = [
         move: {
           "zh-HK": "配公共角 $\\angle Y$，「兩邊成比例且夾角相等」得 $\\triangle WXY \\sim \\triangle XZY \\implies \\angle WXY = \\angle XZY = 90^{\\circ}$！",
           en: "With common angle $\\angle Y$, $\\triangle WXY \\sim \\triangle XZY$ (SAS), so $\\angle WXY = 90^{\\circ}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "WY : XY = XY : YZ 與公共角 ∠Y", en: "WY : XY = XY : YZ & common ∠Y" },
+          theorem: { "zh-HK": "兩邊成比例且夾角相等 (ratio of 2 sides, inc. ∠)", en: "ratio of 2 sides, inc. ∠" },
+          to: { "zh-HK": "△WXY ∼ △XZY ⇒ ∠WXY = ∠XZY = 90°", en: "△WXY ∼ △XZY ⇒ ∠WXY = ∠XZY = 90°" },
         },
         highlightId: "h-sas-sim",
         reasonChips: [

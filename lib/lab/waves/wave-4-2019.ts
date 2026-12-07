@@ -140,18 +140,18 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Adjacent angles $\\angle DAE = 22^{\\circ}$ and $\\angle EAT = 38^{\\circ}$ at $A$",
         },
         translation: {
-          "zh-HK": "兩隻相鄰的小角在切點 $A$ 拼成完整的大切線弦夾角 $\\angle DAT = 22^{\\circ} + 38^{\\circ} = 60^{\\circ}$——這正正就是切線 $AT$ 與弦 $AD$ 夾出的角！",
-          en: "Combining the two adjacent slices at $A$ creates the full tangent-chord angle $\\angle DAT = 22^{\\circ} + 38^{\\circ} = 60^{\\circ}$ between tangent $AT$ and chord $AD$!",
+          "zh-HK": "兩隻相鄰的小角在切點 $A$ 拼成完整的大切線弦夾角 $\\angle DAT = \\angle DAE + \\angle EAT$——這正正就是切線 $AT$ 與弦 $AD$ 夾出的角！",
+          en: "Combining the two adjacent slices at $A$ creates the full tangent-chord angle $\\angle DAT = \\angle DAE + \\angle EAT$ between tangent $AT$ and chord $AD$!",
         },
         figureAction: {
-          "zh-HK": "把 $22^{\\circ}$ 與 $38^{\\circ}$ 合併為外層大弧 $\\angle DAT = 60^{\\circ}$",
-          en: "Combine $22^{\\circ} + 38^{\\circ}$ into outer arc $\\angle DAT = 60^{\\circ}$",
+          "zh-HK": "把 $\\angle DAE$ 與 $\\angle EAT$ 合併為外層大弧 $\\angle DAT$",
+          en: "Combine $\\angle DAE$ and $\\angle EAT$ into outer arc $\\angle DAT$",
         },
         highlightId: "h-t-merge-dat",
         reasonChips: [
           {
             id: "rc-19q39-t2",
-            label: { "zh-HK": "在頂點 A 合併夾角 (∠DAT = 60°)", en: "Merge at A (∠DAT = 60°)" },
+            label: { "zh-HK": "在頂點 A 合併夾角 (∠DAT = ∠DAE + ∠EAT)", en: "Merge at A (∠DAT)" },
             highlightId: "h-t-merge-dat",
           },
         ],
@@ -159,22 +159,22 @@ export const WAVE_4_2019: LabPrototype[] = [
       {
         id: "t-tan-ta",
         cue: {
-          "zh-HK": "切線 $TA$ 與弦 $AD$ 夾出 $\\angle DAT = 60^{\\circ}$",
-          en: "Tangent $TA$ and chord $AD$ form $\\angle DAT = 60^{\\circ}$",
+          "zh-HK": "切線 $TA$ 與弦 $AD$ 夾出 $\\angle DAT$",
+          en: "Tangent $TA$ and chord $AD$ form $\\angle DAT$",
         },
         translation: {
-          "zh-HK": "大功告成！由「交錯弓形的圓周角」，弦 $AD$ 對面圓周上的 $\\angle ABD$ 立刻等於 $\\angle DAT = 60^{\\circ}$！此時目標所在 $\\triangle ABD$ 已有 $64^{\\circ}$ 與 $60^{\\circ}$，直接算內角和！",
-          en: "Angle in the alternate segment carries $\\angle DAT = 60^{\\circ}$ straight onto $\\angle ABD$, giving two known angles ($64^{\\circ}, 60^{\\circ}$) inside target $\\triangle ABD$!",
+          "zh-HK": "大功告成！由「交錯弓形的圓周角」，弦 $AD$ 對面圓周上的 $\\angle ABD$ 立刻等於 $\\angle DAT$！此時目標所在 $\\triangle ABD$ 已有已知角 $\\angle BAD = 64^{\\circ}$ 與剛搬來的 $\\angle ABD$，直接用三角形內角和即可求解！",
+          en: "Angle in the alternate segment carries $\\angle DAT$ straight onto $\\angle ABD$, giving both $\\angle BAD = 64^{\\circ}$ and $\\angle ABD$ inside target $\\triangle ABD$!",
         },
         figureAction: {
-          "zh-HK": "把 $60^{\\circ}$ 搬進 $\\triangle ABD$ 的頂點 $B$，最後內角和得 $56^{\\circ}$",
-          en: "Carry $60^{\\circ}$ onto $\\angle ABD$, then angle sum of $\\triangle ABD$",
+          "zh-HK": "把 $\\angle DAT$ 搬進 $\\triangle ABD$ 的頂點 $B$，最後用內角和求 $\\angle ADB$",
+          en: "Carry $\\angle DAT$ onto $\\angle ABD$, then use angle sum of $\\triangle ABD$",
         },
         highlightId: "h-t-tan-ta",
         reasonChips: [
           {
             id: "rc-19q39-t3",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠ABD = 60°)", en: "∠ in alt. segment (60°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠ABD = ∠DAT)", en: "∠ in alt. segment (∠ABD = ∠DAT)" },
             highlightId: "h-t-tan-ta",
           },
         ],
@@ -200,6 +200,11 @@ export const WAVE_4_2019: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "把目標轉化為求切線弦夾角 $\\angle DAT$",
           en: "Convert $\\angle ABD$ to tangent-chord angle $\\angle DAT$",
+        },
+        reasoning: {
+          from: { "zh-HK": "△ABD 內已知 ∠BAD = 64° 與待求 ∠ABD", en: "Given ∠BAD = 64° & needed ∠ABD in △ABD" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "Angle sum of △ABD (∠ sum of △)" },
+          to: { "zh-HK": "目標角 ∠ADB", en: "Target angle ∠ADB" },
         },
         highlightId: "h-b-19q39-l0",
         reasonChips: [
@@ -230,6 +235,11 @@ export const WAVE_4_2019: LabPrototype[] = [
           "zh-HK": "由同弓形圓周角接通 $\\angle DCE = 22^{\\circ}$",
           en: "Connect to $\\angle DCE = 22^{\\circ}$ via same segment",
         },
+        reasoning: {
+          from: { "zh-HK": "切線 TA、弦 AD、∠DAE 與 ∠EAT = 38°", en: "Tangent TA, chord AD, ∠DAE & ∠EAT = 38°" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment) + 相鄰角合併", en: "∠ in alt. segment + adjacent angle sum" },
+          to: { "zh-HK": "∠ABD = ∠DAT = ∠DAE + 38°", en: "∠ABD = ∠DAT = ∠DAE + 38°" },
+        },
         highlightId: "h-t-tan-ta",
         reasonChips: [
           {
@@ -244,22 +254,27 @@ export const WAVE_4_2019: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "接通已知：$\\angle DAE = 22^{\\circ} \\implies \\angle ABD = 60^{\\circ} \\implies \\angle ADB = 56^{\\circ}$",
-          en: "Solved: $\\angle DAE = 22^{\\circ} \\implies \\angle ABD = 60^{\\circ} \\implies \\angle ADB = 56^{\\circ}$",
+          "zh-HK": "接通已知：同弧 $\\overset{\\frown}{DE}$ 得 $\\angle DAE = \\angle DCE = 22^{\\circ}$，打通全鏈",
+          en: "Connected: arc $DE$ gives $\\angle DAE = \\angle DCE = 22^{\\circ}$, completing the chain",
         },
         questionPrompt: {
-          "zh-HK": "把三個數連起來：$\\angle DAE = 22^{\\circ}$ 加 $38^{\\circ}$ 得多少？再從 $\\triangle ABD$ 減去 $64^{\\circ}$ 得多少？",
-          en: "Chain the numbers: $22^{\\circ} + 38^{\\circ} = ?$, and $180^{\\circ} - 64^{\\circ} - ? = ?$",
+          "zh-HK": "拿到 $\\angle DAE = \\angle DCE = 22^{\\circ}$ 後，怎樣一步步把 $22^{\\circ}$、$38^{\\circ}$ 與 $64^{\\circ}$ 串成求 $\\angle ADB$ 的路線？",
+          en: "Once $\\angle DAE = \\angle DCE = 22^{\\circ}$, how do $22^{\\circ}$, $38^{\\circ}$, and $64^{\\circ}$ chain together to find $\\angle ADB$?",
         },
         move: {
-          "zh-HK": "$22^{\\circ} + 38^{\\circ} = 60^{\\circ}$，搬到 $\\angle ABD = 60^{\\circ}$，最後 $180^{\\circ} - 64^{\\circ} - 60^{\\circ} = 56^{\\circ}$！",
-          en: "$22^{\\circ} + 38^{\\circ} = 60^{\\circ} = \\angle ABD$, so $\\angle ADB = 180^{\\circ} - 64^{\\circ} - 60^{\\circ} = 56^{\\circ}$!",
+          "zh-HK": "由「同弓形內的圓周角」得 $\\angle DAE = 22^{\\circ}$，與 $\\angle EAT = 38^{\\circ}$ 合併得 $\\angle DAT$，搬到 $\\angle ABD$，最後於 $\\triangle ABD$ 扣去 $\\angle BAD = 64^{\\circ}$ 即解出 $\\angle ADB$！",
+          en: "Same-segment angle gives $\\angle DAE = 22^{\\circ}$; add $\\angle EAT = 38^{\\circ}$ for $\\angle DAT = \\angle ABD$, then subtract from $180^{\\circ}$ with $\\angle BAD = 64^{\\circ}$ in $\\triangle ABD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "同對劣弧 DE 的圓周角 ∠DCE = 22°", en: "Inscribed ∠DCE = 22° on minor arc DE" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "Angles in the same segment (∠s in the same segment)" },
+          to: { "zh-HK": "∠DAE = ∠DCE = 22°", en: "∠DAE = ∠DCE = 22°" },
         },
         highlightId: "h-t-same-arc-de",
         reasonChips: [
           {
             id: "rc-19q39-l2",
-            label: { "zh-HK": "同弓形 22° → 60° → 56°", en: "22° → 60° → 56°" },
+            label: { "zh-HK": "同弓形內的圓周角 (∠DAE = ∠DCE)", en: "∠s in the same segment (∠DAE)" },
             highlightId: "h-t-same-arc-de",
           },
         ],
@@ -612,18 +627,18 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Diameter $AOB$ is a straight line (three centre angles sum to $180^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "半圓的底邊 $AOB$ 是一條平直直徑，中間夾角 $\\angle COD = 48^{\\circ}$，左右兩隻圓心角剛證出相等，由「直線上的鄰角」直接平分剩下的 $132^{\\circ}$，得 $\\angle AOD = 66^{\\circ}$！",
-          en: "Along straight diameter $AOB$, $\\angle AOD + 48^{\\circ} + \\angle BOC = 180^{\\circ}$ with $\\angle AOD = \\angle BOC$ immediately gives $\\angle AOD = 66^{\\circ}$!",
+          "zh-HK": "半圓的底邊 $AOB$ 是一條平直直徑，中間夾角 $\\angle COD = 48^{\\circ}$，左右兩隻圓心角剛證出相等，由「直線上的鄰角」得 $\\angle AOD + \\angle COD + \\angle BOC = 180^{\\circ}$，可直接平分餘角求得 $\\angle AOD$！",
+          en: "Along straight diameter $AOB$, $\\angle AOD + 48^{\\circ} + \\angle BOC = 180^{\\circ}$ with $\\angle AOD = \\angle BOC$ splits the remaining angle equally to give $\\angle AOD$!",
         },
         figureAction: {
-          "zh-HK": "沿直徑 $AOB$ 算出左右兩隻相等圓心角同為 $66^{\\circ}$",
-          en: "Split remaining $132^{\\circ}$ along diameter $AOB$: $66^{\\circ}$ each",
+          "zh-HK": "沿直徑 $AOB$ 用直線上的鄰角平分餘角，鎖定 $\\angle AOD = \\angle BOC$",
+          en: "Use adjacent angles along diameter $AOB$ to split equally into $\\angle AOD = \\angle BOC$",
         },
         highlightId: "h-t-centre-eq",
         reasonChips: [
           {
             id: "rc-19q21-t2",
-            label: { "zh-HK": "直線上的鄰角 (∠AOD = 66°)", en: "adj. ∠s on st. line (66°)" },
+            label: { "zh-HK": "直線上的鄰角 (平分求 ∠AOD)", en: "adj. ∠s on st. line (find ∠AOD)" },
             highlightId: "h-t-centre-eq",
           },
         ],
@@ -631,22 +646,22 @@ export const WAVE_4_2019: LabPrototype[] = [
       {
         id: "t-centre-twice",
         cue: {
-          "zh-HK": "圓心角 $\\angle AOD = 66^{\\circ}$ 與所求 $\\angle ABD$ 同對左側劣弧 $\\overset{\\frown}{AD}$",
-          en: "Centre angle $\\angle AOD = 66^{\\circ}$ and target $\\angle ABD$ share arc $AD$",
+          "zh-HK": "圓心角 $\\angle AOD$ 與所求 $\\angle ABD$ 同對左側劣弧 $\\overset{\\frown}{AD}$",
+          en: "Centre angle $\\angle AOD$ and target $\\angle ABD$ share arc $AD$",
         },
         translation: {
-          "zh-HK": "最後一眼收尾：圓心角 $\\angle AOD$ 與圓周角 $\\angle ABD$ 站在同一段弧 $\\overset{\\frown}{AD}$ 上，由「圓心角兩倍於圓周角」把 $66^{\\circ}$ 除以 $2$ 就得到 $33^{\\circ}$！",
-          en: "Both $\\angle AOD$ (centre) and $\\angle ABD$ (circumference) stand on minor arc $\\overset{\\frown}{AD}$, so $\\angle ABD = \\frac{1}{2}(66^{\\circ}) = 33^{\\circ}$!",
+          "zh-HK": "最後一眼收尾：圓心角 $\\angle AOD$ 與圓周角 $\\angle ABD$ 站在同一段弧 $\\overset{\\frown}{AD}$ 上，由「圓心角兩倍於圓周角」知 $\\angle ABD = \\frac{1}{2}\\angle AOD$！",
+          en: "Both $\\angle AOD$ (centre) and $\\angle ABD$ (circumference) stand on minor arc $\\overset{\\frown}{AD}$, so $\\angle ABD = \\frac{1}{2}\\angle AOD$!",
         },
         figureAction: {
-          "zh-HK": "在弧 $\\overset{\\frown}{AD}$ 上對比圓心角 $66^{\\circ}$ 與目標圓周角 $33^{\\circ}$",
-          en: "Pair centre angle $66^{\\circ}$ with inscribed target $33^{\\circ}$ on arc $AD$",
+          "zh-HK": "在弧 $\\overset{\\frown}{AD}$ 上對比圓心角 $\\angle AOD$ 與目標圓周角 $\\angle ABD$（二比一）",
+          en: "Pair centre angle $\\angle AOD$ with inscribed target $\\angle ABD$ (2 : 1) on arc $AD$",
         },
         highlightId: "h-t-centre-twice",
         reasonChips: [
           {
             id: "rc-19q21-t3",
-            label: { "zh-HK": "圓心角兩倍於圓周角 (33°)", en: "∠ at centre twice ∠ at circumf." },
+            label: { "zh-HK": "圓心角兩倍於圓周角 (∠ABD = ½∠AOD)", en: "∠ at centre twice ∠ at circumf." },
             highlightId: "h-t-centre-twice",
           },
         ],
@@ -672,6 +687,11 @@ export const WAVE_4_2019: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "需沿直徑 $AOB$ 求出 $\\angle AOD$",
           en: "Need centre angle $\\angle AOD$ along diameter $AOB$",
+        },
+        reasoning: {
+          from: { "zh-HK": "同對劣弧 AD 的圓心角 ∠AOD", en: "Centre angle ∠AOD on minor arc AD" },
+          theorem: { "zh-HK": "圓心角兩倍於圓周角 (∠ at centre twice ∠ at circumf.)", en: "Angle at centre twice angle at circumference" },
+          to: { "zh-HK": "目標圓周角 ∠ABD (= ½∠AOD)", en: "Target ∠ABD (= ½∠AOD)" },
         },
         highlightId: "h-t-centre-twice",
         reasonChips: [
@@ -699,8 +719,13 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Equal chords give $\\overset{\\frown}{ADC} = \\overset{\\frown}{BCD}$; subtract shared $\\overset{\\frown}{CD}$ to get $\\overset{\\frown}{AD} = \\overset{\\frown}{BC}$, hence $\\angle AOD = \\angle BOC$!",
         },
         needsLabel: {
-          "zh-HK": "最後由直線鄰角平分 $132^{\\circ}$",
-          en: "Split $180^{\\circ} - 48^{\\circ} = 132^{\\circ}$ equally",
+          "zh-HK": "最後沿直徑 $AOB$ 由直線上的鄰角平分求出 $\\angle AOD$",
+          en: "Split $180^{\\circ} - \\angle COD$ equally along diameter $AOB$",
+        },
+        reasoning: {
+          from: { "zh-HK": "等弦 AC = BD 與中間公共弧 CD", en: "Equal chords AC = BD & shared arc CD" },
+          theorem: { "zh-HK": "等弦對等弧 (equal chords, equal arcs) + 等弧對等圓心角 (equal arcs, equal ∠s)", en: "equal chords, equal arcs + equal arcs, equal ∠s" },
+          to: { "zh-HK": "弧 AD = 弧 BC → ∠AOD = ∠BOC", en: "Arc AD = Arc BC → ∠AOD = ∠BOC" },
         },
         highlightId: "h-t-equal-arcs",
         reasonChips: [
@@ -716,22 +741,27 @@ export const WAVE_4_2019: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "合流已知：$\\angle AOD = \\frac{180^{\\circ}-48^{\\circ}}{2} = 66^{\\circ} \\implies \\angle ABD = 33^{\\circ}$",
-          en: "Solved: $\\angle AOD = 66^{\\circ} \\implies \\angle ABD = 33^{\\circ}$",
+          "zh-HK": "合流已知：沿直徑 $AOB$ 由 $\\angle COD = 48^{\\circ}$ 求 $\\angle AOD$，再減半得 $\\angle ABD$",
+          en: "Converged: diameter $AOB$ & $\\angle COD = 48^{\\circ}$ give $\\angle AOD$, then halve for $\\angle ABD$",
         },
         questionPrompt: {
-          "zh-HK": "算出 $\\angle AOD = 66^{\\circ}$ 後，最後一步除以 $2$ 得到什麼？",
-          en: "Once $\\angle AOD = 66^{\\circ}$, divide by $2$ for $\\angle ABD$!",
+          "zh-HK": "既然 $\\angle AOD = \\angle BOC$ 且中間 $\\angle COD = 48^{\\circ}$，怎樣沿直線 $AOB$ 先表達 $\\angle AOD$，再一步算出 $\\angle ABD$？",
+          en: "With $\\angle AOD = \\angle BOC$ and $\\angle COD = 48^{\\circ}$ along straight line $AOB$, how do we express $\\angle AOD$ and then $\\angle ABD$?",
         },
         move: {
-          "zh-HK": "$\\angle ABD = \\frac{66^{\\circ}}{2} = 33^{\\circ}$，零輔助線直接完工！",
-          en: "$\\angle ABD = 66^{\\circ} / 2 = 33^{\\circ}$ cleanly with zero auxiliary lines!",
+          "zh-HK": "由「直線上的鄰角」得 $\\angle AOD = \\frac{180^{\\circ} - 48^{\\circ}}{2}$，最後取其一半 $\\angle ABD = \\frac{1}{2}\\angle AOD$，零輔助線貫通全題！",
+          en: "Adjacent angles on diameter $AOB$ give $\\angle AOD = (180^{\\circ} - 48^{\\circ})/2$, then halve to get $\\angle ABD$ cleanly with zero auxiliary lines!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直徑 AOB、∠COD = 48° 與 ∠AOD = ∠BOC", en: "Diameter AOB, ∠COD = 48° & ∠AOD = ∠BOC" },
+          theorem: { "zh-HK": "直線上的鄰角 (adj. ∠s on st. line)", en: "Adjacent angles on a straight line (adj. ∠s on st. line)" },
+          to: { "zh-HK": "∠AOD = (180° − 48°) ÷ 2", en: "∠AOD = (180° − 48°) ÷ 2" },
         },
         highlightId: "h-fwd-19q21-4",
         reasonChips: [
           {
             id: "rc-19q21-l2",
-            label: { "zh-HK": "66° ÷ 2 = 33°", en: "66° ÷ 2 = 33°" },
+            label: { "zh-HK": "直線上的鄰角 → 圓心角減半", en: "adj. ∠s on st. line → halve for ∠ABD" },
             highlightId: "h-fwd-19q21-4",
           },
         ],
@@ -1069,12 +1099,12 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Parallelogram $ABCD$ containing square $AEFG$",
         },
         translation: {
-          "zh-HK": "平行四邊形送來兩大工具：(1) 底邊總份數 $AD = BC = 2 + 7 + 3 = 12$ 份且 $AD \\parallel BC$；(2) 對角線 $BD$ 將面積平分成相等兩半 $\\triangle BCD = \\triangle ABD$！正方形同時送來豎直平行邊 $EX \\parallel FY$！",
-          en: "Parallelogram $ABCD$ supplies $AD = BC = 12$ parts ($AD \\parallel BC$) and equal halves $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$; square $AEFG$ supplies vertical parallel lines $EX \\parallel FY$!",
+          "zh-HK": "平行四邊形送來兩大工具：(1) 對邊平行且等長 $AD = BC = BE + EF + FC$；(2) 對角線 $BD$ 將面積平分成相等兩半 $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$！正方形同時送來豎直平行邊 $EX \\parallel FY$！",
+          en: "Parallelogram $ABCD$ supplies $AD = BC = BE + EF + FC$ ($AD \\parallel BC$) and equal halves $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$; square $AEFG$ supplies vertical parallel lines $EX \\parallel FY$!",
         },
         figureAction: {
-          "zh-HK": "記下總底邊 $AD = 12$ 份，並把目標 $CDYF$ 視為 $\\triangle BCD - \\triangle BFY$",
-          en: "Note $AD = 12$ parts and view $CDYF$ as $\\triangle BCD - \\triangle BFY$",
+          "zh-HK": "對齊對邊總長 $AD = BC$，並把目標 $CDYF$ 視為 $\\triangle BCD - \\triangle BFY$",
+          en: "Match total edge $AD = BC$ and view $CDYF$ as $\\triangle BCD - \\triangle BFY$",
         },
         highlightId: "h-t-subtract",
         reasonChips: [
@@ -1088,22 +1118,22 @@ export const WAVE_4_2019: LabPrototype[] = [
       {
         id: "t-bf-bex-dax",
         cue: {
-          "zh-HK": "$BE : AD = 2 : 12 = 1 : 6$（右上蝴蝶 $\\triangle BEX \\sim \\triangle DAX$）",
-          en: "Ratio $BE : AD = 2 : 12 = 1 : 6$ (Butterfly $\\triangle BEX \\sim \\triangle DAX$)",
+          "zh-HK": "$BE \\parallel AD$（右上蝴蝶 $\\triangle BEX \\sim \\triangle DAX$）",
+          en: "$BE \\parallel AD$ (Butterfly $\\triangle BEX \\sim \\triangle DAX$)",
         },
         translation: {
-          "zh-HK": "因為 $BE \\parallel AD$，蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$（AAA）直接送來關鍵比例 $EX : AX = BX : XD = 1 : 6$！這份 $1:6$ 同時從已知的 $\\triangle ABX = 24$ 炸出兩個整數面積：上方 $\\triangle BEX = 4$，下方整半邊 $\\triangle ABD = 168$！",
-          en: "Since $BE \\parallel AD$, butterfly $\\triangle BEX \\sim \\triangle DAX$ gives $EX:AX = BX:XD = 1:6$. By equal heights from $\\triangle ABX = 24$, we instantly get both $\\mathrm{Area}(\\triangle BEX) = 4$ and $\\mathrm{Area}(\\triangle ABD) = 168$!",
+          "zh-HK": "因為 $BE \\parallel AD$，蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$（AAA）直接送來關鍵比例 $EX : AX = BX : XD = BE : AD$！靠這組共線段比與已知的 $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$，利用同高比就能同時推出上方 $\\mathrm{Area}(\\triangle BEX)$ 與下方整半邊 $\\mathrm{Area}(\\triangle ABD)$！",
+          en: "Since $BE \\parallel AD$, butterfly $\\triangle BEX \\sim \\triangle DAX$ (AAA) gives $EX : AX = BX : XD = BE : AD$. By equal heights from $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$, we can derive both $\\mathrm{Area}(\\triangle BEX)$ and $\\mathrm{Area}(\\triangle ABD)$!",
         },
         figureAction: {
-          "zh-HK": "在 $X$ 點鎖定 $1:6$ 蝴蝶，從 $24$ 一次讀出 $\\triangle BEX = 4$ 與 $\\triangle ABD = 168$",
-          en: "From $1:6$ butterfly at $X$, derive $\\triangle BEX = 4$ and $\\triangle ABD = 168$",
+          "zh-HK": "在 $X$ 點鎖定蝴蝶 $\\triangle BEX \\sim \\triangle DAX$，連通 $\\triangle BEX$ 與 $\\triangle ABD$",
+          en: "Lock butterfly at $X$ to link $\\triangle ABX$ to both $\\triangle BEX$ and $\\triangle ABD$",
         },
         highlightId: "h-t-bf-16",
         reasonChips: [
           {
             id: "rc-19q16-t2",
-            label: { "zh-HK": "蝴蝶相似 (1:6) + 同高面積比", en: "AAA (1:6) + equal heights" },
+            label: { "zh-HK": "蝴蝶相似 (AAA) + 同高面積比", en: "AAA butterfly + equal heights" },
             highlightId: "h-t-bf-16",
           },
         ],
@@ -1115,18 +1145,18 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Square edges $EX \\parallel FY$ create nested $\\triangle BEX \\sim \\triangle BFY$",
         },
         translation: {
-          "zh-HK": "有了 $\\triangle BEX = 4$，再看整個右上角母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）：底邊比 $BE : BF = 2 : (2+7) = 2 : 9$，面積比等於 $4 : 81$！數字 $4$ 剛好對銷，瞬間得出 $\\triangle BFY = 81$，最後 $168 - 81 = 87$！",
-          en: "With $\\mathrm{Area}(\\triangle BEX) = 4$, nested similarity $\\triangle BEX \\sim \\triangle BFY$ has ratio $BE:BF = 2:9$, so area ratio $4:81$ gives $\\mathrm{Area}(\\triangle BFY) = 81$ instantly—and $168 - 81 = 87\\text{ cm}^2$!",
+          "zh-HK": "先求得跳板 $\\mathrm{Area}(\\triangle BEX)$ 後，再看整個右上角母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）：由底邊比 $BE : BF$（其中 $BF = BE + EF$）平方放大面積，即可得 $\\mathrm{Area}(\\triangle BFY)$，最後從 $\\mathrm{Area}(\\triangle BCD)$ 減去即破案！",
+          en: "With bridge $\\mathrm{Area}(\\triangle BEX)$, nested similarity $\\triangle BEX \\sim \\triangle BFY$ (AAA) scales area by $(BF / BE)^2$ (where $BF = BE + EF$) to give $\\mathrm{Area}(\\triangle BFY)$, then subtract from $\\mathrm{Area}(\\triangle BCD)$!",
         },
         figureAction: {
-          "zh-HK": "放大母子相似 $2:9 \\implies 4 \\to 81$，再由 $168 - 81$ 得目標 $87$",
-          en: "Scale $2:9$ ($4 \\to 81$), then subtract $168 - 81 = 87$",
+          "zh-HK": "由母子相似 $\\triangle BEX \\sim \\triangle BFY$ 放大得 $\\triangle BFY$，再從 $\\triangle BCD$ 相減",
+          en: "Scale $\\triangle BEX \\sim \\triangle BFY$, then subtract $\\triangle BFY$ from $\\triangle BCD$",
         },
         highlightId: "h-t-nested",
         reasonChips: [
           {
             id: "rc-19q16-t3",
-            label: { "zh-HK": "母子相似面積比 (2:9 → 81 cm²)", en: "AAA area ratio (2:9 → 81)" },
+            label: { "zh-HK": "母子相似面積比 (△BEX ~ △BFY)", en: "AAA nested area ratio" },
             highlightId: "h-t-nested",
           },
         ],
@@ -1152,6 +1182,11 @@ export const WAVE_4_2019: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "分兩支求 $\\mathrm{Area}(\\triangle BCD)$ 與 $\\mathrm{Area}(\\triangle BFY)$",
           en: "Find $\\mathrm{Area}(\\triangle BCD)$ (A) and $\\mathrm{Area}(\\triangle BFY)$ (B)",
+        },
+        reasoning: {
+          from: { "zh-HK": "大三角形 Area(△BCD) 與右上角 Area(△BFY)", en: "Area(△BCD) & top-right Area(△BFY)" },
+          theorem: { "zh-HK": "面積補減拆解 (area subtraction)", en: "Area subtraction" },
+          to: { "zh-HK": "Area(CDYF) = Area(△BCD) − Area(△BFY)", en: "Area(CDYF) = Area(△BCD) − Area(△BFY)" },
         },
         highlightId: "h-t-subtract",
         reasonChips: [
@@ -1183,6 +1218,11 @@ export const WAVE_4_2019: LabPrototype[] = [
           "zh-HK": "沿對角線 $BD$ 找底邊比 $BX : XD$（從而得 $BX : BD$）",
           en: "Find diagonal ratio $BX : XD$ (hence $BX : BD$)",
         },
+        reasoning: {
+          from: { "zh-HK": "平行四邊形對角線 BD、Area(△ABX) = 24 cm² 與比 BX : BD", en: "Diagonal BD, Area(△ABX) = 24 cm² & ratio BX : BD" },
+          theorem: { "zh-HK": "平行四邊形對角線平分面積 + 同高三角形面積比", en: "Diagonal bisects //gram + equal-height area ratio" },
+          to: { "zh-HK": "Area(△BCD) = Area(△ABD)", en: "Area(△BCD) = Area(△ABD)" },
+        },
         highlightId: "h-fwd-19q16-2",
         reasonChips: [
           {
@@ -1198,26 +1238,31 @@ export const WAVE_4_2019: LabPrototype[] = [
         branch: "B",
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 B：由正方形 $EX \\parallel FY$ 的 $2:9$ 母子相似，把 $\\triangle BFY$ 縮回 $\\triangle BEX$",
-          en: "Branch B: shrink $\\triangle BFY$ back to $\\triangle BEX$ via $2:9$ nested similarity",
+          "zh-HK": "支線 B：由正方形 $EX \\parallel FY$ 的母子相似，把 $\\triangle BFY$ 縮回 $\\triangle BEX$",
+          en: "Branch B: shrink $\\triangle BFY$ back to $\\triangle BEX$ via nested similarity ($EX \\parallel FY$)",
         },
         questionPrompt: {
           "zh-HK": "右上角 $\\triangle BFY$ 裡哪對平行邊可以做相似三角形？縮小後對應到哪塊更靠近 $24$ 的小三角形？",
           en: "Which parallel sides create a smaller similar triangle inside $\\triangle BFY$ adjacent to $\\triangle ABX = 24$?",
         },
         move: {
-          "zh-HK": "正方形 $AEFG$ 對邊平行給出 $EX \\parallel FY$，觸發母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）！邊比 $BE : BF = 2 : (2 + 7) = 2 : 9$，面積比等於邊比平方 $4 : 81$，所以只要先找到跳板 $\\mathrm{Area}(\\triangle BEX)$！",
-          en: "Square parallel sides $EX \\parallel FY$ give $\\triangle BEX \\sim \\triangle BFY$ (AAA) with side ratio $BE : BF = 2 : 9$ and area ratio $4 : 81$, so we only need $\\mathrm{Area}(\\triangle BEX)$!",
+          "zh-HK": "正方形 $AEFG$ 對邊平行給出 $EX \\parallel FY$，觸發母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）！邊比為 $BE : BF$（其中 $BF = BE + EF$），面積比等於邊比平方，所以只要先找到跳板 $\\mathrm{Area}(\\triangle BEX)$！",
+          en: "Square parallel sides $EX \\parallel FY$ give $\\triangle BEX \\sim \\triangle BFY$ (AAA) with side ratio $BE : BF$ (where $BF = BE + EF$) and area ratio $(BE/BF)^2$, so we only need $\\mathrm{Area}(\\triangle BEX)$!",
         },
         needsLabel: {
           "zh-HK": "先求角落跳板面積 $\\mathrm{Area}(\\triangle BEX)$",
           en: "Find bridge area $\\mathrm{Area}(\\triangle BEX)$ first",
         },
+        reasoning: {
+          from: { "zh-HK": "正方形 EX ∥ FY、底邊比 BE : BF 與 Area(△BEX)", en: "Square EX ∥ FY, ratio BE : BF & Area(△BEX)" },
+          theorem: { "zh-HK": "相似三角形 (AAA) + 相似圖形面積比 (ratio of areas)", en: "Similar △s (AAA) + area ratio = (side ratio)²" },
+          to: { "zh-HK": "Area(△BFY)", en: "Area(△BFY)" },
+        },
         highlightId: "h-t-nested",
         reasonChips: [
           {
             id: "rc-19q16-l1b",
-            label: { "zh-HK": "母子相似 (2:9 → 面積比 4:81)", en: "AAA nested (2:9 → 4:81)" },
+            label: { "zh-HK": "母子相似面積比 (△BEX ~ △BFY)", en: "AAA nested area ratio" },
             highlightId: "h-t-nested",
           },
         ],
@@ -1228,26 +1273,31 @@ export const WAVE_4_2019: LabPrototype[] = [
         branch: "A",
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 A：由對邊 $AD = 12$ 份與蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$ 找 $BX : XD$",
-          en: "Branch A: find $BX : XD$ from $AD = 12$ parts & butterfly $\\triangle BEX \\sim \\triangle DAX$",
+          "zh-HK": "支線 A：由對邊 $AD = BC$ 與蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$ 找 $BX : XD$",
+          en: "Branch A: find $BX : XD$ from $AD = BC$ & butterfly $\\triangle BEX \\sim \\triangle DAX$",
         },
         questionPrompt: {
-          "zh-HK": "圖上哪兩條平行線在點 $X$ 夾出蝴蝶相似？它們的底邊份數比是多少？",
-          en: "Which parallel sides form a butterfly similarity at $X$, and what is their base ratio?",
+          "zh-HK": "圖上哪兩條平行線在點 $X$ 夾出蝴蝶相似？它們的底邊份數比怎樣由 $BE : EF : FC = 2 : 7 : 3$ 決定？",
+          en: "Which parallel sides form a butterfly similarity at $X$, and how does $BE : EF : FC = 2 : 7 : 3$ fix their base ratio?",
         },
         move: {
-          "zh-HK": "平行四邊形對邊相等且平行：$AD = BC = 2 + 7 + 3 = 12$ 份且 $BE \\parallel AD$！因此 $\\triangle BEX \\sim \\triangle DAX$（AAA），邊比 $BE : AD = 2 : 12 = 1 : 6$，立即鎖定 $BX : XD = 1 : 6$（即 $BX : BD = 1 : 7$）！",
-          en: "Opposite sides give $AD = BC = 12$ parts and $BE \\parallel AD$. Butterfly $\\triangle BEX \\sim \\triangle DAX$ (AAA) has ratio $2 : 12 = 1 : 6$, giving $BX : XD = 1 : 6$ ($BX : BD = 1 : 7$)! ",
+          "zh-HK": "平行四邊形對邊相等且平行：$AD = BC = BE + EF + FC$ 且 $BE \\parallel AD$！因此 $\\triangle BEX \\sim \\triangle DAX$（AAA），由底邊比 $BE : AD$ 即可鎖定 $BX : XD$，進而得出 $BX : BD$！",
+          en: "Opposite sides give $AD = BC = BE + EF + FC$ and $BE \\parallel AD$. Butterfly $\\triangle BEX \\sim \\triangle DAX$ (AAA) has ratio $BE : AD$, fixing $BX : XD$ and hence $BX : BD$!",
         },
         needsLabel: {
-          "zh-HK": "把 $BX : BD = 1 : 7$ 代回同高比求 $\\triangle ABD$",
-          en: "Apply $BX : BD = 1 : 7$ with equal heights",
+          "zh-HK": "把 $BX : BD$ 代回同高比求 $\\mathrm{Area}(\\triangle ABD)$",
+          en: "Apply $BX : BD$ with equal heights for $\\mathrm{Area}(\\triangle ABD)$",
+        },
+        reasoning: {
+          from: { "zh-HK": "BE ∥ AD、BE : EF : FC = 2 : 7 : 3 與 AD = BC", en: "BE ∥ AD, BE : EF : FC = 2 : 7 : 3 & AD = BC" },
+          theorem: { "zh-HK": "平行四邊形對邊 + 相似三角形 (AAA)", en: "opp. sides of //gram + similar △s (AAA)" },
+          to: { "zh-HK": "對角線段比 BX : XD 與 BX : BD", en: "Diagonal ratios BX : XD & BX : BD" },
         },
         highlightId: "h-fwd-19q16-1",
         reasonChips: [
           {
             id: "rc-19q16-l2a",
-            label: { "zh-HK": "蝴蝶相似 (2:12 = 1:6)", en: "AAA butterfly (1:6)" },
+            label: { "zh-HK": "蝴蝶相似 (△BEX ~ △DAX)", en: "AAA butterfly (△BEX ~ △DAX)" },
             highlightId: "h-fwd-19q16-1",
           },
         ],
@@ -1258,26 +1308,31 @@ export const WAVE_4_2019: LabPrototype[] = [
         branch: "B",
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "支線 B：沿邊 $AE$ 用同一對 $1:6$ 蝴蝶得 $EX : AX = 1 : 6$",
-          en: "Branch B: read $EX : AX = 1 : 6$ along $AE$ from the same butterfly",
+          "zh-HK": "支線 B：沿邊 $AE$ 用同一對蝴蝶得 $EX : AX = BE : AD$",
+          en: "Branch B: read $EX : AX = BE : AD$ along $AE$ from the same butterfly",
         },
         questionPrompt: {
-          "zh-HK": "小三角形 $\\triangle BEX$ 緊貼已知的 $\\triangle ABX = 24$，它們共用哪個頂點、底邊比是多少？",
-          en: "How does $\\triangle BEX$ share a vertex and base ratio with the given $\\triangle ABX = 24$?",
+          "zh-HK": "小三角形 $\\triangle BEX$ 緊貼已知的 $\\triangle ABX = 24$，它們共用哪個頂點、底邊比從哪組相似三角形讀出？",
+          en: "Which vertex do $\\triangle BEX$ and $\\triangle ABX = 24$ share, and which similarity gives their base ratio?",
         },
         move: {
-          "zh-HK": "$\\triangle BEX$ 與 $\\triangle ABX$ 共頂點 $B$、底邊共線於 $AE$（同高三角形面積比等於底邊比）！同一組 $1:6$ 蝴蝶相似同時給出 $EX : AX = 1 : 6$，馬上切出 $\\mathrm{Area}(\\triangle BEX) = 24 \\times \\frac{1}{6} = 4\\text{ cm}^2$！",
-          en: "$\\triangle BEX$ and $\\triangle ABX$ share vertex $B$ along line $AE$ (equal heights). The same $1:6$ butterfly gives $EX : AX = 1 : 6$, so $\\mathrm{Area}(\\triangle BEX) = 24 \\times \\frac{1}{6} = 4\\text{ cm}^2$!",
+          "zh-HK": "$\\triangle BEX$ 與 $\\triangle ABX$ 共頂點 $B$、底邊共線於 $AE$（同高三角形面積比等於底邊比）！同一組蝴蝶相似同時給出 $EX : AX = BE : AD$，立即可從 $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$ 切出 $\\mathrm{Area}(\\triangle BEX)$！",
+          en: "$\\triangle BEX$ and $\\triangle ABX$ share vertex $B$ along line $AE$ (equal heights). The same butterfly gives $EX : AX = BE : AD$, linking $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$ directly to $\\mathrm{Area}(\\triangle BEX)$!",
         },
         needsLabel: {
-          "zh-HK": "把 $\\triangle BEX = 4$ 放進 $2:9$ 母子相似算 $\\triangle BFY$",
-          en: "Feed $\\mathrm{Area}(\\triangle BEX) = 4$ into $2:9$ similarity",
+          "zh-HK": "把 $\\mathrm{Area}(\\triangle BEX)$ 代入母子相似算 $\\mathrm{Area}(\\triangle BFY)$",
+          en: "Feed $\\mathrm{Area}(\\triangle BEX)$ into nested similarity for $\\mathrm{Area}(\\triangle BFY)$",
+        },
+        reasoning: {
+          from: { "zh-HK": "Area(△ABX) = 24 cm² 與蝴蝶比例 EX : AX", en: "Area(△ABX) = 24 cm² & butterfly ratio EX : AX" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, ratio of bases)", en: "Triangles with equal heights along AE" },
+          to: { "zh-HK": "跳板面積 Area(△BEX)", en: "Bridge Area(△BEX)" },
         },
         highlightId: "h-fwd-19q16-3",
         reasonChips: [
           {
             id: "rc-19q16-l2b",
-            label: { "zh-HK": "沿 AE 同高比 → △BEX = 4", en: "equal heights along AE → 4" },
+            label: { "zh-HK": "沿 AE 同高面積比 → 求 △BEX", en: "equal heights along AE → △BEX" },
             highlightId: "h-fwd-19q16-3",
           },
         ],
@@ -1288,22 +1343,27 @@ export const WAVE_4_2019: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 到達已知：$BX:BD = 1:7 \\implies \\mathrm{Area}(\\triangle BCD) = 24 \\times 7 = 168\\text{ cm}^2$",
-          en: "Branch A reaches givens: $BX:BD = 1:7 \\implies \\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$",
+          "zh-HK": "支線 A 到達已知：由 $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$ 與 $BX : BD$ 算 $\\mathrm{Area}(\\triangle BCD)$",
+          en: "Branch A reaches givens: $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$ & $BX : BD$ give $\\mathrm{Area}(\\triangle BCD)$",
         },
         questionPrompt: {
-          "zh-HK": "把已知 $\\mathrm{Area}(\\triangle ABX) = 24$ 與比例 $BX : BD = 1 : 7$ 結合，得出上半邊面積！",
-          en: "Combine $\\mathrm{Area}(\\triangle ABX) = 24$ with $BX : BD = 1 : 7$ to get $\\mathrm{Area}(\\triangle BCD)$!",
+          "zh-HK": "把已知 $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$ 與對角線比例 $BX : BD$ 結合，怎樣得出上半邊 $\\mathrm{Area}(\\triangle BCD)$？",
+          en: "How do $\\mathrm{Area}(\\triangle ABX) = 24\\text{ cm}^2$ and diagonal ratio $BX : BD$ determine $\\mathrm{Area}(\\triangle BCD)$?",
         },
         move: {
-          "zh-HK": "沿對角線 $BD$ 同高比：$\\mathrm{Area}(\\triangle ABD) = 24 \\times \\frac{7}{1} = 168\\text{ cm}^2$，故 $\\mathrm{Area}(\\triangle BCD) = 168\\text{ cm}^2$！",
-          en: "By equal heights along $BD$, $\\mathrm{Area}(\\triangle ABD) = 24 \\times 7 = 168\\text{ cm}^2 = \\mathrm{Area}(\\triangle BCD)$!",
+          "zh-HK": "沿對角線 $BD$ 用同高比把 $\\mathrm{Area}(\\triangle ABX)$ 按 $BD : BX$ 放大成 $\\mathrm{Area}(\\triangle ABD)$，再由對角線平分平行四邊形即得 $\\mathrm{Area}(\\triangle BCD)$！",
+          en: "By equal heights along $BD$, scale $\\mathrm{Area}(\\triangle ABX)$ by $BD / BX$ to get $\\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle BCD)$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "Area(△ABX) = 24 cm² 與底邊比 BX : BD", en: "Area(△ABX) = 24 cm² & ratio BX : BD" },
+          theorem: { "zh-HK": "同高三角形面積比 + 對角線平分平行四邊形", en: "Equal heights along BD + diagonal bisects //gram" },
+          to: { "zh-HK": "上半邊面積 Area(△BCD)", en: "Upper half Area(△BCD)" },
         },
         highlightId: "h-fwd-19q16-2",
         reasonChips: [
           {
             id: "rc-19q16-l3a",
-            label: { "zh-HK": "同高比 1:7 → △BCD = 168", en: "1:7 equal heights → 168" },
+            label: { "zh-HK": "沿 BD 同高比 → 求 △BCD", en: "equal heights along BD → △BCD" },
             highlightId: "h-fwd-19q16-2",
           },
         ],
@@ -1314,22 +1374,27 @@ export const WAVE_4_2019: LabPrototype[] = [
         branch: "B",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 B 到達已知：$\\triangle BEX = 4 \\implies \\mathrm{Area}(\\triangle BFY) = 4 \\times (\\frac{9}{2})^2 = 81\\text{ cm}^2$",
-          en: "Branch B reaches givens: $\\triangle BEX = 4 \\implies \\mathrm{Area}(\\triangle BFY) = 81\\text{ cm}^2$",
+          "zh-HK": "支線 B 到達已知：由 $\\mathrm{Area}(\\triangle BEX)$ 乘面積比 $(BF/BE)^2$ 得 $\\mathrm{Area}(\\triangle BFY)$",
+          en: "Branch B reaches givens: scale $\\mathrm{Area}(\\triangle BEX)$ by $(BF/BE)^2$ for $\\mathrm{Area}(\\triangle BFY)$",
         },
         questionPrompt: {
-          "zh-HK": "把剛算出的 $\\mathrm{Area}(\\triangle BEX) = 4$ 代入 $2:9$ 面積比，再與支線 A 相減收工！",
-          en: "Plug $\\mathrm{Area}(\\triangle BEX) = 4$ into the $2:9$ area ratio and subtract from Branch A!",
+          "zh-HK": "把支線 B 鎖定的 $\\mathrm{Area}(\\triangle BEX)$ 代入母子相似面積比，再與支線 A 怎樣合流得出目標？",
+          en: "How do we feed $\\mathrm{Area}(\\triangle BEX)$ into the nested similarity area ratio and combine with Branch A?",
         },
         move: {
-          "zh-HK": "由相似三角形面積比：$\\mathrm{Area}(\\triangle BFY) = 4 \\times \\frac{81}{4} = 81\\text{ cm}^2$！兩支匯合：$\\mathrm{Area}(CDYF) = 168 - 81 = 87\\text{ cm}^2$！",
-          en: "By similar-triangle area ratio, $\\mathrm{Area}(\\triangle BFY) = 4 \\times \\frac{81}{4} = 81\\text{ cm}^2$, leaving $168 - 81 = 87\\text{ cm}^2$!",
+          "zh-HK": "由相似三角形面積比算出 $\\mathrm{Area}(\\triangle BFY) = \\mathrm{Area}(\\triangle BEX) \\times (\\frac{BF}{BE})^2$，最後兩支匯合做相減 $\\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BFY)$ 即可收工！",
+          en: "By similar-triangle area ratio, $\\mathrm{Area}(\\triangle BFY) = \\mathrm{Area}(\\triangle BEX) \\times (BF/BE)^2$; then subtract from $\\mathrm{Area}(\\triangle BCD)$ to finish!",
+        },
+        reasoning: {
+          from: { "zh-HK": "Area(△BEX) 與母子相似比 BE : BF", en: "Area(△BEX) & nested ratio BE : BF" },
+          theorem: { "zh-HK": "相似圖形面積比 (ratio of areas = square of side ratio)", en: "Similar △ area ratio = (side ratio)²" },
+          to: { "zh-HK": "Area(△BFY) → 相減得 Area(CDYF)", en: "Area(△BFY) → subtract for Area(CDYF)" },
         },
         highlightId: "h-fwd-19q16-4",
         reasonChips: [
           {
             id: "rc-19q16-l3b",
-            label: { "zh-HK": "△BFY = 81 → 168 − 81 = 87", en: "81 → 168 − 81 = 87" },
+            label: { "zh-HK": "相似面積比求 △BFY → 相減得 CDYF", en: "area ratio → △BFY → subtract for CDYF" },
             highlightId: "h-fwd-19q16-4",
           },
         ],
@@ -1710,18 +1775,18 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Isosceles $\\triangle BEF$ ($BE = EF$, apex $\\angle BEF = 56^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "右側 $\\triangle BEF$ 已經給齊等腰與頂角 $56^{\\circ}$，馬上由「等腰三角形底角」與內角和算得左下底角 $\\angle EBF = \\frac{180^{\\circ} - 56^{\\circ}}{2} = 62^{\\circ}$！",
-          en: "Right-side isosceles $\\triangle BEF$ immediately yields base angle $\\angle EBF = (180^{\\circ} - 56^{\\circ})/2 = 62^{\\circ}$!",
+          "zh-HK": "右側 $\\triangle BEF$ 已經給齊等腰（$BE = EF$）與頂角 $56^{\\circ}$，馬上由「等腰三角形底角」與內角和可求左下底角 $\\angle EBF = \\frac{180^{\\circ} - \\angle BEF}{2}$！",
+          en: "Right-side isosceles $\\triangle BEF$ ($BE = EF$) with apex $56^{\\circ}$ determines base angle $\\angle EBF = (180^{\\circ} - \\angle BEF)/2$!",
         },
         figureAction: {
-          "zh-HK": "在 $\\triangle BEF$ 求底角 $\\angle EBF = 62^{\\circ}$",
-          en: "Compute base angle $\\angle EBF = 62^{\\circ}$ in $\\triangle BEF$",
+          "zh-HK": "在等腰 $\\triangle BEF$ 鎖定底角 $\\angle EBF$",
+          en: "Locate base angle $\\angle EBF$ in isosceles $\\triangle BEF$",
         },
         highlightId: "h-t-isos-bef",
         reasonChips: [
           {
             id: "rc-19q20-t1",
-            label: { "zh-HK": "等腰三角形底角 (∠EBF = 62°)", en: "base ∠s, isos. △ (62°)" },
+            label: { "zh-HK": "等腰三角形底角 (求 ∠EBF)", en: "base ∠s, isos. △ (find ∠EBF)" },
             highlightId: "h-t-isos-bef",
           },
         ],
@@ -1733,18 +1798,18 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Straight line $ABE$ + rhombus $DC \\parallel AB$ (Z-alternate angles)",
         },
         translation: {
-          "zh-HK": "因為 $ABCD$ 是菱形，對邊 $DC \\parallel AB$；又因 $ABE$ 成一直線，所以整條底線 $DC \\parallel BE$！截線 $BC$ 形成標準 Z 字，由「平行線內錯角」把 $62^{\\circ}$ 一步搬進菱形內角 $\\angle BCD = 62^{\\circ}$！",
-          en: "Rhombus opposite sides give $DC \\parallel AB$, hence $DC \\parallel BE$ along line $ABE$. Transversal $BC$ forms a clean Z-shape, transferring $\\angle BCD = \\angle EBF = 62^{\\circ}$ by alternate angles!",
+          "zh-HK": "因為 $ABCD$ 是菱形，對邊 $DC \\parallel AB$；又因 $ABE$ 成一直線，所以整條底線 $DC \\parallel BE$！截線 $BC$ 形成標準 Z 字，由「平行線內錯角」把底角 $\\angle EBF$ 一步搬進菱形內角 $\\angle BCD$！",
+          en: "Rhombus opposite sides give $DC \\parallel AB$, hence $DC \\parallel BE$ along line $ABE$. Transversal $BC$ forms a clean Z-shape, transferring $\\angle BCD = \\angle EBF$ by alternate angles!",
         },
         figureAction: {
-          "zh-HK": "沿平行線 $DC \\parallel BE$ 畫出 Z 字，把 $62^{\\circ}$ 搬到 $\\angle BCD$",
-          en: "Trace the Z-shape across $DC \\parallel BE$ to transfer $62^{\\circ}$ to $\\angle BCD$",
+          "zh-HK": "沿平行線 $DC \\parallel BE$ 畫出 Z 字，建立內錯角 $\\angle BCD = \\angle EBF$",
+          en: "Trace the Z-shape across $DC \\parallel BE$ to equate $\\angle BCD = \\angle EBF$",
         },
         highlightId: "h-t-alt-z",
         reasonChips: [
           {
             id: "rc-19q20-t2",
-            label: { "zh-HK": "菱形性質 + 平行線內錯角 (∠BCD = 62°)", en: "prop. of rhombus + alt. ∠s" },
+            label: { "zh-HK": "菱形性質 + 平行線內錯角 (∠BCD = ∠EBF)", en: "prop. of rhombus + alt. ∠s" },
             highlightId: "h-t-alt-z",
           },
         ],
@@ -1756,12 +1821,12 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Rhombus has all 4 sides equal ($BC = CD$ makes $\\triangle BCD$ isosceles)",
         },
         translation: {
-          "zh-HK": "別忘記菱形的第二把武器——四條邊全部等長！所以 $BC = CD$，代表目標 $\\angle BDC$ 所在的 $\\triangle BCD$ 正是等腰三角形，已知頂角 $62^{\\circ}$ 後立刻算出底角 $59^{\\circ}$！",
-          en: "Use the second rhombus property—all four sides are equal! Thus $BC = CD$ makes $\\triangle BCD$ isosceles with apex $\\angle BCD = 62^{\\circ}$, giving base angle $\\angle BDC = 59^{\\circ}$!",
+          "zh-HK": "別忘記菱形的第二把武器——四條邊全部等長！所以 $BC = CD$，代表目標 $\\angle BDC$ 所在的 $\\triangle BCD$ 正是等腰三角形，得到頂角 $\\angle BCD$ 後即可算出底角 $\\angle BDC$！",
+          en: "Use the second rhombus property—all four sides are equal! Thus $BC = CD$ makes $\\triangle BCD$ isosceles, so apex $\\angle BCD$ directly determines base angle $\\angle BDC$!",
         },
         figureAction: {
-          "zh-HK": "凸顯等腰 $\\triangle BCD$（$BC = CD$），由頂角 $62^{\\circ}$ 解出底角 $59^{\\circ}$",
-          en: "Highlight isosceles $\\triangle BCD$ ($BC = CD$) to solve $59^{\\circ}$",
+          "zh-HK": "凸顯等腰 $\\triangle BCD$（$BC = CD$），由頂角 $\\angle BCD$ 鎖定底角 $\\angle BDC$",
+          en: "Highlight isosceles $\\triangle BCD$ ($BC = CD$) linking $\\angle BCD$ to $\\angle BDC$",
         },
         highlightId: "h-t-rhombus-bcd",
         reasonChips: [
@@ -1794,6 +1859,11 @@ export const WAVE_4_2019: LabPrototype[] = [
           "zh-HK": "藉平行線內錯角把 $\\angle BCD$ 轉到右側 $\\angle EBF$",
           en: "Connect $\\angle BCD$ to right-side $\\angle EBF$ via alternate angles",
         },
+        reasoning: {
+          from: { "zh-HK": "菱形四邊相等 (BC = CD) 與頂角 ∠BCD", en: "Rhombus BC = CD & apex ∠BCD" },
+          theorem: { "zh-HK": "菱形性質 + 等腰三角形底角 (base ∠s, isos. △)", en: "prop. of rhombus + base ∠s, isos. △" },
+          to: { "zh-HK": "目標底角 ∠BDC", en: "Target base angle ∠BDC" },
+        },
         highlightId: "h-t-rhombus-bcd",
         reasonChips: [
           {
@@ -1820,8 +1890,13 @@ export const WAVE_4_2019: LabPrototype[] = [
           en: "Alternate angles give $\\angle BCD = \\angle EBF$, shifting directly into known $\\triangle BEF$!",
         },
         needsLabel: {
-          "zh-HK": "在等腰 $\\triangle BEF$ 算出 $\\angle EBF = 62^{\\circ}$",
-          en: "Solve $\\angle EBF = 62^{\\circ}$ in isosceles $\\triangle BEF$",
+          "zh-HK": "在等腰 $\\triangle BEF$ 求出底角 $\\angle EBF$",
+          en: "Find base angle $\\angle EBF$ in isosceles $\\triangle BEF$",
+        },
+        reasoning: {
+          from: { "zh-HK": "菱形對邊 DC ∥ AB、直線 ABE 與 ∠EBF", en: "Rhombus DC ∥ AB, line ABE & ∠EBF" },
+          theorem: { "zh-HK": "菱形性質 + 平行線內錯角 (alt. ∠s, DC ∥ BE)", en: "prop. of rhombus + alt. ∠s, DC ∥ BE" },
+          to: { "zh-HK": "∠BCD = ∠EBF", en: "∠BCD = ∠EBF" },
         },
         highlightId: "h-t-alt-z",
         reasonChips: [
@@ -1837,22 +1912,27 @@ export const WAVE_4_2019: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "合流已知：$\\angle EBF = 62^{\\circ} \\implies \\angle BCD = 62^{\\circ} \\implies \\angle BDC = 59^{\\circ}$",
-          en: "Solved: $\\angle EBF = 62^{\\circ} \\implies \\angle BCD = 62^{\\circ} \\implies \\angle BDC = 59^{\\circ}$",
+          "zh-HK": "合流已知：等腰 $\\triangle BEF$（頂角 $56^{\\circ}$）求 $\\angle EBF$，再搬角解 $\\angle BDC$",
+          en: "Converged: isosceles $\\triangle BEF$ ($56^{\\circ}$) gives $\\angle EBF$, chaining to $\\angle BDC$",
         },
         questionPrompt: {
-          "zh-HK": "連續做兩次等腰三角形底角公式：頂角 $56^{\\circ}$ 的底角是多少？再用這個底角當新頂角，新底角又是多少？",
-          en: "Apply the isosceles base-angle formula twice: apex $56^{\\circ} \\to ?$, then that apex $\\to ?$",
+          "zh-HK": "連續做兩次等腰三角形底角公式：怎樣從頂角 $56^{\\circ}$ 表達 $\\angle EBF$，再用它當新頂角表達 $\\angle BDC$？",
+          en: "Apply the isosceles base-angle formula twice: how do we express $\\angle EBF$ from apex $56^{\\circ}$, and then $\\angle BDC$?",
         },
         move: {
-          "zh-HK": "$\\frac{180^{\\circ} - 56^{\\circ}}{2} = 62^{\\circ}$，搬給 $\\angle BCD = 62^{\\circ}$，再做 $\\frac{180^{\\circ} - 62^{\\circ}}{2} = 59^{\\circ}$！",
-          en: "$(180^{\\circ}-56^{\\circ})/2 = 62^{\\circ} = \\angle BCD$, then $(180^{\\circ}-62^{\\circ})/2 = 59^{\\circ}$!",
+          "zh-HK": "先在等腰 $\\triangle BEF$ 由 $\\frac{180^{\\circ} - 56^{\\circ}}{2}$ 算出 $\\angle EBF$，由內錯角等於 $\\angle BCD$，最後在等腰 $\\triangle BCD$ 再用一次 $\\frac{180^{\\circ} - \\angle BCD}{2}$ 即得目標！",
+          en: "First compute $\\angle EBF = (180^{\\circ} - 56^{\\circ})/2$ in $\\triangle BEF$, transfer to $\\angle BCD$, then apply $(180^{\\circ} - \\angle BCD)/2$ in $\\triangle BCD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "等腰 △BEF（BE = EF）與頂角 ∠BEF = 56°", en: "Isosceles △BEF (BE = EF) & apex ∠BEF = 56°" },
+          theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △) + 三角形內角和 (∠ sum of △)", en: "base ∠s, isos. △ + ∠ sum of △" },
+          to: { "zh-HK": "底角 ∠EBF (= (180° − 56°) ÷ 2)", en: "Base angle ∠EBF (= (180° − 56°) ÷ 2)" },
         },
         highlightId: "h-t-isos-bef",
         reasonChips: [
           {
             id: "rc-19q20-l2",
-            label: { "zh-HK": "兩次等腰底角：56° → 62° → 59°", en: "56° → 62° → 59°" },
+            label: { "zh-HK": "兩次等腰底角：∠BEF → ∠EBF → ∠BDC", en: "Twin isosceles base angles: ∠BEF → ∠EBF → ∠BDC" },
             highlightId: "h-t-isos-bef",
           },
         ],

@@ -203,18 +203,18 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$\\angle AED=85^{\\circ}$ and $\\angle CTE=23^{\\circ}$",
         },
         translation: {
-          "zh-HK": "因為 $A,E,C$ 成直線，$\\angle AED=85^{\\circ}$ 旁邊立刻有鄰補角 $\\angle CET=95^{\\circ}$，令 $\\triangle CET$ 已經湊齊兩個角！",
-          en: "Because $A,E,C$ is a straight line, $\\angle AED=85^{\\circ}$ gives adjacent $\\angle CET=95^{\\circ}$, filling two angles of $\\triangle CET$!",
+          "zh-HK": "因為 $A,E,C$ 成直線，$\\angle AED=85^{\\circ}$ 旁邊的鄰補角 $\\angle CET$ 可由 $180^{\\circ} - \\angle AED$ 得出，令 $\\triangle CET$ 立即湊齊兩個內角！",
+          en: "Because $A,E,C$ is a straight line, adjacent angle $\\angle CET = 180^{\\circ} - \\angle AED$, filling two angles of $\\triangle CET$!",
         },
         figureAction: {
-          "zh-HK": "由直線 $AEC$ 直接補出鄰補角 $\\angle CET=95^{\\circ}$，連同 $23^{\\circ}$ 湊齊 $\\triangle CET$ 兩角",
-          en: "Straight line $AEC$ immediately adds $\\angle CET=95^{\\circ}$ next to $85^{\\circ}$ inside $\\triangle CET$",
+          "zh-HK": "由直線 $AEC$ 補出鄰補角 $\\angle CET$（$= 180^{\\circ} - \\angle AED$），連同 $23^{\\circ}$ 湊齊 $\\triangle CET$ 兩角",
+          en: "Straight line $AEC$ gives adjacent $\\angle CET$ ($= 180^{\\circ} - \\angle AED$) alongside $23^{\\circ}$ inside $\\triangle CET$",
         },
         highlightId: "h-given-angles",
         reasonChips: [
           {
             id: "rc-t-angles",
-            label: { "zh-HK": "補出鄰補角 ∠CET = 95°", en: "Adjacent ∠CET = 95° & 23°" },
+            label: { "zh-HK": "補出鄰補角 ∠CET (adj. ∠s on st. line)", en: "Adjacent ∠CET on straight line AEC" },
             highlightId: "h-given-angles",
           },
         ],
@@ -237,6 +237,11 @@ export const WAVE_1_2026: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "把目標角搬到同時接觸切線與平行線的頂點 $C$",
           en: "Move the target angle to vertex $C$ where both tangent and parallel meet",
+        },
+        reasoning: {
+          from: { "zh-HK": "目標角 ∠ADE 對着弧 AB", en: "Target ∠ADE subtends arc AB" },
+          theorem: { "zh-HK": "目標角定位與轉移策略", en: "Locate & transfer target angle" },
+          to: { "zh-HK": "尋找同弧 AB 的等角 ∠ACB", en: "Shift target to ∠ACB on arc AB" },
         },
         highlightId: "h-target",
         reasonChips: [
@@ -266,6 +271,11 @@ export const WAVE_1_2026: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "要算 $\\angle ACB$，看 $\\triangle ABC$ 的另外兩個角：$\\angle BAC$ 與 $\\angle ABC$",
           en: "To get $\\angle ACB$, look at the other two angles in $\\triangle ABC$: $\\angle BAC$ and $\\angle ABC$",
+        },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 BC；∠ADE 與 ∠ACB 同對弧 AB", en: "Draw chord BC; ∠ADE & ∠ACB on arc AB" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "∠s in the same segment" },
+          to: { "zh-HK": "轉化目標：∠ADE = ∠ACB", en: "Shifted goal: ∠ADE = ∠ACB" },
         },
         highlightId: "h-same-segment",
         reasonChips: [
@@ -299,6 +309,11 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "分別對接平行線 $AB \\parallel TC$ 與切線 $TC$",
           en: "Connect each branch to $AB\\parallel TC$ and tangent $TC$",
         },
+        reasoning: {
+          from: { "zh-HK": "△ABC 中另外兩角 ∠BAC 與 ∠ABC", en: "Remaining angles ∠BAC & ∠ABC in △ABC" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "∠ sum of △ABC" },
+          to: { "zh-HK": "∠ACB = 180° − ∠BAC − ∠ABC", en: "∠ACB = 180° − ∠BAC − ∠ABC" },
+        },
         highlightId: "h-tri-abc",
         reasonChips: [
           {
@@ -328,6 +343,11 @@ export const WAVE_1_2026: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "匯合至橋樑角 $\\angle TCE$",
           en: "Converges on bridge angle $\\angle TCE$",
+        },
+        reasoning: {
+          from: { "zh-HK": "AB ∥ TC，截線 AC", en: "AB ∥ TC with transversal AC" },
+          theorem: { "zh-HK": "平行線內錯角 (alt. ∠s, AB ∥ TC)", en: "alt. ∠s, AB ∥ TC" },
+          to: { "zh-HK": "∠BAC = ∠TCE", en: "∠BAC = ∠TCE" },
         },
         highlightId: "h-alt-angles-ac",
         reasonChips: [
@@ -359,6 +379,11 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "同樣匯合至橋樑角 $\\angle TCE$",
           en: "Also converges on bridge angle $\\angle TCE$",
         },
+        reasoning: {
+          from: { "zh-HK": "切線 TC 切圓於 C，弦 AC 與輔助弦 BC", en: "Tangent TC at C, chord AC & chord BC" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment)", en: "∠ in alt. segment" },
+          to: { "zh-HK": "∠ABC = ∠TCE", en: "∠ABC = ∠TCE" },
+        },
         highlightId: "h-alt-segment",
         reasonChips: [
           {
@@ -381,8 +406,13 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Both branches point to $\\angle TCE$. Inside $\\triangle CET$, we already have $23^{\\circ}$ and exterior-adjacent $85^{\\circ}$.",
         },
         move: {
-          "zh-HK": "先用共線 $A,E,C$ 得 $\\angle CET = 180^{\\circ}-85^{\\circ}=95^{\\circ}$，再用 $\\triangle CET$ 內角和直接算出 $\\angle TCE = 62^{\\circ}$！",
-          en: "First use straight line $AEC$ to get $\\angle CET = 180^{\\circ}-85^{\\circ}=95^{\\circ}$, then $\\angle$ sum of $\\triangle CET$ gives $\\angle TCE = 62^{\\circ}$!",
+          "zh-HK": "先用共線 $A,E,C$ 的鄰補角得 $\\angle CET = 180^{\\circ} - \\angle AED$，再在 $\\triangle CET$ 內連同已知 $\\angle CTE = 23^{\\circ}$ 用三角形內角和鎖定 $\\angle TCE$，整條推理鏈全部閉合！",
+          en: "Use straight line $AEC$ for adjacent $\\angle CET = 180^{\\circ} - \\angle AED$, then combine with $\\angle CTE = 23^{\\circ}$ via angle sum of $\\triangle CET$ to determine $\\angle TCE$ — the full chain closes!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直線 AEC 上 ∠AED = 85° 與 ∠CTE = 23°", en: "∠AED = 85° on line AEC & ∠CTE = 23°" },
+          theorem: { "zh-HK": "直線上的鄰角 + 三角形內角和 (adj. ∠s on st. line + ∠ sum of △)", en: "adj. ∠s on st. line + ∠ sum of △CET" },
+          to: { "zh-HK": "在 △CET 鎖定橋樑角 ∠TCE", en: "Determine bridge angle ∠TCE in △CET" },
         },
         highlightId: "h-tri-cet",
         reasonChips: [
@@ -1037,8 +1067,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$AB \\parallel DC$ and $AB:CD=3:5$",
         },
         translation: {
-          "zh-HK": "夾在兩條平行線 $AB$ 與 $DC$ 之間的 $\\triangle ABD$ 與 $\\triangle BCD$ 垂直高度完全相同！因此面積比直接等於底邊比 $3:5$（立得 $\\triangle BCD = 375$）。後面還要對 $AB$ 取 $\\frac{2}{5}$，所以心算時順手設整數份 $AB = 15k,\\ CD = 25k$，等一下就完全無分數！",
-          en: "$\\triangle ABD$ and $\\triangle BCD$ sit between parallel lines $AB$ and $DC$, sharing the same height—so $\\mathrm{Area}(\\triangle BCD):\\mathrm{Area}(\\triangle ABD) = 5:3$ (immediately giving $375$). Also, since we will later take $\\frac{2}{5}$ of $AB$, scaling $3:5$ to $AB=15k, CD=25k$ eliminates all fractions!",
+          "zh-HK": "夾在兩條平行線 $AB$ 與 $DC$ 之間的 $\\triangle ABD$ 與 $\\triangle BCD$ 垂直高度完全相同！因此面積比直接等於底邊比 $AB : CD = 3 : 5$，由已知 $\\mathrm{Area}(\\triangle ABD)$ 即可連到 $\\mathrm{Area}(\\triangle BCD)$。",
+          en: "$\\triangle ABD$ and $\\triangle BCD$ sit between parallel lines $AB$ and $DC$, sharing the same height—so $\\mathrm{Area}(\\triangle ABD):\\mathrm{Area}(\\triangle BCD) = AB:CD = 3:5$, linking $\\mathrm{Area}(\\triangle ABD)$ directly to $\\mathrm{Area}(\\triangle BCD)$.",
         },
         figureAction: {
           "zh-HK": "對比夾在平行邊之間的 $\\triangle ABD$（已知 $225$）與 $\\triangle BCD$（底邊佔 $5$ 份）",
@@ -1063,18 +1093,18 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$BE:ED=2:3$",
         },
         translation: {
-          "zh-HK": "先將兩段合成整條對角線 $BD = 2 + 3 = 5$ 份！這組「總共 $5$ 份」同時用兩次：① 在下方的 $\\triangle BCD$ 中，共頂點 $C$ 且底邊沿 $BD$ 切出 $\\frac{ED}{BD} = \\frac{3}{5}$；② 在左上的相似三角形中，對應邊比等於 $\\frac{BE}{BD} = \\frac{2}{5}$。",
-          en: "Combine $BD = 2 + 3 = 5$ total parts! This $5$-part diagonal serves two moves at once: ① from shared vertex $C$, $\\frac{ED}{BD} = \\frac{3}{5}$ splits $\\triangle BCD$; ② for similarity, $\\frac{BE}{BD} = \\frac{2}{5}$ gives the scale factor.",
+          "zh-HK": "沿對角線 $BD$，點 $E$ 把 $BD$ 分成 $BE : ED = 2 : 3$，因此整段 $BD = BE + ED$ 同時提供兩組比例：① 在 $\\triangle BCD$ 中，共頂點 $C$ 且底邊在 $BD$ 上，給出 $\\mathrm{Area}(\\triangle EDC) : \\mathrm{Area}(\\triangle BCD) = ED : BD$；② 在相似三角形中，提供對應邊比 $BE : BD$。",
+          en: "Since $E$ divides diagonal $BD$ in ratio $BE:ED = 2:3$, the whole segment $BD = BE + ED$ powers two ratios at once: ① sharing vertex $C$ along $BD$ gives $\\mathrm{Area}(\\triangle EDC):\\mathrm{Area}(\\triangle BCD) = ED:BD$; ② in similarity, $BE:BD$ gives the linear scale factor.",
         },
         figureAction: {
-          "zh-HK": "沿對角線 $BD$ 合看 $BE(2)$ 與 $ED(3)$ 為全段 $5$ 份，並對照共頂點 $C$ 的 $\\triangle EDC$",
-          en: "Treat $BD$ as $2+3=5$ parts and highlight $\\triangle EDC$ sharing vertex $C$",
+          "zh-HK": "沿對角線 $BD$ 對應分段 $BE : ED = 2 : 3$ 與整段 $BD$，並對照共頂點 $C$ 的 $\\triangle EDC$",
+          en: "Read $BE:ED = 2:3$ against whole diagonal $BD$, highlighting $\\triangle EDC$ sharing vertex $C$",
         },
         highlightId: "h-t-bd-ratio",
         reasonChips: [
           {
             id: "rc-q18-t2",
-            label: { "zh-HK": "共頂點 C 同高面積比 (ED/BD = 3/5)", en: "Shared vertex C: Area(EDC):Area(BCD) = 3:5" },
+            label: { "zh-HK": "共頂點 C 同高面積比 (ED : BD)", en: "Shared vertex C: Area(EDC):Area(BCD) = ED:BD" },
             highlightId: "h-t-bd-ratio",
           },
         ],
@@ -1089,8 +1119,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$AB\\parallel EF$ and $AD\\parallel BF$",
         },
         translation: {
-          "zh-HK": "兩組平行線都剛好以對角線 $BD$ 為截線！畫出兩組 Z 字形：第 1 組 $AB \\parallel EF$ 送出 $\\angle BEF = \\angle ABD$；第 2 組 $AD \\parallel BF$ 送出 $\\angle EBF = \\angle ADB$。兩對角相等即證得 $\\triangle EBF \\sim \\triangle BDA$（AAA），把未知的 $EF$ 與上底 $AB$ 用 $\\frac{2}{5}$ 扣在一起！",
-          en: "Both parallel pairs use diagonal $BD$ as their transversal: $AB \\parallel EF$ gives alternate angles $\\angle BEF = \\angle ABD$, and $AD \\parallel BF$ gives alternate angles $\\angle EBF = \\angle ADB$. By AAA, $\\triangle EBF \\sim \\triangle BDA$, linking $EF$ to $AB$ in ratio $2:5$!",
+          "zh-HK": "兩組平行線都剛好以對角線 $BD$ 為截線！畫出兩組 Z 字形：第 1 組 $AB \\parallel EF$ 送出 $\\angle BEF = \\angle ABD$；第 2 組 $AD \\parallel BF$ 送出 $\\angle EBF = \\angle ADB$。兩對角相等即證得 $\\triangle EBF \\sim \\triangle BDA$（AAA），把未知的 $EF$ 與上底 $AB$ 透過對應邊比 $BE : BD$ 扣在一起！",
+          en: "Both parallel pairs use diagonal $BD$ as their transversal: $AB \\parallel EF$ gives alternate angles $\\angle BEF = \\angle ABD$, and $AD \\parallel BF$ gives alternate angles $\\angle EBF = \\angle ADB$. By AAA, $\\triangle EBF \\sim \\triangle BDA$, linking $EF$ to $AB$ via ratio $BE:BD$!",
         },
         figureAction: {
           "zh-HK": "分別懸停下方兩個理由膠囊，逐一單獨看清兩組 Z 字形內錯角如何對準頂點順序 $\\triangle EBF \\sim \\triangle BDA$",
@@ -1162,6 +1192,11 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "先連輔助線 $EC$，拆出 $\\triangle EDC + \\triangle EFC$",
           en: "Draw $EC$ to split $CDEF$ into $\\triangle EDC + \\triangle EFC$",
         },
+        reasoning: {
+          from: { "zh-HK": "無垂直高與具體邊長的梯形 CDEF", en: "Trapezium CDEF with no height given" },
+          theorem: { "zh-HK": "連對角線 EC 拆成兩個三角形", en: "Draw diagonal EC to split into 2 △s" },
+          to: { "zh-HK": "Area(CDEF) = Area(△EDC) + Area(△EFC)", en: "Area(CDEF) = Area(△EDC) + Area(△EFC)" },
+        },
         highlightId: "h-target",
         reasonChips: [
           {
@@ -1190,6 +1225,11 @@ export const WAVE_1_2026: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "分兩條支線倒推：支線 A 算 $\\mathrm{Area}(\\triangle EDC)$；支線 B 求底邊比 $EF : CD$",
           en: "Split into Branch A: $\\mathrm{Area}(\\triangle EDC)$ and Branch B: ratio $EF : CD$",
+        },
+        reasoning: {
+          from: { "zh-HK": "EF ∥ AB ∥ DC，△EFC 與 △EDC 同高", en: "EF ∥ DC gives equal height for △EFC & △EDC" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "equal heights, area ratio = base ratio" },
+          to: { "zh-HK": "Area(△EFC) : Area(△EDC) = EF : DC", en: "Area(△EFC) : Area(△EDC) = EF : DC" },
         },
         highlightId: "h-split-trap",
         reasonChips: [
@@ -1225,18 +1265,23 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$E$ splits $BD$ in ratio $BE:ED = 2:3$. How does $\\triangle EDC$ sit inside $\\triangle BCD$?",
         },
         move: {
-          "zh-HK": "$\\triangle EDC$ 與 $\\triangle BCD$ 共用頂點 $C$ 且底在同一直線 $BD$ 上（高相同），因此 $\\mathrm{Area}(\\triangle EDC) = \\frac{3}{2+3}\\mathrm{Area}(\\triangle BCD) = \\frac{3}{5}\\mathrm{Area}(\\triangle BCD)$。",
-          en: "$\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ along $BD$ (equal height), so $\\mathrm{Area}(\\triangle EDC) = \\frac{3}{5}\\mathrm{Area}(\\triangle BCD)$.",
+          "zh-HK": "$\\triangle EDC$ 與 $\\triangle BCD$ 共用頂點 $C$ 且底邊同在直線 $BD$ 上（高相同），因此 $\\mathrm{Area}(\\triangle EDC) : \\mathrm{Area}(\\triangle BCD) = ED : BD$（由 $BE:ED = 2:3$ 決定）。",
+          en: "$\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ along $BD$ (equal height), so $\\mathrm{Area}(\\triangle EDC) : \\mathrm{Area}(\\triangle BCD) = ED : BD$ (determined by $BE:ED = 2:3$).",
         },
         needsLabel: {
           "zh-HK": "只要接通 $\\mathrm{Area}(\\triangle BCD)$，支線 A 就完結",
           en: "Find $\\mathrm{Area}(\\triangle BCD)$ to close Branch A",
         },
+        reasoning: {
+          from: { "zh-HK": "共頂點 C，底邊沿 BD 分成 BE : ED = 2 : 3", en: "Shared vertex C with BE : ED = 2 : 3 on BD" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "equal heights, area ratio = base ratio" },
+          to: { "zh-HK": "Area(△EDC) = (ED / BD) × Area(△BCD)", en: "Area(△EDC) = (ED / BD) × Area(△BCD)" },
+        },
         highlightId: "h-same-height-edc-bcd",
         reasonChips: [
           {
             id: "rc-q18-l2a",
-            label: { "zh-HK": "共頂點 C 同高面積比 (3:5)", en: "Shared vertex C → 3:5 of △BCD" },
+            label: { "zh-HK": "共頂點 C 同高面積比 (ED : BD)", en: "Shared vertex C → ED : BD of △BCD" },
             highlightId: "h-same-height-edc-bcd",
           },
         ],
@@ -1258,8 +1303,13 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "We have $AB:CD = 3:5$. If we express $EF$ in terms of $AB$, we immediately get $EF:CD$!",
         },
         move: {
-          "zh-HK": "先由內錯角證 $\\triangle EBF \\sim \\triangle BDA$（AAA），對應邊比例得 $\\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$。預先設整數份 $AB = 15k,\\ CD = 25k$（$15:25=3:5$），立得 $EF = \\frac{2}{5}(15k) = 6k$，即 $EF : CD = 6 : 25$！",
-          en: "From alternate angles, $\\triangle EBF \\sim \\triangle BDA$ (AAA), so $\\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$. Letting $AB = 15k$ and $CD = 25k$ gives $EF = 6k$, so $EF : CD = 6 : 25$ with zero fractions!",
+          "zh-HK": "先由兩組平行線內錯角證 $\\triangle EBF \\sim \\triangle BDA$（AAA），對應邊比例得 $\\frac{EF}{AB} = \\frac{BE}{BD}$；再與已知 $AB : CD = 3 : 5$ 合併（順推時設整數份 $k$ 可避免分數），即可鎖定底邊比 $EF : CD$！",
+          en: "From two pairs of alternate angles, $\\triangle EBF \\sim \\triangle BDA$ (AAA), so $\\frac{EF}{AB} = \\frac{BE}{BD}$. Combining this with $AB : CD = 3 : 5$ (using a common integer multiple of $k$ in Stage 4) directly determines $EF : CD$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "AB ∥ EF、AD ∥ BF、BE : ED = 2 : 3 與 AB : CD = 3 : 5", en: "AB ∥ EF, AD ∥ BF, BE : ED = 2 : 3 & AB : CD = 3 : 5" },
+          theorem: { "zh-HK": "平行線內錯角 + 相似三角形對應邊 (AAA + corr. sides, ∼ △s)", en: "alt. ∠s + AAA + corr. sides, ∼ △s" },
+          to: { "zh-HK": "由 EF / AB = BE / BD 串連得出 EF : CD", en: "Link EF / AB = BE / BD to get EF : CD" },
         },
         highlightId: "h-b-sim-scale",
         reasonChips: [
@@ -1270,7 +1320,7 @@ export const WAVE_1_2026: LabPrototype[] = [
           },
           {
             id: "rc-q18-l2b2",
-            label: { "zh-HK": "標出整數份 AB=15k, CD=25k, EF=6k", en: "Mark integer scale 15k, 25k, 6k" },
+            label: { "zh-HK": "對應邊比例 EF/AB = BE/BD 串連 AB:CD", en: "Corr. sides EF/AB = BE/BD linked to AB:CD" },
             highlightId: "h-b-sim-scale",
           },
         ],
@@ -1286,22 +1336,27 @@ export const WAVE_1_2026: LabPrototype[] = [
         branch: "A",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 A 閉合：算出 $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$",
-          en: "Branch A closes: find $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$",
+          "zh-HK": "支線 A 閉合：由 $\\triangle ABD$ 推出 $\\mathrm{Area}(\\triangle BCD)$",
+          en: "Branch A closes: link $\\mathrm{Area}(\\triangle BCD)$ to $\\triangle ABD$",
         },
         questionPrompt: {
           "zh-HK": "怎麼把未知的 $\\triangle BCD$ 直接連回題目給的錨點 $\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$？",
           en: "How does $\\triangle BCD$ link directly to the given anchor $\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$?",
         },
         move: {
-          "zh-HK": "$\\triangle BCD$ 與 $\\triangle ABD$ 夾在平行線 $AB \\parallel DC$ 之間，高完全相等！所以面積比 $=$ 底邊比 $CD:AB = 5:3$，得 $\\mathrm{Area}(\\triangle BCD) = \\frac{5}{3}\\times 225 = 375\\text{ cm}^2$。",
-          en: "$\\triangle BCD$ and $\\triangle ABD$ sit between parallel lines $AB \\parallel DC$, sharing the same height! Hence $\\mathrm{Area}(\\triangle BCD) = \\frac{5}{3}\\times 225 = 375\\text{ cm}^2$.",
+          "zh-HK": "$\\triangle BCD$ 與 $\\triangle ABD$ 夾在平行線 $AB \\parallel DC$ 之間，高完全相等！所以面積比等於底邊比 $CD : AB = 5 : 3$，直接接回已知 $\\mathrm{Area}(\\triangle ABD) = 225\\text{ cm}^2$。",
+          en: "$\\triangle BCD$ and $\\triangle ABD$ sit between parallel lines $AB \\parallel DC$, sharing the same height! Thus $\\mathrm{Area}(\\triangle BCD) : \\mathrm{Area}(\\triangle ABD) = CD : AB = 5 : 3$, tying directly to the given $225\\text{ cm}^2$.",
+        },
+        reasoning: {
+          from: { "zh-HK": "AB ∥ DC、AB : CD = 3 : 5 與 Area(△ABD) = 225 cm²", en: "AB ∥ DC, AB : CD = 3 : 5 & Area(△ABD) = 225 cm²" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, area ratio = base ratio)", en: "equal heights, area ratio = base ratio" },
+          to: { "zh-HK": "鎖定 Area(△BCD)（支線 A 閉合）", en: "Determine Area(△BCD) (Branch A closes)" },
         },
         highlightId: "h-same-height-bcd-abd",
         reasonChips: [
           {
             id: "rc-q18-l3a",
-            label: { "zh-HK": "平行線間同高面積比 (5:3 → 375)", en: "Equal height ratio 5:3 → 375" },
+            label: { "zh-HK": "平行線間同高面積比 (CD : AB = 5 : 3)", en: "Equal height ratio CD : AB = 5 : 3" },
             highlightId: "h-same-height-bcd-abd",
           },
         ],
@@ -2069,6 +2124,11 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "轉求頂點 $P$ 處的 $\\angle QPR$",
           en: "Shifted goal: find $\\angle QPR$ at vertex $P$",
         },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 PQ；∠QSR 與 ∠QPR 同對弧 QR", en: "Draw chord PQ; ∠QSR & ∠QPR on arc QR" },
+          theorem: { "zh-HK": "同弓形內的圓周角 (∠s in the same segment)", en: "∠s in the same segment" },
+          to: { "zh-HK": "轉化目標：∠QSR = ∠QPR", en: "Shifted goal: ∠QSR = ∠QPR" },
+        },
         highlightId: "h-s2-same-seg",
         reasonChips: [
           {
@@ -2101,6 +2161,11 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "分別對接等腰 $\\triangle OPQ$ 與 $\\triangle OPT$",
           en: "Connect to isosceles $\\triangle OPQ$ and $\\triangle OPT$",
         },
+        reasoning: {
+          from: { "zh-HK": "射線 PR (PT) 位於 PO 與 PQ 之間", en: "Ray PR (PT) lies between PO and PQ" },
+          theorem: { "zh-HK": "角的拆分關係", en: "Angle subtraction at vertex P" },
+          to: { "zh-HK": "∠QPR = ∠OPQ − ∠OPT", en: "∠QPR = ∠OPQ − ∠OPT" },
+        },
         highlightId: "h-s3-split-p",
         reasonChips: [
           {
@@ -2121,14 +2186,19 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$O$ is the centre and $O,T,Q$ is straight, so what symmetry does $\\triangle OPQ$ have?",
         },
         move: {
-          "zh-HK": "$OP = OQ$（半徑），頂角 $\\angle POQ = 82^{\\circ}$，立刻得 $\\angle OPQ = \\frac{180^{\\circ}-82^{\\circ}}{2} = 49^{\\circ}$！",
-          en: "$OP = OQ$ (radii) with apex $82^{\\circ}$, giving $\\angle OPQ = \\frac{180^{\\circ}-82^{\\circ}}{2} = 49^{\\circ}$!",
+          "zh-HK": "$OP = OQ$（半徑），加上共線得頂角 $\\angle POQ = 82^{\\circ}$，由等腰三角形底角相等與內角和 $180^{\\circ}$ 即可直接鎖定 $\\angle OPQ = \\frac{180^{\\circ} - \\angle POQ}{2}$！",
+          en: "$OP = OQ$ (radii) with apex $\\angle POQ = 82^{\\circ}$, so equal base angles and angle sum $180^{\\circ}$ directly determine $\\angle OPQ = \\frac{180^{\\circ} - \\angle POQ}{2}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "OP = OQ（半徑）且頂角 ∠POQ = 82°", en: "Radii OP = OQ & apex ∠POQ = 82°" },
+          theorem: { "zh-HK": "等腰三角形底角 + 三角形內角和 (base ∠s, isos. △)", en: "base ∠s, isos. △ + ∠ sum of △" },
+          to: { "zh-HK": "鎖定等腰底角 ∠OPQ", en: "Determine base angle ∠OPQ" },
         },
         highlightId: "h-iso-opq",
         reasonChips: [
           {
             id: "rc-q25-l2a",
-            label: { "zh-HK": "等腰 △OPQ 底角 = 49°", en: "base ∠s, isos. △OPQ = 49°" },
+            label: { "zh-HK": "等腰 △OPQ 底角 / base ∠s, isos. △OPQ", en: "base ∠s, isos. △OPQ" },
             highlightId: "h-iso-opq",
           },
         ],
@@ -2144,8 +2214,13 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "How does $\\angle PTQ = 104^{\\circ}$ on straight line $OTQ$ relate to $\\angle POT = 82^{\\circ}$ and $\\angle OPT$?",
         },
         move: {
-          "zh-HK": "利用 $\\triangle OPT$ 的外角：$\\angle OPT + 82^{\\circ} = 104^{\\circ} \\implies \\angle OPT = 22^{\\circ}$！",
-          en: "Using exterior angle of $\\triangle OPT$: $\\angle OPT + 82^{\\circ} = 104^{\\circ} \\implies \\angle OPT = 22^{\\circ}$!",
+          "zh-HK": "利用 $\\triangle OPT$ 的外角性質：$\\angle OPT + \\angle POT = \\angle PTQ$，已知 $82^{\\circ}$ 與 $104^{\\circ}$ 即可直接求得 $\\angle OPT$！",
+          en: "Using exterior angle of $\\triangle OPT$: $\\angle OPT + \\angle POT = \\angle PTQ$, so given $82^{\\circ}$ and $104^{\\circ}$ directly determine $\\angle OPT$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "O, T, Q 共線；∠POT = 82° 與外角 ∠PTQ = 104°", en: "Collinear O, T, Q; ∠POT = 82° & ext. ∠PTQ = 104°" },
+          theorem: { "zh-HK": "三角形外角 (ext. ∠ of △OPT)", en: "ext. ∠ of △OPT" },
+          to: { "zh-HK": "鎖定 ∠OPT = ∠PTQ − ∠POT", en: "Determine ∠OPT = ∠PTQ − ∠POT" },
         },
         highlightId: "h-tri-opt",
         reasonChips: [
@@ -2602,8 +2677,8 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Crossing lines at $E$ between $DC \\parallel BF$ create hourglass similarity $\\triangle FBE \\sim \\triangle DCE$ (AAA)!",
         },
         figureAction: {
-          "zh-HK": "對比紫色 $\\triangle FBE$ 與琥珀 $\\triangle DCE$，相似比 $= BE:CE = 12:4 = 3:1$",
-          en: "Compare $\\triangle FBE$ and $\\triangle DCE$: scale factor $= BE:CE = 3:1$",
+          "zh-HK": "對比紫色 $\\triangle FBE$ 與琥珀 $\\triangle DCE$，相似比由對應底邊 $BE : CE$（$12 : 4$）決定",
+          en: "Compare $\\triangle FBE$ and $\\triangle DCE$: scale factor comes from corresponding sides $BE : CE$ ($12 : 4$)",
         },
         highlightId: "h-hourglass",
         reasonChips: [
@@ -2621,18 +2696,18 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "$AB=3,\\ BE=12,\\ CE=4$",
         },
         translation: {
-          "zh-HK": "$3$ 與 $4$ 配成經典勾股數 $3\\text{-}4\\text{-}5$（算出 $DE=5$）；$12:4=3:1$ 直接把相似三角形邊長放大 $3$ 倍！",
-          en: "$3$ and $4$ form a $3\\text{-}4\\text{-}5$ right triangle ($DE=5$), and $12:4=3:1$ scales all sides by $3$!",
+          "zh-HK": "直角 $\\triangle DCE$ 已有兩直角邊 $CD = 3$ 與 $CE = 4$，可用畢氏定理先鎖定斜邊 $DE$；再按對應底邊比 $BE : CE$（$12 : 4$）等比例放大至 $EF$！",
+          en: "Legs $CD = 3$ and $CE = 4$ of right $\\triangle DCE$ unlock hypotenuse $DE$ by Pythagoras, then corresponding base ratio $BE : CE$ ($12 : 4$) scales $DE$ to $EF$!",
         },
         figureAction: {
-          "zh-HK": "由直角 $\\triangle DCE$ 出 $DE=5$，乘上相似放大率 $3$ 即得 $EF$",
-          en: "Find $DE=5$ in $\\triangle DCE$ then multiply by $3$",
+          "zh-HK": "先在直角 $\\triangle DCE$ 用畢氏定理鎖定 $DE$，再按 $BE : CE$ 相似比換算 $EF$",
+          en: "Lock in $DE$ in right $\\triangle DCE$ via Pythagoras, then scale by $BE : CE$ for $EF$",
         },
         highlightId: "h-tri-dce",
         reasonChips: [
           {
             id: "rc-q20-t3",
-            label: { "zh-HK": "勾股數 3-4-5 與放大率 3", en: "3-4-5 right △ & scale factor 3" },
+            label: { "zh-HK": "畢氏定理求 DE ＋ 相似比 BE : CE", en: "Pyth. theorem for DE & ratio BE : CE" },
             highlightId: "h-tri-dce",
           },
         ],
@@ -2656,6 +2731,11 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "利用沙漏相似 $\\triangle FBE \\sim \\triangle DCE$ 轉化為求 $DE$",
           en: "Convert to finding $DE$ via hourglass similarity",
         },
+        reasoning: {
+          from: { "zh-HK": "直角 △FBE 中斜邊 EF 未知，已知底邊 BE = 12", en: "Hypotenuse EF unknown in △FBE with BE = 12" },
+          theorem: { "zh-HK": "尋找與 △FBE 相似且邊長已知的三角形", en: "Find a similar triangle with known sides" },
+          to: { "zh-HK": "透過 △FBE ∼ △DCE 轉求對應斜邊 DE", en: "Redirect goal to corresponding side DE" },
+        },
         highlightId: "h-target",
         reasonChips: [
           {
@@ -2671,22 +2751,27 @@ export const WAVE_1_2026: LabPrototype[] = [
         kind: "subgoal",
         targetExpr: { "zh-HK": "借相似比放大：求 $DE$", en: "Scale via similarity: find $DE$" },
         questionPrompt: {
-          "zh-HK": "因為 $DC \\parallel BF$，沙漏 $\\triangle FBE \\sim \\triangle DCE$（AAA），且對應底邊比 $BE:CE = 12:4 = 3:1$！",
-          en: "Since $DC \\parallel BF$, hourglass $\\triangle FBE \\sim \\triangle DCE$ (AAA) with base ratio $BE:CE = 12:4 = 3:1$!",
+          "zh-HK": "因為 $DC \\parallel BF$，沙漏 $\\triangle FBE \\sim \\triangle DCE$（AAA），而一對對應底邊 $BE = 12$ 與 $CE = 4$ 都已給出！",
+          en: "Since $DC \\parallel BF$, hourglass $\\triangle FBE \\sim \\triangle DCE$ (AAA), and corresponding bases $BE = 12$ and $CE = 4$ are both given!",
         },
         move: {
-          "zh-HK": "對應斜邊也要同比例放大：$EF = 3 \\times DE$。只要算出左下小三角形斜邊 $DE$ 就大功告成！",
-          en: "Hypotenuses scale the same way: $EF = 3 \\times DE$. Just find $DE$!",
+          "zh-HK": "對應斜邊成同一比例：$\\frac{EF}{DE} = \\frac{BE}{CE}$。只要先求出左下小直角三角形的斜邊 $DE$ 就大功告成！",
+          en: "Corresponding hypotenuses share the same ratio: $\\frac{EF}{DE} = \\frac{BE}{CE}$. Just find hypotenuse $DE$ of the smaller right triangle!",
         },
         needsLabel: {
           "zh-HK": "在 $\\triangle DCE$ 用畢氏定理求斜邊 $DE$",
           en: "Apply Pythagoras in $\\triangle DCE$ for $DE$",
         },
+        reasoning: {
+          from: { "zh-HK": "DC ∥ BF、對頂角與直角；已知 BE = 12、CE = 4", en: "DC ∥ BF, vert. opp. & right ∠s; BE = 12, CE = 4" },
+          theorem: { "zh-HK": "沙漏相似 + 對應邊成比例 (AAA + corr. sides, ∼ △s)", en: "AAA + corr. sides, ∼ △s" },
+          to: { "zh-HK": "EF / DE = BE / CE（轉求 DE）", en: "EF / DE = BE / CE (reduce to finding DE)" },
+        },
         highlightId: "h-hourglass",
         reasonChips: [
           {
             id: "rc-q20-l1",
-            label: { "zh-HK": "相似三角形對應邊成比例 (3:1)", en: "corr. sides, similar △s (3:1)" },
+            label: { "zh-HK": "相似三角形對應邊成比例 (BE : CE)", en: "corr. sides, similar △s (BE : CE)" },
             highlightId: "h-hourglass",
           },
         ],
@@ -2701,8 +2786,13 @@ export const WAVE_1_2026: LabPrototype[] = [
           en: "Rectangle gives $CD = AB = 3$ and $\\angle DCE = 90^{\\circ}$, plus $CE = 4$:",
         },
         move: {
-          "zh-HK": "直接套畢氏定理得 $DE = \\sqrt{3^2 + 4^2} = 5\\text{ cm}$，馬上回到頂層出答案 $EF = 3 \\times 5 = 15$！",
-          en: "By Pythagoras' theorem, $DE = \\sqrt{3^2 + 4^2} = 5\\text{ cm}$, so $EF = 3 \\times 5 = 15$!",
+          "zh-HK": "在直角 $\\triangle DCE$ 直接套畢氏定理 $DE = \\sqrt{CD^2 + CE^2}$，即可回頂層按比例算出 $EF$，整條思路完全閉合！",
+          en: "Apply Pythagoras' theorem $DE = \\sqrt{CD^2 + CE^2}$ in right $\\triangle DCE$ — every link back to $EF$ now closes!",
+        },
+        reasoning: {
+          from: { "zh-HK": "長方形對邊 CD = AB = 3、CE = 4 且 ∠DCE = 90°", en: "Rectangle CD = AB = 3, CE = 4 & ∠DCE = 90°" },
+          theorem: { "zh-HK": "長方形性質 + 畢氏定理 (prop. of rect. + Pyth. theorem)", en: "prop. of rect. + Pyth. theorem" },
+          to: { "zh-HK": "鎖定斜邊 DE（閉合求解鏈）", en: "Determine hypotenuse DE (chain closes)" },
         },
         highlightId: "h-tri-dce",
         reasonChips: [

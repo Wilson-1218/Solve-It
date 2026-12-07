@@ -120,18 +120,18 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Tangent $PA$ meets chord $AD$ at $A$ ($\\angle DAP = 42^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "切線 $PA$ 與弦 $AD$ 之間夾出劣弧 $AD$！只要把弦的兩端 $A$、$D$ 與圓周上的 $C$ 連起來（即連輔助弦 $AC$），由「交錯弓形的圓周角」立刻把 $42^{\\circ}$ 送到 $\\angle ACD$——而 $\\angle ACD$ 正好就是所求 $\\angle BCD$ 的上半部分！",
-          en: "Tangent $PA$ and chord $AD$ enclose minor arc $AD$! Drawing chord $AC$ lets「angle in the alternate segment」carry $42^{\\circ}$ straight to $\\angle ACD$—which is already the upper half of target $\\angle BCD$!",
+          "zh-HK": "切線 $PA$ 與弦 $AD$ 之間夾出劣弧 $AD$！只要把弦的兩端 $A$、$D$ 與圓周上的 $C$ 連起來（即連輔助弦 $AC$），由「交錯弓形的圓周角」立刻得 $\\angle ACD = \\angle DAP$——而 $\\angle ACD$ 正好就是所求 $\\angle BCD$ 的上半部分！",
+          en: "Tangent $PA$ and chord $AD$ enclose minor arc $AD$! Drawing chord $AC$ lets「angle in the alternate segment」give $\\angle ACD = \\angle DAP$—which is already the upper half of target $\\angle BCD$!",
         },
         figureAction: {
-          "zh-HK": "連輔助弦 $AC$，對比橙弧 $AD$ 所對的交錯弓形圓周角：$\\angle ACD = \\angle DAP = 42^{\\circ}$",
-          en: "Draw $AC$ and pair alternate segment angles on arc $AD$: $\\angle ACD = 42^{\\circ}$",
+          "zh-HK": "連輔助弦 $AC$，對比橙弧 $AD$ 所對的交錯弓形圓周角：$\\angle ACD = \\angle DAP$",
+          en: "Draw $AC$ and pair alternate segment angles on arc $AD$: $\\angle ACD = \\angle DAP$",
         },
         highlightId: "h-t-alt-pa",
         reasonChips: [
           {
             id: "rc-22q38-t1",
-            label: { "zh-HK": "連 AC + 交錯弓形的圓周角 (∠ACD = 42°)", en: "Chord AC + alt. segment (42°)" },
+            label: { "zh-HK": "連 AC + 交錯弓形的圓周角 (∠ACD = ∠DAP)", en: "Chord AC + alt. segment (∠ACD = ∠DAP)" },
             highlightId: "h-t-alt-pa",
           },
         ],
@@ -143,18 +143,18 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Tangent $QB$ meets chord $BC$ at $B$ ($\\angle CBQ = 39^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "對稱地，左側切線 $QB$ 與弦 $BC$ 夾住劣弧 $BC$！我們再連輔助弦 $AB$，對着劣弧 $BC$ 的圓周角 $\\angle BAC$ 就等於 $\\angle CBQ = 39^{\\circ}$，同時把 $A, B, C$ 圍成完整三角形 $\\triangle ABC$！",
-          en: "Symmetrically, tangent $QB$ and chord $BC$ enclose minor arc $BC$! Drawing chord $AB$ shifts $39^{\\circ}$ onto inscribed $\\angle BAC$ while closing $\\triangle ABC$!",
+          "zh-HK": "對稱地，左側切線 $QB$ 與弦 $BC$ 夾住劣弧 $BC$！我們再連輔助弦 $AB$，對着劣弧 $BC$ 的圓周角 $\\angle BAC$ 就等於 $\\angle CBQ$，同時把 $A, B, C$ 圍成完整三角形 $\\triangle ABC$！",
+          en: "Symmetrically, tangent $QB$ and chord $BC$ enclose minor arc $BC$! Drawing chord $AB$ equates inscribed $\\angle BAC = \\angle CBQ$ while closing $\\triangle ABC$!",
         },
         figureAction: {
-          "zh-HK": "連輔助弦 $AB$，把 $39^{\\circ}$ 送到 $\\triangle ABC$ 內的 $\\angle BAC$",
-          en: "Draw $AB$ to send $39^{\\circ}$ onto $\\angle BAC$ inside $\\triangle ABC$",
+          "zh-HK": "連輔助弦 $AB$，把已知 $\\angle CBQ$ 轉到 $\\triangle ABC$ 內的 $\\angle BAC$",
+          en: "Draw $AB$ to equate $\\angle BAC = \\angle CBQ$ inside $\\triangle ABC$",
         },
         highlightId: "h-t-alt-qb",
         reasonChips: [
           {
             id: "rc-22q38-t2",
-            label: { "zh-HK": "連 AB + 交錯弓形的圓周角 (∠BAC = 39°)", en: "Chord AB + alt. segment (39°)" },
+            label: { "zh-HK": "連 AB + 交錯弓形的圓周角 (∠BAC = ∠CBQ)", en: "Chord AB + alt. segment (∠BAC = ∠CBQ)" },
             highlightId: "h-t-alt-qb",
           },
         ],
@@ -166,18 +166,18 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Opposite angle $\\angle ADC = 79^{\\circ}$ in cyclic quad $ABCD$",
         },
         translation: {
-          "zh-HK": "四點 $A, B, C, D$ 共圓構成圓內接四邊形，連上弦 $AB$ 後便出現整個內角 $\\angle ABC$，與已知對角 $\\angle ADC = 79^{\\circ}$ 互補：$\\angle ABC = 180^{\\circ} - 79^{\\circ} = 101^{\\circ}$！如此 $\\triangle ABC$ 便集齊兩角！",
-          en: "Since $ABCD$ is cyclic, drawing $AB$ reveals interior corner $\\angle ABC$ opposite to $79^{\\circ}$: $\\angle ABC = 180^{\\circ} - 79^{\\circ} = 101^{\\circ}$—giving two angles in $\\triangle ABC$!",
+          "zh-HK": "四點 $A, B, C, D$ 共圓構成圓內接四邊形，連上弦 $AB$ 後便出現整個內角 $\\angle ABC$，與已知對角 $\\angle ADC$ 互補：$\\angle ABC = 180^{\\circ} - \\angle ADC$！如此 $\\triangle ABC$ 便集齊兩隻可求的內角！",
+          en: "Since $ABCD$ is cyclic, drawing $AB$ reveals interior corner $\\angle ABC$ opposite to $\\angle ADC$: $\\angle ABC = 180^{\\circ} - \\angle ADC$—giving two known angles in $\\triangle ABC$!",
         },
         figureAction: {
-          "zh-HK": "對比圓內接四邊形 $ABCD$ 對角互補，求出 $\\angle ABC = 101^{\\circ}$",
-          en: "Use cyclic opposite angles to get $\\angle ABC = 101^{\\circ}$",
+          "zh-HK": "對比圓內接四邊形 $ABCD$ 對角互補，表出 $\\angle ABC = 180^{\\circ} - \\angle ADC$",
+          en: "Use cyclic opposite angles to express $\\angle ABC = 180^{\\circ} - \\angle ADC$",
         },
         highlightId: "h-t-cyclic-abc",
         reasonChips: [
           {
             id: "rc-22q38-t3",
-            label: { "zh-HK": "圓內接四邊形對角互補 (∠ABC = 101°)", en: "opp. ∠s, cyclic quad (101°)" },
+            label: { "zh-HK": "圓內接四邊形對角互補 (∠ABC + ∠ADC = 180°)", en: "opp. ∠s, cyclic quad (∠ABC + ∠ADC = 180°)" },
             highlightId: "h-t-cyclic-abc",
           },
         ],
@@ -194,12 +194,17 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Target $\\angle BCD$ sits across from both tangents. If we connect diagonal $AC$, which two smaller angles compose $\\angle BCD$?",
         },
         move: {
-          "zh-HK": "連輔助弦 $AC$！目標立刻拆成 $\\angle BCD = \\angle ACD + \\angle ACB$：上方 $\\angle ACD$ 直接面對切線 $PA$，下方 $\\angle ACB$ 準備配合作弦 $AB$ 用 $\\triangle ABC$ 求解！",
+          "zh-HK": "連輔助弦 $AC$！目標立刻拆成 $\\angle BCD = \\angle ACD + \\angle ACB$：上方 $\\angle ACD$ 直接面對切線 $PA$，下方 $\\angle ACB$ 準備配合弦 $AB$ 用 $\\triangle ABC$ 求解！",
           en: "Draw auxiliary chord $AC$! Target splits into $\\angle BCD = \\angle ACD + \\angle ACB$, letting us chase each half separately!",
         },
         needsLabel: {
           "zh-HK": "分兩支求出上半角 $\\angle ACD$ 與下半角 $\\angle ACB$",
           en: "Solve $\\angle ACD$ (Branch A) and $\\angle ACB$ (Branch B)",
+        },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 AC，在頂點 C 分成 ∠ACD 與 ∠ACB", en: "Auxiliary chord AC splitting vertex C into ∠ACD & ∠ACB" },
+          theorem: { "zh-HK": "相鄰角相加 (adj. ∠s at C)", en: "Adjacent angle sum at C" },
+          to: { "zh-HK": "∠BCD = ∠ACD + ∠ACB", en: "∠BCD = ∠ACD + ∠ACB" },
         },
         highlightId: "h-b-22q38-l0",
         reasonChips: [
@@ -218,20 +223,25 @@ export const WAVE_3_2022: LabPrototype[] = [
         layer: 1,
         branch: "A",
         kind: "given",
-        targetExpr: { "zh-HK": "支線 A：由交錯弓形的圓周角直接得 $\\angle ACD = 42^{\\circ}$", en: "Branch A: alternate segment gives $\\angle ACD = 42^{\\circ}$" },
+        targetExpr: { "zh-HK": "支線 A：由交錯弓形的圓周角直接鎖定 $\\angle ACD = \\angle DAP$", en: "Branch A: alternate segment gives $\\angle ACD = \\angle DAP$" },
         questionPrompt: {
           "zh-HK": "連了 $AC$ 後，切線 $PA$ 與弦 $AD$ 夾出的 $\\angle DAP = 42^{\\circ}$，與剛畫出的 $\\angle ACD$ 正好面對哪一段弧？",
           en: "Once $AC$ is drawn, $\\angle DAP = 42^{\\circ}$ and $\\angle ACD$ both subtend which arc?",
         },
         move: {
-          "zh-HK": "兩者同對劣弧 $AD$！由「交錯弓形的圓周角」直接得出 $\\angle ACD = \\angle DAP = 42^{\\circ}$，目標的一半立刻完成！",
-          en: "Both correspond to minor arc $AD$! Angle in the alternate segment directly gives $\\angle ACD = \\angle DAP = 42^{\\circ}$!",
+          "zh-HK": "兩者同對劣弧 $AD$！由「交錯弓形的圓周角」直接得出 $\\angle ACD = \\angle DAP$，目標的一半立刻接通題幹已知角！",
+          en: "Both correspond to minor arc $AD$! Angle in the alternate segment directly gives $\\angle ACD = \\angle DAP$, linking half the target straight to a given angle!",
+        },
+        reasoning: {
+          from: { "zh-HK": "切線 PA、弦 AD 與已知 ∠DAP = 42°", en: "Tangent PA, chord AD & given ∠DAP = 42°" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment)", en: "∠ in alt. segment" },
+          to: { "zh-HK": "∠ACD = ∠DAP", en: "∠ACD = ∠DAP" },
         },
         highlightId: "h-t-alt-pa",
         reasonChips: [
           {
             id: "rc-22q38-l1a",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠ACD = 42°)", en: "∠ in alt. segment (42°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠ACD = ∠DAP)", en: "∠ in alt. segment (∠ACD = ∠DAP)" },
             highlightId: "h-t-alt-pa",
           },
         ],
@@ -254,6 +264,11 @@ export const WAVE_3_2022: LabPrototype[] = [
           "zh-HK": "只缺 $\\triangle ABC$ 的其餘兩角 $\\angle ABC$ 與 $\\angle BAC$",
           en: "Find the other two angles $\\angle ABC$ and $\\angle BAC$ of $\\triangle ABC$",
         },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 AB 圍成 △ABC，集齊 ∠ABC 與 ∠BAC", en: "Auxiliary chord AB forming △ABC with ∠ABC & ∠BAC" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "∠ sum of △" },
+          to: { "zh-HK": "∠ACB = 180° − ∠ABC − ∠BAC", en: "∠ACB = 180° − ∠ABC − ∠BAC" },
+        },
         highlightId: "h-b-22q38-l1b",
         reasonChips: [
           {
@@ -271,25 +286,30 @@ export const WAVE_3_2022: LabPrototype[] = [
         layer: 2,
         branch: "B",
         kind: "given",
-        targetExpr: { "zh-HK": "在 $\\triangle ABC$ 集齊兩角 $\\angle ABC = 101^{\\circ}$、$\\angle BAC = 39^{\\circ}$ 收口", en: "Close $\\triangle ABC$ with $\\angle ABC = 101^{\\circ}$ and $\\angle BAC = 39^{\\circ}$" },
+        targetExpr: { "zh-HK": "在 $\\triangle ABC$ 集齊 $\\angle ABC = 180^{\\circ} - \\angle ADC$ 與 $\\angle BAC = \\angle CBQ$ 收口", en: "Close $\\triangle ABC$ with $\\angle ABC = 180^{\\circ} - \\angle ADC$ and $\\angle BAC = \\angle CBQ$" },
         questionPrompt: {
-          "zh-HK": "連了 $AB$ 後，怎麼一舉算出 $\\triangle ABC$ 內的 $\\angle ABC$ 與 $\\angle BAC$ 並求出最終答案？",
-          en: "With $AB$ drawn, how do $\\angle ADC = 79^{\\circ}$ and $\\angle CBQ = 39^{\\circ}$ finish $\\triangle ABC$ and give $\\angle BCD$?",
+          "zh-HK": "連了 $AB$ 後，怎麼用已知 $\\angle ADC = 79^{\\circ}$ 與 $\\angle CBQ = 39^{\\circ}$ 鎖定 $\\triangle ABC$ 的其餘兩角，接通整個推理鏈？",
+          en: "With $AB$ drawn, how do given $\\angle ADC = 79^{\\circ}$ and $\\angle CBQ = 39^{\\circ}$ determine the other two angles of $\\triangle ABC$ to complete the chain?",
         },
         move: {
-          "zh-HK": "由圓內接四邊形對角得 $\\angle ABC = 180^{\\circ} - 79^{\\circ} = 101^{\\circ}$，由交錯弓形的圓周角得 $\\angle BAC = \\angle CBQ = 39^{\\circ}$；於是在 $\\triangle ABC$ 得 $\\angle ACB = 180^{\\circ} - 101^{\\circ} - 39^{\\circ} = 40^{\\circ}$，最後 $\\angle BCD = 42^{\\circ} + 40^{\\circ} = 82^{\\circ}$！",
-          en: "Cyclic opposite angles give $\\angle ABC = 101^{\\circ}$ and alternate segment gives $\\angle BAC = 39^{\\circ}$. Angle sum of $\\triangle ABC$ gives $\\angle ACB = 40^{\\circ}$, so $\\angle BCD = 42^{\\circ} + 40^{\\circ} = 82^{\\circ}$!",
+          "zh-HK": "由圓內接四邊形對角互補得 $\\angle ABC = 180^{\\circ} - \\angle ADC$，由交錯弓形的圓周角得 $\\angle BAC = \\angle CBQ$；於是 $\\triangle ABC$ 內角和立刻鎖定 $\\angle ACB$，與支線 A 的 $\\angle ACD$ 相加即可在下一步算出 $\\angle BCD$！",
+          en: "Cyclic opposite angles give $\\angle ABC = 180^{\\circ} - \\angle ADC$ and alternate segment gives $\\angle BAC = \\angle CBQ$. Angle sum of $\\triangle ABC$ then locks $\\angle ACB$, which adds to $\\angle ACD$ from Branch A to yield $\\angle BCD$ in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 ∠ADC = 79°、切線夾角 ∠CBQ = 39°", en: "Cyclic ∠ADC = 79° & tangent angle ∠CBQ = 39°" },
+          theorem: { "zh-HK": "圓內接四邊形對角 + 交錯弓形的圓周角 (opp. ∠s, cyclic quad + ∠ in alt. segment)", en: "opp. ∠s, cyclic quad + ∠ in alt. segment" },
+          to: { "zh-HK": "∠ABC = 180° − ∠ADC 且 ∠BAC = ∠CBQ", en: "∠ABC = 180° − ∠ADC & ∠BAC = ∠CBQ" },
         },
         highlightId: "h-b-22q38-l2b",
         reasonChips: [
           {
             id: "rc-22q38-l2ba",
-            label: { "zh-HK": "對角互補 (∠ABC = 101°)", en: "opp. ∠s (101°)" },
+            label: { "zh-HK": "對角互補 (∠ABC = 180° − ∠ADC)", en: "opp. ∠s (∠ABC = 180° − ∠ADC)" },
             highlightId: "h-t-cyclic-abc",
           },
           {
             id: "rc-22q38-l2bb",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠BAC = 39°)", en: "alt. segment (39°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠BAC = ∠CBQ)", en: "alt. segment (∠BAC = ∠CBQ)" },
             highlightId: "h-t-alt-qb",
           },
         ],
@@ -722,18 +742,18 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "$O$ is centre of circle $ABC$ with $\\angle BOC = 164^{\\circ}$",
         },
         translation: {
-          "zh-HK": "已知圓心角 $\\angle BOC = 164^{\\circ}$ 對着下方劣弧 $BC$，而頂點 $A$ 的圓周角 $\\angle BAC$ 正好也對着同一段弧 $BC$！由「圓心角兩倍於圓周角」立刻得頂角總和 $\\angle BAC = 164^{\\circ} \\div 2 = 82^{\\circ}$！",
-          en: "Central angle $\\angle BOC = 164^{\\circ}$ and inscribed angle $\\angle BAC$ stand on the same minor arc $BC$, so by「angle at centre twice angle at circumference」, $\\angle BAC = 164^{\\circ} \\div 2 = 82^{\\circ}$!",
+          "zh-HK": "已知圓心角 $\\angle BOC = 164^{\\circ}$ 對着下方劣弧 $BC$，而頂點 $A$ 的圓周角 $\\angle BAC$ 正好也對着同一段弧 $BC$！由「圓心角兩倍於圓周角」立刻得頂角總和 $\\angle BAC = \\frac{1}{2}\\angle BOC$！",
+          en: "Central angle $\\angle BOC = 164^{\\circ}$ and inscribed angle $\\angle BAC$ stand on the same minor arc $BC$, so by「angle at centre twice angle at circumference」, $\\angle BAC = \\frac{1}{2}\\angle BOC$!",
         },
         figureAction: {
-          "zh-HK": "對比底部橙弧 $BC$：頂點 $A$ 處圓周角只有圓心角 $164^{\\circ}$ 的一半，即 $82^{\\circ}$",
-          en: "Match arc $BC$: inscribed $\\angle BAC$ is half of $164^{\\circ}$ ($82^{\\circ}$)",
+          "zh-HK": "對比底部橙弧 $BC$：頂點 $A$ 處圓周角 $\\angle BAC$ 等於圓心角 $\\angle BOC$ 的一半",
+          en: "Match arc $BC$: inscribed $\\angle BAC$ is half of central angle $\\angle BOC$",
         },
         highlightId: "h-t-centre-twice",
         reasonChips: [
           {
             id: "rc-22q21-t1",
-            label: { "zh-HK": "圓心角兩倍於圓周角 (∠BAC = 82°)", en: "∠ at centre twice ∠ at ○ (82°)" },
+            label: { "zh-HK": "圓心角兩倍於圓周角 (∠BAC = ½∠BOC)", en: "∠ at centre twice ∠ at ○ (∠BAC = ½∠BOC)" },
             highlightId: "h-t-centre-twice",
           },
         ],
@@ -745,8 +765,8 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Draw radius $OA$ with $\\angle ABO = 36^{\\circ}$ (equal radii)",
         },
         translation: {
-          "zh-HK": "圓心 $O$ 到圓周任意點距離都是半徑！連輔助半徑 $OA$ 後，$OA = OB = OC$ 立刻把全圖拆成左右兩個等腰三角形：右側 $\\triangle OAB$ 送出 $\\angle OAB = \\angle ABO = 36^{\\circ}$，左側 $\\triangle OAC$ 令所求 $\\angle ACO = \\angle OAC$！",
-          en: "Connecting radius $OA$ creates $OA = OB = OC$, splitting the figure into two isosceles triangles: right $\\triangle OAB$ gives $\\angle OAB = 36^{\\circ}$, and left $\\triangle OAC$ equates $\\angle ACO = \\angle OAC$!",
+          "zh-HK": "圓心 $O$ 到圓周任意點距離都是半徑！連輔助半徑 $OA$ 後，$OA = OB = OC$ 立刻把全圖拆成左右兩個等腰三角形：右側 $\\triangle OAB$ 送出 $\\angle OAB = \\angle ABO$，左側 $\\triangle OAC$ 令所求 $\\angle ACO = \\angle OAC$！",
+          en: "Connecting radius $OA$ creates $OA = OB = OC$, splitting the figure into two isosceles triangles: right $\\triangle OAB$ gives $\\angle OAB = \\angle ABO$, and left $\\triangle OAC$ equates $\\angle ACO = \\angle OAC$!",
         },
         figureAction: {
           "zh-HK": "連半徑 $OA$，標記 $OA = OB = OC$ 產生左右兩隻等腰三角形",
@@ -780,6 +800,11 @@ export const WAVE_3_2022: LabPrototype[] = [
           "zh-HK": "只需要求出頂點 $A$ 左半邊的 $\\angle OAC$",
           en: "Find the left half $\\angle OAC$ at top vertex $A$",
         },
+        reasoning: {
+          from: { "zh-HK": "連半徑 OA，得 OA = OC（等腰 △OAC）", en: "Auxiliary radius OA giving OA = OC (isos. △OAC)" },
+          theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △)", en: "base ∠s, isos. △" },
+          to: { "zh-HK": "∠ACO = ∠OAC", en: "∠ACO = ∠OAC" },
+        },
         highlightId: "h-b-22q21-l0",
         reasonChips: [
           {
@@ -806,8 +831,13 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Express $\\angle OAC = \\angle BAC - \\angle OAB$: total $\\angle BAC$ comes from central $164^{\\circ}$, and $\\angle OAB$ comes from right isosceles $\\triangle OAB$!",
         },
         needsLabel: {
-          "zh-HK": "分別算出總頂角 $\\angle BAC$ 與右半角 $\\angle OAB$",
-          en: "Evaluate total $\\angle BAC$ and right half $\\angle OAB$",
+          "zh-HK": "分別鎖定總頂角 $\\angle BAC$ 與右半角 $\\angle OAB$",
+          en: "Express total $\\angle BAC$ and right half $\\angle OAB$",
+        },
+        reasoning: {
+          from: { "zh-HK": "頂點 A 處整個 ∠BAC 與右半角 ∠OAB", en: "Full corner ∠BAC and right half ∠OAB at vertex A" },
+          theorem: { "zh-HK": "相鄰角相減 (angle splitting at A)", en: "Angle splitting at vertex A" },
+          to: { "zh-HK": "∠OAC = ∠BAC − ∠OAB", en: "∠OAC = ∠BAC − ∠OAB" },
         },
         highlightId: "h-b-22q21-l1",
         reasonChips: [
@@ -822,25 +852,30 @@ export const WAVE_3_2022: LabPrototype[] = [
         id: "22q21-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "代入 $82^{\\circ}$ 與 $36^{\\circ}$ 一減收口：$\\angle ACO = 46^{\\circ}$", en: "Close chain: $82^{\\circ} - 36^{\\circ} = 46^{\\circ}$" },
+        targetExpr: { "zh-HK": "由 $\\angle BOC$ 與 $\\angle ABO$ 接通 $\\angle BAC$ 與 $\\angle OAB$ 收口", en: "Close chain: express $\\angle BAC$ and $\\angle OAB$ from givens" },
         questionPrompt: {
-          "zh-HK": "從 $\\angle BOC = 164^{\\circ}$ 及 $\\angle ABO = 36^{\\circ}$ 算出的 $\\angle BAC$ 與 $\\angle OAB$ 分別是多少？相減後得出什麼？",
-          en: "What are $\\angle BAC$ (from $164^{\\circ}$) and $\\angle OAB$ (from $36^{\\circ}$), and what is their difference?",
+          "zh-HK": "從題幹已知的 $\\angle BOC = 164^{\\circ}$ 與 $\\angle ABO = 36^{\\circ}$，分別用哪兩條性質就能鎖定 $\\angle BAC$ 與 $\\angle OAB$？",
+          en: "From given $\\angle BOC = 164^{\\circ}$ and $\\angle ABO = 36^{\\circ}$, which two properties fix $\\angle BAC$ and $\\angle OAB$?",
         },
         move: {
-          "zh-HK": "圓心角兩倍於圓周角得 $\\angle BAC = 164^{\\circ} \\div 2 = 82^{\\circ}$，又 $OA = OB$ 得 $\\angle OAB = 36^{\\circ}$，故 $\\angle ACO = \\angle OAC = 82^{\\circ} - 36^{\\circ} = 46^{\\circ}$！",
-          en: "Angle at centre gives $\\angle BAC = 82^{\\circ}$ and radii $OA = OB$ give $\\angle OAB = 36^{\\circ}$, yielding $\\angle ACO = \\angle OAC = 82^{\\circ} - 36^{\\circ} = 46^{\\circ}$!",
+          "zh-HK": "由圓心角兩倍於圓周角得 $\\angle BAC = \\frac{1}{2}\\angle BOC$，再由半徑 $OA = OB$（等腰底角）得 $\\angle OAB = \\angle ABO$；兩者相減即可在下一步算出 $\\angle OAC = \\angle ACO$！",
+          en: "Angle at centre gives $\\angle BAC = \\frac{1}{2}\\angle BOC$, and equal radii $OA = OB$ give $\\angle OAB = \\angle ABO$. Subtracting them determines $\\angle OAC = \\angle ACO$ in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓心角 ∠BOC = 164°、底角 ∠ABO = 36° 及 OA = OB", en: "Central ∠BOC = 164°, given ∠ABO = 36° & OA = OB" },
+          theorem: { "zh-HK": "圓心角兩倍於圓周角 + 等腰三角形底角 (∠ at centre twice ∠ at ○ + base ∠s, isos. △)", en: "∠ at centre twice ∠ at ○ + base ∠s, isos. △" },
+          to: { "zh-HK": "∠BAC = ½∠BOC 且 ∠OAB = ∠ABO", en: "∠BAC = ½∠BOC & ∠OAB = ∠ABO" },
         },
         highlightId: "h-b-22q21-l2",
         reasonChips: [
           {
             id: "rc-22q21-l2a",
-            label: { "zh-HK": "圓心角兩倍於圓周角 (82°)", en: "∠ at centre (82°)" },
+            label: { "zh-HK": "圓心角兩倍於圓周角 (∠BAC = ½∠BOC)", en: "∠ at centre (∠BAC = ½∠BOC)" },
             highlightId: "h-t-centre-twice",
           },
           {
             id: "rc-22q21-l2b",
-            label: { "zh-HK": "半徑等腰與相減 (46°)", en: "Radii & subtract (46°)" },
+            label: { "zh-HK": "半徑等腰底角 (∠OAB = ∠ABO)", en: "Equal radii (∠OAB = ∠ABO)" },
             highlightId: "h-b-22q21-l2",
           },
         ],
@@ -1275,8 +1310,8 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "$PM : MQ = 5 : 6$ (equal height from vertex $N$)",
         },
         translation: {
-          "zh-HK": "沿左斜邊 $PQ$ 看：$\\triangle MNP$ 與 $\\triangle MNQ$ 共用頂點 $N$，因此兩者垂直高完全相等，面積比就是底邊比 $5 : 6$（即總面積 $\\triangle PNQ$ 被分成 $5 + 6 = 11$ 份，而目標佔 $6$ 份）！",
-          en: "Sharing vertex $N$ along side $PQ$, $\\triangle MNP$ and $\\triangle MNQ$ have equal height, so their areas are in the ratio $5 : 6$ (total $\\triangle PNQ$ is $11$ parts)!",
+          "zh-HK": "沿左斜邊 $PQ$ 看：$\\triangle MNP$ 與 $\\triangle MNQ$ 共用頂點 $N$，因此兩者垂直高完全相等，面積比就是底邊比 $PM : MQ = 5 : 6$（合起來正是 $\\triangle PNQ$）！",
+          en: "Sharing vertex $N$ along side $PQ$, $\\triangle MNP$ and $\\triangle MNQ$ have equal height, so their areas are in the base ratio $PM : MQ = 5 : 6$ (and together they form $\\triangle PNQ$)!",
         },
         figureAction: {
           "zh-HK": "對比共頂點 $N$ 的 $\\triangle MNP$ 與 $\\triangle MNQ$（面積比 $5 : 6$）",
@@ -1298,18 +1333,18 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "$QN : NR = 3 : 4$ (equal height from vertex $P$)",
         },
         translation: {
-          "zh-HK": "沿底邊 $QR$ 看：左半 $\\triangle PNQ$ 與右半 $\\triangle PNR$ 共用頂點 $P$，因此面積比是 $3 : 4$！要把剛才佔 $11$ 份的 $\\triangle PNQ$ 同時對齊 $3$ 的倍數，取最小公倍數 $33m$：立刻寫出 $\\triangle MNQ = 18m$、$\\triangle MNP = 15m$、$\\triangle PNR = 44m$，全部整數無分數！",
-          en: "Sharing vertex $P$ along $QR$, $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = 3 : 4$! Setting $\\triangle PNQ = 33m$ (LCM of $11$ and $3$) makes all three regions integers: $18m, 15m, 44m$!",
+          "zh-HK": "沿底邊 $QR$ 看：左半 $\\triangle PNQ$ 與右半 $\\triangle PNR$ 共用頂點 $P$ 同高，因此面積比等於底邊比 $QN : NR = 3 : 4$！只要把兩組面積比對齊至同一公倍單位 $m$，就能把 $\\triangle MNQ$、$\\triangle MNP$、$\\triangle PNR$ 三塊面積通通寫成 $m$ 的整數倍！",
+          en: "Sharing vertex $P$ along $QR$, $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = QN : NR = 3 : 4$! Unifying both area ratios with a common integer unit $m$ expresses all three regions ($\\triangle MNQ$, $\\triangle MNP$, $\\triangle PNR$) cleanly in terms of $m$!",
         },
         figureAction: {
-          "zh-HK": "在圖中直接標出三區整數份數：$18m$、$15m$、$44m$",
-          en: "Mark integer area parts $18m$, $15m$, and $44m$ directly on the figure",
+          "zh-HK": "沿 $QR$ 對比共頂點 $P$ 的 $\\triangle PNQ$ 與 $\\triangle PNR$（面積比 $3 : 4$），把三塊面積通分至同一單位 $m$",
+          en: "Compare $\\triangle PNQ$ and $\\triangle PNR$ along $QR$ ($3:4$) and unify all three regions with a common unit $m$",
         },
         highlightId: "h-t-ratio-qr",
         reasonChips: [
           {
             id: "rc-22q17-t3",
-            label: { "zh-HK": "設公倍份數 18m / 15m / 44m", en: "Unify ratios (18m / 15m / 44m)" },
+            label: { "zh-HK": "共頂點 P 同高面積比 (3 : 4) + 統一單位 m", en: "Same height from P (3 : 4) + unify unit m" },
             highlightId: "h-t-ratio-qr",
           },
         ],
@@ -1333,6 +1368,11 @@ export const WAVE_3_2022: LabPrototype[] = [
           "zh-HK": "在圖中分別以相同單位 $m$ 表示 $\\triangle MNQ$、$\\triangle MNP$ 與 $\\triangle PNR$",
           en: "Express all three triangles using one common unit $m$",
         },
+        reasoning: {
+          from: { "zh-HK": "連對角線 PN，將已知四邊形 MNRP = 59 cm² 分拆", en: "Auxiliary segment PN splitting given quad MNRP = 59 cm²" },
+          theorem: { "zh-HK": "面積分割 (area decomposition)", en: "Area decomposition" },
+          to: { "zh-HK": "Area(MNRP) = Area(△MNP) + Area(△PNR)", en: "Area(MNRP) = Area(△MNP) + Area(△PNR)" },
+        },
         highlightId: "h-b-22q17-l0",
         reasonChips: [
           {
@@ -1349,24 +1389,29 @@ export const WAVE_3_2022: LabPrototype[] = [
         id: "22q17-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "通分兩組比例：在圖上設 $\\triangle MNQ = 18m$、$\\triangle MNP = 15m$", en: "Unify $6:5$ and $3:4$: mark $18m$ and $15m$" },
+        targetExpr: { "zh-HK": "通分兩組比例：以同一單位 $m$ 表示 $\\triangle MNQ$ 與 $\\triangle MNP$", en: "Unify $5:6$ and $3:4$: express $\\triangle MNQ$ and $\\triangle MNP$ in a common unit $m$" },
         questionPrompt: {
-          "zh-HK": "沿 $PQ$ 兩塊面積比是 $6 : 5$（合計 $11$ 份），而沿 $QR$ 需要分給 $3 : 4$（需是 $3$ 的倍數）。怎樣設份數最省去分數計算？",
-          en: "Along $PQ$ the split is $6:5$ ($11$ parts), while along $QR$ $\\triangle PNQ$ represents $3$ parts. How do we make all pieces integers?",
+          "zh-HK": "沿 $PQ$ 兩塊面積比是 $PM : MQ = 5 : 6$，而合起的 $\\triangle PNQ$ 沿 $QR$ 又要配合 $QN : NR = 3 : 4$。怎樣統一兩組比例，讓三塊面積都不帶分數？",
+          en: "Along $PQ$ the area split is $5:6$, while the combined $\\triangle PNQ$ must also match $QN : NR = 3 : 4$ along $QR$. How do we unify both ratios without fractions?",
         },
         move: {
-          "zh-HK": "放大 $3$ 倍讓 $\\triangle PNQ = 33m$！於是直接標好 $\\triangle MNQ = 18m$、$\\triangle MNP = 15m$，避開全部繁分數！",
-          en: "Scale the $6:5$ split by $3$ so $\\triangle PNQ = 33m$: directly mark $\\triangle MNQ = 18m$ and $\\triangle MNP = 15m$!",
+          "zh-HK": "先由共頂點 $N$ 同高得 $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = 5 : 6$，再將份數按 $QN$ 的比例數（$3$）放大通分，令 $\\triangle PNQ$ 同時是兩組比例的公倍數，全部以整數倍 $m$ 表示！",
+          en: "Use equal height from $N$ for $\\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle MNQ) = 5 : 6$, then scale the parts to match $QN$'s ratio ($3$) so $\\triangle PNQ$ is a clean multiple of both ratios in one common unit $m$!",
         },
         needsLabel: {
           "zh-HK": "接著利用底邊比 $3 : 4$ 寫出 $\\triangle PNR$",
           en: "Now use base ratio $3:4$ to express $\\triangle PNR$",
         },
+        reasoning: {
+          from: { "zh-HK": "沿 PQ 底邊比 PM : MQ = 5 : 6（共頂點 N 同高）", en: "Base ratio PM : MQ = 5 : 6 along PQ (shared vertex N)" },
+          theorem: { "zh-HK": "同高三角形面積比 = 底邊比 (areas of △s with same height)", en: "Area ratio of △s with equal height" },
+          to: { "zh-HK": "Area(△MNP) : Area(△MNQ) = 5 : 6（通分設單位 m）", en: "Area(△MNP) : Area(△MNQ) = 5 : 6 (unified in unit m)" },
+        },
         highlightId: "h-b-22q17-l1",
         reasonChips: [
           {
             id: "rc-22q17-l1",
-            label: { "zh-HK": "沿 PQ 同高比標出 18m 與 15m", en: "Mark 18m & 15m along PQ" },
+            label: { "zh-HK": "沿 PQ 同高比 (5 : 6) + 通分設單位 m", en: "Equal height along PQ (5 : 6) + unit m" },
             highlightId: "h-b-22q17-l1",
           },
         ],
@@ -1375,20 +1420,25 @@ export const WAVE_3_2022: LabPrototype[] = [
         id: "22q17-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "算齊 $\\triangle PNR = 44m$ 與方程 $15m + 44m = 59$", en: "Mark $\\triangle PNR = 44m$ & solve $59m = 59$" },
+        targetExpr: { "zh-HK": "沿 $QR$ 表出 $\\triangle PNR$，再由 $\\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59\\text{ cm}^2$ 建立方程", en: "Express $\\triangle PNR$ along $QR$ and equate $\\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59\\text{ cm}^2$" },
         questionPrompt: {
-          "zh-HK": "既然 $\\triangle PNQ = 18m + 15m = 33m$ 且 $QN : NR = 3 : 4$，右側 $\\triangle PNR$ 等於多少 $m$？四邊形 $MNRP$ 怎麼定出 $m$？",
-          en: "Since $\\triangle PNQ = 33m$ and $QN:NR = 3:4$, what is $\\triangle PNR$ in terms of $m$, and how does $59\\text{ cm}^2$ solve $m$?",
+          "zh-HK": "既然 $\\triangle PNQ = \\triangle MNQ + \\triangle MNP$ 且 $QN : NR = 3 : 4$，怎樣由共頂點 $P$ 同高表出 $\\triangle PNR$，並用已知四邊形面積 $59\\text{ cm}^2$ 定出每份單位 $m$？",
+          en: "Since $\\triangle PNQ = \\triangle MNQ + \\triangle MNP$ and $QN : NR = 3 : 4$, how does equal height from $P$ give $\\triangle PNR$ in terms of $m$, and how does $59\\text{ cm}^2$ determine $m$?",
         },
         move: {
-          "zh-HK": "由同高比得 $\\triangle PNR = 33m \\times \\frac{4}{3} = 44m$；整個四邊形 $MNRP = 15m + 44m = 59m = 59\\text{ cm}^2 \\implies m = 1\\text{ cm}^2$，答案 $\\triangle MNQ = 18\\text{ cm}^2$！",
-          en: "Equal height along $QR$ gives $\\triangle PNR = 44m$; hence $MNRP = 15m + 44m = 59m = 59\\text{ cm}^2 \\implies m = 1$ and $\\triangle MNQ = 18\\text{ cm}^2$!",
+          "zh-HK": "沿 $QR$ 由共頂點 $P$ 同高得 $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = 3 : 4$，進而以 $m$ 表出 $\\triangle PNR$；再把四邊形內的 $\\triangle MNP$ 與 $\\triangle PNR$ 相加等於已知的 $59\\text{ cm}^2$，即可在下一步解出 $m$ 並代回求 $\\mathrm{Area}(\\triangle MNQ)$！",
+          en: "Equal height from $P$ along $QR$ gives $\\mathrm{Area}(\\triangle PNQ) : \\mathrm{Area}(\\triangle PNR) = 3 : 4$, expressing $\\triangle PNR$ in terms of $m$. Equating $\\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR) = 59\\text{ cm}^2$ then solves $m$ and yields $\\mathrm{Area}(\\triangle MNQ)$ in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "底邊比 QN : NR = 3 : 4（共頂點 P）與 Area(MNRP) = 59 cm²", en: "Base ratio QN : NR = 3 : 4 (vertex P) & Area(MNRP) = 59 cm²" },
+          theorem: { "zh-HK": "同高三角形面積比 + 面積和方程 (same-height ratio + area sum)", en: "Same-height area ratio + area equation" },
+          to: { "zh-HK": "以 m 表出 △PNR 並由 △MNP + △PNR = 59 解出 m", en: "Express △PNR in m & solve m from △MNP + △PNR = 59" },
         },
         highlightId: "h-t-ratio-qr",
         reasonChips: [
           {
             id: "rc-22q17-l2",
-            label: { "zh-HK": "沿 QR 得 44m，解出 m = 1", en: "44m along QR → m = 1" },
+            label: { "zh-HK": "沿 QR 同高比 (3 : 4) + 四邊形面積方程", en: "Equal height along QR (3 : 4) + area equation" },
             highlightId: "h-t-ratio-qr",
           },
         ],
@@ -1753,18 +1803,18 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "$\\triangle ABC$ is equilateral (with $\\angle CBD = 38^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "「等邊三角形」一次附贈兩個關鍵條件：第一，三條大邊 $AB = BC = CA$ 全部相等；第二，三隻大角同為 $60^{\\circ}$！所以頂點 $B$ 上方的另一隻角立刻知道：$\\angle ABD = 60^{\\circ} - 38^{\\circ} = 22^{\\circ}$！",
-          en: "「Equilateral」unlocks two huge facts: all three sides $AB = BC = CA$ are equal, and every corner is $60^{\\circ}$! So immediately $\\angle ABD = 60^{\\circ} - 38^{\\circ} = 22^{\\circ}$!",
+          "zh-HK": "「等邊三角形」一次附贈兩個關鍵條件：第一，三條大邊 $AB = BC = CA$ 全部相等；第二，三隻大角同為 $60^{\\circ}$！所以頂點 $B$ 上方的另一隻角立刻可表出：$\\angle ABD = 60^{\\circ} - \\angle CBD$！",
+          en: "「Equilateral」unlocks two huge facts: all three sides $AB = BC = CA$ are equal, and every corner is $60^{\\circ}$! So immediately $\\angle ABD = 60^{\\circ} - \\angle CBD$!",
         },
         figureAction: {
-          "zh-HK": "用等邊角 $60^{\\circ}$ 減去 $38^{\\circ}$，標出上方 $\\angle ABD = 22^{\\circ}$",
-          en: "Subtract $38^{\\circ}$ from equilateral $60^{\\circ}$ to mark $\\angle ABD = 22^{\\circ}$",
+          "zh-HK": "用等邊內角 $60^{\\circ}$ 減去已知 $\\angle CBD$，鎖定上方角 $\\angle ABD$",
+          en: "Subtract given $\\angle CBD$ from equilateral $60^{\\circ}$ to express $\\angle ABD$",
         },
         highlightId: "h-t-equil-22",
         reasonChips: [
           {
             id: "rc-22q19-t1",
-            label: { "zh-HK": "等邊 60° 減出 ∠ABD = 22°", en: "60° − 38° = ∠ABD = 22°" },
+            label: { "zh-HK": "等邊 △ 性質 (∠ABD = 60° − ∠CBD)", en: "Equilateral △ (∠ABD = 60° − ∠CBD)" },
             highlightId: "h-t-equil-22",
           },
         ],
@@ -1776,12 +1826,12 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "$AD = CE$ (pairing overlapping triangles $\\triangle ABD$ and $\\triangle CAE$)",
         },
         translation: {
-          "zh-HK": "「等邊＋兩截等長邊 $AD = CE$」幾乎固定要考全等三角形！仔細比對 $\\triangle ABD$ 與 $\\triangle CAE$：$AB = CA$（S）、夾角 $\\angle BAD = \\angle ACE = 60^{\\circ}$（A）、$AD = CE$（S），完美滿足 SAS 全等！全等後就把 $\\angle ABD = 22^{\\circ}$ 送到 $\\angle CAE$！",
-          en: "Equilateral side + $AD = CE$ screams SAS congruence! Comparing $\\triangle ABD$ and $\\triangle CAE$: $AB = CA$ (S), $\\angle BAD = \\angle ACE = 60^{\\circ}$ (A), and $AD = CE$ (S) give $\\triangle ABD \\cong \\triangle CAE$, transferring $22^{\\circ}$ to $\\angle CAE$!",
+          "zh-HK": "「等邊＋兩截等長邊 $AD = CE$」幾乎固定要考全等三角形！仔細比對 $\\triangle ABD$ 與 $\\triangle CAE$：$AB = CA$（S）、夾角 $\\angle BAD = \\angle ACE = 60^{\\circ}$（A）、$AD = CE$（S），完美滿足 SAS 全等！全等後就把對應角 $\\angle ABD$ 送到 $\\angle CAE$！",
+          en: "Equilateral side + $AD = CE$ screams SAS congruence! Comparing $\\triangle ABD$ and $\\triangle CAE$: $AB = CA$ (S), $\\angle BAD = \\angle ACE = 60^{\\circ}$ (A), and $AD = CE$ (S) give $\\triangle ABD \\cong \\triangle CAE$, equating $\\angle CAE = \\angle ABD$!",
         },
         figureAction: {
           "zh-HK": "比對疊在一起的兩隻全等三角形 $\\triangle ABD \\cong \\triangle CAE$（SAS），再看外角搬家",
-          en: "Compare $\\triangle ABD \\cong \\triangle CAE$ (SAS) and track $\\angle CAE = 22^{\\circ}$",
+          en: "Compare $\\triangle ABD \\cong \\triangle CAE$ (SAS) and track $\\angle CAE = \\angle ABD$",
         },
         highlightId: "h-t-sas-cong",
         reasonChips: [
@@ -1792,7 +1842,7 @@ export const WAVE_3_2022: LabPrototype[] = [
           },
           {
             id: "rc-22q19-t2b",
-            label: { "zh-HK": "△ACE 外角 (60° + 22° = 82°)", en: "ext. ∠ of △ACE (82°)" },
+            label: { "zh-HK": "△ACE 外角 (∠AEB = ∠ACE + ∠CAE)", en: "ext. ∠ of △ACE (∠AEB = ∠ACE + ∠CAE)" },
             highlightId: "h-t-ext-ace",
           },
         ],
@@ -1815,6 +1865,11 @@ export const WAVE_3_2022: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "只需要找一隻與 $\\triangle CAE$ 全等的三角形，把另一邊的角度搬給 $\\angle CAE$",
           en: "Pair $\\triangle CAE$ with a congruent triangle to find $\\angle CAE$",
+        },
+        reasoning: {
+          from: { "zh-HK": "△ACE 中 ∠ACE = 60° 及對應角 ∠CAE", en: "In △ACE: ∠ACE = 60° and interior angle ∠CAE" },
+          theorem: { "zh-HK": "三角形外角 (ext. ∠ of △)", en: "ext. ∠ of △" },
+          to: { "zh-HK": "∠AEB = 60° + ∠CAE", en: "∠AEB = 60° + ∠CAE" },
         },
         highlightId: "h-t-ext-ace",
         reasonChips: [
@@ -1839,8 +1894,13 @@ export const WAVE_3_2022: LabPrototype[] = [
           en: "Look at $\\triangle ABD$: $AB = CA$, $\\angle BAD = \\angle ACE = 60^{\\circ}$, and $AD = CE$ prove $\\triangle ABD \\cong \\triangle CAE$ (SAS), giving corresponding angles $\\angle CAE = \\angle ABD$!",
         },
         needsLabel: {
-          "zh-HK": "回到頂點 $B$ 算出 $\\angle ABD$ 即大功告成",
-          en: "Now compute $\\angle ABD$ at bottom-left corner $B$",
+          "zh-HK": "回到頂點 $B$ 鎖定 $\\angle ABD$ 即大功告成",
+          en: "Now express $\\angle ABD$ at bottom-left corner $B$",
+        },
+        reasoning: {
+          from: { "zh-HK": "AB = CA、∠BAD = ∠ACE = 60° 及已知 AD = CE", en: "AB = CA, ∠BAD = ∠ACE = 60° & given AD = CE" },
+          theorem: { "zh-HK": "全等三角形 (SAS) 及對應角 (corr. ∠s, ≅ △s)", en: "Congruent △s (SAS) & corr. ∠s, ≅ △s" },
+          to: { "zh-HK": "△ABD ≅ △CAE ⇒ ∠CAE = ∠ABD", en: "△ABD ≅ △CAE ⇒ ∠CAE = ∠ABD" },
         },
         highlightId: "h-t-sas-cong",
         reasonChips: [
@@ -1855,20 +1915,25 @@ export const WAVE_3_2022: LabPrototype[] = [
         id: "22q19-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "等邊扣減：算出 $\\angle ABD = 22^{\\circ}$ 並倒帶完成全題", en: "Close chain: $\\angle ABD = 22^{\\circ} \\implies \\angle AEB = 82^{\\circ}$" },
+        targetExpr: { "zh-HK": "等邊扣減：由 $\\angle ABC = 60^{\\circ}$ 與 $\\angle CBD = 38^{\\circ}$ 鎖定 $\\angle ABD$ 收口", en: "Close chain: express $\\angle ABD = 60^{\\circ} - \\angle CBD$ from givens" },
         questionPrompt: {
-          "zh-HK": "已知 $\\triangle ABC$ 是等邊三角形且 $\\angle CBD = 38^{\\circ}$，那麼 $\\angle ABD$ 是多少？",
-          en: "Given equilateral $\\triangle ABC$ and $\\angle CBD = 38^{\\circ}$, what is $\\angle ABD$?",
+          "zh-HK": "已知 $\\triangle ABC$ 是等邊三角形且 $\\angle CBD = 38^{\\circ}$，怎樣表出 $\\angle ABD$ 並接通全題推理鏈？",
+          en: "Given equilateral $\\triangle ABC$ and $\\angle CBD = 38^{\\circ}$, how do we express $\\angle ABD$ to close the reasoning chain?",
         },
         move: {
-          "zh-HK": "由 $\\angle ABC = 60^{\\circ}$ 得 $\\angle ABD = 60^{\\circ} - 38^{\\circ} = 22^{\\circ}$；全等送給 $\\angle CAE = 22^{\\circ}$，再用 $\\triangle ACE$ 外角相加即得 $\\angle AEB = 60^{\\circ} + 22^{\\circ} = 82^{\\circ}$！",
-          en: "Since $\\angle ABC = 60^{\\circ}$, $\\angle ABD = 22^{\\circ} \\implies \\angle CAE = 22^{\\circ} \\implies \\angle AEB = 60^{\\circ} + 22^{\\circ} = 82^{\\circ}$!",
+          "zh-HK": "由等邊三角形內角 $\\angle ABC = 60^{\\circ}$ 得 $\\angle ABD = 60^{\\circ} - \\angle CBD$；再經全等搬到 $\\angle CAE$ 並代入 $\\triangle ACE$ 外角公式 $\\angle AEB = 60^{\\circ} + \\angle CAE$，即可在下一步算出答案！",
+          en: "Equilateral angle $\\angle ABC = 60^{\\circ}$ gives $\\angle ABD = 60^{\\circ} - \\angle CBD$; congruence transfers it to $\\angle CAE$, and exterior angle $\\angle AEB = 60^{\\circ} + \\angle CAE$ finishes the calculation in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "等邊 △ABC 內角 ∠ABC = 60° 與已知 ∠CBD = 38°", en: "Equilateral corner ∠ABC = 60° & given ∠CBD = 38°" },
+          theorem: { "zh-HK": "等邊三角形性質 + 相鄰角相減 (prop. of equil. △)", en: "Prop. of equil. △ + angle splitting at B" },
+          to: { "zh-HK": "∠ABD = 60° − ∠CBD", en: "∠ABD = 60° − ∠CBD" },
         },
         highlightId: "h-t-equil-22",
         reasonChips: [
           {
             id: "rc-22q19-l2",
-            label: { "zh-HK": "等邊內角 60° 減出 22° → 82°", en: "60° − 38° = 22° → 82°" },
+            label: { "zh-HK": "等邊內角 (∠ABD = 60° − ∠CBD)", en: "Equilateral corner (∠ABD = 60° − ∠CBD)" },
             highlightId: "h-t-equil-22",
           },
         ],

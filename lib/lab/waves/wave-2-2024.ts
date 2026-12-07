@@ -196,6 +196,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "連輔助弦 $CD$ 形成圓內接四邊形 $BCDE$",
           en: "Draw chord $CD$ to unlock cyclic quadrilateral $BCDE$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "連輔助弦 CD 形成圓內接四邊形 BCDE",
+            en: "Draw chord CD to form cyclic quad BCDE",
+          },
+          theorem: {
+            "zh-HK": "圓內接四邊形外角 (ext. ∠, cyclic quad.)",
+            en: "ext. ∠, cyclic quad.",
+          },
+          to: {
+            "zh-HK": "將目標 ∠CBE 轉化為求外角 ∠CDP",
+            en: "Reduce target ∠CBE to exterior ∠CDP",
+          },
+        },
         highlightId: "h-target",
         reasonChips: [
           {
@@ -221,6 +235,20 @@ export const WAVE_2_2024: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "轉進左側 $\\triangle PCD$，配合已知 $\\angle CPD = 29^{\\circ}$",
           en: "Move into $\\triangle PCD$ where $\\angle CPD = 29^{\\circ}$ is given",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "圓內接四邊形 BCDE 外角 ∠CDP",
+            en: "Exterior ∠CDP of cyclic quad BCDE",
+          },
+          theorem: {
+            "zh-HK": "圓內接四邊形外角 (ext. ∠, cyclic quad.)",
+            en: "ext. ∠, cyclic quad.",
+          },
+          to: {
+            "zh-HK": "∠CBE = ∠CDP（轉入 △PCD 求解）",
+            en: "∠CBE = ∠CDP (shift into △PCD)",
+          },
         },
         highlightId: "h-t-cyclic",
         reasonChips: [
@@ -251,6 +279,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "找對着弧 $AD$ 的圓周角 $\\angle ACD$",
           en: "Link $\\angle ACD$ on arc $AD$ to tangent $TA$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "△PCD 外角 ∠BCD = ∠ACB + ∠ACD 與已知 ∠CPD = 29°",
+            en: "Exterior ∠BCD = ∠ACB + ∠ACD & given ∠CPD = 29°",
+          },
+          theorem: {
+            "zh-HK": "三角形外角 (ext. ∠ of △)",
+            en: "ext. ∠ of △PCD",
+          },
+          to: {
+            "zh-HK": "先求 ∠BCD（即補求 ∠ACD）以定出 ∠CDP",
+            en: "Find ∠BCD (via ∠ACD) to unlock ∠CDP",
+          },
+        },
         highlightId: "h-t-produced",
         reasonChips: [
           {
@@ -270,8 +312,22 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "$\\angle ACD$ stands on arc $AD$, matching tangent-chord angle $\\angle DAT = 55^{\\circ}$!",
         },
         move: {
-          "zh-HK": "由交錯弓形的圓周角得 $\\angle ACD = \\angle DAT = 55^{\\circ}$，整條鏈從右一路算回左再跳到目標！",
-          en: "By angle in the alternate segment, $\\angle ACD = 55^{\\circ}$, closing the entire chain!",
+          "zh-HK": "由交錯弓形的圓周角得 $\\angle ACD = \\angle DAT$（已知 $55^{\\circ}$），整條推導鏈從右一路接回左再跳到目標！",
+          en: "By angle in the alternate segment, $\\angle ACD = \\angle DAT$ (given $55^{\\circ}$), closing the entire chain!",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "切線 TA 與弦 AD 夾角 ∠DAT = 55°",
+            en: "Tangent TA & chord AD give ∠DAT = 55°",
+          },
+          theorem: {
+            "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment)",
+            en: "∠ in alt. segment",
+          },
+          to: {
+            "zh-HK": "∠ACD = ∠DAT，閉合整條推導鏈",
+            en: "∠ACD = ∠DAT, closing the chain",
+          },
         },
         highlightId: "h-t-tangent",
         reasonChips: [
@@ -704,6 +760,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "把問題轉為求圓心處的 $\\angle BOP$",
           en: "Reduce target to central angle $\\angle BOP$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "△OPB 內角 ∠BOP 與已知 ∠OBP = 16°",
+            en: "Interior ∠BOP & given ∠OBP = 16° in △OPB",
+          },
+          theorem: {
+            "zh-HK": "三角形外角 (ext. ∠ of △)",
+            en: "ext. ∠ of △OPB",
+          },
+          to: {
+            "zh-HK": "∠APD = ∠BOP + ∠OBP（轉求 ∠BOP）",
+            en: "∠APD = ∠BOP + ∠OBP (find ∠BOP)",
+          },
+        },
         highlightId: "h-t-p-line",
         reasonChips: [
           {
@@ -730,6 +800,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "用半徑相等（$OA=OB$）定出 $\\angle OAB$",
           en: "Use $OA=OB$ to lock $\\angle OAB$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "直徑 AC 共線，△OAB 內角 ∠OAB 與已知 ∠OBA = 46°",
+            en: "Straight diameter AC; ∠OAB & given ∠OBA = 46° in △OAB",
+          },
+          theorem: {
+            "zh-HK": "三角形外角 (ext. ∠ of △)",
+            en: "ext. ∠ of △OAB",
+          },
+          to: {
+            "zh-HK": "∠BOP = ∠OAB + ∠OBA（轉求 ∠OAB）",
+            en: "∠BOP = ∠OAB + ∠OBA (find ∠OAB)",
+          },
+        },
         highlightId: "h-t-diam",
         reasonChips: [
           {
@@ -749,8 +833,22 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Since $O$ is the centre, radii $OA = OB$!",
         },
         move: {
-          "zh-HK": "等腰 $\\triangle OAB$ 兩底角相等，直接讀出 $\\angle OAB = 46^{\\circ}$，一路推出 $\\angle BOP = 92^{\\circ}$ 與答案 $108^{\\circ}$。",
-          en: "Base angles of isosceles $\\triangle OAB$ give $\\angle OAB = 46^{\\circ} \\implies \\angle BOP = 92^{\\circ} \\implies \\angle APD = 108^{\\circ}$.",
+          "zh-HK": "等腰 $\\triangle OAB$ 兩底角相等，直接讀出 $\\angle OAB = \\angle OBA$（已知 $46^{\\circ}$），由此沿兩次三角形外角一路推回 $\\angle BOP$ 與目標 $\\angle APD$！",
+          en: "Base angles of isosceles $\\triangle OAB$ give $\\angle OAB = \\angle OBA$ (given $46^{\\circ}$), closing the chain back through $\\angle BOP$ to target $\\angle APD$!",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "兩直徑交於圓心 O，半徑 OA = OB 及已知 ∠OBA = 46°",
+            en: "Diameters meet at O, radii OA = OB & given ∠OBA = 46°",
+          },
+          theorem: {
+            "zh-HK": "等腰三角形底角 (base ∠s, isos. △)",
+            en: "base ∠s, isos. △OAB",
+          },
+          to: {
+            "zh-HK": "∠OAB = ∠OBA，閉合整條推導鏈",
+            en: "∠OAB = ∠OBA, closing the chain",
+          },
         },
         highlightId: "h-t-diam",
         reasonChips: [
@@ -1152,8 +1250,8 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "$EF \\parallel AM$",
         },
         translation: {
-          "zh-HK": "配搭 $AE \\parallel MF$，四邊形 $AMFE$ 成為平行四邊形！立刻得出 $MF = AE = 3$ 份，於是 $CF = 3-2 = 1$ 份，並讓 $\\triangle EDG \\cong \\triangle FCG$（AAS）定出 $CG = DG$！",
-          en: "Paired with $AE \\parallel MF$, $AMFE$ is a parallelogram: $MF = AE = 3$ parts, giving $CF = 1$ part and $\\triangle EDG \\cong \\triangle FCG$ (AAS)!",
+          "zh-HK": "配搭 $AE \\parallel MF$，四邊形 $AMFE$ 成為平行四邊形！由對邊相等得 $MF = AE$，即可求出延線段 $CF = MF - MC$，進而與 $ED$ 比較推出 $\\triangle EDG \\cong \\triangle FCG$（AAS）並定出 $CG = DG$！",
+          en: "Paired with $AE \\parallel MF$, $AMFE$ is a parallelogram: opposite sides give $MF = AE$, fixing $CF = MF - MC$ and unlocking $\\triangle EDG \\cong \\triangle FCG$ (AAS), hence $CG = DG$!",
         },
         figureAction: {
           "zh-HK": "鎖定平行四邊形 $AMFE$ 與右側全等沙漏 $\\triangle EDG \\cong \\triangle FCG$",
@@ -1210,6 +1308,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "分拆成求平行四邊形 $AMFE$（左）與小梯形 $MFGH$（右）",
           en: "Split into parallelogram $AMFE$ and sub-trapezium $MFGH$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "平行四邊形 AMFE = 梯形 AEGH + 小梯形 MFGH",
+            en: "Parallelogram AMFE = trapezium AEGH + trapezium MFGH",
+          },
+          theorem: {
+            "zh-HK": "面積分拆（整體減空白）",
+            en: "Area decomposition (whole − part)",
+          },
+          to: {
+            "zh-HK": "Area(AEGH) = Area(AMFE) − Area(MFGH)",
+            en: "Area(AEGH) = Area(AMFE) − Area(MFGH)",
+          },
+        },
         highlightId: "h-b-split",
         reasonChips: [
           {
@@ -1233,8 +1345,22 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "Since $AM \\parallel EF$, $\\triangle BMH \\sim \\triangle BFG$: once $BF:BM$ is found, squaring it gives $\\mathrm{Area}(\\triangle BFG)$!",
         },
         needsLabel: {
-          "zh-HK": "從 $AMFE$ 對邊相等定出 $BF:BM = 5:2$",
-          en: "Use $MF = AE = 3$ to get $BF:BM = 5:2$",
+          "zh-HK": "從平行四邊形 $AMFE$ 對邊相等得出 $MF = AE$，進而定出底邊比 $BF:BM$",
+          en: "Use parallelogram $AMFE$ ($MF = AE$) to determine side ratio $BF:BM$",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "AM ∥ EF 得 △BMH ∼ △BFG，配合底邊比 BF:BM 及已知 Area(△BMH) = 4",
+            en: "AM ∥ EF gives △BMH ∼ △BFG with ratio BF:BM & given Area(△BMH) = 4",
+          },
+          theorem: {
+            "zh-HK": "相似三角形面積比 = 邊長比平方",
+            en: "Area ratio of similar △s = (side ratio)²",
+          },
+          to: {
+            "zh-HK": "先求 Area(△BFG)，再扣去 Area(△BMH) 得 Area(MFGH)",
+            en: "Find Area(△BFG), then subtract Area(△BMH) for Area(MFGH)",
+          },
         },
         highlightId: "h-t-sim",
         reasonChips: [
@@ -1255,8 +1381,22 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "How does $\\mathrm{Area}(\\triangle BFG)$ give the true scale of parallelogram $AMFE$?",
         },
         move: {
-          "zh-HK": "因為 $ED = 1 = CF$，且 $AD \\parallel BF$，得 $\\triangle EDG \\cong \\triangle FCG$（AAS），故 $CG = DG = 2$ 份；$\\triangle BFG$ 高為 $2$、底為 $5$，正好用來算出「每平方份」的面積，乘 $AMFE$ 的 $3\\times 4 = 12$ 份即成！",
-          en: "Congruence $\\triangle EDG \\cong \\triangle FCG$ fixes $CG = 2$ parts, so $\\triangle BFG$ (base $5$, height $2$) reveals $1$ square-part $= 5\\text{ cm}^2$, giving $\\mathrm{Area}(AMFE) = 12\\times 5$!",
+          "zh-HK": "由平行四邊形對邊相等推出 $CF = ED$，配 $AD \\parallel BF$ 得 $\\triangle EDG \\cong \\triangle FCG$（AAS），鎖定 $G$ 為 $CD$ 中點（$CG = DG$）！由此比較 $\\triangle BFG$（底 $BF$、高 $CG$）與平行四邊形 $AMFE$（底 $AE$、高 $CD$）的份數乘積，即可由 $\\mathrm{Area}(\\triangle BFG)$ 換算 $\\mathrm{Area}(AMFE)$！",
+          en: "Parallelogram opposite sides give $CF = ED$, so $AD \\parallel BF$ yields $\\triangle EDG \\cong \\triangle FCG$ (AAS) and fixes $G$ as the midpoint of $CD$ ($CG = DG$). Comparing base-height part products of $\\triangle BFG$ (base $BF$, height $CG$) and parallelogram $AMFE$ (base $AE$, height $CD$) converts $\\mathrm{Area}(\\triangle BFG)$ straight to $\\mathrm{Area}(AMFE)$!",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "CF = ED 與 AD ∥ BF 證出 G 為 CD 中點，比較 △BFG 與 AMFE 的底高比例",
+            en: "CF = ED & AD ∥ BF fix midpoint G of CD; compare base × height of △BFG & AMFE",
+          },
+          theorem: {
+            "zh-HK": "全等三角形 (AAS) 與底高面積比例",
+            en: "Congruent △s (AAS) & base-height area scaling",
+          },
+          to: {
+            "zh-HK": "由 Area(△BFG) 換算 Area(AMFE)，閉合整條推導鏈",
+            en: "Scale Area(△BFG) to Area(AMFE), closing the chain",
+          },
         },
         highlightId: "h-t-pgram",
         reasonChips: [
@@ -1646,8 +1786,8 @@ export const WAVE_2_2024: LabPrototype[] = [
           en: "$BC=5,\\ BD=12,\\ CD=13$",
         },
         translation: {
-          "zh-HK": "這組數字一出現就要反射驗算 $5^2 + 12^2 = 25 + 144 = 169 = 13^2$！由畢氏定理的逆定理，立刻證出 $\\angle CBD = 90^{\\circ}$！",
-          en: "Checking $5^2+12^2 = 169 = 13^2$ immediately proves $\\angle CBD = 90^{\\circ}$ by the converse of Pythagoras' theorem!",
+          "zh-HK": "這組三邊長 $5, 12, 13$ 一出現就要立刻檢驗 $BC^2 + BD^2$ 是否等於 $CD^2$！一旦滿足 $5^2 + 12^2 = 13^2$，由畢氏定理的逆定理便證出隱藏直角 $\\angle CBD = 90^{\\circ}$！",
+          en: "Seeing side lengths $5, 12, 13$ immediately prompts checking whether $BC^2 + BD^2 = CD^2$: verifying $5^2 + 12^2 = 13^2$ proves $\\angle CBD = 90^{\\circ}$ by the converse of Pythagoras' theorem!",
         },
         figureAction: {
           "zh-HK": "驗證 $\\triangle BCD$ 的 $5\\text{-}12\\text{-}13$ 比例，在交點 $B$ 找出隱藏的垂直線",
@@ -1727,6 +1867,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "需要 $\\triangle ACE$ 另一條直角邊 $AC = AB + 5$",
           en: "Need the horizontal leg $AC = AB + 5$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "已知外邊 AD = 37、CD = 13、CE = 9 與直角 ∠ACE = 90°",
+            en: "Given outer sides AD = 37, CD = 13, CE = 9 & right ∠ACE = 90°",
+          },
+          theorem: {
+            "zh-HK": "周界定義與畢氏定理 (Pyth. theorem)",
+            en: "Perimeter definition & Pyth. theorem in △ACE",
+          },
+          to: {
+            "zh-HK": "求四邊形 ADCE 周界（轉求斜邊 AE，先求底邊 AC）",
+            en: "Find perimeter of ADCE (reduce to hypotenuse AE via AC)",
+          },
+        },
         highlightId: "h-target",
         reasonChips: [
           {
@@ -1753,6 +1907,20 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "在旁邊 $\\triangle BCD$ 檢查是否垂直",
           en: "Verify perpendicularity in $\\triangle BCD$",
         },
+        reasoning: {
+          from: {
+            "zh-HK": "AC = AB + BC（BC = 5），且 △ABD 已知 AD = 37、BD = 12",
+            en: "AC = AB + BC (BC = 5), with AD = 37 & BD = 12 in △ABD",
+          },
+          theorem: {
+            "zh-HK": "畢氏定理 (Pyth. theorem) 與直線上的鄰角",
+            en: "Pyth. theorem & adj. ∠s on st. line",
+          },
+          to: {
+            "zh-HK": "先證 ∠ABD = 90° 以求 AB 及整段 AC",
+            en: "Prove ∠ABD = 90° to find AB and full leg AC",
+          },
+        },
         highlightId: "h-t-line",
         reasonChips: [
           {
@@ -1774,6 +1942,20 @@ export const WAVE_2_2024: LabPrototype[] = [
         move: {
           "zh-HK": "驗證 $5^2 + 12^2 = 13^2$，由畢氏定理的逆定理鎖定 $BD \\perp AC$，順推 $AB \\to AC \\to AE$ 一氣呵成！",
           en: "$5^2+12^2=13^2$ unlocks $\\angle CBD=\\angle ABD=90^{\\circ}$, completing $AB \\to AC \\to AE$!",
+        },
+        reasoning: {
+          from: {
+            "zh-HK": "△BCD 已知三邊 BC = 5、BD = 12、CD = 13 及直線 ABC",
+            en: "Given sides BC = 5, BD = 12, CD = 13 in △BCD & straight line ABC",
+          },
+          theorem: {
+            "zh-HK": "畢氏定理的逆定理 (converse of Pyth. theorem)",
+            en: "Converse of Pyth. theorem",
+          },
+          to: {
+            "zh-HK": "證出 ∠CBD = ∠ABD = 90°，打通 AB → AC → AE",
+            en: "Prove ∠CBD = ∠ABD = 90°, unlocking AB → AC → AE",
+          },
         },
         highlightId: "h-t-converse",
         reasonChips: [

@@ -154,18 +154,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$EF$ is tangent at $D$ with chord $CD$ and $\\angle CDF = 49^{\\circ}$",
         },
         translation: {
-          "zh-HK": "切線 $DF$ 與弦 $CD$ 夾住劣弧 $CD$！只要連接切點與直徑端點形成輔助弦 $AD$，由「交錯弓形的圓周角」立刻把 $49^{\\circ}$ 送到 $\\angle CAD$——配合直徑直角 $\\angle ADC = 90^{\\circ}$，立刻算出整隻角 $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$！",
-          en: "Tangent $DF$ and chord $CD$ enclose minor arc $CD$! Joining $AD$ lets「angle in the alternate segment」carry $49^{\\circ}$ straight to $\\angle CAD$; paired with $\\angle ADC = 90^{\\circ}$, $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$!",
+          "zh-HK": "切線 $DF$ 與弦 $CD$ 夾住劣弧 $CD$！只要連接切點與直徑端點形成輔助弦 $AD$，由「交錯弓形的圓周角」立刻得 $\\angle CAD = \\angle CDF$——配合直徑直角 $\\angle ADC = 90^{\\circ}$，便能鎖定整隻角 $\\angle ACD = 90^{\\circ} - \\angle CAD$！",
+          en: "Tangent $DF$ and chord $CD$ enclose minor arc $CD$! Joining $AD$ lets「angle in the alternate segment」give $\\angle CAD = \\angle CDF$; paired with semicircle $\\angle ADC = 90^{\\circ}$, this fixes $\\angle ACD = 90^{\\circ} - \\angle CAD$!",
         },
         figureAction: {
-          "zh-HK": "連輔助弦 $AD$，對比橙弧 $CD$ 所對的交錯弓形圓周角：$\\angle CAD = 49^{\\circ}$",
-          en: "Draw $AD$ to read $\\angle CAD = 49^{\\circ}$ via alternate segment",
+          "zh-HK": "連輔助弦 $AD$，對比橙弧 $CD$ 所對的交錯弓形圓周角：$\\angle CAD = \\angle CDF$",
+          en: "Draw $AD$ to equate $\\angle CAD = \\angle CDF$ via alternate segment",
         },
         highlightId: "h-t-altseg",
         reasonChips: [
           {
             id: "rc-21q39-t2",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠CAD = 49°)", en: "∠ in alt. segment (49°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠CAD = ∠CDF)", en: "∠ in alt. segment (∠CAD = ∠CDF)" },
             highlightId: "h-t-altseg",
           },
         ],
@@ -177,18 +177,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$\\angle CDF = 49^{\\circ}$ & $\\angle CED = 31^{\\circ}$ along tangent $F-D-E$",
         },
         translation: {
-          "zh-HK": "因為 $F-D-E$ 是同一條切線直線，$\\angle CDF = 49^{\\circ}$ 正好就是外側 $\\triangle CDE$ 的外角！由「三角形外角 $=$ 兩內對角之和」立刻得 $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$！",
-          en: "Since $F-D-E$ is one straight tangent line, $\\angle CDF = 49^{\\circ}$ is the exterior angle of $\\triangle CDE$! Subtracting $31^{\\circ}$ immediately gives $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$!",
+          "zh-HK": "因為 $F-D-E$ 是同一條切線直線，$\\angle CDF$ 正好就是外側 $\\triangle CDE$ 的外角！由「三角形外角 $=$ 兩內對角之和」立刻得 $\\angle DCE = \\angle CDF - \\angle CED$！",
+          en: "Since $F-D-E$ is one straight tangent line, $\\angle CDF$ is the exterior angle of $\\triangle CDE$! Thus「exterior angle of triangle」immediately gives $\\angle DCE = \\angle CDF - \\angle CED$!",
         },
         figureAction: {
-          "zh-HK": "框出上方 $\\triangle CDE$，外角 $49^{\\circ}$ 減 $31^{\\circ}$ 得小角 $\\angle DCE = 18^{\\circ}$",
-          en: "Focus on $\\triangle CDE$: exterior $49^{\\circ} - 31^{\\circ}$ gives $\\angle DCE = 18^{\\circ}$",
+          "zh-HK": "框出上方 $\\triangle CDE$，由外角關係表出小角 $\\angle DCE = \\angle CDF - \\angle CED$",
+          en: "Focus on $\\triangle CDE$: exterior angle gives $\\angle DCE = \\angle CDF - \\angle CED$",
         },
         highlightId: "h-t-cde",
         reasonChips: [
           {
             id: "rc-21q39-t3",
-            label: { "zh-HK": "△CDE 外角 (∠DCE = 18°)", en: "ext. ∠ of △CDE (18°)" },
+            label: { "zh-HK": "△CDE 外角 (∠DCE = ∠CDF − ∠CED)", en: "ext. ∠ of △CDE (∠DCE = ∠CDF − ∠CED)" },
             highlightId: "h-t-cde",
           },
         ],
@@ -200,7 +200,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$AB \\parallel EC$ crossed by transversal $AC$",
         },
         translation: {
-          "zh-HK": "平行線 $AB \\parallel EC$ 被直徑 $AC$ 一穿而過，立刻形成 Z 字「內錯角」：$\\angle BAC = \\angle ACE$！這道橋樑直接把上面剛算好角度的 $C$ 點上方（$\\angle ACE$）送進下方直角 $\\triangle ABC$ 的 $\\angle BAC$！",
+          "zh-HK": "平行線 $AB \\parallel EC$ 被直徑 $AC$ 一穿而過，立刻形成 Z 字「內錯角」：$\\angle BAC = \\angle ACE$！這道橋樑直接把 $C$ 點上方（$\\angle ACE$）送進下方直角 $\\triangle ABC$ 的 $\\angle BAC$！",
           en: "Parallel lines $AB \\parallel EC$ cut by diameter $AC$ give Z-shaped alternate angles: $\\angle BAC = \\angle ACE$—bridging upper corner $C$ straight into right $\\triangle ABC$!",
         },
         figureAction: {
@@ -235,6 +235,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           "zh-HK": "利用平行線把下方 $\\angle BAC$ 往上方搬家",
           en: "Carry $\\angle BAC$ upward via $AB \\parallel EC$",
         },
+        reasoning: {
+          from: { "zh-HK": "直徑 AC 對應半圓直角 ∠ABC = 90° 及銳角 ∠BAC", en: "Diameter AC giving semicircle ∠ABC = 90° & acute ∠BAC" },
+          theorem: { "zh-HK": "半圓上的圓周角 + 三角形內角和 (∠ in semicircle + ∠ sum of △)", en: "∠ in semicircle + ∠ sum of △" },
+          to: { "zh-HK": "∠ACB = 90° − ∠BAC", en: "∠ACB = 90° − ∠BAC" },
+        },
         highlightId: "h-b-21q39-l0",
         reasonChips: [
           {
@@ -260,6 +265,11 @@ export const WAVE_3_2021: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "觀察 $CE$ 正好穿過 $\\angle ACD$ 內部：拆寫成兩角之差",
           en: "Split $\\angle ACE = \\angle ACD - \\angle DCE$ at vertex $C$",
+        },
+        reasoning: {
+          from: { "zh-HK": "平行線 AB ∥ EC 與截線 AC 上的 ∠ACE", en: "Parallel lines AB ∥ EC with transversal AC & ∠ACE" },
+          theorem: { "zh-HK": "內錯角相等 (alt. ∠s, AB ∥ EC)", en: "alt. ∠s, AB ∥ EC" },
+          to: { "zh-HK": "∠BAC = ∠ACE", en: "∠BAC = ∠ACE" },
         },
         highlightId: "h-t-parallel",
         reasonChips: [
@@ -287,6 +297,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           "zh-HK": "分兩支求出小角 $\\angle DCE$ 與整角 $\\angle ACD$",
           en: "Solve small $\\angle DCE$ (Branch A) and full $\\angle ACD$ (Branch B)",
         },
+        reasoning: {
+          from: { "zh-HK": "頂點 C 處整角 ∠ACD 與上方小角 ∠DCE", en: "Full angle ∠ACD and upper small angle ∠DCE at C" },
+          theorem: { "zh-HK": "相鄰角相減 (angle splitting at C)", en: "Angle splitting at vertex C" },
+          to: { "zh-HK": "∠ACE = ∠ACD − ∠DCE", en: "∠ACE = ∠ACD − ∠DCE" },
+        },
         highlightId: "h-b-21q39-l2",
         reasonChips: [
           {
@@ -301,20 +316,25 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 3,
         branch: "A",
         kind: "given",
-        targetExpr: { "zh-HK": "支線 A：在 $\\triangle CDE$ 用外角立刻求出 $\\angle DCE = 18^{\\circ}$", en: "Branch A: exterior angle of $\\triangle CDE$ gives $\\angle DCE = 18^{\\circ}$" },
+        targetExpr: { "zh-HK": "支線 A：在 $\\triangle CDE$ 用外角鎖定 $\\angle DCE = \\angle CDF - \\angle CED$", en: "Branch A: exterior angle of $\\triangle CDE$ gives $\\angle DCE = \\angle CDF - \\angle CED$" },
         questionPrompt: {
-          "zh-HK": "切線 $F-D-E$ 是直線，已知外角 $\\angle CDF = 49^{\\circ}$ 與 $\\angle CED = 31^{\\circ}$。那麼 $\\angle DCE$ 是多少？",
-          en: "Tangent $F-D-E$ is straight, with $\\angle CDF = 49^{\\circ}$ and $\\angle CED = 31^{\\circ}$. What is $\\angle DCE$?",
+          "zh-HK": "切線 $F-D-E$ 是直線，已知外角 $\\angle CDF = 49^{\\circ}$ 與 $\\angle CED = 31^{\\circ}$。怎樣由外角定理表出 $\\angle DCE$？",
+          en: "Tangent $F-D-E$ is straight, with $\\angle CDF = 49^{\\circ}$ and $\\angle CED = 31^{\\circ}$. How does the exterior angle theorem express $\\angle DCE$?",
         },
         move: {
-          "zh-HK": "由 $\\triangle CDE$ 外角等於兩內對角之和，得 $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$！",
-          en: "Exterior angle of $\\triangle CDE$ gives $\\angle DCE = 49^{\\circ} - 31^{\\circ} = 18^{\\circ}$!",
+          "zh-HK": "由 $\\triangle CDE$ 外角等於兩內對角之和，得 $\\angle DCE = \\angle CDF - \\angle CED$，直接接通題幹已知角！",
+          en: "Exterior angle of $\\triangle CDE$ equals the sum of opposite interior angles, giving $\\angle DCE = \\angle CDF - \\angle CED$ directly from the givens!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直線 FDE 上的外角 ∠CDF = 49° 與內角 ∠CED = 31°", en: "Exterior ∠CDF = 49° on tangent FDE & interior ∠CED = 31°" },
+          theorem: { "zh-HK": "三角形外角 (ext. ∠ of △)", en: "ext. ∠ of △" },
+          to: { "zh-HK": "∠DCE = ∠CDF − ∠CED", en: "∠DCE = ∠CDF − ∠CED" },
         },
         highlightId: "h-t-cde",
         reasonChips: [
           {
             id: "rc-21q39-l3a",
-            label: { "zh-HK": "△CDE 外角 (49° − 31° = 18°)", en: "ext. ∠ of △CDE (18°)" },
+            label: { "zh-HK": "△CDE 外角 (∠DCE = ∠CDF − ∠CED)", en: "ext. ∠ of △CDE (∠DCE = ∠CDF − ∠CED)" },
             highlightId: "h-t-cde",
           },
         ],
@@ -324,14 +344,19 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 3,
         branch: "B",
         kind: "given",
-        targetExpr: { "zh-HK": "支線 B：連輔助弦 $AD$，合用直角與交錯弓形求出 $\\angle ACD = 41^{\\circ}$", en: "Branch B: draw $AD$ → $\\angle ADC = 90^{\\circ}$ & $\\angle CAD = 49^{\\circ} \\implies \\angle ACD = 41^{\\circ}$" },
+        targetExpr: { "zh-HK": "支線 B：連輔助弦 $AD$，合用半圓直角與交錯弓形鎖定 $\\angle ACD$", en: "Branch B: draw $AD$ → $\\angle ADC = 90^{\\circ}$ & $\\angle CAD = \\angle CDF$ lock $\\angle ACD$" },
         questionPrompt: {
           "zh-HK": "怎樣把直徑 $AC$ 與切線夾角 $\\angle CDF = 49^{\\circ}$ 同時接通到 $\\angle ACD$ 並收口完成全題？",
           en: "Which single auxiliary line bridges tangent angle $49^{\\circ}$ and diameter $AC$ to solve $\\angle ACD$ and close the entire chain?",
         },
         move: {
-          "zh-HK": "連輔助弦 $AD$！交錯弓形的圓周角得 $\\angle CAD = 49^{\\circ}$，直徑 $AC$ 得 $\\angle ADC = 90^{\\circ}$，故 $\\angle ACD = 90^{\\circ} - 49^{\\circ} = 41^{\\circ}$；相減得 $\\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ} = \\angle BAC$，最終 $\\angle ACB = 90^{\\circ} - 23^{\\circ} = 67^{\\circ}$！",
-          en: "Draw $AD$! Alternate segment gives $\\angle CAD = 49^{\\circ}$ and diameter gives $\\angle ADC = 90^{\\circ}$, so $\\angle ACD = 41^{\\circ} \\implies \\angle ACE = 41^{\\circ} - 18^{\\circ} = 23^{\\circ} = \\angle BAC \\implies \\angle ACB = 67^{\\circ}$!",
+          "zh-HK": "連輔助弦 $AD$！交錯弓形的圓周角得 $\\angle CAD = \\angle CDF$，直徑 $AC$ 得 $\\angle ADC = 90^{\\circ}$，故 $\\angle ACD = 90^{\\circ} - \\angle CAD$；接回 $\\angle ACE = \\angle ACD - \\angle DCE = \\angle BAC$ 與 $\\angle ACB = 90^{\\circ} - \\angle BAC$，整條推理鏈全部閉合！",
+          en: "Draw $AD$! Alternate segment gives $\\angle CAD = \\angle CDF$ and diameter gives $\\angle ADC = 90^{\\circ}$, locking $\\angle ACD = 90^{\\circ} - \\angle CAD$. Feeding back through $\\angle ACE = \\angle ACD - \\angle DCE = \\angle BAC$ and $\\angle ACB = 90^{\\circ} - \\angle BAC$ closes the entire chain!",
+        },
+        reasoning: {
+          from: { "zh-HK": "連弦 AD，配直徑 AC 與切線夾角 ∠CDF = 49°", en: "Auxiliary chord AD with diameter AC & given ∠CDF = 49°" },
+          theorem: { "zh-HK": "半圓上的圓周角 + 交錯弓形的圓周角 (∠ in semicircle + ∠ in alt. segment)", en: "∠ in semicircle + ∠ in alt. segment" },
+          to: { "zh-HK": "∠ADC = 90° 且 ∠CAD = ∠CDF ⇒ ∠ACD = 90° − ∠CAD", en: "∠ADC = 90° & ∠CAD = ∠CDF ⇒ ∠ACD = 90° − ∠CAD" },
         },
         highlightId: "h-b-21q39-l3b",
         reasonChips: [
@@ -799,18 +824,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$\\angle AED = 96^{\\circ}$ inside cyclic quadrilateral $ACDE$",
         },
         translation: {
-          "zh-HK": "忽略上方的 $B$ 點只看四點 $A, C, D, E$，正好形成圓內接四邊形 $ACDE$！由「圓內接四邊形對角互補」，頂上的 $\\angle ACD$ 立刻定死為 $180^{\\circ} - 96^{\\circ} = 84^{\\circ}$！",
-          en: "Look purely at cyclic quadrilateral $ACDE$ (ignoring $B$): opposite angles are supplementary, so top corner $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$ right away!",
+          "zh-HK": "忽略上方的 $B$ 點只看四點 $A, C, D, E$，正好形成圓內接四邊形 $ACDE$！由「圓內接四邊形對角互補」，頂上的 $\\angle ACD$ 立刻鎖定為 $180^{\\circ} - \\angle AED$！",
+          en: "Look purely at cyclic quadrilateral $ACDE$ (ignoring $B$): opposite angles are supplementary, so top corner $\\angle ACD = 180^{\\circ} - \\angle AED$ right away!",
         },
         figureAction: {
-          "zh-HK": "框出圓內接四邊形 $ACDE$，讀出對角 $\\angle ACD = 84^{\\circ}$",
-          en: "Highlight cyclic $ACDE$ and deduce opposite $\\angle ACD = 84^{\\circ}$",
+          "zh-HK": "框出圓內接四邊形 $ACDE$，表出對角 $\\angle ACD = 180^{\\circ} - \\angle AED$",
+          en: "Highlight cyclic $ACDE$ and express opposite $\\angle ACD = 180^{\\circ} - \\angle AED$",
         },
         highlightId: "h-t-cyclic-acde",
         reasonChips: [
           {
             id: "rc-21q22-t1",
-            label: { "zh-HK": "圓內接四邊形 ACDE (∠ACD = 84°)", en: "opp. ∠s, ACDE (84°)" },
+            label: { "zh-HK": "圓內接四邊形 ACDE (∠ACD + ∠AED = 180°)", en: "opp. ∠s, ACDE (∠ACD + ∠AED = 180°)" },
             highlightId: "h-t-cyclic-acde",
           },
         ],
@@ -862,6 +887,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           "zh-HK": "分兩支求出 $\\angle ACD$ 與以 $x$ 表示的 $\\angle ADC$",
           en: "Find $\\angle ACD$ (Branch A) and $\\angle ADC$ in terms of $x$ (Branch B)",
         },
+        reasoning: {
+          from: { "zh-HK": "在 △ACD 中設 ∠CAD = x，並集齊 ∠ACD 與 ∠ADC", en: "In △ACD: let ∠CAD = x, with ∠ACD & ∠ADC" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "∠ sum of △" },
+          to: { "zh-HK": "x + ∠ADC + ∠ACD = 180°", en: "x + ∠ADC + ∠ACD = 180°" },
+        },
         highlightId: "h-b-21q22-l0",
         reasonChips: [
           {
@@ -876,20 +906,25 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 1,
         branch: "A",
         kind: "given",
-        targetExpr: { "zh-HK": "支線 A：由圓內接四邊形 $ACDE$ 直接得 $\\angle ACD = 84^{\\circ}$", en: "Branch A: cyclic $ACDE$ gives $\\angle ACD = 84^{\\circ}$" },
+        targetExpr: { "zh-HK": "支線 A：由圓內接四邊形 $ACDE$ 鎖定 $\\angle ACD = 180^{\\circ} - \\angle AED$", en: "Branch A: cyclic $ACDE$ gives $\\angle ACD = 180^{\\circ} - \\angle AED$" },
         questionPrompt: {
-          "zh-HK": "四點 $A, C, D, E$ 都在圓上，已知 $\\angle AED = 96^{\\circ}$，那對角 $\\angle ACD$ 是多少度？",
-          en: "Points $A, C, D, E$ lie on the circle with $\\angle AED = 96^{\\circ}$. What is opposite angle $\\angle ACD$?",
+          "zh-HK": "四點 $A, C, D, E$ 都在圓上，已知 $\\angle AED = 96^{\\circ}$，怎樣由對角關係表出 $\\angle ACD$？",
+          en: "Points $A, C, D, E$ lie on the circle with $\\angle AED = 96^{\\circ}$. How does the cyclic property express opposite angle $\\angle ACD$?",
         },
         move: {
-          "zh-HK": "由圓內接四邊形對角互補，直接算出 $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$！",
-          en: "Opposite angles of cyclic $ACDE$ sum to $180^{\\circ}$, giving $\\angle ACD = 180^{\\circ} - 96^{\\circ} = 84^{\\circ}$!",
+          "zh-HK": "由圓內接四邊形對角互補，直接得 $\\angle ACD = 180^{\\circ} - \\angle AED$，接通題幹已知角！",
+          en: "Opposite angles of cyclic $ACDE$ sum to $180^{\\circ}$, directly giving $\\angle ACD = 180^{\\circ} - \\angle AED$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "圓內接四邊形 ACDE 與已知 ∠AED = 96°", en: "Cyclic quad ACDE & given ∠AED = 96°" },
+          theorem: { "zh-HK": "圓內接四邊形對角 (opp. ∠s, cyclic quad)", en: "opp. ∠s, cyclic quad" },
+          to: { "zh-HK": "∠ACD = 180° − ∠AED", en: "∠ACD = 180° − ∠AED" },
         },
         highlightId: "h-t-cyclic-acde",
         reasonChips: [
           {
             id: "rc-21q22-l1a",
-            label: { "zh-HK": "圓內接四邊形對角 (∠ACD = 84°)", en: "opp. ∠s, ACDE (84°)" },
+            label: { "zh-HK": "圓內接四邊形對角 (∠ACD = 180° − ∠AED)", en: "opp. ∠s, ACDE (∠ACD = 180° − ∠AED)" },
             highlightId: "h-t-cyclic-acde",
           },
         ],
@@ -912,6 +947,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           "zh-HK": "用等弦條件證明 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD}$，從而令 $\\angle ADB = x$",
           en: "Prove $\\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD$ so $\\angle ADB = x$",
         },
+        reasoning: {
+          from: { "zh-HK": "頂點 D 處已知 ∠BDC = 14° 與下方圓周角 ∠ADB", en: "Given ∠BDC = 14° and lower angle ∠ADB at D" },
+          theorem: { "zh-HK": "相鄰角相加 (adj. ∠s at D)", en: "Adjacent angle sum at D" },
+          to: { "zh-HK": "∠ADC = ∠ADB + 14°", en: "∠ADC = ∠ADB + 14°" },
+        },
         highlightId: "h-b-21q22-l1b",
         reasonChips: [
           {
@@ -926,14 +966,19 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 2,
         branch: "B",
         kind: "given",
-        targetExpr: { "zh-HK": "由等弦扣公弧證 $\\angle ADB = x$，解出 $\\triangle ACD$ 得 $41^{\\circ}$", en: "Close chain: $\\angle ADB = x$, $\\angle ADC = x+14^{\\circ} \\implies x = 41^{\\circ}$" },
+        targetExpr: { "zh-HK": "由等弦扣公弧證 $\\angle ADB = x$，在 $\\triangle ACD$ 建立 $x$ 方程收口", en: "Close chain: $\\angle ADB = x$ & $\\angle ADC = x + 14^{\\circ}$ set up the $\\triangle ACD$ equation" },
         questionPrompt: {
-          "zh-HK": "為什麼 $AC = BD$ 就能保證 $\\angle ADB = \\angle CAD = x$？代入 $\\triangle ACD$ 後解出多少度？",
-          en: "Why does $AC = BD$ force $\\angle ADB = x$, and how does $\\triangle ACD$ solve $x$?",
+          "zh-HK": "為什麼 $AC = BD$ 就能保證 $\\angle ADB = \\angle CAD = x$？代入 $\\triangle ACD$ 後可列出什麼方程？",
+          en: "Why does $AC = BD$ force $\\angle ADB = x$, and what equation closes $\\triangle ACD$?",
         },
         move: {
-          "zh-HK": "$AC = BD \\implies \\overset{\\frown}{ABC} = \\overset{\\frown}{BCD}$，兩邊各減公用弧 $\\overset{\\frown}{BC}$ 即得 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD} \\implies \\angle ADB = x$！於是 $\\angle ADC = x + 14^{\\circ}$，在 $\\triangle ACD$ 解方程 $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$！",
-          en: "$AC = BD \\implies \\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD \\implies \\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD \\implies \\angle ADB = x$! Hence $\\angle ADC = x + 14^{\\circ}$, solving $x + (x+14^{\\circ}) + 84^{\\circ} = 180^{\\circ} \\implies x = 41^{\\circ}$!",
+          "zh-HK": "$AC = BD \\implies \\overset{\\frown}{ABC} = \\overset{\\frown}{BCD}$，兩邊各減公用弧 $\\overset{\\frown}{BC}$ 即得 $\\overset{\\frown}{AB} = \\overset{\\frown}{CD} \\implies \\angle ADB = x$！於是 $\\angle ADC = x + 14^{\\circ}$，連同支線 A 的 $\\angle ACD$ 在 $\\triangle ACD$ 列出內角和方程 $x + (x + 14^{\\circ}) + \\angle ACD = 180^{\\circ}$，即可在下一步解出 $x$！",
+          en: "$AC = BD \\implies \\mathrm{arc\\,}ABC = \\mathrm{arc\\,}BCD \\implies \\mathrm{arc\\,}AB = \\mathrm{arc\\,}CD \\implies \\angle ADB = x$! Hence $\\angle ADC = x + 14^{\\circ}$, forming the angle-sum equation $x + (x + 14^{\\circ}) + \\angle ACD = 180^{\\circ}$ in $\\triangle ACD$ to solve $x$ in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "等弦 AC = BD 扣去公弧 BC，配已知 ∠BDC = 14°", en: "Equal chords AC = BD minus shared arc BC & ∠BDC = 14°" },
+          theorem: { "zh-HK": "等弦對等弧 + 等弧對等角 (equal chords, equal arcs + equal arcs, equal ∠s)", en: "Equal chords → equal arcs → equal ∠s" },
+          to: { "zh-HK": "∠ADB = ∠CAD = x ⇒ ∠ADC = x + 14°", en: "∠ADB = ∠CAD = x ⇒ ∠ADC = x + 14°" },
         },
         highlightId: "h-t-equal-angles",
         reasonChips: [
@@ -944,7 +989,7 @@ export const WAVE_3_2021: LabPrototype[] = [
           },
           {
             id: "rc-21q22-l2b",
-            label: { "zh-HK": "在 △ACD 解出 x = 41°", en: "Solve △ACD → x = 41°" },
+            label: { "zh-HK": "在 △ACD 列內角和方程求 x", en: "Set up △ACD angle-sum equation" },
             highlightId: "h-b-21q22-l2b",
           },
         ],
@@ -1384,22 +1429,22 @@ export const WAVE_3_2021: LabPrototype[] = [
       {
         id: "t-ratio",
         cue: {
-          "zh-HK": "$AE = 3BE$ 配正方形 $ABCD$（令全邊設成 $4k$ 與斜邊 $5k$）",
-          en: "$AE = 3BE$ on square $ABCD$ (sets sides to $4k$ and hypotenuse $5k$)",
+          "zh-HK": "$AE = 3BE$ 配正方形 $ABCD$（設 $BE = k$ 以比例表示各邊）",
+          en: "$AE = 3BE$ on square $ABCD$ (let $BE = k$ to express sides)",
         },
         translation: {
-          "zh-HK": "遇到分點比例立刻設最短段為未知數：設 $BE = k$，則 $AE = 3k$，正方形四條邊通通是 $4k$！而且左邊直角 $\\triangle DAE$ 的兩條直角邊正好是「$3k$ 與 $4k$」，3-4-5 直角三角形秒出斜邊 $DE = 5k$！",
-          en: "Always let the shortest segment be $k$: $BE = k$ gives $AE = 3k$ and square side $4k$! In right $\\triangle DAE$, legs $3k$ and $4k$ immediately give a $3$-$4$-$5$ hypotenuse $DE = 5k$!",
+          "zh-HK": "遇到分點比例立刻設最短段為未知數：設 $BE = k$，由 $AE = 3BE$ 即可用 $k$ 表出 $AE$ 與整條正方形邊長 $AB = AD = CD = BC$！再在左邊直角 $\\triangle DAE$ 用畢氏定理，就能以 $k$ 表示斜邊 $DE$！",
+          en: "Let the shortest segment $BE = k$: from $AE = 3BE$ we express $AE$ and the full square side $AB = AD = CD = BC$ in terms of $k$! Then Pythagoras in right $\\triangle DAE$ expresses hypotenuse $DE$ in terms of $k$!",
         },
         figureAction: {
-          "zh-HK": "在圖中把正方形邊長標成 $4k$，並讀出 3-4-5 直角三角形斜邊 $DE = 5k$",
-          en: "Label sides $3k$, $k$, $4k$ and $3$-$4$-$5$ hypotenuse $DE = 5k$",
+          "zh-HK": "設 $BE = k$，由 $AE = 3BE$ 表示正方形四邊，再用畢氏定理表出斜邊 $DE$",
+          en: "Let $BE = k$, express square sides via $AE = 3BE$, and use Pythagoras for $DE$",
         },
         highlightId: "h-t-345",
         reasonChips: [
           {
             id: "rc-21q20-t1",
-            label: { "zh-HK": "設 BE = k + 3-4-5 畢氏定理 (DE = 5k)", en: "Let BE = k → 3-4-5 DE = 5k" },
+            label: { "zh-HK": "設 BE = k + 畢氏定理表出 DE", en: "Let BE = k + Pythagoras for DE" },
             highlightId: "h-t-345",
           },
         ],
@@ -1411,18 +1456,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Square corners $90^{\\circ}$ (target $\\triangle CDF$ just needs length $CF$)",
         },
         translation: {
-          "zh-HK": "正方形給出 $\\angle DCF = 90^{\\circ}$ 與底邊 $CD = 4k$，目標 $\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2} \\cdot CD \\cdot CF$，因此只需要求出右邊小截線段 $BF$（進而得 $CF = 4k - BF$）與 $k^2$ 的數值！",
-          en: "Square $ABCD$ makes $\\triangle CDF$ right-angled with $CD = 4k$. Its area is $\\frac{1}{2} \\cdot CD \\cdot CF$, so we just need $BF$ (for $CF = 4k - BF$) and $k^2$!",
+          "zh-HK": "正方形給出 $\\angle DCF = 90^{\\circ}$ 與底邊 $CD$，目標 $\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2} \\cdot CD \\cdot CF$，因此只需要求出右邊小截線段 $BF$（進而得 $CF = BC - BF$）以及 $k^2$ 的數值！",
+          en: "Square $ABCD$ makes $\\triangle CDF$ right-angled with base $CD$. Its area is $\\frac{1}{2} \\cdot CD \\cdot CF$, so we just need $BF$ (for $CF = BC - BF$) and the value of $k^2$!",
         },
         figureAction: {
-          "zh-HK": "觀察目標直角 $\\triangle CDF$：底為 $CD = 4k$，高為 $CF = 4k - BF$",
-          en: "Focus on right $\\triangle CDF$: base $4k$, height $CF = 4k - BF$",
+          "zh-HK": "觀察目標直角 $\\triangle CDF$：底為正方形邊 $CD$，高為 $CF = BC - BF$",
+          en: "Focus on right $\\triangle CDF$: base $CD$, height $CF = BC - BF$",
         },
         highlightId: "h-t-target-tri",
         reasonChips: [
           {
             id: "rc-21q20-t2",
-            label: { "zh-HK": "目標直角 △CDF 面積拆解", en: "Area(△CDF) = ½ · 4k · CF" },
+            label: { "zh-HK": "目標直角 △CDF 面積 = ½ · CD · CF", en: "Area(△CDF) = ½ · CD · CF" },
             highlightId: "h-t-target-tri",
           },
         ],
@@ -1434,18 +1479,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$\\angle DEF = 90^{\\circ}$ standing on straight edge $AEB$ (K-frame similarity)",
         },
         translation: {
-          "zh-HK": "這是 DSE 最愛考的「一線三垂直／K字形相似」！在直線 $AEB$ 上有三個直角頂於 $A, E, B$：因為 $\\angle AED + \\angle BEF = 90^{\\circ} = \\angle AED + \\angle ADE$，立刻有 $\\angle ADE = \\angle BEF$，證明 $\\triangle EBF \\sim \\triangle DAE$（AAA），縮小比例就是 $\\frac{BE}{DA} = \\frac{k}{4k} = \\frac{1}{4}$！",
-          en: "On straight line $AEB$, $\\angle A = \\angle E = \\angle B = 90^{\\circ}$ guarantees「K-frame similarity」: complementary angles yield $\\angle ADE = \\angle BEF$, proving $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale factor $\\frac{BE}{DA} = \\frac{1}{4}$!",
+          "zh-HK": "這是 DSE 最愛考的「一線三垂直／K字形相似」！在直線 $AEB$ 上有三個直角頂於 $A, E, B$：因為 $\\angle AED + \\angle BEF = 90^{\\circ} = \\angle AED + \\angle ADE$，立刻有 $\\angle ADE = \\angle BEF$，證明 $\\triangle EBF \\sim \\triangle DAE$（AAA），邊長縮放比例就是對應邊之比 $\\frac{BE}{DA}$！",
+          en: "On straight line $AEB$, $\\angle A = \\angle E = \\angle B = 90^{\\circ}$ guarantees「K-frame similarity」: complementary angles yield $\\angle ADE = \\angle BEF$, proving $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale factor $\\frac{BE}{DA}$!",
         },
         figureAction: {
-          "zh-HK": "對比互餘相等的藍黃角，框出 $\\triangle EBF \\sim \\triangle DAE$（邊長縮放 $1/4$）",
-          en: "Compare $\\triangle EBF \\sim \\triangle DAE$ (AAA) with $1:4$ scale factor",
+          "zh-HK": "對比互餘相等的角，框出 $\\triangle EBF \\sim \\triangle DAE$（縮放比 $BE : DA$）",
+          en: "Compare $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale factor $BE : DA$",
         },
         highlightId: "h-t-k-sim",
         reasonChips: [
           {
             id: "rc-21q20-t3",
-            label: { "zh-HK": "K字相似 △EBF ~ △DAE (比例 1 : 4)", en: "△EBF ~ △DAE (ratio 1 : 4)" },
+            label: { "zh-HK": "K字相似 △EBF ∼ △DAE (比 BE : DA)", en: "△EBF ∼ △DAE (ratio BE : DA)" },
             highlightId: "h-t-k-sim",
           },
         ],
@@ -1457,18 +1502,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ (solves $k^2$ from legs $DE$ and $EF$)",
         },
         translation: {
-          "zh-HK": "剛才證出縮放比 $\\frac{1}{4}$，於是右下斜邊 $EF = \\frac{1}{4} DE = \\frac{5k}{4}$！加上 $\\angle DEF = 90^{\\circ}$，中央直角三角形面積正好是 $\\frac{1}{2} \\cdot (5k) \\cdot \\frac{5k}{4} = \\frac{25}{8}k^2 = 25$——兩邊同時約掉 $25$，直接得出 $k^2 = 8$！",
-          en: "With similarity ratio $1/4$, leg $EF = \\frac{1}{4}DE = \\frac{5k}{4}$! Thus right $\\triangle DEF$ has area $\\frac{1}{2}(5k)\\left(\\frac{5k}{4}\\right) = \\frac{25}{8}k^2 = 25$, giving $k^2 = 8$ cleanly without ever taking square roots!",
+          "zh-HK": "由相似比 $\\frac{BE}{DA}$ 可把斜邊 $DE$ 按比例縮放出 $EF$！加上題設 $\\angle DEF = 90^{\\circ}$，中央直角三角形面積 $\\frac{1}{2} \\cdot DE \\cdot EF = 25\\text{ cm}^2$ 就會化成只含 $k^2$ 的方程，直接解出 $k^2$ 而完全不必開方求 $k$！",
+          en: "Scaling $DE$ by the similarity ratio $\\frac{BE}{DA}$ expresses $EF$ in terms of $k$! With $\\angle DEF = 90^{\\circ}$, $\\frac{1}{2} \\cdot DE \\cdot EF = 25\\text{ cm}^2$ forms an equation solely in $k^2$, solving $k^2$ cleanly without taking square roots!",
         },
         figureAction: {
-          "zh-HK": "在中央 $\\triangle DEF$ 寫出兩直角邊 $5k$ 與 $5k/4$，對應面積 $25\\text{ cm}^2$ 解出 $k^2$",
-          en: "Match legs $5k$ and $5k/4$ in $\\triangle DEF$ to $25\\text{ cm}^2$ to find $k^2$",
+          "zh-HK": "在中央直角 $\\triangle DEF$ 以兩直角邊 $DE, EF$ 對應已知面積 $25\\text{ cm}^2$，列方程求 $k^2$",
+          en: "Match legs $DE$ and $EF$ in $\\triangle DEF$ to $25\\text{ cm}^2$ to solve $k^2$",
         },
         highlightId: "h-t-def-k2",
         reasonChips: [
           {
             id: "rc-21q20-t4",
-            label: { "zh-HK": "△DEF 面積求得 k² = 8", en: "Area(△DEF) = 25 → k² = 8" },
+            label: { "zh-HK": "△DEF 面積 = ½·DE·EF = 25 求 k²", en: "Area(△DEF) = ½·DE·EF = 25 → k²" },
             highlightId: "h-t-def-k2",
           },
         ],
@@ -1479,24 +1524,29 @@ export const WAVE_3_2021: LabPrototype[] = [
         id: "21q20-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：設 $BE = k$，表出直角 $\\triangle CDF$ 面積 $\\frac{1}{2}(4k)\\cdot CF$", en: "Goal: let $BE = k$ and express $\\mathrm{Area}(\\triangle CDF) = 2k \\cdot CF$" },
+        targetExpr: { "zh-HK": "目標：設 $BE = k$，表出直角 $\\triangle CDF$ 面積 $\\frac{1}{2} \\cdot CD \\cdot CF$", en: "Goal: let $BE = k$ and express $\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2} \\cdot CD \\cdot CF$" },
         questionPrompt: {
-          "zh-HK": "要求目標 $\\triangle CDF$ 的面積：既然 $\\angle C = 90^{\\circ}$ 且設 $BE = k$ 後正方形邊長是 $4k$，我們只要算出哪兩個數值就一定搞定？",
-          en: "Since $\\angle C = 90^{\\circ}$ and square side $CD = 4k$ (letting $BE = k$), which two quantities completely determine $\\mathrm{Area}(\\triangle CDF)$?",
+          "zh-HK": "要求目標 $\\triangle CDF$ 的面積：既然 $\\angle C = 90^{\\circ}$ 且設 $BE = k$ 後正方形邊長可用 $k$ 表示，我們只要再確定哪兩個量就一定搞定？",
+          en: "Since $\\angle C = 90^{\\circ}$ and square side $CD$ is expressible in $k$ (letting $BE = k$), which two quantities completely determine $\\mathrm{Area}(\\triangle CDF)$?",
         },
         move: {
-          "zh-HK": "只要算出線段 $CF$（即算出短邊 $BF$ 後用 $4k - BF$）以及 $k^2$ 的數值！注意我們根本不必解出 $k$（帶根號），只需要 $k^2$ 即可！",
-          en: "We only need $BF$ (so $CF = 4k - BF$) and the value of $k^2$—we don't even need a square root for $k$!",
+          "zh-HK": "只要用 $k$ 表出線段 $CF$（即先求短邊 $BF$ 再用 $BC - BF$）以及算出 $k^2$ 的數值！注意我們根本不必開方解出 $k$，只需要 $k^2$ 即可！",
+          en: "We only need $BF$ in terms of $k$ (giving $CF = BC - BF$) and the value of $k^2$—we don't even need a square root for $k$!",
         },
         needsLabel: {
           "zh-HK": "利用已知 $\\mathrm{Area}(\\triangle DEF) = 25$ 與相似求出 $BF, EF$ 與 $k^2$",
           en: "Use $\\mathrm{Area}(\\triangle DEF) = 25$ and similarity to solve $BF, EF, k^2$",
         },
+        reasoning: {
+          from: { "zh-HK": "正方形 ∠DCF = 90°、邊長 CD = BC 及缺邊 BF", en: "Square corner ∠DCF = 90°, side CD = BC & segment BF" },
+          theorem: { "zh-HK": "直角三角形面積公式 (area of right-angled △)", en: "Area of right-angled △" },
+          to: { "zh-HK": "Area(△CDF) = ½ · CD · (BC − BF)（只需 BF 與 k²）", en: "Area(△CDF) = ½ · CD · (BC − BF) (needs BF & k²)" },
+        },
         highlightId: "h-t-target-tri",
         reasonChips: [
           {
             id: "rc-21q20-l0",
-            label: { "zh-HK": "設邊長 4k，缺 CF 與 k²", en: "Side 4k: need CF & k²" },
+            label: { "zh-HK": "設 BE = k，缺 CF 與 k²", en: "Let BE = k: need CF & k²" },
             highlightId: "h-t-target-tri",
           },
         ],
@@ -1505,24 +1555,29 @@ export const WAVE_3_2021: LabPrototype[] = [
         id: "21q20-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "由 $\\triangle EBF \\sim \\triangle DAE$（相似比 $1:4$）一口氣求出 $BF$ 與 $EF$", en: "Use $\\triangle EBF \\sim \\triangle DAE$ ($1:4$) to find $BF$ and $EF$" },
+        targetExpr: { "zh-HK": "由 $\\triangle EBF \\sim \\triangle DAE$（AAA）按對應邊比表出 $BF$ 與 $EF$", en: "Use $\\triangle EBF \\sim \\triangle DAE$ (AAA) to express $BF$ and $EF$ in $k$" },
         questionPrompt: {
-          "zh-HK": "已知 $\\triangle DAE$ 三邊剛好是 $3k, 4k, 5k$。右下小直角 $\\triangle EBF$ 與它為什麼相似？相似比令 $BF$ 與 $EF$ 等於多少 $k$？",
-          en: "$\\triangle DAE$ has sides $3k, 4k, 5k$. Why is $\\triangle EBF$ similar to $\\triangle DAE$, and what does the ratio give for $BF$ and $EF$?",
+          "zh-HK": "在左邊直角 $\\triangle DAE$ 兩直角邊均可用 $k$ 表示（畢氏定理可求 $DE$）。右下小直角 $\\triangle EBF$ 與它為什麼相似？怎樣按相似比表出 $BF$ 與 $EF$？",
+          en: "Both legs of right $\\triangle DAE$ are expressible in $k$ (and Pythagoras gives $DE$). Why is $\\triangle EBF \\sim \\triangle DAE$, and how does the scale factor give $BF$ and $EF$?",
         },
         move: {
-          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 在平角上出互餘角相等得 $\\triangle EBF \\sim \\triangle DAE$（AAA），邊比為 $BE : DA = 1 : 4$！故立刻算出 $BF = \\frac{3k}{4}$、$EF = \\frac{5k}{4}$！",
-          en: "$\\angle DEF = 90^{\\circ}$ on line $AEB$ gives $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale $BE:DA = 1:4$, yielding $BF = \\frac{3k}{4}$ and $EF = \\frac{5k}{4}$!",
+          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 在直線 $AEB$ 上推出互餘角相等，證得 $\\triangle EBF \\sim \\triangle DAE$（AAA），縮放比為 $BE : DA$！於是即可按比例以 $k$ 表出 $BF$ 與 $EF$！",
+          en: "$\\angle DEF = 90^{\\circ}$ on straight line $AEB$ gives complementary angles and $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale $BE : DA$, expressing both $BF$ and $EF$ in terms of $k$!",
         },
         needsLabel: {
-          "zh-HK": "將 $DE = 5k$ 與 $EF = 5k/4$ 代回面積 $25$ 解出 $k^2$ 並完題",
-          en: "Substitute $DE$ and $EF$ into $25\\text{ cm}^2$ to solve $k^2$",
+          "zh-HK": "將以 $k$ 表示的 $DE$ 與 $EF$ 代入 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2$",
+          en: "Substitute $DE$ and $EF$ (in $k$) into $25\\text{ cm}^2$ to solve $k^2$",
+        },
+        reasoning: {
+          from: { "zh-HK": "直線 AEB 上 ∠A = ∠DEF = ∠B = 90° 與畢氏定理表出 DE", en: "∠A = ∠DEF = ∠B = 90° on AEB & DE via Pythagoras" },
+          theorem: { "zh-HK": "相似三角形 (AAA) + 對應邊成比例 (corr. sides, ∼ △s)", en: "Similar △s (AAA) + corr. sides, ∼ △s" },
+          to: { "zh-HK": "△EBF ∼ △DAE ⇒ 按 BE : DA 表出 BF 與 EF", en: "△EBF ∼ △DAE ⇒ BF & EF via ratio BE : DA" },
         },
         highlightId: "h-t-k-sim",
         reasonChips: [
           {
             id: "rc-21q20-l1",
-            label: { "zh-HK": "相似比 1:4 → BF = 3k/4, EF = 5k/4", en: "1:4 scale → BF=3k/4, EF=5k/4" },
+            label: { "zh-HK": "相似比 BE : DA 表出 BF 與 EF", en: "Scale BE : DA → express BF & EF" },
             highlightId: "h-t-k-sim",
           },
         ],
@@ -1531,20 +1586,25 @@ export const WAVE_3_2021: LabPrototype[] = [
         id: "21q20-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "方程收口：由 $\\mathrm{Area}(\\triangle DEF) = 25$ 解出 $k^2 = 8$，算得 $52\\text{ cm}^2$", en: "Close chain: $k^2 = 8 \\implies \\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$" },
+        targetExpr: { "zh-HK": "方程收口：由 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2$，代回求 $\\mathrm{Area}(\\triangle CDF)$", en: "Close chain: solve $k^2$ from $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ to find $\\mathrm{Area}(\\triangle CDF)$" },
         questionPrompt: {
-          "zh-HK": "把 $DE = 5k$ 與 $EF = \\frac{5k}{4}$ 代入已知面積 $25\\text{ cm}^2$，求出的 $k^2$ 與最後 $\\mathrm{Area}(\\triangle CDF)$ 是多少？",
-          en: "Substituting $DE = 5k$ and $EF = \\frac{5k}{4}$ into $25\\text{ cm}^2$ gives what $k^2$ and final $\\mathrm{Area}(\\triangle CDF)$?",
+          "zh-HK": "把以 $k$ 表示的兩直角邊 $DE$ 與 $EF$ 代入已知面積 $25\\text{ cm}^2$，怎樣不開方就求出 $k^2$ 並接回 $\\mathrm{Area}(\\triangle CDF)$？",
+          en: "How does substituting $DE$ and $EF$ (in $k$) into $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ solve $k^2$ directly and close $\\mathrm{Area}(\\triangle CDF)$?",
         },
         move: {
-          "zh-HK": "$\\frac{1}{2}(5k)\\left(\\frac{5k}{4}\\right) = \\frac{25}{8}k^2 = 25 \\implies k^2 = 8$！再用 $CF = 4k - \\frac{3k}{4} = \\frac{13k}{4}$ 代入目標面積：$\\frac{1}{2}(4k)\\left(\\frac{13k}{4}\\right) = \\frac{13}{2}k^2 = \\frac{13}{2}(8) = 52\\text{ cm}^2$！",
-          en: "$\\frac{1}{2}(5k)(\\frac{5k}{4}) = \\frac{25}{8}k^2 = 25 \\implies k^2 = 8$! With $CF = \\frac{13k}{4}$, $\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2}(4k)(\\frac{13k}{4}) = \\frac{13}{2}(8) = 52\\text{ cm}^2$!",
+          "zh-HK": "由 $\\angle DEF = 90^{\\circ}$ 列 $\\frac{1}{2} \\cdot DE \\cdot EF = 25$ 即可直接解出 $k^2$；再由 $CF = BC - BF$ 把目標面積 $\\frac{1}{2} \\cdot CD \\cdot CF$ 寫成 $k^2$ 的倍數，代入 $k^2$ 即在下一步完成計算！",
+          en: "Right $\\triangle DEF$ gives $\\frac{1}{2} \\cdot DE \\cdot EF = 25$, solving $k^2$ directly; then $CF = BC - BF$ turns $\\frac{1}{2} \\cdot CD \\cdot CF$ into a multiple of $k^2$ ready to evaluate in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "已知 Area(△DEF) = 25 cm²、∠DEF = 90° 與 DE, EF（以 k 表示）", en: "Given Area(△DEF) = 25 cm², ∠DEF = 90° & DE, EF (in k)" },
+          theorem: { "zh-HK": "直角三角形面積方程 (area equation in k²)", en: "Right-triangle area equation in k²" },
+          to: { "zh-HK": "解出 k² 並代回 Area(△CDF) = ½ · CD · CF", en: "Solve k² & substitute into Area(△CDF) = ½ · CD · CF" },
         },
         highlightId: "h-t-def-k2",
         reasonChips: [
           {
             id: "rc-21q20-l2",
-            label: { "zh-HK": "代入 k² = 8 得 52 cm²", en: "k² = 8 → 52 cm²" },
+            label: { "zh-HK": "由 ½·DE·EF = 25 解 k² 再代回目標", en: "Solve k² from ½·DE·EF = 25" },
             highlightId: "h-t-def-k2",
           },
         ],
@@ -1974,18 +2034,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$AB \\parallel CD$ with transversal $AD$ and $\\angle ADC = 28^{\\circ}$",
         },
         translation: {
-          "zh-HK": "平行線 $AB \\parallel CD$ 被斜線 $AD$ 切穿成標準 N／Z 字形，立刻觸發內錯角相等：把右上方已知的 $28^{\\circ}$ 直接送到左下方貼在底角上方的 $\\angle BAD = 28^{\\circ}$！",
-          en: "Parallel lines $AB \\parallel CD$ cut by transversal $AD$ form a classic Z-pair: alternate interior angles immediately transfer $28^{\\circ}$ from $\\angle ADC$ down to $\\angle BAD$!",
+          "zh-HK": "平行線 $AB \\parallel CD$ 被斜線 $AD$ 切穿成標準 N／Z 字形，立刻觸發內錯角相等：把右上方已知的 $\\angle ADC$ 直接搬到左下方貼在底角上方的 $\\angle BAD$（$\\angle BAD = \\angle ADC$）！",
+          en: "Parallel lines $AB \\parallel CD$ cut by transversal $AD$ form a classic Z-pair: alternate interior angles immediately equate $\\angle BAD = \\angle ADC$!",
         },
         figureAction: {
-          "zh-HK": "沿 $AB \\parallel CD$ Z 字形內錯角搬家：$\\angle BAD = \\angle ADC = 28^{\\circ}$",
-          en: "Match Z-shaped alternate angles: $\\angle BAD = \\angle ADC = 28^{\\circ}$",
+          "zh-HK": "沿 $AB \\parallel CD$ Z 字形內錯角搬家：$\\angle BAD = \\angle ADC$",
+          en: "Match Z-shaped alternate angles: $\\angle BAD = \\angle ADC$",
         },
         highlightId: "h-t-alt",
         reasonChips: [
           {
             id: "rc-21q18-t1",
-            label: { "zh-HK": "內錯角相等 (∠BAD = 28°)", en: "alt. ∠s, AB ∥ CD (28°)" },
+            label: { "zh-HK": "內錯角相等 (∠BAD = ∠ADC)", en: "alt. ∠s, AB ∥ CD (∠BAD = ∠ADC)" },
             highlightId: "h-t-alt",
           },
         ],
@@ -1997,18 +2057,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$\\angle AEB = 94^{\\circ}$ inside left triangle $\\triangle ABE$",
         },
         translation: {
-          "zh-HK": "剛搬過來的 $\\angle BAD = 28^{\\circ}$（即 $\\angle BAE$）與已知 $\\angle AEB = 94^{\\circ}$ 正好雙雙落在 $\\triangle ABE$ 裡面！由三角形內角和，立刻鎖死上方頂角 $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$！",
-          en: "Since $\\angle BAE = 28^{\\circ}$ and $\\angle AEB = 94^{\\circ}$ both sit inside $\\triangle ABE$, its third corner $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$ unlocks immediately!",
+          "zh-HK": "剛搬過來的 $\\angle BAD$（即 $\\angle BAE$）與已知 $\\angle AEB = 94^{\\circ}$ 正好雙雙落在 $\\triangle ABE$ 裡面！由三角形內角和，立刻鎖定上方頂角 $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$！",
+          en: "Since $\\angle BAE$ ($= \\angle BAD$) and given $\\angle AEB = 94^{\\circ}$ both sit inside $\\triangle ABE$, its third corner $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$ unlocks immediately!",
         },
         figureAction: {
-          "zh-HK": "框出左側 $\\triangle ABE$，由兩內角 $28^{\\circ}$ 與 $94^{\\circ}$ 算得頂角 $\\angle ABC = 58^{\\circ}$",
-          en: "Highlight $\\triangle ABE$ and find apex $\\angle ABC = 58^{\\circ}$",
+          "zh-HK": "框出左側 $\\triangle ABE$，由內角和表出上方頂角 $\\angle ABC$",
+          en: "Highlight $\\triangle ABE$ and express apex $\\angle ABC$ by angle sum",
         },
         highlightId: "h-t-tri-abe",
         reasonChips: [
           {
             id: "rc-21q18-t2",
-            label: { "zh-HK": "△ABE 內角和 (∠ABC = 58°)", en: "∠ sum of △ABE (58°)" },
+            label: { "zh-HK": "△ABE 內角和鎖定頂角 ∠ABC", en: "∠ sum of △ABE → apex ∠ABC" },
             highlightId: "h-t-tri-abe",
           },
         ],
@@ -2020,18 +2080,18 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "$AB = BC$ (isosceles $\\triangle ABC$ & splitting at $A$)",
         },
         translation: {
-          "zh-HK": "既然知道了頂角 $\\angle ABC = 58^{\\circ}$，等腰 $\\triangle ABC$ 兩底角必定相等：整隻角 $\\angle BAC = \\frac{180^{\\circ} - 58^{\\circ}}{2} = 61^{\\circ}$！而射線 $AD$ 正把 $61^{\\circ}$ 劈成上方的 $28^{\\circ}$ 與目標角 $\\angle CAD$！",
-          en: "With apex $\\angle ABC = 58^{\\circ}$ known, isosceles $\\triangle ABC$ ($AB = BC$) fixes full base angle $\\angle BAC = \\frac{180^{\\circ} - 58^{\\circ}}{2} = 61^{\\circ}$—split right into $28^{\\circ}$ and target $\\angle CAD$!",
+          "zh-HK": "鎖定頂角 $\\angle ABC$ 後，等腰 $\\triangle ABC$（$AB = BC$）兩底角必定相等：整隻底角 $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$！而射線 $AD$ 正把整隻 $\\angle BAC$ 劈成上方的 $\\angle BAD$ 與目標角 $\\angle CAD$！",
+          en: "Once apex $\\angle ABC$ is fixed, isosceles $\\triangle ABC$ ($AB = BC$) determines full base angle $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$—split cleanly into $\\angle BAD$ and target $\\angle CAD$!",
         },
         figureAction: {
-          "zh-HK": "看等腰 $\\triangle ABC$，算整隻底角 $\\angle BAC = 61^{\\circ}$ 再減 $28^{\\circ}$",
-          en: "Inspect isosceles $\\triangle ABC$ to find base angle $\\angle BAC = 61^{\\circ}$",
+          "zh-HK": "看等腰 $\\triangle ABC$，用頂角 $\\angle ABC$ 表出整隻底角 $\\angle BAC$，再減去 $\\angle BAD$",
+          en: "Inspect isosceles $\\triangle ABC$ to express base angle $\\angle BAC$, then subtract $\\angle BAD$",
         },
         highlightId: "h-t-isos-abc",
         reasonChips: [
           {
             id: "rc-21q18-t3",
-            label: { "zh-HK": "等腰 △ABC 底角 (∠BAC = 61°)", en: "base ∠s, isos. △ABC (61°)" },
+            label: { "zh-HK": "等腰 △ABC 底角 (∠BAC = ∠BCA)", en: "base ∠s, isos. △ABC (∠BAC = ∠BCA)" },
             highlightId: "h-t-isos-abc",
           },
         ],
@@ -2055,6 +2115,11 @@ export const WAVE_3_2021: LabPrototype[] = [
           "zh-HK": "分兩支求出 $\\angle BAD$ 與整隻等腰底角 $\\angle BAC$",
           en: "Solve $\\angle BAD$ (Branch A) and base angle $\\angle BAC$ (Branch B)",
         },
+        reasoning: {
+          from: { "zh-HK": "頂點 A 處整隻底角 ∠BAC 與上半角 ∠BAD", en: "Full base angle ∠BAC and upper part ∠BAD at A" },
+          theorem: { "zh-HK": "相鄰角相減 (angle splitting at A)", en: "Angle splitting at vertex A" },
+          to: { "zh-HK": "∠CAD = ∠BAC − ∠BAD", en: "∠CAD = ∠BAC − ∠BAD" },
+        },
         highlightId: "h-b-21q18-l0",
         reasonChips: [
           {
@@ -2069,20 +2134,25 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 1,
         branch: "A",
         kind: "given",
-        targetExpr: { "zh-HK": "支線 A：由 $AB \\parallel CD$ 內錯角直接得 $\\angle BAD = 28^{\\circ}$", en: "Branch A: alternate angles ($AB \\parallel CD$) give $\\angle BAD = 28^{\\circ}$" },
+        targetExpr: { "zh-HK": "支線 A：由 $AB \\parallel CD$ 內錯角直接鎖定 $\\angle BAD = \\angle ADC$", en: "Branch A: alternate angles ($AB \\parallel CD$) give $\\angle BAD = \\angle ADC$" },
         questionPrompt: {
-          "zh-HK": "題幹給了 $AB \\parallel CD$ 且右上角 $\\angle ADC = 28^{\\circ}$，左邊對應內錯角是多少度？",
-          en: "Since $AB \\parallel CD$ and $\\angle ADC = 28^{\\circ}$, what is $\\angle BAD$?",
+          "zh-HK": "題幹給了 $AB \\parallel CD$ 且右上角 $\\angle ADC = 28^{\\circ}$，左邊哪隻角與它構成內錯角？",
+          en: "Since $AB \\parallel CD$ and $\\angle ADC = 28^{\\circ}$, which angle at $A$ pairs with $\\angle ADC$ as an alternate angle?",
         },
         move: {
-          "zh-HK": "由平行線內錯角相等，立刻得 $\\angle BAD = \\angle ADC = 28^{\\circ}$！",
-          en: "By alternate angles ($AB \\parallel CD$), $\\angle BAD = \\angle ADC = 28^{\\circ}$ directly!",
+          "zh-HK": "由平行線內錯角相等，立刻得 $\\angle BAD = \\angle ADC$，直接接通題幹已知角！",
+          en: "By alternate angles ($AB \\parallel CD$), $\\angle BAD = \\angle ADC$ directly links to the given angle!",
+        },
+        reasoning: {
+          from: { "zh-HK": "平行線 AB ∥ CD、截線 AD 與已知 ∠ADC = 28°", en: "Parallel AB ∥ CD, transversal AD & given ∠ADC = 28°" },
+          theorem: { "zh-HK": "內錯角相等 (alt. ∠s, AB ∥ CD)", en: "alt. ∠s, AB ∥ CD" },
+          to: { "zh-HK": "∠BAD = ∠ADC", en: "∠BAD = ∠ADC" },
         },
         highlightId: "h-t-alt",
         reasonChips: [
           {
             id: "rc-21q18-l1a",
-            label: { "zh-HK": "內錯角 (∠BAD = 28°)", en: "alt. ∠s (28°)" },
+            label: { "zh-HK": "內錯角 (∠BAD = ∠ADC)", en: "alt. ∠s (∠BAD = ∠ADC)" },
             highlightId: "h-t-alt",
           },
         ],
@@ -2102,8 +2172,13 @@ export const WAVE_3_2021: LabPrototype[] = [
           en: "Only top apex $\\angle ABC$ (inside $\\triangle ABE$) is needed!",
         },
         needsLabel: {
-          "zh-HK": "回到左側 $\\triangle ABE$ 用已知 $94^{\\circ}$ 與剛求的 $28^{\\circ}$ 算出頂角",
-          en: "Compute $\\angle ABC$ inside $\\triangle ABE$ from $94^{\\circ}$ and $28^{\\circ}$",
+          "zh-HK": "回到左側 $\\triangle ABE$，配合已知 $\\angle AEB = 94^{\\circ}$ 與支線 A 的 $\\angle BAD$ 鎖定頂角",
+          en: "Return to $\\triangle ABE$ with given $\\angle AEB = 94^{\\circ}$ and $\\angle BAD$ to fix apex $\\angle ABC$",
+        },
+        reasoning: {
+          from: { "zh-HK": "等腰 △ABC（AB = BC）與待求頂角 ∠ABC", en: "Isosceles △ABC (AB = BC) & needed apex ∠ABC" },
+          theorem: { "zh-HK": "等腰三角形底角 + 三角形內角和 (base ∠s, isos. △ + ∠ sum of △)", en: "base ∠s, isos. △ + ∠ sum of △" },
+          to: { "zh-HK": "∠BAC = (180° − ∠ABC) ÷ 2", en: "∠BAC = (180° − ∠ABC) ÷ 2" },
         },
         highlightId: "h-t-isos-abc",
         reasonChips: [
@@ -2119,20 +2194,25 @@ export const WAVE_3_2021: LabPrototype[] = [
         layer: 2,
         branch: "B",
         kind: "given",
-        targetExpr: { "zh-HK": "閉合求解：$\\triangle ABE$ 出 $\\angle ABC = 58^{\\circ} \\implies \\angle BAC = 61^{\\circ} \\implies 33^{\\circ}$", en: "Close chain: $\\angle ABC = 58^{\\circ} \\implies \\angle BAC = 61^{\\circ} \\implies 33^{\\circ}$" },
+        targetExpr: { "zh-HK": "閉合求解：由 $\\triangle ABE$ 內角和鎖定頂角 $\\angle ABC$，接通全鏈", en: "Close chain: angle sum of $\\triangle ABE$ fixes apex $\\angle ABC$" },
         questionPrompt: {
-          "zh-HK": "現在 $\\triangle ABE$ 已有 $\\angle AEB = 94^{\\circ}$ 與 $\\angle BAE = 28^{\\circ}$。頂角 $\\angle ABC$、底角 $\\angle BAC$ 與最終答案各是多少？",
-          en: "Inside $\\triangle ABE$ we have $94^{\\circ}$ and $28^{\\circ}$. What are $\\angle ABC$, $\\angle BAC$, and target $\\angle CAD$?",
+          "zh-HK": "現在 $\\triangle ABE$ 已有已知 $\\angle AEB = 94^{\\circ}$ 與支線 A 搬來的 $\\angle BAE$（$= \\angle ADC$）。怎樣由內角和鎖定 $\\angle ABC$ 並接通全題？",
+          en: "Inside $\\triangle ABE$ we have given $\\angle AEB = 94^{\\circ}$ and $\\angle BAE$ ($= \\angle ADC$). How does angle sum lock $\\angle ABC$ and close the chain?",
         },
         move: {
-          "zh-HK": "在 $\\triangle ABE$ 得 $\\angle ABC = 180^{\\circ} - 94^{\\circ} - 28^{\\circ} = 58^{\\circ}$；等腰底角得 $\\angle BAC = \\frac{180^{\\circ}-58^{\\circ}}{2} = 61^{\\circ}$；最後相減得 $\\angle CAD = 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$！",
-          en: "Angle sum of $\\triangle ABE$ gives $\\angle ABC = 58^{\\circ}$; isosceles base angle gives $\\angle BAC = 61^{\\circ}$; subtracting gives $\\angle CAD = 61^{\\circ} - 28^{\\circ} = 33^{\\circ}$!",
+          "zh-HK": "在 $\\triangle ABE$ 由內角和鎖定 $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$；代回等腰 $\\triangle ABC$ 得出整隻底角 $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$，最後減去 $\\angle BAD$ 即可在下一步算出 $\\angle CAD$！",
+          en: "Angle sum of $\\triangle ABE$ locks $\\angle ABC = 180^{\\circ} - \\angle AEB - \\angle BAE$; isosceles $\\triangle ABC$ then gives $\\angle BAC = \\frac{180^{\\circ} - \\angle ABC}{2}$, and subtracting $\\angle BAD$ yields $\\angle CAD$ in Stage 4!",
+        },
+        reasoning: {
+          from: { "zh-HK": "△ABE 內已知 ∠AEB = 94° 及內錯角 ∠BAE = ∠ADC", en: "In △ABE: given ∠AEB = 94° & alt. angle ∠BAE = ∠ADC" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "∠ sum of △" },
+          to: { "zh-HK": "∠ABC = 180° − ∠AEB − ∠BAE", en: "∠ABC = 180° − ∠AEB − ∠BAE" },
         },
         highlightId: "h-b-21q18-l2b",
         reasonChips: [
           {
             id: "rc-21q18-l2a",
-            label: { "zh-HK": "△ABE 出 58° → 等腰出 61°", en: "58° → isosceles 61°" },
+            label: { "zh-HK": "△ABE 內角和 → 等腰底角收口", en: "∠ sum of △ABE → close chain" },
             highlightId: "h-b-21q18-l2b",
           },
         ],

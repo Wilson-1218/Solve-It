@@ -130,18 +130,18 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$ADC$ is a straight line with $\\angle ADE = 100^{\\circ}$",
         },
         translation: {
-          "zh-HK": "雖然大圓上的弧看似還沒用到，但題目強調「$ADC$ 是直線」，正是為了讓你馬上補出小圓內角 $\\angle CDE = 180^{\\circ} - 100^{\\circ} = 80^{\\circ}$（直線上的鄰角）！",
-          en: "Stating '$ADC$ is a straight line' unlocks the interior inscribed angle $\\angle CDE = 180^{\\circ} - 100^{\\circ} = 80^{\\circ}$ of circle $CDE$ by adjacent angles on a straight line!",
+          "zh-HK": "雖然大圓上的弧看似還沒用到，但題目強調「$ADC$ 是直線」，正是為了讓你馬上由「直線上的鄰角」補出小圓內角 $\\angle CDE = 180^{\\circ} - \\angle ADE$！",
+          en: "Stating '$ADC$ is a straight line' unlocks the interior inscribed angle $\\angle CDE = 180^{\\circ} - \\angle ADE$ of circle $CDE$ by adjacent angles on a straight line!",
         },
         figureAction: {
-          "zh-HK": "沿直線 $ADC$ 在交點 $D$ 下側求出鄰補角 $\\angle CDE = 80^{\\circ}$",
-          en: "Read supplementary angle $\\angle CDE = 80^{\\circ}$ along straight line $ADC$",
+          "zh-HK": "沿直線 $ADC$ 在交點 $D$ 下側鎖定鄰補角 $\\angle CDE$",
+          en: "Identify supplementary angle $\\angle CDE$ along straight line $ADC$",
         },
         highlightId: "h-t-line-adc",
         reasonChips: [
           {
             id: "rc-20q39-t1",
-            label: { "zh-HK": "直線上的鄰角 (∠CDE = 80°)", en: "adj. ∠s on st. line (80°)" },
+            label: { "zh-HK": "直線上的鄰角 (求 ∠CDE)", en: "adj. ∠s on st. line (find ∠CDE)" },
             highlightId: "h-t-line-adc",
           },
         ],
@@ -153,18 +153,18 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$PQ$ is the common tangent at $C$ (beside $\\angle BCQ = 35^{\\circ}$)",
         },
         translation: {
-          "zh-HK": "小圓只有弦 $DE$ 還缺另兩條弦圍出圓內接三角形！連起輔助弦 $CE$，切線 $CQ$ 與弦 $CE$ 夾出的 $\\angle ECQ$ 立刻由「交錯弓形的圓周角」等於 $\\angle CDE = 80^{\\circ}$，進而減去 $35^{\\circ}$ 得 $\\angle ECB = 45^{\\circ}$！",
-          en: "Join chord $CE$ in circle $CDE$: tangent $CQ$ and chord $CE$ enclose $\\angle ECQ = \\angle CDE = 80^{\\circ}$ by angle in the alternate segment, so subtracting $\\angle BCQ = 35^{\\circ}$ gives $\\angle ECB = 45^{\\circ}$!",
+          "zh-HK": "小圓只有弦 $DE$ 還缺另兩條弦圍出圓內接三角形！連起輔助弦 $CE$，切線 $CQ$ 與弦 $CE$ 夾出的 $\\angle ECQ$ 立刻由「交錯弓形的圓周角」等於 $\\angle CDE$，進而減去已知的 $\\angle BCQ = 35^{\\circ}$ 即可得出 $\\angle ECB$！",
+          en: "Join chord $CE$ in circle $CDE$: tangent $CQ$ and chord $CE$ enclose $\\angle ECQ = \\angle CDE$ by angle in the alternate segment, so subtracting given $\\angle BCQ = 35^{\\circ}$ determines $\\angle ECB$!",
         },
         figureAction: {
-          "zh-HK": "連輔助弦 $CE$，用交錯弓形的圓周角得 $\\angle ECQ = 80^{\\circ}$，推出 $\\angle ECB = 45^{\\circ}$",
-          en: "Draw $CE$ to transfer $80^{\\circ}$ to $\\angle ECQ$, leaving $\\angle ECB = 45^{\\circ}$",
+          "zh-HK": "連輔助弦 $CE$，用交錯弓形的圓周角建立 $\\angle ECQ = \\angle CDE$，再減 $\\angle BCQ$ 得 $\\angle ECB$",
+          en: "Draw $CE$ to equate $\\angle ECQ = \\angle CDE$, then subtract $\\angle BCQ$ for $\\angle ECB$",
         },
         highlightId: "h-t-tan-pq",
         reasonChips: [
           {
             id: "rc-20q39-t2",
-            label: { "zh-HK": "連 CE + 交錯弓形的圓周角 (∠ECQ = 80°)", en: "Chord CE + ∠ in alt. segment" },
+            label: { "zh-HK": "連 CE + 交錯弓形的圓周角 (∠ECQ = ∠CDE)", en: "Chord CE + ∠ in alt. segment" },
             highlightId: "h-t-tan-pq",
           },
         ],
@@ -176,18 +176,18 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$AB$ is tangent to circle $CDE$ at $E$",
         },
         translation: {
-          "zh-HK": "這句最關鍵！$AB$ 在 $E$ 切著小圓 $CDE$，又連好了弦 $CE$，所以切線 $BE$ 與弦 $EC$ 夾出的 $\\angle BEC$ 再用一次「交錯弓形的圓周角」等於圓周角 $\\angle CDE = 80^{\\circ}$！目標 $\\angle ABC$ 所在的 $\\triangle BCE$ 三角集齊兩隻角！",
-          en: "Because $AB$ touches circle $CDE$ at $E$, tangent $BE$ and chord $EC$ give $\\angle BEC = \\angle CDE = 80^{\\circ}$ by angle in the alternate segment—completing two angles inside $\\triangle BCE$!",
+          "zh-HK": "這句最關鍵！$AB$ 在 $E$ 切著小圓 $CDE$，又連好了弦 $CE$，所以切線 $BE$ 與弦 $EC$ 夾出的 $\\angle BEC$ 再用一次「交錯弓形的圓周角」等於圓周角 $\\angle CDE$！目標 $\\angle ABC$ 所在的 $\\triangle BCE$ 立刻集齊另兩隻角！",
+          en: "Because $AB$ touches circle $CDE$ at $E$, tangent $BE$ and chord $EC$ give $\\angle BEC = \\angle CDE$ by angle in the alternate segment—completing the other two angles inside $\\triangle BCE$!",
         },
         figureAction: {
-          "zh-HK": "鎖定小圓內弦 $CE$ 與切線 $EB$：交錯弓形的圓周角得 $\\angle BEC = 80^{\\circ}$",
-          en: "Pair chord $CE$ with tangent $EB$: $\\angle BEC = 80^{\\circ}$",
+          "zh-HK": "鎖定小圓內弦 $CE$ 與切線 $EB$：交錯弓形的圓周角得 $\\angle BEC = \\angle CDE$",
+          en: "Pair chord $CE$ with tangent $EB$: $\\angle BEC = \\angle CDE$",
         },
         highlightId: "h-t-tan-ab",
         reasonChips: [
           {
             id: "rc-20q39-t3",
-            label: { "zh-HK": "交錯弓形的圓周角 (∠BEC = 80°)", en: "∠ in alt. segment (∠BEC = 80°)" },
+            label: { "zh-HK": "交錯弓形的圓周角 (∠BEC = ∠CDE)", en: "∠ in alt. segment (∠BEC = ∠CDE)" },
             highlightId: "h-t-tan-ab",
           },
         ],
@@ -213,6 +213,11 @@ export const WAVE_4_2020: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "需要 $\\triangle BCE$ 內的另外兩角 $\\angle ECB$（支線 A）與 $\\angle BEC$（支線 B）",
           en: "Need $\\angle ECB$ (Branch A) and $\\angle BEC$ (Branch B) in $\\triangle BCE$",
+        },
+        reasoning: {
+          from: { "zh-HK": "連輔助弦 CE；∠ECB 與 ∠BEC", en: "Draw chord CE; ∠ECB & ∠BEC" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △)", en: "Angle sum of △BCE (∠ sum of △)" },
+          to: { "zh-HK": "∠ABC (= ∠EBC)", en: "∠ABC (= ∠EBC)" },
         },
         highlightId: "h-b-20q39-l0",
         reasonChips: [
@@ -247,6 +252,11 @@ export const WAVE_4_2020: LabPrototype[] = [
           "zh-HK": "轉化為求圓內角 $\\angle CDE$",
           en: "Need inscribed angle $\\angle CDE$",
         },
+        reasoning: {
+          from: { "zh-HK": "公切線 PQ、弦 CE、∠CDE 及 ∠BCQ = 35°", en: "Tangent PQ, chord CE, ∠CDE & ∠BCQ = 35°" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment) + 鄰角相減", en: "∠ in alt. segment + angle subtraction" },
+          to: { "zh-HK": "∠ECQ = ∠CDE → ∠ECB", en: "∠ECQ = ∠CDE → ∠ECB" },
+        },
         highlightId: "h-t-tan-pq",
         reasonChips: [
           {
@@ -277,6 +287,11 @@ export const WAVE_4_2020: LabPrototype[] = [
           "zh-HK": "同樣歸結到單一關鍵角 $\\angle CDE$",
           en: "Also reduces to $\\angle CDE$",
         },
+        reasoning: {
+          from: { "zh-HK": "切線 AB、弦 CE 與圓周角 ∠CDE", en: "Tangent AB, chord CE & inscribed ∠CDE" },
+          theorem: { "zh-HK": "交錯弓形的圓周角 (∠ in alt. segment)", en: "Angle in the alternate segment (∠ in alt. segment)" },
+          to: { "zh-HK": "∠BEC = ∠CDE", en: "∠BEC = ∠CDE" },
+        },
         highlightId: "h-t-tan-ab",
         reasonChips: [
           {
@@ -291,22 +306,27 @@ export const WAVE_4_2020: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "合流已知：直線 $ADC$ 得 $\\angle CDE = 180^{\\circ} - 100^{\\circ} = 80^{\\circ}$",
-          en: "Converged: straight line $ADC$ gives $\\angle CDE = 80^{\\circ}$",
+          "zh-HK": "合流已知：直線 $ADC$ 得 $\\angle CDE = 180^{\\circ} - \\angle ADE$",
+          en: "Converged: straight line $ADC$ gives $\\angle CDE = 180^{\\circ} - \\angle ADE$",
         },
         questionPrompt: {
           "zh-HK": "最後一塊拼圖 $\\angle CDE$ 怎樣直接從直線 $ADC$ 與 $\\angle ADE = 100^{\\circ}$ 讀出？",
           en: "How do we read $\\angle CDE$ directly from straight line $ADC$ and $\\angle ADE = 100^{\\circ}$?",
         },
         move: {
-          "zh-HK": "直線上的鄰角得出 $\\angle CDE = 80^{\\circ}$，瞬間同時送給 $\\angle ECQ = 80^{\\circ}$、$\\angle ECB = 45^{\\circ}$ 與 $\\angle BEC = 80^{\\circ}$，完結解題！",
-          en: "Adjacent angles on a straight line give $\\angle CDE = 80^{\\circ}$, unlocking $\\angle ECB = 45^{\\circ}$ and $\\angle BEC = 80^{\\circ}$ together!",
+          "zh-HK": "由「直線上的鄰角」得出 $\\angle CDE = 180^{\\circ} - 100^{\\circ}$，瞬間同時送給 $\\angle ECQ$、$\\angle ECB$ 與 $\\angle BEC$，整條推理鏈貫通！",
+          en: "Adjacent angles on a straight line give $\\angle CDE = 180^{\\circ} - 100^{\\circ}$, unlocking $\\angle ECQ$, $\\angle ECB$, and $\\angle BEC$ together!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直線 ADC 與 ∠ADE = 100°", en: "Straight line ADC & ∠ADE = 100°" },
+          theorem: { "zh-HK": "直線上的鄰角 (adj. ∠s on st. line)", en: "Adjacent angles on a straight line (adj. ∠s on st. line)" },
+          to: { "zh-HK": "∠CDE (= 180° − ∠ADE)", en: "∠CDE (= 180° − ∠ADE)" },
         },
         highlightId: "h-t-line-adc",
         reasonChips: [
           {
             id: "rc-20q39-l2",
-            label: { "zh-HK": "直線上的鄰角 (80°) 貫通全題", en: "adj. ∠s on st. line → 80°" },
+            label: { "zh-HK": "直線上的鄰角 (求 ∠CDE) 貫通全題", en: "adj. ∠s on st. line → ∠CDE" },
             highlightId: "h-t-line-adc",
           },
         ],
@@ -681,18 +701,18 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$\\angle ABC = 90^{\\circ}$ with legs $AB = 10$ and $BC = 5$",
         },
         translation: {
-          "zh-HK": "圓周上出現 $90^{\\circ}$ 直角是最強的暗號！只要連輔助弦 $AC$，立刻觸發兩個結果：(1) 由畢氏定理算得斜邊長 $AC = \\sqrt{10^2 + 5^2} = \\sqrt{125}\\text{ cm}$；(2) 由「半圓上的圓周角逆定理」得知 $AC$ 必是該圓的直徑！",
-          en: "A $90^{\\circ}$ inscribed angle at $B$ unlocks two wins once chord $AC$ is drawn: (1) Pythagoras gives $AC = \\sqrt{10^2+5^2} = \\sqrt{125}\\text{ cm}$; (2) by converse of angle in semi-circle, $AC$ must be a diameter!",
+          "zh-HK": "圓周上出現 $90^{\\circ}$ 直角是最強的暗號！只要連輔助弦 $AC$，立刻觸發兩個結果：(1) 在直角 $\\triangle ABC$ 由畢氏定理可算斜邊長 $AC = \\sqrt{AB^2 + BC^2}$；(2) 由「半圓上的圓周角逆定理」得知 $AC$ 必是該圓的直徑！",
+          en: "A $90^{\\circ}$ inscribed angle at $B$ unlocks two wins once chord $AC$ is drawn: (1) Pythagoras in $\\triangle ABC$ gives $AC = \\sqrt{AB^2 + BC^2}$; (2) by converse of angle in semi-circle, $AC$ must be a diameter!",
         },
         figureAction: {
-          "zh-HK": "連輔助弦 $AC$，得出直徑 $AC = \\sqrt{125}\\text{ cm}$ 並準備在右下方再開一隻直角",
-          en: "Draw diameter $AC = \\sqrt{125}\\text{ cm}$ via $\\triangle ABC$",
+          "zh-HK": "連輔助弦 $AC$，鎖定直徑 $AC$ 的長度來源，並準備在右下方再開一隻直角",
+          en: "Draw diameter $AC$ via right $\\triangle ABC$",
         },
         highlightId: "h-t-diameter-ac",
         reasonChips: [
           {
             id: "rc-20q22-t1a",
-            label: { "zh-HK": "連 AC + 畢氏定理 (AC = √125)", en: "Chord AC + Pyth. (√125)" },
+            label: { "zh-HK": "連 AC + 畢氏定理 (求斜邊 AC)", en: "Chord AC + Pyth. theorem" },
             highlightId: "h-t-diameter-ac",
           },
           {
@@ -732,26 +752,31 @@ export const WAVE_4_2020: LabPrototype[] = [
         layer: 0,
         kind: "goal",
         targetExpr: {
-          "zh-HK": "目標：連直徑 $AC$，先用畢氏定理定出斜邊長度 $AC = \\sqrt{125}$",
-          en: "Goal step 1: draw diameter $AC = \\sqrt{125}\\text{ cm}$ via right $\\triangle ABC$",
+          "zh-HK": "目標：連直徑 $AC$，先用畢氏定理從直角 $\\triangle ABC$ 定出斜邊長度 $AC$",
+          en: "Goal step 1: draw diameter $AC$ and express its length via right $\\triangle ABC$",
         },
         questionPrompt: {
           "zh-HK": "要算右邊的弦長 $CD$，目前只有角度與左邊兩條直角邊 $AB = 10, BC = 5$。連起哪一條弦能馬上算到長度，兼鎖定圓的直徑？",
           en: "We have legs $AB=10, BC=5$ around $\\angle ABC=90^{\\circ}$. Which chord immediately computes a length and reveals the circle's diameter?",
         },
         move: {
-          "zh-HK": "先連輔助弦 $AC$！在直角 $\\triangle ABC$ 由畢氏定理算得 $AC = \\sqrt{125}\\text{ cm}$，並由「半圓上的圓周角逆定理」確認 $AC$ 就是直徑！",
-          en: "Draw $AC$ first! $\\triangle ABC$ gives $AC = \\sqrt{125}\\text{ cm}$ by Pythagoras, and converse of angle in semi-circle confirms $AC$ is a diameter!",
+          "zh-HK": "先連輔助弦 $AC$！在直角 $\\triangle ABC$ 由畢氏定理可算斜邊 $AC$，並由「半圓上的圓周角逆定理」確認 $AC$ 就是直徑！",
+          en: "Draw $AC$ first! $\\triangle ABC$ yields $AC$ by Pythagoras, and converse of angle in semi-circle confirms $AC$ is a diameter!",
         },
         needsLabel: {
           "zh-HK": "再接通直徑 $AC$ 與目標邊 $CD$ 形成直角三角形",
           en: "Connect $A$ to $D$ to put $CD$ into a right triangle",
         },
+        reasoning: {
+          from: { "zh-HK": "∠ABC = 90°、AB = 10 cm、BC = 5 cm", en: "∠ABC = 90°, AB = 10 cm, BC = 5 cm" },
+          theorem: { "zh-HK": "畢氏定理 (Pyth. theorem) + 半圓上的圓周角逆定理 (converse of ∠ in semi-circle)", en: "Pyth. theorem + converse of ∠ in semi-circle" },
+          to: { "zh-HK": "AC 為直徑且可求斜邊長 AC", en: "AC is a diameter & length AC" },
+        },
         highlightId: "h-t-diameter-ac",
         reasonChips: [
           {
             id: "rc-20q22-l0",
-            label: { "zh-HK": "連 AC + 半圓上的圓周角逆定理", en: "Draw AC → diameter √125" },
+            label: { "zh-HK": "連 AC + 半圓上的圓周角逆定理", en: "Draw AC → diameter AC" },
             highlightId: "h-t-diameter-ac",
           },
         ],
@@ -779,6 +804,11 @@ export const WAVE_4_2020: LabPrototype[] = [
           "zh-HK": "最後用正弦比解出 $CD$",
           en: "Finish $CD$ using $\\sin 40^{\\circ}$",
         },
+        reasoning: {
+          from: { "zh-HK": "連弦 AD；直徑 AC 與同弧 CD 上的 ∠CED = 40°", en: "Draw AD; diameter AC & ∠CED = 40° on arc CD" },
+          theorem: { "zh-HK": "半圓上的圓周角 (∠ in semi-circle) + 同弓形內的圓周角 (∠s in the same segment)", en: "∠ in semi-circle + ∠s in the same segment" },
+          to: { "zh-HK": "直角 △ACD (∠ADC = 90°) 及 ∠CAD = ∠CED", en: "Right △ACD (∠ADC = 90°) & ∠CAD = ∠CED" },
+        },
         highlightId: "h-t-semi-adc",
         reasonChips: [
           {
@@ -796,22 +826,27 @@ export const WAVE_4_2020: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "合流已知：斜邊 $AC = \\sqrt{125}$、角 $40^{\\circ}$，直接算 $CD = AC \\sin 40^{\\circ}$",
-          en: "Converged: hypotenuse $\\sqrt{125}$ & $40^{\\circ}$ give $CD = \\sqrt{125}\\sin 40^{\\circ}$",
+          "zh-HK": "合流已知：在直角 $\\triangle ACD$ 用斜邊 $AC$ 與 $\\angle CAD = 40^{\\circ}$ 建立 $CD = AC \\sin 40^{\\circ}$",
+          en: "Converged: hypotenuse $AC$ & $\\angle CAD = 40^{\\circ}$ give $CD = AC\\sin 40^{\\circ}$",
         },
         questionPrompt: {
           "zh-HK": "在直角 $\\triangle ACD$（直角在 $D$），相對於 $\\angle CAD = 40^{\\circ}$，目標邊 $CD$ 是對邊，斜邊是 $AC$，應選哪個三角比？",
           en: "In $\\triangle ACD$ ($\\angle ADC = 90^{\\circ}$), $CD$ is opposite $\\angle CAD = 40^{\\circ}$ and $AC$ is the hypotenuse. Which trig ratio gives $CD$?",
         },
         move: {
-          "zh-HK": "選對邊／斜邊即正弦！$CD = \\sqrt{125} \\sin 40^{\\circ} \\approx 7.19\\text{ cm} \\approx 7\\text{ cm}$！",
-          en: "Opposite over hypotenuse is sine: $CD = \\sqrt{125}\\sin 40^{\\circ} \\approx 7.19\\text{ cm} \\approx 7\\text{ cm}$!",
+          "zh-HK": "選對邊／斜邊即正弦！建立關係 $CD = AC \\sin \\angle CAD$，把直徑 $AC$ 與 $40^{\\circ}$ 代入即可解出 $CD$！",
+          en: "Opposite over hypotenuse is sine: $CD = AC\\sin\\angle CAD$, ready to substitute $AC$ and $40^{\\circ}$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "直角 △ACD、斜邊 AC 與對角 ∠CAD = 40°", en: "Right △ACD, hypotenuse AC & ∠CAD = 40°" },
+          theorem: { "zh-HK": "直角三角形正弦比 (sin ratio = opp. / hyp.)", en: "Sine ratio in right △ACD (sin = opp. / hyp.)" },
+          to: { "zh-HK": "CD = AC sin ∠CAD", en: "CD = AC sin ∠CAD" },
         },
         highlightId: "h-fwd-20q22-4",
         reasonChips: [
           {
             id: "rc-20q22-l2",
-            label: { "zh-HK": "sin 40° 對邊公式 → 7 cm", en: "sin 40° = CD / AC → 7 cm" },
+            label: { "zh-HK": "直角三角形正弦比：CD = AC sin 40°", en: "Sine ratio: CD = AC sin 40°" },
             highlightId: "h-fwd-20q22-4",
           },
         ],
@@ -1178,18 +1213,18 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$\\angle ADC = \\angle CAD = 40^{\\circ}$ in $\\triangle ACD$",
         },
         translation: {
-          "zh-HK": "上方 $\\triangle ACD$ 的兩隻底角同為 $40^{\\circ}$，不僅立刻用內角和求得頂角 $\\angle ACD = 100^{\\circ}$，更關鍵的是「等角對邊相等」送來 $AC = CD$，把左側的 $BC$ 與右側的 $CE$ 徹底接通！",
-          en: "Two equal $40^{\\circ}$ base angles in $\\triangle ACD$ give both $\\angle ACD = 100^{\\circ}$ and, crucially, $AC = CD$ by sides opposite equal angles—bridging $BC$ to $CE$!",
+          "zh-HK": "上方 $\\triangle ACD$ 的兩隻底角同為 $40^{\\circ}$，不僅可由三角形內角和求得頂角 $\\angle ACD$，更關鍵的是「等角對邊相等」送來 $AC = CD$，把左側的 $BC$ 與右側的 $CE$ 徹底接通！",
+          en: "Two equal $40^{\\circ}$ base angles in $\\triangle ACD$ determine apex $\\angle ACD$ by angle sum of triangle and, crucially, yield $AC = CD$ by sides opposite equal angles—bridging $BC$ to $CE$!",
         },
         figureAction: {
-          "zh-HK": "在 $\\triangle ACD$ 求頂角 $100^{\\circ}$，並把 $AC = CD$ 串上相同單線記號",
-          en: "Find $\\angle ACD = 100^{\\circ}$ and mark $AC = CD$",
+          "zh-HK": "鎖定 $\\triangle ACD$ 頂角 $\\angle ACD$，並把 $AC = CD$ 串上相同單線記號",
+          en: "Locate apex $\\angle ACD$ and mark $AC = CD$",
         },
         highlightId: "h-t-acd-40",
         reasonChips: [
           {
             id: "rc-20q20-t2",
-            label: { "zh-HK": "等角對邊相等 + 三角形內角和 (100°)", en: "sides opp. eq. ∠s + 100°" },
+            label: { "zh-HK": "等角對邊相等 + 三角形內角和 (求 ∠ACD)", en: "sides opp. eq. ∠s + ∠ sum of △" },
             highlightId: "h-t-acd-40",
           },
         ],
@@ -1201,18 +1236,18 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$CD = CE$ completes $BC = CE$; wrap around point $C$",
         },
         translation: {
-          "zh-HK": "既然 $BC = AC = CD = CE$，那麼底部的 $\\triangle BCE$ 就是等腰三角形！繞中心點 $C$ 一圈共有四隻角，其中 $60^{\\circ}$、$100^{\\circ}$ 與 $78^{\\circ}$ 都齊了，由「同頂角」減出頂角 $\\angle BCE = 122^{\\circ}$，立刻算出等腰底角！",
-          en: "With $BC = AC = CD = CE$, $\\triangle BCE$ is isosceles! Summing the four angles around point $C$ gives $\\angle BCE = 360^{\\circ} - 60^{\\circ} - 100^{\\circ} - 78^{\\circ} = 122^{\\circ}$, locking base angle $\\angle CBE$!",
+          "zh-HK": "既然 $BC = AC = CD = CE$，那麼底部的 $\\triangle BCE$ 就是等腰三角形！繞中心點 $C$ 一圈共有四隻角（$\\angle ACB$、$\\angle ACD$、$\\angle DCE$ 與 $\\angle BCE$），由「同頂角」總和 $360^{\\circ}$ 減出頂角 $\\angle BCE$，就能求出等腰底角！",
+          en: "With $BC = AC = CD = CE$, $\\triangle BCE$ is isosceles! Around point $C$, angles at a point ($360^{\\circ}$) give apex $\\angle BCE = 360^{\\circ} - \\angle ACB - \\angle ACD - \\angle DCE$, locking base angle $\\angle CBE$!",
         },
         figureAction: {
-          "zh-HK": "點亮 $BC = CE$ 等腰符號，圍繞中心點 $C$ 用同頂角求出 $122^{\\circ}$",
-          en: "Highlight $BC = CE$ and read angles at point $C$ around $122^{\\circ}$",
+          "zh-HK": "點亮 $BC = CE$ 等腰符號，圍繞中心點 $C$ 用同頂角鎖定頂角 $\\angle BCE$",
+          en: "Highlight $BC = CE$ and target apex $\\angle BCE$ via angles at point $C$",
         },
         highlightId: "h-t-bce-chain",
         reasonChips: [
           {
             id: "rc-20q20-t3",
-            label: { "zh-HK": "同頂角 (122°) + 等腰三角形底角", en: "∠s at a pt. + base ∠s, isos. △" },
+            label: { "zh-HK": "同頂角 + 等腰三角形底角", en: "∠s at a pt. + base ∠s, isos. △" },
             highlightId: "h-t-bce-chain",
           },
         ],
@@ -1238,6 +1273,11 @@ export const WAVE_4_2020: LabPrototype[] = [
         needsLabel: {
           "zh-HK": "邊長連鎖（支線 A）＋ 繞點 $C$ 算角（支線 B）",
           en: "Equal-side chain (A) + angles at point $C$ (B)",
+        },
+        reasoning: {
+          from: { "zh-HK": "等腰邊 BC = CE 與頂角 ∠BCE", en: "Equal sides BC = CE & apex ∠BCE" },
+          theorem: { "zh-HK": "等腰三角形底角 (base ∠s, isos. △) + 三角形內角和 (∠ sum of △)", en: "base ∠s, isos. △ + ∠ sum of △" },
+          to: { "zh-HK": "目標底角 ∠CBE", en: "Target base angle ∠CBE" },
         },
         highlightId: "h-t-bce-chain",
         reasonChips: [
@@ -1265,6 +1305,11 @@ export const WAVE_4_2020: LabPrototype[] = [
           "zh-HK": "在 $\\triangle ACD$ 兩角同為 $40^{\\circ}$，由「等角對邊相等」得 $AC = CD$，三段等號合體即得 $BC = CE$！",
           en: "Because $\\angle ADC = \\angle CAD = 40^{\\circ}$, sides opposite equal angles give $AC = CD$, yielding $BC = CE$!",
         },
+        reasoning: {
+          from: { "zh-HK": "等邊 △ABC、∠ADC = ∠CAD = 40° 及 CD = CE", en: "Equil. △ABC, ∠ADC = ∠CAD = 40° & CD = CE" },
+          theorem: { "zh-HK": "等邊三角形性質 + 等角對邊相等 (sides opp. eq. ∠s)", en: "prop. of equil. △ + sides opp. eq. ∠s" },
+          to: { "zh-HK": "BC = AC = CD = CE（即 △BCE 等腰）", en: "BC = AC = CD = CE (isos. △BCE)" },
+        },
         highlightId: "h-t-acd-40",
         reasonChips: [
           {
@@ -1280,22 +1325,27 @@ export const WAVE_4_2020: LabPrototype[] = [
         branch: "B",
         kind: "given",
         targetExpr: {
-          "zh-HK": "支線 B：在中心點 $C$ 由同頂角 $360^{\\circ}$ 求 $\\angle BCE = 122^{\\circ}$",
-          en: "Branch B: angles at point $C$ give $\\angle BCE = 122^{\\circ}$",
+          "zh-HK": "支線 B：在中心點 $C$ 由同頂角 $360^{\\circ}$ 得出頂角 $\\angle BCE$",
+          en: "Branch B: angles at point $C$ ($360^{\\circ}$) determine apex $\\angle BCE$",
         },
         questionPrompt: {
-          "zh-HK": "包圍點 $C$ 的另外三隻角分別是 $\\angle ACB$、$\\angle ACD$、$\\angle DCE$，它們各是多少度？",
-          en: "What are the three neighbouring angles around point $C$ ($\\angle ACB$, $\\angle ACD$, $\\angle DCE$)?",
+          "zh-HK": "包圍點 $C$ 的另外三隻角分別是 $\\angle ACB$、$\\angle ACD$、$\\angle DCE$，它們各從哪個條件得出？",
+          en: "How are the three neighbouring angles around point $C$ ($\\angle ACB$, $\\angle ACD$, $\\angle DCE$) determined?",
         },
         move: {
-          "zh-HK": "等邊內角 $60^{\\circ}$、上三角形 $100^{\\circ}$、題幹 $78^{\\circ}$，用同頂角算得 $\\angle BCE = 360^{\\circ} - 60^{\\circ} - 100^{\\circ} - 78^{\\circ} = 122^{\\circ}$，最後 $(180^{\\circ} - 122^{\\circ}) / 2 = 29^{\\circ}$！",
-          en: "Equilateral $60^{\\circ}$, top triangle $100^{\\circ}$, given $78^{\\circ}$ give $\\angle BCE = 122^{\\circ}$, so $\\angle CBE = (180^{\\circ}-122^{\\circ})/2 = 29^{\\circ}$!",
+          "zh-HK": "由等邊三角形得 $\\angle ACB = 60^{\\circ}$、由 $\\triangle ACD$ 內角和得 $\\angle ACD$、題幹給 $\\angle DCE = 78^{\\circ}$；再用同頂角 $360^{\\circ}$ 減出 $\\angle BCE$，最後在等腰 $\\triangle BCE$ 算出底角 $\\angle CBE$！",
+          en: "Combine equilateral $\\angle ACB = 60^{\\circ}$, $\\angle ACD$ from $\\triangle ACD$, and given $\\angle DCE = 78^{\\circ}$ via angles at point $C$ ($360^{\\circ}$) to find $\\angle BCE$, then solve base angle $\\angle CBE$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "∠ACB = 60°、∠ACD (由 △ACD) 及 ∠DCE = 78°", en: "∠ACB = 60°, ∠ACD (from △ACD) & ∠DCE = 78°" },
+          theorem: { "zh-HK": "三角形內角和 (∠ sum of △) + 同頂角 (∠s at a pt.)", en: "∠ sum of △ + ∠s at a pt." },
+          to: { "zh-HK": "頂角 ∠BCE (= 360° − ∠ACB − ∠ACD − ∠DCE)", en: "Apex ∠BCE (= 360° − ∠ACB − ∠ACD − ∠DCE)" },
         },
         highlightId: "h-fwd-20q20-3",
         reasonChips: [
           {
             id: "rc-20q20-l1b",
-            label: { "zh-HK": "同頂角得 122° → 29°", en: "∠s at a pt. → 122° → 29°" },
+            label: { "zh-HK": "三角形內角和 + 同頂角 → 求 ∠BCE", en: "∠ sum of △ + ∠s at a pt. → ∠BCE" },
             highlightId: "h-fwd-20q20-3",
           },
         ],
@@ -1638,22 +1688,22 @@ export const WAVE_4_2020: LabPrototype[] = [
       {
         id: "t-pgram-pairs",
         cue: {
-          "zh-HK": "$ABCD$ 是平行四邊形（對邊同時送兩對平行線 ＋ $BC = 7$ 份）",
-          en: "$ABCD$ is a parallelogram (opposite sides parallel and $BC = 7$ parts)",
+          "zh-HK": "$ABCD$ 是平行四邊形（對邊平行且 $BC = AD$）",
+          en: "$ABCD$ is a parallelogram (opposite sides parallel and $BC = AD$)",
         },
         translation: {
-          "zh-HK": "由「平行四邊形對邊」立即把頂邊總長 $AD = 2 + 5 = 7$ 份同時複製給對邊 $BC = 7$ 份，且同時啟動兩套平行線（上下 $AD \\parallel CF$ 與左右 $AB \\parallel CD$），各自對應一隻蝴蝶！",
-          en: "Opposite sides of a parallelogram copy total length $AD = 2+5 = 7$ parts to $BC = 7$, and activate two parallel pairs ($AD \\parallel CF$ and $AB \\parallel CD$)—one per hourglass!",
+          "zh-HK": "由「平行四邊形對邊」立即把頂邊總長 $AD = AE + ED$ 複製給對邊 $BC$，且同時啟動兩套平行線（上下 $AD \\parallel CF$ 與左右 $AB \\parallel CD$），各自對應一隻蝴蝶相似！",
+          en: "Opposite sides of a parallelogram copy total length $AD = AE + ED$ onto $BC$, and activate two parallel pairs ($AD \\parallel CF$ and $AB \\parallel CD$)—one per hourglass!",
         },
         figureAction: {
-          "zh-HK": "沿平行對邊標齊總份數：$BC = 7$ 份，同時鎖定兩隻沙漏",
-          en: "Copy $BC = 7$ parts and locate the two hourglass pairs",
+          "zh-HK": "沿平行對邊標記 $BC = AD$ 及 $CD = AB$，同時鎖定兩隻沙漏",
+          en: "Match opposite sides $BC = AD$, $CD = AB$ and locate both hourglasses",
         },
         highlightId: "h-t-pgram-7",
         reasonChips: [
           {
             id: "rc-20q18-t1",
-            label: { "zh-HK": "平行四邊形對邊 (BC = 7)", en: "opp. sides of //gram" },
+            label: { "zh-HK": "平行四邊形對邊 (BC = AD)", en: "opp. sides of //gram" },
             highlightId: "h-t-pgram-7",
           },
         ],
@@ -1665,12 +1715,12 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "Ratio $AE:ED = 2:5$ & $BF = DE$ (Right Butterfly)",
         },
         translation: {
-          "zh-HK": "因為 $AE \\parallel BF$，右上 $\\triangle AEG \\sim \\triangle BFG$（AAA），邊比正好是 $AE : BF = 2 : 5$！不僅立刻用邊比平方得 $\\triangle BFG = 48 \\times (\\frac{5}{2})^2 = 300$，更重要的是同時分出斜邊比 $AG : GB = 2 : 5$，為下一隻蝴蝶準備 $BG = 5$ 份！",
-          en: "Since $AE \\parallel BF$, $\\triangle AEG \\sim \\triangle BFG$ (AAA) with ratio $2:5$. That gives both $\\mathrm{Area}(\\triangle BFG) = 300\\text{ cm}^2$ AND segment split $AG:GB = 2:5$ for the next butterfly!",
+          "zh-HK": "因為 $AE \\parallel BF$，右上 $\\triangle AEG \\sim \\triangle BFG$（AAA），邊比為 $AE : BF = 2 : 5$！不僅能由相似三角形面積比等於邊長比平方，從 $\\triangle AEG$ 推出 $\\mathrm{Area}(\\triangle BFG)$，更同時給出斜邊比例 $AG : GB = AE : BF$，為下一隻蝴蝶準備 $BG : CD$！",
+          en: "Since $AE \\parallel BF$, $\\triangle AEG \\sim \\triangle BFG$ (AAA) with ratio $AE : BF = 2 : 5$. That links $\\mathrm{Area}(\\triangle BFG)$ via the squared side ratio AND yields $AG : GB = AE : BF$ for the next butterfly!",
         },
         figureAction: {
-          "zh-HK": "凸顯第一隻蝴蝶 $\\triangle AEG \\sim \\triangle BFG$，標出 $300\\text{ cm}^2$ 與 $GB = 5$",
-          en: "Highlight $\\triangle AEG \\sim \\triangle BFG$ with $300\\text{ cm}^2$ and $GB = 5$",
+          "zh-HK": "凸顯第一隻蝴蝶 $\\triangle AEG \\sim \\triangle BFG$，建立面積比與邊段比 $AG : GB$",
+          en: "Highlight $\\triangle AEG \\sim \\triangle BFG$ for the area ratio and $AG : GB$",
         },
         highlightId: "h-t-bf1",
         reasonChips: [
@@ -1688,12 +1738,12 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "$BD$ cuts $CG$ at $H$ (Left Butterfly + Equal-Height Bridges)",
         },
         translation: {
-          "zh-HK": "沿底線 $CBF$ 共頂點 $G$ 的同高比把 $\\triangle BFG = 300$ 轉成 $\\triangle BCG = 300 \\times \\frac{7}{5} = 420$。接著看左側蝴蝶 $\\triangle BGH \\sim \\triangle DCH$：邊比 $BG : CD = 5 : 7$ 令 $GH : HC = 5 : 7$，故先將 $\\triangle BCG$ 按 $5 : 12$ 切出 $\\triangle BGH = 175$，再平方放大得目標 $343$！",
-          en: "Along base $CBF$ (same height from $G$), $\\triangle BCG = 300 \\times \\frac{7}{5} = 420$. Then in $\\triangle BGH \\sim \\triangle DCH$ ($BG:CD = 5:7$), $GH:HC = 5:7$ gives $\\triangle BGH = 420 \\times \\frac{5}{12} = 175$ and $\\triangle CDH = 175(\\frac{7}{5})^2 = 343\\text{ cm}^2$!",
+          "zh-HK": "沿底線 $CBF$ 共頂點 $G$ 的同高比把 $\\mathrm{Area}(\\triangle BFG)$ 按 $BC : BF$ 跳轉至 $\\mathrm{Area}(\\triangle BCG)$。接著看左側蝴蝶 $\\triangle BGH \\sim \\triangle DCH$：邊比 $BG : CD$ 給出 $GH : HC$，先於 $\\triangle BCG$ 內按 $GH : GC$ 切出 $\\mathrm{Area}(\\triangle BGH)$，最後按邊比平方放大即得目標 $\\mathrm{Area}(\\triangle CDH)$！",
+          en: "Along base $CBF$ (same height from $G$), scale $\\mathrm{Area}(\\triangle BFG)$ by $BC : BF$ to get $\\mathrm{Area}(\\triangle BCG)$. Next, $\\triangle BGH \\sim \\triangle DCH$ gives $GH : HC = BG : CD$: split $\\triangle BCG$ along $GC$ for $\\mathrm{Area}(\\triangle BGH)$, then scale by $(CD/BG)^2$ to find $\\mathrm{Area}(\\triangle CDH)$!",
         },
         figureAction: {
-          "zh-HK": "用 $\\triangle BCG = 420$ 經由 $\\triangle BGH = 175$ 跳轉至 $\\triangle CDH$",
-          en: "Relay $\\triangle BCG = 420 \\to \\triangle BGH = 175 \\to \\triangle CDH = 343$",
+          "zh-HK": "由 $\\triangle BFG$ 經 $\\triangle BCG$ 與 $\\triangle BGH$ 接力跳轉至目標 $\\triangle CDH$",
+          en: "Relay $\\triangle BFG \\to \\triangle BCG \\to \\triangle BGH \\to \\triangle CDH$",
         },
         highlightId: "h-t-bf2",
         reasonChips: [
@@ -1723,8 +1773,13 @@ export const WAVE_4_2020: LabPrototype[] = [
           en: "Lock $\\triangle BGH \\sim \\triangle DCH$! Knowing $BG:CD$ and $\\mathrm{Area}(\\triangle BGH)$ solves $\\triangle CDH$!",
         },
         needsLabel: {
-          "zh-HK": "需要 $\\triangle BGH$ 的面積與邊比 $BG : CD = 5 : 7$",
-          en: "Need $\\mathrm{Area}(\\triangle BGH)$ and $BG : CD = 5 : 7$",
+          "zh-HK": "需要 $\\triangle BGH$ 的面積與邊比 $BG : CD$",
+          en: "Need $\\mathrm{Area}(\\triangle BGH)$ and side ratio $BG : CD$",
+        },
+        reasoning: {
+          from: { "zh-HK": "BG ∥ CD、相似比 BG : CD 與 Area(△BGH)", en: "BG ∥ CD, ratio BG : CD & Area(△BGH)" },
+          theorem: { "zh-HK": "相似三角形 (AAA) + 相似圖形面積比 (ratio of areas = square of side ratio)", en: "Similar △s (AAA) + area ratio = (side ratio)²" },
+          to: { "zh-HK": "目標面積 Area(△CDH)", en: "Target Area(△CDH)" },
         },
         highlightId: "h-t-bf2",
         reasonChips: [
@@ -1740,26 +1795,31 @@ export const WAVE_4_2020: LabPrototype[] = [
         layer: 1,
         kind: "subgoal",
         targetExpr: {
-          "zh-HK": "中繼橋梁：算出 $\\triangle BCG = 420\\text{ cm}^2$，再按 $GH:HC = 5:7$ 切給 $\\triangle BGH$",
-          en: "Bridge: find $\\mathrm{Area}(\\triangle BCG) = 420$, then split by $GH:HC = 5:7$",
+          "zh-HK": "中繼橋梁：先求 $\\mathrm{Area}(\\triangle BCG)$，再沿 $GC$ 按 $GH : HC$ 切給 $\\triangle BGH$",
+          en: "Bridge: find $\\mathrm{Area}(\\triangle BCG)$, then split along $GC$ by $GH : HC$ to get $\\triangle BGH$",
         },
         questionPrompt: {
-          "zh-HK": "已知 $GH : HC = 5 : 7$，若要把面積從 $\\triangle BFG$ 傳進左側給 $\\triangle BGH$，中間應該先算出哪一個「跨線大三角形」？",
-          en: "Since $GH:HC = 5:7$, which larger triangle spans $CBF$ and lets you split along $GC$ directly into $\\triangle BGH$?",
+          "zh-HK": "既已由蝴蝶相似得知 $GH : HC = BG : CD$，若要把面積從 $\\triangle BFG$ 傳進左側給 $\\triangle BGH$，中間應該先算出哪一個「跨線大三角形」？",
+          en: "With $GH : HC = BG : CD$ from the butterfly, which larger triangle spans $CBF$ and lets you split along $GC$ directly into $\\triangle BGH$?",
         },
         move: {
-          "zh-HK": "算出 $\\triangle BCG$！它與 $\\triangle BFG$ 共頂點 $G$ 同高（按 $7:5$ 跳轉得 $420$），再沿斜線 $GC$ 按 $5:12$ 拆出 $\\triangle BGH = 175$！",
-          en: "Find $\\triangle BCG$! Share vertex $G$ with $\\triangle BFG$ ($7:5 \\implies 420$), then share vertex $B$ along $GC$ ($5:12 \\implies 175$)!",
+          "zh-HK": "算出 $\\triangle BCG$！它與 $\\triangle BFG$ 共頂點 $G$ 同高（按底邊比 $BC : BF$ 跳轉），再於 $\\triangle BCG$ 內共頂點 $B$ 沿 $GC$ 按 $GH : GC$ 拆出 $\\mathrm{Area}(\\triangle BGH)$！",
+          en: "Find $\\triangle BCG$! Share vertex $G$ with $\\triangle BFG$ (ratio $BC : BF$), then share vertex $B$ along $GC$ (ratio $GH : GC$) to get $\\mathrm{Area}(\\triangle BGH)$!",
         },
         needsLabel: {
-          "zh-HK": "由右方第一隻蝴蝶求出 $\\triangle BFG = 300$ 與 $AG:GB = 2:5$",
-          en: "Solve right butterfly for $\\triangle BFG = 300$ and $AG:GB = 2:5$",
+          "zh-HK": "由右方第一隻蝴蝶求出 $\\mathrm{Area}(\\triangle BFG)$ 與邊段比 $AG : GB$",
+          en: "Solve right butterfly for $\\mathrm{Area}(\\triangle BFG)$ and $AG : GB$",
+        },
+        reasoning: {
+          from: { "zh-HK": "Area(△BFG)、底邊比 BC : BF 與比例 GH : HC", en: "Area(△BFG), base ratio BC : BF & ratio GH : HC" },
+          theorem: { "zh-HK": "同高三角形面積比 (equal heights, ratio of bases)", en: "Triangles with equal heights (ratio of bases)" },
+          to: { "zh-HK": "Area(△BCG) → Area(△BGH)", en: "Area(△BCG) → Area(△BGH)" },
         },
         highlightId: "h-fwd-20q18-2",
         reasonChips: [
           {
             id: "rc-20q18-l1",
-            label: { "zh-HK": "用 △BCG (420) 橋接兩隻蝴蝶", en: "Bridge via △BCG = 420" },
+            label: { "zh-HK": "用 △BCG 橋接兩隻蝴蝶", en: "Bridge via △BCG" },
             highlightId: "h-fwd-20q18-2",
           },
         ],
@@ -1769,22 +1829,27 @@ export const WAVE_4_2020: LabPrototype[] = [
         layer: 2,
         kind: "given",
         targetExpr: {
-          "zh-HK": "起點第一隻蝴蝶 $\\triangle AEG \\sim \\triangle BFG$：$300 \\to 420 \\to 175 \\to 343$",
-          en: "Origin $\\triangle AEG \\sim \\triangle BFG$: $48 \\to 300 \\to 420 \\to 175 \\to 343$",
+          "zh-HK": "起點第一隻蝴蝶 $\\triangle AEG \\sim \\triangle BFG$：打通面積與邊比接力",
+          en: "Origin $\\triangle AEG \\sim \\triangle BFG$: start the area & ratio relay",
         },
         questionPrompt: {
-          "zh-HK": "起點已知 $\\triangle AEG = 48$ 且相似比 $AE : BF = 2 : 5$，一步步往前接力如何得到最終結果 $343\\text{ cm}^2$？",
-          en: "Starting from $\\mathrm{Area}(\\triangle AEG) = 48$ and $AE:BF = 2:5$, trace each integer area forward!",
+          "zh-HK": "起點已知 $\\mathrm{Area}(\\triangle AEG) = 48\\text{ cm}^2$ 且 $AE : BF = 2 : 5$，第一隻蝴蝶能同時送出哪兩個關鍵資訊來驅動後續接力？",
+          en: "Starting from $\\mathrm{Area}(\\triangle AEG) = 48\\text{ cm}^2$ and $AE : BF = 2 : 5$, what two pieces of information does the first butterfly unlock?",
         },
         move: {
-          "zh-HK": "$48 \\times (\\frac{5}{2})^2 = 300 \\xrightarrow{\\times 7/5} 420 \\xrightarrow{\\times 5/12} 175 \\xrightarrow{\\times (7/5)^2} 343\\text{ cm}^2$，整條數字鍊全是乾淨整數！",
-          en: "$48 \\to 300 \\to 420 \\to 175 \\to 343\\text{ cm}^2$—every single step stays an exact integer!",
+          "zh-HK": "由 $\\triangle AEG \\sim \\triangle BFG$（AAA）同時得出：(1) $\\mathrm{Area}(\\triangle BFG)$（按邊比平方縮放）；(2) 斜邊段比 $AG : GB = 2 : 5$（進而確定 $BG : CD$），從起點一路推向 $\\mathrm{Area}(\\triangle CDH)$！",
+          en: "$\\triangle AEG \\sim \\triangle BFG$ (AAA) yields both $\\mathrm{Area}(\\triangle BFG)$ (by squared side ratio) and $AG : GB = 2 : 5$ (fixing $BG : CD$), completing the full relay to $\\mathrm{Area}(\\triangle CDH)$!",
+        },
+        reasoning: {
+          from: { "zh-HK": "AE ∥ BF、AE : BF = 2 : 5 與 Area(△AEG) = 48 cm²", en: "AE ∥ BF, AE : BF = 2 : 5 & Area(△AEG) = 48 cm²" },
+          theorem: { "zh-HK": "相似三角形 (AAA) + 相似圖形面積比 (ratio of areas)", en: "Similar △s (AAA) + area ratio = (side ratio)²" },
+          to: { "zh-HK": "AG : GB = 2 : 5 與 Area(△BFG)", en: "AG : GB = 2 : 5 & Area(△BFG)" },
         },
         highlightId: "h-t-bf1",
         reasonChips: [
           {
             id: "rc-20q18-l2",
-            label: { "zh-HK": "整數面積接力：48 → 300 → 420 → 175 → 343", en: "48 → 300 → 420 → 175 → 343" },
+            label: { "zh-HK": "第一隻蝴蝶 AAA + 面積比啟動接力", en: "First butterfly AAA + area ratio" },
             highlightId: "h-t-bf1",
           },
         ],

@@ -674,20 +674,16 @@ export function GuidedQuestionView({
 
   function toggleCardLock(cardKey: string) {
     setPinnedStemHighlightId(null);
-    setLockedCardKey((current) => {
-      const next = current === cardKey ? null : cardKey;
-      if (next) triggerRevealMarks();
-      return next;
-    });
+    const willLock = lockedCardKey !== cardKey;
+    setLockedCardKey(willLock ? cardKey : null);
+    if (willLock) triggerRevealMarks();
   }
 
   function toggleStemPin(highlightId: string) {
     setLockedCardKey(null);
-    setPinnedStemHighlightId((current) => {
-      const next = current === highlightId ? null : highlightId;
-      if (next) triggerRevealMarks();
-      return next;
-    });
+    const willPin = pinnedStemHighlightId !== highlightId;
+    setPinnedStemHighlightId(willPin ? highlightId : null);
+    if (willPin) triggerRevealMarks();
   }
 
   function toggleDetail(cardKey: string) {

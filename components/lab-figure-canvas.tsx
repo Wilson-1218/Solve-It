@@ -782,20 +782,23 @@ export function LabFigureCanvas({
 }) {
   const zh = locale === "zh-HK";
   const totalMarkCount = persistentItems.length + activeMarkOps.length;
-  const [hiddenAtCount, setHiddenAtCount] = useState<number | null>(() =>
-    defaultShowMarks ? null : totalMarkCount,
+  const [userCleanSelection, setUserCleanSelection] = useState<{
+    markCount: number;
+    revealNonce: number;
+  } | null>(() =>
+    defaultShowMarks
+      ? null
+      : { markCount: totalMarkCount, revealNonce: revealMarksNonce },
   );
   const [spotlightEnabled, setSpotlightEnabled] = useState(true);
-  const lastRevealNonceRef = useRef(revealMarksNonce);
 
-  useEffect(() => {
-    if (revealMarksNonce !== lastRevealNonceRef.current) {
-      lastRevealNonceRef.current = revealMarksNonce;
-      setHiddenAtCount(null);
-    }
-  }, [revealMarksNonce]);
-
-  const showMarks = totalMarkCount > 0 && hiddenAtCount !== totalMarkCount;
+  const showMarks =
+    totalMarkCount > 0 &&
+    !(
+      userCleanSelection !== null &&
+      userCleanSelection.markCount === totalMarkCount &&
+      userCleanSelection.revealNonce === revealMarksNonce
+    );
 
   const fixedCrop = useMemo(
     () => computeLabCrop(templateOps, allPossibleMarkOps),
@@ -1522,7 +1525,12 @@ export function LabFigureCanvas({
                 ? "border-[#111827] bg-[#111827] text-white"
                 : "border-border bg-white text-foreground hover:bg-muted",
             )}
-            onClick={() => setHiddenAtCount(totalMarkCount)}
+            onClick={() =>
+              setUserCleanSelection({
+                markCount: totalMarkCount,
+                revealNonce: revealMarksNonce,
+              })
+            }
           >
             <Eye className="size-3.5" aria-hidden="true" />
             {zh ? "原題圖" : "Original"}
@@ -1541,7 +1549,7 @@ export function LabFigureCanvas({
                   ? "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]"
                   : "border-[#bfdbfe] bg-white text-[#1d4ed8] hover:bg-[#eff6ff]",
             )}
-            onClick={() => setHiddenAtCount(null)}
+            onClick={() => setUserCleanSelection(null)}
           >
             <Layers className="size-3.5" aria-hidden="true" />
             {markedLabel}

@@ -712,10 +712,12 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           const box = await baseSvg.boundingBox();
           assert(box && box.width > 200 && box.height > 120, `[${label}] Invalid SVG box: ${JSON.stringify(box)}`);
 
-        // Stage 1: ① 審題線索 (direct marks active by default + minimal 2-line cards + SVG Floating Callout Pill)
+        // Stage 1: ① 審題線索 (defaults to 原題圖; clicking a step card auto-exits 原題圖 and shows marks + SVG Callout Pill)
+        const originalFigBtn = page.getByRole("button", { name: /^原題圖$/ });
         assert(
-          (await page.locator(".lab-persistent-layer > g").count()) > 0,
-          `[${label}] Expected direct marks active immediately in Stage ①`,
+          (await originalFigBtn.getAttribute("aria-pressed")) === "true" &&
+            (await page.locator(".lab-persistent-layer > g").count()) === 0,
+          `[${label}] Expected clean 原題圖 (aria-pressed=true, 0 persistent marks) on initial load`,
         );
         const stage1Cards = page.locator('article[data-card-key^="t:"]');
         assert((await stage1Cards.count()) > 0, `[${label}] Missing Stage ① clue cards`);
@@ -725,6 +727,10 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
         );
 
         await stage1Cards.first().click();
+        assert(
+          (await originalFigBtn.getAttribute("aria-pressed")) === "false",
+          `[${label}] Clicking Stage ① card did not auto-exit 原題圖`,
+        );
         assert(
           (await page.locator(".lab-hl-layer > *").count()) > 0,
           `[${label}] Selecting Stage ① card did not render .lab-hl-layer`,

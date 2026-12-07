@@ -7,7 +7,7 @@ import { LAB_PROTOTYPES } from "@/lib/lab/prototypes";
 export const metadata: Metadata = {
   title: "互動精講 · Wave 1–8｜Solve It",
   description:
-    "Solve-It Wave 1–8 互動精講：標出直接資料 → 審題翻譯 → 從所求倒推 ＋ 順向推導（2012–2026 全 15 年 DSE 平面幾何與圓形）。",
+    "Solve-It Wave 1–8 互動精講：審題線索 → 從所求倒推 → 順向計算（2012–2026 全 15 年 DSE 平面幾何與圓形，步驟③前零數值劇透）。",
 };
 
 export default function LabPage() {

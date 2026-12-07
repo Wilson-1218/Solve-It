@@ -10,16 +10,16 @@ const years = Array.from({ length: 15 }, (_, index) => 2026 - index);
 
 const cards = [
   {
-    zhTitle: "四階段思考流程：從標記到倒推",
-    enTitle: "Four-stage reasoning: from marking to backward thinking",
-    zh: "每道互動精講拆成 ① 標出直接資料 → ② 審題翻譯 → ③ 從所求倒推 → ④ 順向計算，逐層點擊即可看清為什麼要這樣添線與列式。",
-    en: "Each guided problem walks through ① Mark Direct Data → ② Translate Cues → ③ Work Backwards → ④ Solve Forwards, revealing why every construction line and equation fits.",
+    zhTitle: "三階段防劇透流程：從線索到計算",
+    enTitle: "Three-stage spoiler-free flow: clues to calculation",
+    zh: "每道互動精講收斂為 ① 審題線索 → ② 從所求倒推 → ③ 順向計算；最後一步前只展示純幾何關係，絕不劇透計算結果。",
+    en: "Each guided problem flows through ① Clues → ② Backwards → ③ Solve; pure geometric relations stay spoiler-free until numeric calculation in Step ③.",
   },
   {
-    zhTitle: "理由懸停高亮與累積疊圖",
-    enTitle: "Hoverable reason pills & accumulative overlays",
-    zh: "把滑鼠移到任何條件或定理膠囊，左圖即時高亮對應的角、邊、平行箭號與輔助線；在順向計算可同時訂選多步計出數值。",
-    en: "Hover any cue or theorem pill to highlight its exact angles, segments, parallel arrows, or auxiliary lines on the 1:1 SVG figure, and pin derived values cumulatively.",
+    zhTitle: "左圖柔焦聚焦與空間就近氣泡",
+    enTitle: "Spotlight focus & spatial SVG callout bubbles",
+    zh: "點選卡片或按 ↑↓ 鍵，左圖即時柔焦淡化非重點線條，並在頂點或邊旁直接浮出短推導氣泡，眼睛全程只需盯著圖形。",
+    en: "Click any card or press ↑↓ to spotlight the active geometry and pop a crisp callout bubble right beside the vertex or edge on the 1:1 SVG figure.",
   },
   {
     zhTitle: "2012–2026 中英雙語 DSE 完整題庫",
@@ -46,8 +46,8 @@ export function HomeView() {
         </p>
         <p className="mt-4 max-w-2xl leading-8 text-muted-foreground">
           {zh
-            ? "完整收錄 2012–2026 全 15 年共 961 道中英雙語試題及 260 幅 1:1 向量圖。標出資料 → 審題翻譯 → 從所求倒推 → 順向計算，帶你真正看懂每一步。"
-            : "All 15 years, 2012–2026: 961 bilingual questions and 260 1:1 vector figures. Mark givens, translate cues, work backwards from the target, then write forwards cleanly."}
+            ? "完整收錄 2012–2026 全 15 年共 961 道中英雙語試題及 260 幅 1:1 向量圖。審題線索 → 從所求倒推 → 順向計算，帶你真正看懂每一步。"
+            : "All 15 years, 2012–2026: 961 bilingual questions and 260 1:1 vector figures. Clues, backward reasoning, then forward calculation — zero numeric spoilers until the final step."}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/lab" className={entryClass}>

@@ -9,7 +9,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
-  ArrowRight,
   Check,
   Eraser,
   Eye,
@@ -40,10 +39,13 @@ import {
   segmentMidpoint,
 } from "@/lib/lab/figure-render.mjs";
 import {
+  computeSvgCalloutPlacement,
+  type SvgCalloutData,
+} from "@/lib/lab/callout-utils";
+import {
   extractHighlightVertexIds,
   normalizeHighlightForStage,
   type GuidedStage,
-  type Stage3ReasoningBanner,
 } from "@/lib/lab/highlight-sanitize";
 import {
   hitTestStroke,
@@ -541,9 +543,9 @@ export function LabFigureCanvas({
   directMarkCount = 0,
   auxLineCount = 0,
   activeHighlight,
-  stage = "mark",
+  stage = "translate",
   allowedGivenNumbers = EMPTY_GIVEN_NUMBERS,
-  reasoningBanner = null,
+  callout = null,
   isPinned,
   onClearPin,
   locale,
@@ -557,7 +559,7 @@ export function LabFigureCanvas({
   activeHighlight: HighlightSpec | null;
   stage?: GuidedStage;
   allowedGivenNumbers?: ReadonlySet<string>;
-  reasoningBanner?: Stage3ReasoningBanner | null;
+  callout?: SvgCalloutData | null;
   isPinned: boolean;
   onClearPin: () => void;
   locale: "zh-HK" | "en";
@@ -1401,8 +1403,8 @@ export function LabFigureCanvas({
             className="relative mx-auto w-full"
             style={{
               aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
-              maxHeight: "min(calc(100dvh - 238px), 600px)",
-              maxWidth: `calc(min(calc(100dvh - 238px), 600px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
+              maxHeight: "min(calc(100dvh - 204px), 630px)",
+              maxWidth: `calc(min(calc(100dvh - 204px), 630px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
             }}
           >
             <div
@@ -1472,6 +1474,72 @@ export function LabFigureCanvas({
                       ))}
                     </g>
                   ) : null}
+                  {callout && !sketchMode
+                    ? (() => {
+                        const placement = computeSvgCalloutPlacement(
+                          normalizedHighlight,
+                          pts,
+                          viewBoxBounds,
+                          callout.text,
+                          Object.values(model.labelsByPointId || {}),
+                        );
+                        if (!placement) return null;
+                        const style = TONE_STYLE[callout.tone];
+                        const bgFill =
+                          callout.tone === "target"
+                            ? "#fff1f2"
+                            : callout.tone === "auxiliary"
+                              ? "#ecfdf5"
+                              : callout.tone === "derived"
+                                ? "#f5f3ff"
+                                : "#eff6ff";
+                        return (
+                          <g
+                            key={`callout-${normalizedHighlight.id}-${callout.text}`}
+                            data-testid="lab-svg-callout"
+                            className="lab-svg-callout"
+                          >
+                            <line
+                              x1={placement.tailStartX}
+                              y1={placement.tailStartY}
+                              x2={placement.tailTipX}
+                              y2={placement.tailTipY}
+                              stroke={style.ink}
+                              strokeWidth={1.8}
+                              strokeDasharray="3 2"
+                              strokeLinecap="round"
+                            />
+                            <circle
+                              cx={placement.tailTipX}
+                              cy={placement.tailTipY}
+                              r={3}
+                              fill={style.ink}
+                            />
+                            <rect
+                              x={placement.boxX}
+                              y={placement.boxY}
+                              width={placement.boxW}
+                              height={placement.boxH}
+                              rx={14}
+                              fill={bgFill}
+                              stroke={style.ink}
+                              strokeWidth={1.6}
+                            />
+                            <text
+                              x={placement.boxX + placement.boxW / 2}
+                              y={placement.boxY + placement.boxH / 2 + 0.5}
+                              textAnchor="middle"
+                              dominantBaseline="middle"
+                              fill={style.badgeText}
+                              fontSize={12.5}
+                              fontWeight={700}
+                            >
+                              {callout.text}
+                            </text>
+                          </g>
+                        );
+                      })()
+                    : null}
                 </g>
               ) : null}
 
@@ -1537,48 +1605,6 @@ export function LabFigureCanvas({
         </div>
       </div>
 
-      {reasoningBanner && !sketchMode ? (
-        <div
-          data-testid="lab-reasoning-banner"
-          className="flex shrink-0 flex-wrap items-center gap-1.5 rounded-lg border border-indigo-200/90 bg-indigo-50/75 px-3 py-2 text-xs leading-5"
-        >
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded border px-2 py-0.5 font-medium",
-              reasoningBanner.fromHidden
-                ? "border-dashed border-slate-300 bg-white/80 text-slate-500"
-                : "border-[#bfdbfe] bg-[#eff6ff] text-[#1d4ed8]",
-            )}
-          >
-            <span className="text-[10px] font-semibold opacity-75">
-              {zh ? "依據" : "From"}
-            </span>
-            <span>{reasoningBanner.from}</span>
-          </span>
-          <ArrowRight className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded border px-2 py-0.5 font-medium",
-              reasoningBanner.theoremHidden
-                ? "border-dashed border-amber-300 bg-white/80 text-amber-700"
-                : "border-amber-300 bg-amber-50 text-amber-900",
-            )}
-          >
-            <span className="text-[10px] font-semibold opacity-75">
-              {zh ? "定理" : "Reason"}
-            </span>
-            <span>{reasoningBanner.theorem}</span>
-          </span>
-          <ArrowRight className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-          <span className="inline-flex items-center gap-1 rounded border border-[#fecdd3] bg-[#fff1f2] px-2 py-0.5 font-semibold text-[#be123c]">
-            <span className="text-[10px] font-semibold opacity-75">
-              {zh ? "目標" : "Target"}
-            </span>
-            <span>{reasoningBanner.to}</span>
-          </span>
-        </div>
-      ) : null}
-
       <div
         data-testid="lab-color-legend"
         className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5 text-[11px] text-muted-foreground"
@@ -1615,7 +1641,7 @@ export function LabFigureCanvas({
         </div>
         {stage !== "forward" ? (
           <span className="text-[10.5px] text-slate-500">
-            {zh ? "步驟④前不顯示計算結果" : "Numeric results hidden before Step ④"}
+            {zh ? "③ 順向計算前不顯示計算結果" : "Numeric results hidden until ③ Solve"}
           </span>
         ) : null}
       </div>

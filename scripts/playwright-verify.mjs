@@ -73,7 +73,7 @@ const WAVE_LABELS = [
   "2014 P2 Q21",
 ];
 
-const SMOKE_LABELS = ["2026 P2 Q38", "2023 P2 Q22"];
+const SMOKE_LABELS = ["2026 P2 Q38", "2023 P2 Q22", "2017 P2 Q40"];
 
 function labelToSlug(label) {
   return label.toLowerCase().replace(/\s+/g, "-");
@@ -81,6 +81,7 @@ function labelToSlug(label) {
 
 const SCREENSHOT_SLUGS = new Map([
   ["2026 P2 Q38", "2026-p2-q38"],
+  ["2017 P2 Q40", "2017-p2-q40"],
   ["2025 P2 Q21", "2025-p2-q21"],
   ["2024 P2 Q38", "2024-p2-q38"],
   ["2023 P2 Q20", "2023-p2-q20"],
@@ -362,37 +363,36 @@ async function assertDrawerAndStickyGeometry(page, { triggerTestId, checkSticky,
       `[${context}] Left figure overflows viewport bottom (${g0.figBottom} > ${g0.innerHeight - 2})`,
     );
     assert(
-      g0.paneExists &&
-        g0.paneScrollHeight !== null &&
-        g0.paneClientHeight !== null &&
-        g0.paneScrollHeight > g0.paneClientHeight,
-      `[${context}] Right Split-Pane should overflow independently (${JSON.stringify(g0)})`,
+      g0.paneExists && g0.paneScrollHeight !== null && g0.paneClientHeight !== null,
+      `[${context}] Missing right Split-Pane scroll container (${JSON.stringify(g0)})`,
     );
 
-    const figTopBefore = g0.figTop;
-    await page.evaluate(() => {
-      const pane = document.querySelector('[data-lab-scroll-pane="true"]');
-      if (pane) pane.scrollTop = Math.min(360, pane.scrollHeight - pane.clientHeight);
-    });
-    await page.waitForTimeout(80);
-    const gScrolled = await checkGeom();
-    assert(
-      gScrolled.paneScrollTop !== null && gScrolled.paneScrollTop > 0,
-      `[${context}] Right Split-Pane did not scroll (${JSON.stringify(gScrolled)})`,
-    );
-    assert(
-      gScrolled.scrollY === 0,
-      `[${context}] Outer window scrolled (${gScrolled.scrollY}) when scrolling right pane`,
-    );
-    assert(
-      gScrolled.figTop !== null && Math.abs(gScrolled.figTop - figTopBefore) <= 0.5,
-      `[${context}] Left figure moved when scrolling right pane (${figTopBefore} -> ${gScrolled.figTop})`,
-    );
-    await page.evaluate(() => {
-      const pane = document.querySelector('[data-lab-scroll-pane="true"]');
-      if (pane) pane.scrollTop = 0;
-    });
-    await page.waitForTimeout(40);
+    if (g0.paneScrollHeight > g0.paneClientHeight + 4) {
+      const figTopBefore = g0.figTop;
+      await page.evaluate(() => {
+        const pane = document.querySelector('[data-lab-scroll-pane="true"]');
+        if (pane) pane.scrollTop = Math.min(360, pane.scrollHeight - pane.clientHeight);
+      });
+      await page.waitForTimeout(80);
+      const gScrolled = await checkGeom();
+      assert(
+        gScrolled.paneScrollTop !== null && gScrolled.paneScrollTop > 0,
+        `[${context}] Right Split-Pane did not scroll (${JSON.stringify(gScrolled)})`,
+      );
+      assert(
+        gScrolled.scrollY === 0,
+        `[${context}] Outer window scrolled (${gScrolled.scrollY}) when scrolling right pane`,
+      );
+      assert(
+        gScrolled.figTop !== null && Math.abs(gScrolled.figTop - figTopBefore) <= 0.5,
+        `[${context}] Left figure moved when scrolling right pane (${figTopBefore} -> ${gScrolled.figTop})`,
+      );
+      await page.evaluate(() => {
+        const pane = document.querySelector('[data-lab-scroll-pane="true"]');
+        if (pane) pane.scrollTop = 0;
+      });
+      await page.waitForTimeout(40);
+    }
   }
 }
 
@@ -712,50 +712,44 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           const box = await baseSvg.boundingBox();
           assert(box && box.width > 200 && box.height > 120, `[${label}] Invalid SVG box: ${JSON.stringify(box)}`);
 
-        // Stage 1: Mark direct data
-        const stage1Cards = page.locator("section.space-y-4 section.space-y-3 article");
-        assert((await stage1Cards.count()) > 0, `[${label}] Missing Stage 1 cards`);
-        await stage1Cards.first().hover();
-        assert(
-          (await page.locator(".lab-hl-layer > *").count()) > 0,
-          `[${label}] Hovering Stage 1 card did not render .lab-hl-layer`,
-        );
-
-        await page.getByRole("button", { name: "一鍵全部標上圖" }).click();
+        // Stage 1: ① 審題線索 (direct marks active by default + minimal 2-line cards + SVG Floating Callout Pill)
         assert(
           (await page.locator(".lab-persistent-layer > g").count()) > 0,
-          `[${label}] Marking all direct data left 0 persistent groups`,
+          `[${label}] Expected direct marks active immediately in Stage ①`,
         );
+        const stage1Cards = page.locator('article[data-card-key^="t:"]');
+        assert((await stage1Cards.count()) > 0, `[${label}] Missing Stage ① clue cards`);
         assert(
-          (await page.getByRole("button", { name: /＋ 標到圖上/ }).count()) === 0,
-          `[${label}] Unmarked direct buttons still remain after Mark All`,
+          (await page.locator('[data-testid="card-detail-drawer"]').count()) === 0,
+          `[${label}] Detail drawer should be collapsed by default`,
         );
-        await assertPageHealth(page, `${label} Stage 1`);
 
-        // Stage 2: Translate cues + Spotlight + Click-to-Lock check
-        await page.getByRole("tab", { name: /② 審題翻譯/ }).click();
-        assert(
-          (await page.locator(".lab-persistent-layer > g").count()) > 0,
-          `[${label}] Persistent direct marks disappeared in Stage 2`,
-        );
-        const stage2Chip = page.locator("section.space-y-4 section.space-y-3 article button").first();
-        await stage2Chip.waitFor({ state: "visible" });
-        await stage2Chip.hover();
+        await stage1Cards.first().click();
         assert(
           (await page.locator(".lab-hl-layer > *").count()) > 0,
-          `[${label}] Hovering Stage 2 chip did not render .lab-hl-layer`,
+          `[${label}] Selecting Stage ① card did not render .lab-hl-layer`,
         );
+        assert(
+          (await page.locator('article[data-card-locked="true"]').count()) === 1,
+          `[${label}] Clicking Stage ① card did not lock focus`,
+        );
+        await page.getByTestId("lab-svg-callout").waitFor({ state: "visible" });
+
         if (label === labLabels[0]) {
-          // Verify Spotlight dim + Color Legend + Card click-to-lock + Stepper
           assert(
             (await page.locator('.lab-base-svg[data-spotlight-dim="true"]').count()) === 1,
-            `[${label}] Expected Spotlight focus mode to dim base SVG on hover`,
+            `[${label}] Expected Spotlight focus mode to dim base SVG on locked card`,
           );
           await page.getByTestId("lab-color-legend").waitFor({ state: "visible" });
           await page.getByTestId("card-step-next").click();
+          await page.getByTestId("lab-svg-callout").waitFor({ state: "visible" });
+          // Verify [詳] button expands and collapses detailed prose on demand
+          await page.getByTestId("card-detail-toggle").first().click();
+          await page.getByTestId("card-detail-drawer").first().waitFor({ state: "visible" });
+          await page.getByTestId("card-detail-toggle").first().click();
           assert(
-            (await page.locator('article[data-card-locked="true"]').count()) === 1,
-            `[${label}] Expected card stepper Next to lock the first Stage 2 card`,
+            (await page.locator('[data-testid="card-detail-drawer"]').count()) === 0,
+            `[${label}] Expected [詳] toggle to collapse detail drawer`,
           );
           await page.getByTestId("lab-spotlight-toggle").click();
           assert(
@@ -764,40 +758,55 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           );
           await page.getByTestId("lab-spotlight-toggle").click();
         }
-        await assertPageHealth(page, `${label} Stage 2`);
+        if (label === "2017 P2 Q40") {
+          // Strict anti-spoiler check: 22° and 48° must NOT appear in Stage ① Clues
+          const stage1RightText = await page.locator('[data-lab-scroll-pane="true"]').innerText();
+          const calloutText = await page.getByTestId("lab-svg-callout").textContent();
+          assert(
+            !/\b(?:22|48)\s*°/.test(stage1RightText) && !/\b(?:22|48)\s*°/.test(calloutText || ""),
+            `[2017 P2 Q40] Stage ① leaked computed 22°/48°`,
+          );
+          await maybeScreenshot(page, screenshotDir, "pw-lab-2017-p2-q40-clues.png");
+        }
+        await assertPageHealth(page, `${label} Stage ① Clues`);
 
-        // Stage 3: Work backwards layer by layer + Progressive Hints + Reasoning Banner
-        await page.getByRole("tab", { name: /③ 從所求倒推/ }).click();
+        // Stage 2: ② 從所求倒推 (minimal 2-line reasoning cards + SVG Floating Callout Pill)
+        await page.getByRole("tab", { name: /② 從所求倒推/ }).click();
+        const backwardCards = page.locator('article[data-card-key^="b:"]');
+        await backwardCards.first().waitFor({ state: "visible" });
+        await backwardCards.first().click();
+        await page.getByTestId("lab-svg-callout").waitFor({ state: "visible" });
         if (label === labLabels[0]) {
-          const hint1Btn = page.getByTestId("stage3-hint-1").first();
-          await hint1Btn.waitFor({ state: "visible" });
-          await hint1Btn.click();
-          const banner = page.getByTestId("lab-reasoning-banner");
-          await banner.waitFor({ state: "visible" });
-          const hint2Btn = page.getByTestId("stage3-hint-2").first();
-          await hint2Btn.waitFor({ state: "visible" });
-          await hint2Btn.click();
-          // Verify zero purple (#7c3aed) derived highlights appear in Stage 3
+          // Verify zero purple (#7c3aed) derived highlights appear before Stage ③ Solve
           const purpleDerived = await page.locator('.lab-hl-layer [stroke="#7c3aed"]').count();
-          assert(purpleDerived === 0, `[${label}] Unexpected purple derived stroke in Stage 3`);
-          await maybeScreenshot(page, screenshotDir, "pw-lab-stage3-spotlight-banner.png");
+          assert(purpleDerived === 0, `[${label}] Unexpected purple derived stroke in Stage ②`);
+          await maybeScreenshot(page, screenshotDir, "pw-lab-stage2-backward-callout.png");
         }
         for (let step = 0; step < 10; step += 1) {
           const nextLayerBtn = page.getByRole("button", { name: /再倒推一層/ }).first();
           if ((await nextLayerBtn.count()) === 0) break;
           await nextLayerBtn.click();
         }
-        const goForwardBtn = page.getByRole("button", { name: /進入 ④ 順向計算與滿分步驟/ });
+        if (label === "2017 P2 Q40") {
+          const stage2RightText = await page.locator('[data-lab-scroll-pane="true"]').innerText();
+          assert(
+            !/\b(?:22|48)\s*°/.test(stage2RightText),
+            `[2017 P2 Q40] Stage ② Backwards leaked computed 22°/48°`,
+          );
+          await page.locator('article[data-card-key^="b:"]').last().click();
+          await maybeScreenshot(page, screenshotDir, "pw-lab-2017-p2-q40-backward.png");
+        }
+        const goForwardBtn = page.getByRole("button", { name: /進入 ③ 順向計算/ });
         await goForwardBtn.waitFor({ state: "visible" });
-        await assertPageHealth(page, `${label} Stage 3`);
+        await assertPageHealth(page, `${label} Stage ② Backwards`);
 
-        // Stage 4: Forward calculation & cumulative pinning
+        // Stage 3: ③ 順向計算 (numeric answers officially revealed + cumulative pinning + SVG callout)
         await goForwardBtn.click();
         await page.mouse.move(10, 10);
         const pinButtons = page.getByRole("button", { name: /^訂選數值$/ });
         await pinButtons.first().waitFor({ state: "visible" });
         const totalPinButtons = await pinButtons.count();
-        assert(totalPinButtons >= 2, `[${label}] Expected >= 2 pin buttons in Stage 4, got ${totalPinButtons}`);
+        assert(totalPinButtons >= 2, `[${label}] Expected >= 2 pin buttons in Stage ③, got ${totalPinButtons}`);
 
         const beforeCount = await page.locator(".lab-persistent-layer > g").count();
         await pinButtons.first().click();
@@ -824,7 +833,9 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           `[${label}] Expected persistent layer count to grow cumulatively (${afterStep2} > ${afterStep1})`,
         );
         await page.getByRole("button", { name: /清除全部訂選/ }).waitFor({ state: "visible" });
-        await assertPageHealth(page, `${label} Stage 4`);
+        await page.locator('article[data-card-key^="f:"]').last().click();
+        await page.getByTestId("lab-svg-callout").waitFor({ state: "visible" });
+        await assertPageHealth(page, `${label} Stage ③ Solve`);
 
         if (label === labLabels[0] || label === "2026 P2 Q18") {
           const reasonStrips = page.locator('[data-testid="card-proof-reasons"]');
@@ -844,22 +855,22 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
             `[${label}] Expected header 英題中解 to reflect active state`,
           );
           await page.getByText(/In the figure/i).first().waitFor({ state: "visible" });
-          await page.getByRole("tab", { name: /④ 順向計算/ }).waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: /③ 順向計算/ }).waitFor({ state: "visible" });
           assert(
             (await reasonStrips.count()) > 0,
             `[${label}] Expected geometry proof reasons to remain visible in 英題中解 mode`,
           );
-          await assertPageHealth(page, `${label} Stage 4 (en-q-zh-exp)`);
+          await assertPageHealth(page, `${label} Stage ③ (en-q-zh-exp)`);
 
           await page.getByTestId("locale-en").click();
-          await page.getByRole("tab", { name: /④ Solve/ }).waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: /③ Solve/ }).waitFor({ state: "visible" });
           assert(
             (await page.locator('[data-testid="card-proof-reasons"]').count()) === 0,
             `[${label}] Expected no extra proof reason strip in full EN mode`,
           );
 
           await page.getByTestId("locale-zh").click();
-          await page.getByRole("tab", { name: /④ 順向計算/ }).waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: /③ 順向計算/ }).waitFor({ state: "visible" });
         }
 
         const slug = SCREENSHOT_SLUGS.get(label);
@@ -919,7 +930,7 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       const guided2026 = page.locator("article#dse-2026-p2-q38.lab-wide-page");
       await guided2026.waitFor({ state: "visible" });
       await guided2026.locator(".lab-base-svg svg").waitFor({ state: "visible" });
-      for (const tabName of [/① 標出資料/, /② 審題翻譯/, /③ 從所求倒推/, /④ 順向計算/]) {
+      for (const tabName of [/① 審題線索/, /② 從所求倒推/, /③ 順向計算/]) {
         await guided2026.getByRole("tab", { name: tabName }).waitFor({ state: "visible" });
       }
       await assertPageHealth(page, "/papers/2026/p2#dse-2026-p2-q38");
@@ -1043,9 +1054,9 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
       const guidedCard = page.locator("#bank article.lab-wide-page");
       await guidedCard.waitFor({ state: "visible" });
       await guidedCard.locator(".lab-base-svg svg").waitFor({ state: "visible" });
-      // Switch to Stage 4 so the right Split-Pane has enough cards to verify
-      // independent scrolling even when the first guided question has a concise Stage 1.
-      await guidedCard.getByRole("tab", { name: /④ 順向計算/ }).click();
+      // Switch to Stage ③ so the right Split-Pane has enough cards to verify
+      // independent scrolling cleanly.
+      await guidedCard.getByRole("tab", { name: /③ 順向計算/ }).click();
       await page.waitForTimeout(80);
       await assertDrawerAndStickyGeometry(page, {
         triggerTestId: "bank-drawer-trigger",

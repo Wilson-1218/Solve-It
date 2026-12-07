@@ -1718,8 +1718,8 @@ export const WAVE_5_2017: LabPrototype[] = [
             derivedOverlay: {
               angles: [
                 { vertex: "D", arm1: "A", arm2: "C", tone: "derived", label: "x", radius: 24 },
-                { vertex: "D", arm1: "E", arm2: "B", tone: "secondary", label: "120°−x", radius: 42 },
-                { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", label: "120°−x", radius: 44 },
+                { vertex: "D", arm1: "E", arm2: "B", tone: "secondary", label: "120°−x", radius: 70, labelOffset: [-26, 2] },
+                { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", label: "120°−x", radius: 74, labelOffset: [12, -26] },
               ],
             },
           },
@@ -1842,8 +1842,8 @@ export const WAVE_5_2017: LabPrototype[] = [
         ],
         angles: [
           { vertex: "D", arm1: "A", arm2: "C", tone: "derived", label: "x", radius: 24 },
-          { vertex: "D", arm1: "E", arm2: "B", tone: "secondary", label: "120°−x", radius: 42 },
-          { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", label: "120°−x", radius: 44 },
+          { vertex: "D", arm1: "E", arm2: "B", tone: "secondary", label: "120°−x", radius: 70, labelOffset: [-26, 2] },
+          { vertex: "C", arm1: "A", arm2: "D", tone: "secondary", label: "120°−x", radius: 74, labelOffset: [12, -26] },
         ],
       },
       "h-fwd-17q17-3": {

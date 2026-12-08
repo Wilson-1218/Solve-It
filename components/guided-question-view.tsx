@@ -24,6 +24,7 @@ import { RichMathText } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
 import { buildCinemaCallout } from "@/lib/lab/callout-utils";
 import {
+  extractTargetSummary,
   formatLockNotice,
   normalizeChoiceText,
   type LockNoticeKey,
@@ -113,6 +114,10 @@ export function GuidedQuestionView({
   // Explanation & non-theorem figure label locale: pure ZH in `zh` & `en-q-zh-exp`, pure EN in `en`
   const explainLocale: "zh-HK" | "en" = studyLangMode === "en" ? "en" : "zh-HK";
   const stemLocale: "zh-HK" | "en" = questionLocale;
+  const targetAnchorLabel = useMemo(
+    () => extractTargetSummary(prototype, explainLocale),
+    [prototype, explainLocale],
+  );
 
   const frames = prototype.frames;
   const totalFrames = frames.length; // Frame 0 = Original Figure; Frames 1..totalFrames = prototype.frames[0..N-1]
@@ -720,6 +725,8 @@ export function GuidedQuestionView({
             givenMarkCount={pureGivensPersistentItems.length}
             defaultShowMarks={stressOnMount}
             revealMarksNonce={revealMarksNonce}
+            targetAnchor={prototype.targetHighlight}
+            showTargetAnchor={frameNo > 0 && frameNo < totalFrames}
             qaMode={qaMode}
             qaOffsets={qaOffsets}
             onQaOffsetCommit={onQaOffsetCommit}
@@ -732,9 +739,9 @@ export function GuidedQuestionView({
           data-testid="cinema-spotlight-panel"
           className="flex min-h-0 w-full shrink-0 flex-col justify-between gap-2 overflow-y-auto rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs md:w-[328px] lg:w-[336px]"
         >
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {/* 1. Stage Status Header + Anti-spoiler Sub-hint */}
-            <div className="space-y-1 border-b border-slate-100 pb-2">
+            <div className="space-y-1 border-b border-slate-100 pb-1.5">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
@@ -808,6 +815,23 @@ export function GuidedQuestionView({
                 </p>
               ) : null}
             </div>
+
+            {targetAnchorLabel ? (
+              <div
+                data-testid="cinema-target-bar"
+                className="flex items-center gap-1.5 rounded-lg border border-rose-200/80 bg-rose-50/75 px-2.5 py-1 text-[11.5px] leading-tight text-rose-900"
+              >
+                <span aria-hidden="true" className="shrink-0 text-[11px]">
+                  🎯
+                </span>
+                <span className="shrink-0 font-bold text-rose-700">
+                  {explainLocale === "zh-HK" ? "目標：" : "Target:"}
+                </span>
+                <span className="min-w-0 truncate font-semibold text-rose-950">
+                  <CinemaFormulaText text={targetAnchorLabel} />
+                </span>
+              </div>
+            ) : null}
 
             {/* 2. Reason / Theorem Plaque */}
             {activeCallout && activeCallout.lines.length > 0 ? (

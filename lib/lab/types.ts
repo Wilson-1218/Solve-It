@@ -234,6 +234,8 @@ export type LabPrototype = {
   givenHighlights: Record<string, HighlightSpec>;
   /** Pure target highlight when hovering the red target phrase in stem */
   targetHighlight: HighlightSpec;
+  /** Optional override for the compact 1-line persistent target pill (auto-derived if omitted) */
+  targetLabel?: LabLocaleText;
   /** Optional per-vertex label position nudge in SVG px (e.g. nudge E slightly clear of chord AC) */
   vertexLabelOffsets?: Record<string, [number, number]>;
   /** 2-segment playback chapter labels */

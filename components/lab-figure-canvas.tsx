@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -1191,6 +1192,8 @@ export function LabFigureCanvas({
   givenMarkCount = 0,
   defaultShowMarks = false,
   revealMarksNonce = 0,
+  targetAnchor = null,
+  showTargetAnchor = false,
   qaMode = false,
   qaOffsets,
   onQaOffsetCommit,
@@ -1222,11 +1225,16 @@ export function LabFigureCanvas({
   givenMarkCount?: number;
   defaultShowMarks?: boolean;
   revealMarksNonce?: number;
+  targetAnchor?: HighlightSpec | null;
+  showTargetAnchor?: boolean;
   qaMode?: boolean;
   qaOffsets?: Record<string, { dx: number; dy: number }>;
   onQaOffsetCommit?: (payload: QaOffsetCommitPayload) => void;
   onQaQuickFlag?: () => void;
 }) {
+  const svgUid = useId().replace(/:/g, "");
+  const hatchIdA = `target-hatch-a-${svgUid}`;
+  const hatchIdB = `target-hatch-b-${svgUid}`;
   const zh = locale === "zh-HK";
   const effectiveLabelLocale: "zh-HK" | "en" = labelLocale ?? locale;
   const totalMarkCount = persistentItems.length + activeMarkOps.length;
@@ -1454,6 +1462,44 @@ export function LabFigureCanvas({
     });
     return changed ? { ...normalizedHighlight, segments } : normalizedHighlight;
   }, [normalizedHighlight, ratioScaleOwnedSegLabels]);
+
+  const resolvedTargetAnchor = useMemo(() => {
+    if (!showTargetAnchor || !targetAnchor || cinemaViewMode === "original") return null;
+    const claimedTargetPolys = new Set<string>();
+    const claimedTargetAngles = new Set<string>();
+    if (normalizedHighlight) {
+      for (const p of normalizedHighlight.polygons || []) {
+        if (p.tone === "target") {
+          claimedTargetPolys.add(polygonKey(p.points));
+        }
+      }
+      for (const a of normalizedHighlight.angles || []) {
+        claimedTargetAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
+      }
+    }
+    for (const item of regularPersistent) {
+      for (const a of item.overlay.angles || []) {
+        claimedTargetAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
+      }
+    }
+    const localizedTarget = resolveOverlayForLocale(targetAnchor, effectiveLabelLocale);
+    const polygons = (localizedTarget.polygons || []).filter(
+      (p) => !claimedTargetPolys.has(polygonKey(p.points)),
+    );
+    const angles = (localizedTarget.angles || []).filter(
+      (a) => !claimedTargetAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
+    );
+    if (polygons.length === 0 && angles.length === 0) return null;
+    return { polygons, angles };
+  }, [
+    showTargetAnchor,
+    targetAnchor,
+    cinemaViewMode,
+    normalizedHighlight,
+    regularPersistent,
+    overlayPts,
+    effectiveLabelLocale,
+  ]);
 
   const dualMarkSegments = useMemo(() => {
     const hasParallel = new Set<string>();
@@ -2797,6 +2843,115 @@ export function LabFigureCanvas({
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               aria-hidden="true"
             >
+              {resolvedTargetAnchor && resolvedTargetAnchor.polygons.length > 0 ? (
+                <defs>
+                  <pattern
+                    id={hatchIdA}
+                    patternUnits="userSpaceOnUse"
+                    width="8"
+                    height="8"
+                    patternTransform="rotate(45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="8"
+                      stroke="rgba(225, 29, 72, 0.13)"
+                      strokeWidth="2.2"
+                    />
+                  </pattern>
+                  <pattern
+                    id={hatchIdB}
+                    patternUnits="userSpaceOnUse"
+                    width="8"
+                    height="8"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="8"
+                      stroke="rgba(217, 119, 6, 0.13)"
+                      strokeWidth="2.2"
+                    />
+                  </pattern>
+                </defs>
+              ) : null}
+
+              {/* Layer 0: Persistent Subtle Target Watermark (polygons hatch & dashed outline / ghost target angle arc) */}
+              {resolvedTargetAnchor ? (
+                <g data-testid="lab-target-anchor-layer" className="lab-target-anchor-layer">
+                  {resolvedTargetAnchor.polygons.map((poly, index) => {
+                    const polyPts = poly.points
+                      .map((id) => pts[id])
+                      .filter((p): p is NonNullable<typeof p> => Boolean(p));
+                    if (polyPts.length < 3) return null;
+                    const pointsAttr = polyPts
+                      .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
+                      .join(" ");
+                    const isSecond = index % 2 === 1;
+                    return (
+                      <polygon
+                        key={`tgt-poly-${index}`}
+                        data-testid="lab-target-watermark-poly"
+                        points={pointsAttr}
+                        fill={`url(#${isSecond ? hatchIdB : hatchIdA})`}
+                        stroke={isSecond ? "rgba(217, 119, 6, 0.32)" : "rgba(225, 29, 72, 0.28)"}
+                        strokeWidth={1.6}
+                        strokeDasharray="4 3"
+                        strokeLinejoin="round"
+                      />
+                    );
+                  })}
+                  {resolvedTargetAnchor.angles.map((ang, index) => {
+                    const v = pts[ang.vertex];
+                    const a1 = pts[ang.arm1];
+                    const a2 = pts[ang.arm2];
+                    if (!v || !a1 || !a2) return null;
+                    if (ang.rightAngle) {
+                      const sq = rightAngleSquarePath(v, a1, a2, ang.radius ?? 14);
+                      return (
+                        <g key={`tgt-ang-${index}`} opacity={0.34}>
+                          <path d={sq.wedgePath} fill="rgba(225, 29, 72, 0.14)" stroke="none" />
+                          <path
+                            d={sq.squarePath}
+                            fill="none"
+                            stroke="#e11d48"
+                            strokeWidth={2}
+                            strokeDasharray="3 2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </g>
+                      );
+                    }
+                    const geom = angleWedgeGeometry(
+                      v,
+                      a1,
+                      a2,
+                      ang.radius ?? 28,
+                      15,
+                      Boolean(ang.reflex),
+                    );
+                    return (
+                      <g key={`tgt-ang-${index}`} opacity={0.34}>
+                        <path d={geom.wedgePath} fill="rgba(225, 29, 72, 0.14)" stroke="none" />
+                        <path
+                          d={geom.arcPath}
+                          fill="none"
+                          stroke="#e11d48"
+                          strokeWidth={2}
+                          strokeDasharray="3 2"
+                          strokeLinecap="round"
+                        />
+                      </g>
+                    );
+                  })}
+                </g>
+              ) : null}
+
               {/* Layer 1: Base Geometry (polygon fills/borders, circles, arcs, solid segments, chevrons, ticks, dots) */}
               {showMarks && regularPersistent.length > 0 ? (
                 <g
@@ -3190,6 +3345,40 @@ export function LabFigureCanvas({
                       keyPrefix="hl"
                       qaDrag={qaDragController}
                     />
+                  </g>
+                ) : null}
+                {resolvedTargetAnchor && resolvedTargetAnchor.angles.length > 0 ? (
+                  <g opacity={0.38} data-testid="lab-target-watermark-angles">
+                    {resolvedTargetAnchor.angles.map((ang, index) => {
+                      const v = pts[ang.vertex];
+                      const a1 = pts[ang.arm1];
+                      const a2 = pts[ang.arm2];
+                      if (!v || !a1 || !a2) return null;
+                      const geom = ang.rightAngle
+                        ? rightAngleSquarePath(v, a1, a2, ang.radius ?? 14)
+                        : angleWedgeGeometry(v, a1, a2, ang.radius ?? 28, 15, Boolean(ang.reflex));
+                      const lx = geom.labelX + (ang.labelOffset?.[0] || 0);
+                      const ly = geom.labelY + (ang.labelOffset?.[1] || 0);
+                      return (
+                        <text
+                          key={`tgt-ang-lbl-${index}`}
+                          x={lx}
+                          y={ly}
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          fill="#be123c"
+                          stroke="#ffffff"
+                          strokeWidth={3.6}
+                          strokeLinejoin="round"
+                          paintOrder="stroke fill"
+                          style={{ paintOrder: "stroke fill" }}
+                          fontSize={11.5}
+                          fontWeight={700}
+                        >
+                          ?
+                        </text>
+                      );
+                    })}
                   </g>
                 ) : null}
               </g>

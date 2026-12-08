@@ -295,12 +295,12 @@ export const Q_2024_P2_Q38: LabPrototype = {
         ],
         angles: [
           { vertex: "B", arm1: "C", arm2: "E", tone: "target", radius: 31, label: "∠CBE", labelOffset: [-2, -2] },
-          { vertex: "D", arm1: "P", arm2: "C", tone: "secondary", radius: 30, label: "∠PDC", labelOffset: [-2, 4] },
+          { vertex: "D", arm1: "P", arm2: "C", tone: "secondary", radius: 36, label: "∠PDC", labelOffset: [-10, 4] },
         ],
         arrows: [
           {
             from: { kind: "angle", vertex: "B", arm1: "C", arm2: "E", radius: 31, offset: [-6, -8] },
-            to: { kind: "angle", vertex: "D", arm1: "P", arm2: "C", radius: 30, offset: [8, 2] },
+            to: { kind: "angle", vertex: "D", arm1: "P", arm2: "C", radius: 36, offset: [8, 2] },
             tone: "target",
             dashed: true,
             curve: 55,
@@ -336,13 +336,13 @@ export const Q_2024_P2_Q38: LabPrototype = {
           { a: "C", b: "D", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "D", arm1: "P", arm2: "C", tone: "target", radius: 30, label: "∠PDC", labelOffset: [-2, 4] },
+          { vertex: "D", arm1: "P", arm2: "C", tone: "target", radius: 36, label: "∠PDC", labelOffset: [-10, 4] },
           { vertex: "P", arm1: "C", arm2: "D", tone: "primary", radius: 52, label: "29°", labelOffset: [4, 2] },
           { vertex: "C", arm1: "P", arm2: "D", tone: "secondary", radius: 28, label: "∠PCD", labelOffset: [-4, -2] },
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "D", arm1: "P", arm2: "C", radius: 30, offset: [-6, 10] },
+            from: { kind: "angle", vertex: "D", arm1: "P", arm2: "C", radius: 36, offset: [-10, 10] },
             to: { kind: "angle", vertex: "C", arm1: "P", arm2: "D", radius: 28, offset: [-8, -8] },
             tone: "secondary",
             dashed: true,
@@ -567,7 +567,7 @@ export const Q_2024_P2_Q38: LabPrototype = {
         angles: [
           { vertex: "P", arm1: "C", arm2: "D", tone: "primary", radius: 52, label: "29°", labelOffset: [4, 2] },
           { vertex: "C", arm1: "P", arm2: "D", tone: "secondary", radius: 28, label: "82°", labelOffset: [-4, -2] },
-          { vertex: "D", arm1: "P", arm2: "C", tone: "derived", radius: 30, label: "69°", labelOffset: [-2, 4] },
+          { vertex: "D", arm1: "P", arm2: "C", tone: "derived", radius: 36, label: "69°", labelOffset: [-6, 4] },
         ],
       },
       callout: {
@@ -579,7 +579,7 @@ export const Q_2024_P2_Q38: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "D", arm1: "P", arm2: "C", tone: "derived", radius: 30, label: "69°", labelOffset: [-2, 4] },
+          { vertex: "D", arm1: "P", arm2: "C", tone: "derived", radius: 36, label: "69°", labelOffset: [-6, 4] },
         ],
       },
     },
@@ -607,12 +607,12 @@ export const Q_2024_P2_Q38: LabPrototype = {
           { a: "C", b: "D", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "D", arm1: "P", arm2: "C", tone: "derived", radius: 30, label: "69°", labelOffset: [-2, 4] },
+          { vertex: "D", arm1: "P", arm2: "C", tone: "derived", radius: 36, label: "69°", labelOffset: [-6, 4] },
           { vertex: "B", arm1: "C", arm2: "E", tone: "target", radius: 31, label: "69°", labelOffset: [-2, -2] },
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "D", arm1: "P", arm2: "C", radius: 30, offset: [8, 2] },
+            from: { kind: "angle", vertex: "D", arm1: "P", arm2: "C", radius: 36, offset: [8, 2] },
             to: { kind: "angle", vertex: "B", arm1: "C", arm2: "E", radius: 31, offset: [-6, -8] },
             tone: "derived",
             curve: -55,

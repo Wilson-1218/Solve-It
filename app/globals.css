@@ -282,7 +282,8 @@ main:has(.lab-wide-page) {
   .lab-wide-page:has(.lab-split-pane),
   body:has(.lab-cinema-shell) > div:has(.lab-cinema-shell),
   main:has(.lab-cinema-shell),
-  .lab-wide-page:has(.lab-cinema-shell) {
+  .lab-wide-page:has(.lab-cinema-shell),
+  .lab-cinema-shell {
     display: flex;
     flex-direction: column;
     flex: 1 1 0%;
@@ -292,7 +293,8 @@ main:has(.lab-wide-page) {
 
   article:has(> #bank .lab-split-pane),
   .lab-wide-page:has(.lab-split-pane),
-  .lab-wide-page:has(.lab-cinema-shell) {
+  .lab-wide-page:has(.lab-cinema-shell),
+  .lab-cinema-shell {
     padding-bottom: 0;
   }
 

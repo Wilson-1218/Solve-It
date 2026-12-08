@@ -318,11 +318,14 @@ export const Q_2026_P2_Q25: LabPrototype = {
           { a: "P", b: "Q", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "primary", radius: 92, doubleArc: true, label: "∠OPQ", labelOffset: [8, 8] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 56, label: "∠OPT", labelOffset: [-4, -4] },
-          { vertex: "P", arm1: "Q", arm2: "R", tone: "target", radius: 44, label: "∠QPR", labelOffset: [2, 2] },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "primary", radius: 120, label: "∠OPQ", labelOffset: [10, 8] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 58, label: "∠OPT", labelOffset: [5, -5] },
+          { vertex: "P", arm1: "Q", arm2: "R", tone: "target", radius: 44, label: "∠QPR", labelOffset: [8, 2] },
         ],
       },
+      suppressPersistent: [
+        { kind: "angle", vertex: "T", arm1: "P", arm2: "Q" },
+      ],
       callout: {
         custom: { "zh-HK": "拆成兩角之差", en: "Split into difference" },
         tone: "secondary",
@@ -350,7 +353,7 @@ export const Q_2026_P2_Q25: LabPrototype = {
         ],
         angles: [
           { vertex: "O", arm1: "P", arm2: "Q", tone: "primary", radius: 22, label: "82°" },
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 46, doubleArc: true, label: "∠OPQ", labelOffset: [4, 2] },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 44, doubleArc: true, label: "∠OPQ", labelOffset: [10, -6] },
           { vertex: "Q", arm1: "O", arm2: "P", tone: "secondary", radius: 38, doubleArc: true },
         ],
       },
@@ -385,7 +388,7 @@ export const Q_2026_P2_Q25: LabPrototype = {
         angles: [
           { vertex: "O", arm1: "P", arm2: "T", tone: "primary", radius: 22, label: "82°" },
           { vertex: "T", arm1: "P", arm2: "Q", tone: "primary", radius: 28, label: "104°", labelOffset: [0, 6] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 56, label: "∠OPT" },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 92, label: "∠OPT", labelOffset: [6, -7] },
         ],
       },
       callout: {
@@ -499,11 +502,14 @@ export const Q_2026_P2_Q25: LabPrototype = {
           { a: "P", b: "Q", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 92, doubleArc: true, label: "49°", labelOffset: [8, 8] },
-          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 56, label: "22°" },
-          { vertex: "P", arm1: "Q", arm2: "R", tone: "derived", radius: 44, label: "27°", labelOffset: [2, 2] },
+          { vertex: "P", arm1: "O", arm2: "Q", tone: "secondary", radius: 114, doubleArc: true, label: "49°", labelOffset: [10, 4] },
+          { vertex: "P", arm1: "O", arm2: "T", tone: "secondary", radius: 58, label: "22°", labelOffset: [3, -2] },
+          { vertex: "P", arm1: "Q", arm2: "R", tone: "derived", radius: 44, label: "27°", labelOffset: [6, 2] },
         ],
       },
+      suppressPersistent: [
+        { kind: "angle", vertex: "T", arm1: "P", arm2: "Q" },
+      ],
       callout: {
         custom: { "zh-HK": "兩角相減求角", en: "Angle subtraction" },
         tone: "derived",

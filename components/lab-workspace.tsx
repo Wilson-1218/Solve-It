@@ -207,7 +207,7 @@ export function LabWorkspace({
     : prototype.title[locale];
 
   return (
-    <div className="lab-wide-page lab-cinema-shell mx-auto flex w-full flex-1 flex-col px-2.5 py-1.5 sm:px-3">
+    <div className="lab-wide-page lab-cinema-shell mx-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden px-2.5 py-1.5 sm:px-3">
       <TopAutoHideDrawer
         summary={headerPillLabel}
         closeLabel={zh ? "收合" : "Close"}

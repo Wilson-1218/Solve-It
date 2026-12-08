@@ -108,7 +108,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
           b: "T",
           tone: "primary",
           label: { "zh-HK": "切線", en: "Tangent" },
-          labelOffset: [28, -14],
+          labelOffset: [38, -14],
         },
       ],
       points: [
@@ -211,7 +211,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
       phase: "setup",
       subtitle: {
         "zh-HK": "現在目標變成 $\\angle ACD$。題幹還有直徑 $AC$ 與切線 $TD$ 未用，缺一條弦來圍成內接三角形！",
-        en: "Our sub-goal is now $\\angle ACD$. Diameter $AC$ and tangent $TD$ are still unused—one chord closes an inscribed triangle!",
+        en: "Sub-goal: $\\angle ACD$. Diameter $AC$ and tangent $TD$ are still unused—one chord closes a triangle!",
       },
       formula: {
         "zh-HK": "子目標：$\\angle ACD$（想想連哪條弦能同時用上直徑 $AC$ 與切線 $TD$？）",
@@ -234,7 +234,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
             b: "T",
             tone: "primary",
             label: { "zh-HK": "切線", en: "Tangent" },
-            labelOffset: [28, -14],
+            labelOffset: [38, -14],
           },
         ],
         angles: [
@@ -250,7 +250,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
         id: "cp-2025-q38-aux",
         prompt: {
           "zh-HK": "動動腦：連哪條輔助弦，可以同時串起直徑 $AC$、弦 $CD$ 與切線 $TD$？",
-          en: "Think: which auxiliary chord links diameter $AC$, chord $CD$, and tangent $TD$ together?",
+          en: "Think: which chord links diameter $AC$ with chord $CD$ and tangent $TD$?",
         },
         options: [
           {
@@ -259,7 +259,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
             correct: false,
             hint: {
               "zh-HK": "連 $AB$ 會構成頂點在 $B$ 的角，沒連上切點 $D$，再看看哪條弦能把 $A, C, D$ 圍成三角形？",
-              en: "$AB$ meets at $B$ rather than tangent point $D$—which chord closes a triangle with $A, C, D$?",
+              en: "$AB$ meets at $B$ instead of tangent point $D$—try closing $\\triangle ACD$!",
             },
           },
           {
@@ -268,7 +268,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
             correct: false,
             hint: {
               "zh-HK": "連 $BC$ 雖然接上直徑 $AC$，卻與切點 $D$ 及 $41^{\\circ}$ 無關，試試連向點 $D$！",
-              en: "$BC$ touches diameter $AC$ but misses tangent point $D$ and $41^{\\circ}$—try joining to $D$!",
+              en: "$BC$ misses tangent point $D$ and $41^{\\circ}$—try joining to $D$!",
             },
           },
           {
@@ -277,7 +277,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
             correct: true,
             hint: {
               "zh-HK": "答對！連 $AD$ 立刻圍出 $\\triangle ACD$，直徑 $AC$ 與切線 $TD$ 同時啟動！",
-              en: "Spot on! Joining $AD$ closes $\\triangle ACD$, activating both diameter $AC$ and tangent $TD$!",
+              en: "Spot on! Joining $AD$ closes $\\triangle ACD$, linking diameter $AC$ and tangent $TD$!",
             },
           },
         ],
@@ -446,7 +446,7 @@ export const Q_2025_P2_Q38: LabPrototype = {
             b: "T",
             tone: "secondary",
             label: { "zh-HK": "切線", en: "Tangent" },
-            labelOffset: [28, -14],
+            labelOffset: [38, -14],
           },
           { a: "D", b: "C", tone: "secondary" },
           { a: "A", b: "C", tone: "secondary" },
@@ -458,11 +458,11 @@ export const Q_2025_P2_Q38: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "A", arm1: "D", arm2: "C", radius: 38, offset: [6, 11] },
-            to: { kind: "angle", vertex: "D", arm1: "C", arm2: "T", radius: 38, offset: [2, 14] },
+            from: { kind: "angle", vertex: "A", arm1: "D", arm2: "C", radius: 38, offset: [8, 8] },
+            to: { kind: "angle", vertex: "D", arm1: "C", arm2: "T", radius: 38, offset: [20, 4] },
             tone: "secondary",
             dashed: true,
-            curve: 45,
+            curve: 44,
           },
         ],
       },
@@ -555,10 +555,10 @@ export const Q_2025_P2_Q38: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "D", arm1: "C", arm2: "T", radius: 38, offset: [2, 14] },
-            to: { kind: "angle", vertex: "A", arm1: "D", arm2: "C", radius: 38, offset: [6, 11] },
+            from: { kind: "angle", vertex: "D", arm1: "C", arm2: "T", radius: 38, offset: [20, 4] },
+            to: { kind: "angle", vertex: "A", arm1: "D", arm2: "C", radius: 38, offset: [8, 8] },
             tone: "derived",
-            curve: -45,
+            curve: -44,
           },
         ],
       },

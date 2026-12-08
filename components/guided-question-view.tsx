@@ -534,7 +534,7 @@ export function GuidedQuestionView({
       data-strategy={prototype.strategy}
       data-frame={frameNo}
       className={cn(
-        "mx-auto flex w-full max-w-[1400px] flex-col gap-1.5",
+        "mx-auto flex w-full max-w-[1400px] flex-col gap-1.5 overflow-hidden",
         embedded ? "h-[min(calc(100dvh-100px),740px)]" : "h-full min-h-0 flex-1",
       )}
     >

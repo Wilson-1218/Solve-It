@@ -18,7 +18,7 @@ import { LabQaIssueModal } from "@/components/lab-qa-issue-modal";
 import { LabQaWallModal } from "@/components/lab-qa-wall-modal";
 import { useLocale } from "@/components/locale-provider";
 import type { BankQuestion } from "@/lib/bank/types";
-import { LAB_PROTOTYPES } from "@/lib/lab/prototypes";
+import { LAB_PROTOTYPES, WAVE_CATALOG } from "@/lib/lab/prototypes";
 import {
   addQaIssue,
   formatQaBatchPrompt,
@@ -215,67 +215,80 @@ export function LabWorkspace({
         triggerTestId="lab-question-drawer-trigger"
       >
         {({ close }) => (
-          <div className="space-y-2 p-1">
+          <div className="space-y-3 p-1">
             <div className="flex items-center justify-between border-b border-border/70 pb-1.5 text-xs text-muted-foreground">
               <span className="font-semibold text-foreground">
                 {zh
-                  ? `精選電影式互動精講（${LAB_PROTOTYPES.length} 題）`
-                  : `Featured Cinema Guided Lab (${LAB_PROTOTYPES.length})`}
+                  ? `電影式互動精講（${LAB_PROTOTYPES.length} 題）`
+                  : `Cinema Guided Lab (${LAB_PROTOTYPES.length})`}
               </span>
               <span>{zh ? "點選切換題目" : "Click to switch"}</span>
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {LAB_PROTOTYPES.map((item, idx) => {
-                const bankQ = questions[item.questionId];
-                const active = item.id === prototype.id;
-                const code = bankQ
-                  ? `${bankQ.year} ${bankQ.paper} Q${bankQ.qNo}`
-                  : item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    data-testid={`lab-q-pick-${item.id}`}
-                    onClick={() => {
-                      selectQuestion(item.id);
-                      close();
-                    }}
-                    className={cn(
-                      "flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-left transition-all",
-                      active
-                        ? "border-[#111827] bg-[#111827] text-white"
-                        : "border-border bg-white text-foreground hover:border-slate-400 hover:bg-slate-50",
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold">
-                        {idx + 1}. {code}
-                      </span>
-                      <span
-                        className={cn(
-                          "rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                          active
-                            ? "bg-white/15 text-white"
-                            : item.strategy === "ratio-area"
-                              ? "bg-cyan-50 text-cyan-800"
-                              : "bg-indigo-50 text-indigo-800",
-                        )}
-                      >
-                        {item.badge[locale]}
-                      </span>
-                    </div>
-                    <p
-                      className={cn(
-                        "truncate text-[11.5px]",
-                        active ? "text-slate-200" : "text-muted-foreground",
-                      )}
-                    >
-                      {item.title[locale]}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+            {WAVE_CATALOG.map((wave) => {
+              const items = LAB_PROTOTYPES.filter((p) => p.wave === wave.id);
+              if (items.length === 0) return null;
+              return (
+                <div key={wave.id} className="space-y-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+                    <h3 className="text-xs font-bold text-slate-800">{wave.title[locale]}</h3>
+                    <span className="text-[11px] text-slate-500">{wave.subtitle[locale]}</span>
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((item) => {
+                      const globalIdx = LAB_PROTOTYPES.findIndex((p) => p.id === item.id);
+                      const bankQ = questions[item.questionId];
+                      const active = item.id === prototype.id;
+                      const code = bankQ
+                        ? `${bankQ.year} ${bankQ.paper} Q${bankQ.qNo}`
+                        : item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          data-testid={`lab-q-pick-${item.id}`}
+                          onClick={() => {
+                            selectQuestion(item.id);
+                            close();
+                          }}
+                          className={cn(
+                            "flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-left transition-all",
+                            active
+                              ? "border-[#111827] bg-[#111827] text-white"
+                              : "border-border bg-white text-foreground hover:border-slate-400 hover:bg-slate-50",
+                          )}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold">
+                              {globalIdx + 1}. {code}
+                            </span>
+                            <span
+                              className={cn(
+                                "rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                                active
+                                  ? "bg-white/15 text-white"
+                                  : item.strategy === "ratio-area"
+                                    ? "bg-cyan-50 text-cyan-800"
+                                    : "bg-indigo-50 text-indigo-800",
+                              )}
+                            >
+                              {item.badge[locale]}
+                            </span>
+                          </div>
+                          <p
+                            className={cn(
+                              "truncate text-[11.5px]",
+                              active ? "text-slate-200" : "text-muted-foreground",
+                            )}
+                          >
+                            {item.title[locale]}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </TopAutoHideDrawer>

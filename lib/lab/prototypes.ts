@@ -1,3 +1,8 @@
+import { Q_2021_P2_Q20 } from "./cinema/q-2021-p2-q20.ts";
+import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
+import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
+import { Q_2024_P2_Q17 } from "./cinema/q-2024-p2-q17.ts";
+import { Q_2025_P2_Q17 } from "./cinema/q-2025-p2-q17.ts";
 import { Q_2026_P2_Q18 } from "./cinema/q-2026-p2-q18.ts";
 import { Q_2026_P2_Q38 } from "./cinema/q-2026-p2-q38.ts";
 import type { LabPrototype } from "./types.ts";
@@ -12,17 +17,36 @@ export const WAVE_CATALOG: WaveMeta[] = [
   {
     id: 1,
     title: {
-      "zh-HK": "精選示範題 · 電影式大圖互動精講",
-      en: "Featured Gold Standards · Cinema Geometry Lab",
+      "zh-HK": "Wave 1 · 黃金示範題（圓形與面積比例）",
+      en: "Wave 1 · Gold Standard Prototypes",
     },
     subtitle: {
       "zh-HK": "2 題 · 2026 P2 Q38（圓形求角）與 2026 P2 Q18（面積比例）",
       en: "2 questions · 2026 P2 Q38 (Circle Angles) & 2026 P2 Q18 (Area Ratios)",
     },
   },
+  {
+    id: 2,
+    title: {
+      "zh-HK": "Wave 2 · 面積比例專題（2021–2025 高頻必考）",
+      en: "Wave 2 · Area Ratio Playbook (2021–2025)",
+    },
+    subtitle: {
+      "zh-HK": "5 題 · 2025 Q17、2024 Q17、2023 Q17、2022 Q17、2021 Q20",
+      en: "5 questions · 2025 Q17, 2024 Q17, 2023 Q17, 2022 Q17, 2021 Q20",
+    },
+  },
 ];
 
-export const LAB_PROTOTYPES: LabPrototype[] = [Q_2026_P2_Q38, Q_2026_P2_Q18];
+export const LAB_PROTOTYPES: LabPrototype[] = [
+  Q_2026_P2_Q38,
+  Q_2026_P2_Q18,
+  Q_2025_P2_Q17,
+  Q_2024_P2_Q17,
+  Q_2023_P2_Q17,
+  Q_2022_P2_Q17,
+  Q_2021_P2_Q20,
+];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(
   LAB_PROTOTYPES.map((proto) => [proto.questionId, proto]),

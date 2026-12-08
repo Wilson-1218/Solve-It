@@ -37,8 +37,11 @@ function normalizeChoiceText(raw: string): string {
     .trim();
 }
 
-/** Render plain text with enlarged △ symbols and unbreakable units like `cm²`. */
+/** Render KaTeX inline math seamlessly (falling back to clean Unicode if no TeX delimiters). */
 function CinemaFormulaText({ text }: { text: string }) {
+  if (/\$|\\\(|\\\[/.test(text)) {
+    return <RichMathText text={text} />;
+  }
   const tokens = text.split(/(△|\b\d+(?:\.\d+)?\s*cm²)/g);
   return (
     <>
@@ -135,6 +138,9 @@ export function GuidedQuestionView({
 
   const stressOnMount = Boolean(qaMode && qaStressTest);
   const [frameNo, setFrameNo] = useState<number>(() => (stressOnMount ? totalFrames : 0));
+  const [cinemaViewMode, setCinemaViewMode] = useState<"original" | "givens" | "step">(() =>
+    stressOnMount ? "step" : "original",
+  );
   const [solvedCheckpoints, setSolvedCheckpoints] = useState<Record<string, boolean>>({});
   const [checkpointFeedback, setCheckpointFeedback] = useState<{
     checkpointId: string;
@@ -168,6 +174,7 @@ export function GuidedQuestionView({
     const activeStress = Boolean(qaMode && qaStressTest);
     if (activeStress && !prevStressRef.current) {
       setFrameNo(totalFrames);
+      setCinemaViewMode("step");
       setRevealMarksNonce((n) => n + 1);
     }
     prevStressRef.current = activeStress;
@@ -219,9 +226,9 @@ export function GuidedQuestionView({
               ? "先完成上半場的「動動腦」小提問，即可解鎖後續步驟！"
               : "Answer the quick checkpoint first to unlock the next steps!",
           );
-          // Snap right onto the checkpoint frame so the student sees it immediately
           if (frameNo < firstUnsolvedCheckpointFrameNo) {
             setFrameNo(firstUnsolvedCheckpointFrameNo);
+            setCinemaViewMode("step");
             setRevealMarksNonce((n) => n + 1);
           }
           return;
@@ -243,6 +250,7 @@ export function GuidedQuestionView({
       setLockNotice(null);
       setStemHoverId(null);
       setFrameNo(clamped);
+      setCinemaViewMode(clamped > 0 ? "step" : "original");
       if (clamped > 0) {
         setRevealMarksNonce((n) => n + 1);
       }
@@ -283,6 +291,7 @@ export function GuidedQuestionView({
         if (autoAdvanceTimerRef.current) window.clearTimeout(autoAdvanceTimerRef.current);
         autoAdvanceTimerRef.current = window.setTimeout(() => {
           setFrameNo((prev) => Math.min(totalFrames, prev + 1));
+          setCinemaViewMode("step");
           setCheckpointFeedback(null);
           setRevealMarksNonce((n) => n + 1);
         }, 700);
@@ -339,19 +348,52 @@ export function GuidedQuestionView({
     [frames],
   );
 
-  // Active auxiliary ops unlocked up to current frameNo (Frame 0 -> empty; scrubbing backwards rewinds!)
+  // Pure stem givens ONLY (for [📌 標出已知] — strictly zero aux lines, zero deductions!)
+  const pureGivensPersistentItems = useMemo<PersistentOverlayItem[]>(() => {
+    const out: PersistentOverlayItem[] = [];
+    for (const [gid, spec] of Object.entries(prototype.givenHighlights)) {
+      out.push({
+        id: `given-${gid}`,
+        highlightId: spec.id,
+        overlay: {
+          polygons: spec.polygons,
+          segments: spec.segments,
+          angles: spec.angles,
+          circleArcs: spec.circleArcs,
+          points: spec.points,
+        },
+      });
+    }
+    const tgt = prototype.targetHighlight;
+    out.push({
+      id: `given-${tgt.id}`,
+      highlightId: tgt.id,
+      overlay: {
+        polygons: tgt.polygons,
+        segments: tgt.segments,
+        angles: tgt.angles,
+        circleArcs: tgt.circleArcs,
+        points: tgt.points,
+      },
+    });
+    return out;
+  }, [prototype.givenHighlights, prototype.targetHighlight]);
+
+  // Active auxiliary ops unlocked up to current frameNo (only in "step" mode — NEVER in "original" or "givens"!)
   const activeMarkOps = useMemo(() => {
-    if (frameNo <= 0) return [];
+    if (frameNo <= 0 || cinemaViewMode !== "step") return [];
     return dedupeAuxOps(frames.slice(0, frameNo).flatMap((f) => f.unlockAuxOps || []));
-  }, [frames, frameNo]);
+  }, [frames, frameNo, cinemaViewMode]);
 
   const auxSegmentCount = useMemo(
     () => activeMarkOps.filter((op) => op.op === "addSegment").length,
     [activeMarkOps],
   );
 
-  // Cumulative persistent overlays from Frame 1..frameNo (automatically rewinds on scrub back!)
+  // Cumulative persistent overlays: pure givens in "givens" mode, Frame 1..frameNo in "step" mode, empty in "original"
   const persistentItems = useMemo<PersistentOverlayItem[]>(() => {
+    if (cinemaViewMode === "original") return [];
+    if (cinemaViewMode === "givens") return pureGivensPersistentItems;
     if (frameNo <= 0) return [];
     const out: PersistentOverlayItem[] = [];
     for (let i = 0; i < frameNo; i += 1) {
@@ -365,9 +407,9 @@ export function GuidedQuestionView({
       });
     }
     return out;
-  }, [frames, frameNo]);
+  }, [frames, frameNo, cinemaViewMode, pureGivensPersistentItems]);
 
-  // Active highlight: stem hover takes strict priority with pure givenHighlight (NEVER future steps!)
+  // Active highlight: stem hover takes strict priority with pure givenHighlight; otherwise shown only in "step" mode
   const activeHighlight = useMemo(() => {
     if (stemHoverId === "__target__") {
       return prototype.targetHighlight;
@@ -375,26 +417,28 @@ export function GuidedQuestionView({
     if (stemHoverId && prototype.givenHighlights[stemHoverId]) {
       return prototype.givenHighlights[stemHoverId];
     }
+    if (cinemaViewMode !== "step") return null;
     return currentFrame ? currentFrame.highlight : null;
-  }, [stemHoverId, prototype.targetHighlight, prototype.givenHighlights, currentFrame]);
+  }, [stemHoverId, prototype.targetHighlight, prototype.givenHighlights, cinemaViewMode, currentFrame]);
 
-  // Single active floating callout bubble (hidden during stem hover or on Frame 0)
+  // Docked outer theorem plaque (hidden during stem hover or when peeking Original / Givens-Only)
   const activeCallout = useMemo(() => {
-    if (stemHoverId || !currentFrame) return null;
+    if (stemHoverId || cinemaViewMode !== "step" || !currentFrame) return null;
     return buildCinemaCallout(currentFrame.callout, studyLangMode);
-  }, [stemHoverId, currentFrame, studyLangMode]);
+  }, [stemHoverId, cinemaViewMode, currentFrame, studyLangMode]);
 
-  const canvasStage = stemHoverId
-    ? "setup"
-    : currentFrame
-      ? currentFrame.phase === "solve"
-        ? "solve"
+  const canvasStage =
+    stemHoverId || cinemaViewMode !== "step"
+      ? "setup"
+      : currentFrame
+        ? currentFrame.phase === "solve"
+          ? "solve"
+          : prototype.strategy === "ratio-area"
+            ? "ratio-scale"
+            : "setup"
         : prototype.strategy === "ratio-area"
           ? "ratio-scale"
-          : "setup"
-      : prototype.strategy === "ratio-area"
-        ? "ratio-scale"
-        : "setup";
+          : "setup";
 
   const choices = useMemo(
     () =>
@@ -618,6 +662,10 @@ export function GuidedQuestionView({
           locale={explainLocale}
           labelLocale={explainLocale}
           cinemaMode
+          cinemaViewMode={cinemaViewMode}
+          onCinemaViewModeChange={setCinemaViewMode}
+          hasStepLayer={frameNo > 0}
+          givenMarkCount={pureGivensPersistentItems.length}
           defaultShowMarks={stressOnMount}
           revealMarksNonce={revealMarksNonce}
           qaMode={qaMode}
@@ -627,7 +675,7 @@ export function GuidedQuestionView({
         />
       </section>
 
-      {/* ── BAND 3 (~18%): Movie Subtitle + Formula + 2-Segment Playback Bar ─ */}
+      {/* ── BAND 3 (~18%): Movie Subtitle + KaTeX Formula + 2-Segment Playback Bar ─ */}
       <section
         data-testid="cinema-bottom-console"
         className="shrink-0 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 shadow-2xs"
@@ -635,7 +683,7 @@ export function GuidedQuestionView({
         {/* Fixed-height Subtitle / Checkpoint Row */}
         <div
           data-testid="cinema-subtitle-area"
-          className="flex min-h-[56px] flex-col justify-center gap-1"
+          className="flex min-h-[58px] flex-col justify-center gap-1"
         >
           {frameNo === 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -646,14 +694,14 @@ export function GuidedQuestionView({
                   </span>
                   <p className="text-[13.5px] font-medium text-slate-800">
                     {zh
-                      ? "先觀察原題圖形，移過上方螢光句可對應已知條件，準備好即按「開始推演」！"
-                      : "Inspect the clean original diagram first. Hover givens above, then press Start!"}
+                      ? "先觀察原題圖形，可點左上「標出已知」或「試試看」自己先畫畫，準備好按「開始推演」！"
+                      : "Inspect the clean figure first — click Mark Givens or Try it to sketch, then press Start!"}
                   </p>
                 </div>
                 <p className="text-[11.5px] text-slate-500">
                   {zh
-                    ? "全程像看微電影逐幀推演：上半場只建思路／比例尺（零劇透），下半場才順推計算 · 支援鍵盤 ← / →"
-                    : "Step through like a short film: Part 1 builds the plan/scale (zero spoilers), Part 2 solves forward · Keys: ← / →"}
+                    ? "上半場只做思路佈局／建比例尺（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
+                    : "Part 1 builds the plan/scale (zero spoilers), Part 2 solves forward · Keys: ← / →"}
                 </p>
               </div>
             </div>
@@ -677,7 +725,7 @@ export function GuidedQuestionView({
                         : "bg-rose-100 text-rose-800",
                     )}
                   >
-                    {checkpointFeedback.hint}
+                    <CinemaFormulaText text={checkpointFeedback.hint} />
                   </span>
                 ) : null}
               </div>
@@ -753,24 +801,24 @@ export function GuidedQuestionView({
               {currentFrame.visualRatioAlign ? (
                 <div
                   data-testid="cinema-ratio-align"
-                  className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[13px] font-semibold text-slate-900"
+                  className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-slate-900"
                 >
                   {currentFrame.visualRatioAlign.map((row, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-slate-50 px-2 py-0.5 ring-1 ring-slate-200/80"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-slate-50 px-2.5 py-0.5 ring-1 ring-slate-200/80"
                     >
-                      <span>{row.left}</span>
-                      <span className="rounded bg-amber-100 px-1.5 py-0.2 text-[11px] font-bold text-amber-900">
-                        {row.multiplier} →
+                      <RichMathText text={`$${row.left}$`} />
+                      <span className="rounded bg-amber-100 px-1.5 py-0.2 text-[11.5px] font-bold text-amber-900">
+                        <RichMathText text={`$${row.multiplier} \\longrightarrow$`} />
                       </span>
-                      <span>
+                      <span className="inline-flex items-center gap-0.5">
                         {row.right.split(row.highlightToken).map((part, pIdx, arr) => (
-                          <span key={pIdx}>
-                            {part}
+                          <span key={pIdx} className="inline-flex items-center">
+                            {part ? <RichMathText text={`$${part}$`} /> : null}
                             {pIdx < arr.length - 1 ? (
-                              <span className="rounded bg-cyan-100 px-1 font-bold text-cyan-900">
-                                {row.highlightToken}
+                              <span className="mx-0.5 rounded bg-cyan-100 px-1 font-semibold text-cyan-900">
+                                <RichMathText text={`$${row.highlightToken}$`} />
                               </span>
                             ) : null}
                           </span>
@@ -780,12 +828,12 @@ export function GuidedQuestionView({
                   ))}
                 </div>
               ) : currentFrame.formula ? (
-                <p
+                <div
                   data-testid="cinema-formula-line"
-                  className="font-mono text-[13.5px] font-bold text-slate-950 sm:text-[14.5px]"
+                  className="text-[14px] leading-snug text-slate-950 sm:text-[15px]"
                 >
                   <CinemaFormulaText text={currentFrame.formula[explainLocale]} />
-                </p>
+                </div>
               ) : null}
             </div>
           ) : null}
@@ -1080,9 +1128,9 @@ export function GuidedQuestionView({
                     ) : null}
                   </div>
                   {frame.formula ? (
-                    <p className="mt-1 font-mono text-[13.5px] font-bold text-slate-950">
+                    <div className="mt-1 text-[14px] text-slate-950">
                       <CinemaFormulaText text={frame.formula[explainLocale]} />
-                    </p>
+                    </div>
                   ) : null}
                 </li>
               ))}

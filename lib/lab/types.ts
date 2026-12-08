@@ -62,6 +62,32 @@ export type HighlightPoint = {
   dotHidden?: boolean;
 };
 
+export type HighlightArrowAnchor =
+  | { kind: "point"; id: string; offset?: [number, number] }
+  | {
+      kind: "angle";
+      vertex: string;
+      arm1: string;
+      arm2: string;
+      radius?: number;
+      reflex?: boolean;
+      offset?: [number, number];
+    }
+  | { kind: "polygon"; points: string[]; offset?: [number, number] }
+  | { kind: "segment"; a: string; b: string; offset?: [number, number] };
+
+export type HighlightArrow = {
+  from: HighlightArrowAnchor;
+  to: HighlightArrowAnchor;
+  tone: HighlightTone;
+  /** Dashed for backwards planning (Part 1); solid for forward value/area transfer (Part 2) */
+  dashed?: boolean;
+  /** Perpendicular curve bow in SVG viewBox px (positive bends left of from->to, negative bends right) */
+  curve?: number;
+  label?: LabLabel;
+  labelOffset?: [number, number];
+};
+
 export type HighlightSpec = {
   id: string;
   caption: LabLocaleText;
@@ -70,6 +96,7 @@ export type HighlightSpec = {
   angles?: HighlightAngle[];
   circleArcs?: HighlightCircleArc[];
   points?: HighlightPoint[];
+  arrows?: HighlightArrow[];
   calloutOffset?: [number, number];
 };
 
@@ -81,6 +108,7 @@ export type ResolvedOverlaySpec = {
   angles?: Array<Omit<HighlightAngle, "label"> & { label?: string }>;
   circleArcs?: Array<Omit<HighlightCircleArc, "label"> & { label?: string }>;
   points?: Array<Omit<HighlightPoint, "label"> & { label?: string }>;
+  arrows?: Array<Omit<HighlightArrow, "label"> & { label?: string }>;
   calloutOffset?: [number, number];
 };
 
@@ -103,7 +131,7 @@ export type CinemaCallout = {
   /**
    * Standard geometry theorem reason.
    * - `中文` mode: single line `zh`
-   * - `英題中解` mode: deliberate 2-line bilingual bubble (`zh` bold + smaller muted HKEAA `en`)
+   * - `英題中解` mode: deliberate 2-line bilingual plaque (`zh` bold + smaller muted HKEAA `en`)
    * - `EN` mode: single line `en`
    */
   theorem?: {
@@ -116,6 +144,8 @@ export type CinemaCallout = {
    */
   custom?: LabLocaleText;
   tone: HighlightTone;
+  /** Preferred side for outer fixed theorem plaque (defaults to "right") */
+  dockSide?: "right" | "left";
   calloutOffset?: [number, number];
 };
 

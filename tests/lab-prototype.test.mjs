@@ -6,6 +6,7 @@ import { buildLabFigureModel, computeLabCrop, computeLabPoints } from "../lib/la
 import { extractAllowedGivenNumbers, isComputedNumericLabel, resolveOverlayForLocale } from "../lib/lab/highlight-sanitize.ts";
 import { LAB_PROTOTYPES } from "../lib/lab/prototypes.ts";
 import { terminologyWarnings } from "../lib/lab/syllabus.ts";
+import { renderRichMathHtml } from "../lib/math/rich-math.ts";
 
 const CJK_RE = /[\u3400-\u9fff]/;
 
@@ -184,6 +185,19 @@ test("STRICT zero-CJK-in-EN gate across every English field and English diagram 
   }
 });
 
+function collectArrowVertexRefs(spec) {
+  const ids = [];
+  for (const arr of spec.arrows || []) {
+    for (const anchor of [arr.from, arr.to]) {
+      if (anchor.kind === "point") ids.push(anchor.id);
+      else if (anchor.kind === "segment") ids.push(anchor.a, anchor.b);
+      else if (anchor.kind === "polygon") ids.push(...anchor.points);
+      else if (anchor.kind === "angle") ids.push(anchor.vertex, anchor.arm1, anchor.arm2);
+    }
+  }
+  return ids;
+}
+
 test("every referenced vertex exists in Simple-Diagram figure and zero forbidden terms appear", () => {
   const bankById = loadBankMap();
 
@@ -203,8 +217,46 @@ test("every referenced vertex exists in Simple-Diagram figure and zero forbidden
       ...proto.frames.map((f) => f.persistOverlay).filter(Boolean),
     ];
     for (const spec of allSpecs) {
-      for (const id of collectVertexRefs(spec)) {
+      for (const id of [...collectVertexRefs(spec), ...collectArrowVertexRefs(spec)]) {
         assert.ok(pts[id], `${proto.id} references unknown vertex "${id}"`);
+      }
+    }
+
+    for (const frame of proto.frames) {
+      // Strict 1-theorem-per-frame atomicity (no "+" combining two theorems in one frame)
+      if (frame.callout?.theorem) {
+        assert.equal(
+          frame.callout.theorem.zh.includes("+"),
+          false,
+          `${proto.id} frame ${frame.id} combines 2 theorems in 1 frame: ${frame.callout.theorem.zh}`,
+        );
+      }
+      // Relation arrow guardrail: max 2 arrows per frame, zero CJK in EN arrow labels
+      const arrows = frame.highlight.arrows || [];
+      assert.ok(
+        arrows.length <= 2,
+        `${proto.id} frame ${frame.id} has ${arrows.length} arrows (max 2)`,
+      );
+      for (const arr of arrows) {
+        if (arr.label && typeof arr.label === "object") {
+          assert.equal(
+            CJK_RE.test(arr.label.en),
+            false,
+            `${proto.id} frame ${frame.id} arrow label leaked CJK in EN: ${arr.label.en}`,
+          );
+        }
+      }
+      // KaTeX formula rendering validity (both zh-HK and en)
+      if (frame.formula) {
+        for (const loc of ["zh-HK", "en"]) {
+          const html = renderRichMathHtml(frame.formula[loc]);
+          assert.ok(html.length > 0, `${proto.id} frame ${frame.id} formula.${loc} rendered empty`);
+          assert.equal(
+            html.includes("katex-error"),
+            false,
+            `${proto.id} frame ${frame.id} formula.${loc} has KaTeX error: ${frame.formula[loc]}`,
+          );
+        }
       }
     }
 

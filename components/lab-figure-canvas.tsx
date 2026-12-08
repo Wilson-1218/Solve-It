@@ -18,6 +18,7 @@ import {
   Layers,
   Pen,
   Pencil,
+  Pin,
   PinOff,
   RotateCcw,
   Ruler,
@@ -62,6 +63,7 @@ import {
   type SketchTool,
 } from "@/lib/lab/sketch-utils";
 import type {
+  HighlightArrowAnchor,
   HighlightSpec,
   HighlightTone,
   LabOverlaySpec,
@@ -769,6 +771,152 @@ function OverlayElements({
           </g>
         );
       })}
+
+      {(spec.arrows || []).map((arrow, index) => {
+        const resolveAnchor = (anchor: HighlightArrowAnchor): LabPoint2D | null => {
+          const dx = anchor.offset?.[0] || 0;
+          const dy = anchor.offset?.[1] || 0;
+          if (anchor.kind === "point") {
+            const p = pts[anchor.id];
+            return p ? { x: p.x + dx, y: p.y + dy } : null;
+          }
+          if (anchor.kind === "segment") {
+            const a = pts[anchor.a];
+            const b = pts[anchor.b];
+            if (!a || !b) return null;
+            const m = segmentMidpoint(a, b);
+            return { x: m.x + dx, y: m.y + dy };
+          }
+          if (anchor.kind === "polygon") {
+            const coords = anchor.points
+              .map((id) => pts[id])
+              .filter((p): p is LabPoint2D => Boolean(p));
+            if (coords.length < 3) return null;
+            const c = polygonCentroid(coords);
+            return { x: c.x + dx, y: c.y + dy };
+          }
+          const v = pts[anchor.vertex];
+          const a1 = pts[anchor.arm1];
+          const a2 = pts[anchor.arm2];
+          if (!v || !a1 || !a2) return null;
+          const geom = angleWedgeGeometry(
+            v,
+            a1,
+            a2,
+            anchor.radius ?? 30,
+            18,
+            Boolean(anchor.reflex),
+          );
+          return { x: geom.labelX + dx, y: geom.labelY + dy };
+        };
+
+        const p0Raw = resolveAnchor(arrow.from);
+        const p2Raw = resolveAnchor(arrow.to);
+        if (!p0Raw || !p2Raw) return null;
+
+        const chordDx = p2Raw.x - p0Raw.x;
+        const chordDy = p2Raw.y - p0Raw.y;
+        const chordLen = Math.hypot(chordDx, chordDy);
+        if (chordLen < 12) return null;
+
+        const ux = chordDx / chordLen;
+        const uy = chordDy / chordLen;
+        const nx = -uy;
+        const ny = ux;
+        const bow = arrow.curve ?? 36;
+
+        // Midpoint control point bowed perpendicular to chord
+        const cx = (p0Raw.x + p2Raw.x) / 2 + nx * bow;
+        const cy = (p0Raw.y + p2Raw.y) / 2 + ny * bow;
+
+        // Trim endpoints along initial/final tangents so arrow doesn't collide with angle labels
+        const startTx = cx - p0Raw.x;
+        const startTy = cy - p0Raw.y;
+        const startTLen = Math.hypot(startTx, startTy) || 1;
+        const padStart = Math.min(18, chordLen * 0.16);
+        const x0 = p0Raw.x + (startTx / startTLen) * padStart;
+        const y0 = p0Raw.y + (startTy / startTLen) * padStart;
+
+        const endTx = p2Raw.x - cx;
+        const endTy = p2Raw.y - cy;
+        const endTLen = Math.hypot(endTx, endTy) || 1;
+        const padEnd = Math.min(20, chordLen * 0.18);
+        const x2 = p2Raw.x - (endTx / endTLen) * padEnd;
+        const y2 = p2Raw.y - (endTy / endTLen) * padEnd;
+
+        // Crisp filled arrowhead triangle aligned to exact end tangent
+        const headLen = 9.5;
+        const headHalfW = 4.6;
+        const etx = endTx / endTLen;
+        const ety = endTy / endTLen;
+        const bx = x2 - etx * headLen;
+        const by = y2 - ety * headLen;
+        const leftX = bx - ety * headHalfW;
+        const leftY = by + etx * headHalfW;
+        const rightX = bx + ety * headHalfW;
+        const rightY = by - etx * headHalfW;
+
+        // Quadratic Bézier midpoint Q(0.5) for optional tiny relation badge
+        const midX = 0.25 * x0 + 0.5 * cx + 0.25 * x2 + (arrow.labelOffset?.[0] || 0);
+        const midY = 0.25 * y0 + 0.5 * cy + 0.25 * y2 + (arrow.labelOffset?.[1] || 0);
+        const style = TONE_STYLE[arrow.tone];
+        const pathD = `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+        const badgeW = arrow.label ? Math.max(30, estimatePillWidth(arrow.label) - 8) : 0;
+
+        return (
+          <g key={`${keyPrefix}-arrow-${index}`} className="lab-relation-arrow" data-testid="lab-relation-arrow">
+            <path
+              d={pathD}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth={5.2}
+              strokeOpacity={0.82}
+              strokeLinecap="round"
+            />
+            <path
+              d={pathD}
+              fill="none"
+              stroke={style.ink}
+              strokeWidth={2.3}
+              strokeDasharray={arrow.dashed ? "6 4" : undefined}
+              strokeLinecap="round"
+            />
+            <polygon
+              points={`${x2.toFixed(1)},${y2.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`}
+              fill={style.ink}
+              stroke="#ffffff"
+              strokeWidth={1}
+              strokeLinejoin="round"
+            />
+            {arrow.label ? (
+              <g transform={`translate(${midX.toFixed(1)}, ${midY.toFixed(1)})`}>
+                <rect
+                  x={-badgeW / 2}
+                  y={-8.5}
+                  width={badgeW}
+                  height={17}
+                  rx={8.5}
+                  fill="#ffffff"
+                  fillOpacity={0.96}
+                  stroke={style.ink}
+                  strokeWidth={1.3}
+                />
+                <text
+                  x={0}
+                  y={0.5}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  fontSize={10}
+                  fontWeight={700}
+                >
+                  {renderSvgLabel(arrow.label, 10)}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
     </>
   );
 }
@@ -789,6 +937,10 @@ export function LabFigureCanvas({
   locale,
   labelLocale,
   cinemaMode = false,
+  cinemaViewMode,
+  onCinemaViewModeChange,
+  hasStepLayer = false,
+  givenMarkCount = 0,
   defaultShowMarks = false,
   revealMarksNonce = 0,
   qaMode = false,
@@ -811,6 +963,10 @@ export function LabFigureCanvas({
   locale: "zh-HK" | "en";
   labelLocale?: "zh-HK" | "en";
   cinemaMode?: boolean;
+  cinemaViewMode?: "original" | "givens" | "step";
+  onCinemaViewModeChange?: (mode: "original" | "givens" | "step") => void;
+  hasStepLayer?: boolean;
+  givenMarkCount?: number;
   defaultShowMarks?: boolean;
   revealMarksNonce?: number;
   qaMode?: boolean;
@@ -837,12 +993,14 @@ export function LabFigureCanvas({
   );
 
   const showMarks =
-    totalMarkCount > 0 &&
-    !(
-      userCleanSelection !== null &&
-      userCleanSelection.markCount === totalMarkCount &&
-      userCleanSelection.revealNonce === revealMarksNonce
-    );
+    cinemaMode && cinemaViewMode !== undefined
+      ? cinemaViewMode !== "original" && totalMarkCount > 0
+      : totalMarkCount > 0 &&
+        !(
+          userCleanSelection !== null &&
+          userCleanSelection.markCount === totalMarkCount &&
+          userCleanSelection.revealNonce === revealMarksNonce
+        );
 
   const fixedCrop = useMemo(
     () => computeLabCrop(templateOps, allPossibleMarkOps),
@@ -1652,44 +1810,126 @@ export function LabFigureCanvas({
     >
       <div className="flex shrink-0 flex-nowrap items-center justify-between gap-2 overflow-x-auto">
         <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            aria-pressed={!showMarks}
-            className={cn(
-              "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
-              !showMarks
-                ? "border-[#111827] bg-[#111827] text-white"
-                : "border-border bg-white text-foreground hover:bg-muted",
-            )}
-            onClick={() =>
-              setUserCleanSelection({
-                markCount: totalMarkCount,
-                revealNonce: revealMarksNonce,
-              })
-            }
-          >
-            <Eye className="size-3.5" aria-hidden="true" />
-            {zh ? "原題圖" : "Original"}
-          </button>
-          <button
-            type="button"
-            disabled={totalMarkCount === 0}
-            aria-pressed={showMarks}
-            className={cn(
-              "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
-              showMarks
-                ? auxLineCount > 0
-                  ? "border-[#059669] bg-[#059669] text-white"
-                  : "border-[#2563eb] bg-[#2563eb] text-white"
-                : auxLineCount > 0
-                  ? "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]"
-                  : "border-[#bfdbfe] bg-white text-[#1d4ed8] hover:bg-[#eff6ff]",
-            )}
-            onClick={() => setUserCleanSelection(null)}
-          >
-            <Layers className="size-3.5" aria-hidden="true" />
-            {markedLabel}
-          </button>
+          {cinemaMode && cinemaViewMode !== undefined && onCinemaViewModeChange ? (
+            <>
+              <button
+                type="button"
+                data-testid="lab-view-original"
+                aria-pressed={cinemaViewMode === "original"}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
+                  cinemaViewMode === "original"
+                    ? "border-[#111827] bg-[#111827] text-white"
+                    : "border-border bg-white text-foreground hover:bg-muted",
+                )}
+                onClick={() => onCinemaViewModeChange("original")}
+              >
+                <Eye className="size-3.5" aria-hidden="true" />
+                {zh ? "原題圖" : "Original"}
+              </button>
+              <button
+                type="button"
+                data-testid="lab-view-givens"
+                disabled={givenMarkCount === 0}
+                aria-pressed={cinemaViewMode === "givens"}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+                  cinemaViewMode === "givens"
+                    ? "border-[#2563eb] bg-[#2563eb] text-white"
+                    : "border-[#bfdbfe] bg-[#eff6ff]/70 text-[#1d4ed8] hover:bg-[#dbeafe]/80",
+                )}
+                onClick={() =>
+                  onCinemaViewModeChange(
+                    cinemaViewMode === "givens"
+                      ? hasStepLayer
+                        ? "step"
+                        : "original"
+                      : "givens",
+                  )
+                }
+                title={
+                  zh
+                    ? "一鍵標出題幹純已知條件（絕不含輔助線或推理結果）"
+                    : "Pin pure given conditions from the stem (zero spoilers)"
+                }
+              >
+                <Pin className="size-3" aria-hidden="true" />
+                {hasStepLayer
+                  ? zh
+                    ? "只看已知"
+                    : "Givens Only"
+                  : zh
+                    ? "標出已知"
+                    : "Mark Givens"}
+              </button>
+              {hasStepLayer ? (
+                <button
+                  type="button"
+                  data-testid="lab-view-step"
+                  aria-pressed={cinemaViewMode === "step"}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
+                    cinemaViewMode === "step"
+                      ? auxLineCount > 0
+                        ? "border-[#059669] bg-[#059669] text-white"
+                        : "border-[#4f46e5] bg-[#4f46e5] text-white"
+                      : "border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50",
+                  )}
+                  onClick={() => onCinemaViewModeChange("step")}
+                >
+                  <Layers className="size-3.5" aria-hidden="true" />
+                  {auxLineCount > 0
+                    ? zh
+                      ? `步驟＋輔助線 (${auxLineCount})`
+                      : `Step + Aux (${auxLineCount})`
+                    : zh
+                      ? "步驟圖層"
+                      : "Step View"}
+                </button>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                aria-pressed={!showMarks}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
+                  !showMarks
+                    ? "border-[#111827] bg-[#111827] text-white"
+                    : "border-border bg-white text-foreground hover:bg-muted",
+                )}
+                onClick={() =>
+                  setUserCleanSelection({
+                    markCount: totalMarkCount,
+                    revealNonce: revealMarksNonce,
+                  })
+                }
+              >
+                <Eye className="size-3.5" aria-hidden="true" />
+                {zh ? "原題圖" : "Original"}
+              </button>
+              <button
+                type="button"
+                disabled={totalMarkCount === 0}
+                aria-pressed={showMarks}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+                  showMarks
+                    ? auxLineCount > 0
+                      ? "border-[#059669] bg-[#059669] text-white"
+                      : "border-[#2563eb] bg-[#2563eb] text-white"
+                    : auxLineCount > 0
+                      ? "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]"
+                      : "border-[#bfdbfe] bg-white text-[#1d4ed8] hover:bg-[#eff6ff]",
+                )}
+                onClick={() => setUserCleanSelection(null)}
+              >
+                <Layers className="size-3.5" aria-hidden="true" />
+                {markedLabel}
+              </button>
+            </>
+          )}
           {ratioScaleCount > 0 ? (
             <button
               type="button"
@@ -1854,9 +2094,15 @@ export function LabFigureCanvas({
         {sketchMode ? (
           <div
             data-testid="lab-sketch-toolbar"
+            data-orientation={cinemaMode ? "vertical" : "horizontal"}
             onPointerDown={(event) => event.stopPropagation()}
             onPointerMove={(event) => event.stopPropagation()}
-            className="absolute top-2 left-1/2 z-10 flex w-max max-w-[calc(100%-16px)] -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-full border border-slate-200 bg-white/95 px-2 py-1 shadow-sm backdrop-blur-xs sm:flex-nowrap"
+            className={cn(
+              "absolute z-20 flex items-center gap-1 border border-slate-200 bg-white/95 shadow-sm backdrop-blur-xs",
+              cinemaMode
+                ? "top-1/2 left-3 -translate-y-1/2 flex-col rounded-2xl p-1.5"
+                : "top-2 left-1/2 w-max max-w-[calc(100%-16px)] -translate-x-1/2 flex-wrap justify-center rounded-full px-2 py-1 sm:flex-nowrap",
+            )}
           >
             <button
               type="button"
@@ -1864,15 +2110,17 @@ export function LabFigureCanvas({
               aria-pressed={sketchTool === "pen"}
               onClick={() => selectDrawTool("pen")}
               className={cn(
-                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
+                "inline-flex items-center justify-center gap-1 font-medium transition-colors",
+                cinemaMode ? "size-8 rounded-xl" : "h-7 rounded-full px-2.5 text-xs",
                 sketchTool === "pen"
                   ? "bg-slate-900 text-white"
                   : "text-slate-700 hover:bg-slate-100",
               )}
-              title={zh ? "自由畫筆" : "Freehand pen"}
+              title={zh ? "自由手繪筆跡" : "Freehand pen"}
+              aria-label={zh ? "自由畫" : "Pen"}
             >
               <Pen className="size-3.5" aria-hidden="true" />
-              <span>{zh ? "自由畫" : "Pen"}</span>
+              {!cinemaMode ? <span>{zh ? "自由畫" : "Pen"}</span> : null}
             </button>
             <button
               type="button"
@@ -1880,15 +2128,17 @@ export function LabFigureCanvas({
               aria-pressed={sketchTool === "line"}
               onClick={() => selectDrawTool("line")}
               className={cn(
-                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
+                "inline-flex items-center justify-center gap-1 font-medium transition-colors",
+                cinemaMode ? "size-8 rounded-xl" : "h-7 rounded-full px-2.5 text-xs",
                 sketchTool === "line"
                   ? "bg-slate-900 text-white"
                   : "text-slate-700 hover:bg-slate-100",
               )}
-              title={zh ? "直線工具（靠近頂點會自動吸附）" : "Straight line (snaps to vertices)"}
+              title={zh ? "直線工具（靠近頂點自動吸附）" : "Straight line (snaps to vertices)"}
+              aria-label={zh ? "直線" : "Line"}
             >
               <Slash className="size-3.5" aria-hidden="true" />
-              <span>{zh ? "直線" : "Line"}</span>
+              {!cinemaMode ? <span>{zh ? "直線" : "Line"}</span> : null}
             </button>
             <button
               type="button"
@@ -1896,18 +2146,23 @@ export function LabFigureCanvas({
               aria-pressed={sketchTool === "eraser"}
               onClick={() => selectDrawTool("eraser")}
               className={cn(
-                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
+                "inline-flex items-center justify-center gap-1 font-medium transition-colors",
+                cinemaMode ? "size-8 rounded-xl" : "h-7 rounded-full px-2.5 text-xs",
                 sketchTool === "eraser"
                   ? "bg-slate-900 text-white"
                   : "text-slate-700 hover:bg-slate-100",
               )}
               title={zh ? "橡皮擦（點擊或劃過筆跡即可擦除）" : "Rubber / eraser (click or swipe strokes)"}
+              aria-label={zh ? "橡皮擦" : "Rubber"}
             >
               <Eraser className="size-3.5" aria-hidden="true" />
-              <span>{zh ? "橡皮擦" : "Rubber"}</span>
+              {!cinemaMode ? <span>{zh ? "橡皮擦" : "Rubber"}</span> : null}
             </button>
 
-            <span className="mx-0.5 h-4 w-px bg-slate-200" aria-hidden="true" />
+            <span
+              className={cn("bg-slate-200", cinemaMode ? "my-0.5 h-px w-5" : "mx-0.5 h-4 w-px")}
+              aria-hidden="true"
+            />
 
             {(["black", "orange", "green"] as const).map((colorKey) => {
               const info = SKETCH_COLORS[colorKey];
@@ -1918,6 +2173,7 @@ export function LabFigureCanvas({
                   type="button"
                   data-testid={`sketch-color-${colorKey}`}
                   aria-label={zh ? info.zh : info.en}
+                  title={zh ? info.zh : info.en}
                   aria-pressed={isSelected}
                   onClick={() => selectColor(colorKey)}
                   className={cn(
@@ -1936,14 +2192,20 @@ export function LabFigureCanvas({
               );
             })}
 
-            <span className="mx-0.5 h-4 w-px bg-slate-200" aria-hidden="true" />
+            <span
+              className={cn("bg-slate-200", cinemaMode ? "my-0.5 h-px w-5" : "mx-0.5 h-4 w-px")}
+              aria-hidden="true"
+            />
 
             <button
               type="button"
               data-testid="sketch-undo"
               disabled={history.length === 0}
               onClick={handleUndo}
-              className="inline-flex size-7 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
+              className={cn(
+                "inline-flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35",
+                cinemaMode ? "size-8 rounded-xl" : "size-7 rounded-full",
+              )}
               aria-label={zh ? "復原上一步" : "Undo"}
               title={zh ? "復原 (Ctrl/Cmd+Z)" : "Undo (Ctrl/Cmd+Z)"}
             >
@@ -1954,7 +2216,10 @@ export function LabFigureCanvas({
               data-testid="sketch-clear"
               disabled={strokes.length === 0}
               onClick={handleClearSketch}
-              className="inline-flex size-7 items-center justify-center rounded-full text-slate-700 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-35"
+              className={cn(
+                "inline-flex items-center justify-center text-slate-700 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-35",
+                cinemaMode ? "size-8 rounded-xl" : "size-7 rounded-full",
+              )}
               aria-label={zh ? "清空草稿" : "Clear sketch"}
               title={zh ? "清空全部筆跡" : "Clear all strokes"}
             >
@@ -1964,12 +2229,72 @@ export function LabFigureCanvas({
               type="button"
               data-testid="sketch-done"
               onClick={toggleSketchMode}
-              className="inline-flex h-7 items-center gap-1 rounded-full bg-emerald-700 px-2.5 text-xs font-medium text-white hover:bg-emerald-800"
+              title={zh ? "完成草稿" : "Done sketching"}
+              aria-label={zh ? "完成" : "Done"}
+              className={cn(
+                "inline-flex items-center justify-center gap-1 bg-emerald-700 font-medium text-white hover:bg-emerald-800",
+                cinemaMode ? "size-8 rounded-xl" : "h-7 rounded-full px-2.5 text-xs",
+              )}
             >
               <Check className="size-3.5" aria-hidden="true" />
-              <span>{zh ? "完成" : "Done"}</span>
+              {!cinemaMode ? <span>{zh ? "完成" : "Done"}</span> : null}
             </button>
           </div>
+        ) : null}
+
+        {cinemaMode && callout && callout.lines.length > 0 && !(sketchMode && callout.dockSide === "left") ? (
+          <aside
+            data-testid="lab-theorem-plaque"
+            data-dock={callout.dockSide === "left" ? "left" : "right"}
+            className={cn(
+              "pointer-events-none absolute z-10 max-w-[215px] rounded-xl border bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs transition-all",
+              "max-sm:top-2 max-sm:right-2 sm:top-1/2 sm:-translate-y-1/2",
+              callout.dockSide === "left" ? "sm:left-3" : "sm:right-3",
+              callout.tone === "target"
+                ? "border-rose-200/90 border-l-[3.5px] border-l-[#e11d48] bg-[#fff1f2]/90"
+                : callout.tone === "auxiliary"
+                  ? "border-emerald-200/90 border-l-[3.5px] border-l-[#059669] bg-[#ecfdf5]/90"
+                  : callout.tone === "derived"
+                    ? "border-purple-200/90 border-l-[3.5px] border-l-[#7c3aed] bg-[#f5f3ff]/90"
+                    : "border-blue-200/90 border-l-[3.5px] border-l-[#2563eb] bg-[#eff6ff]/90",
+            )}
+          >
+            <p className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
+              {zh ? "本步依據" : "Reason"}
+            </p>
+            <p
+              data-testid="lab-callout-zh"
+              className={cn(
+                "mt-0.5 text-[13px] font-bold leading-snug",
+                callout.tone === "target"
+                  ? "text-[#be123c]"
+                  : callout.tone === "auxiliary"
+                    ? "text-[#047857]"
+                    : callout.tone === "derived"
+                      ? "text-[#6d28d9]"
+                      : "text-[#1d4ed8]",
+              )}
+            >
+              {callout.lines.join(" / ")}
+            </p>
+            {callout.subline ? (
+              <p
+                data-testid="lab-callout-en-sub"
+                className={cn(
+                  "mt-0.5 font-mono text-[11px] font-semibold leading-tight opacity-75",
+                  callout.tone === "target"
+                    ? "text-[#be123c]"
+                    : callout.tone === "auxiliary"
+                      ? "text-[#047857]"
+                      : callout.tone === "derived"
+                        ? "text-[#6d28d9]"
+                        : "text-[#1d4ed8]",
+                )}
+              >
+                {callout.subline}
+              </p>
+            ) : null}
+          </aside>
         ) : null}
 
         {sketchMode && strokes.length === 0 && !draftStroke ? (
@@ -2159,7 +2484,7 @@ export function LabFigureCanvas({
                       })}
                     </g>
                   ) : null}
-                  {callout && calloutLayout ? (
+                  {!cinemaMode && callout && calloutLayout ? (
                     <g
                       key={`callout-${normalizedHighlight.id}-${callout.text}`}
                       data-testid="lab-svg-callout"

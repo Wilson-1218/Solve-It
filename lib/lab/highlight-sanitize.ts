@@ -65,6 +65,10 @@ export function resolveOverlayForLocale(
       ...pt,
       label: resolveLabLabel(pt.label, locale),
     })),
+    arrows: spec.arrows?.map((arr) => ({
+      ...arr,
+      label: resolveLabLabel(arr.label, locale),
+    })),
   };
 }
 
@@ -249,6 +253,16 @@ export function normalizeHighlightForStage(
         maskedToQuestion: Boolean(nextLabel && nextLabel.includes("?")),
       });
       return { ...pt, tone: nextTone, label: nextLabel };
+    }),
+    arrows: localized.arrows?.map((arr) => {
+      const raw = arr.label;
+      const nextLabel = preForward
+        ? sanitizeLabelForPreForward(raw, arr.tone, allowedGivenNumbers)
+        : raw;
+      const nextTone = normalizeToneForStage(arr.tone, stage, {
+        maskedToQuestion: Boolean(nextLabel && nextLabel.includes("?")),
+      });
+      return { ...arr, tone: nextTone, label: nextLabel };
     }),
   };
 }

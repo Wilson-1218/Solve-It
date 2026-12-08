@@ -119,44 +119,80 @@ export const Q_2026_P2_Q18: LabPrototype = {
     solve: { "zh-HK": "② 面積傳遞推演", en: "② Area Propagation" },
   },
   frames: [
-    // ── Part 1: Build Pure Edge Ratio Scale (ZERO area equations!) ──────
+    // ── Part 1: Atomic Edge Ratio Scale (1 theorem / 1 move per frame, ZERO area equations!) ─
     {
-      id: "s1-sim-ebf-bda",
+      id: "s1-alt-angles",
       phase: "setup",
       subtitle: {
-        "zh-HK": "兩組平行線配對出兩對內錯角（單弧、雙弧）證出相似；且整條 BD = 2 + 3 = 5 份！",
-        en: "Two parallel pairs give matching alternate angles (single & double arcs) for AAA similarity, and BD = 2 + 3 = 5 parts!",
+        "zh-HK": "先由兩組平行線（$AB // EF$、$AD // BF$）沿對角線 $BD$ 配出兩對等角（單弧、雙弧）。",
+        en: "First use the two parallel pairs ($AB // EF$, $AD // BF$) along transversal $BD$ to match two pairs of equal angles.",
       },
       formula: {
-        "zh-HK": "△EBF ∼ △BDA (AAA) ⟹ EF : AB = BE : BD = 2 : (2 + 3) = 2 : 5",
-        en: "△EBF ∼ △BDA (AAA) ⟹ EF : AB = BE : BD = 2 : (2 + 3) = 2 : 5",
+        "zh-HK": "$\\angle BEF = \\angle ABD$（單弧），$\\;\\angle EBF = \\angle ADB$（雙弧）",
+        en: "$\\angle BEF = \\angle ABD$ (single arc), $\\;\\angle EBF = \\angle ADB$ (double arc)",
       },
       highlight: {
-        id: "h-s1-sim",
-        caption: { "zh-HK": "兩對內錯角證出 △EBF ∼ △BDA (AAA)", en: "Matching alternate angles prove △EBF ∼ △BDA (AAA)" },
-        polygons: [
-          { points: ["E", "B", "F"], tone: "secondary" },
-          { points: ["B", "D", "A"], tone: "primary", dashed: true },
-        ],
+        id: "h-s1-alt-angles",
+        caption: { "zh-HK": "兩組平行線得兩對內錯角", en: "Two parallel pairs give two pairs of alternate angles" },
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
-          { a: "E", b: "F", tone: "secondary", parallelCount: 1 },
-          { a: "A", b: "D", tone: "primary", parallelCount: 2 },
+          { a: "E", b: "F", tone: "primary", parallelCount: 1 },
+          { a: "A", b: "D", tone: "secondary", parallelCount: 2 },
           { a: "B", b: "F", tone: "secondary", parallelCount: 2 },
+          { a: "B", b: "D", tone: "primary" },
         ],
         angles: [
-          // Pair 1 (single arc, AB // EF cut by BD): ∠BEF = ∠ABD
           { vertex: "E", arm1: "B", arm2: "F", tone: "primary", radius: 22 },
           { vertex: "B", arm1: "A", arm2: "E", tone: "primary", radius: 26 },
-          // Pair 2 (double arc, AD // BF cut by BD): ∠EBF = ∠ADB
           { vertex: "B", arm1: "E", arm2: "F", tone: "secondary", radius: 32, doubleArc: true },
           { vertex: "D", arm1: "A", arm2: "E", tone: "secondary", radius: 32, doubleArc: true },
         ],
       },
       callout: {
         theorem: {
-          zh: "內錯角 + 相似三角形 (AAA)",
-          en: "alt. ∠s + AAA",
+          zh: "平行線內錯角",
+          en: "alt. ∠s, // lines",
+        },
+        tone: "primary",
+      },
+    },
+    {
+      id: "s2-sim-aaa",
+      phase: "setup",
+      subtitle: {
+        "zh-HK": "兩對角相等即證 $\\triangle EBF \\sim \\triangle BDA$；且整條 $BD = 2 + 3 = 5$ 份，得出 $EF : AB$！",
+        en: "Two equal angle pairs prove $\\triangle EBF \\sim \\triangle BDA$; with $BD = 2 + 3 = 5$ parts, we get $EF : AB$!",
+      },
+      formula: {
+        "zh-HK": "$\\triangle EBF \\sim \\triangle BDA \\Longrightarrow \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{2+3} = \\frac{2}{5}$",
+        en: "$\\triangle EBF \\sim \\triangle BDA \\Longrightarrow \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{2+3} = \\frac{2}{5}$",
+      },
+      highlight: {
+        id: "h-s2-sim-aaa",
+        caption: { "zh-HK": "AAA 相似得出 EF : AB = 2 : 5", en: "AAA similarity gives EF : AB = 2 : 5" },
+        polygons: [
+          { points: ["E", "B", "F"], tone: "secondary" },
+          { points: ["B", "D", "A"], tone: "primary", dashed: true },
+        ],
+        segments: [
+          { a: "E", b: "F", tone: "secondary" },
+          { a: "A", b: "B", tone: "primary" },
+        ],
+        arrows: [
+          {
+            from: { kind: "segment", a: "B", b: "E", offset: [-16, -12] },
+            to: { kind: "segment", a: "E", b: "F", offset: [0, -10] },
+            tone: "secondary",
+            dashed: true,
+            curve: -32,
+            label: { "zh-HK": "2 : 5", en: "2 : 5" },
+          },
+        ],
+      },
+      callout: {
+        theorem: {
+          zh: "相似三角形 (AAA)",
+          en: "AAA",
         },
         tone: "secondary",
       },
@@ -169,14 +205,14 @@ export const Q_2026_P2_Q18: LabPrototype = {
       isRatioScalePersist: true,
     },
     {
-      id: "s2-unify-checkpoint",
+      id: "s3-unify-checkpoint",
       phase: "setup",
       subtitle: {
-        "zh-HK": "手上有兩組獨立比例：EF : AB = 2 : 5 與 AB : CD = 3 : 5，需要把公共邊 AB 統一！",
-        en: "We have two separate ratios: EF : AB = 2 : 5 and AB : CD = 3 : 5. Let's unify common base AB!",
+        "zh-HK": "手上有兩組獨立比例：$EF : AB = 2 : 5$ 與 $AB : CD = 3 : 5$，準備把公共邊 $AB$ 統一！",
+        en: "We have two ratios: $EF : AB = 2 : 5$ and $AB : CD = 3 : 5$. Let's unify common base $AB$!",
       },
       highlight: {
-        id: "h-s2-unify",
+        id: "h-s3-unify",
         caption: { "zh-HK": "統一公共邊 AB 的連比", en: "Unify ratios on common base AB" },
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
@@ -185,59 +221,59 @@ export const Q_2026_P2_Q18: LabPrototype = {
         ],
       },
       callout: {
-        custom: { "zh-HK": "通分公共邊 AB", en: "Unify common side AB" },
+        custom: { "zh-HK": "通分公共邊 AB", en: "Unify common base AB" },
         tone: "primary",
       },
       checkpoint: {
         id: "cp-q18-lcm",
         prompt: {
-          "zh-HK": "動動腦：EF : AB = 2 : 5，AB : CD = 3 : 5，應把公共邊 AB 統一設為幾多 k 才免分數？",
-          en: "Think: with EF : AB = 2 : 5 and AB : CD = 3 : 5, what should common base AB be to avoid fractions?",
+          "zh-HK": "動動腦：$EF : AB = 2 : 5$，$AB : CD = 3 : 5$，應把公共邊 $AB$ 統一設為幾多 $k$ 才免分數？",
+          en: "Think: with $EF : AB = 2 : 5$ and $AB : CD = 3 : 5$, what should common base $AB$ be to avoid fractions?",
         },
         options: [
           {
             id: "opt-15k",
-            label: { "zh-HK": "設 AB = 15k（3 與 5 的最小公倍數）", en: "Let AB = 15k (LCM of 3 and 5)" },
+            label: { "zh-HK": "設 $AB = 15k$（$3$ 與 $5$ 的最小公倍數）", en: "Let $AB = 15k$ (LCM of $3$ and $5$)" },
             correct: true,
             hint: {
-              "zh-HK": "漂亮！第一組乘 3、第二組乘 5，三條平行邊即時變成整數 6k : 15k : 25k！",
-              en: "Nailed it! Multiply the first by 3 and second by 5 to get clean integers 6k : 15k : 25k!",
+              "zh-HK": "漂亮！第一組乘 $3$、第二組乘 $5$，三條平行邊即時變整數 $6k : 15k : 25k$！",
+              en: "Nailed it! Multiply the first by $3$ and second by $5$ for clean integers $6k : 15k : 25k$!",
             },
           },
           {
             id: "opt-5k",
-            label: { "zh-HK": "設 AB = 5k（因為兩邊都有 5）", en: "Let AB = 5k (both ratios contain 5)" },
+            label: { "zh-HK": "設 $AB = 5k$（因為兩邊都有 $5$）", en: "Let $AB = 5k$ (both contain $5$)" },
             correct: false,
             hint: {
-              "zh-HK": "看清楚！在 AB : CD = 3 : 5 裡 AB 佔 3 份（5 是 CD！），所以要取 AB 的 3 和 5 的公倍數。",
-              en: "Careful! In AB : CD = 3 : 5, AB is 3 parts (CD is 5), so take the LCM of 3 and 5.",
+              "zh-HK": "看清楚！在 $AB : CD = 3 : 5$ 裡 $AB$ 佔 $3$ 份（$5$ 是 $CD$！），要取 $3$ 和 $5$ 的公倍數。",
+              en: "Careful! In $AB : CD = 3 : 5$, $AB$ is $3$ parts ($CD$ is $5$), so take the LCM of $3$ and $5$.",
             },
           },
           {
             id: "opt-10k",
-            label: { "zh-HK": "設 AB = 10k（2 × 5）", en: "Let AB = 10k (2 × 5)" },
+            label: { "zh-HK": "設 $AB = 10k$（$2 \\times 5$）", en: "Let $AB = 10k$ ($2 \\times 5$)" },
             correct: false,
             hint: {
-              "zh-HK": "10 不能被 3 整除，換成 3 與 5 的最小公倍數才不會出現分數！",
-              en: "10 is not divisible by 3 — pick the LCM of 3 and 5 to keep all bases integers.",
+              "zh-HK": "$10$ 不能被 $3$ 整除，換成 $3$ 與 $5$ 的最小公倍數才不會出現分數！",
+              en: "$10$ is not divisible by $3$ — pick the LCM of $3$ and $5$ to keep all bases integers.",
             },
           },
         ],
       },
     },
     {
-      id: "s3-scale-pinned",
+      id: "s4-scale-pinned",
       phase: "setup",
       subtitle: {
-        "zh-HK": "兩組比例各自通分，把統一後的青色比例尺 6k、15k、25k 永久釘在圖上備用！",
-        en: "Scale both ratios so AB aligns at 15k, pinning the unified cyan scale 6k, 15k, 25k onto the figure!",
+        "zh-HK": "兩組比例各自通分，把統一後的青色比例尺 $6k, 15k, 25k$ 永久釘在圖上備用！",
+        en: "Scale both ratios so $AB$ aligns at $15k$, pinning the unified cyan scale $6k, 15k, 25k$ onto the edges!",
       },
       visualRatioAlign: [
-        { left: "EF : AB = 2 : 5", multiplier: "× 3", right: "6k : 15k", highlightToken: "15k" },
-        { left: "AB : CD = 3 : 5", multiplier: "× 5", right: "15k : 25k", highlightToken: "15k" },
+        { left: "EF : AB = 2 : 5", multiplier: "\\times 3", right: "6k : 15k", highlightToken: "15k" },
+        { left: "AB : CD = 3 : 5", multiplier: "\\times 5", right: "15k : 25k", highlightToken: "15k" },
       ],
       highlight: {
-        id: "h-s3-scale",
+        id: "h-s4-scale",
         caption: { "zh-HK": "三條平行邊比例尺 6k : 15k : 25k", en: "Unified parallel base scale 6k : 15k : 25k" },
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
@@ -259,17 +295,17 @@ export const Q_2026_P2_Q18: LabPrototype = {
       isRatioScalePersist: true,
     },
 
-    // ── Part 2: Area Propagation (Cyan scale stays on edges throughout!) ─
+    // ── Part 2: Atomic Area Propagation (Cyan scale stays on edges + solid purple transfer arrows!) ─
     {
       id: "f1-bcd",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 1 步：AB // DC 令 △BCD 與 △ABD 同高，直接讀出青色底邊比 15k : 25k（即 3 : 5）！",
-        en: "Step 1: AB // DC gives equal heights for △BCD and △ABD — read bases 15k : 25k (= 3 : 5) straight off the figure!",
+        "zh-HK": "第 1 步：$AB // DC$ 令 $\\triangle BCD$ 與 $\\triangle ABD$ 同高，沿青色底比 $15k : 25k$ 傳遞面積！",
+        en: "Step 1: $AB // DC$ gives equal heights for $\\triangle BCD$ and $\\triangle ABD$ — propagate area via $15k : 25k$!",
       },
       formula: {
-        "zh-HK": "Area(△BCD) = 225 × (25k / 15k) = 225 × 5/3 = 375 cm²",
-        en: "Area(△BCD) = 225 × (25k / 15k) = 225 × 5/3 = 375 cm²",
+        "zh-HK": "$\\mathrm{Area}(\\triangle BCD) = 225 \\times \\frac{25k}{15k} = 225 \\times \\frac{5}{3} = 375\\,\\mathrm{cm}^2$",
+        en: "$\\mathrm{Area}(\\triangle BCD) = 225 \\times \\frac{25k}{15k} = 225 \\times \\frac{5}{3} = 375\\,\\mathrm{cm}^2$",
       },
       highlight: {
         id: "h-f1-bcd",
@@ -281,6 +317,15 @@ export const Q_2026_P2_Q18: LabPrototype = {
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
           { a: "C", b: "D", tone: "derived", parallelCount: 1 },
+        ],
+        arrows: [
+          {
+            from: { kind: "polygon", points: ["A", "B", "D"], offset: [-12, 4] },
+            to: { kind: "polygon", points: ["B", "C", "D"], offset: [32, 10] },
+            tone: "derived",
+            curve: 36,
+            label: "× 5/3",
+          },
         ],
       },
       callout: {
@@ -297,25 +342,25 @@ export const Q_2026_P2_Q18: LabPrototype = {
       },
     },
     {
-      id: "f2-edc",
+      id: "f2-aux-ec",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 2 步：連輔助線 EC 切出兩塊三角形！△EDC 與 △BCD 共頂點 C 同高，沿 BD 讀出 3 : 5。",
-        en: "Step 2: Join auxiliary EC to split trapezium CDEF! △EDC and △BCD share vertex C (equal heights) with bases 3 : 5.",
+        "zh-HK": "第 2 步：作輔助線 $EC$，把目標梯形 $CDEF$ 乾淨切成兩塊三角形 $\\triangle EDC$ 與 $\\triangle EFC$。",
+        en: "Step 2: Draw auxiliary segment $EC$ to split target trapezium $CDEF$ cleanly into $\\triangle EDC$ and $\\triangle EFC$.",
       },
       formula: {
-        "zh-HK": "Area(△EDC) = 375 × 3 / (2 + 3) = 375 × 3/5 = 225 cm²",
-        en: "Area(△EDC) = 375 × 3 / (2 + 3) = 375 × 3/5 = 225 cm²",
+        "zh-HK": "作輔助線 $EC \\Longrightarrow \\mathrm{Area}(CDEF) = \\mathrm{Area}(\\triangle EDC) + \\mathrm{Area}(\\triangle EFC)$",
+        en: "Draw aux $EC \\Longrightarrow \\mathrm{Area}(CDEF) = \\mathrm{Area}(\\triangle EDC) + \\mathrm{Area}(\\triangle EFC)$",
       },
       unlockAuxOps: [
         { op: "addSegment", a: "E", b: "C", dashed: true, stroke: "#059669" },
       ],
       highlight: {
-        id: "h-f2-edc",
-        caption: { "zh-HK": "連 EC，共頂點 C 同高算出 △EDC = 225 cm²", en: "Join EC; shared vertex C gives Area(△EDC) = 225 cm²" },
+        id: "h-f2-aux-ec",
+        caption: { "zh-HK": "作輔助線 EC 切開梯形 CDEF", en: "Draw auxiliary EC to split CDEF" },
         polygons: [
-          { points: ["E", "D", "C"], tone: "derived", label: "225 cm²", labelOffset: [-22, 12] },
-          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true },
+          { points: ["E", "D", "C"], tone: "secondary" },
+          { points: ["E", "F", "C"], tone: "primary" },
         ],
         segments: [
           {
@@ -329,6 +374,47 @@ export const Q_2026_P2_Q18: LabPrototype = {
         ],
       },
       callout: {
+        custom: { "zh-HK": "作輔助線 EC 切分梯形", en: "Draw aux EC to split trapezium" },
+        tone: "auxiliary",
+      },
+      persistOverlay: {
+        segments: [
+          { a: "E", b: "C", tone: "auxiliary", dashed: true },
+        ],
+      },
+    },
+    {
+      id: "f3-edc",
+      phase: "solve",
+      subtitle: {
+        "zh-HK": "第 3 步：$\\triangle EDC$ 與 $\\triangle BCD$ 共頂點 $C$ 同高，沿對角線 $BD$ 讀出底比 $ED : BD = 3 : 5$。",
+        en: "Step 3: $\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ (equal heights) with bases $ED : BD = 3 : 5$.",
+      },
+      formula: {
+        "zh-HK": "$\\mathrm{Area}(\\triangle EDC) = 375 \\times \\frac{3}{2 + 3} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
+        en: "$\\mathrm{Area}(\\triangle EDC) = 375 \\times \\frac{3}{2 + 3} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
+      },
+      highlight: {
+        id: "h-f3-edc",
+        caption: { "zh-HK": "共頂點 C 同高算出 △EDC = 225 cm²", en: "Shared vertex C gives Area(△EDC) = 225 cm²" },
+        polygons: [
+          { points: ["E", "D", "C"], tone: "derived", label: "225 cm²", labelOffset: [-22, 12] },
+          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true },
+        ],
+        segments: [
+          { a: "E", b: "C", tone: "auxiliary", dashed: true },
+        ],
+        arrows: [
+          {
+            from: { kind: "polygon", points: ["B", "C", "E"], offset: [18, -6] },
+            to: { kind: "polygon", points: ["E", "D", "C"], offset: [-16, 10] },
+            tone: "derived",
+            curve: -32,
+            label: "× 3/5",
+          },
+        ],
+      },
+      callout: {
         theorem: {
           zh: "同高三角形面積比",
           en: "equal heights, area ratio = base ratio",
@@ -336,32 +422,24 @@ export const Q_2026_P2_Q18: LabPrototype = {
         tone: "derived",
       },
       persistOverlay: {
-        segments: [
-          {
-            a: "E",
-            b: "C",
-            tone: "auxiliary",
-            dashed: true,
-          },
-        ],
         polygons: [
           { points: ["E", "D", "C"], tone: "derived", strokeHidden: true, label: "225 cm²", labelOffset: [-22, 12] },
         ],
       },
     },
     {
-      id: "f3-efc",
+      id: "f4-efc",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 3 步：EF // DC 令 △EFC 與 △EDC 同高，對照青色比例尺 EF : DC = 6k : 25k！",
-        en: "Step 3: EF // DC gives equal heights for △EFC and △EDC — read cyan scale EF : DC = 6k : 25k!",
+        "zh-HK": "第 4 步：$EF // DC$ 令 $\\triangle EFC$ 與 $\\triangle EDC$ 同高，直接讀青色比例尺 $6k : 25k$！",
+        en: "Step 4: $EF // DC$ gives equal heights for $\\triangle EFC$ and $\\triangle EDC$ — read cyan scale $6k : 25k$!",
       },
       formula: {
-        "zh-HK": "Area(△EFC) = 225 × (6k / 25k) = 54 cm²",
-        en: "Area(△EFC) = 225 × (6k / 25k) = 54 cm²",
+        "zh-HK": "$\\mathrm{Area}(\\triangle EFC) = 225 \\times \\frac{6k}{25k} = 54\\,\\mathrm{cm}^2$",
+        en: "$\\mathrm{Area}(\\triangle EFC) = 225 \\times \\frac{6k}{25k} = 54\\,\\mathrm{cm}^2$",
       },
       highlight: {
-        id: "h-f3-efc",
+        id: "h-f4-efc",
         caption: { "zh-HK": "同高底比 6k : 25k 得 △EFC = 54 cm²", en: "Equal heights (6k : 25k) give Area(△EFC) = 54 cm²" },
         polygons: [
           { points: ["E", "F", "C"], tone: "derived", label: "54 cm²", labelOffset: [22, -10] },
@@ -371,6 +449,15 @@ export const Q_2026_P2_Q18: LabPrototype = {
           { a: "E", b: "F", tone: "derived", parallelCount: 1 },
           { a: "C", b: "D", tone: "secondary", parallelCount: 1 },
           { a: "E", b: "C", tone: "auxiliary", dashed: true },
+        ],
+        arrows: [
+          {
+            from: { kind: "polygon", points: ["E", "D", "C"], offset: [-12, 8] },
+            to: { kind: "polygon", points: ["E", "F", "C"], offset: [18, -8] },
+            tone: "derived",
+            curve: -30,
+            label: "× 6/25",
+          },
         ],
       },
       callout: {
@@ -387,25 +474,25 @@ export const Q_2026_P2_Q18: LabPrototype = {
       },
     },
     {
-      id: "f4-total",
+      id: "f5-total",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 4 步：把兩塊相鄰三角形 △EDC 與 △EFC 面積相加，即得梯形 CDEF！（選 C）",
-        en: "Step 4: Add the two adjacent triangles △EDC and △EFC to get trapezium CDEF! (Ans: C)",
+        "zh-HK": "第 5 步：將兩塊相鄰三角形 $\\triangle EDC$ 與 $\\triangle EFC$ 面積相加，即得梯形 $CDEF$！（選 C）",
+        en: "Step 5: Add the two adjacent triangles $\\triangle EDC$ and $\\triangle EFC$ to get trapezium $CDEF$! (Ans: C)",
       },
       formula: {
-        "zh-HK": "Area(CDEF) = 225 + 54 = 279 cm²",
-        en: "Area(CDEF) = 225 + 54 = 279 cm²",
+        "zh-HK": "$\\mathrm{Area}(CDEF) = 225 + 54 = 279\\,\\mathrm{cm}^2$",
+        en: "$\\mathrm{Area}(CDEF) = 225 + 54 = 279\\,\\mathrm{cm}^2$",
       },
       highlight: {
-        id: "h-f4-total",
+        id: "h-f5-total",
         caption: { "zh-HK": "梯形 CDEF 面積 = 279 cm²", en: "Area of trapezium CDEF = 279 cm²" },
         polygons: [
           { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [20, 14] },
         ],
       },
       callout: {
-        custom: { "zh-HK": "兩塊面積相加", en: "Sum of areas" },
+        custom: { "zh-HK": "兩塊面積相加", en: "Sum of two triangles" },
         tone: "target",
       },
       persistOverlay: {
@@ -416,7 +503,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
     },
   ],
   finalTakeaway: {
-    "zh-HK": "梯形面積比例題核心：上半場先把平行底邊統一成無分數比例尺（6k : 15k : 25k）釘在圖上；下半場只需連 EC 切成兩塊，沿同高底比順推即秒殺！",
-    en: "Trapezium area ratio playbook: build an integer ratio scale (6k : 15k : 25k) on the parallel bases first, then split CDEF with EC and propagate areas via equal-height base ratios.",
+    "zh-HK": "梯形面積比例題核心：上半場先把平行底邊統一成無分數比例尺（$6k : 15k : 25k$）釘在圖上；下半場只需連 $EC$ 切成兩塊，沿同高底比順推即秒殺！",
+    en: "Trapezium area ratio playbook: build an integer ratio scale ($6k : 15k : 25k$) on the parallel bases first, then split $CDEF$ with $EC$ and propagate areas via equal-height base ratios.",
   },
 };

@@ -28,7 +28,7 @@ export type SvgObstacleBox = {
 export type SvgCalloutTone = "primary" | "target" | "auxiliary" | "derived";
 
 export type SvgCalloutData = {
-  /** Primary bold line(s) displayed inside the floating SVG bubble. */
+  /** Primary bold line(s) displayed inside the theorem plaque / callout. */
   lines: string[];
   /**
    * Optional compact secondary line (smaller, muted ink) — used intentionally in `英題中解`
@@ -38,6 +38,8 @@ export type SvgCalloutData = {
   /** Joined display string for accessibility and assertions. */
   text: string;
   tone: SvgCalloutTone;
+  /** Preferred side for fixed outer theorem plaque (defaults to "right") */
+  dockSide?: "right" | "left";
   /** Optional saved viewBox offset [dx, dy] applied on top of automatic collision-avoidance placement. */
   calloutOffset?: [number, number];
 };
@@ -190,6 +192,7 @@ export function buildCinemaCallout(
         lines: [callout.theorem.zh],
         text: callout.theorem.zh,
         tone,
+        dockSide: callout.dockSide,
         calloutOffset: callout.calloutOffset,
       };
     }
@@ -199,6 +202,7 @@ export function buildCinemaCallout(
         subline: callout.theorem.en,
         text: `${callout.theorem.zh} · ${callout.theorem.en}`,
         tone,
+        dockSide: callout.dockSide,
         calloutOffset: callout.calloutOffset,
       };
     }
@@ -206,6 +210,7 @@ export function buildCinemaCallout(
       lines: [callout.theorem.en],
       text: callout.theorem.en,
       tone,
+      dockSide: callout.dockSide,
       calloutOffset: callout.calloutOffset,
     };
   }
@@ -216,6 +221,7 @@ export function buildCinemaCallout(
       lines: [line],
       text: line,
       tone,
+      dockSide: callout.dockSide,
       calloutOffset: callout.calloutOffset,
     };
   }

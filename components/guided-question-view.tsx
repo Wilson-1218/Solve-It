@@ -597,7 +597,7 @@ export function GuidedQuestionView({
       {/* ── BAND 2 (~64%): Full-Width Big Figure Main Stage ───────────────── */}
       <section
         data-testid="cinema-figure-stage"
-        className="flex min-h-0 flex-1 flex-col"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden"
       >
         <LabFigureCanvas
           key={prototype.id}

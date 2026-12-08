@@ -1646,7 +1646,7 @@ export function LabFigureCanvas({
       className={cn(
         "lab-figure-stage sketch flex flex-col",
         cinemaMode
-          ? "h-full min-h-0 flex-1 gap-1.5 rounded-xl border border-border/80 bg-white px-2.5 py-2"
+          ? "h-full min-h-0 flex-1 gap-1.5 overflow-hidden rounded-xl border border-border/80 bg-white px-2.5 py-2"
           : "gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full",
       )}
     >
@@ -1981,7 +1981,9 @@ export function LabFigureCanvas({
         ) : null}
 
         <div
-          className={cn(cinemaMode ? "flex h-full w-full items-center justify-center" : undefined)}
+          className={cn(
+            cinemaMode ? "absolute inset-1.5 flex items-center justify-center" : undefined,
+          )}
           style={{
             transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
             transformOrigin: cinemaMode ? "50% 50%" : "0 0",

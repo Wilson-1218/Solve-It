@@ -445,6 +445,8 @@ export const Q_2019_P2_Q16: LabPrototype = {
       },
       suppressPersistent: [
         { kind: "polygon", points: ["B", "C", "D"] },
+        { kind: "polygon", points: ["A", "B", "X"] },
+        { kind: "polygon", points: ["B", "E", "X"] },
       ],
       persistOverlay: {
         polygons: [

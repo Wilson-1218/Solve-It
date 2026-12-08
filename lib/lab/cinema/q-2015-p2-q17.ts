@@ -285,10 +285,10 @@ export const Q_2015_P2_Q17: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["D", "E", "A"], offset: [12, 10] },
-            to: { kind: "polygon", points: ["C", "E", "G"], offset: [-16, -8] },
+            from: { kind: "polygon", points: ["D", "E", "A"], offset: [24, -4] },
+            to: { kind: "polygon", points: ["C", "E", "G"], offset: [-12, -22] },
             tone: "target",
-            curve: -32,
+            curve: -52,
             label: "× 9/4",
           },
         ],

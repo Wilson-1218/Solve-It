@@ -12,10 +12,16 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const { locale, studyLangMode, setStudyLangMode } = useLocale();
   const pathname = usePathname();
+  const isLab = pathname.startsWith("/lab");
 
   return (
     <header data-site-header="true" className="sticky top-0 z-40 shrink-0 border-b border-border/80 bg-white">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-3 py-2 sm:gap-x-3 sm:px-4 sm:py-2.5">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:gap-x-3 sm:px-4",
+          isLab ? "py-1 sm:py-1" : "py-2 sm:py-2.5",
+        )}
+      >
         <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
           <SidebarToggle />
           <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
@@ -35,7 +41,8 @@ export function SiteHeader() {
           <Link
             href="/lab"
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm",
+              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold hover:bg-muted sm:px-2.5 sm:text-sm",
+              isLab ? "py-1 sm:py-1" : "py-1 sm:py-2",
               pathname.startsWith("/lab") ? "bg-accent text-primary" : "text-foreground",
             )}
           >
@@ -45,13 +52,19 @@ export function SiteHeader() {
           <Link
             href="/papers"
             prefetch={false}
-            className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
+            className={cn(
+              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:text-sm",
+              isLab ? "py-1 sm:py-1" : "py-1 sm:py-2",
+            )}
           >
             {messages.nav.papers[locale]}
           </Link>
           <Link
             href="/topics"
-            className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
+            className={cn(
+              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:text-sm",
+              isLab ? "py-1 sm:py-1" : "py-1 sm:py-2",
+            )}
           >
             {messages.nav.topics[locale]}
           </Link>

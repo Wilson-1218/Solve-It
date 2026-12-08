@@ -1186,7 +1186,6 @@ export function LabFigureCanvas({
   cinemaMode = false,
   cinemaViewMode,
   onCinemaViewModeChange,
-  cinemaStageBadge = null,
   vertexLabelOffsets,
   hasStepLayer = false,
   givenMarkCount = 0,
@@ -1482,11 +1481,26 @@ export function LabFigureCanvas({
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [viewportBox, setViewportBox] = useState<{ w: number; h: number } | null>(null);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const viewRef = useRef(view);
   useEffect(() => {
     viewRef.current = view;
   }, [view]);
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setViewportBox({ w: rect.width, h: rect.height });
+      }
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{
     dist: number;
@@ -2065,291 +2079,512 @@ export function LabFigureCanvas({
     getQaOffset,
   ]);
 
+  const cinemaFigureStyle = useMemo(() => {
+    if (!cinemaMode) return undefined;
+    if (viewportBox && model.viewWidth > 0 && model.viewHeight > 0) {
+      const availW = Math.max(120, viewportBox.w - 20);
+      const availH = Math.max(120, viewportBox.h - 26);
+      const scaleFactor = Math.min(availW / model.viewWidth, availH / model.viewHeight);
+      return {
+        width: `${Math.floor(model.viewWidth * scaleFactor)}px`,
+        height: `${Math.floor(model.viewHeight * scaleFactor)}px`,
+      };
+    }
+    return {
+      height: "100%",
+      maxHeight: "100%",
+      maxWidth: "100%",
+      aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
+    };
+  }, [cinemaMode, viewportBox, model.viewWidth, model.viewHeight]);
+
+  const legendChips = (
+    <>
+      <span className="inline-flex items-center gap-1">
+        <span className="size-2 rounded-full bg-[#2563eb]" aria-hidden="true" />
+        {zh ? "題幹已知" : "Given"}
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span className="size-2 rounded-full bg-[#e11d48]" aria-hidden="true" />
+        {zh ? "所求目標" : "Target"}
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span
+          className="inline-block h-0.5 w-3 border-t-2 border-dashed border-[#059669]"
+          aria-hidden="true"
+        />
+        {zh ? "輔助線" : "Aux"}
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span
+          className="size-2 rounded-[2px] border border-[#d97706] bg-[#f59e0b]/25"
+          aria-hidden="true"
+        />
+        {zh ? "推理形狀" : "Ref"}
+      </span>
+      {ratioScaleCount > 0 ? (
+        <span className="inline-flex items-center gap-1">
+          <span
+            className="size-2 rounded-[3px] border border-[#0e7490] bg-[#ecfeff]"
+            aria-hidden="true"
+          />
+          {zh ? "比例尺" : "Scale"}
+        </span>
+      ) : null}
+      {stage === "solve" || stage === "forward" ? (
+        <span className="inline-flex items-center gap-1">
+          <span className="size-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
+          {zh ? "已算數值" : "Derived"}
+        </span>
+      ) : null}
+    </>
+  );
+
   return (
     <div
       className={cn(
-        "lab-figure-stage sketch flex flex-col",
+        "lab-figure-stage sketch flex",
         cinemaMode
-          ? "h-full min-h-0 flex-1 gap-1.5 overflow-hidden rounded-xl border border-border/80 bg-white px-2.5 py-2"
-          : "gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full",
+          ? "h-full min-h-0 flex-1 flex-row overflow-hidden rounded-xl border border-border/80 bg-white"
+          : "flex-col gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full",
       )}
     >
-      <div className="flex shrink-0 flex-nowrap items-center justify-between gap-2 overflow-x-auto">
-        <div className="flex shrink-0 items-center gap-1.5">
-          {cinemaMode && cinemaViewMode !== undefined && onCinemaViewModeChange ? (
-            <>
-              <button
-                type="button"
-                data-testid="lab-view-original"
-                aria-pressed={cinemaViewMode === "original"}
-                className={cn(
-                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
-                  cinemaViewMode === "original"
-                    ? "border-[#111827] bg-[#111827] text-white"
-                    : "border-border bg-white text-foreground hover:bg-muted",
-                )}
-                onClick={() => onCinemaViewModeChange("original")}
-              >
-                <Eye className="size-3.5" aria-hidden="true" />
-                {zh ? "原題圖" : "Original"}
-              </button>
-              <button
-                type="button"
-                data-testid="lab-view-givens"
-                disabled={givenMarkCount === 0}
-                aria-pressed={cinemaViewMode === "givens"}
-                className={cn(
-                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
-                  cinemaViewMode === "givens"
-                    ? "border-[#2563eb] bg-[#2563eb] text-white"
-                    : "border-[#bfdbfe] bg-[#eff6ff]/70 text-[#1d4ed8] hover:bg-[#dbeafe]/80",
-                )}
-                onClick={() =>
-                  onCinemaViewModeChange(
-                    cinemaViewMode === "givens"
-                      ? hasStepLayer
-                        ? "step"
-                        : "original"
-                      : "givens",
-                  )
-                }
-                title={
-                  zh
-                    ? "一鍵標出題幹純已知條件（絕不含輔助線或推理結果）"
-                    : "Pin pure given conditions from the stem (zero spoilers)"
-                }
-              >
-                <Pin className="size-3" aria-hidden="true" />
-                {hasStepLayer
-                  ? zh
-                    ? "只看已知"
-                    : "Givens Only"
-                  : zh
-                    ? "標出已知"
-                    : "Mark Givens"}
-              </button>
-              {hasStepLayer ? (
+      {cinemaMode ? (
+        <aside
+          data-testid="lab-left-rail"
+          className="flex w-[64px] shrink-0 flex-col items-center justify-between gap-1 overflow-y-auto border-r border-slate-200/80 bg-slate-50/75 px-1 py-1.5"
+        >
+          <div className="flex w-full flex-col items-center gap-1">
+            {cinemaViewMode !== undefined && onCinemaViewModeChange ? (
+              <>
                 <button
                   type="button"
-                  data-testid="lab-view-step"
-                  aria-pressed={cinemaViewMode === "step"}
+                  data-testid="lab-view-original"
+                  aria-pressed={cinemaViewMode === "original"}
+                  title={zh ? "原題圖：僅顯示題幹原始圖形" : "Original figure (stem only)"}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
-                    cinemaViewMode === "step"
-                      ? auxLineCount > 0
-                        ? "border-[#059669] bg-[#059669] text-white"
-                        : "border-[#4f46e5] bg-[#4f46e5] text-white"
-                      : "border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50",
+                    "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors",
+                    cinemaViewMode === "original"
+                      ? "border-[#111827] bg-[#111827] text-white"
+                      : "border-border bg-white text-foreground hover:bg-muted",
                   )}
-                  onClick={() => onCinemaViewModeChange("step")}
+                  onClick={() => onCinemaViewModeChange("original")}
                 >
-                  <Layers className="size-3.5" aria-hidden="true" />
-                  {auxLineCount > 0
-                    ? zh
-                      ? `步驟＋輔助線 (${auxLineCount})`
-                      : `Step + Aux (${auxLineCount})`
-                    : zh
-                      ? "步驟圖層"
-                      : "Step View"}
+                  <Eye className="size-3.5" aria-hidden="true" />
+                  <span>{zh ? "原圖" : "Orig"}</span>
                 </button>
-              ) : null}
-            </>
-          ) : (
-            <>
+                <button
+                  type="button"
+                  data-testid="lab-view-givens"
+                  disabled={givenMarkCount === 0}
+                  aria-pressed={cinemaViewMode === "givens"}
+                  title={
+                    zh
+                      ? "一鍵標出題幹純已知條件（絕不含輔助線或推理結果）"
+                      : "Pin pure given conditions from the stem (zero spoilers)"
+                  }
+                  className={cn(
+                    "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+                    cinemaViewMode === "givens"
+                      ? "border-[#2563eb] bg-[#2563eb] text-white"
+                      : "border-[#bfdbfe] bg-[#eff6ff]/80 text-[#1d4ed8] hover:bg-[#dbeafe]/80",
+                  )}
+                  onClick={() =>
+                    onCinemaViewModeChange(
+                      cinemaViewMode === "givens"
+                        ? hasStepLayer
+                          ? "step"
+                          : "original"
+                        : "givens",
+                    )
+                  }
+                >
+                  <Pin className="size-3.5" aria-hidden="true" />
+                  <span>{zh ? "已知" : "Givens"}</span>
+                </button>
+                {hasStepLayer ? (
+                  <button
+                    type="button"
+                    data-testid="lab-view-step"
+                    aria-pressed={cinemaViewMode === "step"}
+                    title={
+                      auxLineCount > 0
+                        ? zh
+                          ? `步驟＋輔助線 (${auxLineCount})`
+                          : `Step + Aux (${auxLineCount})`
+                        : zh
+                          ? "步驟圖層"
+                          : "Step View"
+                    }
+                    className={cn(
+                      "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors",
+                      cinemaViewMode === "step"
+                        ? auxLineCount > 0
+                          ? "border-[#059669] bg-[#059669] text-white"
+                          : "border-[#4f46e5] bg-[#4f46e5] text-white"
+                        : "border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50",
+                    )}
+                    onClick={() => onCinemaViewModeChange("step")}
+                  >
+                    <Layers className="size-3.5" aria-hidden="true" />
+                    <span className="truncate">
+                      {auxLineCount > 0
+                        ? zh
+                          ? `輔助(${auxLineCount})`
+                          : `Aux(${auxLineCount})`
+                        : zh
+                          ? "圖層"
+                          : "Step"}
+                    </span>
+                  </button>
+                ) : null}
+              </>
+            ) : null}
+
+            {ratioScaleCount > 0 ? (
               <button
                 type="button"
-                aria-pressed={!showMarks}
+                data-testid="lab-ratio-scale-toggle"
+                aria-pressed={showRatioScale && showMarks}
+                onClick={() => {
+                  if (!showMarks) {
+                    setUserCleanSelection(null);
+                    setShowRatioScale(true);
+                  } else {
+                    setShowRatioScale((v) => !v);
+                  }
+                }}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
-                  !showMarks
-                    ? "border-[#111827] bg-[#111827] text-white"
-                    : "border-border bg-white text-foreground hover:bg-muted",
+                  "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors",
+                  showRatioScale && showMarks
+                    ? "border-cyan-600 bg-cyan-50 text-cyan-900 hover:bg-cyan-100/80"
+                    : "border-border bg-white text-muted-foreground hover:bg-muted",
                 )}
-                onClick={() =>
-                  setUserCleanSelection({
-                    markCount: totalMarkCount,
-                    revealNonce: revealMarksNonce,
-                  })
+                title={
+                  zh
+                    ? "在圖上保留或隱藏已建立的邊長比例尺"
+                    : "Keep or hide built ratio scale labels on figure"
                 }
               >
-                <Eye className="size-3.5" aria-hidden="true" />
-                {zh ? "原題圖" : "Original"}
+                <Ruler className="size-3.5" aria-hidden="true" />
+                <span>{zh ? "比例" : "Scale"}</span>
               </button>
-              <button
-                type="button"
-                disabled={totalMarkCount === 0}
-                aria-pressed={showMarks}
-                className={cn(
-                  "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
-                  showMarks
-                    ? auxLineCount > 0
-                      ? "border-[#059669] bg-[#059669] text-white"
-                      : "border-[#2563eb] bg-[#2563eb] text-white"
-                    : auxLineCount > 0
-                      ? "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]"
-                      : "border-[#bfdbfe] bg-white text-[#1d4ed8] hover:bg-[#eff6ff]",
-                )}
-                onClick={() => setUserCleanSelection(null)}
-              >
-                <Layers className="size-3.5" aria-hidden="true" />
-                {markedLabel}
-              </button>
-            </>
-          )}
-          {ratioScaleCount > 0 ? (
+            ) : null}
+
             <button
               type="button"
-              data-testid="lab-ratio-scale-toggle"
-              aria-pressed={showRatioScale && showMarks}
-              onClick={() => {
-                if (!showMarks) {
-                  setUserCleanSelection(null);
-                  setShowRatioScale(true);
-                } else {
-                  setShowRatioScale((v) => !v);
-                }
-              }}
+              data-testid="lab-spotlight-toggle"
+              aria-pressed={spotlightEnabled}
+              onClick={() => setSpotlightEnabled((v) => !v)}
               className={cn(
-                "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
-                showRatioScale && showMarks
-                  ? "border-cyan-600 bg-cyan-50 text-cyan-900 hover:bg-cyan-100/80"
+                "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors",
+                spotlightEnabled
+                  ? "border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100/80"
                   : "border-border bg-white text-muted-foreground hover:bg-muted",
               )}
               title={
                 zh
-                  ? "在圖上保留或隱藏已建立的邊長比例尺"
-                  : "Keep or hide built ratio scale labels on figure"
+                  ? "聚焦模式：檢視步驟時柔焦淡化非重點線條"
+                  : "Spotlight mode: soften non-focused lines"
               }
             >
-              <Ruler className="size-3.5" aria-hidden="true" />
-              {zh ? "比例尺" : "Scale"}
+              <Focus className="size-3.5" aria-hidden="true" />
+              <span>{zh ? "聚焦" : "Focus"}</span>
             </button>
-          ) : null}
-          <button
-            type="button"
-            data-testid="lab-spotlight-toggle"
-            aria-pressed={spotlightEnabled}
-            onClick={() => setSpotlightEnabled((v) => !v)}
-            className={cn(
-              "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
-              spotlightEnabled
-                ? "border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100/80"
-                : "border-border bg-white text-muted-foreground hover:bg-muted",
-            )}
-            title={
-              zh
-                ? "聚焦模式：檢視卡片時柔焦淡化非重點線條"
-                : "Spotlight mode: soften non-focused lines when inspecting a card"
-            }
-          >
-            <Focus className="size-3.5" aria-hidden="true" />
-            {zh ? "聚焦" : "Focus"}
-          </button>
-          <button
-            type="button"
-            data-testid="lab-sketch-toggle"
-            aria-pressed={sketchMode}
-            onClick={toggleSketchMode}
-            className={cn(
-              "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
-              sketchMode
-                ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
-                : "border-emerald-300 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80",
-            )}
-          >
-            <Pencil className="size-3.5" aria-hidden="true" />
-            {sketchMode
-              ? zh
-                ? "試試看中"
-                : "Sketching"
-              : zh
-                ? "試試看"
-                : "Try it"}
-          </button>
-          {qaMode && onQaQuickFlag ? (
+
             <button
               type="button"
-              data-testid="qa-figure-flag-btn"
-              onClick={onQaQuickFlag}
-              className="inline-flex items-center gap-1 rounded border border-rose-300 bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
-              title="針對當前圖形記一筆 QA 問題 (快捷鍵 F)"
+              data-testid="lab-sketch-toggle"
+              aria-pressed={sketchMode}
+              onClick={toggleSketchMode}
+              title={
+                zh
+                  ? "試試看：直接在圖上畫線或標角"
+                  : "Try it: draw directly on the figure"
+              }
+              className={cn(
+                "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors",
+                sketchMode
+                  ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                  : "border-emerald-300 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80",
+              )}
             >
-              <Flag className="size-3" aria-hidden="true" />
-              記一筆
+              <Pencil className="size-3.5" aria-hidden="true" />
+              <span>
+                {sketchMode
+                  ? zh
+                    ? "試畫中"
+                    : "Drawing"
+                  : zh
+                    ? "試畫"
+                    : "Draw"}
+              </span>
             </button>
-          ) : null}
-          {!sketchMode && strokes.length > 0 ? (
+
+            {!sketchMode && strokes.length > 0 ? (
+              <button
+                type="button"
+                data-testid="lab-sketch-visibility"
+                aria-pressed={showUserSketch}
+                onClick={() => setShowUserSketch((v) => !v)}
+                className={cn(
+                  "flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-[10px] leading-none font-semibold transition-colors",
+                  showUserSketch
+                    ? "border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200/80"
+                    : "border-border bg-white text-muted-foreground hover:bg-muted",
+                )}
+                title={zh ? "顯示或隱藏自己的手繪草稿" : "Show or hide your sketch"}
+              >
+                {showUserSketch ? (
+                  <Eye className="size-3.5" aria-hidden="true" />
+                ) : (
+                  <EyeOff className="size-3.5" aria-hidden="true" />
+                )}
+                <span>{zh ? `草稿(${strokes.length})` : `Ink(${strokes.length})`}</span>
+              </button>
+            ) : null}
+
+            {qaMode && onQaQuickFlag ? (
+              <button
+                type="button"
+                data-testid="qa-figure-flag-btn"
+                onClick={onQaQuickFlag}
+                className="flex w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-rose-300 bg-rose-50 px-0.5 py-1.5 text-[10px] leading-none font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+                title="針對當前圖形記一筆 QA 問題 (快捷鍵 F)"
+              >
+                <Flag className="size-3" aria-hidden="true" />
+                <span>記一筆</span>
+              </button>
+            ) : null}
+          </div>
+
+          <div className="flex w-full flex-col items-center gap-1 border-t border-slate-200/80 pt-1.5">
             <button
               type="button"
-              data-testid="lab-sketch-visibility"
-              aria-pressed={showUserSketch}
-              onClick={() => setShowUserSketch((v) => !v)}
+              className="inline-flex h-7 w-full items-center justify-center rounded-md border bg-white text-foreground hover:bg-muted"
+              onClick={() => zoomBy(1.18)}
+              aria-label={zh ? "放大圖形" : "Zoom in"}
+              title={zh ? "放大圖形" : "Zoom in"}
+            >
+              <ZoomIn className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-7 w-full items-center justify-center rounded-md border bg-white text-foreground hover:bg-muted"
+              onClick={() => zoomBy(1 / 1.18)}
+              aria-label={zh ? "縮小圖形" : "Zoom out"}
+              title={zh ? "縮小圖形" : "Zoom out"}
+            >
+              <ZoomOut className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-7 w-full items-center justify-center rounded-md border bg-white font-mono text-[10px] font-semibold text-foreground hover:bg-muted"
+              onClick={() => setView({ scale: 1, x: 0, y: 0 })}
+              title={zh ? "重設縮放 100%" : "Reset zoom 100%"}
+            >
+              100%
+            </button>
+          </div>
+        </aside>
+      ) : (
+        <div className="flex shrink-0 flex-nowrap items-center justify-between gap-2 overflow-x-auto">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={!showMarks}
+              className={cn(
+                "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
+                !showMarks
+                  ? "border-[#111827] bg-[#111827] text-white"
+                  : "border-border bg-white text-foreground hover:bg-muted",
+              )}
+              onClick={() =>
+                setUserCleanSelection({
+                  markCount: totalMarkCount,
+                  revealNonce: revealMarksNonce,
+                })
+              }
+            >
+              <Eye className="size-3.5" aria-hidden="true" />
+              {zh ? "原題圖" : "Original"}
+            </button>
+            <button
+              type="button"
+              disabled={totalMarkCount === 0}
+              aria-pressed={showMarks}
+              className={cn(
+                "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+                showMarks
+                  ? auxLineCount > 0
+                    ? "border-[#059669] bg-[#059669] text-white"
+                    : "border-[#2563eb] bg-[#2563eb] text-white"
+                  : auxLineCount > 0
+                    ? "border-[#bbf7d0] bg-white text-[#047857] hover:bg-[#ecfdf5]"
+                    : "border-[#bfdbfe] bg-white text-[#1d4ed8] hover:bg-[#eff6ff]",
+              )}
+              onClick={() => setUserCleanSelection(null)}
+            >
+              <Layers className="size-3.5" aria-hidden="true" />
+              {markedLabel}
+            </button>
+            {ratioScaleCount > 0 ? (
+              <button
+                type="button"
+                data-testid="lab-ratio-scale-toggle"
+                aria-pressed={showRatioScale && showMarks}
+                onClick={() => {
+                  if (!showMarks) {
+                    setUserCleanSelection(null);
+                    setShowRatioScale(true);
+                  } else {
+                    setShowRatioScale((v) => !v);
+                  }
+                }}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
+                  showRatioScale && showMarks
+                    ? "border-cyan-600 bg-cyan-50 text-cyan-900 hover:bg-cyan-100/80"
+                    : "border-border bg-white text-muted-foreground hover:bg-muted",
+                )}
+                title={
+                  zh
+                    ? "在圖上保留或隱藏已建立的邊長比例尺"
+                    : "Keep or hide built ratio scale labels on figure"
+                }
+              >
+                <Ruler className="size-3.5" aria-hidden="true" />
+                {zh ? "比例尺" : "Scale"}
+              </button>
+            ) : null}
+            <button
+              type="button"
+              data-testid="lab-spotlight-toggle"
+              aria-pressed={spotlightEnabled}
+              onClick={() => setSpotlightEnabled((v) => !v)}
               className={cn(
                 "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
-                showUserSketch
-                  ? "border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200/80"
+                spotlightEnabled
+                  ? "border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100/80"
                   : "border-border bg-white text-muted-foreground hover:bg-muted",
               )}
-              title={zh ? "顯示或隱藏自己的手繪草稿" : "Show or hide your sketch"}
+              title={
+                zh
+                  ? "聚焦模式：檢視卡片時柔焦淡化非重點線條"
+                  : "Spotlight mode: soften non-focused lines when inspecting a card"
+              }
             >
-              {showUserSketch ? (
-                <Eye className="size-3" aria-hidden="true" />
-              ) : (
-                <EyeOff className="size-3" aria-hidden="true" />
-              )}
-              {zh ? `我的草稿 (${strokes.length})` : `My sketch (${strokes.length})`}
+              <Focus className="size-3.5" aria-hidden="true" />
+              {zh ? "聚焦" : "Focus"}
             </button>
-          ) : null}
-        </div>
-
-        <div className="flex items-center gap-1">
-          {isPinned ? (
             <button
               type="button"
-              onClick={onClearPin}
-              className="inline-flex h-7 items-center gap-1 rounded border border-border bg-white px-2 text-xs font-medium text-foreground hover:bg-muted"
+              data-testid="lab-sketch-toggle"
+              aria-pressed={sketchMode}
+              onClick={toggleSketchMode}
+              className={cn(
+                "inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors",
+                sketchMode
+                  ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                  : "border-emerald-300 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80",
+              )}
             >
-              <PinOff className="size-3" aria-hidden="true" />
-              {zh ? "解除鎖定" : "Unlock"}
+              <Pencil className="size-3.5" aria-hidden="true" />
+              {sketchMode
+                ? zh
+                  ? "試試看中"
+                  : "Sketching"
+                : zh
+                  ? "試試看"
+                  : "Try it"}
             </button>
-          ) : null}
-          <button
-            type="button"
-            className="inline-flex size-7 items-center justify-center rounded border bg-white text-foreground hover:bg-muted"
-            onClick={() => zoomBy(1.18)}
-            aria-label={zh ? "放大圖形" : "Zoom in"}
-          >
-            <ZoomIn className="size-3.5" />
-          </button>
-          <button
-            type="button"
-            className="inline-flex size-7 items-center justify-center rounded border bg-white text-foreground hover:bg-muted"
-            onClick={() => zoomBy(1 / 1.18)}
-            aria-label={zh ? "縮小圖形" : "Zoom out"}
-          >
-            <ZoomOut className="size-3.5" />
-          </button>
-          <button
-            type="button"
-            className="inline-flex h-7 items-center gap-1 rounded border bg-white px-2 text-xs text-foreground hover:bg-muted"
-            onClick={() => setView({ scale: 1, x: 0, y: 0 })}
-          >
-            <RotateCcw className="size-3" aria-hidden="true" />
-            100%
-          </button>
+            {qaMode && onQaQuickFlag ? (
+              <button
+                type="button"
+                data-testid="qa-figure-flag-btn"
+                onClick={onQaQuickFlag}
+                className="inline-flex items-center gap-1 rounded border border-rose-300 bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+                title="針對當前圖形記一筆 QA 問題 (快捷鍵 F)"
+              >
+                <Flag className="size-3" aria-hidden="true" />
+                記一筆
+              </button>
+            ) : null}
+            {!sketchMode && strokes.length > 0 ? (
+              <button
+                type="button"
+                data-testid="lab-sketch-visibility"
+                aria-pressed={showUserSketch}
+                onClick={() => setShowUserSketch((v) => !v)}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
+                  showUserSketch
+                    ? "border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200/80"
+                    : "border-border bg-white text-muted-foreground hover:bg-muted",
+                )}
+                title={zh ? "顯示或隱藏自己的手繪草稿" : "Show or hide your sketch"}
+              >
+                {showUserSketch ? (
+                  <Eye className="size-3" aria-hidden="true" />
+                ) : (
+                  <EyeOff className="size-3" aria-hidden="true" />
+                )}
+                {zh ? `我的草稿 (${strokes.length})` : `My sketch (${strokes.length})`}
+              </button>
+            ) : null}
+          </div>
+
+          <div className="flex items-center gap-1">
+            {isPinned ? (
+              <button
+                type="button"
+                onClick={onClearPin}
+                className="inline-flex h-7 items-center gap-1 rounded border border-border bg-white px-2 text-xs font-medium text-foreground hover:bg-muted"
+              >
+                <PinOff className="size-3" aria-hidden="true" />
+                {zh ? "解除鎖定" : "Unlock"}
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="inline-flex size-7 items-center justify-center rounded border bg-white text-foreground hover:bg-muted"
+              onClick={() => zoomBy(1.18)}
+              aria-label={zh ? "放大圖形" : "Zoom in"}
+            >
+              <ZoomIn className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              className="inline-flex size-7 items-center justify-center rounded border bg-white text-foreground hover:bg-muted"
+              onClick={() => zoomBy(1 / 1.18)}
+              aria-label={zh ? "縮小圖形" : "Zoom out"}
+            >
+              <ZoomOut className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-7 items-center gap-1 rounded border bg-white px-2 text-xs text-foreground hover:bg-muted"
+              onClick={() => setView({ scale: 1, x: 0, y: 0 })}
+            >
+              <RotateCcw className="size-3" aria-hidden="true" />
+              100%
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <div
         ref={viewportRef}
         className={cn(
-          "relative min-h-0 touch-none overflow-hidden rounded border bg-white",
-          cinemaMode ? "flex-1 p-1.5" : undefined,
+          "relative min-h-0 touch-none overflow-hidden bg-white",
+          cinemaMode ? "h-full min-w-0 flex-1 p-1.5" : "rounded border",
           sketchMode
             ? sketchTool === "eraser"
               ? "cursor-cell border-emerald-400 ring-2 ring-emerald-500/20"
               : "cursor-crosshair border-emerald-400 ring-2 ring-emerald-500/20"
-            : "cursor-grab border-border/60 active:cursor-grabbing",
+            : cinemaMode
+              ? "cursor-grab active:cursor-grabbing"
+              : "cursor-grab border-border/60 active:cursor-grabbing",
         )}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -2366,7 +2601,7 @@ export function LabFigureCanvas({
             className={cn(
               "absolute z-20 flex items-center gap-1 border border-slate-200 bg-white/95 shadow-sm backdrop-blur-xs",
               cinemaMode
-                ? "top-1/2 left-3 -translate-y-1/2 flex-col rounded-2xl p-1.5"
+                ? "top-1/2 left-2.5 -translate-y-1/2 flex-col rounded-2xl p-1.5"
                 : "top-2 left-1/2 w-max max-w-[calc(100%-16px)] -translate-x-1/2 flex-wrap justify-center rounded-full px-2 py-1 sm:flex-nowrap",
             )}
           >
@@ -2508,97 +2743,20 @@ export function LabFigureCanvas({
           </div>
         ) : null}
 
-        {cinemaMode && cinemaStageBadge ? (
-          <div
-            data-testid="lab-stage-pill"
-            data-stage-tone={cinemaStageBadge.tone}
-            className={cn(
-              "pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-bold tracking-wide shadow-2xs backdrop-blur-xs",
-              cinemaStageBadge.tone === "setup-backwards"
-                ? "border-amber-300/90 bg-amber-50/95 text-amber-800"
-                : cinemaStageBadge.tone === "setup-ratio"
-                  ? "border-cyan-300/90 bg-cyan-50/95 text-cyan-800"
-                  : cinemaStageBadge.tone === "solve"
-                    ? "border-purple-300/90 bg-purple-50/95 text-purple-800"
-                    : "border-slate-200/90 bg-slate-50/90 text-slate-600",
-            )}
-          >
-            <span
-              className={cn(
-                "size-2 rounded-full",
-                cinemaStageBadge.tone === "setup-backwards"
-                  ? "bg-amber-500"
-                  : cinemaStageBadge.tone === "setup-ratio"
-                    ? "bg-cyan-500"
-                    : cinemaStageBadge.tone === "solve"
-                      ? "bg-purple-600"
-                      : "bg-slate-400",
-              )}
-            />
-            <span>{cinemaStageBadge.label}</span>
-          </div>
-        ) : null}
-
-        {cinemaMode && callout && callout.lines.length > 0 && !(sketchMode && callout.dockSide === "left") ? (
-          <aside
-            data-testid="lab-theorem-plaque"
-            data-dock={callout.dockSide === "left" ? "left" : "right"}
-            className={cn(
-              "pointer-events-none absolute z-10 min-w-[180px] max-w-[270px] rounded-2xl border bg-white/95 px-4 py-3 shadow-sm backdrop-blur-xs transition-all",
-              "max-sm:top-2 max-sm:right-2 sm:top-1/2 sm:-translate-y-1/2",
-              callout.dockSide === "left" ? "sm:left-4" : "sm:right-4",
-              callout.tone === "target"
-                ? "border-rose-200/90 border-l-[4px] border-l-[#e11d48] bg-[#fff1f2]/92"
-                : callout.tone === "auxiliary"
-                  ? "border-emerald-200/90 border-l-[4px] border-l-[#059669] bg-[#ecfdf5]/92"
-                  : callout.tone === "derived"
-                    ? "border-purple-200/90 border-l-[4px] border-l-[#7c3aed] bg-[#f5f3ff]/92"
-                    : "border-blue-200/90 border-l-[4px] border-l-[#2563eb] bg-[#eff6ff]/92",
-            )}
-          >
-            <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-              {zh ? "本步依據" : "Reason"}
-            </p>
-            <p
-              data-testid="lab-callout-zh"
-              className={cn(
-                "mt-1 text-[15.5px] font-bold leading-snug sm:text-[16px]",
-                callout.tone === "target"
-                  ? "text-[#be123c]"
-                  : callout.tone === "auxiliary"
-                    ? "text-[#047857]"
-                    : callout.tone === "derived"
-                      ? "text-[#6d28d9]"
-                      : "text-[#1d4ed8]",
-              )}
-            >
-              {callout.lines.join(" / ")}
-            </p>
-            {callout.subline ? (
-              <p
-                data-testid="lab-callout-en-sub"
-                className={cn(
-                  "mt-1 font-mono text-[12.5px] font-semibold leading-snug opacity-80",
-                  callout.tone === "target"
-                    ? "text-[#be123c]"
-                    : callout.tone === "auxiliary"
-                      ? "text-[#047857]"
-                      : callout.tone === "derived"
-                        ? "text-[#6d28d9]"
-                        : "text-[#1d4ed8]",
-                )}
-              >
-                {callout.subline}
-              </p>
-            ) : null}
-          </aside>
-        ) : null}
-
         {sketchMode && strokes.length === 0 && !draftStroke ? (
-          <div className="pointer-events-none absolute bottom-2 left-1/2 z-10 -translate-x-1/2 rounded-full border border-emerald-200/80 bg-emerald-50/95 px-3 py-0.5 text-[11px] font-medium whitespace-nowrap text-emerald-900 shadow-2xs">
+          <div className="pointer-events-none absolute top-2.5 left-1/2 z-10 -translate-x-1/2 rounded-full border border-emerald-200/80 bg-emerald-50/95 px-3 py-0.5 text-[11px] font-medium whitespace-nowrap text-emerald-900 shadow-2xs">
             {zh
               ? "直接在圖上畫線或標角 · 直線會自動吸附頂點 · 橡皮擦劃過即擦"
               : "Draw or mark directly · Line snaps to vertices · Swipe rubber to erase"}
+          </div>
+        ) : null}
+
+        {cinemaMode ? (
+          <div
+            data-testid="lab-color-legend"
+            className="pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5 rounded-full border border-slate-200/80 bg-white/85 px-2.5 py-1 text-[10px] text-slate-600 shadow-2xs backdrop-blur-xs"
+          >
+            {legendChips}
           </div>
         ) : null}
 
@@ -2615,12 +2773,7 @@ export function LabFigureCanvas({
             className="relative mx-auto"
             style={
               cinemaMode
-                ? {
-                    height: "100%",
-                    maxHeight: "100%",
-                    maxWidth: "100%",
-                    aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
-                  }
+                ? cinemaFigureStyle
                 : {
                     width: "100%",
                     aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
@@ -3103,64 +3256,63 @@ export function LabFigureCanvas({
         </div>
       </div>
 
-      <div
-        data-testid="lab-color-legend"
-        className={cn(
-          "flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-0.5 text-muted-foreground",
-          cinemaMode ? "text-[10.5px]" : "text-[11px]",
-        )}
-      >
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#2563eb]" aria-hidden="true" />
-            {zh ? "題幹已知" : "Given"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="size-2 rounded-full bg-[#e11d48]" aria-hidden="true" />
-            {zh ? "所求目標" : "Target"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span
-              className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#059669]"
-              aria-hidden="true"
-            />
-            {zh ? "輔助線" : "Aux line"}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span
-              className="size-2.5 rounded-[2px] border border-[#d97706] bg-[#f59e0b]/25"
-              aria-hidden="true"
-            />
-            {zh ? "推理形狀" : "Reference"}
-          </span>
-          {ratioScaleCount > 0 ? (
+      {!cinemaMode ? (
+        <div
+          data-testid="lab-color-legend"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-0.5 text-[11px] text-muted-foreground"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <span className="inline-flex items-center gap-1">
+              <span className="size-2 rounded-full bg-[#2563eb]" aria-hidden="true" />
+              {zh ? "題幹已知" : "Given"}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="size-2 rounded-full bg-[#e11d48]" aria-hidden="true" />
+              {zh ? "所求目標" : "Target"}
+            </span>
             <span className="inline-flex items-center gap-1">
               <span
-                className="size-2.5 rounded-[3px] border border-[#0e7490] bg-[#ecfeff]"
+                className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#059669]"
                 aria-hidden="true"
               />
-              {zh ? "比例尺" : "Scale"}
+              {zh ? "輔助線" : "Aux line"}
             </span>
-          ) : null}
-          {stage === "solve" || stage === "forward" ? (
             <span className="inline-flex items-center gap-1">
-              <span className="size-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
-              {zh ? "已算數值" : "Derived"}
+              <span
+                className="size-2.5 rounded-[2px] border border-[#d97706] bg-[#f59e0b]/25"
+                aria-hidden="true"
+              />
+              {zh ? "推理形狀" : "Reference"}
+            </span>
+            {ratioScaleCount > 0 ? (
+              <span className="inline-flex items-center gap-1">
+                <span
+                  className="size-2.5 rounded-[3px] border border-[#0e7490] bg-[#ecfeff]"
+                  aria-hidden="true"
+                />
+                {zh ? "比例尺" : "Scale"}
+              </span>
+            ) : null}
+            {stage === "solve" || stage === "forward" ? (
+              <span className="inline-flex items-center gap-1">
+                <span className="size-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
+                {zh ? "已算數值" : "Derived"}
+              </span>
+            ) : null}
+          </div>
+          {stage !== "solve" && stage !== "forward" ? (
+            <span className="text-[10.5px] text-slate-500">
+              {stage === "ratio-scale"
+                ? zh
+                  ? "① 只構建邊長比例尺，不顯示面積結果"
+                  : "① Edge scale only — areas hidden until ②"
+                : zh
+                  ? "上半場只做思路佈局，下半場才顯示計算結果"
+                  : "Plan first — computed values appear in Part 2"}
             </span>
           ) : null}
         </div>
-        {stage !== "solve" && stage !== "forward" ? (
-          <span className="text-[10.5px] text-slate-500">
-            {stage === "ratio-scale"
-              ? zh
-                ? "① 只構建邊長比例尺，不顯示面積結果"
-                : "① Edge scale only — areas hidden until ②"
-              : zh
-                ? "上半場只做思路佈局，下半場才顯示計算結果"
-                : "Plan first — computed values appear in Part 2"}
-          </span>
-        ) : null}
-      </div>
+      ) : null}
     </div>
   );
 }

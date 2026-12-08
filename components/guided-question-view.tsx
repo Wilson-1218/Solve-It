@@ -542,18 +542,18 @@ export function GuidedQuestionView({
       data-strategy={prototype.strategy}
       data-frame={frameNo}
       className={cn(
-        "mx-auto flex w-full max-w-[1360px] flex-col gap-2",
+        "mx-auto flex w-full max-w-[1400px] flex-col gap-1.5",
         embedded ? "h-[min(calc(100dvh-100px),740px)]" : "h-full min-h-0 flex-1",
       )}
     >
-      {/* ── BAND 1 (~18%): Compact Stem Bar + 4 Horizontal MC Choices ─────── */}
+      {/* ── BAND 1 (~110-116px): Compact Stem Bar + 4 Horizontal MC Choices ── */}
       <section
         data-testid="cinema-top-bar"
-        className="shrink-0 rounded-xl border border-border/80 bg-white px-3.5 py-2 shadow-2xs"
+        className="shrink-0 rounded-xl border border-border/80 bg-white px-3 py-1.5 shadow-2xs"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-tight text-muted-foreground">
               <span className="font-semibold text-foreground">
                 {questionCode} · {sectionLabel}
               </span>
@@ -574,7 +574,7 @@ export function GuidedQuestionView({
 
             <p
               data-testid="cinema-stem"
-              className="mt-1 text-[13.5px] leading-[1.55] text-slate-900 sm:text-[14px]"
+              className="mt-0.5 text-[13px] leading-[1.48] text-slate-900 sm:text-[13.5px]"
             >
               {prototype.stemSegments.map((seg, idx) => {
                 const hoverKey = seg.isTarget ? "__target__" : seg.givenId;
@@ -596,11 +596,11 @@ export function GuidedQuestionView({
                     onFocus={() => setStemHoverId(hoverKey)}
                     onBlur={() => setStemHoverId(null)}
                     className={cn(
-                      "mx-0.5 cursor-pointer rounded px-1 py-0.5 transition-colors [box-decoration-break:clone]",
+                      "mx-[1px] cursor-pointer rounded px-1 py-0.5 transition-colors [box-decoration-break:clone]",
                       seg.isTarget
                         ? active
-                          ? "bg-[#ffe4e6] font-semibold text-[#be123c] underline decoration-[#e11d48] decoration-wavy underline-offset-3"
-                          : "bg-[#fff1f2] font-semibold text-[#be123c] underline decoration-[#e11d48]/60 decoration-wavy underline-offset-3 hover:bg-[#ffe4e6]"
+                          ? "bg-[#ffe4e6] font-semibold text-[#be123c] underline decoration-[#e11d48] decoration-wavy underline-offset-3 sm:whitespace-nowrap"
+                          : "bg-[#fff1f2] font-semibold text-[#be123c] underline decoration-[#e11d48]/60 decoration-wavy underline-offset-3 hover:bg-[#ffe4e6] sm:whitespace-nowrap"
                         : active
                           ? "bg-blue-100 text-blue-950"
                           : "bg-blue-50/85 underline decoration-blue-400/50 decoration-dotted underline-offset-3 hover:bg-blue-100/90",
@@ -615,7 +615,7 @@ export function GuidedQuestionView({
         </div>
 
         {choices.length > 0 ? (
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+          <div className="mt-1 flex flex-wrap items-center gap-2">
             <ul
               data-testid="cinema-mc-row"
               className="grid flex-1 grid-cols-2 gap-1.5 sm:grid-cols-4"
@@ -640,7 +640,7 @@ export function GuidedQuestionView({
                         onPickChoice?.(choice.label);
                       }}
                       className={cn(
-                        "flex w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-all sm:text-[13px]",
+                        "flex w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-0.5 text-left text-xs font-medium transition-all sm:py-1 sm:text-[13px]",
                         right
                           ? "border-emerald-600 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500/35"
                           : wrong
@@ -672,7 +672,7 @@ export function GuidedQuestionView({
               <div
                 data-testid="cinema-mc-feedback"
                 className={cn(
-                  "shrink-0 rounded-lg border px-2.5 py-1 text-[11.5px] font-semibold",
+                  "shrink-0 rounded-lg border px-2.5 py-0.5 text-[11.5px] font-semibold sm:py-1",
                   !reachedFinalFrame
                     ? "border-amber-200 bg-amber-50 text-amber-900"
                     : pickedLetter === answerLetter
@@ -695,7 +695,7 @@ export function GuidedQuestionView({
             ) : reachedFinalFrame && answerLetter ? (
               <div
                 data-testid="cinema-mc-feedback"
-                className="shrink-0 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11.5px] font-semibold text-emerald-900"
+                className="shrink-0 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-[11.5px] font-semibold text-emerald-900 sm:py-1"
               >
                 {zh ? `✓ 正確答案：${answerLetter}` : `✓ Answer: ${answerLetter}`}
               </div>
@@ -704,203 +704,99 @@ export function GuidedQuestionView({
         ) : null}
       </section>
 
-      {/* ── BAND 2 (~64%): Full-Width Big Figure Main Stage ───────────────── */}
-      <section
-        data-testid="cinema-figure-stage"
-        className="flex min-h-0 flex-1 flex-col overflow-hidden"
-      >
-        <LabFigureCanvas
-          key={prototype.id}
-          templateOps={question.figure?.ops || []}
-          allPossibleMarkOps={allPossibleMarkOps}
-          activeMarkOps={activeMarkOps}
-          persistentItems={persistentItems}
-          directMarkCount={persistentItems.length}
-          auxLineCount={auxSegmentCount}
-          activeHighlight={activeHighlight}
-          stage={canvasStage}
-          allowedGivenNumbers={allowedGivenNumbers}
-          callout={activeCallout}
-          isPinned={false}
-          onClearPin={() => {}}
-          locale={explainLocale}
-          labelLocale={explainLocale}
-          cinemaMode
-          cinemaViewMode={cinemaViewMode}
-          onCinemaViewModeChange={setCinemaViewMode}
-          cinemaStageBadge={cinemaStageBadge}
-          vertexLabelOffsets={prototype.vertexLabelOffsets}
-          hasStepLayer={frameNo > 0}
-          givenMarkCount={pureGivensPersistentItems.length}
-          defaultShowMarks={stressOnMount}
-          revealMarksNonce={revealMarksNonce}
-          qaMode={qaMode}
-          qaOffsets={qaOffsets}
-          onQaOffsetCommit={onQaOffsetCommit}
-          onQaQuickFlag={qaMode && onOpenQaLogger ? handleQaQuickFlag : undefined}
-        />
-      </section>
-
-      {/* ── BAND 3 (~18%): Movie Subtitle + KaTeX Formula + 2-Segment Playback Bar ─ */}
-      <section
-        data-testid="cinema-bottom-console"
-        className="shrink-0 rounded-xl border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-2xs"
-      >
-        {/* Fixed-height Subtitle / Checkpoint Row */}
-        <div
-          data-testid="cinema-subtitle-area"
-          className="flex min-h-[54px] flex-col justify-center gap-1"
+      {/* ── BAND 2 (~500px): [Left Slim Rail + Oversized Center Stage] + [Right Single-Step Spotlight Panel] ─ */}
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden md:flex-row">
+        <section
+          data-testid="cinema-figure-stage"
+          className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
         >
-          {frameNo === 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="flex items-center gap-2">
-                  <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 text-[10.5px] font-bold text-white">
-                    {zh ? "原題圖" : "Original"}
-                  </span>
-                  <p className="text-[13.5px] font-medium text-slate-800">
-                    {zh
-                      ? "先觀察原題圖形，可點左上「標出已知」或「試試看」自己先畫畫，準備好按「開始推演」！"
-                      : "Inspect the clean figure first — click Mark Givens or Try it to sketch, then press Start!"}
-                  </p>
-                </div>
-                <p className="text-[11.5px] text-slate-500">
-                  {isRatioArea
-                    ? zh
-                      ? "上半場只建立邊長比例尺（零劇透），下半場逐幀面積傳遞 · 支援鍵盤 ← / →"
-                      : "Part 1 builds the edge ratio scale (zero spoilers), Part 2 propagates areas · Keys: ← / →"
-                    : zh
-                      ? "上半場只做思路佈局（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
-                      : "Part 1 plans backwards (zero spoilers), Part 2 solves forward · Keys: ← / →"}
-                </p>
-              </div>
-            </div>
-          ) : currentFrame && activeCheckpoint ? (
-            (() => {
-              const cpSolved = Boolean(solvedCheckpoints[activeCheckpoint.id]);
-              const pickedOptId = checkpointSelections[activeCheckpoint.id];
-              const pickedOpt = activeCheckpoint.options.find((o) => o.id === pickedOptId) || null;
-              const correctOpt = activeCheckpoint.options.find((o) => o.correct) || null;
-              return (
-                <div
-                  data-testid={cpSolved ? "cinema-checkpoint-solved" : "cinema-checkpoint"}
-                  className="space-y-1"
-                >
-                  {/* Premise subtitle is ALWAYS retained above the checkpoint */}
-                  <div className="flex flex-wrap items-center gap-2">
+          <LabFigureCanvas
+            key={prototype.id}
+            templateOps={question.figure?.ops || []}
+            allPossibleMarkOps={allPossibleMarkOps}
+            activeMarkOps={activeMarkOps}
+            persistentItems={persistentItems}
+            directMarkCount={persistentItems.length}
+            auxLineCount={auxSegmentCount}
+            activeHighlight={activeHighlight}
+            stage={canvasStage}
+            allowedGivenNumbers={allowedGivenNumbers}
+            isPinned={false}
+            onClearPin={() => {}}
+            locale={explainLocale}
+            labelLocale={explainLocale}
+            cinemaMode
+            cinemaViewMode={cinemaViewMode}
+            onCinemaViewModeChange={setCinemaViewMode}
+            vertexLabelOffsets={prototype.vertexLabelOffsets}
+            hasStepLayer={frameNo > 0}
+            givenMarkCount={pureGivensPersistentItems.length}
+            defaultShowMarks={stressOnMount}
+            revealMarksNonce={revealMarksNonce}
+            qaMode={qaMode}
+            qaOffsets={qaOffsets}
+            onQaOffsetCommit={onQaOffsetCommit}
+            onQaQuickFlag={qaMode && onOpenQaLogger ? handleQaQuickFlag : undefined}
+          />
+        </section>
+
+        {/* Right Single-Step Spotlight Panel (~328px-336px; strictly current 1 frame ONLY!) */}
+        <aside
+          data-testid="cinema-spotlight-panel"
+          className="flex min-h-0 w-full shrink-0 flex-col justify-between gap-2 overflow-y-auto rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs md:w-[328px] lg:w-[336px]"
+        >
+          <div className="space-y-2.5">
+            {/* 1. Stage Status Header + Anti-spoiler Sub-hint */}
+            <div className="space-y-1 border-b border-slate-100 pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    data-testid="lab-stage-pill"
+                    data-stage-tone={cinemaStageBadge.tone}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold tracking-wide",
+                      cinemaStageBadge.tone === "setup-backwards"
+                        ? "border-amber-300/90 bg-amber-50 text-amber-800"
+                        : cinemaStageBadge.tone === "setup-ratio"
+                          ? "border-cyan-300/90 bg-cyan-50 text-cyan-800"
+                          : cinemaStageBadge.tone === "solve"
+                            ? "border-purple-300/90 bg-purple-50 text-purple-800"
+                            : "border-slate-200 bg-slate-50 text-slate-700",
+                    )}
+                  >
                     <span
                       className={cn(
-                        "shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-white",
-                        isRatioArea ? "bg-cyan-700" : "bg-indigo-700",
+                        "size-2 rounded-full",
+                        cinemaStageBadge.tone === "setup-backwards"
+                          ? "bg-amber-500"
+                          : cinemaStageBadge.tone === "setup-ratio"
+                            ? "bg-cyan-500"
+                            : cinemaStageBadge.tone === "solve"
+                              ? "bg-purple-600"
+                              : "bg-slate-400",
+                      )}
+                    />
+                    <span>{cinemaStageBadge.label}</span>
+                  </span>
+
+                  {currentFrame ? (
+                    <span
+                      className={cn(
+                        "rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white",
+                        currentFrame.phase === "solve"
+                          ? "bg-[#7c3aed]"
+                          : isRatioArea
+                            ? "bg-cyan-700"
+                            : "bg-indigo-700",
                       )}
                     >
-                      {prototype.partLabels.setup[explainLocale]}
+                      {currentFrame.phase === "solve"
+                        ? prototype.partLabels.solve[explainLocale]
+                        : prototype.partLabels.setup[explainLocale]}
                     </span>
-                    <p
-                      data-testid="cinema-subtitle-text"
-                      className="min-w-0 flex-1 text-[12.5px] leading-snug font-medium text-slate-800"
-                    >
-                      <CinemaFormulaText text={currentFrame.subtitle[explainLocale]} />
-                    </p>
-                    {qaMode && onOpenQaLogger ? (
-                      <button
-                        type="button"
-                        onClick={handleQaQuickFlag}
-                        className="inline-flex shrink-0 items-center gap-1 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
-                      >
-                        <Flag className="size-2.5" aria-hidden="true" />
-                        記一筆
-                      </button>
-                    ) : null}
-                  </div>
-
-                  {cpSolved && correctOpt ? (
-                    <div
-                      data-testid="checkpoint-solved-banner"
-                      className="flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/85 px-2.5 py-1 text-[12.5px] leading-snug text-emerald-950"
-                    >
-                      <span className="inline-flex shrink-0 items-center gap-1 font-bold text-emerald-700">
-                        <CheckCircle2 className="size-3.5" aria-hidden="true" />
-                        {zh ? "正確" : "Confirmed"}
-                      </span>
-                      <span className="font-semibold">
-                        <CinemaFormulaText text={correctOpt.label[explainLocale]} />
-                      </span>
-                      <span className="text-emerald-800">
-                        — <CinemaFormulaText text={correctOpt.hint[explainLocale]} />
-                      </span>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900">
-                          <HelpCircle className="size-3" aria-hidden="true" />
-                          {zh ? "關鍵思考" : "Checkpoint"}
-                        </span>
-                        <p className="text-[12.5px] leading-snug font-semibold text-slate-900">
-                          <CinemaFormulaText text={activeCheckpoint.prompt[explainLocale]} />
-                        </p>
-                        {pickedOpt && !pickedOpt.correct ? (
-                          <span
-                            data-testid="checkpoint-feedback"
-                            className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-800"
-                          >
-                            <CinemaFormulaText text={pickedOpt.hint[explainLocale]} />
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {activeCheckpoint.options.map((opt) => {
-                          const isWrongPicked = pickedOptId === opt.id && !opt.correct;
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              data-testid={`checkpoint-opt-${opt.id}`}
-                              onClick={() =>
-                                handleCheckpointPick(activeCheckpoint.id, opt.id, opt.correct)
-                              }
-                              className={cn(
-                                "rounded-lg border px-2.5 py-0.5 text-xs font-semibold transition-all sm:text-[12.5px]",
-                                isWrongPicked
-                                  ? "border-rose-400 bg-rose-50 text-rose-800"
-                                  : "border-indigo-200 bg-indigo-50/70 text-indigo-950 hover:border-indigo-500 hover:bg-indigo-100/80",
-                              )}
-                            >
-                              <CinemaFormulaText text={opt.label[explainLocale]} />
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
+                  ) : null}
                 </div>
-              );
-            })()
-          ) : currentFrame ? (
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={cn(
-                    "shrink-0 rounded px-2 py-0.5 text-[10.5px] font-bold text-white",
-                    currentFrame.phase === "solve"
-                      ? "bg-[#7c3aed]"
-                      : isRatioArea
-                        ? "bg-cyan-700"
-                        : "bg-indigo-700",
-                  )}
-                >
-                  {currentFrame.phase === "solve"
-                    ? prototype.partLabels.solve[explainLocale]
-                    : prototype.partLabels.setup[explainLocale]}
-                </span>
-                <p
-                  data-testid="cinema-subtitle-text"
-                  className="min-w-0 flex-1 text-[13px] font-medium text-slate-800 sm:text-[13.5px]"
-                >
-                  <CinemaFormulaText text={currentFrame.subtitle[explainLocale]} />
-                </p>
+
                 {qaMode && onOpenQaLogger ? (
                   <button
                     type="button"
@@ -913,51 +809,276 @@ export function GuidedQuestionView({
                 ) : null}
               </div>
 
-              {currentFrame.visualRatioAlign ? (
-                <div
-                  data-testid="cinema-ratio-align"
-                  className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-slate-900"
+              {canvasStage !== "solve" ? (
+                <p className="text-[11px] leading-snug text-slate-500">
+                  {canvasStage === "ratio-scale"
+                    ? zh
+                      ? "① 只構建邊長比例尺，不顯示面積結果"
+                      : "① Edge scale only — areas hidden until ②"
+                    : zh
+                      ? "上半場只做思路佈局，下半場才顯示計算結果"
+                      : "Plan first — computed values appear in Part 2"}
+                </p>
+              ) : null}
+            </div>
+
+            {/* 2. Reason / Theorem Plaque */}
+            {activeCallout && activeCallout.lines.length > 0 ? (
+              <div
+                data-testid="lab-theorem-plaque"
+                className={cn(
+                  "rounded-xl border border-l-[4px] px-3 py-2 shadow-2xs",
+                  activeCallout.tone === "target"
+                    ? "border-rose-200/90 border-l-[#e11d48] bg-[#fff1f2]/90"
+                    : activeCallout.tone === "auxiliary"
+                      ? "border-emerald-200/90 border-l-[#059669] bg-[#ecfdf5]/90"
+                      : activeCallout.tone === "derived"
+                        ? "border-purple-200/90 border-l-[#7c3aed] bg-[#f5f3ff]/90"
+                        : "border-blue-200/90 border-l-[#2563eb] bg-[#eff6ff]/90",
+                )}
+              >
+                <p className="text-[10.5px] font-semibold tracking-wider text-slate-500 uppercase">
+                  {zh ? "本步依據" : "Reason"}
+                </p>
+                <p
+                  data-testid="lab-callout-zh"
+                  className={cn(
+                    "mt-0.5 text-[15px] leading-snug font-bold",
+                    activeCallout.tone === "target"
+                      ? "text-[#be123c]"
+                      : activeCallout.tone === "auxiliary"
+                        ? "text-[#047857]"
+                        : activeCallout.tone === "derived"
+                          ? "text-[#6d28d9]"
+                          : "text-[#1d4ed8]",
+                  )}
                 >
-                  {currentFrame.visualRatioAlign.map((row, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-slate-50 px-2.5 py-0.5 ring-1 ring-slate-200/80"
-                    >
-                      <RichMathText text={`$${row.left}$`} />
-                      <span className="rounded bg-amber-100 px-1.5 py-0.2 text-[11.5px] font-bold text-amber-900">
-                        <RichMathText text={`$${row.multiplier} \\longrightarrow$`} />
-                      </span>
-                      <span className="inline-flex items-center gap-0.5">
-                        {row.right.split(row.highlightToken).map((part, pIdx, arr) => (
-                          <span key={pIdx} className="inline-flex items-center">
-                            {part ? <RichMathText text={`$${part}$`} /> : null}
-                            {pIdx < arr.length - 1 ? (
-                              <span className="mx-0.5 rounded bg-cyan-100 px-1 font-semibold text-cyan-900">
-                                <RichMathText text={`$${row.highlightToken}$`} />
-                              </span>
-                            ) : null}
-                          </span>
-                        ))}
-                      </span>
+                  {activeCallout.lines.join(" / ")}
+                </p>
+                {activeCallout.subline ? (
+                  <p
+                    data-testid="lab-callout-en-sub"
+                    className={cn(
+                      "mt-0.5 font-mono text-[12px] leading-snug font-semibold opacity-80",
+                      activeCallout.tone === "target"
+                        ? "text-[#be123c]"
+                        : activeCallout.tone === "auxiliary"
+                          ? "text-[#047857]"
+                          : activeCallout.tone === "derived"
+                            ? "text-[#6d28d9]"
+                            : "text-[#1d4ed8]",
+                    )}
+                  >
+                    {activeCallout.subline}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {/* 3. Single-Frame Narrative, KaTeX Formula & Checkpoint */}
+            <div data-testid="cinema-subtitle-area" className="space-y-2.5">
+              {frameNo === 0 ? (
+                <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
+                  <div className="flex items-center gap-2">
+                    <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 text-[10.5px] font-bold text-white">
+                      {zh ? "原題圖" : "Original"}
                     </span>
-                  ))}
+                    <p className="text-[13.5px] font-bold text-slate-900">
+                      {zh ? "先觀察原題圖形" : "Inspect the Original Figure"}
+                    </p>
+                  </div>
+                  <p className="text-[12.5px] leading-relaxed text-slate-700">
+                    {zh
+                      ? "滑鼠移過上方藍色螢光條件可對照圖上已知；亦可點左側「已知」或「試畫」先在圖上畫線嘗試，準備好按下方「開始推演」！"
+                      : "Hover highlighted givens above to locate them on the figure, or use Givens / Draw on the left rail to explore before clicking Start!"}
+                  </p>
+                  <p className="border-t border-slate-200/70 pt-2 text-[11.5px] leading-relaxed text-slate-500">
+                    {isRatioArea
+                      ? zh
+                        ? "上半場只建立邊長比例尺（零劇透），下半場逐幀面積傳遞 · 支援鍵盤 ← / →"
+                        : "Part 1 builds the edge ratio scale (zero spoilers), Part 2 propagates areas · Keys: ← / →"
+                      : zh
+                        ? "上半場只做思路佈局（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
+                        : "Part 1 plans backwards (zero spoilers), Part 2 solves forward · Keys: ← / →"}
+                  </p>
                 </div>
-              ) : currentFrame.formula ? (
-                <div
-                  data-testid="cinema-formula-line"
-                  className="text-[14px] leading-snug text-slate-950 sm:text-[15px]"
-                >
-                  <CinemaFormulaText text={currentFrame.formula[explainLocale]} />
+              ) : currentFrame && activeCheckpoint ? (
+                (() => {
+                  const cpSolved = Boolean(solvedCheckpoints[activeCheckpoint.id]);
+                  const pickedOptId = checkpointSelections[activeCheckpoint.id];
+                  const pickedOpt =
+                    activeCheckpoint.options.find((o) => o.id === pickedOptId) || null;
+                  const correctOpt =
+                    activeCheckpoint.options.find((o) => o.correct) || null;
+                  return (
+                    <div
+                      data-testid={cpSolved ? "cinema-checkpoint-solved" : "cinema-checkpoint"}
+                      className="space-y-2.5"
+                    >
+                      {/* Premise subtitle ALWAYS retained above checkpoint */}
+                      <p
+                        data-testid="cinema-subtitle-text"
+                        className="text-[13px] leading-relaxed font-medium text-slate-800"
+                      >
+                        <CinemaFormulaText text={currentFrame.subtitle[explainLocale]} />
+                      </p>
+
+                      {cpSolved && correctOpt ? (
+                        <div
+                          data-testid="checkpoint-solved-banner"
+                          className="space-y-1 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2.5 text-[12.5px] leading-relaxed text-emerald-950"
+                        >
+                          <div className="flex items-center gap-1.5 font-bold text-emerald-700">
+                            <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                            <span>{zh ? "正確" : "Confirmed"}</span>
+                            <span className="font-semibold text-emerald-950">
+                              <CinemaFormulaText text={correctOpt.label[explainLocale]} />
+                            </span>
+                          </div>
+                          <p className="text-emerald-900">
+                            <CinemaFormulaText text={correctOpt.hint[explainLocale]} />
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-2 rounded-xl border border-amber-200/80 bg-amber-50/50 p-2.5">
+                          <div className="space-y-1">
+                            <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900">
+                              <HelpCircle className="size-3" aria-hidden="true" />
+                              {zh ? "關鍵思考" : "Checkpoint"}
+                            </span>
+                            <p className="text-[12.5px] leading-snug font-semibold text-slate-900">
+                              <CinemaFormulaText text={activeCheckpoint.prompt[explainLocale]} />
+                            </p>
+                          </div>
+
+                          <div className="flex flex-col gap-1.5">
+                            {activeCheckpoint.options.map((opt) => {
+                              const isWrongPicked =
+                                pickedOptId === opt.id && !opt.correct;
+                              return (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  data-testid={`checkpoint-opt-${opt.id}`}
+                                  onClick={() =>
+                                    handleCheckpointPick(
+                                      activeCheckpoint.id,
+                                      opt.id,
+                                      opt.correct,
+                                    )
+                                  }
+                                  className={cn(
+                                    "w-full rounded-lg border px-2.5 py-1.5 text-left text-[12.5px] font-semibold transition-all",
+                                    isWrongPicked
+                                      ? "border-rose-400 bg-rose-50 text-rose-800"
+                                      : "border-indigo-200 bg-white text-indigo-950 hover:border-indigo-500 hover:bg-indigo-50/80",
+                                  )}
+                                >
+                                  <CinemaFormulaText text={opt.label[explainLocale]} />
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {pickedOpt && !pickedOpt.correct ? (
+                            <div
+                              data-testid="checkpoint-feedback"
+                              className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[12px] leading-snug font-semibold text-rose-800"
+                            >
+                              <CinemaFormulaText text={pickedOpt.hint[explainLocale]} />
+                            </div>
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()
+              ) : currentFrame ? (
+                <div className="space-y-2.5">
+                  <p
+                    data-testid="cinema-subtitle-text"
+                    className="text-[13px] leading-relaxed font-medium text-slate-800 sm:text-[13.5px]"
+                  >
+                    <CinemaFormulaText text={currentFrame.subtitle[explainLocale]} />
+                  </p>
+
+                  {currentFrame.visualRatioAlign ? (
+                    <div
+                      data-testid="cinema-ratio-align"
+                      className="flex flex-col gap-1.5 text-[13px] text-slate-900"
+                    >
+                      {currentFrame.visualRatioAlign.map((row, idx) => (
+                        <div
+                          key={idx}
+                          className="flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 ring-1 ring-slate-200/80"
+                        >
+                          <RichMathText text={`$${row.left}$`} />
+                          <span className="rounded bg-amber-100 px-1.5 py-0.2 text-[11.5px] font-bold text-amber-900">
+                            <RichMathText text={`$${row.multiplier} \\longrightarrow$`} />
+                          </span>
+                          <span className="inline-flex items-center gap-0.5">
+                            {row.right.split(row.highlightToken).map((part, pIdx, arr) => (
+                              <span key={pIdx} className="inline-flex items-center">
+                                {part ? <RichMathText text={`$${part}$`} /> : null}
+                                {pIdx < arr.length - 1 ? (
+                                  <span className="mx-0.5 rounded bg-cyan-100 px-1 font-semibold text-cyan-900">
+                                    <RichMathText text={`$${row.highlightToken}$`} />
+                                  </span>
+                                ) : null}
+                              </span>
+                            ))}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : currentFrame.formula ? (
+                    <div
+                      data-testid="cinema-formula-line"
+                      className="rounded-lg border border-slate-200/80 bg-slate-50/85 px-3 py-2 text-[14px] leading-relaxed text-slate-950"
+                    >
+                      <CinemaFormulaText text={currentFrame.formula[explainLocale]} />
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
-          ) : null}
-        </div>
+          </div>
 
-        {/* 2-Segment YouTube-Style Cinema Playback Bar */}
+          {/* 4. Right Panel Bottom Action / Lock Notice */}
+          {lockNotice || reachedFinalFrame ? (
+            <div className="shrink-0 space-y-2 border-t border-slate-100 pt-2">
+              {lockNotice ? (
+                <p
+                  data-testid="cinema-lock-notice"
+                  className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11.5px] leading-snug font-semibold text-amber-900"
+                >
+                  {lockNotice}
+                </p>
+              ) : null}
+              {reachedFinalFrame ? (
+                <button
+                  type="button"
+                  data-testid="cinema-summary-btn"
+                  onClick={() => setSummaryOpen(true)}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-purple-300 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-900 transition-colors hover:bg-purple-100"
+                >
+                  <FileText className="size-3.5" aria-hidden="true" />
+                  {zh ? "步驟總覽" : "Step Summary"}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </aside>
+      </div>
+
+      {/* ── BAND 3 (~46px): Bottom Thin 2-Segment Cinema Playback Bar ─────── */}
+      <section
+        data-testid="cinema-bottom-console"
+        className="shrink-0 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 shadow-2xs"
+      >
         <div
           data-testid="cinema-playback-bar"
-          className="mt-1.5 flex items-center gap-2.5 border-t border-slate-100 pt-1.5"
+          className="flex items-center gap-2.5"
         >
           <button
             type="button"
@@ -1126,15 +1247,6 @@ export function GuidedQuestionView({
                   <RotateCcw className="size-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">{zh ? "重播" : "Replay"}</span>
                 </button>
-                <button
-                  type="button"
-                  data-testid="cinema-summary-btn"
-                  onClick={() => setSummaryOpen(true)}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-purple-300 bg-purple-50 px-2.5 text-xs font-semibold text-purple-900 hover:bg-purple-100"
-                >
-                  <FileText className="size-3.5" aria-hidden="true" />
-                  {zh ? "步驟總覽" : "Summary"}
-                </button>
                 {onNextQuestion ? (
                   <button
                     type="button"
@@ -1181,15 +1293,6 @@ export function GuidedQuestionView({
             )}
           </div>
         </div>
-
-        {lockNotice ? (
-          <p
-            data-testid="cinema-lock-notice"
-            className="mt-1 text-center text-[11px] font-semibold text-amber-800"
-          >
-            {lockNotice}
-          </p>
-        ) : null}
       </section>
 
       {/* Unlocked Clean Step Summary Modal (Pre-solve Setup + Part 2 Forward Solve!) */}

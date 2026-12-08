@@ -126,7 +126,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
         { a: "E", b: "D", tone: "primary" },
       ],
       angles: [
-        { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "85°", labelOffset: [4, -10] },
+        { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 22, label: "85°", labelOffset: [-10, -14] },
       ],
     },
     "g-cte": {
@@ -149,7 +149,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
       { a: "B", b: "D", tone: "target" },
     ],
     angles: [
-      { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "?", labelOffset: [-8, -14] },
+      { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 22, label: "?", labelOffset: [16, -22] },
     ],
   },
   partLabels: {
@@ -321,11 +321,11 @@ export const Q_2026_P2_Q38: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "D", arm1: "A", arm2: "E", radius: 26, offset: [-12, 8] },
-            to: { kind: "angle", vertex: "C", arm1: "A", arm2: "B", radius: 34, offset: [8, -14] },
+            from: { kind: "angle", vertex: "D", arm1: "A", arm2: "E", radius: 26, offset: [2, 12] },
+            to: { kind: "angle", vertex: "C", arm1: "A", arm2: "B", radius: 34, offset: [18, -6] },
             tone: "target",
             dashed: true,
-            curve: 42,
+            curve: -56,
             label: { "zh-HK": "轉求", en: "Move to" },
           },
         ],
@@ -751,10 +751,10 @@ export const Q_2026_P2_Q38: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "C", arm1: "A", arm2: "B", radius: 34, offset: [8, -14] },
-            to: { kind: "angle", vertex: "D", arm1: "A", arm2: "E", radius: 26, offset: [-12, 8] },
+            from: { kind: "angle", vertex: "C", arm1: "A", arm2: "B", radius: 34, offset: [18, -6] },
+            to: { kind: "angle", vertex: "D", arm1: "A", arm2: "E", radius: 26, offset: [2, 12] },
             tone: "derived",
-            curve: -42,
+            curve: 56,
             label: { "zh-HK": "搬回", en: "Transfer" },
           },
         ],

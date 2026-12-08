@@ -15,19 +15,24 @@ import { Q_2017_P2_Q40 } from "./cinema/q-2017-p2-q40.ts";
 import { Q_2018_P2_Q16 } from "./cinema/q-2018-p2-q16.ts";
 import { Q_2018_P2_Q39 } from "./cinema/q-2018-p2-q39.ts";
 import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
+import { Q_2019_P2_Q21 } from "./cinema/q-2019-p2-q21.ts";
+import { Q_2019_P2_Q39 } from "./cinema/q-2019-p2-q39.ts";
 import { Q_2020_P2_Q17 } from "./cinema/q-2020-p2-q17.ts";
 import { Q_2020_P2_Q18 } from "./cinema/q-2020-p2-q18.ts";
 import { Q_2021_P2_Q20 } from "./cinema/q-2021-p2-q20.ts";
+import { Q_2021_P2_Q22 } from "./cinema/q-2021-p2-q22.ts";
 import { Q_2021_P2_Q39 } from "./cinema/q-2021-p2-q39.ts";
 import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
 import { Q_2022_P2_Q21 } from "./cinema/q-2022-p2-q21.ts";
 import { Q_2022_P2_Q38 } from "./cinema/q-2022-p2-q38.ts";
 import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
+import { Q_2023_P2_Q22 } from "./cinema/q-2023-p2-q22.ts";
 import { Q_2023_P2_Q38 } from "./cinema/q-2023-p2-q38.ts";
 import { Q_2024_P2_Q17 } from "./cinema/q-2024-p2-q17.ts";
 import { Q_2024_P2_Q22 } from "./cinema/q-2024-p2-q22.ts";
 import { Q_2024_P2_Q38 } from "./cinema/q-2024-p2-q38.ts";
 import { Q_2025_P2_Q17 } from "./cinema/q-2025-p2-q17.ts";
+import { Q_2025_P2_Q22 } from "./cinema/q-2025-p2-q22.ts";
 import { Q_2025_P2_Q38 } from "./cinema/q-2025-p2-q38.ts";
 import { Q_2026_P2_Q18 } from "./cinema/q-2026-p2-q18.ts";
 import { Q_2026_P2_Q25 } from "./cinema/q-2026-p2-q25.ts";
@@ -118,6 +123,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2018 Q39, 2014 Q41, 2013 Q41, 2013 Q19, 2012 Q41",
     },
   },
+  {
+    id: 8,
+    title: {
+      "zh-HK": "Wave 8 · 圓形求角專題（弧長、等弦與圓周比例）",
+      en: "Wave 8 · Circle Angles (Arcs, Equal Chords & Proportions)",
+    },
+    subtitle: {
+      "zh-HK": "5 題 · 2025 Q22、2023 Q22、2021 Q22、2019 Q39、2019 Q21",
+      en: "5 questions · 2025 Q22, 2023 Q22, 2021 Q22, 2019 Q39, 2019 Q21",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -155,6 +171,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2013_P2_Q41,
   Q_2013_P2_Q19,
   Q_2012_P2_Q41,
+  Q_2025_P2_Q22,
+  Q_2023_P2_Q22,
+  Q_2021_P2_Q22,
+  Q_2019_P2_Q39,
+  Q_2019_P2_Q21,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

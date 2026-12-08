@@ -31,7 +31,6 @@ export function SiteHeader() {
           className="order-3 flex basis-full items-center justify-center max-md:empty:hidden md:order-2 md:min-w-0 md:flex-1 md:basis-auto md:px-2"
         />
         <nav className="order-2 ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1 md:order-3 md:ml-0">
-          <div id="site-header-qa-slot" className="contents" />
           <QuickJump />
           <Link
             href="/lab"

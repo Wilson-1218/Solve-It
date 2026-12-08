@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import {
   Check,
   ClipboardCopy,
@@ -50,7 +49,7 @@ export function LabWorkspace({
   const [yearFilter, setYearFilter] = useState<YearFilter>("all");
   const [selectedId, setSelectedId] = useState<string>(LAB_PROTOTYPES[0].id);
 
-  // 🛠️ QA Mode state (synced with ?qa=1 URL param + localStorage ledger)
+  // Hidden QA Mode state (activated via ?qa=1 URL param or Alt/Ctrl+Shift+Q; invisible in normal UI)
   const [qaMode, setQaMode] = useState(false);
   const [qaStressTest, setQaStressTest] = useState(true);
   const [qaEntries, setQaEntries] = useState<QaEntry[]>([]);
@@ -62,7 +61,6 @@ export function LabWorkspace({
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-  const [headerQaSlot, setHeaderQaSlot] = useState<HTMLElement | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -74,7 +72,6 @@ export function LabWorkspace({
 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
-      setHeaderQaSlot(document.getElementById("site-header-qa-slot"));
       const params = new URLSearchParams(window.location.search);
       if (params.get("qa") === "1") {
         setQaMode(true);
@@ -123,6 +120,17 @@ export function LabWorkspace({
       return next;
     });
   }, []);
+
+  useEffect(() => {
+    function onSecretQaToggle(event: KeyboardEvent) {
+      if ((event.altKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "q") {
+        event.preventDefault();
+        toggleQaMode();
+      }
+    }
+    window.addEventListener("keydown", onSecretQaToggle);
+    return () => window.removeEventListener("keydown", onSecretQaToggle);
+  }, [toggleQaMode]);
 
   const visiblePrototypes = useMemo(() => {
     if (yearFilter === "all") return LAB_PROTOTYPES;
@@ -304,34 +312,8 @@ export function LabWorkspace({
     return map;
   }, [qaEntries]);
 
-  const navQaButton = (
-    <button
-      type="button"
-      data-testid="qa-mode-toggle"
-      aria-pressed={qaMode}
-      onClick={toggleQaMode}
-      className={cn(
-        "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:py-1.5 sm:text-xs",
-        qaMode
-          ? "border-amber-500 bg-amber-500 text-slate-950 shadow-xs hover:bg-amber-400"
-          : "border-border bg-white text-muted-foreground hover:border-amber-400 hover:bg-amber-50 hover:text-amber-950",
-      )}
-      title="開啟或關閉 /lab QA 快速驗收模式（或使用網址 ?qa=1）"
-    >
-      <Wrench className="size-3.5" aria-hidden="true" />
-      <span className="hidden sm:inline">QA 模式</span>
-      <span className="sm:hidden">QA</span>
-      {qaEntries.length > 0 ? (
-        <span className="rounded-full bg-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white tabular-nums">
-          {qaEntries.length}
-        </span>
-      ) : null}
-    </button>
-  );
-
   return (
     <div className="lab-wide-page mx-auto w-full px-4 pt-4 pb-12 sm:px-6 lg:px-8">
-      {headerQaSlot ? createPortal(navQaButton, headerQaSlot) : null}
 
       <TopAutoHideDrawer
         triggerTestId="lab-drawer-trigger"
@@ -527,6 +509,16 @@ export function LabWorkspace({
             >
               <Trash2 className="size-3" aria-hidden="true" />
               {confirmClear ? `確定清空 (${qaEntries.length})？` : "清空紀錄"}
+            </button>
+            <button
+              type="button"
+              data-testid="qa-exit-btn"
+              onClick={toggleQaMode}
+              className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white px-2 py-0.5 text-xs font-medium text-amber-900 hover:bg-amber-100"
+              title="退出 QA 模式（亦可按 Alt+Shift+Q 或 Ctrl+Shift+Q 隨時切換）"
+            >
+              <X className="size-3" aria-hidden="true" />
+              退出
             </button>
           </div>
         </div>

@@ -872,6 +872,18 @@ export function LabFigureCanvas({
       .filter((lab): lab is NonNullable<typeof lab> => Boolean(lab));
   }, [normalizedHighlight, model.labelsByPointId]);
 
+  const ratioScaleOwnedSegLabels = useMemo(() => {
+    const owned = new Set<string>();
+    if (!showMarks || !showRatioScale) return owned;
+    for (const item of persistentItems) {
+      if (!item.isRatioScale) continue;
+      for (const s of item.overlay.segments || []) {
+        if (s.label) owned.add(segmentKey(s.a, s.b));
+      }
+    }
+    return owned;
+  }, [persistentItems, showMarks, showRatioScale]);
+
   const filteredPersistent = useMemo(() => {
     const claimedAngles = new Set<string>();
     const claimedSegChevrons = new Set<string>();
@@ -885,9 +897,10 @@ export function LabFigureCanvas({
         claimedAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
       }
       for (const s of normalizedHighlight.segments || []) {
-        if (s.parallelCount) claimedSegChevrons.add(segmentKey(s.a, s.b));
-        if (s.tickCount) claimedSegTicks.add(segmentKey(s.a, s.b));
-        if (s.label) claimedSegLabels.add(segmentKey(s.a, s.b));
+        const sk = segmentKey(s.a, s.b);
+        if (s.parallelCount) claimedSegChevrons.add(sk);
+        if (s.tickCount) claimedSegTicks.add(sk);
+        if (s.label && !ratioScaleOwnedSegLabels.has(sk)) claimedSegLabels.add(sk);
       }
       for (const p of normalizedHighlight.polygons || []) {
         if (p.label) claimedPolyLabels.add(polygonKey(p.points));
@@ -907,7 +920,9 @@ export function LabFigureCanvas({
     for (let i = persistentItems.length - 1; i >= 0; i -= 1) {
       const item = persistentItems[i];
       if (item.isRatioScale && !showRatioScale) continue;
-      if (normalizedHighlight && item.highlightId === normalizedHighlight.id) continue;
+      if (normalizedHighlight && !item.isRatioScale && item.highlightId === normalizedHighlight.id) {
+        continue;
+      }
 
       const angles = (item.overlay.angles || []).filter(
         (a) => !claimedAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
@@ -966,7 +981,14 @@ export function LabFigureCanvas({
       });
     }
     return revOut.reverse();
-  }, [persistentItems, normalizedHighlight, overlayPts, activeMarkOps, showRatioScale]);
+  }, [
+    persistentItems,
+    normalizedHighlight,
+    overlayPts,
+    activeMarkOps,
+    showRatioScale,
+    ratioScaleOwnedSegLabels,
+  ]);
 
   const regularPersistent = useMemo(
     () => filteredPersistent.filter((item) => !item.isRatioScale),
@@ -976,6 +998,23 @@ export function LabFigureCanvas({
     () => filteredPersistent.filter((item) => item.isRatioScale),
     [filteredPersistent],
   );
+
+  // When cyan ratio-scale pills are visible, omit duplicate segment labels from the active highlight
+  // so the cyan ratio-scale badge remains the single crisp label on that edge.
+  const renderedHighlight = useMemo(() => {
+    if (!normalizedHighlight || ratioScaleOwnedSegLabels.size === 0 || !normalizedHighlight.segments) {
+      return normalizedHighlight;
+    }
+    let changed = false;
+    const segments = normalizedHighlight.segments.map((s) => {
+      if (s.label && ratioScaleOwnedSegLabels.has(segmentKey(s.a, s.b))) {
+        changed = true;
+        return { ...s, label: undefined };
+      }
+      return s;
+    });
+    return changed ? { ...normalizedHighlight, segments } : normalizedHighlight;
+  }, [normalizedHighlight, ratioScaleOwnedSegLabels]);
 
   const dualMarkSegments = useMemo(() => {
     const hasParallel = new Set<string>();
@@ -2034,7 +2073,7 @@ export function LabFigureCanvas({
               {normalizedHighlight ? (
                 <g key={normalizedHighlight.id} className="lab-hl-layer">
                   <OverlayElements
-                    spec={normalizedHighlight}
+                    spec={renderedHighlight || normalizedHighlight}
                     pts={pts}
                     keyPrefix="hl"
                     dualMarkSegments={dualMarkSegments}

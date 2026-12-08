@@ -135,11 +135,9 @@ export function hitsForMethod(methodId: string): MethodHit[] {
   for (const question of loadBankQuestions()) {
     const guided = GUIDED_BY_QUESTION_ID[question.id];
     if (!guided) continue;
-    const chips = [
-      ...guided.translations.flatMap((t) => t.reasonChips),
-      ...guided.backwardNodes.flatMap((n) => n.reasonChips),
-      ...guided.forwardSteps.flatMap((s) => s.reasonChips),
-    ].map((chip) => chip.label["zh-HK"].trim());
+    const chips = guided.frames
+      .map((frame) => frame.callout?.theorem?.zh || "")
+      .filter(Boolean);
     const chipIds = chips.map((chip) => aliases[chip]).filter(Boolean);
     const labelHit = chips.some((chip) => chip.includes(method.label["zh-HK"]));
     if (!chipIds.includes(methodId) && !labelHit) continue;

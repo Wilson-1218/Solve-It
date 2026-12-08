@@ -25,13 +25,14 @@ export function SidebarRoot({ children }: { children: ReactNode }) {
 
 export function SidebarToggle() {
   const drawer = useContext(DrawerContext);
+  const { locale } = useLocale();
   return (
     <button
       type="button"
       className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
       onClick={() => drawer?.setOpen(!drawer.open)}
     >
-      ☰ 課題
+      {locale === "zh-HK" ? "☰ 課題" : "☰ Topics"}
     </button>
   );
 }

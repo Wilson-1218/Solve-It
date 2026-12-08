@@ -48,6 +48,7 @@ import {
 import {
   extractHighlightVertexIds,
   normalizeHighlightForStage,
+  resolveOverlayForLocale,
   type GuidedStage,
 } from "@/lib/lab/highlight-sanitize";
 import {
@@ -60,13 +61,25 @@ import {
   type SketchStroke,
   type SketchTool,
 } from "@/lib/lab/sketch-utils";
-import type { HighlightSpec, HighlightTone, LabOverlaySpec } from "@/lib/lab/types";
+import type {
+  HighlightSpec,
+  HighlightTone,
+  LabOverlaySpec,
+  ResolvedOverlaySpec,
+} from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 
 export type PersistentOverlayItem = {
   id: string;
   highlightId: string;
   overlay: LabOverlaySpec;
+  isRatioScale?: boolean;
+};
+
+type ResolvedPersistentOverlayItem = {
+  id: string;
+  highlightId: string;
+  overlay: ResolvedOverlaySpec;
   isRatioScale?: boolean;
 };
 
@@ -199,7 +212,7 @@ function OverlayElements({
   dualMarkSegments,
   qaDrag,
 }: {
-  spec: LabOverlaySpec;
+  spec: ResolvedOverlaySpec;
   pts: Record<string, LabPoint2D | undefined>;
   keyPrefix: string;
   isPersistent?: boolean;
@@ -768,12 +781,14 @@ export function LabFigureCanvas({
   directMarkCount = 0,
   auxLineCount = 0,
   activeHighlight,
-  stage = "translate",
+  stage = "setup",
   allowedGivenNumbers = EMPTY_GIVEN_NUMBERS,
   callout = null,
   isPinned,
   onClearPin,
   locale,
+  labelLocale,
+  cinemaMode = false,
   defaultShowMarks = false,
   revealMarksNonce = 0,
   qaMode = false,
@@ -794,6 +809,8 @@ export function LabFigureCanvas({
   isPinned: boolean;
   onClearPin: () => void;
   locale: "zh-HK" | "en";
+  labelLocale?: "zh-HK" | "en";
+  cinemaMode?: boolean;
   defaultShowMarks?: boolean;
   revealMarksNonce?: number;
   qaMode?: boolean;
@@ -802,6 +819,7 @@ export function LabFigureCanvas({
   onQaQuickFlag?: () => void;
 }) {
   const zh = locale === "zh-HK";
+  const effectiveLabelLocale: "zh-HK" | "en" = labelLocale ?? locale;
   const totalMarkCount = persistentItems.length + activeMarkOps.length;
   const [userCleanSelection, setUserCleanSelection] = useState<{
     markCount: number;
@@ -855,13 +873,23 @@ export function LabFigureCanvas({
     return merged;
   }, [allowedGivenNumbers, model.figureTexts]);
 
+  const localizedPersistentItems = useMemo<ResolvedPersistentOverlayItem[]>(
+    () =>
+      persistentItems.map((item) => ({
+        ...item,
+        overlay: resolveOverlayForLocale(item.overlay, effectiveLabelLocale),
+      })),
+    [persistentItems, effectiveLabelLocale],
+  );
+
   const normalizedHighlight = useMemo(
     () =>
       normalizeHighlightForStage(activeHighlight, {
         stage,
         allowedGivenNumbers: effectiveAllowedNumbers,
+        labelLocale: effectiveLabelLocale,
       }),
-    [activeHighlight, stage, effectiveAllowedNumbers],
+    [activeHighlight, stage, effectiveAllowedNumbers, effectiveLabelLocale],
   );
 
   const activeVertexLabels = useMemo(() => {
@@ -875,14 +903,14 @@ export function LabFigureCanvas({
   const ratioScaleOwnedSegLabels = useMemo(() => {
     const owned = new Set<string>();
     if (!showMarks || !showRatioScale) return owned;
-    for (const item of persistentItems) {
+    for (const item of localizedPersistentItems) {
       if (!item.isRatioScale) continue;
       for (const s of item.overlay.segments || []) {
         if (s.label) owned.add(segmentKey(s.a, s.b));
       }
     }
     return owned;
-  }, [persistentItems, showMarks, showRatioScale]);
+  }, [localizedPersistentItems, showMarks, showRatioScale]);
 
   const filteredPersistent = useMemo(() => {
     const claimedAngles = new Set<string>();
@@ -916,9 +944,9 @@ export function LabFigureCanvas({
       }
     }
 
-    const revOut: PersistentOverlayItem[] = [];
-    for (let i = persistentItems.length - 1; i >= 0; i -= 1) {
-      const item = persistentItems[i];
+    const revOut: ResolvedPersistentOverlayItem[] = [];
+    for (let i = localizedPersistentItems.length - 1; i >= 0; i -= 1) {
+      const item = localizedPersistentItems[i];
       if (item.isRatioScale && !showRatioScale) continue;
       if (normalizedHighlight && !item.isRatioScale && item.highlightId === normalizedHighlight.id) {
         continue;
@@ -982,7 +1010,7 @@ export function LabFigureCanvas({
     }
     return revOut.reverse();
   }, [
-    persistentItems,
+    localizedPersistentItems,
     normalizedHighlight,
     overlayPts,
     activeMarkOps,
@@ -1528,6 +1556,7 @@ export function LabFigureCanvas({
           ...(showMarks ? filteredPersistent.map((item) => item.overlay) : []),
         ],
         pts,
+        effectiveLabelLocale,
       ),
     ];
     const placement = computeSvgCalloutPlacement(
@@ -1536,6 +1565,7 @@ export function LabFigureCanvas({
       viewBoxBounds,
       callout.lines,
       obstacleBoxes,
+      callout.subline,
     );
     if (!placement) return null;
     const calloutKey = `callout:${normalizedHighlight.id}`;
@@ -1594,6 +1624,7 @@ export function LabFigureCanvas({
             : callout.tone === "derived"
               ? "#f5f3ff"
               : "#eff6ff",
+      hasSubline: Boolean(callout.subline),
       isTwoLine: callout.lines.length >= 2,
       calloutMoved: cOff.dx !== 0 || cOff.dy !== 0,
     };
@@ -1605,14 +1636,22 @@ export function LabFigureCanvas({
     showMarks,
     filteredPersistent,
     pts,
+    effectiveLabelLocale,
     viewBoxBounds,
     getQaOffset,
   ]);
 
   return (
-    <div className="lab-figure-stage sketch flex flex-col gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
+    <div
+      className={cn(
+        "lab-figure-stage sketch flex flex-col",
+        cinemaMode
+          ? "h-full min-h-0 flex-1 gap-1.5 rounded-xl border border-border/80 bg-white px-2.5 py-2"
+          : "gap-2.5 p-3 sm:p-4 md:min-h-0 md:max-h-full",
+      )}
+    >
+      <div className="flex shrink-0 flex-nowrap items-center justify-between gap-2 overflow-x-auto">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             aria-pressed={!showMarks}
@@ -1799,6 +1838,7 @@ export function LabFigureCanvas({
         ref={viewportRef}
         className={cn(
           "relative min-h-0 touch-none overflow-hidden rounded border bg-white",
+          cinemaMode ? "flex-1 p-1.5" : undefined,
           sketchMode
             ? sketchTool === "eraser"
               ? "cursor-cell border-emerald-400 ring-2 ring-emerald-500/20"
@@ -1941,22 +1981,34 @@ export function LabFigureCanvas({
         ) : null}
 
         <div
+          className={cn(cinemaMode ? "flex h-full w-full items-center justify-center" : undefined)}
           style={{
             transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
-            transformOrigin: "0 0",
+            transformOrigin: cinemaMode ? "50% 50%" : "0 0",
           }}
         >
           <div
-            className="relative mx-auto w-full"
-            style={{
-              aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
-              maxHeight: "min(calc(100dvh - 204px), 630px)",
-              maxWidth: `calc(min(calc(100dvh - 204px), 630px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
-            }}
+            className="relative mx-auto"
+            style={
+              cinemaMode
+                ? {
+                    height: "100%",
+                    maxHeight: "100%",
+                    maxWidth: "100%",
+                    aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
+                  }
+                : {
+                    width: "100%",
+                    aspectRatio: `${model.viewWidth} / ${model.viewHeight}`,
+                    maxHeight: "min(calc(100dvh - 204px), 630px)",
+                    maxWidth: `calc(min(calc(100dvh - 204px), 630px) * ${model.viewHeight > 0 ? model.viewWidth / model.viewHeight : 1})`,
+                  }
+            }
           >
             <div
               className={cn(
                 "lab-base-svg w-full select-none",
+                cinemaMode ? "h-full" : undefined,
                 spotlightActive ? "lab-spotlight-dim" : undefined,
               )}
               data-spotlight-dim={spotlightActive ? "true" : "false"}
@@ -2146,7 +2198,7 @@ export function LabFigureCanvas({
                         y={calloutLayout.boxY}
                         width={calloutLayout.placement.boxW}
                         height={calloutLayout.placement.boxH}
-                        rx={calloutLayout.isTwoLine ? 11 : 14}
+                        rx={calloutLayout.hasSubline || calloutLayout.isTwoLine ? 11 : 14}
                         fill={calloutLayout.bgFill}
                         stroke={
                           qaMode && calloutLayout.calloutMoved
@@ -2156,7 +2208,35 @@ export function LabFigureCanvas({
                         strokeWidth={qaMode ? 2 : 1.6}
                         strokeDasharray={qaMode ? "4 2" : undefined}
                       />
-                      {calloutLayout.isTwoLine ? (
+                      {calloutLayout.hasSubline && callout.subline ? (
+                        <>
+                          <text
+                            data-testid="lab-callout-zh"
+                            x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
+                            y={calloutLayout.boxY + 13.5}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                            fill={calloutLayout.style.badgeText}
+                            fontSize={11.8}
+                            fontWeight={700}
+                          >
+                            {renderSvgLabel(callout.lines[0], 11.8)}
+                          </text>
+                          <text
+                            data-testid="lab-callout-en-sub"
+                            x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
+                            y={calloutLayout.boxY + 28.5}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                            fill={calloutLayout.style.badgeText}
+                            fillOpacity={0.76}
+                            fontSize={9.8}
+                            fontWeight={600}
+                          >
+                            {renderSvgLabel(callout.subline, 9.8)}
+                          </text>
+                        </>
+                      ) : calloutLayout.isTwoLine ? (
                         <>
                           <text
                             x={calloutLayout.boxX + calloutLayout.placement.boxW / 2}
@@ -2263,9 +2343,12 @@ export function LabFigureCanvas({
 
       <div
         data-testid="lab-color-legend"
-        className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5 text-[11px] text-muted-foreground"
+        className={cn(
+          "flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-0.5 text-muted-foreground",
+          cinemaMode ? "text-[10.5px]" : "text-[11px]",
+        )}
       >
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
           <span className="inline-flex items-center gap-1">
             <span className="size-2 rounded-full bg-[#2563eb]" aria-hidden="true" />
             {zh ? "題幹已知" : "Given"}
@@ -2286,7 +2369,7 @@ export function LabFigureCanvas({
               className="size-2.5 rounded-[2px] border border-[#d97706] bg-[#f59e0b]/25"
               aria-hidden="true"
             />
-            {zh ? "推理形狀" : "Reference shape"}
+            {zh ? "推理形狀" : "Reference"}
           </span>
           {ratioScaleCount > 0 ? (
             <span className="inline-flex items-center gap-1">
@@ -2294,25 +2377,25 @@ export function LabFigureCanvas({
                 className="size-2.5 rounded-[3px] border border-[#0e7490] bg-[#ecfeff]"
                 aria-hidden="true"
               />
-              {zh ? "比例尺" : "Ratio scale"}
+              {zh ? "比例尺" : "Scale"}
             </span>
           ) : null}
-          {stage === "forward" ? (
+          {stage === "solve" || stage === "forward" ? (
             <span className="inline-flex items-center gap-1">
               <span className="size-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
               {zh ? "已算數值" : "Derived"}
             </span>
           ) : null}
         </div>
-        {stage !== "forward" ? (
+        {stage !== "solve" && stage !== "forward" ? (
           <span className="text-[10.5px] text-slate-500">
             {stage === "ratio-scale"
               ? zh
                 ? "① 只構建邊長比例尺，不顯示面積結果"
-                : "① Ratio scale only — areas hidden until ②"
+                : "① Edge scale only — areas hidden until ②"
               : zh
-                ? "③ 順向計算前不顯示計算結果"
-                : "Numeric results hidden until ③ Solve"}
+                ? "上半場只做思路佈局，下半場才顯示計算結果"
+                : "Plan first — computed values appear in Part 2"}
           </span>
         ) : null}
       </div>

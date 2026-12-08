@@ -5,9 +5,9 @@ import type { BankQuestion } from "@/lib/bank/types";
 import { LAB_PROTOTYPES } from "@/lib/lab/prototypes";
 
 export const metadata: Metadata = {
-  title: "互動精講 · Wave 1–8｜Solve It",
+  title: "互動精講 · 電影式大圖舞台｜Solve It",
   description:
-    "Solve-It Wave 1–8 互動精講：審題線索 → 從所求倒推 → 順向計算（2012–2026 全 15 年 DSE 平面幾何與圓形，步驟③前零數值劇透）。",
+    "Solve-It 電影式大圖互動精講：大圖主舞台 ＋ 單一現役氣泡 ＋ 底部電影字幕與 2 段式播放條（零劇透、關鍵停頓思考）。",
 };
 
 export default function LabPage() {

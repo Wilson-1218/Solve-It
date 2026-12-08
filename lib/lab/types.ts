@@ -3,6 +3,8 @@ export type LabLocaleText = {
   en: string;
 };
 
+export type LabLabel = string | LabLocaleText;
+
 export type HighlightTone = "target" | "primary" | "derived" | "secondary" | "auxiliary";
 
 export type HighlightPolygon = {
@@ -11,7 +13,7 @@ export type HighlightPolygon = {
   dashed?: boolean;
   strokeHidden?: boolean;
   fillHidden?: boolean;
-  label?: string;
+  label?: LabLabel;
   labelOffset?: [number, number];
 };
 
@@ -25,7 +27,7 @@ export type HighlightSegment = {
   tickCount?: 1 | 2;
   parallelPos?: number;
   tickPos?: number;
-  label?: string;
+  label?: LabLabel;
   labelOffset?: [number, number];
 };
 
@@ -37,7 +39,7 @@ export type HighlightAngle = {
   radius?: number;
   doubleArc?: boolean;
   rightAngle?: boolean;
-  label?: string;
+  label?: LabLabel;
   labelOffset?: [number, number];
   reflex?: boolean;
 };
@@ -48,14 +50,14 @@ export type HighlightCircleArc = {
   to: string;
   tone: HighlightTone;
   major?: boolean;
-  label?: string;
+  label?: LabLabel;
   labelOffset?: [number, number];
 };
 
 export type HighlightPoint = {
   id: string;
   tone: HighlightTone;
-  label?: string;
+  label?: LabLabel;
   labelOffset?: [number, number];
   dotHidden?: boolean;
 };
@@ -73,37 +75,18 @@ export type HighlightSpec = {
 
 export type LabOverlaySpec = Omit<HighlightSpec, "id" | "caption">;
 
-export type LabReasonChip = {
-  id: string;
-  label: LabLocaleText;
-  highlightId: string;
-  tone?: HighlightTone;
-  derivedOverlay?: LabOverlaySpec;
+export type ResolvedOverlaySpec = {
+  polygons?: Array<Omit<HighlightPolygon, "label"> & { label?: string }>;
+  segments?: Array<Omit<HighlightSegment, "label"> & { label?: string }>;
+  angles?: Array<Omit<HighlightAngle, "label"> & { label?: string }>;
+  circleArcs?: Array<Omit<HighlightCircleArc, "label"> & { label?: string }>;
+  points?: Array<Omit<HighlightPoint, "label"> & { label?: string }>;
+  calloutOffset?: [number, number];
 };
 
-export type LabStemSegment = {
-  text: LabLocaleText;
-  translationId?: string;
-  isTarget?: boolean;
-};
-
-export type DirectMarkKind =
-  | "angle"
-  | "parallel"
-  | "ratio"
-  | "area"
-  | "rightAngle"
-  | "equal"
-  | "target";
-
-export type LabDirectMark = {
+export type ResolvedHighlightSpec = ResolvedOverlaySpec & {
   id: string;
-  kind: DirectMarkKind;
-  kindLabel: LabLocaleText;
-  stemFact: LabLocaleText;
-  markNote: LabLocaleText;
-  highlightId: string;
-  persistentOverlay: LabOverlaySpec;
+  caption: LabLocaleText;
 };
 
 export type GeometryProofReason = {
@@ -112,99 +95,111 @@ export type GeometryProofReason = {
   en: string;
 };
 
-export type LabTranslationItem = {
-  id: string;
-  cue: LabLocaleText;
-  translation: LabLocaleText;
-  figureAction: LabLocaleText;
-  highlightId: string;
-  reasonChips: LabReasonChip[];
-  proofReasons?: GeometryProofReason[];
-  calloutOffset?: [number, number];
-  calloutLabel?: LabLocaleText;
-};
-
-export type LabReasoningLink = {
-  from: LabLocaleText;
-  theorem: LabLocaleText;
-  to: LabLocaleText;
-};
-
-export type LabBackwardNode = {
-  id: string;
-  layer: number;
-  branch?: "A" | "B";
-  kind: "goal" | "subgoal" | "bridge" | "given";
-  targetExpr: LabLocaleText;
-  questionPrompt: LabLocaleText;
-  move: LabLocaleText;
-  needsLabel?: LabLocaleText;
-  reasoning?: LabReasoningLink;
-  highlightId: string;
-  reasonChips: LabReasonChip[];
-  proofReasons?: GeometryProofReason[];
-  unlockAuxOps?: Array<Record<string, unknown>>;
-  calloutOffset?: [number, number];
-  calloutLabel?: LabLocaleText;
-};
-
-export type LabForwardStep = {
-  step: number;
-  title: LabLocaleText;
-  latex: string | string[];
-  explanation: LabLocaleText;
-  highlightId: string;
-  reasonChips: LabReasonChip[];
-  proofReasons?: GeometryProofReason[];
-  calloutOffset?: [number, number];
-  calloutLabel?: LabLocaleText;
-};
-
-export type LabDistractor = {
-  choice: string;
-  why: LabLocaleText;
-  check: LabLocaleText;
-};
-
 export type LabStrategy = "backward" | "ratio-area";
 
-export type LabRatioAreaVariant = "A" | "B" | "C";
+export type CinemaPhase = "setup" | "solve";
 
-export type LabRatioScaleStep = {
-  id: string;
-  title: LabLocaleText;
-  formula: LabLocaleText;
-  detail: LabLocaleText;
-  figureAction?: LabLocaleText;
-  highlightId: string;
-  reasonChips: LabReasonChip[];
-  proofReasons?: GeometryProofReason[];
-  scaleOverlay?: LabOverlaySpec;
-  unlockAuxOps?: Array<Record<string, unknown>>;
+export type CinemaCallout = {
+  /**
+   * Standard geometry theorem reason.
+   * - `中文` mode: single line `zh`
+   * - `英題中解` mode: deliberate 2-line bilingual bubble (`zh` bold + smaller muted HKEAA `en`)
+   * - `EN` mode: single line `en`
+   */
+  theorem?: {
+    zh: string;
+    en: string;
+  };
+  /**
+   * Non-theorem short cue (e.g., "鎖定目標角" / "Target angle", "統一連比 6:15:25").
+   * Stays pure Chinese in `中文` & `英題中解`, pure English in `EN`.
+   */
+  custom?: LabLocaleText;
+  tone: HighlightTone;
   calloutOffset?: [number, number];
-  calloutLabel?: LabLocaleText;
+};
+
+export type CinemaCheckpointOption = {
+  id: string;
+  label: LabLocaleText;
+  correct: boolean;
+  /** Gentle non-spoiler guidance when wrong, or brief confirmation when right */
+  hint: LabLocaleText;
+};
+
+export type CinemaCheckpoint = {
+  id: string;
+  prompt: LabLocaleText;
+  options: CinemaCheckpointOption[];
+};
+
+export type CinemaVisualRatioRow = {
+  left: string;
+  multiplier: string;
+  right: string;
+  highlightToken: string;
+};
+
+export type CinemaFrame = {
+  id: string;
+  phase: CinemaPhase;
+  /** Concise 1-line movie subtitle in plain Form-5 language */
+  subtitle: LabLocaleText;
+  /** Single crisp bilingual formula line (zero Chinese allowed in `en`!) */
+  formula?: LabLocaleText;
+  /** Optional 2-row visual ratio alignment (e.g., 2:5 ×3 -> 6k:15k / 3:5 ×5 -> 15k:25k) */
+  visualRatioAlign?: CinemaVisualRatioRow[];
+  /** Active highlight spotlighted on the main figure stage */
+  highlight: HighlightSpec;
+  /** Single active floating callout bubble on the figure */
+  callout?: CinemaCallout;
+  /** Persistent marks accumulated on the figure from this frame onward (rewinds cleanly when scrubbing back) */
+  persistOverlay?: LabOverlaySpec;
+  /** Render `persistOverlay` in the crisp cyan `.lab-ratio-scale-layer`, replacing unscaled edge labels */
+  isRatioScalePersist?: boolean;
+  /** Auxiliary geometric constructions unlocked from this frame onward */
+  unlockAuxOps?: Array<Record<string, unknown>>;
+  /** Optional inline micro-checkpoint pausing playback until answered */
+  checkpoint?: CinemaCheckpoint;
+};
+
+export type CinemaStemSegment = {
+  text: LabLocaleText;
+  /** Links strictly to a pure given highlight in `givenHighlights` (never aux lines or deductions!) */
+  givenId?: string;
+  isTarget?: boolean;
 };
 
 export type LabPrototype = {
   id: string;
   questionId: string;
-  wave?: number;
-  topicIds?: string[];
-  strategy?: LabStrategy;
-  strategyVariant?: LabRatioAreaVariant;
+  wave: number;
+  topicIds: string[];
+  strategy: LabStrategy;
   badge: LabLocaleText;
   title: LabLocaleText;
   topicTag: LabLocaleText;
-  summary: LabLocaleText;
-  stemSegments: LabStemSegment[];
-  targetHighlightId: string;
-  directMarks: LabDirectMark[];
-  translations: LabTranslationItem[];
-  backwardNodes: LabBackwardNode[];
-  ratioScaleSteps?: LabRatioScaleStep[];
-  forwardSteps: LabForwardStep[];
-  takeaway: LabLocaleText;
-  commonTrap: LabLocaleText;
-  distractors: LabDistractor[];
-  highlights: Record<string, HighlightSpec>;
+  /** Compact stem broken into pure-given hover spans */
+  stemSegments: CinemaStemSegment[];
+  /** Pure given highlights ONLY — used exclusively on stem hover (zero spoilers, zero aux lines) */
+  givenHighlights: Record<string, HighlightSpec>;
+  /** Pure target highlight when hovering the red target phrase in stem */
+  targetHighlight: HighlightSpec;
+  /** 2-segment playback chapter labels */
+  partLabels: {
+    setup: LabLocaleText;
+    solve: LabLocaleText;
+  };
+  /** Ordered movie frames: Part 1 (`setup`) followed by Part 2 (`solve`); Frame 0 is clean original figure */
+  frames: CinemaFrame[];
+  /** Brief takeaway note shown in the final unlocked step-summary view */
+  finalTakeaway: LabLocaleText;
 };
+
+export function resolveLabLabel(
+  label: LabLabel | undefined,
+  locale: "zh-HK" | "en",
+): string | undefined {
+  if (label == null) return undefined;
+  return typeof label === "string" ? label : label[locale];
+}

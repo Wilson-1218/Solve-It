@@ -266,7 +266,9 @@ main:has(.lab-wide-page) {
 
 @media (min-width: 768px) {
   html:has(.lab-split-pane),
-  body:has(.lab-split-pane) {
+  body:has(.lab-split-pane),
+  html:has(.lab-cinema-shell),
+  body:has(.lab-cinema-shell) {
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
@@ -277,7 +279,10 @@ main:has(.lab-wide-page) {
   article:has(> #bank .lab-split-pane),
   #bank:has(.lab-split-pane),
   #bank > div:has(> .lab-wide-page .lab-split-pane),
-  .lab-wide-page:has(.lab-split-pane) {
+  .lab-wide-page:has(.lab-split-pane),
+  body:has(.lab-cinema-shell) > div:has(.lab-cinema-shell),
+  main:has(.lab-cinema-shell),
+  .lab-wide-page:has(.lab-cinema-shell) {
     display: flex;
     flex-direction: column;
     flex: 1 1 0%;
@@ -286,7 +291,8 @@ main:has(.lab-wide-page) {
   }
 
   article:has(> #bank .lab-split-pane),
-  .lab-wide-page:has(.lab-split-pane) {
+  .lab-wide-page:has(.lab-split-pane),
+  .lab-wide-page:has(.lab-cinema-shell) {
     padding-bottom: 0;
   }
 
@@ -310,6 +316,11 @@ main:has(.lab-wide-page) {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.lab-base-svg.h-full svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* Unified semantic color (#4): unlocked auxiliary lines from Simple-Diagram render emerald green dashed instead of red */

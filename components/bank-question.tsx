@@ -182,7 +182,7 @@ export function BankQuestionCard({
           question={question}
           pickedChoice={picked}
           onPickChoice={pickChoice}
-          showOfficialMarkingToggle
+          embedded
         />
 
         {pager ? (

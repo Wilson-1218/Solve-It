@@ -1,162 +1,105 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  buildStage3ReasoningBanner,
   extractAllowedGivenNumbers,
   extractHighlightVertexIds,
+  isComputedNumericLabel,
   normalizeHighlightForStage,
+  resolveOverlayForLocale,
   sanitizeLabelForPreForward,
-  stripPreForwardNumericTail,
 } from "../lib/lab/highlight-sanitize.ts";
 
-test("extractAllowedGivenNumbers collects direct mark and stem numbers", () => {
-  const allowed = extractAllowedGivenNumbers(
-    [
-      {
-        id: "dm1",
-        kind: "angle",
-        kindLabel: { "zh-HK": "已知角", en: "Given angle" },
-        stemFact: { "zh-HK": "∠BAE = 85°", en: "∠BAE = 85°" },
-        markNote: { "zh-HK": "標 85°", en: "Mark 85°" },
-        highlightId: "h1",
-        persistentOverlay: {
-          angles: [{ vertex: "A", arm1: "B", arm2: "E", tone: "primary", label: "85°" }],
-          segments: [{ a: "A", b: "B", tone: "primary", strokeHidden: true, label: "12 cm" }],
-        },
-      },
+test("resolveOverlayForLocale resolves bilingual LabLabel fields cleanly", () => {
+  const overlay = {
+    segments: [
+      { a: "B", b: "C", tone: "auxiliary", dashed: true, label: { "zh-HK": "連 BC", en: "Join BC" } },
+      { a: "A", b: "B", tone: "primary", label: "15k" },
     ],
-    ["AB = 12 cm and ∠TCE = 23°"],
+    circleArcs: [
+      { centerId: "O", from: "A", to: "B", tone: "secondary", label: { "zh-HK": "同弧 AB", en: "Arc AB" } },
+    ],
+  };
+
+  const zh = resolveOverlayForLocale(overlay, "zh-HK");
+  assert.equal(zh.segments?.[0].label, "連 BC");
+  assert.equal(zh.segments?.[1].label, "15k");
+  assert.equal(zh.circleArcs?.[0].label, "同弧 AB");
+
+  const en = resolveOverlayForLocale(overlay, "en");
+  assert.equal(en.segments?.[0].label, "Join BC");
+  assert.equal(en.segments?.[1].label, "15k");
+  assert.equal(en.circleArcs?.[0].label, "Arc AB");
+});
+
+test("extractAllowedGivenNumbers collects stem and givenHighlights numbers", () => {
+  const allowed = extractAllowedGivenNumbers(
+    {
+      "g-aed": {
+        id: "g-aed",
+        caption: { "zh-HK": "已知", en: "Given" },
+        angles: [{ vertex: "E", arm1: "A", arm2: "D", tone: "primary", label: "85°" }],
+      },
+    },
+    ["If ∠CTE = 23°, find ∠ADE."],
   );
   assert.equal(allowed.has("85"), true);
-  assert.equal(allowed.has("12"), true);
   assert.equal(allowed.has("23"), true);
-  assert.equal(allowed.has("56"), false);
+  assert.equal(allowed.has("62"), false);
 });
 
-test("sanitizeLabelForPreForward hides computed numeric spoilers while preserving givens and symbolic expressions", () => {
-  const allowed = new Set(["85", "23", "12"]);
-
-  // Target numeric answers become "?" or "<LHS> = ?"
+test("pre-solve sanitization strips computed numbers but keeps givens and symbolic ratios", () => {
+  const allowed = new Set(["85", "23", "3", "5", "2"]);
+  assert.equal(isComputedNumericLabel("62°", allowed), true);
+  assert.equal(isComputedNumericLabel("85°", allowed), false);
+  assert.equal(isComputedNumericLabel("15k", allowed), false);
+  assert.equal(isComputedNumericLabel("6k", allowed), false);
+  assert.equal(sanitizeLabelForPreForward("62°", "derived", allowed), undefined);
   assert.equal(sanitizeLabelForPreForward("56°", "target", allowed), "?");
-  assert.equal(sanitizeLabelForPreForward("279 cm²", "target", allowed), "?");
-  assert.equal(sanitizeLabelForPreForward("EG = 9", "target", allowed), "EG = ?");
-  assert.equal(sanitizeLabelForPreForward("∠ADE = ?", "target", allowed), "∠ADE = ?");
-
-  // Derived numeric spoilers are omitted (or RHS masked to "?")
-  assert.equal(sanitizeLabelForPreForward("95°", "derived", allowed), undefined);
-  assert.equal(sanitizeLabelForPreForward("375 cm²", "derived", allowed), undefined);
-  assert.equal(sanitizeLabelForPreForward("∠ACB = 62°", "derived", allowed), "∠ACB = ?");
-
-  // Stem-given numbers on primary / secondary stay intact
-  assert.equal(sanitizeLabelForPreForward("85°", "primary", allowed), "85°");
-  assert.equal(sanitizeLabelForPreForward("23°", "secondary", allowed), "23°");
-
-  // Symbolic / algebraic / ratio expressions stay intact
-  assert.equal(sanitizeLabelForPreForward("25k", "derived", allowed), "25k");
-  assert.equal(sanitizeLabelForPreForward("3 份", "derived", allowed), "3 份");
-  assert.equal(sanitizeLabelForPreForward("3/5 △BCD", "derived", allowed), "3/5 △BCD");
-  assert.equal(sanitizeLabelForPreForward("120° - x", "derived", allowed), "120° - x");
-  assert.equal(sanitizeLabelForPreForward("∠ACB", "derived", allowed), "∠ACB");
-  assert.equal(
-    sanitizeLabelForPreForward("90°", "derived", allowed, { isRightAngle: true }),
-    "90°",
-  );
+  assert.equal(sanitizeLabelForPreForward("∠ACB = 56°", "derived", allowed), "∠ACB = ?");
 });
 
-test("normalizeHighlightForStage unifies dashed secondary aux segments and suppresses derived purple before Stage 4", () => {
+test("normalizeHighlightForStage masks spoilers in setup phase and preserves them in solve phase", () => {
   const allowed = new Set(["85", "23"]);
   const spec = {
     id: "h-test",
     caption: { "zh-HK": "測試", en: "Test" },
-    segments: [
-      { a: "A", b: "C", tone: "secondary", dashed: true },
-      { a: "A", b: "B", tone: "primary", label: "85" },
-    ],
     angles: [
-      { vertex: "C", arm1: "A", arm2: "B", tone: "derived", label: "62°" },
+      { vertex: "C", arm1: "E", arm2: "T", tone: "derived", label: "62°" },
       { vertex: "D", arm1: "A", arm2: "E", tone: "target", label: "56°" },
     ],
-    polygons: [{ points: ["A", "B", "C"], tone: "derived", label: "375 cm²" }],
+    segments: [
+      { a: "B", b: "C", tone: "auxiliary", dashed: true, label: { "zh-HK": "連 BC", en: "Join BC" } },
+    ],
   };
 
-  // Stage 3 (pre-forward): no derived tone, no numeric spoilers, dashed secondary -> auxiliary
-  const stage3 = normalizeHighlightForStage(spec, { stage: "backward", allowedGivenNumbers: allowed });
-  assert.equal(stage3.segments[0].tone, "auxiliary");
-  assert.equal(stage3.angles[0].tone, "secondary");
-  assert.equal(stage3.angles[0].label, undefined);
-  assert.equal(stage3.angles[1].tone, "target");
-  assert.equal(stage3.angles[1].label, "?");
-  assert.equal(stage3.polygons[0].tone, "secondary");
-  assert.equal(stage3.polygons[0].label, undefined);
+  const setupZh = normalizeHighlightForStage(spec, {
+    stage: "setup",
+    allowedGivenNumbers: allowed,
+    labelLocale: "zh-HK",
+  });
+  assert.equal(setupZh?.angles?.[0].label, undefined);
+  assert.equal(setupZh?.angles?.[0].tone, "secondary");
+  assert.equal(setupZh?.angles?.[1].label, "?");
+  assert.equal(setupZh?.segments?.[0].label, "連 BC");
 
-  // Stage 4 (forward): keeps derived tone & computed numbers, while still unifying dashed aux segment
-  const stage4 = normalizeHighlightForStage(spec, { stage: "forward", allowedGivenNumbers: allowed });
-  assert.equal(stage4.segments[0].tone, "auxiliary");
-  assert.equal(stage4.angles[0].tone, "derived");
-  assert.equal(stage4.angles[0].label, "62°");
-  assert.equal(stage4.angles[1].label, "56°");
-  assert.equal(stage4.polygons[0].tone, "derived");
-  assert.equal(stage4.polygons[0].label, "375 cm²");
+  const solveEn = normalizeHighlightForStage(spec, {
+    stage: "solve",
+    allowedGivenNumbers: allowed,
+    labelLocale: "en",
+  });
+  assert.equal(solveEn?.angles?.[0].label, "62°");
+  assert.equal(solveEn?.angles?.[0].tone, "derived");
+  assert.equal(solveEn?.angles?.[1].label, "56°");
+  assert.equal(solveEn?.segments?.[0].label, "Join BC");
 });
 
-test("extractHighlightVertexIds collects unique visible vertex letters", () => {
+test("extractHighlightVertexIds collects visible named vertices", () => {
   const ids = extractHighlightVertexIds({
     id: "h-v",
     caption: { "zh-HK": "", en: "" },
-    polygons: [{ points: ["A", "B", "C"], tone: "secondary" }],
-    segments: [{ a: "O", b: "tB1", tone: "auxiliary" }],
-    angles: [{ vertex: "D", arm1: "A", arm2: "E", tone: "target" }],
+    polygons: [{ points: ["A", "B", "C"], tone: "primary" }],
+    segments: [{ a: "C", b: "T", tone: "secondary" }],
+    points: [{ id: "p_0006", tone: "primary" }],
   });
-  assert.deepEqual(ids.sort(), ["A", "B", "C", "D", "E", "O"]);
-});
-
-test("buildStage3ReasoningBanner respects progressive hint levels and strips numeric tails", () => {
-  const allowed = new Set(["85", "23"]);
-  const node = {
-    id: "n1",
-    layer: 0,
-    kind: "goal",
-    targetExpr: { "zh-HK": "求 $\\angle ADE = 56^\\circ$", en: "Find $\\angle ADE = 56^\\circ$" },
-    questionPrompt: { "zh-HK": "怎麼找？", en: "How?" },
-    move: { "zh-HK": "用三角形內角和", en: "Use angle sum" },
-    needsLabel: { "zh-HK": "先找 $\\angle BAC = 62^\\circ$", en: "Need $\\angle BAC = 62^\\circ$" },
-    highlightId: "h1",
-    reasonChips: [],
-  };
-  const reasons = [{ id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" }];
-
-  assert.equal(stripPreForwardNumericTail("∠ADE = 56°", allowed), "∠ADE = ?");
-
-  const lv0 = buildStage3ReasoningBanner({
-    node,
-    proofReasons: reasons,
-    locale: "zh-HK",
-    allowedGivenNumbers: allowed,
-    hintLevel: 0,
-  });
-  assert.equal(lv0.theoremHidden, true);
-  assert.equal(lv0.fromHidden, true);
-  assert.ok(!lv0.to.includes("56"), `Expected 56 masked in banner target, got: ${lv0.to}`);
-
-  const lv1 = buildStage3ReasoningBanner({
-    node,
-    proofReasons: reasons,
-    locale: "zh-HK",
-    allowedGivenNumbers: allowed,
-    hintLevel: 1,
-  });
-  assert.equal(lv1.theoremHidden, false);
-  assert.equal(lv1.fromHidden, true);
-  assert.ok(lv1.theorem.includes("三角形內角和"));
-
-  const lv2 = buildStage3ReasoningBanner({
-    node,
-    proofReasons: reasons,
-    locale: "zh-HK",
-    allowedGivenNumbers: allowed,
-    hintLevel: 2,
-  });
-  assert.equal(lv2.theoremHidden, false);
-  assert.equal(lv2.fromHidden, false);
-  assert.ok(!lv2.from.includes("62"), `Expected 62 masked in banner basis, got: ${lv2.from}`);
+  assert.deepEqual(ids.sort(), ["A", "B", "C", "T"]);
 });

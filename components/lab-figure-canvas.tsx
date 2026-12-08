@@ -861,7 +861,7 @@ function OverlayElements({
         const midY = 0.25 * y0 + 0.5 * cy + 0.25 * y2 + (arrow.labelOffset?.[1] || 0);
         const style = TONE_STYLE[arrow.tone];
         const pathD = `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
-        const badgeW = arrow.label ? Math.max(30, estimatePillWidth(arrow.label) - 8) : 0;
+        const badgeW = arrow.label ? Math.max(42, estimatePillWidth(arrow.label) + 6) : 0;
 
         return (
           <g key={`${keyPrefix}-arrow-${index}`} className="lab-relation-arrow" data-testid="lab-relation-arrow">
@@ -869,15 +869,15 @@ function OverlayElements({
               d={pathD}
               fill="none"
               stroke="#ffffff"
-              strokeWidth={5.2}
-              strokeOpacity={0.82}
+              strokeWidth={5.4}
+              strokeOpacity={0.85}
               strokeLinecap="round"
             />
             <path
               d={pathD}
               fill="none"
               stroke={style.ink}
-              strokeWidth={2.3}
+              strokeWidth={2.4}
               strokeDasharray={arrow.dashed ? "6 4" : undefined}
               strokeLinecap="round"
             />
@@ -892,14 +892,14 @@ function OverlayElements({
               <g transform={`translate(${midX.toFixed(1)}, ${midY.toFixed(1)})`}>
                 <rect
                   x={-badgeW / 2}
-                  y={-8.5}
+                  y={-10.5}
                   width={badgeW}
-                  height={17}
-                  rx={8.5}
+                  height={21}
+                  rx={10.5}
                   fill="#ffffff"
-                  fillOpacity={0.96}
+                  fillOpacity={0.97}
                   stroke={style.ink}
-                  strokeWidth={1.3}
+                  strokeWidth={1.4}
                 />
                 <text
                   x={0}
@@ -907,10 +907,10 @@ function OverlayElements({
                   textAnchor="middle"
                   dominantBaseline="middle"
                   fill={style.badgeText}
-                  fontSize={10}
+                  fontSize={12}
                   fontWeight={700}
                 >
-                  {renderSvgLabel(arrow.label, 10)}
+                  {renderSvgLabel(arrow.label, 12)}
                 </text>
               </g>
             ) : null}
@@ -2247,25 +2247,25 @@ export function LabFigureCanvas({
             data-testid="lab-theorem-plaque"
             data-dock={callout.dockSide === "left" ? "left" : "right"}
             className={cn(
-              "pointer-events-none absolute z-10 max-w-[215px] rounded-xl border bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs transition-all",
+              "pointer-events-none absolute z-10 min-w-[180px] max-w-[270px] rounded-2xl border bg-white/95 px-4 py-3 shadow-sm backdrop-blur-xs transition-all",
               "max-sm:top-2 max-sm:right-2 sm:top-1/2 sm:-translate-y-1/2",
-              callout.dockSide === "left" ? "sm:left-3" : "sm:right-3",
+              callout.dockSide === "left" ? "sm:left-4" : "sm:right-4",
               callout.tone === "target"
-                ? "border-rose-200/90 border-l-[3.5px] border-l-[#e11d48] bg-[#fff1f2]/90"
+                ? "border-rose-200/90 border-l-[4px] border-l-[#e11d48] bg-[#fff1f2]/92"
                 : callout.tone === "auxiliary"
-                  ? "border-emerald-200/90 border-l-[3.5px] border-l-[#059669] bg-[#ecfdf5]/90"
+                  ? "border-emerald-200/90 border-l-[4px] border-l-[#059669] bg-[#ecfdf5]/92"
                   : callout.tone === "derived"
-                    ? "border-purple-200/90 border-l-[3.5px] border-l-[#7c3aed] bg-[#f5f3ff]/90"
-                    : "border-blue-200/90 border-l-[3.5px] border-l-[#2563eb] bg-[#eff6ff]/90",
+                    ? "border-purple-200/90 border-l-[4px] border-l-[#7c3aed] bg-[#f5f3ff]/92"
+                    : "border-blue-200/90 border-l-[4px] border-l-[#2563eb] bg-[#eff6ff]/92",
             )}
           >
-            <p className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
+            <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
               {zh ? "本步依據" : "Reason"}
             </p>
             <p
               data-testid="lab-callout-zh"
               className={cn(
-                "mt-0.5 text-[13px] font-bold leading-snug",
+                "mt-1 text-[15.5px] font-bold leading-snug sm:text-[16px]",
                 callout.tone === "target"
                   ? "text-[#be123c]"
                   : callout.tone === "auxiliary"
@@ -2281,7 +2281,7 @@ export function LabFigureCanvas({
               <p
                 data-testid="lab-callout-en-sub"
                 className={cn(
-                  "mt-0.5 font-mono text-[11px] font-semibold leading-tight opacity-75",
+                  "mt-1 font-mono text-[12.5px] font-semibold leading-snug opacity-80",
                   callout.tone === "target"
                     ? "text-[#be123c]"
                     : callout.tone === "auxiliary"

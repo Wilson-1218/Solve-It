@@ -177,6 +177,8 @@ export const Q_2026_P2_Q18: LabPrototype = {
         segments: [
           { a: "E", b: "F", tone: "secondary" },
           { a: "A", b: "B", tone: "primary" },
+          { a: "B", b: "E", tone: "secondary" },
+          { a: "B", b: "D", tone: "primary" },
         ],
         arrows: [
           {
@@ -489,6 +491,9 @@ export const Q_2026_P2_Q18: LabPrototype = {
         caption: { "zh-HK": "梯形 CDEF 面積 = 279 cm²", en: "Area of trapezium CDEF = 279 cm²" },
         polygons: [
           { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [20, 14] },
+        ],
+        segments: [
+          { a: "E", b: "C", tone: "auxiliary", dashed: true },
         ],
       },
       callout: {

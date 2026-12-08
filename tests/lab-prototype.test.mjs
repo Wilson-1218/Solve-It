@@ -231,18 +231,25 @@ test("every referenced vertex exists in Simple-Diagram figure and zero forbidden
           `${proto.id} frame ${frame.id} combines 2 theorems in 1 frame: ${frame.callout.theorem.zh}`,
         );
       }
-      // Relation arrow guardrail: max 2 arrows per frame, zero CJK in EN arrow labels
+      // Relation arrow guardrail: max 2 arrows per frame; NO conceptual prose labels (only arithmetic multipliers/ratios like × 5/3 or 2 : 5)
       const arrows = frame.highlight.arrows || [];
       assert.ok(
         arrows.length <= 2,
         `${proto.id} frame ${frame.id} has ${arrows.length} arrows (max 2)`,
       );
+      const ARITH_ARROW_LABEL_RE = /^[×÷+\-−·\d/:.\sk^²³()r]+$/i;
       for (const arr of arrows) {
-        if (arr.label && typeof arr.label === "object") {
+        if (!arr.label) continue;
+        const rawLabels = typeof arr.label === "string" ? [arr.label] : [arr.label["zh-HK"], arr.label.en];
+        for (const text of rawLabels) {
           assert.equal(
-            CJK_RE.test(arr.label.en),
+            CJK_RE.test(text),
             false,
-            `${proto.id} frame ${frame.id} arrow label leaked CJK in EN: ${arr.label.en}`,
+            `${proto.id} frame ${frame.id} arrow label must not contain CJK prose: "${text}"`,
+          );
+          assert.ok(
+            ARITH_ARROW_LABEL_RE.test(text.trim()),
+            `${proto.id} frame ${frame.id} arrow label must be a pure arithmetic/ratio expression (e.g. "× 5/3"), got: "${text}"`,
           );
         }
       }

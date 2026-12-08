@@ -264,7 +264,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
           { a: "G", b: "D", tone: "primary", strokeHidden: true, label: "8k", labelOffset: [0, -18] },
           { a: "A", b: "F", tone: "primary", strokeHidden: true, label: "2m", labelOffset: [-24, -4] },
           { a: "F", b: "D", tone: "primary", strokeHidden: true, label: "3m", labelOffset: [-24, -4] },
-          { a: "B", b: "C", tone: "primary", strokeHidden: true, label: "5m", labelOffset: [26, 6] },
+          { a: "B", b: "C", tone: "primary", strokeHidden: true, label: "5m", labelOffset: [-24, 2] },
           { a: "C", b: "H", tone: "primary", strokeHidden: true, label: "4m", labelOffset: [26, 4] },
         ],
       },
@@ -521,7 +521,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "拆出小角 △AFE = 6 cm²", en: "Split corner △AFE = 6 cm²" },
         polygons: [
           { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "15 cm²", labelOffset: [16, -8] },
-          { points: ["A", "F", "E"], tone: "derived", label: "6 cm²", labelOffset: [-68, -6], leader: true },
+          { points: ["A", "F", "E"], tone: "derived", label: "6 cm²", labelOffset: [-52, 26], leader: true },
         ],
         arrows: [
           {
@@ -539,7 +539,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
       },
       persistOverlay: {
         polygons: [
-          { points: ["A", "F", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [-68, -6], leader: true },
+          { points: ["A", "F", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [-52, 26], leader: true },
         ],
       },
     },
@@ -559,7 +559,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "得出所求四邊形 DFEG = 49 cm²", en: "Final quadrilateral DFEG = 49 cm²" },
         polygons: [
           { points: ["D", "F", "E", "G"], tone: "target", label: "49 cm²", labelOffset: [10, -6] },
-          { points: ["A", "F", "E"], tone: "secondary", dashed: true, label: "6 cm²", labelOffset: [-68, -6], leader: true },
+          { points: ["A", "F", "E"], tone: "secondary", dashed: true, label: "6 cm²", labelOffset: [-52, 26], leader: true },
         ],
       },
       callout: {

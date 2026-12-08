@@ -1,3 +1,8 @@
+import { Q_2017_P2_Q16 } from "./cinema/q-2017-p2-q16.ts";
+import { Q_2018_P2_Q16 } from "./cinema/q-2018-p2-q16.ts";
+import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
+import { Q_2020_P2_Q17 } from "./cinema/q-2020-p2-q17.ts";
+import { Q_2020_P2_Q18 } from "./cinema/q-2020-p2-q18.ts";
 import { Q_2021_P2_Q20 } from "./cinema/q-2021-p2-q20.ts";
 import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
 import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
@@ -36,6 +41,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2025 Q17, 2024 Q17, 2023 Q17, 2022 Q17, 2021 Q20",
     },
   },
+  {
+    id: 3,
+    title: {
+      "zh-HK": "Wave 3 · 面積比例專題（2017–2020 漏斗與平行分割）",
+      en: "Wave 3 · Area Ratio Playbook (2017–2020)",
+    },
+    subtitle: {
+      "zh-HK": "5 題 · 2020 Q18、2020 Q17、2019 Q16、2018 Q16、2017 Q16",
+      en: "5 questions · 2020 Q18, 2020 Q17, 2019 Q16, 2018 Q16, 2017 Q16",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -46,6 +62,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2023_P2_Q17,
   Q_2022_P2_Q17,
   Q_2021_P2_Q20,
+  Q_2020_P2_Q18,
+  Q_2020_P2_Q17,
+  Q_2019_P2_Q16,
+  Q_2018_P2_Q16,
+  Q_2017_P2_Q16,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

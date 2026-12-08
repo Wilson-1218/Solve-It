@@ -182,12 +182,12 @@ export const Q_2026_P2_Q18: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "segment", a: "B", b: "E", offset: [-16, -12] },
-            to: { kind: "segment", a: "E", b: "F", offset: [0, -10] },
+            from: { kind: "segment", a: "A", b: "B", offset: [-42, 4] },
+            to: { kind: "segment", a: "E", b: "F", offset: [-16, -4] },
             tone: "secondary",
             dashed: true,
-            curve: -32,
-            label: { "zh-HK": "2 : 5", en: "2 : 5" },
+            curve: 44,
+            label: "5 : 2",
           },
         ],
       },
@@ -210,8 +210,8 @@ export const Q_2026_P2_Q18: LabPrototype = {
       id: "s3-unify-checkpoint",
       phase: "setup",
       subtitle: {
-        "zh-HK": "手上有兩組獨立比例：$EF : AB = 2 : 5$ 與 $AB : CD = 3 : 5$，準備把公共邊 $AB$ 統一！",
-        en: "We have two ratios: $EF : AB = 2 : 5$ and $AB : CD = 3 : 5$. Let's unify common base $AB$!",
+        "zh-HK": "手上有兩組獨立比例：$AB : EF = 5 : 2$ 與 $AB : CD = 3 : 5$，準備把公共邊 $AB$ 統一！",
+        en: "We have two ratios: $AB : EF = 5 : 2$ and $AB : CD = 3 : 5$. Let's unify common base $AB$!",
       },
       highlight: {
         id: "h-s3-unify",
@@ -221,6 +221,24 @@ export const Q_2026_P2_Q18: LabPrototype = {
           { a: "E", b: "F", tone: "secondary", parallelCount: 1 },
           { a: "C", b: "D", tone: "secondary", parallelCount: 1 },
         ],
+        arrows: [
+          {
+            from: { kind: "segment", a: "A", b: "B", offset: [-42, 4] },
+            to: { kind: "segment", a: "E", b: "F", offset: [-16, -4] },
+            tone: "secondary",
+            dashed: true,
+            curve: 44,
+            label: "5 : 2",
+          },
+          {
+            from: { kind: "segment", a: "A", b: "B", offset: [98, 2] },
+            to: { kind: "segment", a: "C", b: "D", offset: [208, -2] },
+            tone: "primary",
+            dashed: true,
+            curve: -145,
+            label: "3 : 5",
+          },
+        ],
       },
       callout: {
         custom: { "zh-HK": "通分公共邊 AB", en: "Unify common base AB" },
@@ -229,8 +247,8 @@ export const Q_2026_P2_Q18: LabPrototype = {
       checkpoint: {
         id: "cp-q18-lcm",
         prompt: {
-          "zh-HK": "動動腦：$EF : AB = 2 : 5$，$AB : CD = 3 : 5$，應把公共邊 $AB$ 統一設為幾多 $k$ 才免分數？",
-          en: "Think: with $EF : AB = 2 : 5$ and $AB : CD = 3 : 5$, what should common base $AB$ be to avoid fractions?",
+          "zh-HK": "動動腦：$AB : EF = 5 : 2$，$AB : CD = 3 : 5$，應把公共邊 $AB$ 統一設為幾多 $k$ 才免分數？",
+          en: "Think: with $AB : EF = 5 : 2$ and $AB : CD = 3 : 5$, what should common base $AB$ be to avoid fractions?",
         },
         options: [
           {
@@ -271,7 +289,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
         en: "Scale both ratios so $AB$ aligns at $15k$, pinning the unified cyan scale $6k, 15k, 25k$ onto the edges!",
       },
       visualRatioAlign: [
-        { left: "EF : AB = 2 : 5", multiplier: "\\times 3", right: "6k : 15k", highlightToken: "15k" },
+        { left: "AB : EF = 5 : 2", multiplier: "\\times 3", right: "15k : 6k", highlightToken: "15k" },
         { left: "AB : CD = 3 : 5", multiplier: "\\times 5", right: "15k : 25k", highlightToken: "15k" },
       ],
       highlight: {
@@ -393,26 +411,34 @@ export const Q_2026_P2_Q18: LabPrototype = {
         en: "Step 3: $\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ (equal heights) with bases $ED : BD = 3 : 5$.",
       },
       formula: {
-        "zh-HK": "$\\mathrm{Area}(\\triangle EDC) = 375 \\times \\frac{3}{2 + 3} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
-        en: "$\\mathrm{Area}(\\triangle EDC) = 375 \\times \\frac{3}{2 + 3} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
+        "zh-HK": "$\\mathrm{Area}(\\triangle EDC) = \\mathrm{Area}(\\triangle BCD) \\times \\frac{3}{5} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
+        en: "$\\mathrm{Area}(\\triangle EDC) = \\mathrm{Area}(\\triangle BCD) \\times \\frac{3}{5} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
       },
       highlight: {
         id: "h-f3-edc",
         caption: { "zh-HK": "共頂點 C 同高算出 △EDC = 225 cm²", en: "Shared vertex C gives Area(△EDC) = 225 cm²" },
         polygons: [
           { points: ["E", "D", "C"], tone: "derived", label: "225 cm²", labelOffset: [-22, 12] },
-          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true },
+          {
+            points: ["B", "C", "D"],
+            tone: "secondary",
+            dashed: true,
+            fillHidden: true,
+            label: "△BCD = 375 cm²",
+            labelOffset: [222, -87],
+          },
         ],
         segments: [
           { a: "E", b: "C", tone: "auxiliary", dashed: true },
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["B", "C", "E"], offset: [18, -6] },
-            to: { kind: "polygon", points: ["E", "D", "C"], offset: [-16, 10] },
+            from: { kind: "polygon", points: ["B", "C", "D"], offset: [212, -71] },
+            to: { kind: "polygon", points: ["E", "D", "C"], offset: [18, 12] },
             tone: "derived",
-            curve: -32,
+            curve: -120,
             label: "× 3/5",
+            labelOffset: [-56, 22],
           },
         ],
       },

@@ -317,7 +317,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
         ],
         angles: [
           { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE", labelOffset: [-10, -14] },
-          { vertex: "C", arm1: "A", arm2: "B", tone: "secondary", radius: 34, label: "∠ACB", labelOffset: [-16, -10] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "secondary", radius: 32, label: "∠ACB", labelOffset: [-4, -2] },
         ],
         arrows: [
           {
@@ -358,9 +358,9 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "B", b: "C", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 34, label: "∠ACB", labelOffset: [-16, -10] },
-          { vertex: "A", arm1: "B", arm2: "C", tone: "primary", radius: 30, label: "∠BAC", labelOffset: [-24, 22] },
-          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 34, label: "∠ABC", labelOffset: [16, -24] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 32, label: "∠ACB", labelOffset: [-4, -2] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "primary", radius: 30, label: "∠BAC", labelOffset: [-4, 6] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 32, label: "∠ABC", labelOffset: [4, 0] },
         ],
         arrows: [
           {
@@ -407,8 +407,8 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "C", b: "T", tone: "primary", parallelCount: 1 },
         ],
         angles: [
-          { vertex: "A", arm1: "B", arm2: "C", tone: "primary", radius: 30, doubleArc: true, label: "∠BAC", labelOffset: [-24, 22] },
-          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 32, doubleArc: true, label: "∠TCE", labelOffset: [22, -6] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "primary", radius: 30, doubleArc: true, label: "∠BAC", labelOffset: [-4, 6] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 30, doubleArc: true, label: "∠TCE", labelOffset: [4, -2] },
         ],
         arrows: [
           {
@@ -456,13 +456,13 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "B", b: "C", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 34, label: "∠ABC", labelOffset: [16, -24] },
-          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 32, label: "∠TCE", labelOffset: [22, -6] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 32, label: "∠ABC", labelOffset: [4, 0] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 30, label: "∠TCE", labelOffset: [4, -2] },
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "B", arm1: "A", arm2: "C", radius: 34, offset: [18, -14] },
-            to: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 32, offset: [8, -14] },
+            from: { kind: "angle", vertex: "B", arm1: "A", arm2: "C", radius: 32, offset: [18, 0] },
+            to: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 30, offset: [4, -10] },
             tone: "secondary",
             dashed: true,
             curve: -48,
@@ -500,7 +500,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
         angles: [
           { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "85°", labelOffset: [4, -10] },
           { vertex: "T", arm1: "E", arm2: "C", tone: "primary", radius: 52, label: "23°", labelOffset: [-16, 4] },
-          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 32, label: "∠TCE", labelOffset: [22, -6] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 30, label: "∠TCE", labelOffset: [4, -2] },
         ],
       },
       callout: {
@@ -530,7 +530,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
         ],
         angles: [
           { vertex: "E", arm1: "A", arm2: "D", tone: "primary", radius: 26, label: "85°", labelOffset: [4, -10] },
-          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 28, label: "95°", labelOffset: [12, 14] },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 26, label: "95°", labelOffset: [4, 4] },
         ],
         arrows: [
           {
@@ -550,7 +550,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 28, label: "95°", labelOffset: [12, 14] },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "derived", radius: 26, label: "95°", labelOffset: [4, 4] },
         ],
       },
     },
@@ -570,9 +570,9 @@ export const Q_2026_P2_Q38: LabPrototype = {
         caption: { "zh-HK": "△CET 內角和得 ∠TCE = 62°", en: "Angle sum of △CET gives ∠TCE = 62°" },
         polygons: [{ points: ["C", "E", "T"], tone: "derived" }],
         angles: [
-          { vertex: "E", arm1: "C", arm2: "T", tone: "secondary", radius: 28, label: "95°", labelOffset: [12, 14] },
+          { vertex: "E", arm1: "C", arm2: "T", tone: "secondary", radius: 26, label: "95°", labelOffset: [4, 4] },
           { vertex: "T", arm1: "E", arm2: "C", tone: "primary", radius: 52, label: "23°", labelOffset: [-16, 4] },
-          { vertex: "C", arm1: "E", arm2: "T", tone: "derived", radius: 32, label: "62°", labelOffset: [18, -6] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "derived", radius: 30, label: "62°", labelOffset: [3, -2] },
         ],
       },
       callout: {
@@ -584,7 +584,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "C", arm1: "E", arm2: "T", tone: "derived", radius: 32, label: "62°", labelOffset: [18, -6] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "derived", radius: 30, label: "62°", labelOffset: [3, -2] },
         ],
       },
     },
@@ -608,8 +608,8 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "A", b: "C", tone: "derived" },
         ],
         angles: [
-          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 32, doubleArc: true, label: "62°", labelOffset: [18, -6] },
-          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 30, doubleArc: true, label: "62°", labelOffset: [-24, 22] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 30, doubleArc: true, label: "62°", labelOffset: [3, -2] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 30, doubleArc: true, label: "62°", labelOffset: [-4, 6] },
         ],
         arrows: [
           {
@@ -629,7 +629,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 30, doubleArc: true, label: "62°", labelOffset: [-24, 22] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "derived", radius: 30, doubleArc: true, label: "62°", labelOffset: [-4, 6] },
         ],
       },
     },
@@ -655,13 +655,13 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "B", b: "C", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 32, label: "62°", labelOffset: [18, -6] },
-          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 34, label: "62°", labelOffset: [14, -24] },
+          { vertex: "C", arm1: "E", arm2: "T", tone: "secondary", radius: 30, label: "62°", labelOffset: [3, -2] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 32, label: "62°", labelOffset: [2, 0] },
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 32, offset: [6, -14] },
-            to: { kind: "angle", vertex: "B", arm1: "A", arm2: "C", radius: 34, offset: [18, -14] },
+            from: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 30, offset: [4, -10] },
+            to: { kind: "angle", vertex: "B", arm1: "A", arm2: "C", radius: 32, offset: [18, 0] },
             tone: "derived",
             curve: 46,
           },
@@ -676,7 +676,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 34, label: "62°", labelOffset: [14, -24] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "derived", radius: 32, label: "62°", labelOffset: [2, 0] },
         ],
       },
     },
@@ -696,9 +696,9 @@ export const Q_2026_P2_Q38: LabPrototype = {
         caption: { "zh-HK": "△ABC 內角和算出 ∠ACB = 56°", en: "Angle sum of △ABC gives ∠ACB = 56°" },
         polygons: [{ points: ["A", "B", "C"], tone: "derived" }],
         angles: [
-          { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 30, doubleArc: true, label: "62°", labelOffset: [-24, 22] },
-          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 34, label: "62°", labelOffset: [14, -24] },
-          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 34, label: "56°", labelOffset: [-16, -10] },
+          { vertex: "A", arm1: "B", arm2: "C", tone: "secondary", radius: 30, doubleArc: true, label: "62°", labelOffset: [-4, 6] },
+          { vertex: "B", arm1: "A", arm2: "C", tone: "secondary", radius: 32, label: "62°", labelOffset: [2, 0] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 32, label: "56°", labelOffset: [-4, -2] },
         ],
       },
       callout: {
@@ -710,7 +710,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 34, label: "56°", labelOffset: [-16, -10] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 32, label: "56°", labelOffset: [-4, -2] },
         ],
       },
     },
@@ -745,7 +745,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "B", b: "D", tone: "target" },
         ],
         angles: [
-          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 34, label: "56°", labelOffset: [-16, -10] },
+          { vertex: "C", arm1: "A", arm2: "B", tone: "derived", radius: 32, label: "56°", labelOffset: [-4, -2] },
           { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "56°", labelOffset: [-8, -14] },
         ],
         arrows: [

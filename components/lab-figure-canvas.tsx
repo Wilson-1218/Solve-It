@@ -211,6 +211,7 @@ function OverlayElements({
   keyPrefix,
   isPersistent = false,
   isRatioScale = false,
+  skipAngleLabels = false,
   dualMarkSegments,
   qaDrag,
 }: {
@@ -219,6 +220,7 @@ function OverlayElements({
   keyPrefix: string;
   isPersistent?: boolean;
   isRatioScale?: boolean;
+  skipAngleLabels?: boolean;
   dualMarkSegments?: Set<string>;
   qaDrag?: QaDragController;
 }) {
@@ -561,7 +563,7 @@ function OverlayElements({
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              {ang.label ? (
+              {!skipAngleLabels && ang.label ? (
                 <g
                   style={qaStyle}
                   data-qa-draggable={dragEnabled ? elemKey : undefined}
@@ -598,9 +600,10 @@ function OverlayElements({
                     dominantBaseline="middle"
                     fill={style.badgeText}
                     stroke="#ffffff"
-                    strokeWidth={4.8}
+                    strokeWidth={5.2}
                     strokeLinejoin="round"
                     paintOrder="stroke fill"
+                    style={{ paintOrder: "stroke fill" }}
                     fontSize={13.5}
                     fontWeight={700}
                   >
@@ -616,7 +619,7 @@ function OverlayElements({
           a1,
           a2,
           ang.radius ?? 28,
-          20,
+          15,
           Boolean(ang.reflex),
         );
         const baseX = geom.labelX + (ang.labelOffset?.[0] || 0);
@@ -643,7 +646,7 @@ function OverlayElements({
                 strokeLinecap="round"
               />
             ) : null}
-            {ang.label ? (
+            {!skipAngleLabels && ang.label ? (
               <g
                 style={qaStyle}
                 data-qa-draggable={dragEnabled ? elemKey : undefined}
@@ -680,9 +683,10 @@ function OverlayElements({
                   dominantBaseline="middle"
                   fill={style.badgeText}
                   stroke="#ffffff"
-                  strokeWidth={4.8}
+                  strokeWidth={5.2}
                   strokeLinejoin="round"
                   paintOrder="stroke fill"
+                  style={{ paintOrder: "stroke fill" }}
                   fontSize={13.5}
                   fontWeight={700}
                 >
@@ -829,18 +833,21 @@ function OverlayElements({
         const cx = (p0Raw.x + p2Raw.x) / 2 + nx * bow;
         const cy = (p0Raw.y + p2Raw.y) / 2 + ny * bow;
 
-        // Trim endpoints along initial/final tangents so arrow doesn't collide with angle labels
+        // Trim endpoints along tangents: segment anchors stay tight on the segment itself (with start dot),
+        // while angle/polygon anchors keep breathing room around their label pills.
         const startTx = cx - p0Raw.x;
         const startTy = cy - p0Raw.y;
         const startTLen = Math.hypot(startTx, startTy) || 1;
-        const padStart = Math.min(18, chordLen * 0.16);
+        const fromIsSegment = arrow.from.kind === "segment";
+        const padStart = fromIsSegment ? 2.5 : Math.min(18, chordLen * 0.16);
         const x0 = p0Raw.x + (startTx / startTLen) * padStart;
         const y0 = p0Raw.y + (startTy / startTLen) * padStart;
 
         const endTx = p2Raw.x - cx;
         const endTy = p2Raw.y - cy;
         const endTLen = Math.hypot(endTx, endTy) || 1;
-        const padEnd = Math.min(20, chordLen * 0.18);
+        const toIsSegment = arrow.to.kind === "segment";
+        const padEnd = toIsSegment ? 3.5 : Math.min(20, chordLen * 0.18);
         const x2 = p2Raw.x - (endTx / endTLen) * padEnd;
         const y2 = p2Raw.y - (endTy / endTLen) * padEnd;
 
@@ -869,8 +876,8 @@ function OverlayElements({
               d={pathD}
               fill="none"
               stroke="#ffffff"
-              strokeWidth={5.4}
-              strokeOpacity={0.85}
+              strokeWidth={6}
+              strokeOpacity={0.92}
               strokeLinecap="round"
             />
             <path
@@ -881,6 +888,16 @@ function OverlayElements({
               strokeDasharray={arrow.dashed ? "6 4" : undefined}
               strokeLinecap="round"
             />
+            {fromIsSegment ? (
+              <circle
+                cx={p0Raw.x}
+                cy={p0Raw.y}
+                r={3.2}
+                fill={style.ink}
+                stroke="#ffffff"
+                strokeWidth={1.5}
+              />
+            ) : null}
             <polygon
               points={`${x2.toFixed(1)},${y2.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`}
               fill={style.ink}
@@ -921,6 +938,98 @@ function OverlayElements({
   );
 }
 
+function AngleLabelElements({
+  spec,
+  pts,
+  keyPrefix,
+  qaDrag,
+}: {
+  spec: ResolvedOverlaySpec;
+  pts: Record<string, LabPoint2D | undefined>;
+  keyPrefix: string;
+  qaDrag?: QaDragController;
+}) {
+  const dragEnabled = Boolean(qaDrag?.enabled);
+  const qaStyle = dragEnabled
+    ? ({ pointerEvents: "all", cursor: "move" } as const)
+    : undefined;
+
+  return (
+    <>
+      {(spec.angles || []).map((ang, index) => {
+        if (!ang.label) return null;
+        const v = pts[ang.vertex];
+        const a1 = pts[ang.arm1];
+        const a2 = pts[ang.arm2];
+        if (!v || !a1 || !a2) return null;
+        const style = TONE_STYLE[ang.tone];
+        const elemKey = `${keyPrefix}:ang:${ang.vertex}:${ang.arm1}-${ang.arm2}:${ang.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const angleKindText = ang.tone === "derived" ? "已算數值標籤" : "角度標籤";
+
+        const geom = ang.rightAngle
+          ? rightAngleSquarePath(v, a1, a2, ang.radius ?? 14)
+          : angleWedgeGeometry(v, a1, a2, ang.radius ?? 28, 15, Boolean(ang.reflex));
+        const baseX = geom.labelX + (ang.labelOffset?.[0] || 0);
+        const baseY = geom.labelY + (ang.labelOffset?.[1] || 0);
+        const lx = baseX + off.dx;
+        const ly = baseY + off.dy;
+        const dragW = ang.rightAngle ? 36 : Math.max(28, estimatePillWidth(ang.label) - 4);
+
+        return (
+          <g
+            key={`${keyPrefix}-ang-label-${index}`}
+            style={qaStyle}
+            data-qa-draggable={dragEnabled ? elemKey : undefined}
+            onPointerDown={
+              dragEnabled
+                ? (e) =>
+                    qaDrag?.onPointerDown(e, {
+                      elementKey: elemKey,
+                      elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
+                      labelText: ang.label!,
+                      x0: baseX,
+                      y0: baseY,
+                    })
+                : undefined
+            }
+          >
+            {dragEnabled ? (
+              <rect
+                x={lx - dragW / 2}
+                y={ly - 11}
+                width={dragW}
+                height={22}
+                rx={5}
+                fill="rgba(254, 243, 199, 0.35)"
+                stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
+                strokeWidth={1.2}
+                strokeDasharray="2 2"
+              />
+            ) : null}
+            <text
+              x={lx}
+              y={ly}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill={style.badgeText}
+              stroke="#ffffff"
+              strokeWidth={5.2}
+              strokeLinejoin="round"
+              paintOrder="stroke fill"
+              style={{ paintOrder: "stroke fill" }}
+              fontSize={13.5}
+              fontWeight={700}
+            >
+              {ang.label}
+            </text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 export function LabFigureCanvas({
   templateOps,
   allPossibleMarkOps,
@@ -939,6 +1048,7 @@ export function LabFigureCanvas({
   cinemaMode = false,
   cinemaViewMode,
   onCinemaViewModeChange,
+  cinemaStageBadge = null,
   hasStepLayer = false,
   givenMarkCount = 0,
   defaultShowMarks = false,
@@ -965,6 +1075,10 @@ export function LabFigureCanvas({
   cinemaMode?: boolean;
   cinemaViewMode?: "original" | "givens" | "step";
   onCinemaViewModeChange?: (mode: "original" | "givens" | "step") => void;
+  cinemaStageBadge?: {
+    label: string;
+    tone: "neutral" | "setup-backwards" | "setup-ratio" | "solve";
+  } | null;
   hasStepLayer?: boolean;
   givenMarkCount?: number;
   defaultShowMarks?: boolean;
@@ -2242,6 +2356,37 @@ export function LabFigureCanvas({
           </div>
         ) : null}
 
+        {cinemaMode && cinemaStageBadge ? (
+          <div
+            data-testid="lab-stage-pill"
+            data-stage-tone={cinemaStageBadge.tone}
+            className={cn(
+              "pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-bold tracking-wide shadow-2xs backdrop-blur-xs",
+              cinemaStageBadge.tone === "setup-backwards"
+                ? "border-amber-300/90 bg-amber-50/95 text-amber-800"
+                : cinemaStageBadge.tone === "setup-ratio"
+                  ? "border-cyan-300/90 bg-cyan-50/95 text-cyan-800"
+                  : cinemaStageBadge.tone === "solve"
+                    ? "border-purple-300/90 bg-purple-50/95 text-purple-800"
+                    : "border-slate-200/90 bg-slate-50/90 text-slate-600",
+            )}
+          >
+            <span
+              className={cn(
+                "size-2 rounded-full",
+                cinemaStageBadge.tone === "setup-backwards"
+                  ? "bg-amber-500"
+                  : cinemaStageBadge.tone === "setup-ratio"
+                    ? "bg-cyan-500"
+                    : cinemaStageBadge.tone === "solve"
+                      ? "bg-purple-600"
+                      : "bg-slate-400",
+              )}
+            />
+            <span>{cinemaStageBadge.label}</span>
+          </div>
+        ) : null}
+
         {cinemaMode && callout && callout.lines.length > 0 && !(sketchMode && callout.dockSide === "left") ? (
           <aside
             data-testid="lab-theorem-plaque"
@@ -2362,6 +2507,7 @@ export function LabFigureCanvas({
                         pts={pts}
                         keyPrefix={item.id}
                         isPersistent
+                        skipAngleLabels
                         dualMarkSegments={dualMarkSegments}
                         qaDrag={qaDragController}
                       />
@@ -2383,6 +2529,7 @@ export function LabFigureCanvas({
                         keyPrefix={item.id}
                         isPersistent
                         isRatioScale
+                        skipAngleLabels
                         dualMarkSegments={dualMarkSegments}
                         qaDrag={qaDragController}
                       />
@@ -2455,6 +2602,7 @@ export function LabFigureCanvas({
                     spec={renderedHighlight || normalizedHighlight}
                     pts={pts}
                     keyPrefix="hl"
+                    skipAngleLabels
                     dualMarkSegments={dualMarkSegments}
                     qaDrag={qaDragController}
                   />
@@ -2605,6 +2753,39 @@ export function LabFigureCanvas({
                   ) : null}
                 </g>
               ) : null}
+
+              {/* Topmost SVG angle-label layer: renders AFTER all lines, chords, dashed lines & arrows */}
+              <g data-testid="lab-angle-labels-layer" className="lab-angle-labels-layer">
+                {showMarks && regularPersistent.length > 0 ? (
+                  <g
+                    className={cn(
+                      "lab-persistent-layer",
+                      spotlightActive ? "lab-spotlight-dim" : undefined,
+                    )}
+                    style={!spotlightActive && normalizedHighlight ? { opacity: 0.85 } : undefined}
+                  >
+                    {regularPersistent.map((item) => (
+                      <AngleLabelElements
+                        key={`ang-lbl-${item.id}`}
+                        spec={item.overlay}
+                        pts={pts}
+                        keyPrefix={item.id}
+                        qaDrag={qaDragController}
+                      />
+                    ))}
+                  </g>
+                ) : null}
+                {normalizedHighlight ? (
+                  <g className="lab-hl-layer">
+                    <AngleLabelElements
+                      spec={renderedHighlight || normalizedHighlight}
+                      pts={pts}
+                      keyPrefix="hl"
+                      qaDrag={qaDragController}
+                    />
+                  </g>
+                ) : null}
+              </g>
 
               {(sketchMode || showUserSketch) && allRenderedStrokes.length > 0 ? (
                 <g className="lab-sketch-layer">

@@ -492,6 +492,38 @@ export function GuidedQuestionView({
 
   const isRatioArea = prototype.strategy === "ratio-area";
 
+  const cinemaStageBadge = useMemo<{
+    label: string;
+    tone: "neutral" | "setup-backwards" | "setup-ratio" | "solve";
+  }>(() => {
+    if (frameNo === 0 || !currentFrame) {
+      return {
+        label: zh ? "審題原圖" : "Problem View",
+        tone: "neutral",
+      };
+    }
+    if (currentFrame.phase === "setup") {
+      return isRatioArea
+        ? {
+            label: zh ? "建比例尺中" : "Building Scale",
+            tone: "setup-ratio",
+          }
+        : {
+            label: zh ? "倒推中" : "Reverse Thinking",
+            tone: "setup-backwards",
+          };
+    }
+    return isRatioArea
+      ? {
+          label: zh ? "面積傳遞中" : "Area Propagation",
+          tone: "solve",
+        }
+      : {
+          label: zh ? "順推計算中" : "Forward Calc",
+          tone: "solve",
+        };
+  }, [frameNo, currentFrame, isRatioArea, zh]);
+
   return (
     <div
       data-testid="cinema-stage-root"
@@ -664,6 +696,7 @@ export function GuidedQuestionView({
           cinemaMode
           cinemaViewMode={cinemaViewMode}
           onCinemaViewModeChange={setCinemaViewMode}
+          cinemaStageBadge={cinemaStageBadge}
           hasStepLayer={frameNo > 0}
           givenMarkCount={pureGivensPersistentItems.length}
           defaultShowMarks={stressOnMount}

@@ -110,7 +110,7 @@ export const Q_2012_P2_Q20: LabPrototype = {
       { a: "B", b: "C", tone: "target" },
     ],
     angles: [
-      { vertex: "B", arm1: "A", arm2: "C", tone: "target", radius: 32, label: "?" },
+      { vertex: "B", arm1: "A", arm2: "C", tone: "target", radius: 96, label: "?", labelOffset: [10, -4] },
     ],
   },
   vertexLabelOffsets: {
@@ -320,6 +320,7 @@ export const Q_2012_P2_Q20: LabPrototype = {
       },
       unlockAuxOps: [
         { op: "addSegment", a: "O", b: "C", dashed: true, stroke: "#059669" },
+        { op: "remove", type: "angleArc", id: "arc_0013" },
       ],
       highlight: {
         id: "h-s5-aux-oc",
@@ -422,6 +423,9 @@ export const Q_2012_P2_Q20: LabPrototype = {
           { vertex: "C", arm1: "O", arm2: "D", tone: "secondary", radius: 52, label: "∠OCD" },
         ],
       },
+      suppressPersistent: [
+        { kind: "angle", vertex: "C", arm1: "B", arm2: "D" },
+      ],
       callout: {
         custom: { "zh-HK": "拆成兩角之差", en: "Split into difference" },
         tone: "secondary",
@@ -597,6 +601,9 @@ export const Q_2012_P2_Q20: LabPrototype = {
           { vertex: "C", arm1: "B", arm2: "O", tone: "derived", radius: 46, label: "72°" },
         ],
       },
+      suppressPersistent: [
+        { kind: "angle", vertex: "C", arm1: "B", arm2: "D" },
+      ],
       callout: {
         custom: { "zh-HK": "兩角相減求角", en: "Angle subtraction" },
         tone: "derived",

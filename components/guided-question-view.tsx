@@ -962,6 +962,15 @@ export function GuidedQuestionView({
                             </p>
                           </div>
 
+                          {lockNotice ? (
+                            <p
+                              data-testid="cinema-lock-notice"
+                              className="rounded-lg border border-amber-300 bg-amber-100/90 px-2.5 py-1.5 text-[11.5px] leading-snug font-semibold text-amber-950"
+                            >
+                              {lockNotice}
+                            </p>
+                          ) : null}
+
                           <div className="flex flex-col gap-1.5">
                             {activeCheckpoint.options.map((opt) => {
                               const isWrongPicked =
@@ -1056,9 +1065,9 @@ export function GuidedQuestionView({
           </div>
 
           {/* 4. Right Panel Bottom Action / Lock Notice */}
-          {lockNotice || reachedFinalFrame ? (
+          {(lockNotice && (!activeCheckpoint || solvedCheckpoints[activeCheckpoint.id])) || reachedFinalFrame ? (
             <div className="shrink-0 space-y-2 border-t border-slate-100 pt-2">
-              {lockNotice ? (
+              {lockNotice && (!activeCheckpoint || solvedCheckpoints[activeCheckpoint.id]) ? (
                 <p
                   data-testid="cinema-lock-notice"
                   className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11.5px] leading-snug font-semibold text-amber-900"

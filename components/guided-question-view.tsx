@@ -240,6 +240,7 @@ export function GuidedQuestionView({
         autoAdvanceTimerRef.current = null;
       }
       setCheckpointFeedback(null);
+      setLockNotice(null);
       setStemHoverId(null);
       setFrameNo(clamped);
       if (clamped > 0) {
@@ -277,6 +278,7 @@ export function GuidedQuestionView({
     (checkpointId: string, optionId: string, correct: boolean, hint: string) => {
       setCheckpointFeedback({ checkpointId, optionId, correct, hint });
       if (correct) {
+        setLockNotice(null);
         setSolvedCheckpoints((prev) => ({ ...prev, [checkpointId]: true }));
         if (autoAdvanceTimerRef.current) window.clearTimeout(autoAdvanceTimerRef.current);
         autoAdvanceTimerRef.current = window.setTimeout(() => {
@@ -478,7 +480,7 @@ export function GuidedQuestionView({
                 {prototype.badge[explainLocale]}
               </span>
               <span className="hidden text-[10.5px] text-slate-400 sm:inline">
-                {zh ? "· 滑鼠移過螢光條件對照左圖已知" : "· Hover highlighted givens to locate on figure"}
+                {zh ? "· 滑鼠移過螢光條件對照下圖已知" : "· Hover highlighted givens to locate on figure"}
               </span>
             </div>
 

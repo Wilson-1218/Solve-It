@@ -204,6 +204,7 @@ export function LabWorkspace({
     <div className="lab-wide-page lab-cinema-shell mx-auto flex w-full flex-1 flex-col px-3 py-2 sm:px-4">
       <TopAutoHideDrawer
         summary={headerPillLabel}
+        closeLabel={zh ? "收合" : "Close"}
         ariaLabel={zh ? "選擇精講題目" : "Select guided question"}
         triggerTestId="lab-question-drawer-trigger"
       >

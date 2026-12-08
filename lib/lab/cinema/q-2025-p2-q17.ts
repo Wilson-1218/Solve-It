@@ -368,10 +368,10 @@ export const Q_2025_P2_Q17: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["E", "B", "H"], offset: [164, -18] },
-            to: { kind: "polygon", points: ["E", "B", "C"], offset: [18, -6] },
+            from: { kind: "polygon", points: ["E", "B", "H"], offset: [152, -28] },
+            to: { kind: "polygon", points: ["E", "B", "C"], offset: [12, -14] },
             tone: "derived",
-            curve: -32,
+            curve: 34,
             label: "× 5/9",
           },
         ],
@@ -521,7 +521,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "拆出小角 △AFE = 6 cm²", en: "Split corner △AFE = 6 cm²" },
         polygons: [
           { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "15 cm²", labelOffset: [16, -8] },
-          { points: ["A", "F", "E"], tone: "derived", label: "6 cm²", labelOffset: [-52, 26], leader: true },
+          { points: ["A", "F", "E"], tone: "derived", label: "6 cm²", labelOffset: [-72, 28], leader: true },
         ],
         arrows: [
           {
@@ -539,7 +539,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
       },
       persistOverlay: {
         polygons: [
-          { points: ["A", "F", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [-52, 26], leader: true },
+          { points: ["A", "F", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [-72, 28], leader: true },
         ],
       },
     },
@@ -559,7 +559,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "得出所求四邊形 DFEG = 49 cm²", en: "Final quadrilateral DFEG = 49 cm²" },
         polygons: [
           { points: ["D", "F", "E", "G"], tone: "target", label: "49 cm²", labelOffset: [10, -6] },
-          { points: ["A", "F", "E"], tone: "secondary", dashed: true, label: "6 cm²", labelOffset: [-52, 26], leader: true },
+          { points: ["A", "F", "E"], tone: "secondary", dashed: true, label: "6 cm²", labelOffset: [-72, 28], leader: true },
         ],
       },
       callout: {

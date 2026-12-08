@@ -281,7 +281,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "大拆小得 △ADH = 225 cm²", en: "Split △ADH = 225 cm²" },
         polygons: [
           { points: ["A", "D", "C"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADC = 360 cm²", labelOffset: [-120, -34], leader: true },
-          { points: ["A", "D", "H"], tone: "derived", label: "△ADH = 225 cm²", labelOffset: [-110, 8], leader: true },
+          { points: ["A", "D", "H"], tone: "derived", label: "△ADH = 225 cm²", labelOffset: [-166, 12], leader: true },
         ],
         arrows: [
           {
@@ -302,7 +302,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["A", "D", "H"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-110, 8], leader: true },
+          { points: ["A", "D", "H"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-166, 12], leader: true },
         ],
       },
     },
@@ -363,7 +363,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
         id: "h-f5-final",
         caption: { "zh-HK": "得出所求四邊形 DFGH = 144 cm²", en: "Final quadrilateral DFGH = 144 cm²" },
         polygons: [
-          { points: ["A", "D", "H"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-110, 8], leader: true },
+          { points: ["A", "D", "H"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-166, 12], leader: true },
           { points: ["A", "F", "G"], tone: "secondary", dashed: true, label: "81 cm²", labelOffset: [-2, 0] },
           { points: ["D", "F", "G", "H"], tone: "target", label: "144 cm²", labelOffset: [0, 0] },
         ],
@@ -373,6 +373,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
         tone: "target",
       },
       suppressPersistent: [
+        { kind: "polygon", points: ["A", "D", "C"] },
         { kind: "polygon", points: ["A", "D", "H"] },
         { kind: "polygon", points: ["A", "F", "G"] },
       ],

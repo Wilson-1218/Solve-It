@@ -90,7 +90,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
       id: "g-area-aeg",
       caption: { "zh-HK": "已知 △AEG 面積 = 48 cm²", en: "Given Area(△AEG) = 48 cm²" },
       polygons: [
-        { points: ["A", "E", "G"], tone: "primary", label: "48 cm²", labelOffset: [46, -16], leader: true },
+        { points: ["A", "E", "G"], tone: "primary", label: "48 cm²", labelOffset: [64, -18], leader: true },
       ],
     },
   },
@@ -281,7 +281,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
         id: "h-f1-bfg",
         caption: { "zh-HK": "相似面積平方倍得 △BFG = 300 cm²", en: "Area(△BFG) = 300 cm² via squared side ratio" },
         polygons: [
-          { points: ["A", "E", "G"], tone: "primary", label: "48 cm²", labelOffset: [46, -16], leader: true },
+          { points: ["A", "E", "G"], tone: "primary", label: "48 cm²", labelOffset: [64, -18], leader: true },
           { points: ["B", "F", "G"], tone: "derived", label: "300 cm²", labelOffset: [0, 8] },
         ],
         arrows: [
@@ -300,7 +300,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
       },
       persistOverlay: {
         polygons: [
-          { points: ["A", "E", "G"], tone: "primary", strokeHidden: true, fillHidden: true, label: "48 cm²", labelOffset: [46, -16], leader: true },
+          { points: ["A", "E", "G"], tone: "primary", strokeHidden: true, fillHidden: true, label: "48 cm²", labelOffset: [64, -18], leader: true },
           { points: ["B", "F", "G"], tone: "derived", strokeHidden: true, label: "300 cm²", labelOffset: [0, 8] },
         ],
       },
@@ -415,10 +415,10 @@ export const Q_2020_P2_Q18: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["B", "G", "H"], offset: [-14, 0] },
-            to: { kind: "polygon", points: ["C", "D", "H"], offset: [18, 0] },
+            from: { kind: "polygon", points: ["B", "G", "H"], offset: [-14, 14] },
+            to: { kind: "polygon", points: ["C", "D", "H"], offset: [20, 22] },
             tone: "target",
-            curve: 34,
+            curve: -42,
             label: "× 49/25",
           },
         ],

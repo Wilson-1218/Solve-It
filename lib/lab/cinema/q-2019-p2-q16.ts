@@ -271,7 +271,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "同高底比 1k : 6k 得 △BEX = 4 cm²", en: "Base ratio 1k : 6k gives △BEX = 4 cm²" },
         polygons: [
           { points: ["A", "B", "X"], tone: "primary", label: "24 cm²", labelOffset: [58, 16], leader: true },
-          { points: ["B", "E", "X"], tone: "derived", label: "4 cm²", labelOffset: [46, -22], leader: true },
+          { points: ["B", "E", "X"], tone: "derived", label: "4 cm²", labelOffset: [68, -22], leader: true },
         ],
         segments: [
           { a: "E", b: "X", tone: "derived" },
@@ -294,7 +294,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
       persistOverlay: {
         polygons: [
           { points: ["A", "B", "X"], tone: "primary", strokeHidden: true, fillHidden: true, label: "24 cm²", labelOffset: [58, 16], leader: true },
-          { points: ["B", "E", "X"], tone: "derived", strokeHidden: true, fillHidden: true, label: "4 cm²", labelOffset: [46, -22], leader: true },
+          { points: ["B", "E", "X"], tone: "derived", strokeHidden: true, fillHidden: true, label: "4 cm²", labelOffset: [68, -22], leader: true },
         ],
       },
     },

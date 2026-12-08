@@ -306,7 +306,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "對角線 BD 平分得 △BCD = 312 cm²", en: "Diagonal BD bisects //gram so △BCD = 312 cm²" },
         polygons: [
           { points: ["A", "B", "D"], tone: "secondary", dashed: true },
-          { points: ["B", "C", "D"], tone: "derived", label: "△BCD = 312 cm²", labelOffset: [96, -24], leader: true },
+          { points: ["B", "C", "D"], tone: "derived", label: "△BCD = 312 cm²", labelOffset: [164, -22], leader: true },
         ],
       },
       callout: {
@@ -319,7 +319,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [96, -24], leader: true },
+          { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [164, -22], leader: true },
         ],
       },
     },
@@ -338,7 +338,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
         id: "h-f4-final",
         caption: { "zh-HK": "得出所求四邊形 CDFE = 237 cm²", en: "Final quadrilateral CDFE = 237 cm²" },
         polygons: [
-          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [96, -24], leader: true },
+          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [164, -22], leader: true },
           { points: ["B", "E", "F"], tone: "secondary", dashed: true, label: "75 cm²", labelOffset: [0, 4] },
           { points: ["C", "D", "F", "E"], tone: "target", label: "237 cm²", labelOffset: [8, 6] },
         ],

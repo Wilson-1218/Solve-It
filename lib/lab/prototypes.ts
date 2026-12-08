@@ -1,3 +1,8 @@
+import { Q_2012_P2_Q17 } from "./cinema/q-2012-p2-q17.ts";
+import { Q_2013_P2_Q18 } from "./cinema/q-2013-p2-q18.ts";
+import { Q_2014_P2_Q17 } from "./cinema/q-2014-p2-q17.ts";
+import { Q_2015_P2_Q17 } from "./cinema/q-2015-p2-q17.ts";
+import { Q_2016_P2_Q20 } from "./cinema/q-2016-p2-q20.ts";
 import { Q_2017_P2_Q16 } from "./cinema/q-2017-p2-q16.ts";
 import { Q_2018_P2_Q16 } from "./cinema/q-2018-p2-q16.ts";
 import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
@@ -52,6 +57,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2020 Q18, 2020 Q17, 2019 Q16, 2018 Q16, 2017 Q16",
     },
   },
+  {
+    id: 4,
+    title: {
+      "zh-HK": "Wave 4 · 面積比例專題（2012–2016 經典題庫全收官）",
+      en: "Wave 4 · Area Ratio Playbook (2012–2016 Classics)",
+    },
+    subtitle: {
+      "zh-HK": "5 題 · 2016 Q20、2015 Q17、2014 Q17、2013 Q18、2012 Q17",
+      en: "5 questions · 2016 Q20, 2015 Q17, 2014 Q17, 2013 Q18, 2012 Q17",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -67,6 +83,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2019_P2_Q16,
   Q_2018_P2_Q16,
   Q_2017_P2_Q16,
+  Q_2016_P2_Q20,
+  Q_2015_P2_Q17,
+  Q_2014_P2_Q17,
+  Q_2013_P2_Q18,
+  Q_2012_P2_Q17,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

@@ -1359,70 +1359,41 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         id: "rs-12q17-1",
         title: {
-          "zh-HK": "連輔助線 $AF$：沿直線 $ADG$ 建立底邊比 $AD : DG = 1 : 1$",
-          en: "Join aux line $AF$: equal-height ratio $AD : DG = 1 : 1$ along $ADG$",
+          "zh-HK": "連輔助線 $AF$ 與對角線 $AC$，核對兩組底邊比 $AD : DG = 1 : 1$ 與 $DF : FC = 3 : 4$",
+          en: "Join aux lines $AF$ & $AC$, and confirm base ratios $AD : DG = 1 : 1$ & $DF : FC = 3 : 4$",
         },
         formula: {
-          "zh-HK": "連 AF，沿 ADG：AD : DG = 1 : 1 ⟹ Area(△ADF) : Area(△DFG) = 1 : 1",
-          en: "Join AF; along ADG: AD : DG = 1 : 1 ⟹ Area(△ADF) : Area(△DFG) = 1 : 1",
+          "zh-HK": "連輔助線 AF 及對角線 AC；核對底邊比例尺 AD : DG = 1 : 1、DF : FC = 3 : 4",
+          en: "Join aux segment AF & diagonal AC; confirm base ratios AD : DG = 1 : 1 and DF : FC = 3 : 4",
         },
         detail: {
-          "zh-HK": "從頂點 $A$ 連出輔助線 $AF$，把外側圖形接進平行四邊形內部。$\\triangle ADF$ 與 $\\triangle DFG$ 共頂點 $F$、底邊同在直線 $ADG$ 上，高相同，故同高三角形面積比等於底邊比 $AD : DG = 1 : 1$。",
-          en: "Draw auxiliary segment $AF$ to connect into the parallelogram. Sharing vertex $F$ along line $ADG$, $\\triangle ADF$ and $\\triangle DFG$ have equal heights, so $\\mathrm{Area}(\\triangle ADF) : \\mathrm{Area}(\\triangle DFG) = AD : DG = 1 : 1$.",
+          "zh-HK": "題目已直接給出兩組線段比例 $AD : DG = 1 : 1$（沿直線 $ADG$）及 $DF : FC = 3 : 4$（沿邊 $DC$），毋須額外擴分或相似。只需由頂點 $A$ 連出輔助線 $AF$ 與對角線 $AC$，把外側的 $1 : 1$ 比例接進平行四邊形內部的 $3 : 4$ 比例，即可進入下一步推算。",
+          en: "The stem directly gives both base segment ratios $AD : DG = 1 : 1$ (along line $ADG$) and $DF : FC = 3 : 4$ (along side $DC$)—no extra scaling or similarity is needed. Draw auxiliary segment $AF$ and diagonal $AC$ from vertex $A$ to bridge the outer $1 : 1$ ratio into the inner $3 : 4$ ratio.",
         },
         figureAction: {
-          "zh-HK": "連出輔助線 $AF$，標亮沿 $ADG$ 共頂點 $F$ 且底比 $1 : 1$ 的 $\\triangle DFG$ 與 $\\triangle ADF$",
-          en: "Draw aux line $AF$ and highlight $\\triangle DFG$ & $\\triangle ADF$ along $ADG$ ($1 : 1$)",
+          "zh-HK": "連出輔助線 $AF$ 與對角線 $AC$，沿 $ADG$ 與 $DFC$ 鎖定 $1 : 1$ 與 $3 : 4$ 兩組線段比例",
+          en: "Draw aux lines $AF$ & $AC$, locking segment ratios $1 : 1$ along $ADG$ and $3 : 4$ along $DFC$",
         },
         unlockAuxOps: [
           { op: "addSegment", a: "A", b: "F", role: "solution", solutionStep: 1 },
+          { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "D", tone: "primary", strokeHidden: true, label: "1", labelOffset: [-18, -6] },
+            { a: "D", b: "G", tone: "primary", strokeHidden: true, label: "1", labelOffset: [-18, -6] },
+            { a: "D", b: "F", tone: "secondary", strokeHidden: true, label: "3", labelOffset: [0, -14] },
+            { a: "F", b: "C", tone: "secondary", strokeHidden: true, label: "4", labelOffset: [0, -14] },
+          ],
+        },
         highlightId: "h-rs-12q17-1",
-        calloutLabel: { "zh-HK": "同高・底比 1:1", en: "equal heights (1:1)" },
+        calloutLabel: { "zh-HK": "連 AF、AC ＋ 兩組底比", en: "join AF, AC + base ratios" },
         reasonChips: [
           {
             id: "rc-12q17-rs1",
-            label: { "zh-HK": "添輔助線 AF ＋ 同高面積比 (1:1)", en: "aux line AF + equal heights (1:1)" },
+            label: { "zh-HK": "添輔助線 AF、AC ＋ 底邊比 1:1、3:4", en: "aux lines AF, AC + ratios 1:1, 3:4" },
             highlightId: "h-rs-12q17-1",
           },
-        ],
-        proofReasons: [
-          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
-        ],
-      },
-      {
-        id: "rs-12q17-2",
-        title: {
-          "zh-HK": "連對角線 $AC$：沿 $DFC$ 建立底比 $DF : FC = 3 : 4$ 並平分平行四邊形",
-          en: "Join diagonal $AC$: ratio $DF : FC = 3 : 4$ along $DFC$ & bisect //gram $ABCD$",
-        },
-        formula: {
-          "zh-HK": "連 AC：Area(△ADF) : Area(△AFC) = DF : FC = 3 : 4；Area(ABCD) = 2 × Area(△ACD)",
-          en: "Join AC: Area(△ADF) : Area(△AFC) = DF : FC = 3 : 4; Area(ABCD) = 2 × Area(△ACD)",
-        },
-        detail: {
-          "zh-HK": "再連出對角線 $AC$。$\\triangle ADF$ 與 $\\triangle AFC$ 共頂點 $A$、底邊同在 $DFC$ 上，同高面積比等於底邊比 $DF : FC = 3 : 4$，兩塊合併為 $\\triangle ACD$；且對角線 $AC$ 平分平行四邊形 $ABCD$，故 $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$。",
-          en: "Draw diagonal $AC$. Sharing vertex $A$ along $DFC$, $\\triangle ADF$ and $\\triangle AFC$ have equal heights with $\\mathrm{Area}(\\triangle ADF) : \\mathrm{Area}(\\triangle AFC) = DF : FC = 3 : 4$, combining into $\\triangle ACD$. Since diagonal $AC$ bisects //gram $ABCD$, $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$.",
-        },
-        figureAction: {
-          "zh-HK": "連出對角線 $AC$，標亮沿 $DFC$ 同高比 $3 : 4$ 的兩塊三角形與對角線平分的平行四邊形",
-          en: "Draw diagonal $AC$, highlighting the $3 : 4$ equal-height pair on $DFC$ and halved //gram $ABCD$",
-        },
-        unlockAuxOps: [
-          { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 },
-        ],
-        highlightId: "h-rs-12q17-2",
-        calloutLabel: { "zh-HK": "同高・底比 3:4 / 對角線平分", en: "equal heights (3:4) / diag. halves" },
-        reasonChips: [
-          {
-            id: "rc-12q17-rs2",
-            label: { "zh-HK": "對角線 AC ＋ 同高比 (3:4) ＋ 平分平行四邊形", en: "diagonal AC + equal heights (3:4) + prop. of //gram" },
-            highlightId: "h-rs-12q17-2",
-          },
-        ],
-        proofReasons: [
-          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
-          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
         ],
       },
     ],
@@ -1554,34 +1525,16 @@ export const WAVE_8_2012: LabPrototype[] = [
       "h-rs-12q17-1": {
         id: "h-rs-12q17-1",
         caption: {
-          "zh-HK": "連輔助線 $AF$：沿直線 $ADG$ 共頂點 $F$，底邊比 $AD : DG = 1 : 1$",
-          en: "Aux line $AF$: equal heights from $F$ along $ADG$ with $AD : DG = 1 : 1$",
-        },
-        segments: [
-          { a: "A", b: "F", tone: "auxiliary", dashed: true },
-          { a: "A", b: "D", tone: "primary", label: "1", labelOffset: [-18, -6] },
-          { a: "D", b: "G", tone: "primary", label: "1", labelOffset: [-18, -6] },
-        ],
-        polygons: [
-          { points: ["D", "F", "G"], tone: "primary" },
-          { points: ["A", "D", "F"], tone: "secondary" },
-        ],
-      },
-      "h-rs-12q17-2": {
-        id: "h-rs-12q17-2",
-        caption: {
-          "zh-HK": "連對角線 $AC$：沿 $DFC$ 底邊比 $DF : FC = 3 : 4$，且 $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$",
-          en: "Diagonal $AC$: $DF : FC = 3 : 4$ along $DFC$, and $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$",
+          "zh-HK": "連輔助線 $AF$ 與對角線 $AC$，鎖定兩組底邊比 $AD : DG = 1 : 1$ 與 $DF : FC = 3 : 4$",
+          en: "Aux lines $AF$ & $AC$ with base ratios $AD : DG = 1 : 1$ and $DF : FC = 3 : 4$",
         },
         segments: [
           { a: "A", b: "F", tone: "auxiliary", dashed: true },
           { a: "A", b: "C", tone: "auxiliary", dashed: true },
-          { a: "D", b: "F", tone: "primary", label: "3", labelOffset: [0, -14] },
-          { a: "F", b: "C", tone: "primary", label: "4", labelOffset: [0, -14] },
-        ],
-        polygons: [
-          { points: ["A", "D", "F"], tone: "secondary" },
-          { points: ["A", "F", "C"], tone: "auxiliary" },
+          { a: "A", b: "D", tone: "primary", label: "1", labelOffset: [-18, -6] },
+          { a: "D", b: "G", tone: "primary", label: "1", labelOffset: [-18, -6] },
+          { a: "D", b: "F", tone: "secondary", label: "3", labelOffset: [0, -14] },
+          { a: "F", b: "C", tone: "secondary", label: "4", labelOffset: [0, -14] },
         ],
       },
       "h-t-af": {

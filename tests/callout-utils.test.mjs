@@ -304,9 +304,13 @@ test("all 14 strategy='ratio-area' questions pass 2-tab anti-spoiler, single-lan
       `${proto.questionId}: missing valid strategyVariant`,
     );
     assert.ok(
-      Array.isArray(proto.ratioScaleSteps) && proto.ratioScaleSteps.length >= 2,
-      `${proto.questionId}: expected >= 2 ratioScaleSteps`,
+      Array.isArray(proto.ratioScaleSteps) && proto.ratioScaleSteps.length >= 1,
+      `${proto.questionId}: expected >= 1 ratioScaleSteps`,
     );
+    const hasScaleOverlay = proto.ratioScaleSteps.some((s) =>
+      Boolean(s.scaleOverlay?.segments?.some((seg) => Boolean(seg.label))),
+    );
+    assert.ok(hasScaleOverlay, `${proto.questionId}: expected at least one ratioScaleStep with persistent scaleOverlay`);
 
     const q = bank.find((x) => x.id === proto.questionId);
     assert.ok(q, `${proto.questionId}: missing bank question`);
@@ -316,11 +320,21 @@ test("all 14 strategy='ratio-area' questions pass 2-tab anti-spoiler, single-lan
       const hl = proto.highlights[step.highlightId];
       assert.ok(hl, `${proto.questionId} ${step.id}: missing highlight ${step.highlightId}`);
 
-      // Tab 1 must never use derived purple tone
-      for (const list of [hl.polygons || [], hl.segments || [], hl.angles || [], hl.circleArcs || [], hl.points || []]) {
+      // Tab 1 must never use derived purple tone in highlights or scaleOverlay
+      for (const list of [
+        hl.polygons || [],
+        hl.segments || [],
+        hl.angles || [],
+        hl.circleArcs || [],
+        hl.points || [],
+        step.scaleOverlay?.segments || [],
+      ]) {
         for (const el of list) {
-          assert.notEqual(el.tone, "derived", `${proto.questionId} ${step.id}: Tab 1 highlight must not use tone 'derived'`);
+          assert.notEqual(el.tone, "derived", `${proto.questionId} ${step.id}: Tab 1 must not use tone 'derived'`);
         }
+      }
+      for (const seg of step.scaleOverlay?.segments || []) {
+        assert.equal(seg.strokeHidden, true, `${proto.questionId} ${step.id}: scaleOverlay segment must use strokeHidden: true`);
       }
 
       for (const loc of ["zh-HK", "en"]) {
@@ -328,6 +342,7 @@ test("all 14 strategy='ratio-area' questions pass 2-tab anti-spoiler, single-lan
         assert.ok(formula.length > 0, `${proto.questionId} ${step.id}.${loc}: empty formula`);
         assert.ok(!/∥|弦切角|\\overparen/.test(formula), `${proto.questionId} ${step.id}.${loc}: forbidden symbol in "${formula}"`);
         assert.ok(!/\bcm²\b|\bm²\b/i.test(formula), `${proto.questionId} ${step.id}.${loc}: unit area leaked in Tab 1 "${formula}"`);
+        assert.ok(!/Area\s*\(|面積/i.test(formula), `${proto.questionId} ${step.id}.${loc}: Tab 1 must focus purely on edge ratios (no Area/面積): "${formula}"`);
 
         const reasons = resolveCardProofReasons({
           proofReasons: step.proofReasons,
@@ -353,11 +368,12 @@ test("all 14 strategy='ratio-area' questions pass 2-tab anti-spoiler, single-lan
   assert.equal(q18.forwardSteps.length, 4);
   const q18Tab1Text = JSON.stringify(q18.ratioScaleSteps);
   assert.ok(!/\b(?:375|54|279)\b/.test(q18Tab1Text), "2026 P2 Q18 Tab 1 leaked computed area 375/54/279");
+  assert.ok(/15k/.test(q18Tab1Text) && /6k/.test(q18Tab1Text) && /25k/.test(q18Tab1Text), "2026 P2 Q18 Tab 1 must persist 6k/15k/25k scale");
 
-  // Benchmark 2: 2023 P2 Q17 (Variant C, unified 1:r framework, zero old variable 'm')
+  // Benchmark 2: 2023 P2 Q17 (Variant C, 1-card Tab 1 with 1:r persisted on XY & SY, zero old variable 'm')
   const q17 = ratioAreaProtos.find((p) => p.questionId === "dse-2023-p2-q17");
   assert.ok(q17 && q17.strategyVariant === "C");
-  assert.equal(q17.ratioScaleSteps.length, 2);
+  assert.equal(q17.ratioScaleSteps.length, 1);
   assert.equal(q17.forwardSteps.length, 5);
   const q17Tab1Text = JSON.stringify(q17.ratioScaleSteps);
   assert.ok(!/\b(?:90|40|50)\b/.test(q17Tab1Text), "2023 P2 Q17 Tab 1 leaked computed area 90/40/50");

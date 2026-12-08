@@ -1897,6 +1897,14 @@ export const WAVE_4_2020: LabPrototype[] = [
         proofReasons: [
           { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "E", tone: "primary", strokeHidden: true, label: "2k", labelOffset: [0, -14] },
+            { a: "E", b: "D", tone: "primary", strokeHidden: true, label: "5k", labelOffset: [0, -14] },
+            { a: "B", b: "C", tone: "secondary", strokeHidden: true, label: "7k", labelOffset: [0, 16] },
+            { a: "B", b: "F", tone: "primary", strokeHidden: true, label: "5k", labelOffset: [0, 16] },
+          ],
+        },
       },
       {
         id: "rs-20q18-2",
@@ -1929,6 +1937,13 @@ export const WAVE_4_2020: LabPrototype[] = [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
           { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "G", tone: "secondary", strokeHidden: true, label: "2", labelOffset: [16, -2] },
+            { a: "G", b: "B", tone: "secondary", strokeHidden: true, label: "5", labelOffset: [16, 4] },
+            { a: "C", b: "D", tone: "primary", strokeHidden: true, label: "7", labelOffset: [-18, -4] },
+          ],
+        },
       },
       {
         id: "rs-20q18-3",
@@ -1961,6 +1976,12 @@ export const WAVE_4_2020: LabPrototype[] = [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
           { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "G", b: "H", tone: "secondary", strokeHidden: true, label: "5", labelOffset: [-8, -14] },
+            { a: "H", b: "C", tone: "secondary", strokeHidden: true, label: "7", labelOffset: [-10, -14] },
+          ],
+        },
       },
     ],
     forwardSteps: [
@@ -2184,6 +2205,7 @@ export const WAVE_4_2020: LabPrototype[] = [
         segments: [
           { a: "A", b: "G", tone: "secondary", label: "2", labelOffset: [16, -2] },
           { a: "G", b: "B", tone: "secondary", label: "5", labelOffset: [16, 4] },
+          { a: "C", b: "D", tone: "primary", label: "7", labelOffset: [-18, -4] },
         ],
       },
       "h-rs-20q18-3": {

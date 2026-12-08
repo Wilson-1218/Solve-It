@@ -1258,31 +1258,37 @@ export const WAVE_6_2016: LabPrototype[] = [
       {
         id: "rs-16q20-1",
         title: {
-          "zh-HK": "三全等正方形定頂邊比 $1 : 2 : 3$ 與母子相似（AAA）",
-          en: "Three congruent squares give $1 : 2 : 3$ & nested AAA similarity",
+          "zh-HK": "三全等正方形三等分頂邊：$AD : AE : AH = 1 : 2 : 3$",
+          en: "Three congruent squares divide top edge: $AD : AE : AH = 1 : 2 : 3$",
         },
         formula: {
-          "zh-HK": "AD : AE : AH = 1 : 2 : 3，DP // EQ // HG ⟹ △ADP ∼ △AEQ ∼ △AHG (AAA，邊比 1 : 2 : 3)",
-          en: "AD : AE : AH = 1 : 2 : 3, DP // EQ // HG ⟹ △ADP ∼ △AEQ ∼ △AHG (AAA, side ratio 1 : 2 : 3)",
+          "zh-HK": "AD = DE = EH ⟹ AD : AE : AH = 1 : 2 : 3",
+          en: "AD = DE = EH ⟹ AD : AE : AH = 1 : 2 : 3",
         },
         detail: {
           "zh-HK":
-            "相鄰正方形共享豎直邊 $CD$ 與 $EF$，故三個正方形完全全等，頂邊三等分得 $AD : AE : AH = 1 : 2 : 3$。又因豎直邊平行 $DP // EQ // HG$，構成三層母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$（AAA），對應邊長比正是 $1 : 2 : 3$。",
-          en: "Adjacent squares share sides $CD$ and $EF$, so all three squares are congruent and $AD : AE : AH = 1 : 2 : 3$. Since $DP // EQ // HG$, nested $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$ (AAA) have side ratio $1 : 2 : 3$.",
+            "相鄰正方形共享豎直邊 $CD$ 與 $EF$，故三個正方形完全全等、邊長相同，直接把頂邊三等分為 $AD = DE = EH$，鎖定累積頂邊比 $AD : AE : AH = 1 : 2 : 3$。",
+          en: "Adjacent squares share vertical sides $CD$ and $EF$, so all three squares are congruent with equal side lengths $AD = DE = EH$, locking top-edge ratio $AD : AE : AH = 1 : 2 : 3$.",
         },
         figureAction: {
-          "zh-HK": "沿頂邊標定 $AD : AE : AH = 1 : 2 : 3$，並框出三層母子相似三角形",
-          en: "Mark $AD : AE : AH = 1 : 2 : 3$ along the top edge and frame the nested similar triangles",
+          "zh-HK": "在頂邊三段 $AD, DE, EH$ 標出等份 $1, 1, 1$，鎖定 $AD : AE : AH = 1 : 2 : 3$",
+          en: "Label equal parts $1, 1, 1$ along $AD, DE, EH$ to lock $AD : AE : AH = 1 : 2 : 3$",
         },
         highlightId: "h-rs-16q20-1",
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "D", tone: "primary", strokeHidden: true, label: "1", labelOffset: [0, -14] },
+            { a: "D", b: "E", tone: "primary", strokeHidden: true, label: "1", labelOffset: [0, -14] },
+            { a: "E", b: "H", tone: "primary", strokeHidden: true, label: "1", labelOffset: [0, -14] },
+          ],
+        },
         proofReasons: [
           { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
-          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
         ],
         reasonChips: [
           {
             id: "rc-16q20-rs1",
-            label: { "zh-HK": "正方形性質＋母子相似 (1 : 2 : 3)", en: "prop. of square + nested AAA (1 : 2 : 3)" },
+            label: { "zh-HK": "正方形性質 (AD : AE : AH = 1 : 2 : 3)", en: "prop. of square (AD : AE : AH = 1 : 2 : 3)" },
             highlightId: "h-rs-16q20-1",
           },
         ],
@@ -1290,31 +1296,38 @@ export const WAVE_6_2016: LabPrototype[] = [
       {
         id: "rs-16q20-2",
         title: {
-          "zh-HK": "大長方形面積守恆：每格正方形 $= \\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$",
-          en: "Rectangle Area Conservation: Each Square $= \\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$",
+          "zh-HK": "母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$（AAA）得 $DP : EQ : HG = 1 : 2 : 3$",
+          en: "Nested $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$ (AAA) gives $DP : EQ : HG = 1 : 2 : 3$",
         },
         formula: {
-          "zh-HK": "Area(ABGH) = 2 × Area(△AHG) = 3 × Area(ABCD) ⟹ Area(ABCD) = ⅔ × Area(△AHG)",
-          en: "Area(ABGH) = 2 × Area(△AHG) = 3 × Area(ABCD) ⟹ Area(ABCD) = ⅔ × Area(△AHG)",
+          "zh-HK": "DP // EQ // HG ⟹ △ADP ∼ △AEQ ∼ △AHG (AAA) ⟹ DP : EQ : HG = AD : AE : AH = 1 : 2 : 3",
+          en: "DP // EQ // HG ⟹ △ADP ∼ △AEQ ∼ △AHG (AAA) ⟹ DP : EQ : HG = AD : AE : AH = 1 : 2 : 3",
         },
         detail: {
           "zh-HK":
-            "對角線 $AG$ 將三個全等正方形拼成的大長方形 $ABGH$ 平分成兩半，故 $\\mathrm{Area}(ABGH) = 2 \\times \\mathrm{Area}(\\triangle AHG) = 3 \\times \\mathrm{Area}(ABCD)$，亦即每個正方形的面積都等於 $\\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$。",
-          en: "Diagonal $AG$ bisects the 3-square rectangle $ABGH$, so $\\mathrm{Area}(ABGH) = 2 \\times \\mathrm{Area}(\\triangle AHG) = 3 \\times \\mathrm{Area}(ABCD)$. Hence each square equals $\\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$.",
+            "由正方形豎直邊平行 $DP // EQ // HG$，構成三層母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$（AAA）。由相似三角形對應邊比例，豎直截段比等於頂邊累積比 $DP : EQ : HG = AD : AE : AH = 1 : 2 : 3$。",
+          en: "Since vertical sides are parallel ($DP // EQ // HG$), nested triangles $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$ (AAA) share vertex $A$. By corresponding sides of similar triangles, $DP : EQ : HG = AD : AE : AH = 1 : 2 : 3$.",
         },
         figureAction: {
-          "zh-HK": "對照對角線 $AG$ 切出的 $\\triangle AHG$ 與三格全等正方形的面積關係",
-          en: "Compare $\\triangle AHG$ cut by diagonal $AG$ against the three congruent squares",
+          "zh-HK": "框出三層母子相似三角形，並在豎直邊 $DP, EQ, HG$ 旁標出對應邊比 $1 : 2 : 3$",
+          en: "Frame the nested similar triangles and mark vertical ratio $DP : EQ : HG = 1 : 2 : 3$",
         },
         highlightId: "h-rs-16q20-2",
+        scaleOverlay: {
+          segments: [
+            { a: "D", b: "P", tone: "auxiliary", strokeHidden: true, label: "1", labelOffset: [16, 0] },
+            { a: "E", b: "Q", tone: "auxiliary", strokeHidden: true, label: "2", labelOffset: [-16, 0] },
+            { a: "H", b: "G", tone: "auxiliary", strokeHidden: true, label: "3", labelOffset: [18, 0] },
+          ],
+        },
         proofReasons: [
-          { id: "prop-rect", zh: "長方形性質", en: "prop. of rectangle" },
-          { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
         reasonChips: [
           {
             id: "rc-16q20-rs2",
-            label: { "zh-HK": "長方形對角線平分＋三全等正方形", en: "diagonal halves rectangle + 3 squares" },
+            label: { "zh-HK": "母子相似 (AAA)：DP : EQ : HG = 1 : 2 : 3", en: "nested AAA (DP : EQ : HG = 1 : 2 : 3)" },
             highlightId: "h-rs-16q20-2",
           },
         ],
@@ -1509,26 +1522,25 @@ export const WAVE_6_2016: LabPrototype[] = [
       },
       "h-rs-16q20-1": {
         id: "h-rs-16q20-1",
-        caption: { "zh-HK": "三全等正方形得 $AD : AE : AH = 1 : 2 : 3$ 及母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$", en: "$AD : AE : AH = 1 : 2 : 3$ & nested $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$" },
-        polygons: [
-          { points: ["A", "D", "P"], tone: "primary" },
-          { points: ["A", "E", "Q"], tone: "secondary" },
-        ],
+        caption: { "zh-HK": "三全等正方形：$AD = DE = EH \\implies AD : AE : AH = 1 : 2 : 3$", en: "Three congruent squares: $AD = DE = EH \\implies AD : AE : AH = 1 : 2 : 3$" },
         segments: [
-          { a: "D", b: "P", tone: "auxiliary", parallelCount: 1 },
-          { a: "E", b: "Q", tone: "auxiliary", parallelCount: 1 },
-          { a: "H", b: "G", tone: "auxiliary", parallelCount: 1 },
+          { a: "A", b: "D", tone: "primary", label: "1", labelOffset: [0, -14] },
+          { a: "D", b: "E", tone: "primary", label: "1", labelOffset: [0, -14] },
+          { a: "E", b: "H", tone: "primary", label: "1", labelOffset: [0, -14] },
         ],
       },
       "h-rs-16q20-2": {
         id: "h-rs-16q20-2",
-        caption: { "zh-HK": "面積守恆：$\\mathrm{Area}(ABGH) = 2\\mathrm{Area}(\\triangle AHG) = 3\\mathrm{Area}(ABCD)$", en: "Area conservation: $\\mathrm{Area}(ABGH) = 2\\mathrm{Area}(\\triangle AHG) = 3\\mathrm{Area}(ABCD)$" },
+        caption: { "zh-HK": "母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$（AAA）：$DP : EQ : HG = 1 : 2 : 3$", en: "Nested $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$ (AAA): $DP : EQ : HG = 1 : 2 : 3$" },
         polygons: [
-          { points: ["A", "H", "G"], tone: "secondary" },
-          { points: ["A", "B", "C", "D"], tone: "primary", dashed: true },
+          { points: ["A", "D", "P"], tone: "primary" },
+          { points: ["A", "E", "Q"], tone: "secondary" },
+          { points: ["A", "H", "G"], tone: "auxiliary", dashed: true },
         ],
         segments: [
-          { a: "A", b: "G", tone: "auxiliary" },
+          { a: "D", b: "P", tone: "auxiliary", parallelCount: 1, label: "1", labelOffset: [16, 0] },
+          { a: "E", b: "Q", tone: "auxiliary", parallelCount: 1, label: "2", labelOffset: [-16, 0] },
+          { a: "H", b: "G", tone: "auxiliary", parallelCount: 1, label: "3", labelOffset: [18, 0] },
         ],
       },
       "h-fwd-16q20-1": {

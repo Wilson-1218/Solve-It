@@ -1644,6 +1644,14 @@ export const WAVE_3_2021: LabPrototype[] = [
           { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
           { id: "pyth", zh: "畢氏定理", en: "Pyth. theorem" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "E", tone: "primary", strokeHidden: true, label: "3k", labelOffset: [0, -14] },
+            { a: "E", b: "B", tone: "primary", strokeHidden: true, label: "k", labelOffset: [0, 18] },
+            { a: "A", b: "D", tone: "secondary", strokeHidden: true, label: "4k", labelOffset: [-18, 0] },
+            { a: "D", b: "E", tone: "secondary", strokeHidden: true, label: "5k", labelOffset: [-16, 12] },
+          ],
+        },
       },
       {
         id: "rs-21q20-2",
@@ -1706,6 +1714,14 @@ export const WAVE_3_2021: LabPrototype[] = [
         proofReasons: [
           { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "F", tone: "secondary", strokeHidden: true, label: "3k/4", labelOffset: [24, 2] },
+            { a: "E", b: "F", tone: "secondary", strokeHidden: true, label: "5k/4", labelOffset: [-14, -14] },
+            { a: "C", b: "F", tone: "primary", strokeHidden: true, label: "13k/4", labelOffset: [26, 0] },
+            { a: "C", b: "D", tone: "primary", strokeHidden: true, label: "4k", labelOffset: [0, -14] },
+          ],
+        },
       },
     ],
     forwardSteps: [

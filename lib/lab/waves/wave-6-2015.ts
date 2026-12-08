@@ -1216,6 +1216,12 @@ export const WAVE_6_2015: LabPrototype[] = [
           en: "Frame first hourglass $\\triangle DEF \\sim \\triangle CEB$ with side ratio $DE : EC = 2 : 3$",
         },
         highlightId: "h-rs-15q17-1",
+        scaleOverlay: {
+          segments: [
+            { a: "D", b: "E", tone: "primary", strokeHidden: true, label: "2", labelOffset: [-14, 4] },
+            { a: "E", b: "C", tone: "primary", strokeHidden: true, label: "3", labelOffset: [-14, 4] },
+          ],
+        },
         proofReasons: [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
         ],
@@ -1248,6 +1254,12 @@ export const WAVE_6_2015: LabPrototype[] = [
         },
         highlightId: "h-rs-15q17-2",
         calloutOffset: [135, 4],
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "C", tone: "auxiliary", strokeHidden: true, label: "2", labelOffset: [0, 16] },
+            { a: "C", b: "G", tone: "auxiliary", strokeHidden: true, label: "3", labelOffset: [0, 16] },
+          ],
+        },
         proofReasons: [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
           { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },

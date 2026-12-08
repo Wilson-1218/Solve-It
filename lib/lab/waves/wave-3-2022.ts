@@ -1458,66 +1458,40 @@ export const WAVE_3_2022: LabPrototype[] = [
       {
         id: "rs-22q17-1",
         title: {
-          "zh-HK": "連對角線 $PN$，沿 $PQ$ 建立同高面積比 $6 : 5$",
-          en: "Draw diagonal $PN$ and set equal-height ratio $6 : 5$ along $PQ$",
+          "zh-HK": "連對角線 $PN$，定出兩組底邊比例尺 $5:6$ 與 $3:4$",
+          en: "Draw diagonal $PN$ and confirm segment ratios $5:6$ & $3:4$",
         },
         formula: {
-          "zh-HK": "連 PN；MQ : MP = 6 : 5 ⟹ Area(△MNQ) : Area(△MNP) = 6 : 5（△PQN = 11 份）",
-          en: "Draw PN; MQ : MP = 6 : 5 ⟹ Area(△MNQ) : Area(△MNP) = 6 : 5 (△PQN = 11 parts)",
+          "zh-HK": "連輔助線 PN；PM : MQ = 5 : 6（PQ = 11 份），QN : NR = 3 : 4（QR = 7 份）",
+          en: "Draw PN; PM : MQ = 5 : 6 (PQ = 11 parts) & QN : NR = 3 : 4 (QR = 7 parts)",
         },
         detail: {
-          "zh-HK": "連接輔助對角線 $PN$，將四邊形 $MNRP$ 分割成 $\\triangle MNP$ 與 $\\triangle PNR$。沿邊 $PQ$ 看，$\\triangle MNQ$ 與 $\\triangle MNP$ 共頂點 $N$（同高），故面積比等於底邊比 $MQ : MP = 6 : 5$，合併 $\\triangle PQN$ 共佔 $11$ 份。",
-          en: "Draw auxiliary diagonal $PN$ to split quadrilateral $MNRP$ into $\\triangle MNP$ and $\\triangle PNR$. Along $PQ$, $\\triangle MNQ$ and $\\triangle MNP$ share vertex $N$ (equal height), so $\\mathrm{Area}(\\triangle MNQ) : \\mathrm{Area}(\\triangle MNP) = MQ : MP = 6 : 5$, giving $\\triangle PQN = 11$ parts.",
+          "zh-HK": "連接輔助對角線 $PN$，把四邊形 $MNRP$ 分割成 $\\triangle MNP$ 與 $\\triangle PNR$ 兩個三角形。同時核對圖上兩組線段比例尺：沿左斜邊 $PQ$ 有 $PM : MQ = 5 : 6$（共頂點 $N$），沿底邊 $QR$ 有 $QN : NR = 3 : 4$（共頂點 $P$）。",
+          en: "Draw auxiliary diagonal $PN$ to split quadrilateral $MNRP$ into $\\triangle MNP$ and $\\triangle PNR$. Confirm both given edge ratios: along $PQ$, $PM : MQ = 5 : 6$ (shared vertex $N$); along $QR$, $QN : NR = 3 : 4$ (shared vertex $P$).",
         },
         figureAction: {
-          "zh-HK": "連輔助線 $PN$，沿 $PQ$ 標出 $MQ = 6$、$MP = 5$ 及兩塊同高三角形",
-          en: "Draw $PN$ and highlight $MQ = 6$, $MP = 5$ along $PQ$ with the two equal-height triangles",
+          "zh-HK": "連輔助線 $PN$，沿 $PQ$ 標出 $PM = 5$、$MQ = 6$，沿 $QR$ 標出 $QN = 3$、$NR = 4$",
+          en: "Draw $PN$ and mark $PM = 5, MQ = 6$ along $PQ$ and $QN = 3, NR = 4$ along $QR$",
         },
         highlightId: "h-rs-22q17-1",
-        calloutLabel: { "zh-HK": "連 PN・同高底比 6:5", en: "Draw PN · equal heights 6:5" },
+        calloutLabel: { "zh-HK": "連 PN・兩組邊比", en: "Draw PN · edge ratios" },
         reasonChips: [
           {
             id: "rc-22q17-rs1",
-            label: { "zh-HK": "連 PN + 同高面積比 (6 : 5)", en: "Draw PN + equal heights (6 : 5)" },
+            label: { "zh-HK": "連 PN + 確認邊比 (5:6 與 3:4)", en: "Draw PN + edge ratios (5:6 & 3:4)" },
             highlightId: "h-rs-22q17-1",
           },
         ],
-        proofReasons: [
-          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
-        ],
+        scaleOverlay: {
+          segments: [
+            { a: "P", b: "M", tone: "primary", strokeHidden: true, label: "5", labelOffset: [-14, 0] },
+            { a: "M", b: "Q", tone: "primary", strokeHidden: true, label: "6", labelOffset: [-14, 2] },
+            { a: "Q", b: "N", tone: "primary", strokeHidden: true, label: "3", labelOffset: [0, 16] },
+            { a: "N", b: "R", tone: "primary", strokeHidden: true, label: "4", labelOffset: [0, 16] },
+          ],
+        },
         unlockAuxOps: [
           { op: "addSegment", a: "P", b: "N", role: "solution", solutionStep: 1 },
-        ],
-      },
-      {
-        id: "rs-22q17-2",
-        title: {
-          "zh-HK": "沿 $QR$ 通分統一三區比例尺 $18 : 15 : 44$",
-          en: "Unify the 3-region ratio scale $18 : 15 : 44$ along $QR$",
-        },
-        formula: {
-          "zh-HK": "QN : NR = 3 : 4（×3 令 △PQN = 33 份）⟹ Area(△MNQ) : Area(△MNP) : Area(△PNR) = 18 : 15 : 44；Area(MNRP) = Area(△MNP) + Area(△PNR)",
-          en: "QN : NR = 3 : 4 (×3 so △PQN = 33 parts) ⟹ Area(△MNQ) : Area(△MNP) : Area(△PNR) = 18 : 15 : 44; Area(MNRP) = Area(△MNP) + Area(△PNR)",
-        },
-        detail: {
-          "zh-HK": "沿底邊 $QR$，$\\triangle PQN$ 與 $\\triangle PNR$ 共頂點 $P$（同高），面積比為 $QN : NR = 3 : 4$。將 $6 : 5$ 放大 $3$ 倍使 $\\triangle PQN = 33$ 份可被 $3$ 整除，即時統一無量綱面積比例尺 $\\mathrm{Area}(\\triangle MNQ) : \\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle PNR) = 18 : 15 : 44$，且 $\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR)$。",
-          en: "Along base $QR$, $\\triangle PQN$ and $\\triangle PNR$ share vertex $P$ (equal height), so their area ratio is $QN : NR = 3 : 4$. Scaling $6 : 5$ by $3$ makes $\\triangle PQN = 33$ parts (divisible by $3$), yielding the unified ratio scale $\\mathrm{Area}(\\triangle MNQ) : \\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle PNR) = 18 : 15 : 44$, with $\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR)$.",
-        },
-        figureAction: {
-          "zh-HK": "沿 $QR$ 對比 $3 : 4$，標出三塊三角形的份數比例 $18$ 份、$15$ 份、$44$ 份",
-          en: "Compare $3 : 4$ along $QR$ and mark dimensionless ratio parts $18$, $15$, and $44$ on the three triangles",
-        },
-        highlightId: "h-rs-22q17-2",
-        calloutLabel: { "zh-HK": "同高通分・3:4", en: "Equal heights · 3:4" },
-        reasonChips: [
-          {
-            id: "rc-22q17-rs2",
-            label: { "zh-HK": "沿 QR 同高通分 (18 : 15 : 44)", en: "Equal heights along QR (18 : 15 : 44)" },
-            highlightId: "h-rs-22q17-2",
-          },
-        ],
-        proofReasons: [
-          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
         ],
       },
     ],
@@ -1738,33 +1712,14 @@ export const WAVE_3_2022: LabPrototype[] = [
       "h-rs-22q17-1": {
         id: "h-rs-22q17-1",
         caption: {
-          "zh-HK": "連對角線 $PN$：沿 $PQ$ 得 $MQ : MP = 6 : 5$，$\\triangle MNQ : \\triangle MNP = 6 : 5$",
-          en: "Draw $PN$: along $PQ$, $MQ : MP = 6 : 5$ gives $\\triangle MNQ : \\triangle MNP = 6 : 5$",
+          "zh-HK": "連對角線 $PN$，確認兩組邊段比例 $PM : MQ = 5 : 6$ 及 $QN : NR = 3 : 4$",
+          en: "Draw $PN$ and confirm segment ratios $PM : MQ = 5 : 6$ and $QN : NR = 3 : 4$",
         },
-        polygons: [
-          { points: ["M", "N", "Q"], tone: "primary", label: "6 份" },
-          { points: ["M", "N", "P"], tone: "secondary", label: "5 份", labelOffset: [-8, 12] },
-        ],
         segments: [
           { a: "P", b: "N", tone: "auxiliary", dashed: true, label: "連 PN" },
+          { a: "P", b: "M", tone: "primary", label: "5", labelOffset: [-14, 0] },
           { a: "M", b: "Q", tone: "primary", label: "6", labelOffset: [-14, 2] },
-          { a: "P", b: "M", tone: "secondary", label: "5", labelOffset: [-14, 0] },
-        ],
-      },
-      "h-rs-22q17-2": {
-        id: "h-rs-22q17-2",
-        caption: {
-          "zh-HK": "沿 $QR$（$3 : 4$）通分統一三區比例尺：$18 : 15 : 44$",
-          en: "Unify the 3-region ratio scale along $QR$ ($3 : 4$): $18 : 15 : 44$",
-        },
-        polygons: [
-          { points: ["M", "N", "Q"], tone: "primary", label: "18 份" },
-          { points: ["M", "N", "P"], tone: "secondary", label: "15 份", labelOffset: [-8, 12] },
-          { points: ["P", "N", "R"], tone: "secondary", dashed: true, label: "44 份", labelOffset: [22, 46] },
-        ],
-        segments: [
-          { a: "P", b: "N", tone: "auxiliary", dashed: true },
-          { a: "Q", b: "N", tone: "primary", label: "3", labelOffset: [0, 16] },
+          { a: "Q", b: "N", tone: "secondary", label: "3", labelOffset: [0, 16] },
           { a: "N", b: "R", tone: "secondary", label: "4", labelOffset: [0, 16] },
         ],
       },

@@ -1438,6 +1438,12 @@ export const WAVE_1_2026: LabPrototype[] = [
           "zh-HK": "對照相似三角形 $\\triangle EBF$ 與 $\\triangle BDA$，沿 $BD$ 讀出 $BE = 2$、$ED = 3$ 及 $AB // EF$",
           en: "Compare similar $\\triangle EBF$ and $\\triangle BDA$ with $BE = 2$, $ED = 3$, and $AB // EF$",
         },
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "E", tone: "primary", strokeHidden: true, label: "2", labelOffset: [-16, -12] },
+            { a: "E", b: "D", tone: "primary", strokeHidden: true, label: "3", labelOffset: [-16, -12] },
+          ],
+        },
         highlightId: "h-rs-26q18-1",
         calloutOffset: [5, 1],
         calloutLabel: {
@@ -1471,12 +1477,19 @@ export const WAVE_1_2026: LabPrototype[] = [
         },
         detail: {
           "zh-HK":
-            "題幹給出 $AB : CD = 3 : 5$，上一步得出 $EF : AB = 2 : 5$。將公共邊 $AB$ 統一設為 $15k$，即時得整數連比 $EF = 6k$、$AB = 15k$、$CD = 25k$，後續面積傳遞全程免分數！",
+            "題幹給出 $AB : CD = 3 : 5$，上一步得出 $EF : AB = 2 : 5$。將公共邊 $AB$ 統一設為 $15k$，即時得三條平行底邊的整數連比 $EF = 6k$、$AB = 15k$、$CD = 25k$，全程免分數！",
           en: "Unifying common base $AB = 15k$ across $AB : CD = 3 : 5$ and $EF : AB = 2 : 5$ gives integer scale $EF = 6k$, $AB = 15k$, and $CD = 25k$ with zero fractions!",
         },
         figureAction: {
           "zh-HK": "在三條平行底邊上標記統一連比：$EF = 6k$、$AB = 15k$、$CD = 25k$",
           en: "Mark the unified scale on the three parallel bases: $EF = 6k$, $AB = 15k$, $CD = 25k$",
+        },
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "B", tone: "primary", strokeHidden: true, label: "15k", labelOffset: [0, -18] },
+            { a: "E", b: "F", tone: "auxiliary", strokeHidden: true, label: "6k", labelOffset: [11, -21] },
+            { a: "C", b: "D", tone: "secondary", strokeHidden: true, label: "25k", labelOffset: [0, 18] },
+          ],
         },
         highlightId: "h-rs-26q18-2",
         calloutOffset: [10, 5],

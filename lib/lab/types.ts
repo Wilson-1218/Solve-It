@@ -179,6 +179,7 @@ export type LabRatioScaleStep = {
   highlightId: string;
   reasonChips: LabReasonChip[];
   proofReasons?: GeometryProofReason[];
+  scaleOverlay?: LabOverlaySpec;
   unlockAuxOps?: Array<Record<string, unknown>>;
   calloutOffset?: [number, number];
   calloutLabel?: LabLocaleText;

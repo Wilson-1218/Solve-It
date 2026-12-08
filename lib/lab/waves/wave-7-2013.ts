@@ -1115,6 +1115,13 @@ export const WAVE_7_2013: LabPrototype[] = [
           "zh-HK": "在頂底平行邊核對整數份數 $AD = 4k$、$BE = 3k$、$EC = 3k$",
           en: "Verify integer parts $AD = 4k$, $BE = 3k$, and $EC = 3k$ along the parallel sides",
         },
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "D", tone: "primary", strokeHidden: true, label: "4k", labelOffset: [16, -14] },
+            { a: "B", b: "E", tone: "secondary", strokeHidden: true, label: "3k", labelOffset: [0, 18] },
+            { a: "E", b: "C", tone: "primary", strokeHidden: true, label: "3k", labelOffset: [10, 18] },
+          ],
+        },
         highlightId: "h-rs-13q18-1",
         calloutLabel: { "zh-HK": "擴分整數比 4:3", en: "scale ratio 4:3" },
         reasonChips: [
@@ -1136,12 +1143,18 @@ export const WAVE_7_2013: LabPrototype[] = [
           en: "AD // BC ⟹ △AFD ∼ △CFE (AAA) ⟹ AF : CF = DF : EF = AD : EC = 4 : 3",
         },
         detail: {
-          "zh-HK": "因為 $AD // BC$，內錯角與對頂角構成沙漏相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）。相似三角形對應邊成比例，得 $AF : CF = DF : EF = AD : EC = 4 : 3$，同步建立相似面積比與沿 $DE$ 的同高底邊比。",
-          en: "Because $AD // BC$, alternate and vertically opposite angles yield hourglass $\\triangle AFD \\sim \\triangle CFE$ (AAA). Corresponding sides give $AF : CF = DF : EF = AD : EC = 4 : 3$, setting up both the similar-triangle area ratio and the equal-height ratio along $DE$.",
+          "zh-HK": "因為 $AD // BC$，內錯角與對頂角構成沙漏相似 $\\triangle AFD \\sim \\triangle CFE$（AAA）。由相似三角形對應邊成比例，直接把頂底邊比 $AD : EC = 4 : 3$ 傳遞到對角線與內部線段上，鎖定 $AF : CF = DF : EF = 4 : 3$。",
+          en: "Because $AD // BC$, alternate and vertically opposite angles yield hourglass $\\triangle AFD \\sim \\triangle CFE$ (AAA). Corresponding sides carry $AD : EC = 4 : 3$ onto the internal diagonals, fixing $AF : CF = DF : EF = 4 : 3$.",
         },
         figureAction: {
           "zh-HK": "標亮沙漏相似 $\\triangle AFD$ 與 $\\triangle CFE$，對照對應邊比 $DF : EF = 4 : 3$",
           en: "Highlight hourglass $\\triangle AFD \\sim \\triangle CFE$ and corresponding ratio $DF : EF = 4 : 3$",
+        },
+        scaleOverlay: {
+          segments: [
+            { a: "D", b: "F", tone: "secondary", strokeHidden: true, label: "4", labelOffset: [12, -4] },
+            { a: "F", b: "E", tone: "primary", strokeHidden: true, label: "3", labelOffset: [-12, 4] },
+          ],
         },
         highlightId: "h-rs-13q18-2",
         calloutLabel: { "zh-HK": "相似・對應邊 4:3", en: "similar △s (AAA), 4:3" },
@@ -1155,37 +1168,6 @@ export const WAVE_7_2013: LabPrototype[] = [
         proofReasons: [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
           { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
-        ],
-      },
-      {
-        id: "rs-13q18-3",
-        title: {
-          "zh-HK": "平行底邊 $AD // BC$ 同高面積比，把梯形拆成 $\\triangle ACD + \\triangle ABC$",
-          en: "Parallel bases $AD // BC$ give equal-height ratio splitting $ABCD = \\triangle ACD + \\triangle ABC$",
-        },
-        formula: {
-          "zh-HK": "AD // BC ⟹ Area(△ACD) : Area(△ABC) = AD : BC = 2 : 3；Area(ABCD) = Area(△ACD) + Area(△ABC)",
-          en: "AD // BC ⟹ Area(△ACD) : Area(△ABC) = AD : BC = 2 : 3; Area(ABCD) = Area(△ACD) + Area(△ABC)",
-        },
-        detail: {
-          "zh-HK": "對角線 $AC$ 將梯形 $ABCD$ 拆為 $\\triangle ACD$ 與 $\\triangle ABC$。兩塊三角形同夾於平行線 $AD // BC$ 之間（同高），因此面積比等於底邊比 $AD : BC = 2 : 3$，合併兩塊面積即得整塊梯形 $ABCD$。",
-          en: "Diagonal $AC$ splits trapezium $ABCD$ into $\\triangle ACD$ and $\\triangle ABC$. Lying between parallel lines $AD // BC$, they share the same height, so $\\mathrm{Area}(\\triangle ACD) : \\mathrm{Area}(\\triangle ABC) = AD : BC = 2 : 3$, and summing them yields $\\mathrm{Area}(ABCD)$.",
-        },
-        figureAction: {
-          "zh-HK": "標亮夾於平行線 $AD // BC$ 之間的 $\\triangle ACD$ 與 $\\triangle ABC$（底邊比 $2 : 3$）",
-          en: "Highlight $\\triangle ACD$ and $\\triangle ABC$ between $AD // BC$ with base ratio $2 : 3$",
-        },
-        highlightId: "h-rs-13q18-3",
-        calloutLabel: { "zh-HK": "同高・底比 2:3", en: "equal heights (2:3)" },
-        reasonChips: [
-          {
-            id: "rc-13q18-rs3",
-            label: { "zh-HK": "平行線同高面積比 (AD:BC = 2:3)", en: "equal heights between // lines (2:3)" },
-            highlightId: "h-rs-13q18-3",
-          },
-        ],
-        proofReasons: [
-          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
         ],
       },
     ],
@@ -1368,21 +1350,6 @@ export const WAVE_7_2013: LabPrototype[] = [
         segments: [
           { a: "D", b: "F", tone: "secondary", label: "4", labelOffset: [12, -4] },
           { a: "F", b: "E", tone: "primary", label: "3", labelOffset: [-12, 4] },
-        ],
-      },
-      "h-rs-13q18-3": {
-        id: "h-rs-13q18-3",
-        caption: {
-          "zh-HK": "平行底邊 $AD // BC$ 同高：$\\mathrm{Area}(\\triangle ACD) : \\mathrm{Area}(\\triangle ABC) = AD : BC = 2 : 3$",
-          en: "Parallel bases $AD // BC$: $\\mathrm{Area}(\\triangle ACD) : \\mathrm{Area}(\\triangle ABC) = AD : BC = 2 : 3$",
-        },
-        segments: [
-          { a: "A", b: "D", tone: "primary", parallelCount: 1, parallelPos: 0.34, label: "2", labelOffset: [16, -14] },
-          { a: "B", b: "C", tone: "secondary", parallelCount: 1, parallelPos: 0.45, label: "3", labelOffset: [0, 18] },
-        ],
-        polygons: [
-          { points: ["A", "C", "D"], tone: "primary" },
-          { points: ["A", "B", "C"], tone: "secondary" },
         ],
       },
       "h-fwd-13q18-1": {

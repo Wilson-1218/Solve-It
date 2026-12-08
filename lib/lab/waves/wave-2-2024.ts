@@ -1394,6 +1394,15 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "沿正方形上下邊標出 $3k, k, 2k, 2k$ 及延線 $CF = k$（全底 $BF = 5k$）",
           en: "Label edges $3k, k, 2k, 2k$ and extension $CF = k$ ($BF = 5k$)",
         },
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "E", tone: "primary", strokeHidden: true, label: "3k", labelOffset: [0, 14] },
+            { a: "E", b: "D", tone: "primary", strokeHidden: true, label: "k", labelOffset: [0, 14] },
+            { a: "B", b: "M", tone: "primary", strokeHidden: true, label: "2k", labelOffset: [0, 26] },
+            { a: "M", b: "C", tone: "primary", strokeHidden: true, label: "2k", labelOffset: [0, 26] },
+            { a: "C", b: "F", tone: "auxiliary", strokeHidden: true, label: "k", labelOffset: [0, 26] },
+          ],
+        },
         highlightId: "h-rs-24q17-1",
         calloutOffset: [20, 2],
         calloutLabel: {
@@ -1434,6 +1443,12 @@ export const WAVE_2_2024: LabPrototype[] = [
           "zh-HK": "高亮相似三角形 $\\triangle BMH$ 與 $\\triangle BFG$，對照底邊 $2k$ 與 $5k$",
           en: "Highlight similar $\\triangle BMH$ and $\\triangle BFG$ with bases $2k$ and $5k$",
         },
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "M", tone: "primary", strokeHidden: true, label: "2k", labelOffset: [0, 26] },
+            { a: "B", b: "F", tone: "auxiliary", strokeHidden: true, label: "BF = 5k", labelOffset: [0, 56] },
+          ],
+        },
         highlightId: "h-rs-24q17-2",
         calloutOffset: [-8, -18],
         calloutLabel: {
@@ -1458,21 +1473,27 @@ export const WAVE_2_2024: LabPrototype[] = [
       {
         id: "rs-24q17-3",
         title: {
-          "zh-HK": "AAS 全等定高 CG = DG = 2k 並拆解目標",
-          en: "Congruent △s (AAS) Fix Height CG = DG = 2k & Split Target",
+          "zh-HK": "AAS 全等定高 CG = DG = 2k",
+          en: "Congruent △s (AAS) Fix Height CG = DG = 2k",
         },
         formula: {
-          "zh-HK": "△EDG ≅ △FCG (AAS, ED = CF = k) ⟹ CG = DG = 2k (CG : CD = 1 : 2)；Area(AEGH) = Area(AMFE) − Area(MFGH)",
-          en: "△EDG ≅ △FCG (AAS, ED = CF = k) ⟹ CG = DG = 2k (CG : CD = 1 : 2); Area(AEGH) = Area(AMFE) − Area(MFGH)",
+          "zh-HK": "ED = CF = k, ∠EDG = ∠FCG = 90°, ∠EGD = ∠FGC ⟹ △EDG ≅ △FCG (AAS) ⟹ CG = DG = 2k (CG : CD = 1 : 2)",
+          en: "ED = CF = k, ∠EDG = ∠FCG = 90°, ∠EGD = ∠FGC ⟹ △EDG ≅ △FCG (AAS) ⟹ CG = DG = 2k (CG : CD = 1 : 2)",
         },
         detail: {
           "zh-HK":
-            "因 $AD // BF$ 得內錯角相等，配對頂角與等邊 $ED = CF = k$，證得 $\\triangle EDG \\cong \\triangle FCG$（AAS），故 $CG = DG = 2k$（高比 $CG : CD = 1 : 2$）。同時鎖定目標拆解式 $\\mathrm{Area}(AEGH) = \\mathrm{Area}(AMFE) - \\mathrm{Area}(MFGH)$。",
-          en: "Alternate angles ($AD // BF$), vertical angles, and $ED = CF = k$ prove $\\triangle EDG \\cong \\triangle FCG$ (AAS), so $CG = DG = 2k$ ($CG : CD = 1 : 2$). Also $\\mathrm{Area}(AEGH) = \\mathrm{Area}(AMFE) - \\mathrm{Area}(MFGH)$.",
+            "正方形得直角 $\\angle EDG = \\angle FCG = 90^{\\circ}$，配對頂角 $\\angle EGD = \\angle FGC$ 與等邊 $ED = CF = k$，證得 $\\triangle EDG \\cong \\triangle FCG$（AAS），故對應邊 $CG = DG = 2k$（高比 $CG : CD = 1 : 2$）。",
+          en: "Square right angles $\\angle EDG = \\angle FCG = 90^{\\circ}$, vertically opposite angles $\\angle EGD = \\angle FGC$, and $ED = CF = k$ prove $\\triangle EDG \\cong \\triangle FCG$ (AAS), so $CG = DG = 2k$ ($CG : CD = 1 : 2$).",
         },
         figureAction: {
           "zh-HK": "高亮右側全等沙漏 $\\triangle EDG \\cong \\triangle FCG$，標記 $DG = 2k$ 與 $CG = 2k$",
           en: "Highlight congruent $\\triangle EDG \\cong \\triangle FCG$ with $DG = 2k$ and $CG = 2k$",
+        },
+        scaleOverlay: {
+          segments: [
+            { a: "D", b: "G", tone: "auxiliary", strokeHidden: true, label: "2k", labelOffset: [18, 0] },
+            { a: "C", b: "G", tone: "auxiliary", strokeHidden: true, label: "2k", labelOffset: [18, 0] },
+          ],
         },
         highlightId: "h-rs-24q17-3",
         calloutOffset: [8, 4],
@@ -1819,7 +1840,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           { a: "E", b: "D", tone: "primary", label: "k", labelOffset: [0, 14] },
           { a: "B", b: "M", tone: "primary", label: "2k", labelOffset: [0, 26] },
           { a: "M", b: "C", tone: "primary", label: "2k", labelOffset: [0, 26] },
-          { a: "C", b: "F", tone: "secondary", label: "k", labelOffset: [0, 22] },
+          { a: "C", b: "F", tone: "secondary", label: "k", labelOffset: [0, 26] },
         ],
       },
       "h-rs-24q17-2": {
@@ -1833,7 +1854,7 @@ export const WAVE_2_2024: LabPrototype[] = [
           { a: "M", b: "H", tone: "secondary", parallelCount: 1 },
           { a: "F", b: "G", tone: "secondary", parallelCount: 1 },
           { a: "B", b: "M", tone: "primary", label: "2k", labelOffset: [0, 26] },
-          { a: "B", b: "F", tone: "secondary", label: "5k", labelOffset: [24, 42] },
+          { a: "B", b: "F", tone: "secondary", label: "BF = 5k", labelOffset: [0, 56] },
         ],
       },
       "h-rs-24q17-3": {

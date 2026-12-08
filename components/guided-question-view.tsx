@@ -296,12 +296,20 @@ export function GuidedQuestionView({
     [prototype.ratioScaleSteps],
   );
 
+  const allRatioScaleIds = useMemo(
+    () => ratioScaleSteps.filter((step) => Boolean(step.scaleOverlay)).map((step) => step.id),
+    [ratioScaleSteps],
+  );
+
   const stressOnMount = Boolean(qaMode && qaStressTest);
   const [stage, setStage] = useState<ActiveStage>(() =>
     stressOnMount ? "forward" : isRatioArea ? "ratio-scale" : "translate",
   );
   const [revealedLayer, setRevealedLayer] = useState(() =>
     stressOnMount ? maxLayer : 0,
+  );
+  const [revealedRatioScaleIds, setRevealedRatioScaleIds] = useState<string[]>(() =>
+    stressOnMount ? allRatioScaleIds : [],
   );
   const [stemHoverId, setStemHoverId] = useState<string | null>(null);
   const [hoveredCardKey, setHoveredCardKey] = useState<string | null>(null);
@@ -324,18 +332,37 @@ export function GuidedQuestionView({
     setRevealMarksNonce((n) => n + 1);
   }, []);
 
-  // When QA Stress Test is toggled ON live, immediately reveal all aux lines + pin all forward values
+  const revealRatioScaleUpTo = useCallback(
+    (stepId: string) => {
+      const idx = ratioScaleSteps.findIndex((s) => s.id === stepId);
+      if (idx < 0) return;
+      const idsToReveal = ratioScaleSteps
+        .slice(0, idx + 1)
+        .filter((s) => Boolean(s.scaleOverlay))
+        .map((s) => s.id);
+      if (idsToReveal.length === 0) return;
+      setRevealedRatioScaleIds((prev) => {
+        const next = new Set(prev);
+        for (const id of idsToReveal) next.add(id);
+        return next.size === prev.length ? prev : [...next];
+      });
+    },
+    [ratioScaleSteps],
+  );
+
+  // When QA Stress Test is toggled ON live, immediately reveal all aux lines + ratio scales + pin all forward values
   const prevStressRef = useRef(stressOnMount);
   useEffect(() => {
     const activeStress = Boolean(qaMode && qaStressTest);
     if (activeStress && !prevStressRef.current) {
       setStage("forward");
       setRevealedLayer(maxLayer);
+      setRevealedRatioScaleIds(allRatioScaleIds);
       setPinnedForwardChipIds(allDerivedChipIds);
       setRevealMarksNonce((n) => n + 1);
     }
     prevStressRef.current = activeStress;
-  }, [qaMode, qaStressTest, maxLayer, allDerivedChipIds]);
+  }, [qaMode, qaStressTest, maxLayer, allRatioScaleIds, allDerivedChipIds]);
 
   const allowedGivenNumbers = useMemo(
     () =>
@@ -367,6 +394,25 @@ export function GuidedQuestionView({
     [prototype.directMarks],
   );
 
+  // Scheme A: In Tab 1 ("ratio-scale"), accumulate built ratio scale marks as the student inspects cards;
+  // in Tab 2 ("forward"), automatically keep ALL built ratio scale marks on the diagram (replacing unscaled direct marks on the same edges).
+  const ratioScalePersistentItems = useMemo(() => {
+    if (!isRatioArea) return [];
+    const out: PersistentOverlayItem[] = [];
+    for (const step of ratioScaleSteps) {
+      if (!step.scaleOverlay) continue;
+      if (stage === "forward" || revealedRatioScaleIds.includes(step.id)) {
+        out.push({
+          id: `rs-${step.id}`,
+          highlightId: step.highlightId,
+          overlay: step.scaleOverlay,
+          isRatioScale: true,
+        });
+      }
+    }
+    return out;
+  }, [isRatioArea, ratioScaleSteps, stage, revealedRatioScaleIds]);
+
   const forwardPersistentItems = useMemo(() => {
     if (stage !== "forward") return [];
     const out: PersistentOverlayItem[] = [];
@@ -385,8 +431,8 @@ export function GuidedQuestionView({
   }, [prototype, stage, pinnedForwardChipIds]);
 
   const allPersistentItems = useMemo(
-    () => [...directPersistentItems, ...forwardPersistentItems],
-    [directPersistentItems, forwardPersistentItems],
+    () => [...directPersistentItems, ...ratioScalePersistentItems, ...forwardPersistentItems],
+    [directPersistentItems, ratioScalePersistentItems, forwardPersistentItems],
   );
 
   const auxOps = useMemo(() => {
@@ -705,13 +751,20 @@ export function GuidedQuestionView({
     target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, []);
 
-  const enterStage = useCallback((next: ActiveStage) => {
-    setStemHoverId(null);
-    setHoveredCardKey(null);
-    setPinnedStemHighlightId(null);
-    setLockedCardKey(null);
-    setStage(next);
-  }, []);
+  const enterStage = useCallback(
+    (next: ActiveStage) => {
+      setStemHoverId(null);
+      setHoveredCardKey(null);
+      setPinnedStemHighlightId(null);
+      setLockedCardKey(null);
+      setStage(next);
+      if (isRatioArea && next === "forward") {
+        setRevealedRatioScaleIds(allRatioScaleIds);
+        triggerRevealMarks();
+      }
+    },
+    [isRatioArea, allRatioScaleIds, triggerRevealMarks],
+  );
 
   const stepCard = useCallback(
     (delta: -1 | 1) => {
@@ -727,10 +780,19 @@ export function GuidedQuestionView({
       setHoveredCardKey(null);
       setStemHoverId(null);
       setLockedCardKey(nextKey);
+      if (nextKey.startsWith("r:")) {
+        revealRatioScaleUpTo(nextKey.slice(2));
+      }
       triggerRevealMarks();
       scrollCardIntoView(nextKey);
     },
-    [stageCards, lockedCardIndex, scrollCardIntoView, triggerRevealMarks],
+    [
+      stageCards,
+      lockedCardIndex,
+      scrollCardIntoView,
+      triggerRevealMarks,
+      revealRatioScaleUpTo,
+    ],
   );
 
   useEffect(() => {
@@ -788,7 +850,19 @@ export function GuidedQuestionView({
     setPinnedStemHighlightId(null);
     const willLock = lockedCardKey !== cardKey;
     setLockedCardKey(willLock ? cardKey : null);
-    if (willLock) triggerRevealMarks();
+    if (willLock) {
+      if (cardKey.startsWith("r:")) {
+        revealRatioScaleUpTo(cardKey.slice(2));
+      }
+      triggerRevealMarks();
+    }
+  }
+
+  function toggleRatioScalePin(stepId: string) {
+    setRevealedRatioScaleIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+    triggerRevealMarks();
   }
 
   function toggleStemPin(highlightId: string) {
@@ -1155,6 +1229,31 @@ export function GuidedQuestionView({
                       ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
+                      {step.scaleOverlay ? (
+                        <button
+                          type="button"
+                          data-testid={`ratio-pin-${step.id}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            toggleRatioScalePin(step.id);
+                          }}
+                          className={cn(
+                            "inline-flex items-center gap-0.5 rounded border px-1.5 py-0.5 text-[10.5px] font-semibold transition-colors",
+                            revealedRatioScaleIds.includes(step.id)
+                              ? "border-cyan-600 bg-cyan-600 text-white"
+                              : "border-cyan-200 bg-cyan-50 text-cyan-800 hover:bg-cyan-100",
+                          )}
+                        >
+                          <Pin className="size-2.5" aria-hidden="true" />
+                          {revealedRatioScaleIds.includes(step.id)
+                            ? zh
+                              ? "✓ 比例已留圖"
+                              : "✓ On Figure"
+                            : zh
+                              ? "留比例在圖"
+                              : "Pin Scale"}
+                        </button>
+                      ) : null}
                       {qaMode && onOpenQaLogger ? (
                         <button
                           type="button"

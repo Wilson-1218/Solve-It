@@ -72,8 +72,32 @@ function StressTestThumbnail({
     const model = buildLabFigureModel(templateOps, auxOps, crop);
     const pts = auxOps.length > 0 ? computeLabPoints(templateOps, auxOps, crop) : model.pointsById;
 
+    const ratioScaleOverlays = (prototype.ratioScaleSteps || [])
+      .map((s) => s.scaleOverlay)
+      .filter((o): o is LabOverlaySpec => Boolean(o));
+    const ratioSegKeys = new Set<string>();
+    for (const ov of ratioScaleOverlays) {
+      for (const seg of ov.segments || []) {
+        if (seg.label) ratioSegKeys.add([seg.a, seg.b].sort().join("-"));
+      }
+    }
+    const directOverlays = prototype.directMarks.map((m) => {
+      if (ratioSegKeys.size === 0 || !m.persistentOverlay.segments?.length) {
+        return m.persistentOverlay;
+      }
+      return {
+        ...m.persistentOverlay,
+        segments: m.persistentOverlay.segments.map((seg) =>
+          seg.label && ratioSegKeys.has([seg.a, seg.b].sort().join("-"))
+            ? { ...seg, label: undefined }
+            : seg,
+        ),
+      };
+    });
+
     const overlays: LabOverlaySpec[] = [
-      ...prototype.directMarks.map((m) => m.persistentOverlay),
+      ...directOverlays,
+      ...ratioScaleOverlays,
       ...prototype.forwardSteps.flatMap((s) =>
         s.reasonChips.map((c) => c.derivedOverlay).filter((o): o is LabOverlaySpec => Boolean(o)),
       ),

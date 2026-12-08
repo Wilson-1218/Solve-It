@@ -20,6 +20,7 @@ import {
   Pencil,
   PinOff,
   RotateCcw,
+  Ruler,
   Slash,
   Trash2,
   Undo2,
@@ -66,6 +67,7 @@ export type PersistentOverlayItem = {
   id: string;
   highlightId: string;
   overlay: LabOverlaySpec;
+  isRatioScale?: boolean;
 };
 
 const EMPTY_GIVEN_NUMBERS: ReadonlySet<string> = new Set();
@@ -193,6 +195,7 @@ function OverlayElements({
   pts,
   keyPrefix,
   isPersistent = false,
+  isRatioScale = false,
   dualMarkSegments,
   qaDrag,
 }: {
@@ -200,6 +203,7 @@ function OverlayElements({
   pts: Record<string, LabPoint2D | undefined>;
   keyPrefix: string;
   isPersistent?: boolean;
+  isRatioScale?: boolean;
   dualMarkSegments?: Set<string>;
   qaDrag?: QaDragController;
 }) {
@@ -481,24 +485,30 @@ function OverlayElements({
                 }
               >
                 <rect
-                  x={-pillW / 2}
-                  y={-11}
-                  width={pillW}
-                  height={22}
-                  rx={6}
-                  fill="#ffffff"
-                  fillOpacity={0.95}
-                  stroke={dragEnabled && (off.dx !== 0 || off.dy !== 0) ? "#d97706" : style.ink}
-                  strokeWidth={dragEnabled ? 1.8 : 1.3}
+                  x={-(isRatioScale ? Math.max(24, pillW - 4) : pillW) / 2}
+                  y={isRatioScale ? -9.5 : -11}
+                  width={isRatioScale ? Math.max(24, pillW - 4) : pillW}
+                  height={isRatioScale ? 19 : 22}
+                  rx={isRatioScale ? 5 : 6}
+                  fill={isRatioScale ? "#ecfeff" : "#ffffff"}
+                  fillOpacity={0.96}
+                  stroke={
+                    dragEnabled && (off.dx !== 0 || off.dy !== 0)
+                      ? "#d97706"
+                      : isRatioScale
+                        ? "#0e7490"
+                        : style.ink
+                  }
+                  strokeWidth={dragEnabled ? 1.8 : isRatioScale ? 1.25 : 1.3}
                   strokeDasharray={dragEnabled ? "3 2" : undefined}
                 />
                 <text
                   x={0}
-                  y={1}
+                  y={0.8}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill={style.badgeText}
-                  fontSize={12}
+                  fill={isRatioScale ? "#0e7490" : style.badgeText}
+                  fontSize={isRatioScale ? 11 : 12}
                   fontWeight={700}
                 >
                   {seg.label}
@@ -802,6 +812,11 @@ export function LabFigureCanvas({
       : { markCount: totalMarkCount, revealNonce: revealMarksNonce },
   );
   const [spotlightEnabled, setSpotlightEnabled] = useState(true);
+  const [showRatioScale, setShowRatioScale] = useState(true);
+  const ratioScaleCount = useMemo(
+    () => persistentItems.filter((item) => item.isRatioScale).length,
+    [persistentItems],
+  );
 
   const showMarks =
     totalMarkCount > 0 &&
@@ -891,6 +906,7 @@ export function LabFigureCanvas({
     const revOut: PersistentOverlayItem[] = [];
     for (let i = persistentItems.length - 1; i >= 0; i -= 1) {
       const item = persistentItems[i];
+      if (item.isRatioScale && !showRatioScale) continue;
       if (normalizedHighlight && item.highlightId === normalizedHighlight.id) continue;
 
       const angles = (item.overlay.angles || []).filter(
@@ -950,7 +966,16 @@ export function LabFigureCanvas({
       });
     }
     return revOut.reverse();
-  }, [persistentItems, normalizedHighlight, overlayPts, activeMarkOps]);
+  }, [persistentItems, normalizedHighlight, overlayPts, activeMarkOps, showRatioScale]);
+
+  const regularPersistent = useMemo(
+    () => filteredPersistent.filter((item) => !item.isRatioScale),
+    [filteredPersistent],
+  );
+  const ratioScalePersistent = useMemo(
+    () => filteredPersistent.filter((item) => item.isRatioScale),
+    [filteredPersistent],
+  );
 
   const dualMarkSegments = useMemo(() => {
     const hasParallel = new Set<string>();
@@ -1587,6 +1612,35 @@ export function LabFigureCanvas({
             <Layers className="size-3.5" aria-hidden="true" />
             {markedLabel}
           </button>
+          {ratioScaleCount > 0 ? (
+            <button
+              type="button"
+              data-testid="lab-ratio-scale-toggle"
+              aria-pressed={showRatioScale && showMarks}
+              onClick={() => {
+                if (!showMarks) {
+                  setUserCleanSelection(null);
+                  setShowRatioScale(true);
+                } else {
+                  setShowRatioScale((v) => !v);
+                }
+              }}
+              className={cn(
+                "inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors",
+                showRatioScale && showMarks
+                  ? "border-cyan-600 bg-cyan-50 text-cyan-900 hover:bg-cyan-100/80"
+                  : "border-border bg-white text-muted-foreground hover:bg-muted",
+              )}
+              title={
+                zh
+                  ? "在圖上保留或隱藏已建立的邊長比例尺"
+                  : "Keep or hide built ratio scale labels on figure"
+              }
+            >
+              <Ruler className="size-3.5" aria-hidden="true" />
+              {zh ? "比例尺" : "Scale"}
+            </button>
+          ) : null}
           <button
             type="button"
             data-testid="lab-spotlight-toggle"
@@ -1875,7 +1929,7 @@ export function LabFigureCanvas({
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               aria-hidden="true"
             >
-              {showMarks && filteredPersistent.length > 0 ? (
+              {showMarks && regularPersistent.length > 0 ? (
                 <g
                   className={cn(
                     "lab-persistent-layer",
@@ -1883,13 +1937,34 @@ export function LabFigureCanvas({
                   )}
                   style={!spotlightActive && normalizedHighlight ? { opacity: 0.85 } : undefined}
                 >
-                  {filteredPersistent.map((item) => (
+                  {regularPersistent.map((item) => (
                     <g key={item.id}>
                       <OverlayElements
                         spec={item.overlay}
                         pts={pts}
                         keyPrefix={item.id}
                         isPersistent
+                        dualMarkSegments={dualMarkSegments}
+                        qaDrag={qaDragController}
+                      />
+                    </g>
+                  ))}
+                </g>
+              ) : null}
+
+              {showMarks && ratioScalePersistent.length > 0 ? (
+                <g
+                  className="lab-ratio-scale-layer"
+                  style={spotlightActive ? { opacity: 0.92 } : undefined}
+                >
+                  {ratioScalePersistent.map((item) => (
+                    <g key={item.id}>
+                      <OverlayElements
+                        spec={item.overlay}
+                        pts={pts}
+                        keyPrefix={item.id}
+                        isPersistent
+                        isRatioScale
                         dualMarkSegments={dualMarkSegments}
                         qaDrag={qaDragController}
                       />
@@ -2174,6 +2249,15 @@ export function LabFigureCanvas({
             />
             {zh ? "推理形狀" : "Reference shape"}
           </span>
+          {ratioScaleCount > 0 ? (
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="size-2.5 rounded-[3px] border border-[#0e7490] bg-[#ecfeff]"
+                aria-hidden="true"
+              />
+              {zh ? "比例尺" : "Ratio scale"}
+            </span>
+          ) : null}
           {stage === "forward" ? (
             <span className="inline-flex items-center gap-1">
               <span className="size-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
@@ -2183,7 +2267,13 @@ export function LabFigureCanvas({
         </div>
         {stage !== "forward" ? (
           <span className="text-[10.5px] text-slate-500">
-            {zh ? "③ 順向計算前不顯示計算結果" : "Numeric results hidden until ③ Solve"}
+            {stage === "ratio-scale"
+              ? zh
+                ? "① 只構建邊長比例尺，不顯示面積結果"
+                : "① Ratio scale only — areas hidden until ②"
+              : zh
+                ? "③ 順向計算前不顯示計算結果"
+                : "Numeric results hidden until ③ Solve"}
           </span>
         ) : null}
       </div>

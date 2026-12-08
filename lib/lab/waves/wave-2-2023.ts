@@ -1790,8 +1790,8 @@ export const WAVE_2_2023: LabPrototype[] = [
           en: "Similar △s (AAA): Set Side Ratio 1 : r",
         },
         formula: {
-          "zh-HK": "PQ // SR ⟹ △PXY ∼ △RSY (AAA)，設 PX : RS = XY : SY = PY : RY = 1 : r",
-          en: "PQ // SR ⟹ △PXY ∼ △RSY (AAA), let PX : RS = XY : SY = PY : RY = 1 : r",
+          "zh-HK": "PQ // SR ⟹ △PXY ∼ △RSY (AAA)，設邊長比 PX : RS = XY : SY = PY : RY = 1 : r",
+          en: "PQ // SR ⟹ △PXY ∼ △RSY (AAA), let side ratio PX : RS = XY : SY = PY : RY = 1 : r",
         },
         detail: {
           "zh-HK":
@@ -1801,6 +1801,12 @@ export const WAVE_2_2023: LabPrototype[] = [
         figureAction: {
           "zh-HK": "高亮沙漏 $\\triangle PXY \\sim \\triangle RSY$，在對應邊 $XY$ 與 $SY$ 標記比例 $1$ 與 $r$",
           en: "Highlight hourglass $\\triangle PXY \\sim \\triangle RSY$ and mark ratio $1 : r$ on $XY$ and $SY$",
+        },
+        scaleOverlay: {
+          segments: [
+            { a: "X", b: "Y", tone: "primary", strokeHidden: true, label: "1", labelOffset: [-18, 6] },
+            { a: "S", b: "Y", tone: "auxiliary", strokeHidden: true, label: "r", labelOffset: [14, -10] },
+          ],
         },
         highlightId: "h-rs-23q17-1",
         calloutOffset: [114, -75],
@@ -1818,42 +1824,6 @@ export const WAVE_2_2023: LabPrototype[] = [
         proofReasons: [
           { id: "alt-angles", zh: "平行線內錯角", en: "alt. ∠s, // lines" },
           { id: "vert-opp", zh: "對頂角", en: "vert. opp. ∠s" },
-        ],
-      },
-      {
-        id: "rs-23q17-2",
-        title: {
-          "zh-HK": "平行四邊形對角線平分面積",
-          en: "Diagonal Bisects Parallelogram Area",
-        },
-        formula: {
-          "zh-HK": "Area(△PSR) = Area(△PQR)（整體面積守恆等式）",
-          en: "Area(△PSR) = Area(△PQR) (total area conservation)",
-        },
-        detail: {
-          "zh-HK":
-            "平行四邊形 $PQRS$ 的對角線 $PR$ 把圖形平分為兩個面積相等的三角形 $\\triangle PSR$ 與 $\\triangle PQR$。這條整體面積守恆等式將在下一步把兩塊含 $r$ 的面積合成一元二次方程！",
-          en: "Diagonal $PR$ divides parallelogram $PQRS$ into two equal-area triangles $\\triangle PSR$ and $\\triangle PQR$, providing the area conservation identity to solve for $r$ in Tab 2.",
-        },
-        figureAction: {
-          "zh-HK": "高亮對角線 $PR$ 與上下兩半等面積三角形 $\\triangle PSR$、$\\triangle PQR$",
-          en: "Highlight diagonal $PR$ and the two equal-area halves $\\triangle PSR$ and $\\triangle PQR$",
-        },
-        highlightId: "h-rs-23q17-2",
-        calloutOffset: [1, -8],
-        calloutLabel: {
-          "zh-HK": "對角線平分面積",
-          en: "Diagonal halves area",
-        },
-        reasonChips: [
-          {
-            id: "rc-rs-23q17-2",
-            label: { "zh-HK": "平行四邊形性質 (△PSR = △PQR)", en: "prop. of //gram (△PSR = △PQR)" },
-            highlightId: "h-rs-23q17-2",
-          },
-        ],
-        proofReasons: [
-          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
         ],
       },
     ],
@@ -2241,15 +2211,6 @@ export const WAVE_2_2023: LabPrototype[] = [
           { vertex: "Y", arm1: "P", arm2: "X", tone: "secondary", radius: 11 },
           { vertex: "Y", arm1: "R", arm2: "S", tone: "secondary", radius: 11 },
         ],
-      },
-      "h-rs-23q17-2": {
-        id: "h-rs-23q17-2",
-        caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形面積：$\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$", en: "Diagonal $PR$ bisects area: $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$" },
-        polygons: [
-          { points: ["P", "S", "R"], tone: "secondary", dashed: true, label: "△PSR", labelOffset: [-18, 2] },
-          { points: ["P", "Q", "R"], tone: "primary", dashed: true, label: "△PQR" },
-        ],
-        segments: [{ a: "P", b: "R", tone: "auxiliary" }],
       },
       "h-fwd-23q17-1": {
         id: "h-fwd-23q17-1",

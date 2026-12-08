@@ -1091,66 +1091,38 @@ export const WAVE_7_2014: LabPrototype[] = [
       {
         id: "rs-14q17-1",
         title: {
-          "zh-HK": "沿直線 $AC$ 建立底邊比例尺 $AB : BC = 3 : 2$",
-          en: "Set base ratio $AB : BC = 3 : 2$ along line $AC$",
+          "zh-HK": "核對底邊比例 $AB : BC = 3 : 2$ 與 $AE // BD$，並連輔助線 $BE$",
+          en: "Confirm base ratio $AB : BC = 3 : 2$, $AE // BD$, and join aux line $BE$",
         },
         formula: {
-          "zh-HK": "AB : BC = 3 : 2 ⟹ Area(△ABD) : Area(△BCD) = 3 : 2，且 Area(△ABE) : Area(△BCE) = 3 : 2",
-          en: "AB : BC = 3 : 2 ⟹ Area(△ABD) : Area(△BCD) = 3 : 2, and Area(△ABE) : Area(△BCE) = 3 : 2",
+          "zh-HK": "AB : BC = 3 : 2（沿直線 AC）；AE // BD；連輔助線 BE",
+          en: "AB : BC = 3 : 2 (along line AC); AE // BD; join aux line BE",
         },
         detail: {
-          "zh-HK": "點 $B$ 落在直線 $AC$ 上且 $AB : BC = 3 : 2$。共頂點且底邊在同一直線上的三角形同高，因此不論對頂點 $D$（$\\triangle ABD$ 與 $\\triangle BCD$）還是對頂點 $E$（$\\triangle ABE$ 與 $\\triangle BCE$），同高三角形面積比皆等於底邊比 $3 : 2$。",
-          en: "Since $B$ lies on $AC$ with $AB : BC = 3 : 2$, triangles sharing a vertex on bases $AB$ and $BC$ have equal heights—giving equal-height area ratio $3 : 2$ both to vertex $D$ ($\\triangle ABD$ vs $\\triangle BCD$) and to vertex $E$ ($\\triangle ABE$ vs $\\triangle BCE$).",
+          "zh-HK": "題目已直接給出沿直線 $AC$ 的底邊比例尺 $AB : BC = 3 : 2$ 及平行線 $AE // BD$，毋須再作相似或擴分。先連出輔助線 $BE$ 把梯形 $ABDE$ 沿對角線分開，同時在底邊 $AB, BC$ 鎖定 $3 : 2$ 比例尺，即可進入下一步推算。",
+          en: "The stem directly gives base ratio $AB : BC = 3 : 2$ along line $AC$ and parallel pair $AE // BD$—no extra similarity or scaling is needed. Draw auxiliary diagonal $BE$ to split trapezium $ABDE$ and lock the $3 : 2$ base scale along $AC$ for the next stage.",
         },
         figureAction: {
-          "zh-HK": "核對底邊比例 $AB : BC = 3 : 2$，辨認對頂點 $D$ 與對頂點 $E$ 兩組同高三角形",
-          en: "Check base ratio $AB : BC = 3 : 2$ for the equal-height triangle pairs to vertex $D$ and vertex $E$",
-        },
-        highlightId: "h-rs-14q17-1",
-        calloutLabel: { "zh-HK": "同高・底比 3:2", en: "equal heights (3:2)" },
-        reasonChips: [
-          {
-            id: "rc-14q17-rs1",
-            label: { "zh-HK": "同高三角形面積比 (AB:BC = 3:2)", en: "equal heights (AB:BC = 3:2)" },
-            highlightId: "h-rs-14q17-1",
-          },
-        ],
-        proofReasons: [
-          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
-        ],
-      },
-      {
-        id: "rs-14q17-2",
-        title: {
-          "zh-HK": "連輔助線 $BE$：平行線 $AE // BD$ 同底等高並拆解梯形 $ABDE$",
-          en: "Join aux diagonal $BE$: $AE // BD$ equal area & split trapezium $ABDE$",
-        },
-        formula: {
-          "zh-HK": "連 BE；AE // BD ⟹ Area(△BDE) = Area(△ABD)；Area(ABDE) = Area(△ABE) + Area(△BDE)",
-          en: "Join BE; AE // BD ⟹ Area(△BDE) = Area(△ABD); Area(ABDE) = Area(△ABE) + Area(△BDE)",
-        },
-        detail: {
-          "zh-HK": "連接輔助對角線 $BE$，把目標梯形 $ABDE$ 切成 $\\triangle ABE$ 與 $\\triangle BDE$。由於 $AE // BD$，$\\triangle ABD$ 與 $\\triangle BDE$ 共底 $BD$ 且夾在同一對平行線之間（同底等高），故 $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$，同時把右側 $\\triangle BCE$ 無縫分成三塊三角形。",
-          en: "Draw auxiliary diagonal $BE$ to partition trapezium $ABDE$ into $\\triangle ABE$ and $\\triangle BDE$. Since $AE // BD$, $\\triangle ABD$ and $\\triangle BDE$ share base $BD$ between the parallel lines (equal base & height), so $\\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$, completing the three-piece split of $\\triangle BCE$.",
-        },
-        figureAction: {
-          "zh-HK": "連出輔助線 $BE$，標亮平行線 $AE // BD$ 之間同底 $BD$ 的 $\\triangle ABD$ 與 $\\triangle BDE$",
-          en: "Draw aux line $BE$ and highlight $\\triangle ABD$ & $\\triangle BDE$ on shared base $BD$ between $AE // BD$",
+          "zh-HK": "沿 $AC$ 鎖定底邊比例 $AB : BC = 3 : 2$、核對平行線 $AE // BD$，並連出輔助線 $BE$",
+          en: "Lock base ratio $AB : BC = 3 : 2$ along $AC$, verify $AE // BD$, and draw aux line $BE$",
         },
         unlockAuxOps: [
           { op: "addSegment", a: "B", b: "E", role: "solution", solutionStep: 1 },
         ],
-        highlightId: "h-rs-14q17-2",
-        calloutLabel: { "zh-HK": "平行線同底等高", en: "same base between // lines" },
+        scaleOverlay: {
+          segments: [
+            { a: "A", b: "B", tone: "primary", strokeHidden: true, label: "3", labelOffset: [0, 18] },
+            { a: "B", b: "C", tone: "primary", strokeHidden: true, label: "2", labelOffset: [0, 18] },
+          ],
+        },
+        highlightId: "h-rs-14q17-1",
+        calloutLabel: { "zh-HK": "底比 3:2 ＋ 連 BE", en: "ratio 3:2 + join BE" },
         reasonChips: [
           {
-            id: "rc-14q17-rs2",
-            label: { "zh-HK": "添輔助線 BE ＋ 平行線同底等高", en: "aux line BE + same base between // lines" },
-            highlightId: "h-rs-14q17-2",
+            id: "rc-14q17-rs1",
+            label: { "zh-HK": "底邊比例 AB:BC = 3:2 ＋ AE // BD ＋ 輔助線 BE", en: "ratio AB:BC = 3:2 + AE // BD + aux line BE" },
+            highlightId: "h-rs-14q17-1",
           },
-        ],
-        proofReasons: [
-          { id: "parallel-equal-area", zh: "平行線同底等高", en: "same base & equal height (// lines)" },
         ],
       },
     ],
@@ -1337,32 +1309,15 @@ export const WAVE_7_2014: LabPrototype[] = [
       "h-rs-14q17-1": {
         id: "h-rs-14q17-1",
         caption: {
-          "zh-HK": "沿 $AC$ 底邊比例尺：$AB : BC = 3 : 2$（對頂點 $D$ 與 $E$ 皆成同高比 $3 : 2$）",
-          en: "Base ratio along $AC$: $AB : BC = 3 : 2$ (equal-height ratio $3 : 2$ from both $D$ and $E$)",
+          "zh-HK": "沿 $AC$ 底邊比例尺 $AB : BC = 3 : 2$、平行線 $AE // BD$ 與輔助線 $BE$",
+          en: "Base ratio $AB : BC = 3 : 2$ along $AC$, parallel $AE // BD$, and aux line $BE$",
         },
         segments: [
           { a: "A", b: "B", tone: "primary", label: "3", labelOffset: [0, 18] },
           { a: "B", b: "C", tone: "primary", label: "2", labelOffset: [0, 18] },
-        ],
-        polygons: [
-          { points: ["A", "B", "D"], tone: "secondary" },
-          { points: ["B", "C", "D"], tone: "primary" },
-        ],
-      },
-      "h-rs-14q17-2": {
-        id: "h-rs-14q17-2",
-        caption: {
-          "zh-HK": "連輔助線 $BE$：$AE // BD$ 同底 $BD$ 等高 $\\implies \\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$",
-          en: "Aux diagonal $BE$: $AE // BD$ on base $BD \\implies \\mathrm{Area}(\\triangle BDE) = \\mathrm{Area}(\\triangle ABD)$",
-        },
-        segments: [
+          { a: "A", b: "E", tone: "secondary", parallelCount: 1, parallelPos: 0.45 },
+          { a: "B", b: "D", tone: "secondary", parallelCount: 1, parallelPos: 0.5 },
           { a: "B", b: "E", tone: "auxiliary", dashed: true },
-          { a: "A", b: "E", tone: "primary", parallelCount: 1, parallelPos: 0.45 },
-          { a: "B", b: "D", tone: "primary", parallelCount: 1, parallelPos: 0.5 },
-        ],
-        polygons: [
-          { points: ["A", "B", "D"], tone: "secondary" },
-          { points: ["B", "D", "E"], tone: "auxiliary" },
         ],
       },
       "h-t-bde": {

@@ -1354,32 +1354,37 @@ export const WAVE_5_2018: LabPrototype[] = [
       {
         id: "rs-18q16-1",
         title: {
-          "zh-HK": "設份數＋蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）得 $5 : 8$",
-          en: "Opposite sides + hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA) give $5 : 8$",
+          "zh-HK": "平行四邊形對邊定份數：$BE = 5k$、$EC = 3k \\implies AD = 8k$",
+          en: "Opposite sides of //gram: $BE = 5k$, $EC = 3k \\implies AD = 8k$",
         },
         formula: {
-          "zh-HK": "BE = 5k, EC = 3k ⟹ AD = BC = 8k；△BEF ∼ △DAF (AAA) ⟹ BF : DF = EF : AF = 5 : 8",
-          en: "BE = 5k, EC = 3k ⟹ AD = BC = 8k; △BEF ∼ △DAF (AAA) ⟹ BF : DF = EF : AF = 5 : 8",
+          "zh-HK": "BE = 5k, EC = 3k ⟹ BC = AD = 8k",
+          en: "BE = 5k, EC = 3k ⟹ BC = AD = 8k",
         },
         detail: {
           "zh-HK":
-            "由 $BE : EC = 5 : 3$，設 $BE = 5k$、$EC = 3k$，則由平行四邊形對邊相等得 $AD = BC = 8k$。又因 $BC // AD$，交點 $F$ 處形成蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA），由相似三角形對應邊比例一次鎖定 $BF : DF = EF : AF = BE : AD = 5 : 8$。",
-          en: "From $BE : EC = 5 : 3$, set $BE = 5k$ and $EC = 3k$, so opp. sides of //gram give $AD = BC = 8k$. Since $BC // AD$, hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA) gives corr. sides $BF : DF = EF : AF = BE : AD = 5 : 8$.",
+            "由 $BE : EC = 5 : 3$，設 $BE = 5k$、$EC = 3k$，得整條底邊 $BC = 5k + 3k = 8k$。再由平行四邊形對邊相等（opp. sides of //gram），即時鎖定頂邊 $AD = BC = 8k$。",
+          en: "From $BE : EC = 5 : 3$, set $BE = 5k$ and $EC = 3k$, so $BC = 5k + 3k = 8k$. By opposite sides of a parallelogram (opp. sides of //gram), $AD = BC = 8k$.",
         },
         figureAction: {
-          "zh-HK": "在頂邊 $AD$ 標出 $8k$，並在對角線 $BD$ 與線段 $AE$ 上鎖定 $5 : 8$ 分段比",
-          en: "Label $AD = 8k$ and lock the $5 : 8$ segment ratio along $BD$ and $AE$",
+          "zh-HK": "在底邊標出 $BE = 5k$、$EC = 3k$，並把總長搬到頂邊標出 $AD = 8k$",
+          en: "Label $BE = 5k$, $EC = 3k$ on the base and transfer $AD = 8k$ to the top edge",
         },
         highlightId: "h-rs-18q16-1",
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "E", tone: "primary", strokeHidden: true, label: "5k", labelOffset: [0, 16] },
+            { a: "E", b: "C", tone: "primary", strokeHidden: true, label: "3k", labelOffset: [0, 16] },
+            { a: "A", b: "D", tone: "secondary", strokeHidden: true, label: "8k", labelOffset: [0, -14] },
+          ],
+        },
         proofReasons: [
           { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
-          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
-          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
         reasonChips: [
           {
             id: "rc-18q16-rs1",
-            label: { "zh-HK": "平行四邊形對邊＋蝴蝶相似 (5 : 8)", en: "opp. sides + AAA hourglass (5 : 8)" },
+            label: { "zh-HK": "平行四邊形對邊 (AD = BC = 8k)", en: "opp. sides of //gram (AD = 8k)" },
             highlightId: "h-rs-18q16-1",
           },
         ],
@@ -1387,30 +1392,37 @@ export const WAVE_5_2018: LabPrototype[] = [
       {
         id: "rs-18q16-2",
         title: {
-          "zh-HK": "對角線面積守恆與補減藍圖",
-          en: "Diagonal Area Conservation & Subtraction Blueprint",
+          "zh-HK": "蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）得 $5 : 8$",
+          en: "Hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA) gives $5 : 8$",
         },
         formula: {
-          "zh-HK": "Area(△BCD) = Area(△ABD) = Area(△ABF) + Area(△ADF)；Area(CDFE) = Area(△BCD) − Area(△BEF)",
-          en: "Area(△BCD) = Area(△ABD) = Area(△ABF) + Area(△ADF); Area(CDFE) = Area(△BCD) − Area(△BEF)",
+          "zh-HK": "BC // AD ⟹ △BEF ∼ △DAF (AAA) ⟹ BF : DF = EF : AF = 5 : 8",
+          en: "BC // AD ⟹ △BEF ∼ △DAF (AAA) ⟹ BF : DF = EF : AF = 5 : 8",
         },
         detail: {
           "zh-HK":
-            "平行四邊形對角線 $BD$ 將面積平分為兩半：$\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle ABF) + \\mathrm{Area}(\\triangle ADF)$。因此四邊形 $CDFE$ 可直接寫成右下半邊減去左下小角：$\\mathrm{Area}(CDFE) = \\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BEF)$。",
-          en: "Diagonal $BD$ bisects parallelogram $ABCD$ into equal halves: $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle ABF) + \\mathrm{Area}(\\triangle ADF)$. Hence quadrilateral $CDFE$ equals $\\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BEF)$.",
+            "由平行四邊形對邊平行 $BC // AD$（即 $BE // AD$），在交點 $F$ 處形成蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）。由相似三角形對應邊比例，一次鎖定兩條相交線段的分段比 $BF : DF = EF : AF = BE : AD = 5k : 8k = 5 : 8$。",
+          en: "Since $BC // AD$ (i.e. $BE // AD$) in parallelogram $ABCD$, hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA) forms at $F$. By corresponding sides of similar triangles, $BF : DF = EF : AF = BE : AD = 5k : 8k = 5 : 8$.",
         },
         figureAction: {
-          "zh-HK": "對照對角線 $BD$ 兩側等面積平分，鎖定補減路徑 $\\triangle BCD - \\triangle BEF$",
-          en: "Observe diagonal $BD$ bisecting the parallelogram and lock $CDFE = \\triangle BCD - \\triangle BEF$",
+          "zh-HK": "框出蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$，並在對角線 $BD$ 上標出 $BF : DF = 5 : 8$",
+          en: "Frame hourglass $\\triangle BEF \\sim \\triangle DAF$ and label $BF : DF = 5 : 8$ along $BD$",
         },
         highlightId: "h-rs-18q16-2",
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "F", tone: "auxiliary", strokeHidden: true, label: "5", labelOffset: [-12, -10] },
+            { a: "D", b: "F", tone: "auxiliary", strokeHidden: true, label: "8", labelOffset: [-10, -12] },
+          ],
+        },
         proofReasons: [
-          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
         reasonChips: [
           {
             id: "rc-18q16-rs2",
-            label: { "zh-HK": "平行四邊形對角線平分面積", en: "diagonal bisects //gram" },
+            label: { "zh-HK": "蝴蝶相似 (AAA)：BF : DF = EF : AF = 5 : 8", en: "AAA hourglass (5 : 8)" },
             highlightId: "h-rs-18q16-2",
           },
         ],
@@ -1573,26 +1585,23 @@ export const WAVE_5_2018: LabPrototype[] = [
       },
       "h-rs-18q16-1": {
         id: "h-rs-18q16-1",
-        caption: { "zh-HK": "對邊 $AD = 8k$ 與蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（$5 : 8$）", en: "$AD = 8k$ & hourglass $\\triangle BEF \\sim \\triangle DAF$ ($5 : 8$)" },
+        caption: { "zh-HK": "平行四邊形對邊：$BE = 5k$、$EC = 3k \\implies AD = BC = 8k$", en: "Opposite sides of //gram: $BE = 5k$, $EC = 3k \\implies AD = BC = 8k$" },
+        segments: [
+          { a: "B", b: "E", tone: "primary", label: "5k", labelOffset: [0, 16] },
+          { a: "E", b: "C", tone: "primary", label: "3k", labelOffset: [0, 16] },
+          { a: "A", b: "D", tone: "secondary", label: "8k", labelOffset: [0, -14] },
+        ],
+      },
+      "h-rs-18q16-2": {
+        id: "h-rs-18q16-2",
+        caption: { "zh-HK": "蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）：$BF : DF = EF : AF = 5 : 8$", en: "Hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA): $BF : DF = EF : AF = 5 : 8$" },
         polygons: [
           { points: ["B", "E", "F"], tone: "primary" },
           { points: ["D", "A", "F"], tone: "secondary" },
         ],
         segments: [
-          { a: "A", b: "D", tone: "secondary", label: "8k", labelOffset: [0, -14] },
           { a: "B", b: "F", tone: "auxiliary", label: "5", labelOffset: [-12, -10] },
-          { a: "F", b: "D", tone: "auxiliary", label: "8", labelOffset: [-10, -12] },
-        ],
-      },
-      "h-rs-18q16-2": {
-        id: "h-rs-18q16-2",
-        caption: { "zh-HK": "對角線平分：$\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$，故 $CDFE = \\triangle BCD - \\triangle BEF$", en: "Diagonal conservation: $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$ & $CDFE = \\triangle BCD - \\triangle BEF$" },
-        polygons: [
-          { points: ["C", "D", "F", "E"], tone: "secondary" },
-          { points: ["B", "E", "F"], tone: "auxiliary", dashed: true, label: "扣去 △BEF", labelOffset: [0, 8] },
-        ],
-        segments: [
-          { a: "B", b: "D", tone: "primary" },
+          { a: "D", b: "F", tone: "auxiliary", label: "8", labelOffset: [-10, -12] },
         ],
       },
       "h-fwd-18q16-1": {

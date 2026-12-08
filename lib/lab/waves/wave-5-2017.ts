@@ -1285,11 +1285,19 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Set $BE = 2k$ and $EC = 3k$. Opposite sides of //gram $ABCD$ give $BC = AD = 5k$, and opp. sides of //gram $BEDF$ give $DF = BE = 2k$, leaving $AF = AD - DF = 3k$.",
         },
         figureAction: {
-          "zh-HK": "把底邊比例搬到頂邊，標出 $DF = 2k$ 與 $AF = 3k$",
-          en: "Transfer base parts to the top edge: $DF = 2k$ and $AF = 3k$",
+          "zh-HK": "把底邊比例 $BE = 2k$、$EC = 3k$ 搬到頂邊，標出 $DF = 2k$ 與 $AF = 3k$",
+          en: "Transfer base parts $BE = 2k, EC = 3k$ to the top edge: $DF = 2k$ and $AF = 3k$",
         },
         highlightId: "h-rs-17q16-1",
         calloutOffset: [44, 95],
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "E", tone: "primary", strokeHidden: true, label: "2k", labelOffset: [0, 16] },
+            { a: "E", b: "C", tone: "primary", strokeHidden: true, label: "3k", labelOffset: [0, 16] },
+            { a: "A", b: "F", tone: "secondary", strokeHidden: true, label: "3k", labelOffset: [0, -14] },
+            { a: "D", b: "F", tone: "secondary", strokeHidden: true, label: "2k", labelOffset: [0, -14] },
+          ],
+        },
         proofReasons: [
           { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
         ],
@@ -1321,6 +1329,12 @@ export const WAVE_5_2017: LabPrototype[] = [
           en: "Mark $FG : BG = 3 : 5$ across hourglass intersection $G$",
         },
         highlightId: "h-rs-17q16-2",
+        scaleOverlay: {
+          segments: [
+            { a: "F", b: "G", tone: "auxiliary", strokeHidden: true, label: "3", labelOffset: [-12, 4] },
+            { a: "B", b: "G", tone: "auxiliary", strokeHidden: true, label: "5", labelOffset: [-12, 4] },
+          ],
+        },
         proofReasons: [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
           { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
@@ -1336,30 +1350,31 @@ export const WAVE_5_2017: LabPrototype[] = [
       {
         id: "rs-17q16-3",
         title: {
-          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3 : 5$）與面積補減藍圖",
-          en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($3 : 5$) & Subtraction Blueprint",
+          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（AAA）得 $AF : AD = 3 : 5$",
+          en: "Nested $\\triangle AFG \\sim \\triangle ADH$ (AAA) gives $AF : AD = 3 : 5$",
         },
         formula: {
-          "zh-HK": "BF // DE ⟹ △AFG ∼ △ADH (AAA)，AF : AD = 3 : 5；Area(DFGH) = Area(△ADH) − Area(△AFG)",
-          en: "BF // DE ⟹ △AFG ∼ △ADH (AAA), AF : AD = 3 : 5; Area(DFGH) = Area(△ADH) − Area(△AFG)",
+          "zh-HK": "BF // DE ⟹ △AFG ∼ △ADH (AAA) ⟹ AF : AD = 3 : 5",
+          en: "BF // DE ⟹ △AFG ∼ △ADH (AAA) ⟹ AF : AD = 3 : 5",
         },
         detail: {
           "zh-HK":
-            "由平行四邊形 $BEDF$ 對邊平行 $BF // DE$（即 $FG // DH$），得母子相似 $\\triangle AFG \\sim \\triangle ADH$（AAA），對應邊比為 $AF : AD = 3k : 5k = 3 : 5$。目標四邊形正好是大減小：$\\mathrm{Area}(DFGH) = \\mathrm{Area}(\\triangle ADH) - \\mathrm{Area}(\\triangle AFG)$。",
-          en: "Since $BF // DE$ (i.e. $FG // DH$) in //gram $BEDF$, nested $\\triangle AFG \\sim \\triangle ADH$ (AAA) has side ratio $AF : AD = 3k : 5k = 3 : 5$, and target $\\mathrm{Area}(DFGH) = \\mathrm{Area}(\\triangle ADH) - \\mathrm{Area}(\\triangle AFG)$.",
+            "由平行四邊形 $BEDF$ 對邊平行 $BF // DE$（即 $FG // DH$），得母子相似 $\\triangle AFG \\sim \\triangle ADH$（AAA）。配合頂邊份數 $AF = 3k$、$AD = 5k$，立即鎖定對應邊比例 $AF : AD = 3 : 5$。",
+          en: "Since $BF // DE$ (i.e. $FG // DH$) in //gram $BEDF$, nested $\\triangle AFG \\sim \\triangle ADH$ (AAA) follows, giving corresponding side ratio $AF : AD = 3k : 5k = 3 : 5$.",
         },
         figureAction: {
-          "zh-HK": "鎖定母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3 : 5$）及補減路徑 $\\triangle ADH - \\triangle AFG$",
-          en: "Lock nested $\\triangle AFG \\sim \\triangle ADH$ ($3 : 5$) and subtraction $DFGH = \\triangle ADH - \\triangle AFG$",
+          "zh-HK": "由平行線 $FG // DH$ 框出母子相似 $\\triangle AFG \\sim \\triangle ADH$，鎖定邊比 $AF : AD = 3 : 5$",
+          en: "Frame nested $\\triangle AFG \\sim \\triangle ADH$ from $FG // DH$ and lock $AF : AD = 3 : 5$",
         },
         highlightId: "h-rs-17q16-3",
         proofReasons: [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
         reasonChips: [
           {
             id: "rc-17q16-rs3",
-            label: { "zh-HK": "母子相似 (AF : AD = 3 : 5)＋面積補減", en: "nested AAA (3 : 5) + subtraction" },
+            label: { "zh-HK": "母子相似 (AAA)：AF : AD = 3 : 5", en: "nested AAA: AF : AD = 3 : 5" },
             highlightId: "h-rs-17q16-3",
           },
         ],
@@ -1518,8 +1533,10 @@ export const WAVE_5_2017: LabPrototype[] = [
       },
       "h-rs-17q16-1": {
         id: "h-rs-17q16-1",
-        caption: { "zh-HK": "雙平行四邊形對邊：$DF = 2k$、$AF = 3k$（$AD = 5k$）", en: "Opposite sides of //grams: $DF = 2k$, $AF = 3k$ ($AD = 5k$)" },
+        caption: { "zh-HK": "雙平行四邊形對邊：$BE = 2k$、$EC = 3k \\implies DF = 2k$、$AF = 3k$", en: "Opposite sides of //grams: $BE = 2k$, $EC = 3k \\implies DF = 2k$, $AF = 3k$" },
         segments: [
+          { a: "B", b: "E", tone: "primary", label: "2k", labelOffset: [0, 16] },
+          { a: "E", b: "C", tone: "primary", label: "3k", labelOffset: [0, 16] },
           { a: "D", b: "F", tone: "secondary", label: "2k", labelOffset: [0, -14] },
           { a: "F", b: "A", tone: "secondary", label: "3k", labelOffset: [0, -14] },
         ],
@@ -1538,7 +1555,7 @@ export const WAVE_5_2017: LabPrototype[] = [
       },
       "h-rs-17q16-3": {
         id: "h-rs-17q16-3",
-        caption: { "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3 : 5$），且 $DFGH = \\triangle ADH - \\triangle AFG$", en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($3 : 5$) & $DFGH = \\triangle ADH - \\triangle AFG$" },
+        caption: { "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（AAA）：對應邊比 $AF : AD = 3 : 5$", en: "Nested $\\triangle AFG \\sim \\triangle ADH$ (AAA): side ratio $AF : AD = 3 : 5$" },
         polygons: [
           { points: ["A", "D", "H"], tone: "secondary" },
           { points: ["A", "F", "G"], tone: "primary", dashed: true },

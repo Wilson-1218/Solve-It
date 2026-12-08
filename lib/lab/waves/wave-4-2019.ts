@@ -1384,63 +1384,77 @@ export const WAVE_4_2019: LabPrototype[] = [
         proofReasons: [
           { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "E", b: "B", tone: "primary", strokeHidden: true, label: "2k", labelOffset: [0, -14] },
+            { a: "F", b: "E", tone: "primary", strokeHidden: true, label: "7k", labelOffset: [0, -14] },
+            { a: "C", b: "F", tone: "primary", strokeHidden: true, label: "3k", labelOffset: [0, -14] },
+            { a: "A", b: "D", tone: "secondary", strokeHidden: true, label: "12k", labelOffset: [-40, 14] },
+          ],
+        },
       },
       {
         id: "rs-19q16-2",
         title: {
-          "zh-HK": "蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$（$1 : 6$）與對角線平分面積",
-          en: "Hourglass $\\triangle BEX \\sim \\triangle DAX$ ($1 : 6$) & diagonal bisection",
+          "zh-HK": "蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$（AAA）定 $BX : DX = EX : AX = 1 : 6$",
+          en: "Hourglass $\\triangle BEX \\sim \\triangle DAX$ (AAA) fixes $BX : DX = EX : AX = 1 : 6$",
         },
         formula: {
-          "zh-HK": "BC // AD ⟹ △BEX ∼ △DAX (AAA) ⟹ BX : DX = EX : AX = BE : AD = 1 : 6（BX : BD = 1 : 7）；Area(△BCD) = Area(△ABD)",
-          en: "BC // AD ⟹ △BEX ∼ △DAX (AAA) ⟹ BX : DX = EX : AX = BE : AD = 1 : 6 (BX : BD = 1 : 7); Area(△BCD) = Area(△ABD)",
+          "zh-HK": "BC // AD ⟹ △BEX ∼ △DAX (AAA) ⟹ BX : DX = EX : AX = BE : AD = 1 : 6（BX : BD = 1 : 7）",
+          en: "BC // AD ⟹ △BEX ∼ △DAX (AAA) ⟹ BX : DX = EX : AX = BE : AD = 1 : 6 (BX : BD = 1 : 7)",
         },
         detail: {
-          "zh-HK": "因平行四邊形對邊平行 $BC // AD$，在點 $X$ 形成蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$（AAA），邊比為 $BE : AD = 2k : 12k = 1 : 6$，同時鎖定 $BX : DX = EX : AX = 1 : 6$（故 $BX : BD = 1 : 7$）。又對角線 $BD$ 平分平行四邊形面積，故 $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$。",
-          en: "Since $BC // AD$, hourglass $\\triangle BEX \\sim \\triangle DAX$ (AAA) gives $BX : DX = EX : AX = BE : AD = 1 : 6$ (so $BX : BD = 1 : 7$). Diagonal $BD$ bisects the parallelogram, so $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$.",
+          "zh-HK": "因平行四邊形對邊平行 $BC // AD$，由內錯角及對頂角在點 $X$ 形成蝴蝶相似 $\\triangle BEX \\sim \\triangle DAX$（AAA），邊比為 $BE : AD = 2k : 12k = 1 : 6$，同時鎖定兩組共線段比 $BX : DX = EX : AX = 1 : 6$（故 $BX : BD = 1 : 7$）。",
+          en: "Since $BC // AD$, alternate and vertically opposite angles form hourglass $\\triangle BEX \\sim \\triangle DAX$ (AAA) with ratio $BE : AD = 2k : 12k = 1 : 6$, locking both collinear ratios $BX : DX = EX : AX = 1 : 6$ (so $BX : BD = 1 : 7$).",
         },
         figureAction: {
-          "zh-HK": "框出蝴蝶 $\\triangle BEX \\sim \\triangle DAX$，沿 $AE$ 標記比例 $1 : 6$",
-          en: "Highlight hourglass $\\triangle BEX \\sim \\triangle DAX$ and mark ratio $1 : 6$ along $AE$",
+          "zh-HK": "框出蝴蝶 $\\triangle BEX \\sim \\triangle DAX$，沿 $BD$ 與 $AE$ 標記段比 $1 : 6$",
+          en: "Highlight hourglass $\\triangle BEX \\sim \\triangle DAX$ and mark ratio $1 : 6$ along $BD$ and $AE$",
         },
         highlightId: "h-rs-19q16-2",
         calloutLabel: { "zh-HK": "蝴蝶相似・比 1:6", en: "AAA hourglass · 1:6" },
         reasonChips: [
           {
             id: "rc-19q16-rs2",
-            label: { "zh-HK": "蝴蝶相似 (AAA, 1 : 6) + 對角線平分", en: "AAA hourglass (1 : 6) + diagonal bisects" },
+            label: { "zh-HK": "蝴蝶相似 (AAA) · BX : DX = 1 : 6", en: "AAA hourglass · BX : DX = 1 : 6" },
             highlightId: "h-rs-19q16-2",
           },
         ],
         proofReasons: [
           { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
-          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
         ],
+        scaleOverlay: {
+          segments: [
+            { a: "B", b: "X", tone: "secondary", strokeHidden: true, label: "1", labelOffset: [10, 14] },
+            { a: "D", b: "X", tone: "secondary", strokeHidden: true, label: "6", labelOffset: [84, -16] },
+          ],
+        },
       },
       {
         id: "rs-19q16-3",
         title: {
-          "zh-HK": "母子相似 $\\triangle BEX \\sim \\triangle BFY$（$2 : 9$）與面積補減關係",
-          en: "Nested $\\triangle BEX \\sim \\triangle BFY$ ($2 : 9$) & area subtraction plan",
+          "zh-HK": "母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）定 $BE : BF = 2 : 9$",
+          en: "Nested $\\triangle BEX \\sim \\triangle BFY$ (AAA) fixes $BE : BF = 2 : 9$",
         },
         formula: {
-          "zh-HK": "AE // FG ⟹ △BEX ∼ △BFY (AAA)，BE : BF = 2 : 9；Area(CDYF) = Area(△BCD) − Area(△BFY)",
-          en: "AE // FG ⟹ △BEX ∼ △BFY (AAA), BE : BF = 2 : 9; Area(CDYF) = Area(△BCD) − Area(△BFY)",
+          "zh-HK": "AE // FG ⟹ △BEX ∼ △BFY (AAA) ⟹ BE : BF = 2k : 9k = 2 : 9",
+          en: "AE // FG ⟹ △BEX ∼ △BFY (AAA) ⟹ BE : BF = 2k : 9k = 2 : 9",
         },
         detail: {
-          "zh-HK": "正方形 $AEFG$ 對邊平行給出 $AE // FG$，形成母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA），邊比為 $BE : BF = 2k : 9k = 2 : 9$。而不規則目標四邊形可寫成面積補減 $\\mathrm{Area}(CDYF) = \\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BFY)$。",
-          en: "Square $AEFG$ gives $AE // FG$, yielding nested similarity $\\triangle BEX \\sim \\triangle BFY$ (AAA) with ratio $BE : BF = 2 : 9$. Target quadrilateral $CDYF$ equals $\\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BFY)$.",
+          "zh-HK": "正方形 $AEFG$ 對邊平行給出 $AE // FG$，由同位角相等形成母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA），對應邊比為 $BE : BF = 2k : 9k = 2 : 9$，全圖線段比例尺已全數備齊！",
+          en: "Square $AEFG$ gives parallel sides $AE // FG$, yielding nested similarity $\\triangle BEX \\sim \\triangle BFY$ (AAA) with corresponding side ratio $BE : BF = 2k : 9k = 2 : 9$, completing the edge ratio scale.",
         },
         figureAction: {
-          "zh-HK": "框出右上母子相似 $\\triangle BEX \\sim \\triangle BFY$（$2 : 9$），鎖定 $AE // FG$",
-          en: "Highlight nested $\\triangle BEX \\sim \\triangle BFY$ ($2 : 9$) with parallel sides $AE // FG$",
+          "zh-HK": "框出右上母子相似 $\\triangle BEX \\sim \\triangle BFY$（$BE : BF = 2 : 9$），鎖定 $AE // FG$",
+          en: "Highlight nested $\\triangle BEX \\sim \\triangle BFY$ ($BE : BF = 2 : 9$) with parallel sides $AE // FG$",
         },
         highlightId: "h-rs-19q16-3",
         calloutLabel: { "zh-HK": "母子相似・比 2:9", en: "Nested ~ △s · 2:9" },
         reasonChips: [
           {
             id: "rc-19q16-rs3",
-            label: { "zh-HK": "母子相似 (AAA, 2 : 9) + 面積補減", en: "Nested AAA (2 : 9) + area subtraction" },
+            label: { "zh-HK": "母子相似 (AAA) · BE : BF = 2 : 9", en: "Nested AAA · BE : BF = 2 : 9" },
             highlightId: "h-rs-19q16-3",
           },
         ],
@@ -1663,13 +1677,15 @@ export const WAVE_4_2019: LabPrototype[] = [
           { a: "A", b: "D", tone: "secondary", label: "12k", labelOffset: [-40, 14] },
           { a: "E", b: "X", tone: "secondary", label: "1", labelOffset: [-14, 0] },
           { a: "X", b: "A", tone: "secondary", label: "6", labelOffset: [-14, 6] },
+          { a: "B", b: "X", tone: "secondary", label: "1", labelOffset: [10, 14] },
+          { a: "D", b: "X", tone: "secondary", label: "6", labelOffset: [84, -16] },
         ],
       },
       "h-rs-19q16-3": {
         id: "h-rs-19q16-3",
         caption: {
-          "zh-HK": "母子相似 $\\triangle BEX \\sim \\triangle BFY$（$2 : 9$），且 $CDYF = \\triangle BCD - \\triangle BFY$",
-          en: "Nested $\\triangle BEX \\sim \\triangle BFY$ ($2 : 9$), with $CDYF = \\triangle BCD - \\triangle BFY$",
+          "zh-HK": "母子相似 $\\triangle BEX \\sim \\triangle BFY$（AAA）：對應邊比 $BE : BF = 2 : 9$",
+          en: "Nested $\\triangle BEX \\sim \\triangle BFY$ (AAA): side ratio $BE : BF = 2 : 9$",
         },
         polygons: [
           { points: ["B", "F", "Y"], tone: "secondary", dashed: true },

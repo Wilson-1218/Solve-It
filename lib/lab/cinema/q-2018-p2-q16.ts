@@ -11,7 +11,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
     en: "Area Ratios · Scale & Propagate",
   },
   title: {
-    "zh-HK": "2018 P2 Q16 · 面積比例 · 平行四邊形與角線",
+    "zh-HK": "2018 P2 Q16 · 面積比例 · 平行四邊形與對角線",
     en: "2018 P2 Q16 · Area Ratios · Parallelogram & Diagonal",
   },
   topicTag: {
@@ -137,7 +137,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "漏斗相似 △BEF ~ △DAF 鎖定 AE 比例", en: "Similarity △BEF ~ △DAF locks EF : FA" },
         polygons: [
           { points: ["B", "E", "F"], tone: "primary" },
-          { points: ["D", "A", "F"], tone: "secondary", dashed: true },
+          { points: ["D", "A", "F"], tone: "secondary" },
         ],
         segments: [
           { a: "B", b: "E", tone: "primary", parallelCount: 1 },
@@ -152,7 +152,6 @@ export const Q_2018_P2_Q16: LabPrototype = {
             tone: "secondary",
             dashed: true,
             curve: 34,
-            label: "5 : 8",
           },
         ],
       },
@@ -195,6 +194,42 @@ export const Q_2018_P2_Q16: LabPrototype = {
             },
           },
         ],
+      },
+    },
+    {
+      id: "s3-scale-pinned",
+      phase: "setup",
+      subtitle: {
+        "zh-HK": "由 $BE : AD = 5 : 8$ 設斜線 $EF = 5m, FA = 8m$，把雙組青色比例尺同步釘上圖！",
+        en: "From $BE : AD = 5 : 8$, set $EF = 5m, FA = 8m$ and lock both cyan scales!",
+      },
+      visualRatioAlign: [
+        { left: "BE : AD = 5k : 8k", multiplier: "\\implies", right: "EF : FA = 5m : 8m", highlightToken: "5m" },
+      ],
+      highlight: {
+        id: "h-s3-scale-pinned",
+        caption: { "zh-HK": "鎖定雙組比例尺 (k, m)", en: "Dual scales locked (k, m)" },
+        segments: [
+          { a: "B", b: "E", tone: "primary", parallelCount: 1 },
+          { a: "A", b: "D", tone: "secondary", parallelCount: 1 },
+          { a: "E", b: "F", tone: "primary" },
+          { a: "F", b: "A", tone: "secondary" },
+        ],
+        arrows: [
+          {
+            from: { kind: "segment", a: "B", b: "E", offset: [0, 0] },
+            to: { kind: "segment", a: "A", b: "D", offset: [0, 0] },
+            tone: "secondary",
+            dashed: true,
+            curve: 56,
+            label: "5 : 8",
+            labelOffset: [16, 10],
+          },
+        ],
+      },
+      callout: {
+        custom: { "zh-HK": "鎖定雙組比例尺", en: "Dual scales locked" },
+        tone: "primary",
       },
       persistOverlay: {
         segments: [
@@ -267,7 +302,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
         id: "h-f2-daf",
         caption: { "zh-HK": "相似面積平方倍得 △DAF = 192 cm²", en: "Area(△DAF) = 192 cm² via squared ratio" },
         polygons: [
-          { points: ["B", "E", "F"], tone: "secondary", dashed: true, label: "75 cm²", labelOffset: [0, 4] },
+          { points: ["B", "E", "F"], tone: "secondary", label: "75 cm²", labelOffset: [0, 4] },
           { points: ["D", "A", "F"], tone: "derived", label: "192 cm²", labelOffset: [0, 0] },
         ],
         arrows: [
@@ -275,8 +310,9 @@ export const Q_2018_P2_Q16: LabPrototype = {
             from: { kind: "polygon", points: ["B", "E", "F"], offset: [12, -10] },
             to: { kind: "polygon", points: ["D", "A", "F"], offset: [-16, 10] },
             tone: "derived",
-            curve: 32,
+            curve: 54,
             label: "× 64/25",
+            labelOffset: [28, 8],
           },
         ],
       },
@@ -305,8 +341,8 @@ export const Q_2018_P2_Q16: LabPrototype = {
         id: "h-f3-bcd",
         caption: { "zh-HK": "對角線 BD 平分得 △BCD = 312 cm²", en: "Diagonal BD bisects //gram so △BCD = 312 cm²" },
         polygons: [
-          { points: ["A", "B", "D"], tone: "secondary", dashed: true },
-          { points: ["B", "C", "D"], tone: "derived", label: "△BCD = 312 cm²", labelOffset: [164, -22], leader: true },
+          { points: ["A", "B", "D"], tone: "secondary" },
+          { points: ["B", "C", "D"], tone: "derived", label: "△BCD = 312 cm²", labelOffset: [224, 26], leader: true },
         ],
       },
       callout: {
@@ -319,7 +355,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [164, -22], leader: true },
+          { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [224, 26], leader: true },
         ],
       },
     },
@@ -338,9 +374,9 @@ export const Q_2018_P2_Q16: LabPrototype = {
         id: "h-f4-final",
         caption: { "zh-HK": "得出所求四邊形 CDFE = 237 cm²", en: "Final quadrilateral CDFE = 237 cm²" },
         polygons: [
-          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [164, -22], leader: true },
-          { points: ["B", "E", "F"], tone: "secondary", dashed: true, label: "75 cm²", labelOffset: [0, 4] },
-          { points: ["C", "D", "F", "E"], tone: "target", label: "237 cm²", labelOffset: [8, 6] },
+          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "△BCD = 312 cm²", labelOffset: [224, 26], leader: true },
+          { points: ["B", "E", "F"], tone: "secondary", label: "75 cm²", labelOffset: [0, 4] },
+          { points: ["C", "D", "F", "E"], tone: "target", label: "237 cm²", labelOffset: [-4, -18] },
         ],
       },
       callout: {
@@ -353,7 +389,7 @@ export const Q_2018_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["C", "D", "F", "E"], tone: "target", label: "237 cm²", labelOffset: [8, 6] },
+          { points: ["C", "D", "F", "E"], tone: "target", label: "237 cm²", labelOffset: [-4, -18] },
         ],
       },
     },

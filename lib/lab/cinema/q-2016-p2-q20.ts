@@ -109,8 +109,8 @@ export const Q_2016_P2_Q20: LabPrototype = {
         caption: { "zh-HK": "相似比例切分垂直邊 DP 與 EQ", en: "Similarity splits vertical edges DP and EQ" },
         polygons: [
           { points: ["A", "D", "P"], tone: "primary" },
-          { points: ["A", "E", "Q"], tone: "secondary", dashed: true },
-          { points: ["A", "H", "G"], tone: "secondary", dashed: true, fillHidden: true },
+          { points: ["A", "E", "Q"], tone: "secondary" },
+          { points: ["A", "H", "G"], tone: "secondary", fillHidden: true },
         ],
         segments: [
           { a: "D", b: "P", tone: "primary", parallelCount: 1 },
@@ -134,8 +134,8 @@ export const Q_2016_P2_Q20: LabPrototype = {
             label: { "zh-HK": "$DP = 1.5k,\\; EQ = 2k$", en: "$DP = 1.5k,\\; EQ = 2k$" },
             correct: false,
             hint: {
-              "zh-HK": "把 $HG = 3k$ 平均分成三份（$1 : 2 : 3$），每份正好是 $1k$ 啊！",
-              en: "Divide $HG = 3k$ by $3$ ($1 : 2 : 3$) — each part is an exact $1k$!",
+              "zh-HK": "把 $HG = 3k$ 分成三等份，第 $1$ 層佔 $1$ 份（$1k$）、第 $2$ 層佔 $2$ 份（$2k$）啊！",
+              en: "Splitting $HG = 3k$ into $3$ equal parts gives $1k$ at the 1st cut and $2k$ at the 2nd cut!",
             },
           },
           {
@@ -157,6 +157,36 @@ export const Q_2016_P2_Q20: LabPrototype = {
             },
           },
         ],
+      },
+    },
+    {
+      id: "s3-scale-pinned",
+      phase: "setup",
+      subtitle: {
+        "zh-HK": "按 $1 : 2 : 3$ 切分垂直邊，得出整數分段 $DP = 1k, PC = 2k$ 與 $EQ = 2k, QF = 1k$，釘實全圖比例尺！",
+        en: "Splitting the vertical sides in $1 : 2 : 3$ locks integer segments $DP = 1k, PC = 2k$ and $EQ = 2k, QF = 1k$!",
+      },
+      formula: {
+        "zh-HK": "$DP = 1k,\\; PC = 2k,\\quad EQ = 2k,\\; QF = 1k$",
+        en: "$DP = 1k,\\; PC = 2k,\\quad EQ = 2k,\\; QF = 1k$",
+      },
+      highlight: {
+        id: "h-s3-scale-pinned",
+        caption: { "zh-HK": "鎖定 3k 整數比例尺", en: "Integer 3k scale pinned on figure" },
+        segments: [
+          { a: "A", b: "D", tone: "primary" },
+          { a: "D", b: "E", tone: "primary" },
+          { a: "E", b: "H", tone: "primary" },
+          { a: "H", b: "G", tone: "primary" },
+          { a: "D", b: "P", tone: "primary" },
+          { a: "P", b: "C", tone: "primary" },
+          { a: "E", b: "Q", tone: "primary" },
+          { a: "Q", b: "F", tone: "primary" },
+        ],
+      },
+      callout: {
+        custom: { "zh-HK": "鎖定 3k 整數尺", en: "Integer 3k scale locked" },
+        tone: "primary",
       },
       persistOverlay: {
         segments: [
@@ -189,15 +219,15 @@ export const Q_2016_P2_Q20: LabPrototype = {
         id: "h-f1-aeq",
         caption: { "zh-HK": "平方倍放大得 △AEQ = 4a", en: "Squared ratio gives △AEQ = 4a" },
         polygons: [
-          { points: ["A", "D", "P"], tone: "primary", label: "a", labelOffset: [16, -2] },
-          { points: ["A", "E", "Q"], tone: "derived", fillHidden: true, label: "△AEQ = 4a", labelOffset: [80, -34], leader: true },
+          { points: ["A", "D", "P"], tone: "primary", label: "a", labelOffset: [4, -2] },
+          { points: ["A", "E", "Q"], tone: "derived", fillHidden: true, label: "△AEQ = 4a", labelOffset: [-16, -94], leader: true },
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["A", "D", "P"], offset: [20, -4] },
-            to: { kind: "polygon", points: ["A", "E", "Q"], offset: [64, -30] },
+            from: { kind: "polygon", points: ["A", "D", "P"], offset: [16, -2] },
+            to: { kind: "polygon", points: ["A", "E", "Q"], offset: [30, 8] },
             tone: "derived",
-            curve: -32,
+            curve: -24,
             label: "× 4",
           },
         ],
@@ -205,10 +235,11 @@ export const Q_2016_P2_Q20: LabPrototype = {
       callout: {
         theorem: { zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
         tone: "derived",
+        calloutOffset: [0, 52],
       },
       persistOverlay: {
         polygons: [
-          { points: ["A", "D", "P"], tone: "primary", strokeHidden: true, label: "a", labelOffset: [16, -2] },
+          { points: ["A", "D", "P"], tone: "primary", strokeHidden: true, label: "a", labelOffset: [4, -2] },
         ],
       },
     },
@@ -227,7 +258,7 @@ export const Q_2016_P2_Q20: LabPrototype = {
         id: "h-f2-deqp",
         caption: { "zh-HK": "大減小得 DEQP = 3a", en: "Subtract △ADP to get DEQP = 3a" },
         polygons: [
-          { points: ["A", "E", "Q"], tone: "secondary", dashed: true, fillHidden: true, label: "△AEQ = 4a", labelOffset: [80, -34], leader: true },
+          { points: ["A", "E", "Q"], tone: "secondary", dashed: true, fillHidden: true, label: "△AEQ = 4a", labelOffset: [-16, -94], leader: true },
           { points: ["D", "E", "Q", "P"], tone: "derived", label: "3a", labelOffset: [0, 0] },
         ],
       },
@@ -259,7 +290,7 @@ export const Q_2016_P2_Q20: LabPrototype = {
         id: "h-f3-adc",
         caption: { "zh-HK": "同高底比 3k : 1k 得 △ADC = 3a", en: "Base ratio 3k : 1k gives △ADC = 3a" },
         polygons: [
-          { points: ["A", "D", "P"], tone: "primary", label: "a", labelOffset: [16, -2] },
+          { points: ["A", "D", "P"], tone: "primary", label: "a", labelOffset: [4, -2] },
           { points: ["A", "D", "C"], tone: "derived", label: "3a", labelOffset: [-10, 14] },
         ],
         segments: [
@@ -297,8 +328,8 @@ export const Q_2016_P2_Q20: LabPrototype = {
         id: "h-f4-abcd",
         caption: { "zh-HK": "整塊正方形 ABCD = 6a", en: "Full square ABCD = 6a" },
         polygons: [
-          { points: ["A", "B", "C", "D"], tone: "derived", fillHidden: true, label: "ABCD = 6a", labelOffset: [-98, 8], leader: true },
-          { points: ["A", "D", "C"], tone: "secondary", dashed: true, label: "3a", labelOffset: [-10, 14] },
+          { points: ["A", "B", "C", "D"], tone: "derived", fillHidden: true, label: "ABCD = 6a", labelOffset: [-137, 6], leader: true },
+          { points: ["A", "D", "C"], tone: "secondary", label: "3a", labelOffset: [-10, 14] },
         ],
       },
       callout: {
@@ -307,7 +338,7 @@ export const Q_2016_P2_Q20: LabPrototype = {
       },
       persistOverlay: {
         polygons: [
-          { points: ["A", "B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "ABCD = 6a", labelOffset: [-98, 8], leader: true },
+          { points: ["A", "B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "ABCD = 6a", labelOffset: [-137, 6], leader: true },
         ],
       },
     },
@@ -326,7 +357,7 @@ export const Q_2016_P2_Q20: LabPrototype = {
         id: "h-f5-abcp",
         caption: { "zh-HK": "正方形扣去 △ADP 得 ABCP = 5a", en: "Subtract △ADP to get ABCP = 5a" },
         polygons: [
-          { points: ["A", "B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "ABCD = 6a", labelOffset: [-98, 8], leader: true },
+          { points: ["A", "B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "ABCD = 6a", labelOffset: [-137, 6], leader: true },
           { points: ["A", "B", "C", "P"], tone: "derived", label: "5a", labelOffset: [-4, 12] },
         ],
       },

@@ -118,8 +118,8 @@ export const Q_2020_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "三組平行底構成巢狀相似三角形", en: "Parallel bases give nested similar triangles" },
         polygons: [
           { points: ["O", "P", "U"], tone: "primary" },
-          { points: ["O", "Q", "T"], tone: "secondary", dashed: true },
-          { points: ["O", "R", "S"], tone: "secondary", dashed: true, fillHidden: true },
+          { points: ["O", "Q", "T"], tone: "secondary" },
+          { points: ["O", "R", "S"], tone: "secondary", fillHidden: true },
         ],
         segments: [
           { a: "P", b: "U", tone: "primary", parallelCount: 1 },
@@ -215,14 +215,14 @@ export const Q_2020_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "平方放大得整塊 △OQT = 4a", en: "Squared ratio gives △OQT = 4a" },
         polygons: [
           { points: ["O", "P", "U"], tone: "secondary", label: "a", labelOffset: [4, 6] },
-          { points: ["O", "Q", "T"], tone: "derived", fillHidden: true, label: "△OQT = 4a", labelOffset: [110, -10], leader: true },
+          { points: ["O", "Q", "T"], tone: "derived", fillHidden: true, label: "△OQT = 4a", labelOffset: [178, 12], leader: true },
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["O", "P", "U"], offset: [18, 0] },
-            to: { kind: "polygon", points: ["O", "Q", "T"], offset: [94, -10] },
+            from: { kind: "polygon", points: ["O", "P", "U"], offset: [-4, 12] },
+            to: { kind: "polygon", points: ["O", "Q", "T"], offset: [-24, 42] },
             tone: "derived",
-            curve: -30,
+            curve: 22,
             label: "× 4",
           },
         ],
@@ -247,7 +247,7 @@ export const Q_2020_P2_Q17: LabPrototype = {
         id: "h-f3-pqtu",
         caption: { "zh-HK": "大減小鎖定梯形 PQTU = 3a", en: "Trapezium PQTU = 3a" },
         polygons: [
-          { points: ["O", "Q", "T"], tone: "secondary", dashed: true, fillHidden: true, label: "△OQT = 4a", labelOffset: [110, -10], leader: true },
+          { points: ["O", "Q", "T"], tone: "secondary", dashed: true, fillHidden: true, label: "△OQT = 4a", labelOffset: [178, 12], leader: true },
           { points: ["P", "Q", "T", "U"], tone: "derived", label: "3a", labelOffset: [0, 4] },
         ],
       },
@@ -309,7 +309,7 @@ export const Q_2020_P2_Q17: LabPrototype = {
         id: "h-f5-qrst",
         caption: { "zh-HK": "大減小鎖定底層梯形 QRST = 5a", en: "Bottom trapezium QRST = 5a" },
         polygons: [
-          { points: ["O", "R", "S"], tone: "secondary", dashed: true, fillHidden: true, label: "△ORS = 9a", labelOffset: [126, 20], leader: true },
+          { points: ["O", "R", "S"], tone: "secondary", dashed: true, fillHidden: true, label: "△ORS = 9a", labelOffset: [220, 40], leader: true },
           { points: ["Q", "R", "S", "T"], tone: "derived", label: "5a", labelOffset: [0, 4] },
         ],
       },

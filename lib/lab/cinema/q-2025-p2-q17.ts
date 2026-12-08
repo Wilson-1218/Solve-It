@@ -231,7 +231,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "相似與平行邊完整比例尺", en: "Complete scale across horizontal and slanted edges" },
         polygons: [
           { points: ["C", "G", "H"], tone: "secondary" },
-          { points: ["B", "E", "H"], tone: "primary", dashed: true },
+          { points: ["B", "E", "H"], tone: "primary" },
         ],
         segments: [
           { a: "C", b: "G", tone: "secondary", parallelCount: 1 },
@@ -327,7 +327,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "EBCG = 81 − 16 = 65 cm²", en: "Area(EBCG) = 81 − 16 = 65 cm²" },
         polygons: [
           { points: ["E", "B", "C", "G"], tone: "derived", label: "65 cm²", labelOffset: [-6, 4] },
-          { points: ["C", "G", "H"], tone: "secondary", dashed: true },
+          { points: ["C", "G", "H"], tone: "secondary" },
         ],
       },
       callout: {
@@ -439,7 +439,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "鎖定左側梯形 AEGD = 55 cm²", en: "Trapezium AEGD = 55 cm²" },
         polygons: [
           { points: ["A", "E", "G", "D"], tone: "derived", label: "55 cm²", labelOffset: [0, 0] },
-          { points: ["E", "B", "C", "G"], tone: "secondary", dashed: true, label: "65 cm²", labelOffset: [-6, 4] },
+          { points: ["E", "B", "C", "G"], tone: "secondary", label: "65 cm²", labelOffset: [-6, 4] },
         ],
       },
       callout: {
@@ -520,15 +520,15 @@ export const Q_2025_P2_Q17: LabPrototype = {
         id: "h-f7-afe",
         caption: { "zh-HK": "拆出小角 △AFE = 6 cm²", en: "Split corner △AFE = 6 cm²" },
         polygons: [
-          { points: ["A", "D", "E"], tone: "secondary", dashed: true, label: "15 cm²", labelOffset: [16, -8] },
+          { points: ["A", "D", "E"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADE = 15 cm²", labelOffset: [-38, -191], leader: true },
           { points: ["A", "F", "E"], tone: "derived", label: "6 cm²", labelOffset: [-92, 18], leader: true },
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["A", "D", "E"], offset: [10, -8] },
-            to: { kind: "polygon", points: ["A", "F", "E"], offset: [-6, -2] },
+            from: { kind: "polygon", points: ["A", "D", "E"], offset: [-80, -180] },
+            to: { kind: "polygon", points: ["A", "F", "E"], offset: [8, -8] },
             tone: "derived",
-            curve: 34,
+            curve: 98,
             label: "× 2/5",
           },
         ],
@@ -537,6 +537,9 @@ export const Q_2025_P2_Q17: LabPrototype = {
         theorem: { zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
         tone: "derived",
       },
+      suppressPersistent: [
+        { kind: "polygon", points: ["A", "D", "E"] },
+      ],
       persistOverlay: {
         polygons: [
           { points: ["A", "F", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [-92, 18], leader: true },
@@ -559,7 +562,7 @@ export const Q_2025_P2_Q17: LabPrototype = {
         caption: { "zh-HK": "得出所求四邊形 DFEG = 49 cm²", en: "Final quadrilateral DFEG = 49 cm²" },
         polygons: [
           { points: ["D", "F", "E", "G"], tone: "target", label: "49 cm²", labelOffset: [10, -6] },
-          { points: ["A", "F", "E"], tone: "secondary", dashed: true, label: "6 cm²", labelOffset: [-92, 18], leader: true },
+          { points: ["A", "F", "E"], tone: "secondary", label: "6 cm²", labelOffset: [-92, 18], leader: true },
         ],
       },
       callout: {

@@ -11,8 +11,8 @@ export const Q_2021_P2_Q20: LabPrototype = {
     en: "Area Ratios · Scale & Propagate",
   },
   title: {
-    "zh-HK": "2021 P2 Q20 · 面積比例 · 正方形與直角相似",
-    en: "2021 P2 Q20 · Area Ratios · Square & Right-Triangle Similarity",
+    "zh-HK": "2021 P2 Q20 · 面積比例 · 正方形與內接直角",
+    en: "2021 P2 Q20 · Area Ratios · Square & Interior Right Angle",
   },
   topicTag: {
     "zh-HK": "jr-23 正方形內直角相似比例尺",
@@ -72,7 +72,7 @@ export const Q_2021_P2_Q20: LabPrototype = {
       caption: { "zh-HK": "BE : AE = 1 : 3", en: "BE : AE = 1 : 3" },
       segments: [
         { a: "A", b: "E", tone: "primary", label: "3", labelOffset: [0, 18] },
-        { a: "E", b: "B", tone: "primary", label: "1k", labelOffset: [0, 18] },
+        { a: "E", b: "B", tone: "primary", label: "1", labelOffset: [0, 18] },
       ],
     },
     "g-def-90": {
@@ -209,10 +209,16 @@ export const Q_2021_P2_Q20: LabPrototype = {
         id: "h-s3-pyth",
         caption: { "zh-HK": "完整青色邊長比例尺上圖", en: "Full cyan integer scale pinned on edges" },
         segments: [
+          { a: "D", b: "A", tone: "primary" },
+          { a: "A", b: "E", tone: "primary" },
           { a: "D", b: "E", tone: "primary" },
-          { a: "E", b: "F", tone: "primary" },
-          { a: "C", b: "D", tone: "primary" },
-          { a: "C", b: "F", tone: "primary" },
+          { a: "E", b: "B", tone: "secondary" },
+          { a: "B", b: "F", tone: "secondary" },
+          { a: "E", b: "F", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "A", arm1: "D", arm2: "E", tone: "primary", rightAngle: true, radius: 12 },
+          { vertex: "B", arm1: "E", arm2: "F", tone: "secondary", rightAngle: true, radius: 12 },
         ],
       },
       callout: {
@@ -278,16 +284,11 @@ export const Q_2021_P2_Q20: LabPrototype = {
           { points: ["C", "D", "F"], tone: "target", label: "52 cm²", labelOffset: [10, -12] },
           { points: ["D", "E", "F"], tone: "secondary", label: "25 cm²", labelOffset: [-12, 6] },
         ],
-        angles: [{ vertex: "C", arm1: "B", arm2: "D", tone: "target", rightAngle: true, radius: 12 }],
-        arrows: [
-          {
-            from: { kind: "polygon", points: ["D", "E", "F"], offset: [12, -16] },
-            to: { kind: "polygon", points: ["C", "D", "F"], offset: [-26, 20] },
-            tone: "derived",
-            curve: -26,
-            label: "× 52/25",
-          },
+        segments: [
+          { a: "C", b: "D", tone: "target" },
+          { a: "C", b: "F", tone: "target" },
         ],
+        angles: [{ vertex: "C", arm1: "B", arm2: "D", tone: "target", rightAngle: true, radius: 12 }],
       },
       callout: {
         theorem: { zh: "正方形性質", en: "prop. of square" },
@@ -308,7 +309,7 @@ export const Q_2021_P2_Q20: LabPrototype = {
     },
   ],
   finalTakeaway: {
-    "zh-HK": "正方形配內部垂直線（K 字形相似）：先設大倍數 `BE = 4k` 把所有直角邊與 $3\\text{-}4\\text{-}5$ 斜邊化成整數，不用求真實 $k$，只需代入 $k^2 = \\frac{1}{2}$ 便秒出面積！",
-    en: "For K-similarity inside a square, scale up `BE = 4k` so every leg and $3\\text{-}4\\text{-}5$ hypotenuse is an integer, then substitute $k^2 = \\frac{1}{2}$ directly!",
+    "zh-HK": "正方形配內部垂直線（K 字形相似）：先設大倍數 $BE = 4k$ 把所有直角邊與 $3\\text{-}4\\text{-}5$ 斜邊化成整數，不用求真實 $k$，只需代入 $k^2 = \\frac{1}{2}$ 便秒出面積！",
+    en: "For K-similarity inside a square, scale up $BE = 4k$ so every leg and $3\\text{-}4\\text{-}5$ hypotenuse is an integer, then substitute $k^2 = \\frac{1}{2}$ directly!",
   },
 };

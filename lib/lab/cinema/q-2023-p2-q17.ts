@@ -7,12 +7,12 @@ export const Q_2023_P2_Q17: LabPrototype = {
   topicIds: ["jr-23", "jr-19"],
   strategy: "ratio-area",
   badge: {
-    "zh-HK": "面積比例 · 設尺反推",
-    en: "Area Ratios · Unknown Scale 1 : r",
+    "zh-HK": "面積比例 · 建尺列式",
+    en: "Area Ratios · Scale & Equation",
   },
   title: {
-    "zh-HK": "2023 P2 Q17 · 面積比例 · 平行四邊形與相似三角形",
-    en: "2023 P2 Q17 · Area Ratios · Parallelogram & Similar Triangles",
+    "zh-HK": "2023 P2 Q17 · 面積比例 · 平行四邊形與對角線",
+    en: "2023 P2 Q17 · Area Ratios · Parallelogram & Diagonal",
   },
   topicTag: {
     "zh-HK": "jr-23 / jr-19 邊長比 1 : r 與二次方程",
@@ -423,7 +423,7 @@ export const Q_2023_P2_Q17: LabPrototype = {
     },
   ],
   finalTakeaway: {
-    "zh-HK": "沒給邊長比例時別慌！先設相似邊長比 `1 : r`，用平行四邊形對角線半邊總和 `32r + 32r² = 90` 解出 `r = 5/4`，立即得 `△RSY = 50`！",
-    en: "When no edge ratio is given, set similarity ratio `1 : r`, equate the parallelogram half-diagonal sum `32r + 32r² = 90` to find `r = 5/4`, and evaluate `32r² = 50`.",
+    "zh-HK": "沒給邊長比例時別慌！先設相似邊長比 $1 : r$，用平行四邊形對角線半邊總和 $32r + 32r^2 = 90$ 解出 $r = \\frac{5}{4}$，立即得 $\\triangle RSY = 50$！",
+    en: "When no edge ratio is given, set similarity ratio $1 : r$, equate the parallelogram half-diagonal sum $32r + 32r^2 = 90$ to find $r = \\frac{5}{4}$, and evaluate $32r^2 = 50$.",
   },
 };

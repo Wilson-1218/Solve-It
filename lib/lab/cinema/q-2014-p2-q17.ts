@@ -7,12 +7,12 @@ export const Q_2014_P2_Q17: LabPrototype = {
   topicIds: ["jr-23", "jr-19"],
   strategy: "ratio-area",
   badge: {
-    "zh-HK": "面積比例 · 同底平移",
-    en: "Area Ratios · Parallel Shearing",
+    "zh-HK": "面積比例 · 建尺傳遞",
+    en: "Area Ratios · Scale & Propagate",
   },
   title: {
-    "zh-HK": "2014 P2 Q17 · 面積比例 · 平行線同底變形",
-    en: "2014 P2 Q17 · Area Ratios · Parallel-Line Area Shearing",
+    "zh-HK": "2014 P2 Q17 · 面積比例 · 三角形與平行線",
+    en: "2014 P2 Q17 · Area Ratios · Triangle & Parallel Lines",
   },
   topicTag: {
     "zh-HK": "jr-23 / jr-19 平行線間同底同高三角形",
@@ -243,10 +243,11 @@ export const Q_2014_P2_Q17: LabPrototype = {
         id: "h-f2-bde",
         caption: { "zh-HK": "平行線同底同高轉移至 △BDE = 6 cm²", en: "Shearing between parallels gives △BDE = 6 cm²" },
         polygons: [
-          { points: ["A", "B", "D"], tone: "secondary", dashed: true, label: "6 cm²", labelOffset: [-34, -28], leader: true },
-          { points: ["B", "D", "E"], tone: "derived", label: "6 cm²", labelOffset: [-8, -6] },
+          { points: ["A", "B", "D"], tone: "secondary", label: "6 cm²", labelOffset: [-34, -28], leader: true },
+          { points: ["B", "D", "E"], tone: "derived", label: "6 cm²", labelOffset: [15, -10] },
         ],
         segments: [
+          { a: "A", b: "D", tone: "auxiliary", dashed: true },
           { a: "A", b: "E", tone: "primary", parallelCount: 1 },
           { a: "B", b: "D", tone: "primary", parallelCount: 1 },
         ],
@@ -265,7 +266,7 @@ export const Q_2014_P2_Q17: LabPrototype = {
       },
       persistOverlay: {
         polygons: [
-          { points: ["B", "D", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [-8, -6] },
+          { points: ["B", "D", "E"], tone: "derived", strokeHidden: true, label: "6 cm²", labelOffset: [15, -10] },
         ],
       },
     },
@@ -284,7 +285,7 @@ export const Q_2014_P2_Q17: LabPrototype = {
         id: "h-f3-bce",
         caption: { "zh-HK": "三塊合併得 △BCE = 18 cm²", en: "Merge right three parts into △BCE = 18 cm²" },
         polygons: [
-          { points: ["B", "C", "E"], tone: "derived", fillHidden: true, label: "△BCE = 18 cm²", labelOffset: [86, -46], leader: true },
+          { points: ["B", "C", "E"], tone: "derived", fillHidden: true, label: "△BCE = 18 cm²", labelOffset: [113, -46], leader: true },
         ],
       },
       callout: {
@@ -316,7 +317,7 @@ export const Q_2014_P2_Q17: LabPrototype = {
         id: "h-f4-abe",
         caption: { "zh-HK": "同高底比 3k : 2k 得 △ABE = 27 cm²", en: "Base ratio 3k : 2k gives △ABE = 27 cm²" },
         polygons: [
-          { points: ["B", "C", "E"], tone: "secondary", label: "18 cm²", labelOffset: [22, 16] },
+          { points: ["B", "C", "E"], tone: "secondary", label: "△BCE = 18 cm²", labelOffset: [113, -46], leader: true },
           { points: ["A", "B", "E"], tone: "derived", label: "27 cm²", labelOffset: [-14, -6] },
         ],
         segments: [
@@ -325,10 +326,10 @@ export const Q_2014_P2_Q17: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["B", "C", "E"], offset: [0, 8] },
-            to: { kind: "polygon", points: ["A", "B", "E"], offset: [10, 0] },
+            from: { kind: "polygon", points: ["B", "C", "E"], offset: [70, -57] },
+            to: { kind: "polygon", points: ["A", "B", "E"], offset: [10, -56] },
             tone: "derived",
-            curve: 32,
+            curve: 42,
             label: "× 3/2",
           },
         ],
@@ -337,6 +338,10 @@ export const Q_2014_P2_Q17: LabPrototype = {
         theorem: { zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
         tone: "derived",
       },
+      suppressPersistent: [
+        { kind: "polygon", points: ["B", "D", "E"] },
+        { kind: "polygon", points: ["B", "C", "E"] },
+      ],
       persistOverlay: {
         polygons: [
           { points: ["A", "B", "E"], tone: "derived", strokeHidden: true, label: "27 cm²", labelOffset: [-14, -6] },
@@ -381,7 +386,7 @@ export const Q_2014_P2_Q17: LabPrototype = {
     {
       badge: { zh: "平行變形", en: "Parallel Shear" },
       text: {
-        "zh-HK": "$AE \\parallel BD$ 鎖定同底同高變形關鍵：$\triangle BDA$ 與 $\\triangle BDE$ 面積必相等！",
+        "zh-HK": "$AE \\parallel BD$ 鎖定同底同高變形關鍵：$\\triangle BDA$ 與 $\\triangle BDE$ 面積必相等！",
         en: "$AE \\parallel BD$ guarantees equal-base parallel shearing: $\\mathrm{Area}(\\triangle BDA) = \\mathrm{Area}(\\triangle BDE)$!",
       },
     },

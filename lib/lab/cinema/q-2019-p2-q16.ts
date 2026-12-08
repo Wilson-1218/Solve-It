@@ -150,7 +150,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "漏斗相似剛好把 AE = 7k 分成 1k : 6k", en: "Similarity splits AE = 7k neatly into 1k : 6k" },
         polygons: [
           { points: ["B", "E", "X"], tone: "primary" },
-          { points: ["D", "A", "X"], tone: "secondary", dashed: true },
+          { points: ["D", "A", "X"], tone: "secondary" },
         ],
         segments: [
           { a: "E", b: "X", tone: "primary", label: "1k", labelOffset: [-20, -2] },
@@ -190,7 +190,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "△BFY ~ △DGY 分割 FG = 7k", en: "△BFY ~ △DGY splits FG = 7k" },
         polygons: [
           { points: ["B", "F", "Y"], tone: "primary" },
-          { points: ["D", "G", "Y"], tone: "secondary", dashed: true },
+          { points: ["D", "G", "Y"], tone: "secondary" },
         ],
         segments: [
           { a: "B", b: "F", tone: "primary", parallelCount: 1 },
@@ -205,7 +205,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
       checkpoint: {
         id: "cp-2019-q16-fy",
         prompt: {
-          "zh-HK": "動動腦：$\triangle BFY \sim \triangle DGY$ 得 $FY : YG = BF : DG = 9 : 5$，若總高 $FG = 7k$，則 $FY$ 的長度為？",
+          "zh-HK": "動動腦：$\\triangle BFY \\sim \\triangle DGY$ 得 $FY : YG = BF : DG = 9 : 5$，若總高 $FG = 7k$，則 $FY$ 的長度為？",
           en: "Think: Since $FY : YG = BF : DG = 9 : 5$ and $FG = 7k$, what is the length of $FY$?",
         },
         options: [
@@ -237,6 +237,31 @@ export const Q_2019_P2_Q16: LabPrototype = {
             },
           },
         ],
+      },
+    },
+    {
+      id: "s4-scale-pinned",
+      phase: "setup",
+      subtitle: {
+        "zh-HK": "按 $9 : 5$ 拆出 $FY = 4.5k, YG = 2.5k$，把完整青色比例尺全數釘在圖上！",
+        en: "Split $FG = 7k$ by $9 : 5$ into $FY = 4.5k, YG = 2.5k$ and lock the complete cyan k-scale!",
+      },
+      visualRatioAlign: [
+        { left: "FG = 7k", multiplier: "9 : 5", right: "FY = 4.5k, YG = 2.5k", highlightToken: "4.5k" },
+      ],
+      highlight: {
+        id: "h-s4-scale-pinned",
+        caption: { "zh-HK": "鎖定完整比例尺", en: "Complete k-scale locked" },
+        segments: [
+          { a: "B", b: "F", tone: "primary" },
+          { a: "D", b: "G", tone: "secondary" },
+          { a: "F", b: "Y", tone: "primary" },
+          { a: "Y", b: "G", tone: "secondary" },
+        ],
+      },
+      callout: {
+        custom: { "zh-HK": "鎖定完整比例尺", en: "Complete k-scale locked" },
+        tone: "primary",
       },
       persistOverlay: {
         segments: [
@@ -271,7 +296,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         caption: { "zh-HK": "同高底比 1k : 6k 得 △BEX = 4 cm²", en: "Base ratio 1k : 6k gives △BEX = 4 cm²" },
         polygons: [
           { points: ["A", "B", "X"], tone: "primary", label: "24 cm²", labelOffset: [58, 16], leader: true },
-          { points: ["B", "E", "X"], tone: "derived", label: "4 cm²", labelOffset: [68, -22], leader: true },
+          { points: ["B", "E", "X"], tone: "derived", label: "4 cm²", labelOffset: [102, 28], leader: true },
         ],
         segments: [
           { a: "E", b: "X", tone: "derived" },
@@ -279,10 +304,10 @@ export const Q_2019_P2_Q16: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["A", "B", "X"], offset: [18, 0] },
-            to: { kind: "polygon", points: ["B", "E", "X"], offset: [16, -4] },
+            from: { kind: "polygon", points: ["A", "B", "X"], offset: [8, 0] },
+            to: { kind: "polygon", points: ["B", "E", "X"], offset: [-6, 0] },
             tone: "derived",
-            curve: 34,
+            curve: 30,
             label: "× 1/6",
           },
         ],
@@ -294,7 +319,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
       persistOverlay: {
         polygons: [
           { points: ["A", "B", "X"], tone: "primary", strokeHidden: true, fillHidden: true, label: "24 cm²", labelOffset: [58, 16], leader: true },
-          { points: ["B", "E", "X"], tone: "derived", strokeHidden: true, fillHidden: true, label: "4 cm²", labelOffset: [68, -22], leader: true },
+          { points: ["B", "E", "X"], tone: "derived", strokeHidden: true, fillHidden: true, label: "4 cm²", labelOffset: [102, 28], leader: true },
         ],
       },
     },
@@ -313,7 +338,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         id: "h-f2-abe",
         caption: { "zh-HK": "合併得直角 △ABE = 28 cm²", en: "Merged △ABE = 28 cm²" },
         polygons: [
-          { points: ["A", "B", "E"], tone: "derived", label: "28 cm²", labelOffset: [6, 8] },
+          { points: ["A", "B", "E"], tone: "derived", label: "28 cm²", labelOffset: [-4, 4] },
         ],
       },
       callout: {
@@ -326,7 +351,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["A", "B", "E"], tone: "derived", strokeHidden: true, label: "28 cm²", labelOffset: [6, 8] },
+          { points: ["A", "B", "E"], tone: "derived", strokeHidden: true, label: "28 cm²", labelOffset: [-4, 4] },
         ],
       },
     },
@@ -345,7 +370,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         id: "h-f3-k2",
         caption: { "zh-HK": "鎖定比例常數 k² = 4", en: "Lock scale constant k² = 4" },
         polygons: [
-          { points: ["A", "B", "E"], tone: "derived", label: "28 cm²", labelOffset: [6, 8] },
+          { points: ["A", "B", "E"], tone: "derived", label: "28 cm²", labelOffset: [-4, 4] },
         ],
         segments: [
           { a: "B", b: "E", tone: "derived" },
@@ -372,7 +397,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         id: "h-f4-bcd",
         caption: { "zh-HK": "整塊大三角形 △BCD = 168 cm²", en: "Full △BCD = 168 cm²" },
         polygons: [
-          { points: ["B", "C", "D"], tone: "derived", label: "△BCD = 168 cm²", labelOffset: [-126, -34], leader: true },
+          { points: ["B", "C", "D"], tone: "derived", label: "△BCD = 168 cm²", labelOffset: [-230, -14], leader: true },
         ],
       },
       callout: {
@@ -384,7 +409,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 168 cm²", labelOffset: [-126, -34], leader: true },
+          { points: ["B", "C", "D"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BCD = 168 cm²", labelOffset: [-230, -14], leader: true },
         ],
       },
     },
@@ -435,7 +460,7 @@ export const Q_2019_P2_Q16: LabPrototype = {
         id: "h-f6-final",
         caption: { "zh-HK": "得出所求四邊形 CDYF = 87 cm²", en: "Final quadrilateral CDYF = 87 cm²" },
         polygons: [
-          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "△BCD = 168 cm²", labelOffset: [-126, -34], leader: true },
+          { points: ["B", "C", "D"], tone: "secondary", dashed: true, fillHidden: true, label: "△BCD = 168 cm²", labelOffset: [-230, -14], leader: true },
           { points: ["C", "D", "Y", "F"], tone: "target", label: "87 cm²", labelOffset: [-6, 4] },
         ],
       },

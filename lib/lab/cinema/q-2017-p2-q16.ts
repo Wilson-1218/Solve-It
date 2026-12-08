@@ -125,25 +125,28 @@ export const Q_2017_P2_Q16: LabPrototype = {
       id: "s2-sim-two-points",
       phase: "setup",
       subtitle: {
-        "zh-HK": "沿對角線 $AC$ 有兩對漏斗相似：$\triangle AFG \sim \triangle CBG$（$3:5$）且 $\triangle ADH \sim \triangle CEH$（$5:3$），把整條 $AC$ 統一分成 $8m$！",
+        "zh-HK": "沿對角線 $AC$ 有兩對漏斗相似：$\\triangle AFG \\sim \\triangle CBG$（$3:5$）且 $\\triangle ADH \\sim \\triangle CEH$（$5:3$），把整條 $AC$ 統一分成 $8m$！",
         en: "Two hourglass similarities along $AC$: $\\triangle AFG \\sim \\triangle CBG$ ($3:5$) and $\\triangle ADH \\sim \\triangle CEH$ ($5:3$), aligning $AC = 8m$!",
       },
       visualRatioAlign: [
-        { left: "AG : GC = 3 : 5", multiplier: "FG : GB = 3p : 5p", right: "總長 AC = 8m", highlightToken: "8m" },
-        { left: "AH : HC = 5 : 3", multiplier: "\\implies", right: "AG:GH:HC = 3m:2m:3m", highlightToken: "2m" },
+        { left: "AG : GC = 3 : 5", multiplier: "FG : GB = 3p : 5p", right: "AC = 8m", highlightToken: "8m" },
       ],
       highlight: {
         id: "h-s2-ac-split",
         caption: { "zh-HK": "兩組漏斗相似精準切分對角線 AC", en: "Twin hourglasses partition diagonal AC" },
         polygons: [
           { points: ["A", "F", "G"], tone: "primary" },
-          { points: ["C", "B", "G"], tone: "secondary", dashed: true },
+          { points: ["C", "B", "G"], tone: "secondary" },
         ],
         segments: [
           { a: "A", b: "F", tone: "primary", parallelCount: 1 },
           { a: "C", b: "B", tone: "secondary", parallelCount: 1 },
           { a: "F", b: "G", tone: "primary", label: "3p", labelOffset: [-20, -6] },
           { a: "G", b: "B", tone: "secondary", label: "5p", labelOffset: [-20, -6] },
+          { a: "A", b: "D", tone: "primary", parallelCount: 1 },
+          { a: "C", b: "E", tone: "secondary", parallelCount: 1 },
+          { a: "D", b: "E", tone: "primary" },
+          { a: "A", b: "C", tone: "secondary" },
         ],
       },
       callout: {
@@ -185,6 +188,37 @@ export const Q_2017_P2_Q16: LabPrototype = {
             },
           },
         ],
+      },
+    },
+    {
+      id: "s3-scale-pinned",
+      phase: "setup",
+      subtitle: {
+        "zh-HK": "兩對漏斗把對角線 $AC$ 統一八等分（$AG : GH : HC = 3m : 2m : 3m$），把全圖 $k$、$m$、$p$ 比例尺釘實！",
+        en: "Both hourglasses partition $AC$ into $8$ equal parts ($AG : GH : HC = 3m : 2m : 3m$), pinning every $k$, $m$, $p$ scale on the figure!",
+      },
+      visualRatioAlign: [
+        { left: "AG : GC = 3 : 5", multiplier: "FG : GB = 3p : 5p", right: "AC = 8m", highlightToken: "8m" },
+        { left: "AH : HC = 5 : 3", multiplier: "\\implies", right: "AG:GH:HC = 3m:2m:3m", highlightToken: "2m" },
+      ],
+      highlight: {
+        id: "h-s3-scale-pinned",
+        caption: { "zh-HK": "對角線八等分比例尺上圖", en: "8-part diagonal scale pinned on figure" },
+        segments: [
+          { a: "C", b: "E", tone: "primary" },
+          { a: "E", b: "B", tone: "primary" },
+          { a: "D", b: "F", tone: "primary" },
+          { a: "F", b: "A", tone: "primary" },
+          { a: "A", b: "G", tone: "primary" },
+          { a: "G", b: "H", tone: "primary" },
+          { a: "H", b: "C", tone: "primary" },
+          { a: "F", b: "G", tone: "primary" },
+          { a: "G", b: "B", tone: "primary" },
+        ],
+      },
+      callout: {
+        custom: { "zh-HK": "對角線八等分尺", en: "8-part diagonal scale" },
+        tone: "primary",
       },
       persistOverlay: {
         segments: [
@@ -251,7 +285,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
         id: "h-f2-adc",
         caption: { "zh-HK": "對角線平分得 △ADC = 360 cm²", en: "Diagonal bisects so △ADC = 360 cm²" },
         polygons: [
-          { points: ["A", "B", "C"], tone: "secondary", dashed: true, fillHidden: true, label: "△ABC = 360 cm²", labelOffset: [110, 26], leader: true },
+          { points: ["A", "B", "C"], tone: "secondary", fillHidden: true, label: "△ABC = 360 cm²", labelOffset: [110, 26], leader: true },
           { points: ["A", "D", "C"], tone: "derived", label: "△ADC = 360 cm²", labelOffset: [-120, -34], leader: true },
         ],
       },
@@ -280,13 +314,13 @@ export const Q_2017_P2_Q16: LabPrototype = {
         id: "h-f3-adh",
         caption: { "zh-HK": "大拆小得 △ADH = 225 cm²", en: "Split △ADH = 225 cm²" },
         polygons: [
-          { points: ["A", "D", "C"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADC = 360 cm²", labelOffset: [-120, -34], leader: true },
-          { points: ["A", "D", "H"], tone: "derived", label: "△ADH = 225 cm²", labelOffset: [-166, 12], leader: true },
+          { points: ["A", "D", "C"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADC = 360 cm²", labelOffset: [-184, -35], leader: true },
+          { points: ["A", "D", "H"], tone: "derived", label: "225 cm²", labelOffset: [-58, 14] },
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["A", "D", "C"], offset: [-96, -24] },
-            to: { kind: "polygon", points: ["A", "D", "H"], offset: [-16, -4] },
+            from: { kind: "polygon", points: ["A", "D", "C"], offset: [-114, -30] },
+            to: { kind: "polygon", points: ["A", "D", "H"], offset: [-84, 16] },
             tone: "derived",
             curve: 30,
             label: "× 5/8",
@@ -302,7 +336,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["A", "D", "H"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-166, 12], leader: true },
+          { points: ["A", "D", "H"], tone: "derived", strokeHidden: true, fillHidden: true, label: "225 cm²", labelOffset: [-58, 14] },
         ],
       },
     },
@@ -330,10 +364,10 @@ export const Q_2017_P2_Q16: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["A", "B", "G"], offset: [0, -10] },
-            to: { kind: "polygon", points: ["A", "F", "G"], offset: [6, 4] },
+            from: { kind: "polygon", points: ["A", "B", "G"], offset: [-10, -8] },
+            to: { kind: "polygon", points: ["A", "F", "G"], offset: [-2, 10] },
             tone: "derived",
-            curve: 32,
+            curve: -6,
             label: "× 3/5",
           },
         ],
@@ -363,13 +397,13 @@ export const Q_2017_P2_Q16: LabPrototype = {
         id: "h-f5-final",
         caption: { "zh-HK": "得出所求四邊形 DFGH = 144 cm²", en: "Final quadrilateral DFGH = 144 cm²" },
         polygons: [
-          { points: ["A", "D", "H"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-166, 12], leader: true },
-          { points: ["A", "F", "G"], tone: "secondary", dashed: true, label: "81 cm²", labelOffset: [-2, 0] },
-          { points: ["D", "F", "G", "H"], tone: "target", label: "144 cm²", labelOffset: [0, 0] },
+          { points: ["A", "D", "H"], tone: "secondary", dashed: true, fillHidden: true, label: "△ADH = 225 cm²", labelOffset: [-256, 36], leader: true },
+          { points: ["A", "F", "G"], tone: "secondary", label: "81 cm²", labelOffset: [-2, 0] },
+          { points: ["D", "F", "G", "H"], tone: "target", label: "144 cm²", labelOffset: [-10, 16] },
         ],
       },
       callout: {
-        custom: { "zh-HK": "大減小得 DFGH", en: "Subtract corner △AFG" },
+        custom: { "zh-HK": "大減小得 DFGH", en: "Subtract △AFG" },
         tone: "target",
       },
       suppressPersistent: [
@@ -379,7 +413,7 @@ export const Q_2017_P2_Q16: LabPrototype = {
       ],
       persistOverlay: {
         polygons: [
-          { points: ["D", "F", "G", "H"], tone: "target", label: "144 cm²", labelOffset: [0, 0] },
+          { points: ["D", "F", "G", "H"], tone: "target", label: "144 cm²", labelOffset: [-10, 16] },
         ],
       },
     },

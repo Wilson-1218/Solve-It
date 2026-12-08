@@ -150,7 +150,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
         caption: { "zh-HK": "漏斗相似 △AEG ~ △BFG 鎖定 AB", en: "Hourglass similarity △AEG ~ △BFG" },
         polygons: [
           { points: ["A", "E", "G"], tone: "primary" },
-          { points: ["B", "F", "G"], tone: "secondary", dashed: true },
+          { points: ["B", "F", "G"], tone: "secondary" },
         ],
         segments: [
           { a: "A", b: "E", tone: "primary", parallelCount: 1 },
@@ -226,7 +226,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
         caption: { "zh-HK": "相似鎖定完整比例尺 (k, m, p)", en: "Complete scales locked (k, m, p)" },
         polygons: [
           { points: ["B", "G", "H"], tone: "primary" },
-          { points: ["D", "C", "H"], tone: "secondary", dashed: true },
+          { points: ["D", "C", "H"], tone: "secondary" },
         ],
         segments: [
           { a: "G", b: "B", tone: "primary", parallelCount: 2 },
@@ -320,7 +320,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
         id: "h-f2-cbg",
         caption: { "zh-HK": "同高底比 7k : 5k 傳遞至 △CBG = 420 cm²", en: "Equal heights (7k : 5k) give △CBG = 420 cm²" },
         polygons: [
-          { points: ["B", "F", "G"], tone: "secondary", dashed: true, label: "300 cm²", labelOffset: [0, 8] },
+          { points: ["B", "F", "G"], tone: "secondary", label: "300 cm²", labelOffset: [0, 8] },
           { points: ["C", "B", "G"], tone: "derived", label: "420 cm²", labelOffset: [0, 8] },
         ],
         segments: [
@@ -365,7 +365,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
         id: "h-f3-bgh",
         caption: { "zh-HK": "從外框 △CBG 拆出 △BGH = 175 cm²", en: "Split △BGH = 175 cm² from △CBG" },
         polygons: [
-          { points: ["C", "B", "G"], tone: "secondary", dashed: true, fillHidden: true, label: "△CBG = 420 cm²", labelOffset: [-66, 20], leader: true },
+          { points: ["C", "B", "G"], tone: "secondary", dashed: true, fillHidden: true, label: "△CBG = 420 cm²", labelOffset: [-4, 108], leader: true },
           { points: ["B", "G", "H"], tone: "derived", label: "175 cm²", labelOffset: [2, 2] },
         ],
         segments: [
@@ -374,10 +374,10 @@ export const Q_2020_P2_Q18: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["C", "B", "G"], offset: [-20, 14] },
-            to: { kind: "polygon", points: ["B", "G", "H"], offset: [-10, 4] },
+            from: { kind: "polygon", points: ["C", "B", "G"], offset: [32, 106] },
+            to: { kind: "polygon", points: ["B", "G", "H"], offset: [-12, 10] },
             tone: "derived",
-            curve: 30,
+            curve: -24,
             label: "× 5/12",
           },
         ],
@@ -410,7 +410,7 @@ export const Q_2020_P2_Q18: LabPrototype = {
         id: "h-f4-cdh",
         caption: { "zh-HK": "相似面積平方倍得 △CDH = 343 cm²", en: "Final target △CDH = 343 cm²" },
         polygons: [
-          { points: ["B", "G", "H"], tone: "secondary", dashed: true, label: "175 cm²", labelOffset: [2, 2] },
+          { points: ["B", "G", "H"], tone: "secondary", label: "175 cm²", labelOffset: [2, 2] },
           { points: ["C", "D", "H"], tone: "target", label: "343 cm²", labelOffset: [0, 0] },
         ],
         arrows: [
@@ -427,6 +427,9 @@ export const Q_2020_P2_Q18: LabPrototype = {
         theorem: { zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
         tone: "target",
       },
+      suppressPersistent: [
+        { kind: "polygon", points: ["C", "B", "G"] },
+      ],
       persistOverlay: {
         polygons: [
           { points: ["C", "D", "H"], tone: "target", label: "343 cm²", labelOffset: [0, 0] },

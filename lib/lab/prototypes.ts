@@ -9,11 +9,17 @@ import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
 import { Q_2020_P2_Q17 } from "./cinema/q-2020-p2-q17.ts";
 import { Q_2020_P2_Q18 } from "./cinema/q-2020-p2-q18.ts";
 import { Q_2021_P2_Q20 } from "./cinema/q-2021-p2-q20.ts";
+import { Q_2021_P2_Q39 } from "./cinema/q-2021-p2-q39.ts";
 import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
+import { Q_2022_P2_Q38 } from "./cinema/q-2022-p2-q38.ts";
 import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
+import { Q_2023_P2_Q38 } from "./cinema/q-2023-p2-q38.ts";
 import { Q_2024_P2_Q17 } from "./cinema/q-2024-p2-q17.ts";
+import { Q_2024_P2_Q38 } from "./cinema/q-2024-p2-q38.ts";
 import { Q_2025_P2_Q17 } from "./cinema/q-2025-p2-q17.ts";
+import { Q_2025_P2_Q38 } from "./cinema/q-2025-p2-q38.ts";
 import { Q_2026_P2_Q18 } from "./cinema/q-2026-p2-q18.ts";
+import { Q_2026_P2_Q25 } from "./cinema/q-2026-p2-q25.ts";
 import { Q_2026_P2_Q38 } from "./cinema/q-2026-p2-q38.ts";
 import type { LabPrototype } from "./types.ts";
 
@@ -68,6 +74,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2016 Q20, 2015 Q17, 2014 Q17, 2013 Q18, 2012 Q17",
     },
   },
+  {
+    id: 5,
+    title: {
+      "zh-HK": "Wave 5 · 圓形求角專題（2021–2026 切線與半圓核心）",
+      en: "Wave 5 · Circle Angles (2021–2026 Tangents & Semi-circles)",
+    },
+    subtitle: {
+      "zh-HK": "6 題 · 2026 Q25、2025 Q38、2024 Q38、2023 Q38、2022 Q38、2021 Q39",
+      en: "6 questions · 2026 Q25, 2025 Q38, 2024 Q38, 2023 Q38, 2022 Q38, 2021 Q39",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -88,6 +105,12 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2014_P2_Q17,
   Q_2013_P2_Q18,
   Q_2012_P2_Q17,
+  Q_2026_P2_Q25,
+  Q_2025_P2_Q38,
+  Q_2024_P2_Q38,
+  Q_2023_P2_Q38,
+  Q_2022_P2_Q38,
+  Q_2021_P2_Q39,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

@@ -23,19 +23,15 @@ import { useLocale } from "@/components/locale-provider";
 import { RichMathText } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
 import { buildCinemaCallout } from "@/lib/lab/callout-utils";
+import {
+  formatLockNotice,
+  normalizeChoiceText,
+  type LockNoticeKey,
+} from "@/lib/lab/cinema-shell-utils";
 import { extractAllowedGivenNumbers } from "@/lib/lab/highlight-sanitize";
 import type { QaIssueContext } from "@/lib/lab/qa-store";
 import type { CinemaFrame, LabPrototype } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
-
-/** Normalize bank MC choice text so `cm$^{2}$` never splits or leaves a stray space. */
-function normalizeChoiceText(raw: string): string {
-  return String(raw || "")
-    .replace(/\$(\d+(?:\.\d+)?)\$\s*cm\$\^\{?2\}?\$\.?/g, "$$$1\\,\\mathrm{cm}^2$$")
-    .replace(/cm\$\^\{?2\}?\$/g, "$\\mathrm{cm}^2$")
-    .replace(/\.\s*$/, "")
-    .trim();
-}
 
 /** Render KaTeX inline math seamlessly (falling back to clean Unicode if no TeX delimiters). */
 function CinemaFormulaText({ text }: { text: string }) {
@@ -150,7 +146,10 @@ export function GuidedQuestionView({
   const [stemHoverId, setStemHoverId] = useState<string | null>(null);
   const [revealMarksNonce, setRevealMarksNonce] = useState(0);
   const [summaryOpen, setSummaryOpen] = useState(false);
-  const [lockNotice, setLockNotice] = useState<string | null>(null);
+  const [lockNoticeKey, setLockNoticeKey] = useState<LockNoticeKey | null>(null);
+  const lockNotice = lockNoticeKey
+    ? formatLockNotice(lockNoticeKey, explainLocale, lastSetupFrameNo)
+    : null;
   const [localPickedChoice, setLocalPickedChoice] = useState<string | null>(
     () => initialPickedChoice,
   );
@@ -178,10 +177,10 @@ export function GuidedQuestionView({
     prevStressRef.current = activeStress;
   }, [qaMode, qaStressTest, totalFrames]);
 
-  const showLockNotice = useCallback((msg: string) => {
-    setLockNotice(msg);
+  const showLockNotice = useCallback((key: LockNoticeKey) => {
+    setLockNoticeKey(key);
     if (lockNoticeTimerRef.current) window.clearTimeout(lockNoticeTimerRef.current);
-    lockNoticeTimerRef.current = window.setTimeout(() => setLockNotice(null), 2600);
+    lockNoticeTimerRef.current = window.setTimeout(() => setLockNoticeKey(null), 2600);
   }, []);
 
   // Determine the earliest unsolved checkpoint frame number (blocks jumping past it unless QA mode)
@@ -219,11 +218,7 @@ export function GuidedQuestionView({
       const clamped = Math.max(0, Math.min(totalFrames, target));
       if (clamped > frameNo) {
         if (firstUnsolvedCheckpointFrameNo !== null && clamped > firstUnsolvedCheckpointFrameNo) {
-          showLockNotice(
-            zh
-              ? "先完成上半場的「動動腦」小提問，即可解鎖後續步驟！"
-              : "Answer the quick checkpoint first to unlock the next steps!",
-          );
+          showLockNotice("checkpoint_first");
           if (frameNo < firstUnsolvedCheckpointFrameNo) {
             setFrameNo(firstUnsolvedCheckpointFrameNo);
             setMaxReachedFrameNo((prev) => Math.max(prev, firstUnsolvedCheckpointFrameNo));
@@ -233,15 +228,11 @@ export function GuidedQuestionView({
           return;
         }
         if (clamped >= firstSolveFrameNo && !part2Unlocked) {
-          showLockNotice(
-            zh
-              ? `請先完整播至上半場第 ${lastSetupFrameNo} 步，即可解鎖下半場計算！`
-              : `Step through Part 1 (up to step ${lastSetupFrameNo}) to unlock Part 2!`,
-          );
+          showLockNotice("setup_complete");
           return;
         }
       }
-      setLockNotice(null);
+      setLockNoticeKey(null);
       setStemHoverId(null);
       setFrameNo(clamped);
       setMaxReachedFrameNo((prev) => Math.max(prev, clamped));
@@ -255,23 +246,19 @@ export function GuidedQuestionView({
       frameNo,
       firstUnsolvedCheckpointFrameNo,
       firstSolveFrameNo,
-      lastSetupFrameNo,
       part2Unlocked,
       showLockNotice,
-      zh,
     ],
   );
 
   const handleNext = useCallback(() => {
     if (frameNo >= totalFrames) return;
     if (isBlockedOnCheckpoint) {
-      showLockNotice(
-        zh ? "請先點選下方一個選項再繼續！" : "Pick an option below before continuing!",
-      );
+      showLockNotice("pick_option");
       return;
     }
     goToFrame(frameNo + 1);
-  }, [frameNo, totalFrames, isBlockedOnCheckpoint, goToFrame, showLockNotice, zh]);
+  }, [frameNo, totalFrames, isBlockedOnCheckpoint, goToFrame, showLockNotice]);
 
   const handlePrev = useCallback(() => {
     if (frameNo <= 0) return;
@@ -282,7 +269,7 @@ export function GuidedQuestionView({
     (checkpointId: string, optionId: string, correct: boolean) => {
       setCheckpointSelections((prev) => ({ ...prev, [checkpointId]: optionId }));
       if (correct) {
-        setLockNotice(null);
+        setLockNoticeKey(null);
         setSolvedCheckpoints((prev) => ({ ...prev, [checkpointId]: true }));
       }
     },

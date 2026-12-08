@@ -529,6 +529,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
         tone: "target",
       },
       suppressPersistent: [
+        { kind: "polygon", points: ["A", "B", "D"] },
         { kind: "polygon", points: ["E", "D", "C"] },
         { kind: "polygon", points: ["E", "F", "C"] },
       ],
@@ -541,7 +542,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
   ],
   setupSummary: [
     {
-      badge: { zh: "前置", en: "Setup" },
+      badge: { zh: "比例尺", en: "Ratio Scale" },
       text: {
         "zh-HK": "$\\triangle EBF \\sim \\triangle BDA\\;(\\mathrm{AAA}) \\Longrightarrow$ 統一連比 $EF : AB : CD = 6k : 15k : 25k$",
         en: "$\\triangle EBF \\sim \\triangle BDA\\;(\\mathrm{AAA}) \\Longrightarrow$ unified scale $EF : AB : CD = 6k : 15k : 25k$",

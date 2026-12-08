@@ -780,7 +780,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
   ],
   setupSummary: [
     {
-      badge: { zh: "前置", en: "Setup" },
+      badge: { zh: "輔助弦", en: "Aux Chord" },
       text: {
         "zh-HK": "連輔助弦 $BC$（用同弓形內的圓周角把 $\\angle ADE$ 轉成 $\\angle ACB$，接通 $\\angle TCE$）",
         en: "Join auxiliary chord $BC$ (transfer $\\angle ADE$ to $\\angle ACB$ in the same segment, linking to $\\angle TCE$)",

@@ -1295,6 +1295,8 @@ export const WAVE_3_2021: LabPrototype[] = [
     questionId: "dse-2021-p2-q20",
     wave: 3,
     topicIds: ["jr-23"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 3 · 正方形 K 字直角相似與面積比例（Section A）",
       en: "Wave 3 · Square 'K-Frame' Similarity & Area (Section A)",
@@ -1610,28 +1612,124 @@ export const WAVE_3_2021: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-21q20-1",
+        title: {
+          "zh-HK": "設正方形邊長比例尺 $BE = k$，畢氏定理得 $DE = 5k$",
+          en: "Set square scale $BE = k$; Pythagoras gives $DE = 5k$",
+        },
+        formula: {
+          "zh-HK": "設 BE = k ⟹ AE = 3k，AD = CD = BC = 4k；△DAE 畢氏定理 ⟹ DE = 5k",
+          en: "Let BE = k ⟹ AE = 3k, AD = CD = BC = 4k; Pyth. in △DAE ⟹ DE = 5k",
+        },
+        detail: {
+          "zh-HK": "設最短段 $BE = k$，由題設 $AE = 3BE$ 得 $AE = 3k$；因 $ABCD$ 為正方形，四邊相等故 $AB = AD = CD = BC = 4k$。在直角 $\\triangle DAE$（$\\angle A = 90^{\\circ}$）由畢氏定理（3-4-5 比例）得斜邊 $DE = 5k$。",
+          en: "Let $BE = k$. From $AE = 3BE$, $AE = 3k$, and square sides give $AB = AD = CD = BC = 4k$. By Pythagoras' theorem in right-angled $\\triangle DAE$ ($\\angle A = 90^{\\circ}$), hypotenuse $DE = 5k$.",
+        },
+        figureAction: {
+          "zh-HK": "聚焦左側直角 $\\triangle DAE$，標出 $3k$、$4k$、$5k$",
+          en: "Highlight right $\\triangle DAE$ with sides $3k$, $4k$, and $5k$",
+        },
+        highlightId: "h-rs-21q20-1",
+        calloutLabel: { "zh-HK": "正方形・畢氏 3-4-5", en: "Square · Pyth. 3-4-5" },
+        reasonChips: [
+          {
+            id: "rc-21q20-rs1",
+            label: { "zh-HK": "正方形性質 + 畢氏定理 (3k, 4k, 5k)", en: "prop. of square + Pyth. (3k, 4k, 5k)" },
+            highlightId: "h-rs-21q20-1",
+          },
+        ],
+        proofReasons: [
+          { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
+          { id: "pyth", zh: "畢氏定理", en: "Pyth. theorem" },
+        ],
+      },
+      {
+        id: "rs-21q20-2",
+        title: {
+          "zh-HK": "K 字一線三垂直：證 $\\triangle EBF \\sim \\triangle DAE$（AAA，比 $1 : 4$）",
+          en: "K-frame AAA similarity: $\\triangle EBF \\sim \\triangle DAE$ (ratio $1 : 4$)",
+        },
+        formula: {
+          "zh-HK": "∠B = ∠A = 90°，∠BEF + ∠AED = 90° ⟹ ∠BEF = ∠ADE ⟹ △EBF ∼ △DAE (AAA)，BE : AD = 1 : 4",
+          en: "∠B = ∠A = 90°, ∠BEF + ∠AED = 90° ⟹ ∠BEF = ∠ADE ⟹ △EBF ∼ △DAE (AAA), BE : AD = 1 : 4",
+        },
+        detail: {
+          "zh-HK": "在底邊直線 $AEB$ 上有三個直角頂於 $A, E, B$：由直線上的鄰角得 $\\angle BEF + \\angle AED = 90^{\\circ}$，而在直角 $\\triangle DAE$ 中 $\\angle ADE + \\angle AED = 90^{\\circ}$，故 $\\angle BEF = \\angle ADE$，證得 $\\triangle EBF \\sim \\triangle DAE$（AAA），相似比為 $BE : AD = k : 4k = 1 : 4$。",
+          en: "Along straight line $AEB$, $\\angle B = \\angle A = \\angle DEF = 90^{\\circ}$ gives $\\angle BEF + \\angle AED = 90^{\\circ} = \\angle ADE + \\angle AED$, so $\\angle BEF = \\angle ADE$. Thus $\\triangle EBF \\sim \\triangle DAE$ (AAA) with similarity ratio $BE : AD = 1 : 4$.",
+        },
+        figureAction: {
+          "zh-HK": "對比左右直角三角形 $\\triangle EBF$ 與 $\\triangle DAE$（相似比 $1 : 4$）",
+          en: "Compare right triangles $\\triangle EBF$ and $\\triangle DAE$ (scale ratio $1 : 4$)",
+        },
+        highlightId: "h-rs-21q20-2",
+        calloutLabel: { "zh-HK": "K 字相似・比 1:4", en: "K-similarity · 1:4" },
+        reasonChips: [
+          {
+            id: "rc-21q20-rs2",
+            label: { "zh-HK": "相似三角形 (AAA) · 比 1 : 4", en: "AAA similarity · 1 : 4" },
+            highlightId: "h-rs-21q20-2",
+          },
+        ],
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
+      },
+      {
+        id: "rs-21q20-3",
+        title: {
+          "zh-HK": "相似三角形對應邊定出 $BF, EF$ 與 $CF$",
+          en: "Corresponding sides of $\\sim \\triangle$s fix $BF$, $EF$, and $CF$",
+        },
+        formula: {
+          "zh-HK": "相似對應邊 ⟹ BF = 3k/4，EF = 5k/4；CF = BC − BF = 4k − 3k/4 = 13k/4",
+          en: "corr. sides, ∼ △s ⟹ BF = 3k/4, EF = 5k/4; CF = BC − BF = 4k − 3k/4 = 13k/4",
+        },
+        detail: {
+          "zh-HK": "按相似比 $1 : 4$ 將 $\\triangle DAE$ 的邊長 $AE = 3k$ 與 $DE = 5k$ 縮放，得 $BF = \\frac{3k}{4}$ 及 $EF = \\frac{5k}{4}$；再沿正方形右側邊相減得 $CF = BC - BF = 4k - \\frac{3k}{4} = \\frac{13k}{4}$，全圖邊長已完全統一用 $k$ 表示！",
+          en: "Scaling $AE = 3k$ and $DE = 5k$ by $1 : 4$ yields $BF = \\frac{3k}{4}$ and $EF = \\frac{5k}{4}$. Subtracting along square side $BC = 4k$ gives $CF = BC - BF = \\frac{13k}{4}$, completing the entire $k$-scale.",
+        },
+        figureAction: {
+          "zh-HK": "標出右側比例邊 $EF = 5k/4$、$BF = 3k/4$ 與 $CF = 13k/4$",
+          en: "Highlight $EF = 5k/4$, $BF = 3k/4$, and $CF = 13k/4$ on the right",
+        },
+        highlightId: "h-rs-21q20-3",
+        calloutLabel: { "zh-HK": "對應邊定比例尺", en: "corr. sides, ~ △s" },
+        reasonChips: [
+          {
+            id: "rc-21q20-rs3",
+            label: { "zh-HK": "相似三角形對應邊 (EF = 5k/4, CF = 13k/4)", en: "corr. sides, ∼ △s (EF = 5k/4, CF = 13k/4)" },
+            highlightId: "h-rs-21q20-3",
+          },
+        ],
+        proofReasons: [
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "設 $BE = k$，由 3-4-5 畢氏定理求斜邊 $DE = 5k$", en: "Let $BE = k$; $3$-$4$-$5$ Pythagoras gives $DE = 5k$" },
+        title: { "zh-HK": "利用 $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$ 解出 $k^2 = 8$", en: "Solve $k^2 = 8$ from $\\mathrm{Area}(\\triangle DEF) = 25\\text{ cm}^2$" },
         latex: [
-          "\\text{設 } BE = k,\\quad \\text{則 } AE = 3k,\\quad AD = AB = CD = BC = 4k",
-          "DE = \\sqrt{(3k)^2 + (4k)^2} = 5k \\quad (\\text{畢氏定理})",
+          "\\mathrm{Area}(\\triangle DEF) = \\dfrac{1}{2} \\cdot DE \\cdot EF = \\dfrac{1}{2}(5k)\\left(\\dfrac{5k}{4}\\right) = \\dfrac{25}{8}k^2",
+          "\\dfrac{25}{8}k^2 = 25 \\implies k^2 = 8",
         ],
         explanation: {
-          "zh-HK": "設最短段 $BE = k$，按 $AE = 3BE$ 得 $AE = 3k$ 及正方形邊長 $4k$；在直角 $\\triangle DAE$ 中利用畢氏定理（3-4-5 比）算出斜邊 $DE = 5k$。",
-          en: "Let $BE = k$, so $AE = 3k$ and square side is $4k$. By Pythagoras in right $\\triangle DAE$, $DE = 5k$.",
+          "zh-HK": "由比例尺已得 $DE = 5k$ 與 $EF = \\frac{5k}{4}$，配合 $\\angle DEF = 90^{\\circ}$ 代入已知面積 $25\\text{ cm}^2$，直接消去 $25$ 解出 $k^2 = 8$（不必開方求 $k$）。",
+          en: "With $\\angle DEF = 90^{\\circ}$ and $DE = 5k, EF = \\frac{5k}{4}$ from the scale, $\\frac{1}{2}(5k)(\\frac{5k}{4}) = \\frac{25}{8}k^2 = 25$ immediately gives $k^2 = 8$.",
         },
-        highlightId: "h-fwd-21q20-1",
+        highlightId: "h-fwd-21q20-4",
+        calloutLabel: { "zh-HK": "已知面積求 k", en: "area given, find k" },
         reasonChips: [
           {
-            id: "rc-21q20-f1",
-            label: { "zh-HK": "標出邊長 4k 與 DE = 5k", en: "Mark 4k & DE = 5k" },
-            highlightId: "h-fwd-21q20-1",
+            id: "rc-21q20-f4",
+            label: { "zh-HK": "△DEF = 25 cm² ⟹ k² = 8", en: "Area(△DEF) = 25 ⟹ k² = 8" },
+            highlightId: "h-fwd-21q20-4",
             derivedOverlay: {
-              segments: [
-                { a: "A", b: "D", tone: "derived", strokeHidden: true, label: "4k", labelOffset: [-18, 0] },
-                { a: "D", b: "E", tone: "derived", strokeHidden: true, label: "5k", labelOffset: [-16, 12] },
+              polygons: [
+                { points: ["D", "E", "F"], tone: "derived", strokeHidden: true, label: "25 cm²" },
               ],
             },
           },
@@ -1639,93 +1737,14 @@ export const WAVE_3_2021: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "證「K 字形」相似 $\\triangle EBF \\sim \\triangle DAE$（AAA）", en: "Prove K-frame similarity $\\triangle EBF \\sim \\triangle DAE$ (AAA)" },
+        title: { "zh-HK": "代入 $k^2 = 8$ 求目標 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$", en: "Substitute $k^2 = 8$ to conclude $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$" },
         latex: [
-          "\\angle AED + \\angle BEF = 180^{\\circ} - 90^{\\circ} = 90^{\\circ}",
-          "\\angle AED + \\angle ADE = 90^{\\circ} \\implies \\angle BEF = \\angle ADE",
-          "\\therefore \\triangle EBF \\sim \\triangle DAE \\quad (\\text{AAA},\\ \\text{相似比 } k : 4k = 1 : 4)",
-        ],
-        explanation: {
-          "zh-HK": "沿直線 $AEB$ 檢查互餘角關係，推得兩直角三角形對應銳角相等，故 $\\triangle EBF \\sim \\triangle DAE$（AAA），邊長縮放比例為 $\\frac{BE}{DA} = \\frac{1}{4}$。",
-          en: "Complementary angles along $AEB$ show $\\angle BEF = \\angle ADE$, proving $\\triangle EBF \\sim \\triangle DAE$ (AAA) with scale factor $BE / DA = 1/4$.",
-        },
-        highlightId: "h-fwd-21q20-2",
-        reasonChips: [
-          {
-            id: "rc-21q20-f2",
-            label: { "zh-HK": "相似直角 △EBF ~ △DAE", en: "Similar △EBF ~ △DAE" },
-            highlightId: "h-fwd-21q20-2",
-            derivedOverlay: {
-              angles: [
-                { vertex: "D", arm1: "A", arm2: "E", tone: "derived", doubleArc: true, radius: 34 },
-                { vertex: "E", arm1: "B", arm2: "F", tone: "derived", doubleArc: true, radius: 26 },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        step: 3,
-        title: { "zh-HK": "由相似比 $1 : 4$ 求出 $BF = \\frac{3k}{4}$ 與 $EF = \\frac{5k}{4}$", en: "Scale sides ($1:4$) to get $BF = \\frac{3k}{4}$ & $EF = \\frac{5k}{4}$" },
-        latex: [
-          "BF = \\dfrac{1}{4} AE = \\dfrac{3k}{4},\\qquad EF = \\dfrac{1}{4} DE = \\dfrac{5k}{4}",
-        ],
-        explanation: {
-          "zh-HK": "把大直角 $\\triangle DAE$ 的邊長 $AE = 3k$ 與斜邊 $DE = 5k$ 各自乘以 $\\frac{1}{4}$，立刻得到右側小三角形的 $BF = \\frac{3k}{4}$ 與 $EF = \\frac{5k}{4}$。",
-          en: "Multiply $AE = 3k$ and $DE = 5k$ by the $1/4$ ratio to obtain $BF = \\frac{3k}{4}$ and $EF = \\frac{5k}{4}$.",
-        },
-        highlightId: "h-fwd-21q20-3",
-        reasonChips: [
-          {
-            id: "rc-21q20-f3",
-            label: { "zh-HK": "標出 BF = 3k/4 與 EF = 5k/4", en: "Mark 3k/4 & 5k/4" },
-            highlightId: "h-fwd-21q20-3",
-            derivedOverlay: {
-              segments: [
-                { a: "B", b: "F", tone: "derived", strokeHidden: true, label: "3k/4", labelOffset: [24, 2] },
-                { a: "E", b: "F", tone: "derived", strokeHidden: true, label: "5k/4", labelOffset: [-14, -14] },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        step: 4,
-        title: { "zh-HK": "利用 $\\mathrm{Area}(\\triangle DEF) = 25$ 解出 $k^2 = 8$", en: "Solve $k^2 = 8$ from $\\mathrm{Area}(\\triangle DEF) = 25$" },
-        latex: [
-          "\\mathrm{Area}(\\triangle DEF) = \\dfrac{1}{2} \\cdot DE \\cdot EF = \\dfrac{1}{2}(5k)\\left(\\dfrac{5k}{4}\\right) = \\dfrac{25}{8}k^2",
-          "\\dfrac{25}{8}k^2 = 25 \\implies k^2 = 8",
-        ],
-        explanation: {
-          "zh-HK": "由於 $\\angle DEF = 90^{\\circ}$，把兩直角邊 $5k$ 與 $\\frac{5k}{4}$ 代入三角形面積公式等於 $25$，秒消 $25$ 直接算出 $k^2 = 8$。",
-          en: "With $\\angle DEF = 90^{\\circ}$, $\\frac{1}{2}(5k)(\\frac{5k}{4}) = \\frac{25}{8}k^2 = 25$ immediately gives $k^2 = 8$.",
-        },
-        highlightId: "h-fwd-21q20-4",
-        calloutLabel: { "zh-HK": "已知面積求 k", en: "area given, find k" },
-        reasonChips: [
-          {
-            id: "rc-21q20-f4",
-            label: { "zh-HK": "面積 25 解出 k² = 8", en: "Area 25 → k² = 8" },
-            highlightId: "h-fwd-21q20-4",
-            derivedOverlay: {
-              polygons: [
-                { points: ["D", "E", "F"], tone: "derived", strokeHidden: true, fillHidden: true, label: "k² = 8" },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        step: 5,
-        title: { "zh-HK": "算出 $CF = \\frac{13k}{4}$ 並求目標 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$", en: "Compute $CF = \\frac{13k}{4}$ and conclude $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$" },
-        latex: [
-          "CF = BC - BF = 4k - \\dfrac{3k}{4} = \\dfrac{13k}{4}",
           "\\mathrm{Area}(\\triangle CDF) = \\dfrac{1}{2} \\cdot CD \\cdot CF = \\dfrac{1}{2}(4k)\\left(\\dfrac{13k}{4}\\right) = \\dfrac{13}{2}k^2",
           "\\mathrm{Area}(\\triangle CDF) = \\dfrac{13}{2}(8) = 52\\text{ cm}^2 \\quad (\\text{選 C})",
         ],
         explanation: {
-          "zh-HK": "將正方形邊長 $4k$ 減去 $BF = \\frac{3k}{4}$ 得高 $CF = \\frac{13k}{4}$，再代回第 4 步解出的 $k^2 = 8$，算得 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$（選 C）。",
-          en: "Subtracting $BF = \\frac{3k}{4}$ from $BC = 4k$ gives $CF = \\frac{13k}{4}$. With $k^2 = 8$, $\\mathrm{Area}(\\triangle CDF) = \\frac{13}{2}(8) = 52\\text{ cm}^2$ (Option C).",
+          "zh-HK": "在直角 $\\triangle CDF$（$\\angle C = 90^{\\circ}$）代入比例尺 $CD = 4k$ 與 $CF = \\frac{13k}{4}$，再代回第 1 步解出的 $k^2 = 8$，即算得 $\\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$（選 C）。",
+          en: "In right $\\triangle CDF$ ($\\angle C = 90^{\\circ}$), substitute $CD = 4k$, $CF = \\frac{13k}{4}$, and $k^2 = 8$ to obtain $\\mathrm{Area}(\\triangle CDF) = \\frac{13}{2}(8) = 52\\text{ cm}^2$ (Option C).",
         },
         highlightId: "h-fwd-21q20-5",
         calloutLabel: { "zh-HK": "面積公式", en: "area" },
@@ -1736,10 +1755,10 @@ export const WAVE_3_2021: LabPrototype[] = [
             highlightId: "h-fwd-21q20-5",
             derivedOverlay: {
               segments: [
-                { a: "C", b: "F", tone: "derived", strokeHidden: true, label: "13k/4", labelOffset: [26, 0] },
+                { a: "C", b: "F", tone: "secondary", strokeHidden: true, label: "13k/4", labelOffset: [26, 0] },
               ],
               polygons: [
-                { points: ["C", "D", "F"], tone: "target", strokeHidden: true, fillHidden: true, label: "52 cm²", labelOffset: [-16, -8] },
+                { points: ["C", "D", "F"], tone: "target", strokeHidden: true, label: "52 cm²", labelOffset: [-16, -8] },
               ],
             },
           },
@@ -1856,46 +1875,67 @@ export const WAVE_3_2021: LabPrototype[] = [
           { a: "E", b: "F", tone: "derived", label: "5k/4", labelOffset: [-14, -14] },
         ],
       },
-      "h-fwd-21q20-1": {
-        id: "h-fwd-21q20-1",
-        caption: { "zh-HK": "設 $BE = k$，正方形邊長 $4k$，畢氏定理得 $DE = 5k$", en: "Let $BE=k$, side $=4k$, Pythagoras gives $DE = 5k$" },
-        polygons: [{ points: ["D", "A", "E"], tone: "derived" }],
+      "h-rs-21q20-1": {
+        id: "h-rs-21q20-1",
+        caption: {
+          "zh-HK": "設 $BE = k$：正方形邊長 $4k$，直角 $\\triangle DAE$ 邊長為 $3k, 4k, 5k$",
+          en: "Let $BE = k$: square side $4k$ and right $\\triangle DAE$ sides $3k, 4k, 5k$",
+        },
+        polygons: [{ points: ["D", "A", "E"], tone: "secondary" }],
         segments: [
+          { a: "A", b: "E", tone: "primary", label: "3k", labelOffset: [0, -14] },
+          { a: "E", b: "B", tone: "primary", label: "k", labelOffset: [0, 18] },
           { a: "A", b: "D", tone: "secondary", label: "4k", labelOffset: [-18, 0] },
-          { a: "D", b: "E", tone: "derived", label: "5k", labelOffset: [-16, 12] },
+          { a: "D", b: "E", tone: "secondary", label: "5k", labelOffset: [-16, 12] },
         ],
+        angles: [{ vertex: "A", arm1: "B", arm2: "D", tone: "primary", rightAngle: true, radius: 13 }],
       },
-      "h-fwd-21q20-2": {
-        id: "h-fwd-21q20-2",
-        caption: { "zh-HK": "K 字相似 $\\triangle EBF \\sim \\triangle DAE$（AAA，$1:4$）", en: "$\\triangle EBF \\sim \\triangle DAE$ (AAA, $1:4$)" },
+      "h-rs-21q20-2": {
+        id: "h-rs-21q20-2",
+        caption: {
+          "zh-HK": "K 字相似 $\\triangle EBF \\sim \\triangle DAE$（AAA），對應邊比 $BE : AD = 1 : 4$",
+          en: "K-frame $\\triangle EBF \\sim \\triangle DAE$ (AAA) with ratio $BE : AD = 1 : 4$",
+        },
         polygons: [
-          { points: ["D", "A", "E"], tone: "secondary" },
-          { points: ["E", "B", "F"], tone: "derived" },
+          { points: ["D", "A", "E"], tone: "primary" },
+          { points: ["E", "B", "F"], tone: "secondary" },
         ],
         angles: [
-          { vertex: "D", arm1: "A", arm2: "E", tone: "derived", doubleArc: true, radius: 34 },
-          { vertex: "E", arm1: "B", arm2: "F", tone: "derived", doubleArc: true, radius: 26 },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "secondary", doubleArc: true, radius: 34 },
+          { vertex: "E", arm1: "B", arm2: "F", tone: "secondary", doubleArc: true, radius: 26 },
         ],
       },
-      "h-fwd-21q20-3": {
-        id: "h-fwd-21q20-3",
-        caption: { "zh-HK": "按比縮放 $1/4$：$BF = 3k/4$、$EF = 5k/4$", en: "Scale $1/4$: $BF = 3k/4$ and $EF = 5k/4$" },
-        polygons: [{ points: ["E", "B", "F"], tone: "derived" }],
+      "h-rs-21q20-3": {
+        id: "h-rs-21q20-3",
+        caption: {
+          "zh-HK": "對應邊比例得 $BF = 3k/4$、$EF = 5k/4$，進而 $CF = 13k/4$",
+          en: "Corresponding sides give $BF = 3k/4$, $EF = 5k/4$, and $CF = 13k/4$",
+        },
+        polygons: [{ points: ["E", "B", "F"], tone: "secondary" }],
         segments: [
-          { a: "B", b: "F", tone: "derived", label: "3k/4", labelOffset: [24, 2] },
-          { a: "E", b: "F", tone: "derived", label: "5k/4", labelOffset: [-14, -14] },
+          { a: "B", b: "F", tone: "secondary", label: "3k/4", labelOffset: [24, 2] },
+          { a: "E", b: "F", tone: "secondary", label: "5k/4", labelOffset: [-14, -14] },
+          { a: "C", b: "F", tone: "primary", label: "13k/4", labelOffset: [26, 0] },
+          { a: "C", b: "D", tone: "primary", label: "4k", labelOffset: [0, -14] },
         ],
       },
       "h-fwd-21q20-4": {
         id: "h-fwd-21q20-4",
-        caption: { "zh-HK": "$\\frac{1}{2}(5k)(5k/4) = 25 \\implies k^2 = 8$", en: "$\\frac{1}{2}(5k)(5k/4) = 25 \\implies k^2 = 8$" },
-        polygons: [{ points: ["D", "E", "F"], tone: "derived", label: "k² = 8" }],
+        caption: { "zh-HK": "$\\mathrm{Area}(\\triangle DEF) = \\frac{1}{2}(5k)(5k/4) = 25 \\implies k^2 = 8$", en: "$\\mathrm{Area}(\\triangle DEF) = \\frac{1}{2}(5k)(5k/4) = 25 \\implies k^2 = 8$" },
+        polygons: [{ points: ["D", "E", "F"], tone: "derived", label: "25 cm²" }],
+        segments: [
+          { a: "D", b: "E", tone: "secondary", label: "5k", labelOffset: [-16, 12] },
+          { a: "E", b: "F", tone: "secondary", label: "5k/4", labelOffset: [-14, -14] },
+        ],
       },
       "h-fwd-21q20-5": {
         id: "h-fwd-21q20-5",
-        caption: { "zh-HK": "$CF = 13k/4 \\implies \\mathrm{Area}(\\triangle CDF) = 52\\text{ cm}^2$", en: "$CF = 13k/4 \\implies 52\\text{ cm}^2$" },
+        caption: { "zh-HK": "$\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2}(4k)(13k/4) = 52\\text{ cm}^2$", en: "$\\mathrm{Area}(\\triangle CDF) = \\frac{1}{2}(4k)(13k/4) = 52\\text{ cm}^2$" },
         polygons: [{ points: ["C", "D", "F"], tone: "target", label: "52 cm²", labelOffset: [-16, -8] }],
-        segments: [{ a: "C", b: "F", tone: "derived", label: "13k/4", labelOffset: [26, 0] }],
+        segments: [
+          { a: "C", b: "D", tone: "secondary", label: "4k", labelOffset: [0, -14] },
+          { a: "C", b: "F", tone: "secondary", label: "13k/4", labelOffset: [26, 0] },
+        ],
       },
     },
   },

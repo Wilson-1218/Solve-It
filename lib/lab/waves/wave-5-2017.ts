@@ -956,6 +956,8 @@ export const WAVE_5_2017: LabPrototype[] = [
     questionId: "dse-2017-p2-q16",
     wave: 5,
     topicIds: ["jr-22", "jr-23"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 5 · 雙平行四邊形：蝴蝶＋母子相似面積差（Section A）",
       en: "Wave 5 · Twin Parallelograms: Butterfly + Nested Similarity (Section A)",
@@ -1266,73 +1268,124 @@ export const WAVE_5_2017: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-17q16-1",
+        title: {
+          "zh-HK": "雙平行四邊形對邊搬運比例：$DF = 2k$、$AF = 3k$",
+          en: "Opposite sides of both //grams give $DF = 2k$ & $AF = 3k$",
+        },
+        formula: {
+          "zh-HK": "BE = 2k, EC = 3k ⟹ BC = AD = 5k；DF = BE = 2k ⟹ AF = 3k",
+          en: "BE = 2k, EC = 3k ⟹ BC = AD = 5k; DF = BE = 2k ⟹ AF = 3k",
+        },
+        detail: {
+          "zh-HK":
+            "由 $BE : EC = 2 : 3$，設 $BE = 2k$、$EC = 3k$。由平行四邊形 $ABCD$ 對邊相等得 $BC = AD = 5k$；再由平行四邊形 $BEDF$ 對邊相等得 $DF = BE = 2k$，相減即鎖定頂邊分段 $AF = AD - DF = 3k$。",
+          en: "Set $BE = 2k$ and $EC = 3k$. Opposite sides of //gram $ABCD$ give $BC = AD = 5k$, and opp. sides of //gram $BEDF$ give $DF = BE = 2k$, leaving $AF = AD - DF = 3k$.",
+        },
+        figureAction: {
+          "zh-HK": "把底邊比例搬到頂邊，標出 $DF = 2k$ 與 $AF = 3k$",
+          en: "Transfer base parts to the top edge: $DF = 2k$ and $AF = 3k$",
+        },
+        highlightId: "h-rs-17q16-1",
+        calloutOffset: [44, 95],
+        proofReasons: [
+          { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-17q16-rs1",
+            label: { "zh-HK": "雙平行四邊形對邊 (DF : AF = 2 : 3)", en: "opp. sides of //grams (DF : AF = 2 : 3)" },
+            highlightId: "h-rs-17q16-1",
+          },
+        ],
+      },
+      {
+        id: "rs-17q16-2",
+        title: {
+          "zh-HK": "蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$（AAA）得 $FG : BG = 3 : 5$",
+          en: "Hourglass $\\triangle AFG \\sim \\triangle CBG$ (AAA) gives $FG : BG = 3 : 5$",
+        },
+        formula: {
+          "zh-HK": "AD // BC ⟹ △AFG ∼ △CBG (AAA) ⟹ FG : BG = AF : CB = 3 : 5",
+          en: "AD // BC ⟹ △AFG ∼ △CBG (AAA) ⟹ FG : BG = AF : CB = 3 : 5",
+        },
+        detail: {
+          "zh-HK":
+            "因平行四邊形 $ABCD$ 對邊平行 $AD // BC$，交點 $G$ 處形成蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$（AAA）。由相似三角形對應邊比例，立即鎖定線段 $BF$ 上的分段比 $FG : BG = AF : CB = 3k : 5k = 3 : 5$。",
+          en: "Since $AD // BC$ in //gram $ABCD$, hourglass $\\triangle AFG \\sim \\triangle CBG$ (AAA) gives corr. sides $FG : BG = AF : CB = 3k : 5k = 3 : 5$ along $BF$.",
+        },
+        figureAction: {
+          "zh-HK": "在交點 $G$ 兩側標出 $FG : BG = 3 : 5$",
+          en: "Mark $FG : BG = 3 : 5$ across hourglass intersection $G$",
+        },
+        highlightId: "h-rs-17q16-2",
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-17q16-rs2",
+            label: { "zh-HK": "蝴蝶相似 (AAA)：FG : BG = 3 : 5", en: "AAA hourglass: FG : BG = 3 : 5" },
+            highlightId: "h-rs-17q16-2",
+          },
+        ],
+      },
+      {
+        id: "rs-17q16-3",
+        title: {
+          "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3 : 5$）與面積補減藍圖",
+          en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($3 : 5$) & Subtraction Blueprint",
+        },
+        formula: {
+          "zh-HK": "BF // DE ⟹ △AFG ∼ △ADH (AAA)，AF : AD = 3 : 5；Area(DFGH) = Area(△ADH) − Area(△AFG)",
+          en: "BF // DE ⟹ △AFG ∼ △ADH (AAA), AF : AD = 3 : 5; Area(DFGH) = Area(△ADH) − Area(△AFG)",
+        },
+        detail: {
+          "zh-HK":
+            "由平行四邊形 $BEDF$ 對邊平行 $BF // DE$（即 $FG // DH$），得母子相似 $\\triangle AFG \\sim \\triangle ADH$（AAA），對應邊比為 $AF : AD = 3k : 5k = 3 : 5$。目標四邊形正好是大減小：$\\mathrm{Area}(DFGH) = \\mathrm{Area}(\\triangle ADH) - \\mathrm{Area}(\\triangle AFG)$。",
+          en: "Since $BF // DE$ (i.e. $FG // DH$) in //gram $BEDF$, nested $\\triangle AFG \\sim \\triangle ADH$ (AAA) has side ratio $AF : AD = 3k : 5k = 3 : 5$, and target $\\mathrm{Area}(DFGH) = \\mathrm{Area}(\\triangle ADH) - \\mathrm{Area}(\\triangle AFG)$.",
+        },
+        figureAction: {
+          "zh-HK": "鎖定母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3 : 5$）及補減路徑 $\\triangle ADH - \\triangle AFG$",
+          en: "Lock nested $\\triangle AFG \\sim \\triangle ADH$ ($3 : 5$) and subtraction $DFGH = \\triangle ADH - \\triangle AFG$",
+        },
+        highlightId: "h-rs-17q16-3",
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-17q16-rs3",
+            label: { "zh-HK": "母子相似 (AF : AD = 3 : 5)＋面積補減", en: "nested AAA (3 : 5) + subtraction" },
+            highlightId: "h-rs-17q16-3",
+          },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "由雙平行四邊形對邊求頂邊分段 $DF = 2$ 份、$AF = 3$ 份", en: "Opposite sides of both parallelograms give $DF = 2$ parts & $AF = 3$ parts" },
-        latex: [
-          "BC = AD = 2 + 3 = 5\\text{ 份} \\quad (\\text{平行四邊形對邊})",
-          "DF = BE = 2\\text{ 份} \\implies AF = AD - DF = 5 - 2 = 3\\text{ 份}",
-        ],
-        explanation: {
-          "zh-HK": "由平行四邊形 $ABCD$ 與 $BEDF$ 對邊相等，把底邊比例 $2:3$ 搬到頂邊得 $DF = 2$ 份、$AF = 3$ 份。",
-          en: "Opposite sides of parallelograms $ABCD$ and $BEDF$ give $AD = 5$ parts, $DF = BE = 2$ parts, and $AF = 3$ parts.",
+        title: {
+          "zh-HK": "同高・底比 $3:5$（沿 $BF$）：求得 $\\mathrm{Area}(\\triangle AFG) = 81\\text{ cm}^2$",
+          en: "Equal heights ($3:5$ along $BF$): $\\mathrm{Area}(\\triangle AFG) = 81\\text{ cm}^2$",
         },
-        highlightId: "h-fwd-17q16-1",
-        calloutOffset: [44, 95],
-        reasonChips: [
-          {
-            id: "rc-17q16-f1",
-            label: { "zh-HK": "平行四邊形對邊 (DF:FA = 2:3)", en: "opp. sides of //gram (2:3)" },
-            highlightId: "h-fwd-17q16-1",
-            derivedOverlay: {
-              segments: [
-                { a: "D", b: "F", tone: "derived", strokeHidden: true, label: "2", labelOffset: [0, -14] },
-                { a: "F", b: "A", tone: "derived", strokeHidden: true, label: "3", labelOffset: [0, -14] },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        step: 2,
-        title: { "zh-HK": "由蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$ 得比例 $FG : BG = 3 : 5$", en: "Butterfly $\\triangle AFG \\sim \\triangle CBG$ gives $FG : BG = 3 : 5$" },
-        latex: [
-          "\\triangle AFG \\sim \\triangle CBG \\quad (\\text{AAA，因 } AF \\parallel CB)",
-          "\\therefore \\dfrac{FG}{BG} = \\dfrac{AF}{CB} = \\dfrac{3}{5}",
-        ],
+        latex: "\\mathrm{Area}(\\triangle AFG) = \\mathrm{Area}(\\triangle ABG) \\times \\dfrac{FG}{BG} = 135 \\times \\dfrac{3}{5} = 81\\text{ cm}^2 \\quad (\\text{同高三角形面積比})",
         explanation: {
-          "zh-HK": "因 $AF \\parallel CB$，蝴蝶相似直接給出線段 $BF$ 上的分段比 $FG : BG = 3 : 5$。",
-          en: "Since $AF \\parallel CB$, butterfly $\\triangle AFG \\sim \\triangle CBG$ (AAA) yields $FG : BG = 3 : 5$.",
-        },
-        highlightId: "h-fwd-17q16-2",
-        reasonChips: [
-          {
-            id: "rc-17q16-f2",
-            label: { "zh-HK": "蝴蝶相似 (AAA，3 : 5)", en: "AAA butterfly (3 : 5)" },
-            highlightId: "h-fwd-17q16-2",
-            derivedOverlay: {
-              segments: [
-                { a: "F", b: "G", tone: "derived", strokeHidden: true, label: "3", labelOffset: [-12, 4] },
-                { a: "G", b: "B", tone: "derived", strokeHidden: true, label: "5", labelOffset: [-12, 4] },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        step: 3,
-        title: { "zh-HK": "沿 $BF$ 用同高比求得 $\\mathrm{Area}(\\triangle AFG) = 81\\text{ cm}^2$", en: "Equal-height ratio along $BF$ gives $\\mathrm{Area}(\\triangle AFG) = 81\\text{ cm}^2$" },
-        latex: "\\mathrm{Area}(\\triangle AFG) = \\mathrm{Area}(\\triangle ABG) \\times \\dfrac{FG}{BG} = 135 \\times \\dfrac{3}{5} = 81\\text{ cm}^2 \\quad (\\text{同高面積比})",
-        explanation: {
-          "zh-HK": "$\\triangle AFG$ 與 $\\triangle ABG$ 共頂點 $A$（同高），底邊比 $FG : BG = 3 : 5$，立得 $\\mathrm{Area}(\\triangle AFG) = 81\\text{ cm}^2$。",
+          "zh-HK":
+            "$\\triangle AFG$ 與 $\\triangle ABG$ 共頂點 $A$（同高），沿 $BF$ 的底邊比 $FG : BG = 3 : 5$，立得 $\\mathrm{Area}(\\triangle AFG) = 81\\text{ cm}^2$。",
           en: "Sharing height from $A$ along $BF$ with $FG : BG = 3 : 5$, $\\mathrm{Area}(\\triangle AFG) = 135 \\times \\frac{3}{5} = 81\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-17q16-3",
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
         reasonChips: [
           {
-            id: "rc-17q16-f3",
-            label: { "zh-HK": "同高三角形面積比 (81 cm²)", en: "equal heights (81 cm²)" },
+            id: "rc-17q16-f1",
+            label: { "zh-HK": "同高・底比 3:5 → △AFG = 81 cm²", en: "equal heights 3:5 (81 cm²)" },
             highlightId: "h-fwd-17q16-3",
             derivedOverlay: {
               polygons: [
@@ -1343,21 +1396,25 @@ export const WAVE_5_2017: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
-        title: { "zh-HK": "由母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3:5$）放大求 $\\mathrm{Area}(\\triangle ADH) = 225\\text{ cm}^2$", en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($3:5$) gives $\\mathrm{Area}(\\triangle ADH) = 225\\text{ cm}^2$" },
-        latex: [
-          "\\triangle AFG \\sim \\triangle ADH \\quad (\\text{AAA，因 } FG \\parallel DH)",
-          "\\mathrm{Area}(\\triangle ADH) = 81 \\times \\left(\\dfrac{AD}{AF}\\right)^2 = 81 \\times \\left(\\dfrac{5}{3}\\right)^2 = 225\\text{ cm}^2",
-        ],
+        step: 2,
+        title: {
+          "zh-HK": "相似・面積比 $3:5$：放大求 $\\mathrm{Area}(\\triangle ADH) = 225\\text{ cm}^2$",
+          en: "Similar area ratio ($3:5$): scale to $\\mathrm{Area}(\\triangle ADH) = 225\\text{ cm}^2$",
+        },
+        latex: "\\mathrm{Area}(\\triangle ADH) = 81 \\times \\left(\\dfrac{AD}{AF}\\right)^2 = 81 \\times \\left(\\dfrac{5}{3}\\right)^2 = 225\\text{ cm}^2 \\quad (\\text{相似三角形面積比})",
         explanation: {
-          "zh-HK": "由 $BF \\parallel DE$ 得母子相似，邊比 $AF : AD = 3 : 5$，面積比為 $9 : 25$，放大得 $\\mathrm{Area}(\\triangle ADH) = 225\\text{ cm}^2$。",
-          en: "Since $FG \\parallel DH$, nested similarity ($3:5$) gives area ratio $9:25$, so $\\mathrm{Area}(\\triangle ADH) = 81 \\times \\frac{25}{9} = 225\\text{ cm}^2$.",
+          "zh-HK":
+            "由母子相似 $\\triangle AFG \\sim \\triangle ADH$，對應邊比 $AF : AD = 3 : 5$ 得面積比 $9 : 25$，放大即得 $\\mathrm{Area}(\\triangle ADH) = 225\\text{ cm}^2$。",
+          en: "From nested $\\triangle AFG \\sim \\triangle ADH$ with side ratio $3 : 5$, the area ratio is $9 : 25$, giving $\\mathrm{Area}(\\triangle ADH) = 81 \\times \\frac{25}{9} = 225\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-17q16-4",
+        proofReasons: [
+          { id: "area-ratio-sim", zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
+        ],
         reasonChips: [
           {
-            id: "rc-17q16-f4",
-            label: { "zh-HK": "相似三角形面積比 (△ADH = 225)", en: "ratio of areas (225 cm²)" },
+            id: "rc-17q16-f2",
+            label: { "zh-HK": "相似・面積比 3:5 → △ADH = 225 cm²", en: "similar area ratio 3:5 (225 cm²)" },
             highlightId: "h-fwd-17q16-4",
             derivedOverlay: {
               polygons: [
@@ -1368,18 +1425,22 @@ export const WAVE_5_2017: LabPrototype[] = [
         ],
       },
       {
-        step: 5,
-        title: { "zh-HK": "相減得出四邊形 $\\mathrm{Area}(DFGH) = 144\\text{ cm}^2$", en: "Subtract to conclude $\\mathrm{Area}(DFGH) = 144\\text{ cm}^2$" },
+        step: 3,
+        title: {
+          "zh-HK": "面積補減：得出四邊形 $\\mathrm{Area}(DFGH) = 144\\text{ cm}^2$",
+          en: "Area subtraction: conclude $\\mathrm{Area}(DFGH) = 144\\text{ cm}^2$",
+        },
         latex: "\\mathrm{Area}(DFGH) = \\mathrm{Area}(\\triangle ADH) - \\mathrm{Area}(\\triangle AFG) = 225 - 81 = 144\\text{ cm}^2 \\quad (\\text{選 D})",
         explanation: {
-          "zh-HK": "從大三角形 $\\triangle ADH = 225$ 減去右上小角 $\\triangle AFG = 81$，得出目標四邊形面積為 $144\\text{ cm}^2$（選 D）。",
+          "zh-HK":
+            "從大三角形 $\\triangle ADH = 225$ 減去右上小角 $\\triangle AFG = 81$，得出目標四邊形面積為 $144\\text{ cm}^2$（選 D）。",
           en: "Subtracting $\\triangle AFG = 81$ from $\\triangle ADH = 225$ leaves $\\mathrm{Area}(DFGH) = 144\\text{ cm}^2$ (Option D).",
         },
         highlightId: "h-fwd-17q16-5",
         reasonChips: [
           {
-            id: "rc-17q16-f5",
-            label: { "zh-HK": "225 − 81 = 144 cm²", en: "225 − 81 = 144 cm²" },
+            id: "rc-17q16-f3",
+            label: { "zh-HK": "面積補減：225 − 81 = 144 cm²", en: "area subtraction: 225 − 81 = 144 cm²" },
             highlightId: "h-fwd-17q16-5",
             derivedOverlay: {
               polygons: [
@@ -1453,6 +1514,38 @@ export const WAVE_5_2017: LabPrototype[] = [
         polygons: [
           { points: ["D", "F", "G", "H"], tone: "target", label: "?" },
           { points: ["A", "F", "G"], tone: "secondary", dashed: true, label: "扣去 △AFG" },
+        ],
+      },
+      "h-rs-17q16-1": {
+        id: "h-rs-17q16-1",
+        caption: { "zh-HK": "雙平行四邊形對邊：$DF = 2k$、$AF = 3k$（$AD = 5k$）", en: "Opposite sides of //grams: $DF = 2k$, $AF = 3k$ ($AD = 5k$)" },
+        segments: [
+          { a: "D", b: "F", tone: "secondary", label: "2k", labelOffset: [0, -14] },
+          { a: "F", b: "A", tone: "secondary", label: "3k", labelOffset: [0, -14] },
+        ],
+      },
+      "h-rs-17q16-2": {
+        id: "h-rs-17q16-2",
+        caption: { "zh-HK": "蝴蝶相似 $\\triangle AFG \\sim \\triangle CBG$（$3 : 5$）得 $FG : BG = 3 : 5$", en: "Hourglass $\\triangle AFG \\sim \\triangle CBG$ ($3 : 5$) gives $FG : BG = 3 : 5$" },
+        polygons: [
+          { points: ["A", "F", "G"], tone: "primary" },
+          { points: ["C", "B", "G"], tone: "secondary" },
+        ],
+        segments: [
+          { a: "F", b: "G", tone: "auxiliary", label: "3", labelOffset: [-12, 4] },
+          { a: "G", b: "B", tone: "auxiliary", label: "5", labelOffset: [-12, 4] },
+        ],
+      },
+      "h-rs-17q16-3": {
+        id: "h-rs-17q16-3",
+        caption: { "zh-HK": "母子相似 $\\triangle AFG \\sim \\triangle ADH$（$3 : 5$），且 $DFGH = \\triangle ADH - \\triangle AFG$", en: "Nested $\\triangle AFG \\sim \\triangle ADH$ ($3 : 5$) & $DFGH = \\triangle ADH - \\triangle AFG$" },
+        polygons: [
+          { points: ["A", "D", "H"], tone: "secondary" },
+          { points: ["A", "F", "G"], tone: "primary", dashed: true },
+        ],
+        segments: [
+          { a: "F", b: "G", tone: "auxiliary", parallelCount: 1 },
+          { a: "D", b: "H", tone: "auxiliary", parallelCount: 1 },
         ],
       },
       "h-fwd-17q16-1": {

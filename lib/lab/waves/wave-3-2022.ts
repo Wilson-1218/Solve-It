@@ -1167,6 +1167,8 @@ export const WAVE_3_2022: LabPrototype[] = [
     questionId: "dse-2022-p2-q17",
     wave: 3,
     topicIds: ["jr-22"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 3 · 共頂點同高面積比與分份法（Section A）",
       en: "Wave 3 · Equal-Height Area Ratios (Section A)",
@@ -1452,20 +1454,88 @@ export const WAVE_3_2022: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-22q17-1",
+        title: {
+          "zh-HK": "連對角線 $PN$，沿 $PQ$ 建立同高面積比 $6 : 5$",
+          en: "Draw diagonal $PN$ and set equal-height ratio $6 : 5$ along $PQ$",
+        },
+        formula: {
+          "zh-HK": "連 PN；MQ : MP = 6 : 5 ⟹ Area(△MNQ) : Area(△MNP) = 6 : 5（△PQN = 11 份）",
+          en: "Draw PN; MQ : MP = 6 : 5 ⟹ Area(△MNQ) : Area(△MNP) = 6 : 5 (△PQN = 11 parts)",
+        },
+        detail: {
+          "zh-HK": "連接輔助對角線 $PN$，將四邊形 $MNRP$ 分割成 $\\triangle MNP$ 與 $\\triangle PNR$。沿邊 $PQ$ 看，$\\triangle MNQ$ 與 $\\triangle MNP$ 共頂點 $N$（同高），故面積比等於底邊比 $MQ : MP = 6 : 5$，合併 $\\triangle PQN$ 共佔 $11$ 份。",
+          en: "Draw auxiliary diagonal $PN$ to split quadrilateral $MNRP$ into $\\triangle MNP$ and $\\triangle PNR$. Along $PQ$, $\\triangle MNQ$ and $\\triangle MNP$ share vertex $N$ (equal height), so $\\mathrm{Area}(\\triangle MNQ) : \\mathrm{Area}(\\triangle MNP) = MQ : MP = 6 : 5$, giving $\\triangle PQN = 11$ parts.",
+        },
+        figureAction: {
+          "zh-HK": "連輔助線 $PN$，沿 $PQ$ 標出 $MQ = 6$、$MP = 5$ 及兩塊同高三角形",
+          en: "Draw $PN$ and highlight $MQ = 6$, $MP = 5$ along $PQ$ with the two equal-height triangles",
+        },
+        highlightId: "h-rs-22q17-1",
+        calloutLabel: { "zh-HK": "連 PN・同高底比 6:5", en: "Draw PN · equal heights 6:5" },
+        reasonChips: [
+          {
+            id: "rc-22q17-rs1",
+            label: { "zh-HK": "連 PN + 同高面積比 (6 : 5)", en: "Draw PN + equal heights (6 : 5)" },
+            highlightId: "h-rs-22q17-1",
+          },
+        ],
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
+        unlockAuxOps: [
+          { op: "addSegment", a: "P", b: "N", role: "solution", solutionStep: 1 },
+        ],
+      },
+      {
+        id: "rs-22q17-2",
+        title: {
+          "zh-HK": "沿 $QR$ 通分統一三區比例尺 $18 : 15 : 44$",
+          en: "Unify the 3-region ratio scale $18 : 15 : 44$ along $QR$",
+        },
+        formula: {
+          "zh-HK": "QN : NR = 3 : 4（×3 令 △PQN = 33 份）⟹ Area(△MNQ) : Area(△MNP) : Area(△PNR) = 18 : 15 : 44；Area(MNRP) = Area(△MNP) + Area(△PNR)",
+          en: "QN : NR = 3 : 4 (×3 so △PQN = 33 parts) ⟹ Area(△MNQ) : Area(△MNP) : Area(△PNR) = 18 : 15 : 44; Area(MNRP) = Area(△MNP) + Area(△PNR)",
+        },
+        detail: {
+          "zh-HK": "沿底邊 $QR$，$\\triangle PQN$ 與 $\\triangle PNR$ 共頂點 $P$（同高），面積比為 $QN : NR = 3 : 4$。將 $6 : 5$ 放大 $3$ 倍使 $\\triangle PQN = 33$ 份可被 $3$ 整除，即時統一無量綱面積比例尺 $\\mathrm{Area}(\\triangle MNQ) : \\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle PNR) = 18 : 15 : 44$，且 $\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR)$。",
+          en: "Along base $QR$, $\\triangle PQN$ and $\\triangle PNR$ share vertex $P$ (equal height), so their area ratio is $QN : NR = 3 : 4$. Scaling $6 : 5$ by $3$ makes $\\triangle PQN = 33$ parts (divisible by $3$), yielding the unified ratio scale $\\mathrm{Area}(\\triangle MNQ) : \\mathrm{Area}(\\triangle MNP) : \\mathrm{Area}(\\triangle PNR) = 18 : 15 : 44$, with $\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR)$.",
+        },
+        figureAction: {
+          "zh-HK": "沿 $QR$ 對比 $3 : 4$，標出三塊三角形的份數比例 $18$ 份、$15$ 份、$44$ 份",
+          en: "Compare $3 : 4$ along $QR$ and mark dimensionless ratio parts $18$, $15$, and $44$ on the three triangles",
+        },
+        highlightId: "h-rs-22q17-2",
+        calloutLabel: { "zh-HK": "同高通分・3:4", en: "Equal heights · 3:4" },
+        reasonChips: [
+          {
+            id: "rc-22q17-rs2",
+            label: { "zh-HK": "沿 QR 同高通分 (18 : 15 : 44)", en: "Equal heights along QR (18 : 15 : 44)" },
+            highlightId: "h-rs-22q17-2",
+          },
+        ],
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "連輔助線 $PN$，按比例 $6:5$ 在圖中標出 $18m$ 與 $15m$", en: "Draw $PN$; mark $\\triangle MNQ = 18m$ & $\\triangle MNP = 15m$" },
+        title: { "zh-HK": "連輔助線 $PN$，按比例 $6:5$ 設 $\\triangle MNQ = 18m$、$\\triangle MNP = 15m$", en: "Draw $PN$; mark $\\triangle MNQ = 18m$ & $\\triangle MNP = 15m$" },
         latex: [
           "\\text{連 } PN \\text{，設 } \\mathrm{Area}(\\triangle MNQ) = 18m\\text{ cm}^2",
           "\\dfrac{\\mathrm{Area}(\\triangle MNP)}{\\mathrm{Area}(\\triangle MNQ)} = \\dfrac{PM}{MQ} = \\dfrac{5}{6} \\implies \\mathrm{Area}(\\triangle MNP) = 15m\\text{ cm}^2",
           "\\therefore \\mathrm{Area}(\\triangle PNQ) = 18m + 15m = 33m\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "連接 $P$ 與 $N$ 後，為了同時照顧接下來的 $3:4$ 整除，設 $\\triangle MNQ = 18m$；因 $\\triangle MNP$ 與 $\\triangle MNQ$ 共頂點 $N$ 同高，故 $\\triangle MNP = 15m$，合計 $\\triangle PNQ = 33m$。",
-          en: "Connect $PN$. To ensure clean divisibility by $3$ next, let $\\mathrm{Area}(\\triangle MNQ) = 18m$; sharing vertex $N$ gives $\\mathrm{Area}(\\triangle MNP) = 15m$ and $\\mathrm{Area}(\\triangle PNQ) = 33m$.",
+          "zh-HK": "沿已建立的比例尺，設 $\\triangle MNQ = 18m$；因 $\\triangle MNP$ 與 $\\triangle MNQ$ 共頂點 $N$ 同高（底比 $6:5$），故 $\\triangle MNP = 15m$，合計 $\\triangle PNQ = 33m$。",
+          en: "Using the ratio scale, let $\\mathrm{Area}(\\triangle MNQ) = 18m$; sharing vertex $N$ ($6:5$) gives $\\mathrm{Area}(\\triangle MNP) = 15m$ and $\\mathrm{Area}(\\triangle PNQ) = 33m$.",
         },
         highlightId: "h-fwd-22q17-1",
+        calloutLabel: { "zh-HK": "同高・底比 6:5", en: "Equal heights · 6:5" },
         reasonChips: [
           {
             id: "rc-22q17-f1",
@@ -1473,8 +1543,8 @@ export const WAVE_3_2022: LabPrototype[] = [
             highlightId: "h-fwd-22q17-1",
             derivedOverlay: {
               polygons: [
-                { points: ["M", "N", "Q"], tone: "derived", strokeHidden: true, fillHidden: true, label: "18m" },
-                { points: ["M", "N", "P"], tone: "derived", strokeHidden: true, fillHidden: true, label: "15m", labelOffset: [-8, 12] },
+                { points: ["M", "N", "Q"], tone: "derived", strokeHidden: true, label: "18m" },
+                { points: ["M", "N", "P"], tone: "secondary", strokeHidden: true, label: "15m", labelOffset: [-8, 12] },
               ],
             },
           },
@@ -1488,10 +1558,11 @@ export const WAVE_3_2022: LabPrototype[] = [
           "\\mathrm{Area}(\\triangle PNR) = 33m \\times \\dfrac{4}{3} = 44m\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "△PNQ 與 △PNR 共頂點 $P$ 同高，面積比等於底邊比 $QN : NR = 3 : 4$，由 $\\triangle PNQ = 33m$ 直接算得右側 $\\triangle PNR = 44m$。",
+          "zh-HK": "$\\triangle PNQ$ 與 $\\triangle PNR$ 共頂點 $P$ 同高，面積比等於底邊比 $QN : NR = 3 : 4$，由 $\\triangle PNQ = 33m$ 直接算得右側 $\\triangle PNR = 44m$。",
           en: "$\\triangle PNQ$ and $\\triangle PNR$ share vertex $P$, so $\\mathrm{Area}(\\triangle PNR) = 33m \\times \\frac{4}{3} = 44m\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-22q17-2",
+        calloutLabel: { "zh-HK": "同高・底比 3:4", en: "Equal heights · 3:4" },
         reasonChips: [
           {
             id: "rc-22q17-f2",
@@ -1499,7 +1570,7 @@ export const WAVE_3_2022: LabPrototype[] = [
             highlightId: "h-fwd-22q17-2",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "N", "R"], tone: "derived", strokeHidden: true, fillHidden: true, label: "44m", labelOffset: [22, 46] },
+                { points: ["P", "N", "R"], tone: "derived", strokeHidden: true, label: "44m", labelOffset: [22, 46] },
               ],
             },
           },
@@ -1507,16 +1578,17 @@ export const WAVE_3_2022: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "將 $15m$ 與 $44m$ 相加解出 $m = 1$", en: "Sum $15m + 44m = 59$ to solve $m = 1$" },
+        title: { "zh-HK": "合併 $15m + 44m = 59$ 解出單位量 $m = 1$", en: "Combine $15m + 44m = 59$ to solve $m = 1$" },
         latex: [
           "\\mathrm{Area}(MNRP) = \\mathrm{Area}(\\triangle MNP) + \\mathrm{Area}(\\triangle PNR)",
           "15m + 44m = 59 \\implies 59m = 59 \\implies m = 1",
         ],
         explanation: {
-          "zh-HK": "把四邊形 $MNRP$ 內兩塊面積 $15m$ 與 $44m$ 相加，得 $59m = 59$，立即解出 $m = 1$。",
-          en: "Summing the two parts inside $MNRP$ gives $15m + 44m = 59m = 59$, yielding $m = 1$.",
+          "zh-HK": "把四邊形 $MNRP$ 內兩塊面積 $15m$ 與 $44m$ 合併，得 $59m = 59$，立即解出單位量 $m = 1$。",
+          en: "Combining the two parts inside $MNRP$ gives $15m + 44m = 59m = 59$, yielding $m = 1$.",
         },
         highlightId: "h-fwd-22q17-3",
+        calloutLabel: { "zh-HK": "合併求單位量", en: "Combine to solve unit" },
         reasonChips: [
           {
             id: "rc-22q17-f3",
@@ -1524,7 +1596,7 @@ export const WAVE_3_2022: LabPrototype[] = [
             highlightId: "h-fwd-22q17-3",
             derivedOverlay: {
               polygons: [
-                { points: ["M", "N", "R", "P"], tone: "derived", strokeHidden: true, fillHidden: true, label: "59m = 59", labelOffset: [8, -22] },
+                { points: ["M", "N", "R", "P"], tone: "derived", strokeHidden: true, label: "59m = 59", labelOffset: [8, -22] },
               ],
             },
           },
@@ -1532,13 +1604,14 @@ export const WAVE_3_2022: LabPrototype[] = [
       },
       {
         step: 4,
-        title: { "zh-HK": "代回算出目標 $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$", en: "Conclude $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$" },
+        title: { "zh-HK": "代回算出目標 $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$", en: "Substitute to conclude $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$" },
         latex: "\\mathrm{Area}(\\triangle MNQ) = 18m = 18 \\times 1 = 18\\text{ cm}^2 \\quad (\\text{選 B})",
         explanation: {
-          "zh-HK": "把 $m = 1$ 代入第 1 步設好的 $18m$，即得 $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$（選 B）。",
+          "zh-HK": "把 $m = 1$ 代入第 1 步設好的 $18m$，即得目標面積 $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$（選 B）。",
           en: "Substituting $m = 1$ into $18m$ gives $\\mathrm{Area}(\\triangle MNQ) = 18\\text{ cm}^2$ (Option B).",
         },
         highlightId: "h-fwd-22q17-4",
+        calloutLabel: { "zh-HK": "代入求目標面積", en: "Substitute for target area" },
         reasonChips: [
           {
             id: "rc-22q17-f4",
@@ -1546,7 +1619,7 @@ export const WAVE_3_2022: LabPrototype[] = [
             highlightId: "h-fwd-22q17-4",
             derivedOverlay: {
               polygons: [
-                { points: ["M", "N", "Q"], tone: "target", strokeHidden: true, fillHidden: true, label: "18 cm²" },
+                { points: ["M", "N", "Q"], tone: "target", strokeHidden: true, label: "18 cm²" },
               ],
             },
           },
@@ -1660,6 +1733,39 @@ export const WAVE_3_2022: LabPrototype[] = [
         polygons: [
           { points: ["M", "N", "Q"], tone: "derived", label: "18m" },
           { points: ["M", "N", "P"], tone: "secondary", label: "15m", labelOffset: [-8, 12] },
+        ],
+      },
+      "h-rs-22q17-1": {
+        id: "h-rs-22q17-1",
+        caption: {
+          "zh-HK": "連對角線 $PN$：沿 $PQ$ 得 $MQ : MP = 6 : 5$，$\\triangle MNQ : \\triangle MNP = 6 : 5$",
+          en: "Draw $PN$: along $PQ$, $MQ : MP = 6 : 5$ gives $\\triangle MNQ : \\triangle MNP = 6 : 5$",
+        },
+        polygons: [
+          { points: ["M", "N", "Q"], tone: "primary", label: "6 份" },
+          { points: ["M", "N", "P"], tone: "secondary", label: "5 份", labelOffset: [-8, 12] },
+        ],
+        segments: [
+          { a: "P", b: "N", tone: "auxiliary", dashed: true, label: "連 PN" },
+          { a: "M", b: "Q", tone: "primary", label: "6", labelOffset: [-14, 2] },
+          { a: "P", b: "M", tone: "secondary", label: "5", labelOffset: [-14, 0] },
+        ],
+      },
+      "h-rs-22q17-2": {
+        id: "h-rs-22q17-2",
+        caption: {
+          "zh-HK": "沿 $QR$（$3 : 4$）通分統一三區比例尺：$18 : 15 : 44$",
+          en: "Unify the 3-region ratio scale along $QR$ ($3 : 4$): $18 : 15 : 44$",
+        },
+        polygons: [
+          { points: ["M", "N", "Q"], tone: "primary", label: "18 份" },
+          { points: ["M", "N", "P"], tone: "secondary", label: "15 份", labelOffset: [-8, 12] },
+          { points: ["P", "N", "R"], tone: "secondary", dashed: true, label: "44 份", labelOffset: [22, 46] },
+        ],
+        segments: [
+          { a: "P", b: "N", tone: "auxiliary", dashed: true },
+          { a: "Q", b: "N", tone: "primary", label: "3", labelOffset: [0, 16] },
+          { a: "N", b: "R", tone: "secondary", label: "4", labelOffset: [0, 16] },
         ],
       },
       "h-fwd-22q17-1": {

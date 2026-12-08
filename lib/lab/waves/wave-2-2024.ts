@@ -1028,6 +1028,8 @@ export const WAVE_2_2024: LabPrototype[] = [
     questionId: "dse-2024-p2-q17",
     wave: 2,
     topicIds: ["jr-23", "jr-19"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 2 · 相似三角形與面積分拆（Section A）",
       en: "Wave 2 · Similarity & Area Split (Section A)",
@@ -1372,54 +1374,201 @@ export const WAVE_2_2024: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-24q17-1",
+        title: {
+          "zh-HK": "設正方形邊長 4k，平行四邊形求 BF = 5k",
+          en: "Set Square Side 4k; Parallelogram Gives BF = 5k",
+        },
+        formula: {
+          "zh-HK": "設邊長 4k ⟹ AE = 3k, ED = k, BM = MC = 2k；AMFE 為 //gram ⟹ MF = 3k, CF = k, BF = 5k",
+          en: "Let side = 4k ⟹ AE = 3k, ED = k, BM = MC = 2k; //gram AMFE ⟹ MF = 3k, CF = k, BF = 5k",
+        },
+        detail: {
+          "zh-HK":
+            "設正方形邊長為 $4k$，將 $AE:ED=3:1$ 與中點 $BM=MC$ 化為整數份（$3k, k, 2k, 2k$）。因 $EF // AM$ 且 $AE // MF$，$AMFE$ 是平行四邊形，對邊相等得 $MF = AE = 3k$，從而 $CF = k$、全底 $BF = 5k$。",
+          en: "Let square side $= 4k$ so $AE = 3k, ED = k, BM = MC = 2k$. Since $EF // AM$ and $AE // MF$, $AMFE$ is a parallelogram: opposite sides give $MF = AE = 3k$, hence $CF = k$ and $BF = 5k$.",
+        },
+        figureAction: {
+          "zh-HK": "沿正方形上下邊標出 $3k, k, 2k, 2k$ 及延線 $CF = k$（全底 $BF = 5k$）",
+          en: "Label edges $3k, k, 2k, 2k$ and extension $CF = k$ ($BF = 5k$)",
+        },
+        highlightId: "h-rs-24q17-1",
+        calloutOffset: [20, 2],
+        calloutLabel: {
+          "zh-HK": "設邊長 4k・BF = 5k",
+          en: "Side 4k, BF = 5k",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-24q17-1",
+            label: {
+              "zh-HK": "平行四邊形對邊 (MF = 3k, BF = 5k)",
+              en: "opp. sides of //gram (MF = 3k, BF = 5k)",
+            },
+            highlightId: "h-rs-24q17-1",
+          },
+        ],
+        proofReasons: [
+          { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
+          { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
+        ],
+      },
+      {
+        id: "rs-24q17-2",
+        title: {
+          "zh-HK": "AAA 相似定出 BM : BF = 2 : 5",
+          en: "Similar △s (AAA): Fix BM : BF = 2 : 5",
+        },
+        formula: {
+          "zh-HK": "MH // FG ⟹ △BMH ∼ △BFG (AAA) ⟹ BM : BF = 2 : 5",
+          en: "MH // FG ⟹ △BMH ∼ △BFG (AAA) ⟹ BM : BF = 2 : 5",
+        },
+        detail: {
+          "zh-HK":
+            "在大三角形 $\\triangle BFG$ 內，$MH // FG$（即 $AM // EF$）由同位角相等證得 A 字相似 $\\triangle BMH \\sim \\triangle BFG$（AAA），對應邊長比為 $BM : BF = 2k : 5k = 2 : 5$。",
+          en: "Inside $\\triangle BFG$, $MH // FG$ ($AM // EF$) yields corresponding angles and $\\triangle BMH \\sim \\triangle BFG$ (AAA) with base ratio $BM : BF = 2k : 5k = 2 : 5$.",
+        },
+        figureAction: {
+          "zh-HK": "高亮相似三角形 $\\triangle BMH$ 與 $\\triangle BFG$，對照底邊 $2k$ 與 $5k$",
+          en: "Highlight similar $\\triangle BMH$ and $\\triangle BFG$ with bases $2k$ and $5k$",
+        },
+        highlightId: "h-rs-24q17-2",
+        calloutOffset: [-8, -18],
+        calloutLabel: {
+          "zh-HK": "AAA 相似・2:5",
+          en: "Similar (AAA), 2:5",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-24q17-2",
+            label: {
+              "zh-HK": "A 字相似 △BMH ∼ △BFG (2:5)",
+              en: "△BMH ∼ △BFG (AAA, 2:5)",
+            },
+            highlightId: "h-rs-24q17-2",
+          },
+        ],
+        proofReasons: [
+          { id: "corr-angles", zh: "平行線同位角", en: "corr. ∠s, // lines" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
+      },
+      {
+        id: "rs-24q17-3",
+        title: {
+          "zh-HK": "AAS 全等定高 CG = DG = 2k 並拆解目標",
+          en: "Congruent △s (AAS) Fix Height CG = DG = 2k & Split Target",
+        },
+        formula: {
+          "zh-HK": "△EDG ≅ △FCG (AAS, ED = CF = k) ⟹ CG = DG = 2k (CG : CD = 1 : 2)；Area(AEGH) = Area(AMFE) − Area(MFGH)",
+          en: "△EDG ≅ △FCG (AAS, ED = CF = k) ⟹ CG = DG = 2k (CG : CD = 1 : 2); Area(AEGH) = Area(AMFE) − Area(MFGH)",
+        },
+        detail: {
+          "zh-HK":
+            "因 $AD // BF$ 得內錯角相等，配對頂角與等邊 $ED = CF = k$，證得 $\\triangle EDG \\cong \\triangle FCG$（AAS），故 $CG = DG = 2k$（高比 $CG : CD = 1 : 2$）。同時鎖定目標拆解式 $\\mathrm{Area}(AEGH) = \\mathrm{Area}(AMFE) - \\mathrm{Area}(MFGH)$。",
+          en: "Alternate angles ($AD // BF$), vertical angles, and $ED = CF = k$ prove $\\triangle EDG \\cong \\triangle FCG$ (AAS), so $CG = DG = 2k$ ($CG : CD = 1 : 2$). Also $\\mathrm{Area}(AEGH) = \\mathrm{Area}(AMFE) - \\mathrm{Area}(MFGH)$.",
+        },
+        figureAction: {
+          "zh-HK": "高亮右側全等沙漏 $\\triangle EDG \\cong \\triangle FCG$，標記 $DG = 2k$ 與 $CG = 2k$",
+          en: "Highlight congruent $\\triangle EDG \\cong \\triangle FCG$ with $DG = 2k$ and $CG = 2k$",
+        },
+        highlightId: "h-rs-24q17-3",
+        calloutOffset: [8, 4],
+        calloutLabel: {
+          "zh-HK": "AAS 全等・定高 2k",
+          en: "AAS, CG = DG = 2k",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-24q17-3",
+            label: {
+              "zh-HK": "AAS 全等定高 (CG = DG = 2k)",
+              en: "AAS congruence (CG = DG = 2k)",
+            },
+            highlightId: "h-rs-24q17-3",
+          },
+        ],
+        proofReasons: [
+          { id: "cong-aas", zh: "全等三角形 (AAS)", en: "AAS" },
+          { id: "corr-sides-cong", zh: "全等三角形對應邊", en: "corr. sides, ≅ △s" },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "設邊長 $4$ 份，求 $CF$ 與 $BF$ 份數", en: "Set side $= 4$ parts; find $CF$ and $BF$" },
+        title: {
+          "zh-HK": "相似面積比求 $\\mathrm{Area}(\\triangle BFG) = 25\\text{ cm}^2$",
+          en: "Scale $\\triangle BMH$ to $\\mathrm{Area}(\\triangle BFG) = 25\\text{ cm}^2$",
+        },
         latex: [
-          "\\text{設 } AD = BC = 4 \\text{ 份}\\implies AE=3,\\ ED=1,\\ BM=MC=2",
-          "AMFE \\text{ 為平行四邊形} \\implies MF = AE = 3,\\ CF = 3-2=1,\\ BF = 5",
+          "\\triangle BMH \\sim \\triangle BFG \\ (\\text{AAA})\\text{，底比 } BM : BF = 2 : 5",
+          "\\mathrm{Area}(\\triangle BFG) = 4 \\times \\left(\\dfrac{5}{2}\\right)^2 = 25\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "由 $AE \\parallel MF$ 及 $EF \\parallel AM$，$AMFE$ 是平行四邊形，故底邊 $MF = AE = 3$ 份，延線 $CF = 1$ 份、全底 $BF = 5$ 份。",
-          en: "Parallelogram $AMFE$ gives $MF = AE = 3$ parts, so $CF = 1$ and $BF = 5$ parts.",
+          "zh-HK": "由步驟①的相似底邊比 $BM : BF = 2 : 5$，相似三角形面積比等於邊比平方 $4 : 25$，由已知 $\\mathrm{Area}(\\triangle BMH) = 4\\text{ cm}^2$ 傳遞得 $\\mathrm{Area}(\\triangle BFG) = 25\\text{ cm}^2$。",
+          en: "Using $BM : BF = 2 : 5$ from Tab 1, similar triangle areas scale by $(5/2)^2$, giving $\\mathrm{Area}(\\triangle BFG) = 4 \\times \\frac{25}{4} = 25\\text{ cm}^2$.",
         },
-        highlightId: "h-fwd-24q17-1",
-        calloutOffset: [20, 2],
+        highlightId: "h-fwd-24q17-2",
+        calloutOffset: [-8, -18],
+        calloutLabel: {
+          "zh-HK": "相似・面積比 2:5",
+          en: "similar, 2:5",
+        },
         reasonChips: [
           {
             id: "rc-24q17-f1",
-            label: { "zh-HK": "平行四邊形對邊相等 (BF = 5 份)", en: "Parallelogram opp. sides (BF = 5)" },
-            highlightId: "h-fwd-24q17-1",
+            label: { "zh-HK": "標出 △BFG = 25 cm²", en: "Mark △BFG = 25 cm²" },
+            highlightId: "h-fwd-24q17-2",
             derivedOverlay: {
-              segments: [
-                { a: "C", b: "F", tone: "derived", strokeHidden: true, label: "1 份", labelOffset: [0, 22] },
+              polygons: [
+                {
+                  points: ["B", "F", "G"],
+                  tone: "derived",
+                  strokeHidden: true,
+                  label: "△BFG = 25",
+                  labelOffset: [28, -10],
+                },
               ],
             },
           },
         ],
+        proofReasons: [
+          { id: "area-ratio-sim", zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
+        ],
       },
       {
         step: 2,
-        title: { "zh-HK": "相似面積比求 $\\triangle BFG$ 與 $MFGH$", en: "Scale $\\triangle BMH$ to $\\triangle BFG$ & $MFGH$" },
-        latex: [
-          "\\triangle BMH \\sim \\triangle BFG \\ (\\text{AAA})\\implies \\dfrac{\\mathrm{Area}(\\triangle BFG)}{4} = \\left(\\dfrac{5}{2}\\right)^2",
-          "\\mathrm{Area}(\\triangle BFG) = 25\\text{ cm}^2,\\quad \\mathrm{Area}(MFGH) = 25 - 4 = 21\\text{ cm}^2",
-        ],
-        explanation: {
-          "zh-HK": "$BM:BF = 2:5$，相似三角形面積比為 $4:25$，得 $\\mathrm{Area}(\\triangle BFG) = 25$，減 $4$ 得 $21$。",
-          en: "Side ratio $2:5$ scales area by $(5/2)^2$, giving $\\mathrm{Area}(\\triangle BFG)=25$ and $\\mathrm{Area}(MFGH)=21$.",
+        title: {
+          "zh-HK": "扣去 $\\triangle BMH$ 得小梯形 $\\mathrm{Area}(MFGH) = 21\\text{ cm}^2$",
+          en: "Subtract $\\triangle BMH$ to find $\\mathrm{Area}(MFGH) = 21\\text{ cm}^2$",
         },
-        highlightId: "h-fwd-24q17-2",
-        calloutOffset: [-8, -18],
+        latex: "\\mathrm{Area}(MFGH) = \\mathrm{Area}(\\triangle BFG) - \\mathrm{Area}(\\triangle BMH) = 25 - 4 = 21\\text{ cm}^2",
+        explanation: {
+          "zh-HK": "從大三角形 $\\triangle BFG$（$25\\text{ cm}^2$）減去左下角已知的 $\\triangle BMH$（$4\\text{ cm}^2$），直接得到小梯形 $\\mathrm{Area}(MFGH) = 21\\text{ cm}^2$。",
+          en: "Subtracting $\\mathrm{Area}(\\triangle BMH) = 4$ from $\\mathrm{Area}(\\triangle BFG) = 25$ yields $\\mathrm{Area}(MFGH) = 21\\text{ cm}^2$.",
+        },
+        highlightId: "h-fwd-24q17-mfgh",
+        calloutOffset: [20, 2],
+        calloutLabel: {
+          "zh-HK": "面積補減",
+          en: "Area subtraction",
+        },
         reasonChips: [
           {
             id: "rc-24q17-f2",
-            label: { "zh-HK": "相似面積比 (2:5)² = 4:25", en: "Similar area ratio = 4:25" },
-            highlightId: "h-fwd-24q17-2",
+            label: { "zh-HK": "標出 MFGH = 21 cm²", en: "Mark MFGH = 21 cm²" },
+            highlightId: "h-fwd-24q17-mfgh",
             derivedOverlay: {
               polygons: [
-                { points: ["B", "F", "G"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△BFG = 25", labelOffset: [28, -10] },
+                {
+                  points: ["M", "F", "G", "H"],
+                  tone: "derived",
+                  strokeHidden: true,
+                  label: "21 cm²",
+                },
               ],
             },
           },
@@ -1427,49 +1576,76 @@ export const WAVE_2_2024: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "全等定高 $CG = 2$ 份，求平行四邊形 $AMFE$", en: "Locate $G$ by congruence & find Area($AMFE$)" },
+        title: {
+          "zh-HK": "由高比 $CG = 2k$ 算出單位面積，得 $\\mathrm{Area}(AMFE) = 60\\text{ cm}^2$",
+          en: "Use $CG = 2k$ to find unit square area & $\\mathrm{Area}(AMFE) = 60\\text{ cm}^2$",
+        },
         latex: [
-          "\\triangle EDG \\cong \\triangle FCG \\ (\\text{AAS})\\implies CG = DG = 2 \\text{ 份}",
-          "\\mathrm{Area}(\\triangle BFG) = \\tfrac{1}{2}(5)(2) = 5 \\text{ 平方份} = 25 \\implies 1 \\text{ 平方份} = 5\\text{ cm}^2",
-          "\\mathrm{Area}(AMFE) = 3 \\times 4 \\times 5 = 60\\text{ cm}^2",
+          "\\mathrm{Area}(\\triangle BFG) = \\tfrac{1}{2}(5k)(2k) = 5k^2 = 25 \\implies k^2 = 5\\text{ cm}^2",
+          "\\mathrm{Area}(AMFE) = (3k)(4k) = 12k^2 = 12 \\times 5 = 60\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "對比份數乘法：$AMFE$ 底為 $3$ 份、高為正方形邊長 $4$ 份（共 $12$ 平方份 $= 60\\text{ cm}^2$）。",
-          en: "Comparing unit-squares: $\\triangle BFG$ equals $\\frac{1}{2}(5)(2)=5$ square-units $=25$, so $1$ unit $=5\\text{ cm}^2$ and $AMFE$ ($3\\times 4=12$ units) $= 60\\text{ cm}^2$.",
+          "zh-HK": "調用步驟①的全等定高 $CG = 2k$：$\\triangle BFG$ 底 $5k$、高 $2k$，面積 $5k^2 = 25\\text{ cm}^2 \\implies k^2 = 5\\text{ cm}^2$。平行四邊形 $AMFE$ 底 $3k$、高 $4k$，面積即 $12k^2 = 60\\text{ cm}^2$。",
+          en: "Using $CG = 2k$ from Tab 1: $\\mathrm{Area}(\\triangle BFG) = \\frac{1}{2}(5k)(2k) = 5k^2 = 25 \\implies k^2 = 5\\text{ cm}^2$, so parallelogram $AMFE$ ($3k \\times 4k = 12k^2$) $= 60\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-24q17-3",
         calloutOffset: [8, 4],
-        calloutLabel: { "zh-HK": "面積相加", en: "Sum of areas" },
+        calloutLabel: {
+          "zh-HK": "面積相加",
+          en: "Sum of areas",
+        },
         reasonChips: [
           {
             id: "rc-24q17-f3",
-            label: { "zh-HK": "全等定高 & 單位面積 = 5", en: "Congruence & 1 unit = 5 cm²" },
+            label: { "zh-HK": "標出 AMFE = 60 cm²", en: "Mark AMFE = 60 cm²" },
             highlightId: "h-fwd-24q17-3",
             derivedOverlay: {
               polygons: [
-                { points: ["A", "E", "F", "M"], tone: "derived", strokeHidden: true, fillHidden: true, label: "AMFE = 60", labelOffset: [16, 4] },
+                {
+                  points: ["A", "E", "F", "M"],
+                  tone: "derived",
+                  strokeHidden: true,
+                  label: "AMFE = 60",
+                  labelOffset: [16, 4],
+                },
               ],
             },
           },
         ],
+        proofReasons: [
+          { id: "corr-sides-cong", zh: "全等三角形對應邊", en: "corr. sides, ≅ △s" },
+        ],
       },
       {
         step: 4,
-        title: { "zh-HK": "整體減去空白得梯形 $AEGH$ 面積", en: "Subtract $MFGH$ from $AMFE$" },
+        title: {
+          "zh-HK": "整體減去空白得目標梯形 $\\mathrm{Area}(AEGH) = 39\\text{ cm}^2$",
+          en: "Subtract $MFGH$ from $AMFE$ for $\\mathrm{Area}(AEGH) = 39\\text{ cm}^2$",
+        },
         latex: "\\mathrm{Area}(AEGH) = 60 - 21 = 39\\text{ cm}^2\\quad (\\text{選 C})",
         explanation: {
-          "zh-HK": "從完整平行四邊形面積 $60$ 減去下方梯形 $MFGH$ 面積 $21$，即得 $39\\text{ cm}^2$。",
+          "zh-HK": "從完整平行四邊形 $AMFE$（$60\\text{ cm}^2$）減去下方梯形 $MFGH$（$21\\text{ cm}^2$），即得目標梯形 $AEGH$ 面積為 $39\\text{ cm}^2$（選 C）。",
           en: "Subtracting $21\\text{ cm}^2$ from parallelogram $AMFE$ ($60\\text{ cm}^2$) yields $39\\text{ cm}^2$ (Option C).",
         },
         highlightId: "h-fwd-24q17-4",
+        calloutLabel: {
+          "zh-HK": "面積補減",
+          en: "Area subtraction",
+        },
         reasonChips: [
           {
             id: "rc-24q17-f4",
-            label: { "zh-HK": "面積相減 (60 − 21 = 39)", en: "Subtract areas (60 − 21)" },
+            label: { "zh-HK": "面積補減 (60 − 21 = 39 cm²)", en: "Subtract areas (60 − 21 = 39 cm²)" },
             highlightId: "h-fwd-24q17-4",
             derivedOverlay: {
               polygons: [
-                { points: ["A", "E", "G", "H"], tone: "target", strokeHidden: true, fillHidden: true, label: "39 cm²", labelOffset: [-26, -34] },
+                {
+                  points: ["A", "E", "G", "H"],
+                  tone: "target",
+                  strokeHidden: true,
+                  label: "39 cm²",
+                  labelOffset: [-26, -34],
+                },
               ],
             },
           },
@@ -1624,6 +1800,52 @@ export const WAVE_2_2024: LabPrototype[] = [
         polygons: [
           { points: ["M", "F", "G", "H"], tone: "secondary", label: "21" },
           { points: ["A", "E", "G", "H"], tone: "target", label: "39 cm²", labelOffset: [-26, -34] },
+        ],
+      },
+      "h-fwd-24q17-mfgh": {
+        id: "h-fwd-24q17-mfgh",
+        caption: { "zh-HK": "大三角形減左下角：$\\mathrm{Area}(MFGH) = 25 - 4 = 21\\text{ cm}^2$", en: "Subtract $\\triangle BMH$: $\\mathrm{Area}(MFGH) = 25 - 4 = 21\\text{ cm}^2$" },
+        polygons: [
+          { points: ["B", "M", "H"], tone: "secondary", dashed: true, label: "4", labelOffset: [4, 6] },
+          { points: ["M", "F", "G", "H"], tone: "derived", label: "21 cm²" },
+        ],
+      },
+      "h-rs-24q17-1": {
+        id: "h-rs-24q17-1",
+        caption: { "zh-HK": "設正方形邊長 $4k$：平行四邊形 $AMFE$ 得 $MF = 3k, CF = k, BF = 5k$", en: "Set side $= 4k$: parallelogram $AMFE$ gives $MF = 3k, CF = k, BF = 5k$" },
+        polygons: [{ points: ["A", "E", "F", "M"], tone: "secondary", dashed: true }],
+        segments: [
+          { a: "A", b: "E", tone: "primary", label: "3k", labelOffset: [0, 14] },
+          { a: "E", b: "D", tone: "primary", label: "k", labelOffset: [0, 14] },
+          { a: "B", b: "M", tone: "primary", label: "2k", labelOffset: [0, 26] },
+          { a: "M", b: "C", tone: "primary", label: "2k", labelOffset: [0, 26] },
+          { a: "C", b: "F", tone: "secondary", label: "k", labelOffset: [0, 22] },
+        ],
+      },
+      "h-rs-24q17-2": {
+        id: "h-rs-24q17-2",
+        caption: { "zh-HK": "$MH // FG$ 得 A 字相似 $\\triangle BMH \\sim \\triangle BFG$（AAA），底比 $2k : 5k$", en: "$MH // FG$ gives $\\triangle BMH \\sim \\triangle BFG$ (AAA) with bases $2k : 5k$" },
+        polygons: [
+          { points: ["B", "F", "G"], tone: "secondary", dashed: true },
+          { points: ["B", "M", "H"], tone: "primary" },
+        ],
+        segments: [
+          { a: "M", b: "H", tone: "secondary", parallelCount: 1 },
+          { a: "F", b: "G", tone: "secondary", parallelCount: 1 },
+          { a: "B", b: "M", tone: "primary", label: "2k", labelOffset: [0, 26] },
+          { a: "B", b: "F", tone: "secondary", label: "5k", labelOffset: [24, 42] },
+        ],
+      },
+      "h-rs-24q17-3": {
+        id: "h-rs-24q17-3",
+        caption: { "zh-HK": "全等 $\\triangle EDG \\cong \\triangle FCG$（AAS）定出高 $CG = DG = 2k$", en: "Congruent $\\triangle EDG \\cong \\triangle FCG$ (AAS) fixes $CG = DG = 2k$" },
+        polygons: [
+          { points: ["E", "D", "G"], tone: "secondary" },
+          { points: ["F", "C", "G"], tone: "auxiliary" },
+        ],
+        segments: [
+          { a: "D", b: "G", tone: "secondary", tickCount: 1, label: "2k", labelOffset: [18, 0] },
+          { a: "C", b: "G", tone: "auxiliary", tickCount: 1, label: "2k", labelOffset: [18, 0] },
         ],
       },
     },

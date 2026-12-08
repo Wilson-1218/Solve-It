@@ -1585,6 +1585,8 @@ export const WAVE_4_2020: LabPrototype[] = [
     questionId: "dse-2020-p2-q18",
     wave: 4,
     topicIds: ["jr-23", "jr-22"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 4 · 平行四邊形雙重沙漏相似與同高面積比（Section A）",
       en: "Wave 4 · Twin Hourglass Similarities & Area Ratios (Section A)",
@@ -1864,31 +1866,124 @@ export const WAVE_4_2020: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-20q18-1",
+        title: {
+          "zh-HK": "平行四邊形對邊定出邊長比例尺 $2k, 5k, 7k$",
+          en: "Set side ratio scale $2k, 5k, 7k$ via opposite sides",
+        },
+        formula: {
+          "zh-HK": "設 AE = 2k，ED = 5k ⟹ AD = BC = 7k，BF = DE = 5k（平行四邊形對邊）",
+          en: "Let AE = 2k, ED = 5k ⟹ AD = BC = 7k, BF = DE = 5k (opp. sides of //gram)",
+        },
+        detail: {
+          "zh-HK": "由 $AE : ED = 2 : 5$ 設 $AE = 2k$、$ED = 5k$，得整條頂邊 $AD = 7k$。由平行四邊形對邊相等得底邊 $BC = AD = 7k$，加上題設 $BF = DE = 5k$，立即建立底線比例 $BF : BC = 5 : 7$。",
+          en: "From $AE : ED = 2 : 5$, let $AE = 2k$ and $ED = 5k$, giving $AD = 7k$. Opposite sides of parallelogram $ABCD$ give $BC = AD = 7k$, and given $BF = DE = 5k$ fixes $BF : BC = 5 : 7$.",
+        },
+        figureAction: {
+          "zh-HK": "在頂邊標出 $AE = 2k$、$ED = 5k$，在底邊標出 $BC = 7k$ 與 $BF = 5k$",
+          en: "Mark $AE = 2k$, $ED = 5k$ on top and $BC = 7k$, $BF = 5k$ along the bottom",
+        },
+        highlightId: "h-rs-20q18-1",
+        calloutLabel: { "zh-HK": "平行四邊形對邊", en: "opp. sides of //gram" },
+        reasonChips: [
+          {
+            id: "rc-20q18-rs1",
+            label: { "zh-HK": "平行四邊形對邊 (BC = 7k, BF = 5k)", en: "opp. sides of //gram (BC = 7k, BF = 5k)" },
+            highlightId: "h-rs-20q18-1",
+          },
+        ],
+        proofReasons: [
+          { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
+        ],
+      },
+      {
+        id: "rs-20q18-2",
+        title: {
+          "zh-HK": "第一隻沙漏 $\\triangle AEG \\sim \\triangle BFG$（AAA）定 $AG : BG = 2 : 5$",
+          en: "First hourglass $\\triangle AEG \\sim \\triangle BFG$ (AAA) fixes $AG : BG = 2 : 5$",
+        },
+        formula: {
+          "zh-HK": "AE // BF ⟹ △AEG ∼ △BFG (AAA) ⟹ AG : BG = AE : BF = 2 : 5（AB = CD = 7 份）",
+          en: "AE // BF ⟹ △AEG ∼ △BFG (AAA) ⟹ AG : BG = AE : BF = 2 : 5 (AB = CD = 7 parts)",
+        },
+        detail: {
+          "zh-HK": "因 $AE // BF$（平行四邊形上下對邊平行），由內錯角及對頂角證得第一隻沙漏相似 $\\triangle AEG \\sim \\triangle BFG$（AAA），相似比為 $AE : BF = 2 : 5$。由此得對應邊比 $AG : BG = 2 : 5$，故 $AB = CD = 7$ 份。",
+          en: "Since $AE // BF$, alternate and vertically opposite angles prove $\\triangle AEG \\sim \\triangle BFG$ (AAA) with ratio $AE : BF = 2 : 5$. Hence $AG : BG = 2 : 5$, so $AB = CD = 7$ parts.",
+        },
+        figureAction: {
+          "zh-HK": "框出第一隻沙漏 $\\triangle AEG \\sim \\triangle BFG$，沿 $AB$ 標記 $AG : BG = 2 : 5$",
+          en: "Highlight hourglass $\\triangle AEG \\sim \\triangle BFG$ and mark $AG : BG = 2 : 5$",
+        },
+        highlightId: "h-rs-20q18-2",
+        calloutLabel: { "zh-HK": "蝴蝶相似・比 2:5", en: "AAA hourglass · 2:5" },
+        reasonChips: [
+          {
+            id: "rc-20q18-rs2",
+            label: { "zh-HK": "相似三角形 (AAA) · AG : BG = 2 : 5", en: "AAA · AG : BG = 2 : 5" },
+            highlightId: "h-rs-20q18-2",
+          },
+        ],
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
+      },
+      {
+        id: "rs-20q18-3",
+        title: {
+          "zh-HK": "第二隻沙漏 $\\triangle BGH \\sim \\triangle DCH$（AAA）定 $GH : CH = 5 : 7$",
+          en: "Second hourglass $\\triangle BGH \\sim \\triangle DCH$ (AAA) fixes $GH : CH = 5 : 7$",
+        },
+        formula: {
+          "zh-HK": "BG // CD ⟹ △BGH ∼ △DCH (AAA) ⟹ GH : CH = BG : CD = 5 : 7（GH : GC = 5 : 12）",
+          en: "BG // CD ⟹ △BGH ∼ △DCH (AAA) ⟹ GH : CH = BG : CD = 5 : 7 (GH : GC = 5 : 12)",
+        },
+        detail: {
+          "zh-HK": "因平行四邊形左右對邊平行 $BG // CD$，構成第二隻沙漏相似 $\\triangle BGH \\sim \\triangle DCH$（AAA）。配合 $BG = 5$ 份與 $CD = AB = 7$ 份，得對應邊比 $GH : CH = BG : CD = 5 : 7$（即 $GH : GC = 5 : 12$），整幅圖的比例尺已全數備齊！",
+          en: "Since $BG // CD$, the second hourglass gives $\\triangle BGH \\sim \\triangle DCH$ (AAA) with ratio $BG : CD = 5 : 7$. Thus $GH : CH = 5 : 7$ (so $GH : GC = 5 : 12$), completing the entire ratio scale.",
+        },
+        figureAction: {
+          "zh-HK": "框出第二隻沙漏 $\\triangle BGH \\sim \\triangle DCH$，沿 $GC$ 標出 $GH : CH = 5 : 7$",
+          en: "Highlight hourglass $\\triangle BGH \\sim \\triangle DCH$ and mark $GH : CH = 5 : 7$ along $GC$",
+        },
+        highlightId: "h-rs-20q18-3",
+        calloutLabel: { "zh-HK": "蝴蝶相似・比 5:7", en: "AAA hourglass · 5:7" },
+        reasonChips: [
+          {
+            id: "rc-20q18-rs3",
+            label: { "zh-HK": "相似三角形 (AAA) · GH : CH = 5 : 7", en: "AAA · GH : CH = 5 : 7" },
+            highlightId: "h-rs-20q18-3",
+          },
+        ],
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "第一隻蝴蝶 $\\triangle AEG \\sim \\triangle BFG$：求 $AG:GB = 2:5$ 與 $\\triangle BFG = 300$", en: "Right butterfly $\\triangle AEG \\sim \\triangle BFG$: $AG:GB = 2:5$ & area $= 300$" },
+        title: { "zh-HK": "相似面積比（$2 : 5$）：求 $\\mathrm{Area}(\\triangle BFG) = 300\\text{ cm}^2$", en: "Similar area ratio ($2 : 5$): $\\mathrm{Area}(\\triangle BFG) = 300\\text{ cm}^2$" },
         latex: [
-          "\\triangle AEG \\sim \\triangle BFG \\quad (\\text{AAA，因 } AE \\parallel BF)",
-          "\\dfrac{AG}{GB} = \\dfrac{AE}{BF} = \\dfrac{2}{5},\\qquad \\mathrm{Area}(\\triangle BFG) = 48 \\times \\left(\\dfrac{5}{2}\\right)^2 = 300\\text{ cm}^2",
+          "\\mathrm{Area}(\\triangle BFG) = 48 \\times \\left(\\dfrac{5}{2}\\right)^2 = 48 \\times \\dfrac{25}{4} = 300\\text{ cm}^2 \\quad (\\text{相似三角形面積比})",
         ],
         explanation: {
-          "zh-HK": "由於平行四邊形上下對邊平行，得 $\\triangle AEG \\sim \\triangle BFG$，相似比為 $2:5$，於是寫出對應邊比 $AG:GB = 2:5$，並由面積比為邊比平方求得 $\\triangle BFG = 300\\text{ cm}^2$。",
-          en: "Since $AE \\parallel BF$, $\\triangle AEG \\sim \\triangle BFG$ (AAA) with side ratio $2:5$, yielding $AG:GB = 2:5$ and $\\mathrm{Area}(\\triangle BFG) = 48 \\times (\\frac{5}{2})^2 = 300\\text{ cm}^2$.",
+          "zh-HK": "由比例尺已得 $\\triangle AEG \\sim \\triangle BFG$ 相似比為 $2 : 5$，面積比為邊比平方 $(\\frac{5}{2})^2 = \\frac{25}{4}$，直接算得 $\\mathrm{Area}(\\triangle BFG) = 300\\text{ cm}^2$。",
+          en: "From $\\triangle AEG \\sim \\triangle BFG$ ($2 : 5$), squaring the side ratio yields $\\mathrm{Area}(\\triangle BFG) = 48 \\times (\\frac{5}{2})^2 = 300\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-20q18-1",
+        calloutLabel: { "zh-HK": "相似・面積比 2:5", en: "~ △s · area ratio 2:5" },
         reasonChips: [
           {
             id: "rc-20q18-f1",
-            label: { "zh-HK": "相似三角形面積比 (300 cm²)", en: "AAA + ratio of areas (300)" },
+            label: { "zh-HK": "相似三角形面積比 (300 cm²)", en: "ratio of areas (300 cm²)" },
             highlightId: "h-fwd-20q18-1",
             derivedOverlay: {
               polygons: [
                 { points: ["B", "F", "G"], tone: "derived", strokeHidden: true, label: "300 cm²" },
-              ],
-              segments: [
-                { a: "A", b: "G", tone: "secondary", strokeHidden: true, label: "2", labelOffset: [16, -2] },
-                { a: "G", b: "B", tone: "derived", strokeHidden: true, label: "5", labelOffset: [16, 4] },
               ],
             },
           },
@@ -1896,17 +1991,17 @@ export const WAVE_4_2020: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "共頂點 $G$ 同高比求 $\\triangle BCG = 420\\text{ cm}^2$", en: "Find $\\mathrm{Area}(\\triangle BCG) = 420\\text{ cm}^2$ by equal heights from $G$" },
+        title: { "zh-HK": "共頂點 $G$ 同高（底比 $5 : 7$）：求 $\\mathrm{Area}(\\triangle BCG) = 420\\text{ cm}^2$", en: "Equal heights from $G$ ($5 : 7$): $\\mathrm{Area}(\\triangle BCG) = 420\\text{ cm}^2$" },
         latex: [
-          "BC = AD = 2 + 5 = 7\\text{ 份} \\quad (\\text{平行四邊形對邊})",
-          "\\mathrm{Area}(\\triangle BCG) = 300 \\times \\dfrac{BC}{BF} = 300 \\times \\dfrac{7}{5} = 420\\text{ cm}^2 \\quad (\\text{同高面積比})",
+          "\\mathrm{Area}(\\triangle BCG) = 300 \\times \\dfrac{BC}{BF} = 300 \\times \\dfrac{7}{5} = 420\\text{ cm}^2 \\quad (\\text{同高三角形面積比})",
         ],
         explanation: {
-          "zh-HK": "由平行四邊形對邊相等得 $BC = 7$ 份。$\\triangle BCG$ 與 $\\triangle BFG$ 共頂點 $G$ 同高，因此按底邊比 $7:5$ 立刻算出 $\\triangle BCG = 420\\text{ cm}^2$。",
-          en: "Opposite sides give $BC = 7$ parts. Sharing vertex $G$ along $CBF$, equal heights yield $\\mathrm{Area}(\\triangle BCG) = 300 \\times \\frac{7}{5} = 420\\text{ cm}^2$.",
+          "zh-HK": "$\\triangle BCG$ 與 $\\triangle BFG$ 共頂點 $G$ 同高，沿底線 $CBF$ 按底邊比 $BF : BC = 5 : 7$ 傳遞，立刻算出 $\\mathrm{Area}(\\triangle BCG) = 420\\text{ cm}^2$。",
+          en: "Sharing vertex $G$ along $CBF$ with $BF : BC = 5 : 7$, equal heights yield $\\mathrm{Area}(\\triangle BCG) = 300 \\times \\frac{7}{5} = 420\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-20q18-2",
         calloutOffset: [19, 45],
+        calloutLabel: { "zh-HK": "同高・底比 5:7", en: "Equal heights · 5:7" },
         reasonChips: [
           {
             id: "rc-20q18-f2",
@@ -1922,22 +2017,21 @@ export const WAVE_4_2020: LabPrototype[] = [
       },
       {
         step: 3,
-        title: { "zh-HK": "第二隻蝴蝶 $\\triangle BGH \\sim \\triangle DCH$ 求出 $GH:HC = 5:7$ 與 $\\triangle BGH = 175$", en: "Left butterfly $\\triangle BGH \\sim \\triangle DCH$: $GH:HC = 5:7$ & $\\triangle BGH = 175$" },
+        title: { "zh-HK": "共頂點 $B$ 同高（底比 $5 : 12$）：求 $\\mathrm{Area}(\\triangle BGH) = 175\\text{ cm}^2$", en: "Equal heights from $B$ ($5 : 12$): $\\mathrm{Area}(\\triangle BGH) = 175\\text{ cm}^2$" },
         latex: [
-          "\\triangle BGH \\sim \\triangle DCH \\quad (\\text{AAA，因 } BG \\parallel CD)",
-          "\\dfrac{GH}{HC} = \\dfrac{BG}{CD} = \\dfrac{BG}{AB} = \\dfrac{5}{7} \\implies \\dfrac{GH}{GC} = \\dfrac{5}{12}",
-          "\\mathrm{Area}(\\triangle BGH) = 420 \\times \\dfrac{5}{12} = 175\\text{ cm}^2 \\quad (\\text{同高面積比})",
+          "\\mathrm{Area}(\\triangle BGH) = 420 \\times \\dfrac{GH}{GC} = 420 \\times \\dfrac{5}{12} = 175\\text{ cm}^2 \\quad (\\text{同高三角形面積比})",
         ],
         explanation: {
-          "zh-HK": "因平行邊 $BG \\parallel CD$，第二隻蝴蝶相似比 $BG:CD = 5:7$ 給出 $GH:HC = 5:7$。再於 $\\triangle BCG$ 內按同高比 $5:12$ 算得 $\\triangle BGH = 175\\text{ cm}^2$。",
-          en: "Since $BG \\parallel CD$, $\\triangle BGH \\sim \\triangle DCH$ gives $GH:HC = 5:7$. Inside $\\triangle BCG$ (equal height from $B$), $\\mathrm{Area}(\\triangle BGH) = 420 \\times \\frac{5}{12} = 175\\text{ cm}^2$.",
+          "zh-HK": "沿線段 $GC$，由比例尺 $GH : CH = 5 : 7$ 知 $GH : GC = 5 : 12$。$\\triangle BGH$ 與 $\\triangle BCG$ 共頂點 $B$ 同高，故 $\\mathrm{Area}(\\triangle BGH) = 420 \\times \\frac{5}{12} = 175\\text{ cm}^2$。",
+          en: "Along $GC$, $GH : CH = 5 : 7$ gives $GH : GC = 5 : 12$. Sharing height from $B$, $\\mathrm{Area}(\\triangle BGH) = 420 \\times \\frac{5}{12} = 175\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-20q18-3",
         calloutOffset: [108, 87],
+        calloutLabel: { "zh-HK": "同高・底比 5:12", en: "Equal heights · 5:12" },
         reasonChips: [
           {
             id: "rc-20q18-f3",
-            label: { "zh-HK": "第二隻蝴蝶 + 同高比 (△BGH = 175)", en: "AAA + equal heights (175)" },
+            label: { "zh-HK": "同高比 5:12 (△BGH = 175)", en: "equal heights 5:12 (175)" },
             highlightId: "h-fwd-20q18-3",
             derivedOverlay: {
               polygons: [
@@ -1953,15 +2047,16 @@ export const WAVE_4_2020: LabPrototype[] = [
       },
       {
         step: 4,
-        title: { "zh-HK": "最後由邊比平方算出目標 $\\mathrm{Area}(\\triangle CDH) = 343\\text{ cm}^2$", en: "Scale $\\triangle BGH$ by $(7/5)^2$ to get $\\mathrm{Area}(\\triangle CDH) = 343\\text{ cm}^2$" },
+        title: { "zh-HK": "相似面積比（$5 : 7$）：求目標 $\\mathrm{Area}(\\triangle CDH) = 343\\text{ cm}^2$", en: "Similar area ratio ($5 : 7$): target $\\mathrm{Area}(\\triangle CDH) = 343\\text{ cm}^2$" },
         latex: [
           "\\mathrm{Area}(\\triangle CDH) = 175 \\times \\left(\\dfrac{7}{5}\\right)^2 = 175 \\times \\dfrac{49}{25} = 343\\text{ cm}^2 \\quad (\\text{選 B})",
         ],
         explanation: {
-          "zh-HK": "在相似蝴蝶 $\\triangle DCH \\sim \\triangle BGH$ 中，邊比為 $7:5$，把 $\\triangle BGH = 175$ 乘上面積比 $\\frac{49}{25}$ 即得 $343\\text{ cm}^2$（選 B）。",
-          en: "Scaling $\\mathrm{Area}(\\triangle BGH) = 175$ by the area ratio $(\\frac{7}{5})^2 = \\frac{49}{25}$ yields $343\\text{ cm}^2$ (Option B).",
+          "zh-HK": "在第二隻沙漏 $\\triangle BGH \\sim \\triangle DCH$ 中，邊比為 $5 : 7$，將 $\\mathrm{Area}(\\triangle BGH) = 175$ 乘上面積比 $(\\frac{7}{5})^2 = \\frac{49}{25}$ 即得目標 $343\\text{ cm}^2$（選 B）。",
+          en: "In $\\triangle BGH \\sim \\triangle DCH$ ($5 : 7$), scaling $\\mathrm{Area}(\\triangle BGH) = 175$ by $(\\frac{7}{5})^2 = \\frac{49}{25}$ yields $343\\text{ cm}^2$ (Option B).",
         },
         highlightId: "h-fwd-20q18-4",
+        calloutLabel: { "zh-HK": "相似・面積比 5:7", en: "~ △s · area ratio 5:7" },
         reasonChips: [
           {
             id: "rc-20q18-f4",
@@ -2063,16 +2158,61 @@ export const WAVE_4_2020: LabPrototype[] = [
           { a: "C", b: "D", tone: "derived", label: "7", labelOffset: [-18, -4] },
         ],
       },
+      "h-rs-20q18-1": {
+        id: "h-rs-20q18-1",
+        caption: {
+          "zh-HK": "設 $AE = 2k, ED = 5k$，由平行四邊形對邊得 $BC = 7k$ 且 $BF = 5k$",
+          en: "Let $AE = 2k, ED = 5k$; opposite sides give $BC = 7k$ and $BF = 5k$",
+        },
+        segments: [
+          { a: "A", b: "E", tone: "primary", label: "2k", labelOffset: [0, -14] },
+          { a: "E", b: "D", tone: "primary", label: "5k", labelOffset: [0, -14] },
+          { a: "B", b: "C", tone: "secondary", label: "7k", labelOffset: [0, 16] },
+          { a: "B", b: "F", tone: "primary", label: "5k", labelOffset: [0, 16] },
+        ],
+      },
+      "h-rs-20q18-2": {
+        id: "h-rs-20q18-2",
+        caption: {
+          "zh-HK": "第一隻沙漏 $\\triangle AEG \\sim \\triangle BFG$（$2 : 5$）得 $AG : BG = 2 : 5$（$CD = 7$ 份）",
+          en: "First hourglass $\\triangle AEG \\sim \\triangle BFG$ ($2 : 5$) gives $AG : BG = 2 : 5$",
+        },
+        polygons: [
+          { points: ["A", "E", "G"], tone: "primary" },
+          { points: ["B", "F", "G"], tone: "secondary" },
+        ],
+        segments: [
+          { a: "A", b: "G", tone: "secondary", label: "2", labelOffset: [16, -2] },
+          { a: "G", b: "B", tone: "secondary", label: "5", labelOffset: [16, 4] },
+        ],
+      },
+      "h-rs-20q18-3": {
+        id: "h-rs-20q18-3",
+        caption: {
+          "zh-HK": "第二隻沙漏 $\\triangle BGH \\sim \\triangle DCH$（$5 : 7$）得 $GH : CH = 5 : 7$",
+          en: "Second hourglass $\\triangle BGH \\sim \\triangle DCH$ ($5 : 7$) gives $GH : CH = 5 : 7$",
+        },
+        polygons: [
+          { points: ["B", "G", "H"], tone: "secondary" },
+          { points: ["C", "D", "H"], tone: "primary" },
+        ],
+        segments: [
+          { a: "G", b: "B", tone: "secondary", label: "5", labelOffset: [16, 4] },
+          { a: "C", b: "D", tone: "primary", label: "7", labelOffset: [-18, -4] },
+          { a: "G", b: "H", tone: "secondary", label: "5", labelOffset: [-8, -14] },
+          { a: "H", b: "C", tone: "secondary", label: "7", labelOffset: [-10, -14] },
+        ],
+      },
       "h-fwd-20q18-1": {
         id: "h-fwd-20q18-1",
-        caption: { "zh-HK": "$\\triangle AEG \\sim \\triangle BFG$（$2:5$）：$AG:GB = 2:5$、$\\triangle BFG = 300$", en: "$\\triangle AEG \\sim \\triangle BFG$ ($2:5$): $300\\text{ cm}^2$" },
+        caption: { "zh-HK": "$\\triangle AEG \\sim \\triangle BFG$（$2:5$）：$\\mathrm{Area}(\\triangle BFG) = 300\\text{ cm}^2$", en: "$\\triangle AEG \\sim \\triangle BFG$ ($2:5$): $300\\text{ cm}^2$" },
         polygons: [
           { points: ["A", "E", "G"], tone: "secondary" },
           { points: ["B", "F", "G"], tone: "derived", label: "300 cm²" },
         ],
         segments: [
           { a: "A", b: "G", tone: "secondary", label: "2", labelOffset: [16, -2] },
-          { a: "G", b: "B", tone: "derived", label: "5", labelOffset: [16, 4] },
+          { a: "G", b: "B", tone: "secondary", label: "5", labelOffset: [16, 4] },
         ],
       },
       "h-fwd-20q18-2": {
@@ -2085,7 +2225,7 @@ export const WAVE_4_2020: LabPrototype[] = [
       },
       "h-fwd-20q18-3": {
         id: "h-fwd-20q18-3",
-        caption: { "zh-HK": "第二隻蝴蝶得 $GH:HC = 5:7$，故 $\\triangle BGH = 175\\text{ cm}^2$", en: "$GH:HC = 5:7 \\implies \\mathrm{Area}(\\triangle BGH) = 175$" },
+        caption: { "zh-HK": "共頂點 $B$ 按 $GH:GC = 5:12$ 得 $\\triangle BGH = 175\\text{ cm}^2$", en: "$GH:GC = 5:12 \\implies \\mathrm{Area}(\\triangle BGH) = 175$" },
         polygons: [
           { points: ["B", "C", "G"], tone: "secondary", dashed: true },
           { points: ["B", "G", "H"], tone: "derived", label: "175 cm²", labelOffset: [-3, -1] },

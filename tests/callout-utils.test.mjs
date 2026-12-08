@@ -3,6 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 import {
   buildBackwardFormulaLine,
+  buildRatioScaleFormulaLine,
   buildSvgCalloutForCard,
   buildTranslateFormulaLine,
   computeSvgCalloutPlacement,
@@ -292,3 +293,83 @@ test("2025 P2 Q18 uses non-circular SAS similarity chain and 8-dir bounding-box 
     }
   }
 });
+
+test("all 14 strategy='ratio-area' questions pass 2-tab anti-spoiler, single-language callout, and 1:r benchmark checks", () => {
+  const ratioAreaProtos = LAB_PROTOTYPES.filter((p) => p.strategy === "ratio-area");
+  assert.equal(ratioAreaProtos.length, 14, `Expected 14 ratio-area prototypes, got ${ratioAreaProtos.length}`);
+
+  for (const proto of ratioAreaProtos) {
+    assert.ok(
+      proto.strategyVariant === "A" || proto.strategyVariant === "B" || proto.strategyVariant === "C",
+      `${proto.questionId}: missing valid strategyVariant`,
+    );
+    assert.ok(
+      Array.isArray(proto.ratioScaleSteps) && proto.ratioScaleSteps.length >= 2,
+      `${proto.questionId}: expected >= 2 ratioScaleSteps`,
+    );
+
+    const q = bank.find((x) => x.id === proto.questionId);
+    assert.ok(q, `${proto.questionId}: missing bank question`);
+    const allowed = extractAllowedGivenNumbers(proto.directMarks, [q.stem, q.stemZh]);
+
+    for (const step of proto.ratioScaleSteps) {
+      const hl = proto.highlights[step.highlightId];
+      assert.ok(hl, `${proto.questionId} ${step.id}: missing highlight ${step.highlightId}`);
+
+      // Tab 1 must never use derived purple tone
+      for (const list of [hl.polygons || [], hl.segments || [], hl.angles || [], hl.circleArcs || [], hl.points || []]) {
+        for (const el of list) {
+          assert.notEqual(el.tone, "derived", `${proto.questionId} ${step.id}: Tab 1 highlight must not use tone 'derived'`);
+        }
+      }
+
+      for (const loc of ["zh-HK", "en"]) {
+        const formula = buildRatioScaleFormulaLine(step, loc);
+        assert.ok(formula.length > 0, `${proto.questionId} ${step.id}.${loc}: empty formula`);
+        assert.ok(!/∥|弦切角|\\overparen/.test(formula), `${proto.questionId} ${step.id}.${loc}: forbidden symbol in "${formula}"`);
+        assert.ok(!/\bcm²\b|\bm²\b/i.test(formula), `${proto.questionId} ${step.id}.${loc}: unit area leaked in Tab 1 "${formula}"`);
+
+        const reasons = resolveCardProofReasons({
+          proofReasons: step.proofReasons,
+          texts: [step.title["zh-HK"], step.formula["zh-HK"], step.detail["zh-HK"], ...step.reasonChips.map((c) => c.label["zh-HK"])],
+        });
+        const callout = buildSvgCalloutForCard({
+          stage: "ratio-scale",
+          calloutLocale: loc,
+          allowedGivenNumbers: allowed,
+          ratioScaleStep: step,
+          proofReasons: reasons,
+          highlight: hl,
+        });
+        assert.ok(callout && callout.lines.length >= 1, `${proto.questionId} ${step.id}.${loc}: missing callout`);
+      }
+    }
+  }
+
+  // Benchmark 1: 2026 P2 Q18 (Variant A)
+  const q18 = ratioAreaProtos.find((p) => p.questionId === "dse-2026-p2-q18");
+  assert.ok(q18 && q18.strategyVariant === "A");
+  assert.equal(q18.ratioScaleSteps.length, 2);
+  assert.equal(q18.forwardSteps.length, 4);
+  const q18Tab1Text = JSON.stringify(q18.ratioScaleSteps);
+  assert.ok(!/\b(?:375|54|279)\b/.test(q18Tab1Text), "2026 P2 Q18 Tab 1 leaked computed area 375/54/279");
+
+  // Benchmark 2: 2023 P2 Q17 (Variant C, unified 1:r framework, zero old variable 'm')
+  const q17 = ratioAreaProtos.find((p) => p.questionId === "dse-2023-p2-q17");
+  assert.ok(q17 && q17.strategyVariant === "C");
+  assert.equal(q17.ratioScaleSteps.length, 2);
+  assert.equal(q17.forwardSteps.length, 5);
+  const q17Tab1Text = JSON.stringify(q17.ratioScaleSteps);
+  assert.ok(!/\b(?:90|40|50)\b/.test(q17Tab1Text), "2023 P2 Q17 Tab 1 leaked computed area 90/40/50");
+  assert.ok(/1\s*:\s*r/.test(q17Tab1Text), "2023 P2 Q17 Tab 1 must set 1 : r");
+  const q17AllProse = [
+    q17.title["zh-HK"],
+    q17.summary["zh-HK"],
+    q17.takeaway["zh-HK"],
+    q17.commonTrap["zh-HK"],
+    ...q17.distractors.flatMap((d) => [d.why["zh-HK"], d.check["zh-HK"], d.why.en, d.check.en]),
+  ].join(" ");
+  assert.ok(!/(?<![A-Za-z])m(?![A-Za-z])|m\^2|m²|90\s*[-−]\s*m/.test(q17AllProse), `2023 P2 Q17 still has old variable m in prose: ${q17AllProse}`);
+  assert.ok(/32r/.test(JSON.stringify(q17.forwardSteps)), "2023 P2 Q17 Tab 2 must propagate 32r / 32r²");
+});
+

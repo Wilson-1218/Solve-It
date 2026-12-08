@@ -6,7 +6,7 @@ import type {
   LabDirectMark,
 } from "./types.ts";
 
-export type GuidedStage = "mark" | "translate" | "backward" | "forward";
+export type GuidedStage = "mark" | "translate" | "backward" | "ratio-scale" | "forward";
 
 export type Stage3ReasoningBanner = {
   from: string;

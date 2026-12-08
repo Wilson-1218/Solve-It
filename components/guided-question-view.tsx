@@ -25,6 +25,7 @@ import { RichMathText, StepProse } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
 import {
   buildBackwardFormulaLine,
+  buildRatioScaleFormulaLine,
   buildSvgCalloutForCard,
   buildTranslateFormulaLine,
   stripLatexToUnicode,
@@ -40,13 +41,30 @@ import type {
 } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 
-type ActiveStage = "translate" | "backward" | "forward";
+type ActiveStage = "translate" | "backward" | "ratio-scale" | "forward";
 
-const STAGE_TAB_LABELS: Record<ActiveStage, string> = {
-  translate: "① 審題線索",
-  backward: "② 從所求倒推",
-  forward: "③ 順向計算",
-};
+function getStageTabLabel(stage: ActiveStage, isRatioArea: boolean): string {
+  if (isRatioArea) {
+    return stage === "forward" ? "② 面積傳遞推演" : "① 建立比例尺";
+  }
+  if (stage === "translate") return "① 審題線索";
+  if (stage === "backward") return "② 從所求倒推";
+  return "③ 順向計算";
+}
+
+function dedupeAuxOps(
+  ops: Array<Record<string, unknown>>,
+): Array<Record<string, unknown>> {
+  const seen = new Set<string>();
+  const out: Array<Record<string, unknown>> = [];
+  for (const op of ops) {
+    const key = JSON.stringify(op);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(op);
+  }
+  return out;
+}
 
 const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
 
@@ -271,9 +289,16 @@ export function GuidedQuestionView({
     [prototype],
   );
 
+  const isRatioArea =
+    prototype.strategy === "ratio-area" && Boolean(prototype.ratioScaleSteps?.length);
+  const ratioScaleSteps = useMemo(
+    () => prototype.ratioScaleSteps || [],
+    [prototype.ratioScaleSteps],
+  );
+
   const stressOnMount = Boolean(qaMode && qaStressTest);
   const [stage, setStage] = useState<ActiveStage>(() =>
-    stressOnMount ? "forward" : "translate",
+    stressOnMount ? "forward" : isRatioArea ? "ratio-scale" : "translate",
   );
   const [revealedLayer, setRevealedLayer] = useState(() =>
     stressOnMount ? maxLayer : 0,
@@ -322,8 +347,12 @@ export function GuidedQuestionView({
   );
 
   const allPossibleMarkOps = useMemo(
-    () => prototype.backwardNodes.flatMap((node) => node.unlockAuxOps || []),
-    [prototype],
+    () =>
+      dedupeAuxOps([
+        ...ratioScaleSteps.flatMap((step) => step.unlockAuxOps || []),
+        ...prototype.backwardNodes.flatMap((node) => node.unlockAuxOps || []),
+      ]),
+    [ratioScaleSteps, prototype.backwardNodes],
   );
 
   // Direct marks from the question stem are ready for toggle;
@@ -361,15 +390,19 @@ export function GuidedQuestionView({
   );
 
   const auxOps = useMemo(() => {
-    if (stage !== "backward" && stage !== "forward") return [];
-    return prototype.backwardNodes
-      .filter(
-        (node) =>
-          node.unlockAuxOps?.length &&
-          (stage === "forward" || node.layer <= revealedLayer),
-      )
-      .flatMap((node) => node.unlockAuxOps || []);
-  }, [prototype, stage, revealedLayer]);
+    if (stage === "ratio-scale") {
+      return dedupeAuxOps(ratioScaleSteps.flatMap((step) => step.unlockAuxOps || []));
+    }
+    if (stage === "forward") {
+      return allPossibleMarkOps;
+    }
+    if (stage === "backward") {
+      return prototype.backwardNodes
+        .filter((node) => node.unlockAuxOps?.length && node.layer <= revealedLayer)
+        .flatMap((node) => node.unlockAuxOps || []);
+    }
+    return [];
+  }, [prototype.backwardNodes, ratioScaleSteps, allPossibleMarkOps, stage, revealedLayer]);
 
   const auxSegmentCount = useMemo(
     () => auxOps.filter((op) => op.op === "addSegment").length,
@@ -393,6 +426,12 @@ export function GuidedQuestionView({
   );
 
   const stageCards = useMemo(() => {
+    if (stage === "ratio-scale") {
+      return ratioScaleSteps.map((step) => ({
+        cardKey: `r:${step.id}`,
+        highlightId: step.highlightId,
+      }));
+    }
     if (stage === "translate") {
       return prototype.translations.map((item) => ({
         cardKey: `t:${item.id}`,
@@ -409,7 +448,7 @@ export function GuidedQuestionView({
       cardKey: `f:${step.step}`,
       highlightId: step.highlightId,
     }));
-  }, [stage, prototype.translations, prototype.forwardSteps, visibleBackwardNodes]);
+  }, [stage, ratioScaleSteps, prototype.translations, prototype.forwardSteps, visibleBackwardNodes]);
 
   const lockedCardIndex = useMemo(
     () => (lockedCardKey ? stageCards.findIndex((c) => c.cardKey === lockedCardKey) : -1),
@@ -437,6 +476,28 @@ export function GuidedQuestionView({
 
   const activeCallout = useMemo(() => {
     if (stemHoverId || !activeCardKey) return null;
+    if (stage === "ratio-scale" && activeCardKey.startsWith("r:")) {
+      const id = activeCardKey.slice(2);
+      const step = ratioScaleSteps.find((s) => s.id === id) || null;
+      if (!step) return null;
+      const proofReasons = resolveCardProofReasons({
+        proofReasons: step.proofReasons,
+        texts: [
+          step.title["zh-HK"],
+          step.formula["zh-HK"],
+          step.detail["zh-HK"],
+          ...step.reasonChips.map((c) => c.label["zh-HK"]),
+        ],
+      });
+      return buildSvgCalloutForCard({
+        stage: "ratio-scale",
+        calloutLocale,
+        allowedGivenNumbers,
+        ratioScaleStep: step,
+        proofReasons,
+        highlight: prototype.highlights[step.highlightId] || null,
+      });
+    }
     if (stage === "translate" && activeCardKey.startsWith("t:")) {
       const id = activeCardKey.slice(2);
       const item = prototype.translations.find((t) => t.id === id) || null;
@@ -505,6 +566,7 @@ export function GuidedQuestionView({
     stemHoverId,
     activeCardKey,
     stage,
+    ratioScaleSteps,
     prototype,
     visibleBackwardNodes,
     calloutLocale,
@@ -515,6 +577,10 @@ export function GuidedQuestionView({
   const topicCode = prototype.topicIds?.[0] || "";
 
   const currentStepLabel = useMemo(() => {
+    if (activeCardKey?.startsWith("r:")) {
+      const idx = ratioScaleSteps.findIndex((s) => `r:${s.id}` === activeCardKey);
+      return idx >= 0 ? `比例尺 ${idx + 1}` : "建立比例尺";
+    }
     if (activeCardKey?.startsWith("t:")) {
       const idx = prototype.translations.findIndex((t) => `t:${t.id}` === activeCardKey);
       return idx >= 0 ? `線索 ${idx + 1}` : "審題線索";
@@ -529,9 +595,33 @@ export function GuidedQuestionView({
       return `Step ${activeCardKey.slice(2)}`;
     }
     return stage === "forward" ? "全圖壓力測試" : "圖面標記";
-  }, [activeCardKey, prototype.translations, visibleBackwardNodes, stage]);
+  }, [activeCardKey, ratioScaleSteps, prototype.translations, visibleBackwardNodes, stage]);
 
   const buildCurrentQaContext = useCallback((): QaIssueContext => {
+    if (activeCardKey?.startsWith("r:")) {
+      const idx = ratioScaleSteps.findIndex((s) => `r:${s.id}` === activeCardKey);
+      const step = ratioScaleSteps[idx];
+      if (step) {
+        const rs = resolveCardProofReasons({
+          proofReasons: step.proofReasons,
+          texts: [
+            step.title["zh-HK"],
+            step.formula["zh-HK"],
+            step.detail["zh-HK"],
+            ...step.reasonChips.map((c) => c.label["zh-HK"]),
+          ],
+        });
+        const formula = buildRatioScaleFormulaLine(step, "zh-HK");
+        return {
+          questionId: prototype.questionId,
+          questionCode,
+          topicTag: topicCode,
+          tabLabel: getStageTabLabel("ratio-scale", true),
+          stepLabel: `比例尺 ${idx + 1}`,
+          originalContent: `${rs.map((r) => r.zh).join(" / ") || stripLatexToUnicode(step.title["zh-HK"])} | ${formula}`,
+        };
+      }
+    }
     if (activeCardKey?.startsWith("t:")) {
       const idx = prototype.translations.findIndex((t) => `t:${t.id}` === activeCardKey);
       const item = prototype.translations[idx];
@@ -545,7 +635,7 @@ export function GuidedQuestionView({
           questionId: prototype.questionId,
           questionCode,
           topicTag: topicCode,
-          tabLabel: STAGE_TAB_LABELS.translate,
+          tabLabel: getStageTabLabel("translate", false),
           stepLabel: `線索 ${idx + 1}`,
           originalContent: `${rs.map((r) => r.zh).join(" / ") || `線索 ${idx + 1}`} | ${formula}`,
         };
@@ -563,7 +653,7 @@ export function GuidedQuestionView({
           questionId: prototype.questionId,
           questionCode,
           topicTag: topicCode,
-          tabLabel: STAGE_TAB_LABELS.backward,
+          tabLabel: getStageTabLabel("backward", false),
           stepLabel: node.branch ? `倒推第 ${node.layer} 層 (支線 ${node.branch})` : `倒推第 ${node.layer} 層`,
           originalContent: `${rs.map((r) => r.zh).join(" / ") || node.reasoning?.theorem["zh-HK"] || ""} | ${formula}`,
         };
@@ -582,7 +672,7 @@ export function GuidedQuestionView({
           questionId: prototype.questionId,
           questionCode,
           topicTag: topicCode,
-          tabLabel: STAGE_TAB_LABELS.forward,
+          tabLabel: getStageTabLabel("forward", isRatioArea),
           stepLabel: `Step ${step.step}`,
           originalContent: `${rs.map((r) => r.zh).join(" / ") || stripLatexToUnicode(step.title["zh-HK"])} | ${stripLatexToUnicode(latexText)}`,
         };
@@ -592,12 +682,14 @@ export function GuidedQuestionView({
       questionId: prototype.questionId,
       questionCode,
       topicTag: topicCode,
-      tabLabel: STAGE_TAB_LABELS[stage],
+      tabLabel: getStageTabLabel(stage, isRatioArea),
       stepLabel: "整體圖形／題目",
       originalContent: stripLatexToUnicode(prototype.title["zh-HK"]),
     };
   }, [
     activeCardKey,
+    ratioScaleSteps,
+    isRatioArea,
     prototype,
     visibleBackwardNodes,
     allowedGivenNumbers,
@@ -663,11 +755,11 @@ export function GuidedQuestionView({
         stepCard(-1);
       } else if (event.key === "1") {
         event.preventDefault();
-        enterStage("translate");
+        enterStage(isRatioArea ? "ratio-scale" : "translate");
       } else if (event.key === "2") {
         event.preventDefault();
-        enterStage("backward");
-      } else if (event.key === "3") {
+        enterStage(isRatioArea ? "forward" : "backward");
+      } else if (event.key === "3" && !isRatioArea) {
         event.preventDefault();
         enterStage("forward");
       } else if ((event.key === "f" || event.key === "F") && qaMode && onOpenQaLogger) {
@@ -681,6 +773,7 @@ export function GuidedQuestionView({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
+    isRatioArea,
     stageCards.length,
     stepCard,
     enterStage,
@@ -780,7 +873,7 @@ export function GuidedQuestionView({
               ? (payload) =>
                   onQaOffsetCommit({
                     ...payload,
-                    tabLabel: STAGE_TAB_LABELS[stage],
+                    tabLabel: getStageTabLabel(stage, isRatioArea),
                     stepLabel: currentStepLabel,
                   })
               : undefined
@@ -948,26 +1041,39 @@ export function GuidedQuestionView({
         <div
           role="tablist"
           aria-label={zh ? "思考流程階段" : "Reasoning stages"}
-          className="grid grid-cols-3 gap-1.5"
+          data-strategy={isRatioArea ? "ratio-area" : "backward"}
+          className={cn("grid gap-1.5", isRatioArea ? "grid-cols-2" : "grid-cols-3")}
         >
-          {(
-            [
-              {
-                id: "translate",
-                zhLabel: "① 審題線索",
-                enLabel: "① Clues",
-              },
-              {
-                id: "backward",
-                zhLabel: "② 從所求倒推",
-                enLabel: "② Backwards",
-              },
-              {
-                id: "forward",
-                zhLabel: "③ 順向計算",
-                enLabel: "③ Solve",
-              },
-            ] as const
+          {(isRatioArea
+            ? ([
+                {
+                  id: "ratio-scale",
+                  zhLabel: "① 建立比例尺",
+                  enLabel: "① Build Ratio Scale",
+                },
+                {
+                  id: "forward",
+                  zhLabel: "② 面積傳遞推演",
+                  enLabel: "② Area Propagation",
+                },
+              ] as const)
+            : ([
+                {
+                  id: "translate",
+                  zhLabel: "① 審題線索",
+                  enLabel: "① Clues",
+                },
+                {
+                  id: "backward",
+                  zhLabel: "② 從所求倒推",
+                  enLabel: "② Backwards",
+                },
+                {
+                  id: "forward",
+                  zhLabel: "③ 順向計算",
+                  enLabel: "③ Solve",
+                },
+              ] as const)
           ).map((tab) => {
             const active = stage === tab.id;
             return (
@@ -991,6 +1097,132 @@ export function GuidedQuestionView({
             );
           })}
         </div>
+
+        {stage === "ratio-scale" && isRatioArea ? (
+          <section className="space-y-2" data-testid="ratio-scale-section">
+            <CardStepperBar
+              currentIndex={lockedCardIndex}
+              total={stageCards.length}
+              hasLocked={lockedCardIndex >= 0}
+              onPrev={() => stepCard(-1)}
+              onNext={() => stepCard(1)}
+              onUnlock={() => setLockedCardKey(null)}
+              zh={zh}
+            />
+
+            {ratioScaleSteps.map((step, idx) => {
+              const cardKey = `r:${step.id}`;
+              const isLocked = lockedCardKey === cardKey;
+              const isExpanded = Boolean(expandedDetailKeys[cardKey]);
+              const reasons = resolveCardProofReasons({
+                proofReasons: step.proofReasons,
+                texts: [
+                  step.title["zh-HK"],
+                  step.formula["zh-HK"],
+                  step.detail["zh-HK"],
+                  ...step.reasonChips.map((c) => c.label["zh-HK"]),
+                ],
+              });
+              const formulaLine = buildRatioScaleFormulaLine(step, locale);
+
+              return (
+                <article
+                  key={step.id}
+                  data-card-key={cardKey}
+                  data-card-locked={isLocked ? "true" : "false"}
+                  onClick={() => toggleCardLock(cardKey)}
+                  onMouseEnter={() => setHoveredCardKey(cardKey)}
+                  onMouseLeave={() => setHoveredCardKey(null)}
+                  className={cn(
+                    "cursor-pointer rounded-lg border bg-white px-3 py-2.5 transition-all",
+                    isLocked
+                      ? "border-indigo-600 bg-indigo-50/25 ring-2 ring-indigo-500/20"
+                      : "border-border/80 hover:border-indigo-400",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-bold text-indigo-700">
+                        {CIRCLED_NUMS[idx] || `${idx + 1}.`}
+                      </span>
+                      <InlineReasonPills
+                        reasons={reasons}
+                        zh={zh}
+                        fallback={stripLatexToUnicode(step.title[locale])}
+                      />
+                      {isLocked ? (
+                        <Lock className="size-3 shrink-0 text-indigo-600" aria-hidden="true" />
+                      ) : null}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {qaMode && onOpenQaLogger ? (
+                        <button
+                          type="button"
+                          data-testid={`qa-flag-${cardKey}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onOpenQaLogger({
+                              questionId: prototype.questionId,
+                              questionCode,
+                              topicTag: topicCode,
+                              tabLabel: getStageTabLabel("ratio-scale", true),
+                              stepLabel: `比例尺 ${idx + 1}`,
+                              originalContent: `${reasons.map((r) => r.zh).join(" / ") || stripLatexToUnicode(step.title["zh-HK"])} | ${formulaLine}`,
+                            });
+                          }}
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                          title="記一筆 QA 問題"
+                        >
+                          <Flag className="size-2.5" aria-hidden="true" />
+                          記一筆
+                        </button>
+                      ) : null}
+                      <DetailToggleButton
+                        expanded={isExpanded}
+                        onToggle={() => toggleDetail(cardKey)}
+                        zh={zh}
+                      />
+                    </div>
+                  </div>
+
+                  <p
+                    data-testid="card-formula-line"
+                    className="mt-1.5 font-mono text-[13px] font-semibold leading-5 text-slate-900"
+                  >
+                    <TriangleAwareText text={formulaLine} />
+                  </p>
+
+                  {isExpanded ? (
+                    <div
+                      data-testid="card-detail-drawer"
+                      onClick={(event) => event.stopPropagation()}
+                      className="mt-2 space-y-1 border-t border-slate-100 pt-2 text-xs leading-5 text-slate-600"
+                    >
+                      <p>
+                        <RichMathText text={step.detail[locale]} />
+                      </p>
+                      {step.figureAction ? (
+                        <p className="text-[11px] text-muted-foreground">
+                          {zh ? "看圖配合：" : "On figure: "}
+                          <RichMathText text={step.figureAction[locale]} />
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => enterStage("forward")}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#7c3aed] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#6d28d9]"
+            >
+              {zh ? "進入 ② 面積傳遞推演" : "Go to ② Area Propagation"}
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </button>
+          </section>
+        ) : null}
 
         {stage === "translate" ? (
           <section className="space-y-2">
@@ -1065,7 +1297,7 @@ export function GuidedQuestionView({
                               questionId: prototype.questionId,
                               questionCode,
                               topicTag: topicCode,
-                              tabLabel: STAGE_TAB_LABELS.translate,
+                              tabLabel: getStageTabLabel("translate", false),
                               stepLabel: `線索 ${idx + 1}`,
                               originalContent: `${reasons.map((r) => r.zh).join(" / ") || `線索 ${idx + 1}`} | ${formulaLine}`,
                             });
@@ -1306,7 +1538,7 @@ export function GuidedQuestionView({
                                         questionId: prototype.questionId,
                                         questionCode,
                                         topicTag: topicCode,
-                                        tabLabel: STAGE_TAB_LABELS.backward,
+                                        tabLabel: getStageTabLabel("backward", false),
                                         stepLabel: node.branch
                                           ? `倒推第 ${node.layer} 層 (支線 ${node.branch})`
                                           : `倒推第 ${node.layer} 層`,
@@ -1516,7 +1748,7 @@ export function GuidedQuestionView({
                               questionId: prototype.questionId,
                               questionCode,
                               topicTag: topicCode,
-                              tabLabel: STAGE_TAB_LABELS.forward,
+                              tabLabel: getStageTabLabel("forward", isRatioArea),
                               stepLabel: `Step ${step.step}`,
                               originalContent: `${stepReasons.map((r) => r.zh).join(" / ") || stripLatexToUnicode(step.title["zh-HK"])} | ${stripLatexToUnicode(latexText)}`,
                             });

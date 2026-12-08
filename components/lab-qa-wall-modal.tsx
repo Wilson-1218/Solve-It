@@ -64,7 +64,10 @@ function StressTestThumbnail({
   const rendered = useMemo(() => {
     if (!visible) return null;
     const templateOps = question.figure?.ops || [];
-    const auxOps = prototype.backwardNodes.flatMap((n) => n.unlockAuxOps || []);
+    const auxOps = [
+      ...(prototype.ratioScaleSteps || []).flatMap((s) => s.unlockAuxOps || []),
+      ...prototype.backwardNodes.flatMap((n) => n.unlockAuxOps || []),
+    ];
     const crop = computeLabCrop(templateOps, auxOps);
     const model = buildLabFigureModel(templateOps, auxOps, crop);
     const pts = auxOps.length > 0 ? computeLabPoints(templateOps, auxOps, crop) : model.pointsById;

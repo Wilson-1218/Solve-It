@@ -712,15 +712,20 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           const box = await baseSvg.boundingBox();
           assert(box && box.width > 200 && box.height > 120, `[${label}] Invalid SVG box: ${JSON.stringify(box)}`);
 
-        // Stage 1: ① 審題線索 (defaults to 原題圖; clicking a step card auto-exits 原題圖 and shows marks + SVG Callout Pill)
+        const strategy = await page.locator('[role="tablist"]').getAttribute("data-strategy");
+        const isRatioArea = strategy === "ratio-area";
+
+        // Stage 1: ① 審題線索 OR ① 建立比例尺 (defaults to 原題圖; clicking a step card auto-exits 原題圖)
         const originalFigBtn = page.getByRole("button", { name: /^原題圖$/ });
         assert(
           (await originalFigBtn.getAttribute("aria-pressed")) === "true" &&
             (await page.locator(".lab-persistent-layer > g").count()) === 0,
           `[${label}] Expected clean 原題圖 (aria-pressed=true, 0 persistent marks) on initial load`,
         );
-        const stage1Cards = page.locator('article[data-card-key^="t:"]');
-        assert((await stage1Cards.count()) > 0, `[${label}] Missing Stage ① clue cards`);
+        const stage1Cards = isRatioArea
+          ? page.locator('article[data-card-key^="r:"]')
+          : page.locator('article[data-card-key^="t:"]');
+        assert((await stage1Cards.count()) > 0, `[${label}] Missing Stage ① cards`);
         assert(
           (await page.locator('[data-testid="card-detail-drawer"]').count()) === 0,
           `[${label}] Detail drawer should be collapsed by default`,
@@ -774,40 +779,46 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           );
           await maybeScreenshot(page, screenshotDir, "pw-lab-2017-p2-q40-clues.png");
         }
-        await assertPageHealth(page, `${label} Stage ① Clues`);
+        await assertPageHealth(page, `${label} Stage ①`);
 
-        // Stage 2: ② 從所求倒推 (minimal 2-line reasoning cards + SVG Floating Callout Pill)
-        await page.getByRole("tab", { name: /② 從所求倒推/ }).click();
-        const backwardCards = page.locator('article[data-card-key^="b:"]');
-        await backwardCards.first().waitFor({ state: "visible" });
-        await backwardCards.first().click();
-        await page.getByTestId("lab-svg-callout").waitFor({ state: "visible" });
-        if (label === labLabels[0]) {
-          // Verify zero purple (#7c3aed) derived highlights appear before Stage ③ Solve
-          const purpleDerived = await page.locator('.lab-hl-layer [stroke="#7c3aed"]').count();
-          assert(purpleDerived === 0, `[${label}] Unexpected purple derived stroke in Stage ②`);
-          await maybeScreenshot(page, screenshotDir, "pw-lab-stage2-backward-callout.png");
+        if (isRatioArea) {
+          const goPropBtn = page.getByRole("button", { name: /進入 ② 面積傳遞推演/ });
+          await goPropBtn.waitFor({ state: "visible" });
+          await goPropBtn.click();
+        } else {
+          // Stage 2: ② 從所求倒推 (minimal 2-line reasoning cards + SVG Floating Callout Pill)
+          await page.getByRole("tab", { name: /② 從所求倒推/ }).click();
+          const backwardCards = page.locator('article[data-card-key^="b:"]');
+          await backwardCards.first().waitFor({ state: "visible" });
+          await backwardCards.first().click();
+          await page.getByTestId("lab-svg-callout").waitFor({ state: "visible" });
+          if (label === labLabels[0]) {
+            // Verify zero purple (#7c3aed) derived highlights appear before Stage ③ Solve
+            const purpleDerived = await page.locator('.lab-hl-layer [stroke="#7c3aed"]').count();
+            assert(purpleDerived === 0, `[${label}] Unexpected purple derived stroke in Stage ②`);
+            await maybeScreenshot(page, screenshotDir, "pw-lab-stage2-backward-callout.png");
+          }
+          for (let step = 0; step < 10; step += 1) {
+            const nextLayerBtn = page.getByRole("button", { name: /再倒推一層/ }).first();
+            if ((await nextLayerBtn.count()) === 0) break;
+            await nextLayerBtn.click();
+          }
+          if (label === "2017 P2 Q40") {
+            const stage2RightText = await page.locator('[data-lab-scroll-pane="true"]').innerText();
+            assert(
+              !/\b(?:22|48)\s*°/.test(stage2RightText),
+              `[2017 P2 Q40] Stage ② Backwards leaked computed 22°/48°`,
+            );
+            await page.locator('article[data-card-key^="b:"]').last().click();
+            await maybeScreenshot(page, screenshotDir, "pw-lab-2017-p2-q40-backward.png");
+          }
+          const goForwardBtn = page.getByRole("button", { name: /進入 ③ 順向計算/ });
+          await goForwardBtn.waitFor({ state: "visible" });
+          await assertPageHealth(page, `${label} Stage ② Backwards`);
+          await goForwardBtn.click();
         }
-        for (let step = 0; step < 10; step += 1) {
-          const nextLayerBtn = page.getByRole("button", { name: /再倒推一層/ }).first();
-          if ((await nextLayerBtn.count()) === 0) break;
-          await nextLayerBtn.click();
-        }
-        if (label === "2017 P2 Q40") {
-          const stage2RightText = await page.locator('[data-lab-scroll-pane="true"]').innerText();
-          assert(
-            !/\b(?:22|48)\s*°/.test(stage2RightText),
-            `[2017 P2 Q40] Stage ② Backwards leaked computed 22°/48°`,
-          );
-          await page.locator('article[data-card-key^="b:"]').last().click();
-          await maybeScreenshot(page, screenshotDir, "pw-lab-2017-p2-q40-backward.png");
-        }
-        const goForwardBtn = page.getByRole("button", { name: /進入 ③ 順向計算/ });
-        await goForwardBtn.waitFor({ state: "visible" });
-        await assertPageHealth(page, `${label} Stage ② Backwards`);
 
-        // Stage 3: ③ 順向計算 (numeric answers officially revealed + cumulative pinning + SVG callout)
-        await goForwardBtn.click();
+        // Forward / Area Propagation stage (numeric answers officially revealed + cumulative pinning + SVG callout)
         await page.mouse.move(10, 10);
         const pinButtons = page.getByRole("button", { name: /^訂選數值$/ });
         await pinButtons.first().waitFor({ state: "visible" });
@@ -860,8 +871,10 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
             (await page.getByTestId("locale-en-q-zh-exp").getAttribute("aria-pressed")) === "true",
             `[${label}] Expected header 英題中解 to reflect active state`,
           );
+          const zhForwardTabRe = isRatioArea ? /② 面積傳遞推演/ : /③ 順向計算/;
+          const enForwardTabRe = isRatioArea ? /② Area Propagation/ : /③ Solve/;
           await page.getByText(/In the figure/i).first().waitFor({ state: "visible" });
-          await page.getByRole("tab", { name: /③ 順向計算/ }).waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: zhForwardTabRe }).waitFor({ state: "visible" });
           assert(
             (await reasonStrips.count()) > 0,
             `[${label}] Expected geometry proof reasons to remain visible in 英題中解 mode`,
@@ -869,14 +882,14 @@ async function runSuite(baseUrl, { screenshotDir, smoke, onlySet }) {
           await assertPageHealth(page, `${label} Stage ③ (en-q-zh-exp)`);
 
           await page.getByTestId("locale-en").click();
-          await page.getByRole("tab", { name: /③ Solve/ }).waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: enForwardTabRe }).waitFor({ state: "visible" });
           assert(
             (await page.locator('[data-testid="card-proof-reasons"]').count()) === 0,
             `[${label}] Expected no extra proof reason strip in full EN mode`,
           );
 
           await page.getByTestId("locale-zh").click();
-          await page.getByRole("tab", { name: /③ 順向計算/ }).waitFor({ state: "visible" });
+          await page.getByRole("tab", { name: zhForwardTabRe }).waitFor({ state: "visible" });
         }
 
         const slug = SCREENSHOT_SLUGS.get(label);

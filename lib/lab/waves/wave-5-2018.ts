@@ -1036,6 +1036,8 @@ export const WAVE_5_2018: LabPrototype[] = [
     questionId: "dse-2018-p2-q16",
     wave: 5,
     topicIds: ["jr-23", "jr-22"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 5 · 平行四邊形蝴蝶相似與補減面積（Section A）",
       en: "Wave 5 · Parallelogram Butterfly & Area Subtraction (Section A)",
@@ -1348,51 +1350,97 @@ export const WAVE_5_2018: LabPrototype[] = [
         ],
       },
     ],
-    forwardSteps: [
+    ratioScaleSteps: [
       {
-        step: 1,
-        title: { "zh-HK": "由對邊 $AD = 8$ 份與蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$ 得比例 $5:8$", en: "Opposite side $AD = 8$ & butterfly $\\triangle BEF \\sim \\triangle DAF$ give $5:8$" },
-        latex: [
-          "AD = BC = 5 + 3 = 8\\text{ 份} \\quad (\\text{平行四邊形對邊})",
-          "\\triangle BEF \\sim \\triangle DAF \\quad (\\text{AAA，因 } BE \\parallel AD)",
-          "\\therefore \\dfrac{BF}{FD} = \\dfrac{EF}{FA} = \\dfrac{BE}{AD} = \\dfrac{5}{8}",
-        ],
-        explanation: {
-          "zh-HK": "由平行四邊形對邊相等得 $AD = 8$ 份，再由 $BE \\parallel AD$ 得蝴蝶相似，同時得出 $BF:FD = 5:8$ 與 $EF:FA = 5:8$。",
-          en: "Opposite sides give $AD = 8$ parts, and butterfly $\\triangle BEF \\sim \\triangle DAF$ (AAA) yields $BF:FD = EF:FA = 5:8$.",
+        id: "rs-18q16-1",
+        title: {
+          "zh-HK": "設份數＋蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA）得 $5 : 8$",
+          en: "Opposite sides + hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA) give $5 : 8$",
         },
-        highlightId: "h-fwd-18q16-1",
+        formula: {
+          "zh-HK": "BE = 5k, EC = 3k ⟹ AD = BC = 8k；△BEF ∼ △DAF (AAA) ⟹ BF : DF = EF : AF = 5 : 8",
+          en: "BE = 5k, EC = 3k ⟹ AD = BC = 8k; △BEF ∼ △DAF (AAA) ⟹ BF : DF = EF : AF = 5 : 8",
+        },
+        detail: {
+          "zh-HK":
+            "由 $BE : EC = 5 : 3$，設 $BE = 5k$、$EC = 3k$，則由平行四邊形對邊相等得 $AD = BC = 8k$。又因 $BC // AD$，交點 $F$ 處形成蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（AAA），由相似三角形對應邊比例一次鎖定 $BF : DF = EF : AF = BE : AD = 5 : 8$。",
+          en: "From $BE : EC = 5 : 3$, set $BE = 5k$ and $EC = 3k$, so opp. sides of //gram give $AD = BC = 8k$. Since $BC // AD$, hourglass $\\triangle BEF \\sim \\triangle DAF$ (AAA) gives corr. sides $BF : DF = EF : AF = BE : AD = 5 : 8$.",
+        },
+        figureAction: {
+          "zh-HK": "在頂邊 $AD$ 標出 $8k$，並在對角線 $BD$ 與線段 $AE$ 上鎖定 $5 : 8$ 分段比",
+          en: "Label $AD = 8k$ and lock the $5 : 8$ segment ratio along $BD$ and $AE$",
+        },
+        highlightId: "h-rs-18q16-1",
+        proofReasons: [
+          { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
         reasonChips: [
           {
-            id: "rc-18q16-f1",
-            label: { "zh-HK": "蝴蝶相似 (AAA，5 : 8)", en: "AAA butterfly (5 : 8)" },
-            highlightId: "h-fwd-18q16-1",
-            derivedOverlay: {
-              segments: [
-                { a: "A", b: "D", tone: "secondary", strokeHidden: true, label: "8", labelOffset: [0, -14] },
-                { a: "B", b: "F", tone: "derived", strokeHidden: true, label: "5", labelOffset: [-12, -10] },
-                { a: "F", b: "D", tone: "derived", strokeHidden: true, label: "8", labelOffset: [-10, -12] },
-              ],
-            },
+            id: "rc-18q16-rs1",
+            label: { "zh-HK": "平行四邊形對邊＋蝴蝶相似 (5 : 8)", en: "opp. sides + AAA hourglass (5 : 8)" },
+            highlightId: "h-rs-18q16-1",
           },
         ],
       },
       {
-        step: 2,
-        title: { "zh-HK": "沿 $BD$ 用同高比求 $\\mathrm{Area}(\\triangle ADF) = 192$ 及 $\\mathrm{Area}(\\triangle BCD) = 312\\text{ cm}^2$", en: "Equal-height ratio along $BD$ gives $\\mathrm{Area}(\\triangle ADF) = 192$ & $\\mathrm{Area}(\\triangle BCD) = 312\\text{ cm}^2$" },
-        latex: [
-          "\\mathrm{Area}(\\triangle ADF) = 120 \\times \\dfrac{FD}{BF} = 120 \\times \\dfrac{8}{5} = 192\\text{ cm}^2 \\quad (\\text{同高面積比})",
-          "\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 120 + 192 = 312\\text{ cm}^2 \\quad (\\text{平行四邊形對角線平分面積})",
-        ],
-        explanation: {
-          "zh-HK": "$\\triangle ABF$ 與 $\\triangle ADF$ 同高（共頂點 $A$），底邊比 $5:8$ 得 $\\triangle ADF = 192$，合起來整半邊 $\\triangle ABD = 312$，由平行四邊形對角線平分面積即得 $\\triangle BCD = 312\\text{ cm}^2$。",
-          en: "Equal heights from $A$ give $\\mathrm{Area}(\\triangle ADF) = 120 \\times \\frac{8}{5} = 192$, so by diagonal bisection of parallelogram $ABCD$, $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 312\\text{ cm}^2$.",
+        id: "rs-18q16-2",
+        title: {
+          "zh-HK": "對角線面積守恆與補減藍圖",
+          en: "Diagonal Area Conservation & Subtraction Blueprint",
         },
-        highlightId: "h-fwd-18q16-2",
+        formula: {
+          "zh-HK": "Area(△BCD) = Area(△ABD) = Area(△ABF) + Area(△ADF)；Area(CDFE) = Area(△BCD) − Area(△BEF)",
+          en: "Area(△BCD) = Area(△ABD) = Area(△ABF) + Area(△ADF); Area(CDFE) = Area(△BCD) − Area(△BEF)",
+        },
+        detail: {
+          "zh-HK":
+            "平行四邊形對角線 $BD$ 將面積平分為兩半：$\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle ABF) + \\mathrm{Area}(\\triangle ADF)$。因此四邊形 $CDFE$ 可直接寫成右下半邊減去左下小角：$\\mathrm{Area}(CDFE) = \\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BEF)$。",
+          en: "Diagonal $BD$ bisects parallelogram $ABCD$ into equal halves: $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = \\mathrm{Area}(\\triangle ABF) + \\mathrm{Area}(\\triangle ADF)$. Hence quadrilateral $CDFE$ equals $\\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BEF)$.",
+        },
+        figureAction: {
+          "zh-HK": "對照對角線 $BD$ 兩側等面積平分，鎖定補減路徑 $\\triangle BCD - \\triangle BEF$",
+          en: "Observe diagonal $BD$ bisecting the parallelogram and lock $CDFE = \\triangle BCD - \\triangle BEF$",
+        },
+        highlightId: "h-rs-18q16-2",
+        proofReasons: [
+          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
+        ],
         reasonChips: [
           {
-            id: "rc-18q16-f2",
-            label: { "zh-HK": "沿 BD 同高比＋對角線平分 (312)", en: "equal heights + //gram (312)" },
+            id: "rc-18q16-rs2",
+            label: { "zh-HK": "平行四邊形對角線平分面積", en: "diagonal bisects //gram" },
+            highlightId: "h-rs-18q16-2",
+          },
+        ],
+      },
+    ],
+    forwardSteps: [
+      {
+        step: 1,
+        title: {
+          "zh-HK": "同高・底比 $5:8$（沿 $BD$）：求 $\\mathrm{Area}(\\triangle ADF) = 192$ 及 $\\mathrm{Area}(\\triangle BCD) = 312\\text{ cm}^2$",
+          en: "Equal heights ($5:8$ along $BD$): $\\mathrm{Area}(\\triangle ADF) = 192$ & $\\mathrm{Area}(\\triangle BCD) = 312\\text{ cm}^2$",
+        },
+        latex: [
+          "\\mathrm{Area}(\\triangle ADF) = 120 \\times \\dfrac{DF}{BF} = 120 \\times \\dfrac{8}{5} = 192\\text{ cm}^2 \\quad (\\text{同高三角形面積比})",
+          "\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 120 + 192 = 312\\text{ cm}^2 \\quad (\\text{平行四邊形性質})",
+        ],
+        explanation: {
+          "zh-HK":
+            "$\\triangle ABF$ 與 $\\triangle ADF$ 共頂點 $A$（同高），沿 $BD$ 的底邊比 $BF:DF = 5:8$ 得 $\\mathrm{Area}(\\triangle ADF) = 192\\text{ cm}^2$；合起來整半邊 $\\triangle ABD = 312\\text{ cm}^2$，由對角線平分面積即得 $\\mathrm{Area}(\\triangle BCD) = 312\\text{ cm}^2$。",
+          en: "Sharing height from $A$ along $BD$ with $BF:DF = 5:8$, $\\mathrm{Area}(\\triangle ADF) = 120 \\times \\frac{8}{5} = 192\\text{ cm}^2$, so by diagonal bisection $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD) = 120 + 192 = 312\\text{ cm}^2$.",
+        },
+        highlightId: "h-fwd-18q16-2",
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-18q16-f1",
+            label: { "zh-HK": "同高・底比 5:8（沿 BD）→ 192 / 312", en: "equal heights 5:8 along BD (192 / 312)" },
             highlightId: "h-fwd-18q16-2",
             derivedOverlay: {
               polygons: [
@@ -1403,18 +1451,25 @@ export const WAVE_5_2018: LabPrototype[] = [
         ],
       },
       {
-        step: 3,
-        title: { "zh-HK": "沿 $AE$ 用同高比求左下角 $\\mathrm{Area}(\\triangle BEF) = 75\\text{ cm}^2$", en: "Equal-height ratio along $AE$ gives $\\mathrm{Area}(\\triangle BEF) = 75\\text{ cm}^2$" },
-        latex: "\\mathrm{Area}(\\triangle BEF) = \\mathrm{Area}(\\triangle ABF) \\times \\dfrac{EF}{FA} = 120 \\times \\dfrac{5}{8} = 75\\text{ cm}^2 \\quad (\\text{同高面積比})",
+        step: 2,
+        title: {
+          "zh-HK": "同高・底比 $5:8$（沿 $AE$）：求左下角 $\\mathrm{Area}(\\triangle BEF) = 75\\text{ cm}^2$",
+          en: "Equal heights ($5:8$ along $AE$): $\\mathrm{Area}(\\triangle BEF) = 75\\text{ cm}^2$",
+        },
+        latex: "\\mathrm{Area}(\\triangle BEF) = \\mathrm{Area}(\\triangle ABF) \\times \\dfrac{EF}{AF} = 120 \\times \\dfrac{5}{8} = 75\\text{ cm}^2 \\quad (\\text{同高三角形面積比})",
         explanation: {
-          "zh-HK": "$\\triangle BEF$ 與 $\\triangle ABF$ 共頂點 $B$（同高），底邊比 $EF:FA = 5:8$，立即切出 $\\mathrm{Area}(\\triangle BEF) = 75\\text{ cm}^2$。",
-          en: "Sharing height from $B$ along $AE$ with $EF:FA = 5:8$, $\\mathrm{Area}(\\triangle BEF) = 120 \\times \\frac{5}{8} = 75\\text{ cm}^2$.",
+          "zh-HK":
+            "$\\triangle BEF$ 與 $\\triangle ABF$ 共頂點 $B$（同高），沿 $AE$ 的底邊比 $EF:AF = 5:8$，立即切出 $\\mathrm{Area}(\\triangle BEF) = 75\\text{ cm}^2$。",
+          en: "Sharing height from $B$ along $AE$ with $EF:AF = 5:8$, $\\mathrm{Area}(\\triangle BEF) = 120 \\times \\frac{5}{8} = 75\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-18q16-3",
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
         reasonChips: [
           {
-            id: "rc-18q16-f3",
-            label: { "zh-HK": "沿 AE 同高比 (△BEF = 75)", en: "equal heights along AE (75)" },
+            id: "rc-18q16-f2",
+            label: { "zh-HK": "同高・底比 5:8（沿 AE）→ △BEF = 75", en: "equal heights 5:8 along AE (75)" },
             highlightId: "h-fwd-18q16-3",
             derivedOverlay: {
               polygons: [
@@ -1425,18 +1480,22 @@ export const WAVE_5_2018: LabPrototype[] = [
         ],
       },
       {
-        step: 4,
-        title: { "zh-HK": "相減得出四邊形 $\\mathrm{Area}(CDFE) = 237\\text{ cm}^2$", en: "Subtract to conclude $\\mathrm{Area}(CDFE) = 237\\text{ cm}^2$" },
+        step: 3,
+        title: {
+          "zh-HK": "面積補減：得出四邊形 $\\mathrm{Area}(CDFE) = 237\\text{ cm}^2$",
+          en: "Area subtraction: conclude $\\mathrm{Area}(CDFE) = 237\\text{ cm}^2$",
+        },
         latex: "\\mathrm{Area}(CDFE) = \\mathrm{Area}(\\triangle BCD) - \\mathrm{Area}(\\triangle BEF) = 312 - 75 = 237\\text{ cm}^2 \\quad (\\text{選 A})",
         explanation: {
-          "zh-HK": "由右下半邊 $\\triangle BCD = 312$ 減去左下小三角形 $\\triangle BEF = 75$，得出目標四邊形面積為 $237\\text{ cm}^2$（選 A）。",
+          "zh-HK":
+            "由右下半邊 $\\triangle BCD = 312$ 減去左下小三角形 $\\triangle BEF = 75$，得出目標四邊形面積為 $237\\text{ cm}^2$（選 A）。",
           en: "Subtracting $\\triangle BEF = 75$ from $\\triangle BCD = 312$ leaves $\\mathrm{Area}(CDFE) = 237\\text{ cm}^2$ (Option A).",
         },
         highlightId: "h-fwd-18q16-4",
         reasonChips: [
           {
-            id: "rc-18q16-f4",
-            label: { "zh-HK": "312 − 75 = 237 cm²", en: "312 − 75 = 237 cm²" },
+            id: "rc-18q16-f3",
+            label: { "zh-HK": "面積補減：312 − 75 = 237 cm²", en: "area subtraction: 312 − 75 = 237 cm²" },
             highlightId: "h-fwd-18q16-4",
             derivedOverlay: {
               polygons: [
@@ -1510,6 +1569,30 @@ export const WAVE_5_2018: LabPrototype[] = [
         polygons: [
           { points: ["C", "D", "F", "E"], tone: "target", label: "?" },
           { points: ["B", "E", "F"], tone: "secondary", dashed: true, label: "扣去 △BEF", labelOffset: [0, 8] },
+        ],
+      },
+      "h-rs-18q16-1": {
+        id: "h-rs-18q16-1",
+        caption: { "zh-HK": "對邊 $AD = 8k$ 與蝴蝶相似 $\\triangle BEF \\sim \\triangle DAF$（$5 : 8$）", en: "$AD = 8k$ & hourglass $\\triangle BEF \\sim \\triangle DAF$ ($5 : 8$)" },
+        polygons: [
+          { points: ["B", "E", "F"], tone: "primary" },
+          { points: ["D", "A", "F"], tone: "secondary" },
+        ],
+        segments: [
+          { a: "A", b: "D", tone: "secondary", label: "8k", labelOffset: [0, -14] },
+          { a: "B", b: "F", tone: "auxiliary", label: "5", labelOffset: [-12, -10] },
+          { a: "F", b: "D", tone: "auxiliary", label: "8", labelOffset: [-10, -12] },
+        ],
+      },
+      "h-rs-18q16-2": {
+        id: "h-rs-18q16-2",
+        caption: { "zh-HK": "對角線平分：$\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$，故 $CDFE = \\triangle BCD - \\triangle BEF$", en: "Diagonal conservation: $\\mathrm{Area}(\\triangle BCD) = \\mathrm{Area}(\\triangle ABD)$ & $CDFE = \\triangle BCD - \\triangle BEF$" },
+        polygons: [
+          { points: ["C", "D", "F", "E"], tone: "secondary" },
+          { points: ["B", "E", "F"], tone: "auxiliary", dashed: true, label: "扣去 △BEF", labelOffset: [0, 8] },
+        ],
+        segments: [
+          { a: "B", b: "D", tone: "primary" },
         ],
       },
       "h-fwd-18q16-1": {

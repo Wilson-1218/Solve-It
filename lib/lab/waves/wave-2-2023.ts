@@ -1472,13 +1472,15 @@ export const WAVE_2_2023: LabPrototype[] = [
     questionId: "dse-2023-p2-q17",
     wave: 2,
     topicIds: ["jr-23", "jr-19"],
+    strategy: "ratio-area",
+    strategyVariant: "C",
     badge: {
       "zh-HK": "Wave 2 · 平行四邊形與沙漏面積比例（Section A）",
       en: "Wave 2 · Parallelogram & Hourglass Areas (Section A)",
     },
     title: {
-      "zh-HK": "2023 P2 Q17 · 平行四邊形對角線切出半數面積 $90$：一條比例方程算出沙漏面積",
-      en: "2023 P2 Q17 · Diagonal Halves Area (90): Proportional Equation via Hourglass",
+      "zh-HK": "2023 P2 Q17 · 設沙漏邊比 $1 : r$：面積傳遞 $32r$ 與 $32r^2$ 列方程求目標面積",
+      en: "2023 P2 Q17 · Set Hourglass Ratio 1 : r: Propagate 32r & 32r² to Solve Target Area",
     },
     topicTag: {
       "zh-HK": "jr-23 / jr-19 相似與全等 · 平行四邊形與同高三角形面積比",
@@ -1486,8 +1488,8 @@ export const WAVE_2_2023: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "對角線 $PR$ 平分平行四邊形，使上右兩半面積同樣等於 $32+58=90\\text{ cm}^2$。利用沙漏相似 $\\triangle PXY \\sim \\triangle RSY$ 把線段比兩頭貫通到左下角 $\\triangle PSY$，設其面積為 $m$ 列比例方程 $\\frac{32}{m}=\\frac{m}{90-m}$，解出 $m=40$ 即得目標面積 $50\\text{ cm}^2$。",
-      en: "Diagonal $PR$ splits $PQRS$ into two $90\\text{ cm}^2$ halves ($32+58$). Hourglass similarity gives $XY/SY = PY/RY$, so shared-height triangles yield $\\frac{32}{m} = \\frac{m}{90-m}$ for $m = \\mathrm{Area}(\\triangle PSY) = 40$, leaving $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$.",
+        "對角線 $PR$ 平分平行四邊形，使左上半邊 $\\triangle PSR$ 總面積等於 $32+58=90\\text{ cm}^2$。由 $PQ // SR$ 證得沙漏相似 $\\triangle PXY \\sim \\triangle RSY$（AAA），設相似邊長比為 $1 : r$，立刻由同高面積比傳遞出 $\\mathrm{Area}(\\triangle PSY) = 32r$，再由相似面積比得 $\\mathrm{Area}(\\triangle RSY) = 32r^2$。列總面積方程 $32r + 32r^2 = 90$ 解出 $r = \\frac{5}{4}$，代入即得目標面積 $50\\text{ cm}^2$。",
+      en: "Diagonal $PR$ bisects parallelogram $PQRS$, so $\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$. Hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA) lets us set side ratio $1 : r$: equal heights give $\\mathrm{Area}(\\triangle PSY) = 32r$ and similarity gives $\\mathrm{Area}(\\triangle RSY) = 32r^2$. Solving $32r + 32r^2 = 90$ yields $r = \\frac{5}{4}$, hence $\\mathrm{Area}(\\triangle RSY) = 32(\\frac{5}{4})^2 = 50\\text{ cm}^2$.",
     },
     stemSegments: [
       { text: { "zh-HK": "在圖中，", en: "In the figure, " } },
@@ -1608,22 +1610,22 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         id: "t-pgram",
         cue: {
-          "zh-HK": "$PQRS$ 為平行四邊形（$PX \\parallel RS$）",
-          en: "$PQRS$ is a parallelogram ($PX \\parallel RS$)",
+          "zh-HK": "$PQRS$ 為平行四邊形（$PQ // SR$）",
+          en: "$PQRS$ is a parallelogram ($PQ // SR$)",
         },
         translation: {
-          "zh-HK": "上下平行線對著交點 $Y$，立刻出標準「沙漏相似」：$\\triangle PXY \\sim \\triangle RSY$（AAA），代表兩條交叉線段的對應邊比完全相等：$XY:SY = PY:RY$！",
-          en: "Parallel bases $PX \\parallel RS$ crossing at $Y$ produce hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA), linking $XY:SY = PY:RY$!",
+          "zh-HK": "上下平行線對著交點 $Y$，立刻出標準「沙漏相似」：$\\triangle PXY \\sim \\triangle RSY$（AAA）。直接設相似邊長比為 $1 : r$，即 $PX : RS = XY : SY = PY : RY = 1 : r$！",
+          en: "Parallel bases $PQ // SR$ crossing at $Y$ produce hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA). Set the linear ratio to $1 : r$, so $PX : RS = XY : SY = PY : RY = 1 : r$!",
         },
         figureAction: {
-          "zh-HK": "對比沙漏狀的 $\\triangle PXY$ 與 $\\triangle RSY$（兩條交叉直線與等比例邊）",
-          en: "Highlight hourglass $\\triangle PXY \\sim \\triangle RSY$",
+          "zh-HK": "對比沙漏狀的 $\\triangle PXY$ 與 $\\triangle RSY$，標定對應邊長比 $1 : r$",
+          en: "Highlight hourglass $\\triangle PXY \\sim \\triangle RSY$ with side ratio $1 : r$",
         },
         highlightId: "h-t-hourglass",
         reasonChips: [
           {
             id: "rc-23q17-t2",
-            label: { "zh-HK": "沙漏相似 (△PXY ~ △RSY)", en: "Hourglass △PXY ~ △RSY" },
+            label: { "zh-HK": "沙漏相似設邊比 1 : r (△PXY ∼ △RSY)", en: "Hourglass △PXY ∼ △RSY (ratio 1 : r)" },
             highlightId: "h-t-hourglass",
           },
         ],
@@ -1631,22 +1633,22 @@ export const WAVE_2_2023: LabPrototype[] = [
       {
         id: "t-hourglass",
         cue: {
-          "zh-HK": "$PR$ 與 $SX$ 交叉於 $Y$，分出橋樑 $\\triangle PSY$（設面積 $= m$）",
-          en: "$PR$ meets $SX$ at $Y$, adjacent to bridge $\\triangle PSY$ (let Area $= m$)",
+          "zh-HK": "$PR$ 與 $SX$ 交叉於 $Y$，以邊比 $1 : r$ 傳遞面積",
+          en: "$PR$ meets $SX$ at $Y$: propagate areas via $1 : r$",
         },
         translation: {
-          "zh-HK": "既然上方 $\\triangle PSR$ 的總面積可由右半邊直接相加得出，我們設左下角橋樑 $\\mathrm{Area}(\\triangle PSY) = m$，那麼目標 $\\mathrm{Area}(\\triangle RSY)$ 便是 $\\mathrm{Area}(\\triangle PSR) - m$！同時它與 $\\triangle PXY$ 共頂點 $P$（面積比 $= XY:SY$）、與 $\\triangle RSY$ 共頂點 $S$（面積比 $= PY:RY$），兩邊比相等即出聯立比例方程！",
-          en: "Since total $\\mathrm{Area}(\\triangle PSR)$ comes directly from the lower half, let $\\mathrm{Area}(\\triangle PSY) = m$ so target $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR) - m$! Bridge $\\triangle PSY$ shares vertex $P$ with $\\triangle PXY$ ($XY:SY$) AND vertex $S$ with $\\triangle RSY$ ($PY:RY$), closing a quadratic equation in $m$!",
+          "zh-HK": "有了沙漏邊比 $1 : r$ 後，沿直線 $SX$ 共頂點 $P$ 同高立刻把已知 $\\mathrm{Area}(\\triangle PXY) = 32$ 傳遞成 $\\mathrm{Area}(\\triangle PSY) = 32r$；再由相似面積比 $1 : r^2$ 直接得 $\\mathrm{Area}(\\triangle RSY) = 32r^2$！兩塊相加等於 $\\mathrm{Area}(\\triangle PSR)$，立即列一元二次方程解出 $r$！",
+          en: "With side ratio $1 : r$, equal heights along $SX$ scale $\\mathrm{Area}(\\triangle PXY) = 32$ to $\\mathrm{Area}(\\triangle PSY) = 32r$, while similar area ratio $1 : r^2$ gives $\\mathrm{Area}(\\triangle RSY) = 32r^2$. Their sum equals $\\mathrm{Area}(\\triangle PSR)$, forming a quadratic equation in $r$!",
         },
         figureAction: {
-          "zh-HK": "在圖中設橋樑 $\\triangle PSY$ 面積為 $m$、目標 $\\triangle RSY$ 為 $\\mathrm{Area}(\\triangle PSR) - m$，觀察沿 $SX$ 與 $PR$ 的同高比",
-          en: "Let $\\mathrm{Area}(\\triangle PSY) = m$ and $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR) - m$, and inspect equal-height ratios along $SX$ and $PR$",
+          "zh-HK": "對照沿 $SX$ 的同高塊 $\\triangle PSY$（$32r$）與相似塊 $\\triangle RSY$（$32r^2$）",
+          en: "Compare equal-height $\\triangle PSY$ ($32r$) and similar $\\triangle RSY$ ($32r^2$)",
         },
         highlightId: "h-t-bridge",
         reasonChips: [
           {
             id: "rc-23q17-t3",
-            label: { "zh-HK": "共頂點同高面積比 (設 △PSY = m)", en: "Equal-height ratio (let △PSY = m)" },
+            label: { "zh-HK": "同高比 1:r 與相似面積比 1:r²", en: "Equal-height 1:r & similar area 1:r²" },
             highlightId: "h-t-bridge",
           },
         ],
@@ -1657,31 +1659,31 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q17-l0",
         layer: 0,
         kind: "goal",
-        targetExpr: { "zh-HK": "目標：求 $\\mathrm{Area}(\\triangle RSY)$（設橋樑 $\\triangle PSY = m$）", en: "Goal: find Area($\\triangle RSY$) via Area($\\triangle PSY$) $= m$" },
+        targetExpr: { "zh-HK": "目標：以相似邊比 $1 : r$ 求 $\\mathrm{Area}(\\triangle RSY)$", en: "Goal: find Area($\\triangle RSY$) via ratio $1 : r$" },
         questionPrompt: {
-          "zh-HK": "直接盯着 $\\triangle RSY$ 的話，只有下方對應的相似三角形 $\\triangle PXY$（已知面積 $32\\text{ cm}^2$），還不知邊長比。但留意右下半邊由已知的 $32\\text{ cm}^2$ 與 $58\\text{ cm}^2$ 完整拼成 $\\triangle PQR$，這如何鎖定左上半邊 $\\triangle PSR$ 的總面積？",
-          en: "We have similar $\\triangle PXY$ ($32\\text{ cm}^2$), yet no side length ratio. Notice the lower half $\\triangle PQR$ is completely covered by the given $32\\text{ cm}^2$ and $58\\text{ cm}^2$: what does that tell us about $\\mathrm{Area}(\\triangle PSR)$?",
+          "zh-HK": "題目給出沙漏底部 $\\mathrm{Area}(\\triangle PXY) = 32\\text{ cm}^2$ 與右側四邊形 $58\\text{ cm}^2$，卻沒有任何邊長比。如何靠整體面積守恆列出關於未知比例 $r$ 的方程？",
+          en: "We have $\\mathrm{Area}(\\triangle PXY) = 32\\text{ cm}^2$ and $\\mathrm{Area}(QRYX) = 58\\text{ cm}^2$, with no side ratio. How does total area conservation form an equation in $r$?",
         },
         move: {
-          "zh-HK": "由對角線 $PR$ 平分平行四邊形得 $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$！於是在圖中設緊鄰的橋樑 $\\mathrm{Area}(\\triangle PSY) = m$，目標 $\\mathrm{Area}(\\triangle RSY)$ 即可寫成 $\\mathrm{Area}(\\triangle PSR) - m$！",
-          en: "Diagonal $PR$ halves the area, giving $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$! Let $\\mathrm{Area}(\\triangle PSY) = m$ on the figure, so target $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR) - m$!",
+          "zh-HK": "由對角線 $PR$ 平分平行四邊形得整體面積守恆 $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$，將左上半邊兩塊 $\\mathrm{Area}(\\triangle PSY) + \\mathrm{Area}(\\triangle RSY)$ 全部用 $r$ 表示即可列方程！",
+          en: "Diagonal $PR$ bisects $PQRS$ so $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$. Expressing both $\\mathrm{Area}(\\triangle PSY)$ and $\\mathrm{Area}(\\triangle RSY)$ in terms of $r$ forms the equation!",
         },
         needsLabel: {
-          "zh-HK": "以 $m$ 表示兩塊面積後，找出串連 $\\mathrm{Area}(\\triangle PXY)$、$m$ 與 $\\mathrm{Area}(\\triangle RSY)$ 的比例方程",
-          en: "With $\\triangle PSY = m$ and $\\triangle RSY = \\mathrm{Area}(\\triangle PSR) - m$, link $\\triangle PXY$, $\\triangle PSY$, and $\\triangle RSY$",
+          "zh-HK": "把 $\\mathrm{Area}(\\triangle PSY)$ 與 $\\mathrm{Area}(\\triangle RSY)$ 分別以 $r$ 表示",
+          en: "Express both $\\mathrm{Area}(\\triangle PSY)$ and $\\mathrm{Area}(\\triangle RSY)$ in terms of $r$",
         },
         reasoning: {
           from: {
             "zh-HK": "平行四邊形 PQRS 對角線 PR，右半邊 △PQR 由 32 與 58 拼成",
-            en: "Diagonal PR of parallelogram PQRS; lower half △PQR = 32 + 58",
+            en: "Diagonal PR of //gram PQRS; lower half △PQR = 32 + 58",
           },
           theorem: {
             "zh-HK": "平行四邊形對角線平分面積",
             en: "Diagonal bisects parallelogram area",
           },
           to: {
-            "zh-HK": "Area(△PSR) = Area(△PQR)，設 △PSY = m 則 △RSY = △PSR − m",
-            en: "Area(△PSR) = Area(△PQR); let △PSY = m so △RSY = △PSR − m",
+            "zh-HK": "Area(△PSY) + Area(△RSY) = Area(△PSR) = Area(△PQR)",
+            en: "Area(△PSY) + Area(△RSY) = Area(△PSR) = Area(△PQR)",
           },
         },
         highlightId: "h-b-23q17-l0",
@@ -1693,7 +1695,7 @@ export const WAVE_2_2023: LabPrototype[] = [
           },
           {
             id: "rc-23q17-l0b",
-            label: { "zh-HK": "設 △PSY = m，則 △RSY = △PSR − m", en: "Let △PSY = m, △RSY = △PSR − m" },
+            label: { "zh-HK": "整體面積守恆：△PSY + △RSY = △PSR", en: "Area conservation: △PSY + △RSY = △PSR" },
             highlightId: "h-b-23q17-l0",
           },
         ],
@@ -1702,43 +1704,43 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q17-l1",
         layer: 1,
         kind: "subgoal",
-        targetExpr: { "zh-HK": "找聯立關係：串連 $\\triangle PXY$、$m$ 與 $\\triangle RSY$", en: "Bridge: relate $\\triangle PXY$, $m$, and $\\triangle RSY$" },
+        targetExpr: { "zh-HK": "面積傳遞：用 $1 : r$ 寫出 $32r$ 與 $32r^2$", en: "Propagate areas: express $32r$ and $32r^2$ via $1 : r$" },
         questionPrompt: {
-          "zh-HK": "看著圖上的三塊相鄰區域 $\\triangle PXY$（$32$）、$\\triangle PSY$（$m$）與 $\\triangle RSY$：怎麼分別沿著直線 $SX$ 與直線 $PR$，用「同高三角形面積比 $=$ 底邊比」搭出線段比例？",
-          en: "Looking at adjacent regions $\\triangle PXY$ ($32$), $\\triangle PSY$ ($m$), and $\\triangle RSY$, how do equal-height triangles along $SX$ and $PR$ convert area ratios into segment ratios?",
+          "zh-HK": "已知 $\\mathrm{Area}(\\triangle PXY) = 32\\text{ cm}^2$，若設沙漏對應邊長比 $1 : r$，如何兩步傳遞出 $\\triangle PSY$ 與 $\\triangle RSY$ 的面積？",
+          en: "Given $\\mathrm{Area}(\\triangle PXY) = 32\\text{ cm}^2$ and hourglass side ratio $1 : r$, how do two steps express $\\triangle PSY$ and $\\triangle RSY$?",
         },
         move: {
-          "zh-HK": "沿直線 $SX$ 共頂點 $P$ 同高，得 $\\frac{\\mathrm{Area}(\\triangle PXY)}{m} = \\frac{XY}{SY}$；沿直線 $PR$ 共頂點 $S$ 同高，得 $\\frac{m}{\\mathrm{Area}(\\triangle RSY)} = \\frac{PY}{RY}$！只要這兩個線段比相等，立刻就能把 $m$ 寫成方程！",
-          en: "Sharing vertex $P$ along $SX$ gives $\\frac{\\mathrm{Area}(\\triangle PXY)}{m} = \\frac{XY}{SY}$; sharing vertex $S$ along $PR$ gives $\\frac{m}{\\mathrm{Area}(\\triangle RSY)} = \\frac{PY}{RY}$!",
+          "zh-HK": "沿直線 $SX$ 共頂點 $P$ 同高得 $\\mathrm{Area}(\\triangle PSY) = 32r$；由相似面積比 $1 : r^2$ 得 $\\mathrm{Area}(\\triangle RSY) = 32r^2$！",
+          en: "Equal heights along $SX$ give $\\mathrm{Area}(\\triangle PSY) = 32r$, and similar area ratio $1 : r^2$ gives $\\mathrm{Area}(\\triangle RSY) = 32r^2$!",
         },
         needsLabel: {
-          "zh-HK": "需要證明 $XY:SY = PY:RY$ 以把兩邊畫等號",
-          en: "Need $XY:SY = PY:RY$ to equate both ratios",
+          "zh-HK": "先由平行邊證出沙漏相似（AAA）確立 $1 : r$",
+          en: "Prove hourglass similarity (AAA) from parallel sides to establish $1 : r$",
         },
         reasoning: {
           from: {
-            "zh-HK": "共頂點 P（沿直線 SX）與共頂點 S（沿直線 PR）的同高三角形",
-            en: "Equal-height △s sharing vertex P (along SX) & vertex S (along PR)",
+            "zh-HK": "Area(△PXY) = 32 與沙漏邊長比 XY : SY = 1 : r",
+            en: "Area(△PXY) = 32 and hourglass side ratio XY : SY = 1 : r",
           },
           theorem: {
-            "zh-HK": "同高三角形面積比 = 底邊比",
-            en: "Area ratio of equal-height △s = base ratio",
+            "zh-HK": "同高三角形面積比 + 相似三角形面積比",
+            en: "Equal-height area ratio + similar △s area ratio",
           },
           to: {
-            "zh-HK": "32 / m = XY / SY 及 m / Area(△RSY) = PY / RY",
-            en: "32 / m = XY / SY and m / Area(△RSY) = PY / RY",
+            "zh-HK": "Area(△PSY) = 32r 及 Area(△RSY) = 32r²",
+            en: "Area(△PSY) = 32r and Area(△RSY) = 32r²",
           },
         },
         highlightId: "h-b-23q17-l1",
         reasonChips: [
           {
             id: "rc-23q17-l1a",
-            label: { "zh-HK": "沿 SX 同高：32 / m = XY / SY", en: "Along SX: 32 / m = XY / SY" },
+            label: { "zh-HK": "沿 SX 同高：Area(△PSY) = 32r", en: "Along SX: Area(△PSY) = 32r" },
             highlightId: "h-b-23q17-sx",
           },
           {
             id: "rc-23q17-l1b",
-            label: { "zh-HK": "沿 PR 同高：m / Area(△RSY) = PY / RY", en: "Along PR: m / Area(△RSY) = PY / RY" },
+            label: { "zh-HK": "相似面積比 1:r²：Area(△RSY) = 32r²", en: "Similar area 1:r²: Area(△RSY) = 32r²" },
             highlightId: "h-b-23q17-pr",
           },
         ],
@@ -1747,145 +1749,267 @@ export const WAVE_2_2023: LabPrototype[] = [
         id: "23q17-l2",
         layer: 2,
         kind: "given",
-        targetExpr: { "zh-HK": "沙漏收口：用 $PX \\parallel RS$ 畫出等號並列方程求 $m$", en: "Close loop via $\\triangle PXY \\sim \\triangle RSY$ & set equation for $m$" },
+        targetExpr: { "zh-HK": "沙漏收口：由 $PQ // SR$ 證 AAA 相似設邊比 $1 : r$", en: "Close loop: $PQ // SR$ gives AAA similarity & ratio $1 : r$" },
         questionPrompt: {
-          "zh-HK": "為什麼交叉線段上的比 $XY:SY$ 必定等於 $PY:RY$？解出 $m$ 後如何求出目標面積？",
-          en: "Why must $XY:SY = PY:RY$, and how does solving for $m$ finish the target area?",
+          "zh-HK": "為什麼 $\\triangle PXY$ 與 $\\triangle RSY$ 相似，令所有對應邊共享比例 $1 : r$？",
+          en: "Why are $\\triangle PXY$ and $\\triangle RSY$ similar with common side ratio $1 : r$?",
         },
         move: {
-          "zh-HK": "平行四邊形給出 $PQ \\parallel SR$，令沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA），對應邊成比例即得 $\\frac{XY}{SY} = \\frac{PY}{RY}$！由此把上層兩組面積比畫等號，列出關於 $m$ 的一元二次方程，解出正根 $m$ 再由 $\\mathrm{Area}(\\triangle PSR) - m$ 即得目標面積！",
-          en: "Parallel lines give hourglass $\\triangle PXY \\sim \\triangle RSY$ (AAA), so $\\frac{XY}{SY} = \\frac{PY}{RY}$! Equating the two area ratios from above forms a quadratic equation in $m$, whose positive root gives target $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR) - m$!",
+          "zh-HK": "平行四邊形給出 $PQ // SR$，由平行線內錯角及對頂角證得 $\\triangle PXY \\sim \\triangle RSY$（AAA），設 $PX : RS = XY : SY = PY : RY = 1 : r$，代入 $32r + 32r^2 = \\mathrm{Area}(\\triangle PSR)$ 解出正根 $r$ 即得目標面積！",
+          en: "Parallel sides $PQ // SR$ give alternate and vertical angles, proving $\\triangle PXY \\sim \\triangle RSY$ (AAA) with $PX : RS = XY : SY = PY : RY = 1 : r$, closing the quadratic in $r$!",
         },
         reasoning: {
           from: {
-            "zh-HK": "平行四邊形對邊 PX // RS 構成沙漏 △PXY 與 △RSY",
-            en: "Parallel sides PX // RS forming hourglass △PXY & △RSY",
+            "zh-HK": "平行四邊形對邊 PQ // SR 構成沙漏 △PXY 與 △RSY",
+            en: "Parallel sides PQ // SR forming hourglass △PXY & △RSY",
           },
           theorem: {
-            "zh-HK": "相似三角形 (AAA) 與對應邊成比例",
-            en: "Similar △s (AAA) & corr. sides proportional",
+            "zh-HK": "平行線內錯角 + 對頂角 + 相似三角形 (AAA)",
+            en: "alt. ∠s, // lines + vert. opp. ∠s + AAA",
           },
           to: {
-            "zh-HK": "XY / SY = PY / RY，聯立兩面積比列方程解出 m",
-            en: "XY / SY = PY / RY, equating ratios to solve for m",
+            "zh-HK": "△PXY ∼ △RSY，設邊長比 1 : r 列二次方程解 r",
+            en: "△PXY ∼ △RSY; set side ratio 1 : r to solve quadratic for r",
           },
         },
         highlightId: "h-b-23q17-l2",
         reasonChips: [
           {
             id: "rc-23q17-l2",
-            label: { "zh-HK": "沙漏相似對應邊成比例 (XY/SY = PY/RY)", en: "corr. sides, similar △s (XY/SY = PY/RY)" },
+            label: { "zh-HK": "沙漏相似 (AAA) 設邊比 1 : r", en: "Hourglass similarity (AAA), ratio 1 : r" },
             highlightId: "h-b-23q17-l2",
           },
+        ],
+      },
+    ],
+    ratioScaleSteps: [
+      {
+        id: "rs-23q17-1",
+        title: {
+          "zh-HK": "AAA 相似設邊長比 1 : r",
+          en: "Similar △s (AAA): Set Side Ratio 1 : r",
+        },
+        formula: {
+          "zh-HK": "PQ // SR ⟹ △PXY ∼ △RSY (AAA)，設 PX : RS = XY : SY = PY : RY = 1 : r",
+          en: "PQ // SR ⟹ △PXY ∼ △RSY (AAA), let PX : RS = XY : SY = PY : RY = 1 : r",
+        },
+        detail: {
+          "zh-HK":
+            "平行四邊形對邊 $PQ // SR$ 給出平行線內錯角相等，加上交點 $Y$ 的對頂角相等，即證得沙漏相似 $\\triangle PXY \\sim \\triangle RSY$（AAA）。題幹未給線段比例，直接設對應邊長比為 $1 : r$（$r > 0$）作未知比例尺！",
+          en: "Parallel sides $PQ // SR$ yield alternate angles and intersection $Y$ yields vertical angles, proving hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA). Set the unknown linear scale factor to $1 : r$ ($r > 0$).",
+        },
+        figureAction: {
+          "zh-HK": "高亮沙漏 $\\triangle PXY \\sim \\triangle RSY$，在對應邊 $XY$ 與 $SY$ 標記比例 $1$ 與 $r$",
+          en: "Highlight hourglass $\\triangle PXY \\sim \\triangle RSY$ and mark ratio $1 : r$ on $XY$ and $SY$",
+        },
+        highlightId: "h-rs-23q17-1",
+        calloutOffset: [114, -75],
+        calloutLabel: {
+          "zh-HK": "AAA 相似・設比 1:r",
+          en: "Similar (AAA), 1:r",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-23q17-1",
+            label: { "zh-HK": "內錯角 + 對頂角 (設邊比 1 : r)", en: "alt. ∠s + vert. opp. ∠s (ratio 1 : r)" },
+            highlightId: "h-rs-23q17-1",
+          },
+        ],
+        proofReasons: [
+          { id: "alt-angles", zh: "平行線內錯角", en: "alt. ∠s, // lines" },
+          { id: "vert-opp", zh: "對頂角", en: "vert. opp. ∠s" },
+        ],
+      },
+      {
+        id: "rs-23q17-2",
+        title: {
+          "zh-HK": "平行四邊形對角線平分面積",
+          en: "Diagonal Bisects Parallelogram Area",
+        },
+        formula: {
+          "zh-HK": "Area(△PSR) = Area(△PQR)（整體面積守恆等式）",
+          en: "Area(△PSR) = Area(△PQR) (total area conservation)",
+        },
+        detail: {
+          "zh-HK":
+            "平行四邊形 $PQRS$ 的對角線 $PR$ 把圖形平分為兩個面積相等的三角形 $\\triangle PSR$ 與 $\\triangle PQR$。這條整體面積守恆等式將在下一步把兩塊含 $r$ 的面積合成一元二次方程！",
+          en: "Diagonal $PR$ divides parallelogram $PQRS$ into two equal-area triangles $\\triangle PSR$ and $\\triangle PQR$, providing the area conservation identity to solve for $r$ in Tab 2.",
+        },
+        figureAction: {
+          "zh-HK": "高亮對角線 $PR$ 與上下兩半等面積三角形 $\\triangle PSR$、$\\triangle PQR$",
+          en: "Highlight diagonal $PR$ and the two equal-area halves $\\triangle PSR$ and $\\triangle PQR$",
+        },
+        highlightId: "h-rs-23q17-2",
+        calloutOffset: [1, -8],
+        calloutLabel: {
+          "zh-HK": "對角線平分面積",
+          en: "Diagonal halves area",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-23q17-2",
+            label: { "zh-HK": "平行四邊形性質 (△PSR = △PQR)", en: "prop. of //gram (△PSR = △PQR)" },
+            highlightId: "h-rs-23q17-2",
+          },
+        ],
+        proofReasons: [
+          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
         ],
       },
     ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "由對角線平分平行四邊形得 $\\triangle PSR$", en: "Find $\\mathrm{Area}(\\triangle PSR)$ via diagonal" },
+        title: {
+          "zh-HK": "由平行四邊形性質得 $\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$",
+          en: "Parallelogram property gives $\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$",
+        },
         latex: "\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR) = 32 + 58 = 90\\text{ cm}^2",
         explanation: {
-          "zh-HK": "對角線 $PR$ 把平行四邊形平分成面積相等的兩半，所以上半部 $\\triangle PSR$ 與下半部 $\\triangle PQR$ 同為 $90\\text{ cm}^2$。",
-          en: "Diagonal $PR$ halves $PQRS$, so $\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$.",
+          "zh-HK": "對角線 $PR$ 平分平行四邊形面積，將右下半邊已知的 $32\\text{ cm}^2$ 與 $58\\text{ cm}^2$ 相加，得左上半邊總面積 $\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$。",
+          en: "Diagonal $PR$ bisects parallelogram $PQRS$, so $\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-23q17-1",
         calloutOffset: [1, -8],
+        calloutLabel: {
+          "zh-HK": "對角線平分面積",
+          en: "Diagonal halves area",
+        },
         reasonChips: [
           {
             id: "rc-23q17-f1",
-            label: { "zh-HK": "對角線平分面積 (△PSR = 90)", en: "Diagonal splits area (90 cm²)" },
+            label: { "zh-HK": "標出 △PSR = 90 cm²", en: "Mark △PSR = 90 cm²" },
             highlightId: "h-fwd-23q17-1",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "S", "R"], tone: "derived", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-18, 2] },
+                {
+                  points: ["P", "S", "R"],
+                  tone: "derived",
+                  strokeHidden: true,
+                  label: "△PSR = 90",
+                  labelOffset: [-18, 2],
+                },
               ],
             },
           },
+        ],
+        proofReasons: [
+          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
         ],
       },
       {
         step: 2,
-        title: { "zh-HK": "證沙漏相似並建立線段比例關係", en: "Show $\\triangle PXY \\sim \\triangle RSY$ (AAA)" },
+        title: {
+          "zh-HK": "同高三角形面積比（底比 $XY : SY = 1 : r$）得 $\\mathrm{Area}(\\triangle PSY) = 32r$",
+          en: "Equal-height base ratio $XY : SY = 1 : r$ gives $\\mathrm{Area}(\\triangle PSY) = 32r$",
+        },
         latex: [
-          "\\triangle PXY \\sim \\triangle RSY\\quad (\\text{AAA},\\ PQ \\parallel SR)",
-          "\\therefore \\dfrac{XY}{SY} = \\dfrac{PY}{RY}",
+          "\\triangle PXY \\text{ 與 } \\triangle PSY \\text{ 共頂點 } P\\text{，底比 } XY : SY = 1 : r",
+          "\\mathrm{Area}(\\triangle PSY) = 32 \\times r = 32r\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "對頂角與內錯角相等得沙漏相似，對應邊成比例立刻打通 $SX$ 與 $PR$ 兩條線段的比。",
-          en: "Alternate and vertical angles prove $\\triangle PXY \\sim \\triangle RSY$, linking $XY/SY = PY/RY$.",
+          "zh-HK": "沿直線 $SX$，$\\triangle PSY$ 與已知的 $\\triangle PXY$（$32\\text{ cm}^2$）共用頂點 $P$ 且同高，按底邊比 $XY : SY = 1 : r$ 傳遞得 $\\mathrm{Area}(\\triangle PSY) = 32r$。",
+          en: "Along $SX$, $\\triangle PSY$ and $\\triangle PXY$ ($32\\text{ cm}^2$) share vertex $P$ (equal heights), so $XY : SY = 1 : r$ gives $\\mathrm{Area}(\\triangle PSY) = 32r$.",
         },
         highlightId: "h-fwd-23q17-2",
         calloutOffset: [114, -75],
+        calloutLabel: {
+          "zh-HK": "同高・底比 1:r",
+          en: "equal heights, 1:r",
+        },
         reasonChips: [
           {
             id: "rc-23q17-f2",
-            label: { "zh-HK": "沙漏相似 (AAA) 與對頂角", en: "Hourglass △s & vert. opp. ∠s" },
+            label: { "zh-HK": "標出 △PSY = 32r", en: "Mark △PSY = 32r" },
             highlightId: "h-fwd-23q17-2",
             derivedOverlay: {
-              angles: [
-                { vertex: "Y", arm1: "P", arm2: "X", tone: "derived", radius: 11 },
-                { vertex: "Y", arm1: "R", arm2: "S", tone: "derived", radius: 11 },
+              polygons: [
+                {
+                  points: ["P", "S", "Y"],
+                  tone: "derived",
+                  strokeHidden: true,
+                  label: "32r",
+                  labelOffset: [-6, 18],
+                },
               ],
             },
           },
+        ],
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
         ],
       },
       {
         step: 3,
-        title: { "zh-HK": "設 $\\mathrm{Area}(\\triangle PSY) = m$，標出 $m$ 與 $90 - m$ 並列方程", en: "Let Area($\\triangle PSY$) $= m$, mark $m$ & $90-m$, set equation" },
+        title: {
+          "zh-HK": "相似三角形面積比（邊比 $1 : r \\implies$ 面積比 $1 : r^2$）得 $\\mathrm{Area}(\\triangle RSY) = 32r^2$",
+          en: "Similar area ratio $1 : r^2$ gives $\\mathrm{Area}(\\triangle RSY) = 32r^2$",
+        },
         latex: [
-          "\\text{設 } \\mathrm{Area}(\\triangle PSY) = m\\text{ cm}^2,\\quad \\text{則 } \\mathrm{Area}(\\triangle RSY) = (90 - m)\\text{ cm}^2",
-          "\\dfrac{32}{m} = \\dfrac{XY}{SY} = \\dfrac{PY}{RY} = \\dfrac{m}{90 - m}",
+          "\\triangle PXY \\sim \\triangle RSY\\text{，邊比 } 1 : r \\implies \\text{面積比 } 1 : r^2",
+          "\\mathrm{Area}(\\triangle RSY) = 32 \\times r^2 = 32r^2\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "在圖中把 $\\mathrm{Area}(\\triangle PSY)$ 標記為 $m$、$\\mathrm{Area}(\\triangle RSY)$ 標記為 $90 - m$；分別用共頂點 $P$ 與共頂點 $S$ 的同高三角形面積比，即可透過 $XY:SY = PY:RY$ 列出比例方程。",
-          en: "Mark $\\mathrm{Area}(\\triangle PSY) = m$ and $\\mathrm{Area}(\\triangle RSY) = 90 - m$ on the diagram; shared-height ratios along $SX$ and $PR$ equate $\\frac{32}{m} = \\frac{m}{90 - m}$.",
+          "zh-HK": "相似三角形面積比等於邊長比的平方：$1 : r \\implies 1 : r^2$，由 $\\mathrm{Area}(\\triangle PXY) = 32\\text{ cm}^2$ 傳遞得 $\\mathrm{Area}(\\triangle RSY) = 32r^2$。",
+          en: "Areas of similar triangles scale as $(1 : r)^2 = 1 : r^2$, so $\\mathrm{Area}(\\triangle RSY) = 32r^2$.",
         },
-        highlightId: "h-fwd-23q17-3-setup",
+        highlightId: "h-fwd-23q17-3",
+        calloutLabel: {
+          "zh-HK": "相似・面積比 1:r²",
+          en: "similar, area 1:r²",
+        },
         reasonChips: [
           {
-            id: "rc-23q17-f3a",
-            label: { "zh-HK": "標出 △PSY = m（沿 SX 同高比）", en: "Mark △PSY = m (along SX)" },
-            highlightId: "h-b-23q17-sx",
+            id: "rc-23q17-f3",
+            label: { "zh-HK": "標出 △RSY = 32r²", en: "Mark △RSY = 32r²" },
+            highlightId: "h-fwd-23q17-3",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "S", "Y"], tone: "derived", strokeHidden: true, fillHidden: true, label: "m", labelOffset: [-6, 18] },
+                {
+                  points: ["R", "S", "Y"],
+                  tone: "derived",
+                  strokeHidden: true,
+                  label: "32r²",
+                },
               ],
             },
           },
-          {
-            id: "rc-23q17-f3b",
-            label: { "zh-HK": "標出 △RSY = 90 − m（沿 PR 同高比）", en: "Mark △RSY = 90 − m (along PR)" },
-            highlightId: "h-b-23q17-pr",
-            derivedOverlay: {
-              polygons: [
-                { points: ["R", "S", "Y"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "90 − m" },
-              ],
-            },
-          },
+        ],
+        proofReasons: [
+          { id: "area-ratio-sim", zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
         ],
       },
       {
         step: 4,
-        title: { "zh-HK": "解二次比例方程求出 $m = 40\\text{ cm}^2$", en: "Solve the quadratic equation for $m = 40\\text{ cm}^2$" },
+        title: {
+          "zh-HK": "列一元二次方程解出 $r = \\frac{5}{4}$",
+          en: "Solve the quadratic equation for $r = \\frac{5}{4}$",
+        },
         latex: [
-          "\\dfrac{32}{m} = \\dfrac{m}{90 - m} \\implies m^2 + 32m - 2880 = 0",
-          "(m - 40)(m + 72) = 0 \\implies m = 40\\text{ cm}^2",
+          "32r + 32r^2 = 90 \\implies 16r^2 + 16r - 45 = 0",
+          "(4r - 5)(4r + 9) = 0 \\implies r = \\dfrac{5}{4}\\quad (\\text{捨去負根 } r = -\\dfrac{9}{4})",
         ],
         explanation: {
-          "zh-HK": "交叉相乘並因式分解得 $(m - 40)(m + 72) = 0$，負根 $m = -72$ 捨去，求得橋樑面積 $m = 40\\text{ cm}^2$。",
-          en: "Cross-multiplying and factoring gives $(m - 40)(m + 72) = 0$; rejecting $m = -72$ yields $m = \\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$.",
+          "zh-HK": "將左上半邊兩塊面積相加得 $32r + 32r^2 = 90$，約簡為 $16r^2 + 16r - 45 = 0$，因式分解得 $(4r - 5)(4r + 9) = 0$。因邊長比 $r > 0$，捨去負根 $r = -\\frac{9}{4}$，解出 $r = \\frac{5}{4}$。",
+          en: "Summing $32r + 32r^2 = 90$ simplifies to $16r^2 + 16r - 45 = 0$, factoring to $(4r - 5)(4r + 9) = 0$. Rejecting negative $r = -\\frac{9}{4}$ gives $r = \\frac{5}{4}$.",
         },
         highlightId: "h-fwd-23q17-4",
+        calloutLabel: {
+          "zh-HK": "列方程解 r",
+          en: "Solve for r",
+        },
         reasonChips: [
           {
             id: "rc-23q17-f4",
-            label: { "zh-HK": "解出 m = 40 cm²", en: "Solve m = 40 cm²" },
+            label: { "zh-HK": "解出邊比 r = 5/4", en: "Solve ratio r = 5/4" },
             highlightId: "h-fwd-23q17-4",
             derivedOverlay: {
               polygons: [
-                { points: ["P", "S", "Y"], tone: "derived", strokeHidden: true, fillHidden: true, label: "m = 40 cm²", labelOffset: [-6, 18] },
+                { points: ["P", "S", "Y"], tone: "secondary", strokeHidden: true, label: "32r", labelOffset: [-6, 18] },
+                { points: ["R", "S", "Y"], tone: "derived", strokeHidden: true, label: "32r²" },
+              ],
+              segments: [
+                { a: "S", b: "Y", tone: "derived", strokeHidden: true, label: "r = 5/4", labelOffset: [14, -10] },
               ],
             },
           },
@@ -1893,21 +2017,33 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       {
         step: 5,
-        title: { "zh-HK": "代入 $90 - m$ 算出目標 $\\triangle RSY$ 面積", en: "Substitute $m = 40$ into $90 - m$" },
-        latex: "\\mathrm{Area}(\\triangle RSY) = 90 - m = 90 - 40 = 50\\text{ cm}^2\\quad (\\text{選 B})",
+        title: {
+          "zh-HK": "代入 $r = \\frac{5}{4}$ 計算目標面積 $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$",
+          en: "Substitute $r = \\frac{5}{4}$ for target $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$",
+        },
+        latex: "\\mathrm{Area}(\\triangle RSY) = 32 \\times \\left(\\dfrac{5}{4}\\right)^2 = 50\\text{ cm}^2\\quad (\\text{選 B})",
         explanation: {
-          "zh-HK": "把 $m = 40$ 代入上方 $90 - m$，立刻得到 $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$（選 B）。",
-          en: "Substituting $m = 40$ into $90 - m$ yields $\\mathrm{Area}(\\triangle RSY) = 50\\text{ cm}^2$ (Option B).",
+          "zh-HK": "把 $r = \\frac{5}{4}$ 代入目標塊 $32r^2$，立即算得 $\\mathrm{Area}(\\triangle RSY) = 32 \\times \\frac{25}{16} = 50\\text{ cm}^2$（選 B）。",
+          en: "Substituting $r = \\frac{5}{4}$ into $32r^2$ yields $\\mathrm{Area}(\\triangle RSY) = 32 \\times \\frac{25}{16} = 50\\text{ cm}^2$ (Option B).",
         },
         highlightId: "h-fwd-23q17-5",
+        calloutLabel: {
+          "zh-HK": "代入求目標面積",
+          en: "Substitute r for target",
+        },
         reasonChips: [
           {
             id: "rc-23q17-f5",
-            label: { "zh-HK": "代入 90 − m 得 50 cm²", en: "Substitute 90 − m = 50 cm²" },
+            label: { "zh-HK": "代入 r = 5/4 得 50 cm²", en: "Substitute r = 5/4 → 50 cm²" },
             highlightId: "h-fwd-23q17-5",
             derivedOverlay: {
               polygons: [
-                { points: ["R", "S", "Y"], tone: "target", strokeHidden: true, fillHidden: true, label: "50 cm²" },
+                {
+                  points: ["R", "S", "Y"],
+                  tone: "target",
+                  strokeHidden: true,
+                  label: "50 cm²",
+                },
               ],
             },
           },
@@ -1915,33 +2051,57 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
     ],
     takeaway: {
-      "zh-HK": "這是極經典的平行四邊形「對線分面積」題！在圖中標出橋樑面積 $m$ 後，沙漏比例必滿足 $\\frac{32}{m} = \\frac{m}{90 - m}$（即 $m^2 = 32 \\times 50 = 1600 \\implies m = 40$）！",
-      en: "Classic parallelogram diagonal rule: marking bridge $\\mathrm{Area}(\\triangle PSY) = m$ gives $\\frac{32}{m} = \\frac{m}{90 - m}$, i.e., geometric mean $m = \\sqrt{32 \\times 50} = 40$!",
+      "zh-HK": "題目只給面積、沒有給任何邊長比時，「設邊比 $1 : r$」是最穩陣的通解法！相鄰同高塊直接乘 $r$ 得 $32r$、相似塊乘 $r^2$ 得 $32r^2$，再用對角線平分面積列方程 $32r + 32r^2 = 90$ 即可一步鎖定 $r = \\frac{5}{4}$！",
+      en: "When areas are given without side ratios, setting the hourglass linear ratio to $1 : r$ scales the equal-height block to $32r$ and the similar block to $32r^2$; diagonal bisection $32r + 32r^2 = 90$ directly solves $r = \\frac{5}{4}$!",
     },
     commonTrap: {
-      "zh-HK": "只算到中間橋樑 $m = 40\\text{ cm}^2$ 便選了 A，或者把四邊形 $QRYX = 58$ 當成對稱面積選了 C。",
-      en: "Stopping at bridge area $m = 40$ (A) instead of subtracting $90 - 40 = 50$, or picking $58$ (C).",
+      "zh-HK": "解出 $r = \\frac{5}{4}$ 後，算到中間同高塊 $\\mathrm{Area}(\\triangle PSY) = 32r = 40$ 就誤停選了 A，漏了題目所求是 $\\mathrm{Area}(\\triangle RSY) = 32r^2 = 50$；或誤把 $QRYX = 58$ 當成對稱面積選了 C。",
+      en: "Stopping at equal-height block $\\mathrm{Area}(\\triangle PSY) = 32r = 40$ (Option A) instead of computing target $\\mathrm{Area}(\\triangle RSY) = 32r^2 = 50$, or picking $58$ (Option C).",
     },
     distractors: [
       {
         choice: "A",
-        why: { "zh-HK": "解出橋樑 $m = \\mathrm{Area}(\\triangle PSY) = 40$ 就直接停步選了 $40$。", en: "Stops at bridge $m = \\mathrm{Area}(\\triangle PSY) = 40$." },
-        check: { "zh-HK": "$m = 40\\text{ cm}^2$ 是左下 $\\triangle PSY$，題目要求是頂部 $\\triangle RSY = 90 - m = 50$。", en: "$40$ is $\\triangle PSY$; subtract from $90$ to get $\\triangle RSY = 50$." },
+        why: {
+          "zh-HK": "算到 $\\mathrm{Area}(\\triangle PSY) = 32r = 40$ 就誤停選了 A，漏了題目要的是 $\\mathrm{Area}(\\triangle RSY) = 32r^2 = 50$。",
+          en: "Stops at $\\mathrm{Area}(\\triangle PSY) = 32r = 40$ instead of finding $\\mathrm{Area}(\\triangle RSY) = 32r^2 = 50$.",
+        },
+        check: {
+          "zh-HK": "$32r = 32 \\times \\frac{5}{4} = 40\\text{ cm}^2$ 是左側 $\\triangle PSY$，目標是上方相似塊 $\\triangle RSY = 32r^2 = 50\\text{ cm}^2$。",
+          en: "$32r = 40\\text{ cm}^2$ is $\\triangle PSY$; target $\\triangle RSY = 32r^2 = 50\\text{ cm}^2$.",
+        },
       },
       {
         choice: "B",
-        why: { "zh-HK": "正確答案：$90 - m = 90 - 40 = 50\\text{ cm}^2$（此時相似比 $4:5$，$32:50 = 16:25$）。", en: "Correct: $50\\text{ cm}^2$ (checking ratio $32:50 = 16:25 = (4:5)^2$!)." },
-        check: { "zh-HK": "驗算邊比 $4:5 \\implies 32/50 = (4/5)^2$，且 $m = 40$ 為等比中項，完全吻合！", en: "Check $32/50 = (4/5)^2$ and $40/50 = 4/5$: 100% consistent." },
+        why: {
+          "zh-HK": "正確答案：由 $r = \\frac{5}{4}$ 算得 $\\mathrm{Area}(\\triangle RSY) = 32r^2 = 32 \\times \\frac{25}{16} = 50\\text{ cm}^2$。",
+          en: "Correct: $r = \\frac{5}{4}$ gives $\\mathrm{Area}(\\triangle RSY) = 32r^2 = 50\\text{ cm}^2$.",
+        },
+        check: {
+          "zh-HK": "驗算 $32r + 32r^2 = 40 + 50 = 90 = 32 + 58$，且邊比 $1 : r = 4 : 5$ 完全吻合！",
+          en: "Check $32r + 32r^2 = 40 + 50 = 90 = 32 + 58$ with ratio $1 : r = 4 : 5$: 100% consistent.",
+        },
       },
       {
         choice: "C",
-        why: { "zh-HK": "誤以為 $\\triangle RSY$ 與四邊形 $QRYX$ 等面積（$58\\text{ cm}^2$）。", en: "Assumes $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(QRYX) = 58$." },
-        check: { "zh-HK": "$X$ 並非中點，所以兩側不等，須透過相似比例聯立計算。", en: "$X$ is not midpoint of $PQ$, so areas aren't symmetrical." },
+        why: {
+          "zh-HK": "誤以為 $\\triangle RSY$ 與四邊形 $QRYX$ 等面積（$58\\text{ cm}^2$）。",
+          en: "Assumes $\\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(QRYX) = 58$.",
+        },
+        check: {
+          "zh-HK": "$X$ 並非 $PQ$ 中點（因 $r = \\frac{5}{4} \\implies PX : PQ = 4 : 5$），須以 $1 : r$ 方程求解。",
+          en: "$X$ is not midpoint of $PQ$ ($PX : PQ = 4 : 5$), so areas aren't symmetrical.",
+        },
       },
       {
         choice: "D",
-        why: { "zh-HK": "直接取 $90 - 18$ 等錯算或猜倍數得出 $72\\text{ cm}^2$。", en: "Guesses multiple ($72\\text{ cm}^2$)." },
-        check: { "zh-HK": "注意方程中另一負根數值是 $-72$，不要看錯正負號！", en: "Do not misread the rejected root $-72$ as $+72$!" },
+        why: {
+          "zh-HK": "解二次方程時誤取負根絕對值 $|r| = \\frac{9}{4}$ 代入 $32|r| = 72\\text{ cm}^2$。",
+          en: "Uses magnitude of rejected root $|r| = \\frac{9}{4}$ in $32|r| = 72\\text{ cm}^2$.",
+        },
+        check: {
+          "zh-HK": "邊長比 $r > 0$，必捨去負根 $r = -\\frac{9}{4}$，取正根 $r = \\frac{5}{4}$ 得 $32r^2 = 50\\text{ cm}^2$。",
+          en: "Reject $r = -\\frac{9}{4}$; positive $r = \\frac{5}{4}$ yields $32r^2 = 50\\text{ cm}^2$.",
+        },
       },
     ],
     highlights: {
@@ -1972,19 +2132,23 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       "h-t-half": {
         id: "h-t-half",
-        caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = 32 + 58 = 90\\text{ cm}^2$", en: "Diagonal $PR$ halves area: $\\mathrm{Area}(\\triangle PSR) = 90\\text{ cm}^2$" },
+        caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形：$\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$", en: "Diagonal $PR$ halves area: $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "derived", dashed: true, label: "△PSR = 90", labelOffset: [-18, 2] },
+          { points: ["P", "S", "R"], tone: "derived", dashed: true, label: "△PSR", labelOffset: [-18, 2] },
           { points: ["P", "Q", "R"], tone: "secondary", dashed: true },
         ],
         segments: [{ a: "P", b: "R", tone: "derived" }],
       },
       "h-t-hourglass": {
         id: "h-t-hourglass",
-        caption: { "zh-HK": "$PQ \\parallel SR$ 得出沙漏相似 $\\triangle PXY \\sim \\triangle RSY$（AAA）", en: "Hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA)" },
+        caption: { "zh-HK": "$PQ // SR$ 得沙漏相似 $\\triangle PXY \\sim \\triangle RSY$（AAA），設邊比 $1 : r$", en: "Hourglass similarity $\\triangle PXY \\sim \\triangle RSY$ (AAA), ratio $1 : r$" },
         polygons: [
           { points: ["P", "X", "Y"], tone: "secondary", label: "32 cm²", labelOffset: [4, 6] },
           { points: ["R", "S", "Y"], tone: "derived" },
+        ],
+        segments: [
+          { a: "X", b: "Y", tone: "secondary", label: "1", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "derived", label: "r", labelOffset: [14, -10] },
         ],
         angles: [
           { vertex: "Y", arm1: "P", arm2: "X", tone: "derived", radius: 11 },
@@ -1993,73 +2157,99 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       "h-t-bridge": {
         id: "h-t-bridge",
-        caption: { "zh-HK": "設橋樑面積 $\\mathrm{Area}(\\triangle PSY) = m$，目標 $\\mathrm{Area}(\\triangle RSY) = 90 - m$", en: "Let bridge $\\mathrm{Area}(\\triangle PSY) = m$, so target $\\mathrm{Area}(\\triangle RSY) = 90 - m$" },
+        caption: { "zh-HK": "由邊比 $1 : r$ 傳遞面積：$\\mathrm{Area}(\\triangle PSY) = 32r$、$\\mathrm{Area}(\\triangle RSY) = 32r^2$", en: "Ratio $1 : r$ scales $\\mathrm{Area}(\\triangle PSY) = 32r$ and $\\mathrm{Area}(\\triangle RSY) = 32r^2$" },
         polygons: [
-          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "32r", labelOffset: [-6, 18] },
           { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
-          { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "90 − m" },
+          { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "32r²" },
         ],
       },
       "h-b-23q17-l0": {
         id: "h-b-23q17-l0",
-        caption: { "zh-HK": "因 $\\triangle PSR = 90$，設 $\\mathrm{Area}(\\triangle PSY) = m$，故 $\\mathrm{Area}(\\triangle RSY) = 90 - m$", en: "Since $\\triangle PSR = 90$, let $\\mathrm{Area}(\\triangle PSY) = m$ so $\\mathrm{Area}(\\triangle RSY) = 90 - m$" },
+        caption: { "zh-HK": "整體面積守恆：$\\mathrm{Area}(\\triangle PSY) + \\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR)$", en: "Area conservation: $\\mathrm{Area}(\\triangle PSY) + \\mathrm{Area}(\\triangle RSY) = \\mathrm{Area}(\\triangle PSR)$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-18, 2] },
-          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
-          { points: ["R", "S", "Y"], tone: "target", label: "90 − m" },
+          { points: ["P", "S", "Y"], tone: "derived", label: "32r", labelOffset: [-6, 18] },
+          { points: ["R", "S", "Y"], tone: "target", label: "32r²" },
         ],
         segments: [{ a: "P", b: "R", tone: "secondary" }],
       },
       "h-b-23q17-l1": {
         id: "h-b-23q17-l1",
-        caption: { "zh-HK": "在圖中同時看三塊面積 $32$、$m$ 與 $90 - m$，沿 $SX$ 與 $PR$ 取同高面積比", en: "Compare $32$, $m$, and $90 - m$ along lines $SX$ and $PR$" },
+        caption: { "zh-HK": "用邊比 $1 : r$ 傳遞三塊面積：$32$、$32r$ 與 $32r^2$", en: "Propagate areas via $1 : r$: $32$, $32r$, and $32r^2$" },
         polygons: [
-          { points: ["P", "S", "R"], tone: "secondary", strokeHidden: true, fillHidden: true, label: "△PSR = 90", labelOffset: [-18, 2] },
-          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "32r", labelOffset: [-6, 18] },
           { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
-          { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "90 − m" },
+          { points: ["R", "S", "Y"], tone: "secondary", dashed: true, label: "32r²" },
         ],
         segments: [
-          { a: "S", b: "X", tone: "auxiliary" },
-          { a: "P", b: "R", tone: "derived" },
+          { a: "X", b: "Y", tone: "secondary", label: "1", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "derived", label: "r", labelOffset: [14, -10] },
         ],
       },
       "h-b-23q17-sx": {
         id: "h-b-23q17-sx",
-        caption: { "zh-HK": "共頂點 $P$ 沿直線 $SX$ 同高：$\\frac{32}{m} = \\frac{XY}{SY}$", en: "Shared vertex $P$ along $SX$: $\\frac{32}{m} = \\frac{XY}{SY}$" },
+        caption: { "zh-HK": "共頂點 $P$ 沿直線 $SX$ 同高：$XY : SY = 1 : r \\implies \\mathrm{Area}(\\triangle PSY) = 32r$", en: "Shared vertex $P$ along $SX$: $XY : SY = 1 : r \\implies \\mathrm{Area}(\\triangle PSY) = 32r$" },
         polygons: [
           { points: ["P", "X", "Y"], tone: "secondary", label: "32 cm²", labelOffset: [4, 6] },
-          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "32r", labelOffset: [-6, 18] },
         ],
         segments: [
-          { a: "X", b: "Y", tone: "secondary", label: "XY", labelOffset: [-18, 6] },
-          { a: "S", b: "Y", tone: "derived", label: "SY", labelOffset: [14, -10] },
+          { a: "X", b: "Y", tone: "secondary", label: "1", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "derived", label: "r", labelOffset: [14, -10] },
         ],
       },
       "h-b-23q17-pr": {
         id: "h-b-23q17-pr",
-        caption: { "zh-HK": "共頂點 $S$ 沿直線 $PR$ 同高：$\\frac{m}{90-m} = \\frac{PY}{RY}$", en: "Shared vertex $S$ along $PR$: $\\frac{m}{90-m} = \\frac{PY}{RY}$" },
+        caption: { "zh-HK": "相似三角形面積比 $1 : r^2 \\implies \\mathrm{Area}(\\triangle RSY) = 32r^2$", en: "Similar area ratio $1 : r^2 \\implies \\mathrm{Area}(\\triangle RSY) = 32r^2$" },
         polygons: [
-          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
-          { points: ["R", "S", "Y"], tone: "secondary", label: "90 − m" },
+          { points: ["P", "X", "Y"], tone: "secondary", label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["R", "S", "Y"], tone: "derived", label: "32r²" },
         ],
         segments: [
-          { a: "P", b: "Y", tone: "derived", label: "PY", labelOffset: [12, 6] },
-          { a: "R", b: "Y", tone: "secondary", label: "RY" },
+          { a: "P", b: "Y", tone: "secondary", label: "1", labelOffset: [12, 6] },
+          { a: "R", b: "Y", tone: "derived", label: "r" },
         ],
       },
       "h-b-23q17-l2": {
         id: "h-b-23q17-l2",
-        caption: { "zh-HK": "沙漏 $\\triangle PXY \\sim \\triangle RSY$ 把兩比畫等號：$\\frac{32}{m} = \\frac{m}{90 - m}$", en: "Hourglass $\\triangle PXY \\sim \\triangle RSY$ equates $\\frac{32}{m} = \\frac{m}{90 - m}$" },
+        caption: { "zh-HK": "沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA），設對應邊長比 $1 : r$", en: "Hourglass $\\triangle PXY \\sim \\triangle RSY$ (AAA), ratio $1 : r$" },
         polygons: [
           { points: ["P", "X", "Y"], tone: "secondary", label: "32 cm²", labelOffset: [4, 6] },
-          { points: ["R", "S", "Y"], tone: "derived", label: "90 − m" },
-          { points: ["P", "S", "Y"], tone: "derived", dashed: true, fillHidden: true, label: "m", labelOffset: [-6, 18] },
+          { points: ["R", "S", "Y"], tone: "derived", label: "32r²" },
+        ],
+        segments: [
+          { a: "X", b: "Y", tone: "secondary", label: "1", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "derived", label: "r", labelOffset: [14, -10] },
         ],
         angles: [
           { vertex: "Y", arm1: "P", arm2: "X", tone: "derived", radius: 11 },
           { vertex: "Y", arm1: "R", arm2: "S", tone: "derived", radius: 11 },
         ],
+      },
+      "h-rs-23q17-1": {
+        id: "h-rs-23q17-1",
+        caption: { "zh-HK": "$PQ // SR$ 證沙漏相似 $\\triangle PXY \\sim \\triangle RSY$（AAA），設邊長比 $1 : r$", en: "$PQ // SR$ proves $\\triangle PXY \\sim \\triangle RSY$ (AAA); set side ratio $1 : r$" },
+        polygons: [
+          { points: ["P", "X", "Y"], tone: "primary" },
+          { points: ["R", "S", "Y"], tone: "secondary" },
+        ],
+        segments: [
+          { a: "X", b: "Y", tone: "primary", label: "1", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "secondary", label: "r", labelOffset: [14, -10] },
+        ],
+        angles: [
+          { vertex: "Y", arm1: "P", arm2: "X", tone: "secondary", radius: 11 },
+          { vertex: "Y", arm1: "R", arm2: "S", tone: "secondary", radius: 11 },
+        ],
+      },
+      "h-rs-23q17-2": {
+        id: "h-rs-23q17-2",
+        caption: { "zh-HK": "對角線 $PR$ 平分平行四邊形面積：$\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$", en: "Diagonal $PR$ bisects area: $\\mathrm{Area}(\\triangle PSR) = \\mathrm{Area}(\\triangle PQR)$" },
+        polygons: [
+          { points: ["P", "S", "R"], tone: "secondary", dashed: true, label: "△PSR", labelOffset: [-18, 2] },
+          { points: ["P", "Q", "R"], tone: "primary", dashed: true, label: "△PQR" },
+        ],
+        segments: [{ a: "P", b: "R", tone: "auxiliary" }],
       },
       "h-fwd-23q17-1": {
         id: "h-fwd-23q17-1",
@@ -2068,35 +2258,40 @@ export const WAVE_2_2023: LabPrototype[] = [
       },
       "h-fwd-23q17-2": {
         id: "h-fwd-23q17-2",
-        caption: { "zh-HK": "沙漏 $\\triangle PXY \\sim \\triangle RSY$（AAA）得出邊比相等 $XY/SY = PY/RY$", en: "Hourglass similarity gives $XY/SY = PY/RY$" },
+        caption: { "zh-HK": "同高底比 $XY : SY = 1 : r \\implies \\mathrm{Area}(\\triangle PSY) = 32r$", en: "Equal-height ratio $1 : r \\implies \\mathrm{Area}(\\triangle PSY) = 32r$" },
         polygons: [
-          { points: ["P", "X", "Y"], tone: "secondary", dashed: true },
-          { points: ["R", "S", "Y"], tone: "derived", dashed: true },
+          { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["P", "S", "Y"], tone: "derived", label: "32r", labelOffset: [-6, 18] },
         ],
-        angles: [
-          { vertex: "Y", arm1: "P", arm2: "X", tone: "derived", radius: 11 },
-          { vertex: "Y", arm1: "R", arm2: "S", tone: "derived", radius: 11 },
+        segments: [
+          { a: "X", b: "Y", tone: "secondary", label: "1", labelOffset: [-18, 6] },
+          { a: "S", b: "Y", tone: "derived", label: "r", labelOffset: [14, -10] },
         ],
       },
-      "h-fwd-23q17-3-setup": {
-        id: "h-fwd-23q17-3-setup",
-        caption: { "zh-HK": "標出 $\\mathrm{Area}(\\triangle PSY) = m$ 與 $\\mathrm{Area}(\\triangle RSY) = 90 - m$，得 $\\frac{32}{m} = \\frac{m}{90-m}$", en: "Mark $m$ and $90 - m$: $\\frac{32}{m} = \\frac{m}{90 - m}$" },
+      "h-fwd-23q17-3": {
+        id: "h-fwd-23q17-3",
+        caption: { "zh-HK": "相似面積比 $1 : r^2 \\implies \\mathrm{Area}(\\triangle RSY) = 32r^2$", en: "Similar area ratio $1 : r^2 \\implies \\mathrm{Area}(\\triangle RSY) = 32r^2$" },
         polygons: [
-          { points: ["P", "S", "Y"], tone: "derived", label: "m", labelOffset: [-6, 18] },
-          { points: ["R", "S", "Y"], tone: "secondary", label: "90 − m" },
           { points: ["P", "X", "Y"], tone: "secondary", dashed: true, label: "32 cm²", labelOffset: [4, 6] },
+          { points: ["R", "S", "Y"], tone: "derived", label: "32r²" },
         ],
       },
       "h-fwd-23q17-4": {
         id: "h-fwd-23q17-4",
-        caption: { "zh-HK": "由 $\\frac{32}{m} = \\frac{m}{90-m}$ 解出 $m = \\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$", en: "Solving gives $m = \\mathrm{Area}(\\triangle PSY) = 40\\text{ cm}^2$" },
-        polygons: [{ points: ["P", "S", "Y"], tone: "derived", label: "m = 40 cm²", labelOffset: [-6, 18] }],
+        caption: { "zh-HK": "由 $32r + 32r^2 = 90$ 解出邊長比 $r = \\frac{5}{4}$", en: "Solving $32r + 32r^2 = 90$ gives $r = \\frac{5}{4}$" },
+        polygons: [
+          { points: ["P", "S", "Y"], tone: "secondary", label: "32r", labelOffset: [-6, 18] },
+          { points: ["R", "S", "Y"], tone: "derived", label: "32r²" },
+        ],
+        segments: [
+          { a: "S", b: "Y", tone: "derived", label: "r = 5/4", labelOffset: [14, -10] },
+        ],
       },
       "h-fwd-23q17-5": {
         id: "h-fwd-23q17-5",
-        caption: { "zh-HK": "$90 - m = 90 - 40 = 50\\text{ cm}^2$", en: "$90 - m = 90 - 40 = 50\\text{ cm}^2$" },
+        caption: { "zh-HK": "代入 $r = \\frac{5}{4}$ 得 $\\mathrm{Area}(\\triangle RSY) = 32 \\times (\\frac{5}{4})^2 = 50\\text{ cm}^2$", en: "Substituting $r = \\frac{5}{4}$ yields $50\\text{ cm}^2$" },
         polygons: [
-          { points: ["P", "S", "Y"], tone: "secondary", dashed: true, label: "m = 40 cm²", labelOffset: [-6, 18] },
+          { points: ["P", "S", "Y"], tone: "secondary", dashed: true, label: "32r = 40", labelOffset: [-6, 18] },
           { points: ["R", "S", "Y"], tone: "target", label: "50 cm²" },
         ],
       },

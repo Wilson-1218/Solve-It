@@ -5,10 +5,16 @@ import { Flag, X } from "lucide-react";
 import { QA_ISSUE_TAGS, type QaIssueContext } from "@/lib/lab/qa-store";
 import { cn } from "@/lib/utils";
 
-const TAB_CHOICES = [
+const BACKWARD_TAB_CHOICES = [
   "① 審題線索",
   "② 從所求倒推",
   "③ 順向計算",
+  "題幹或選項快核",
+] as const;
+
+const RATIO_AREA_TAB_CHOICES = [
+  "① 建立比例尺",
+  "② 面積傳遞推演",
   "題幹或選項快核",
 ] as const;
 
@@ -27,6 +33,9 @@ export function LabQaIssueModal({
     note: string;
   }) => void;
 }) {
+  const isRatioAreaTab =
+    context.tabLabel === "① 建立比例尺" || context.tabLabel === "② 面積傳遞推演";
+  const tabChoices = isRatioAreaTab ? RATIO_AREA_TAB_CHOICES : BACKWARD_TAB_CHOICES;
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [tabLabel, setTabLabel] = useState(context.tabLabel);
   const [note, setNote] = useState("");
@@ -106,7 +115,7 @@ export function LabQaIssueModal({
               </span>
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-1">
-              {TAB_CHOICES.map((tab) => (
+              {tabChoices.map((tab) => (
                 <button
                   key={tab}
                   type="button"

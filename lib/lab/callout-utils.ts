@@ -11,6 +11,7 @@ import type {
   LabBackwardNode,
   LabForwardStep,
   LabOverlaySpec,
+  LabRatioScaleStep,
   LabTranslationItem,
 } from "./types.ts";
 
@@ -280,6 +281,22 @@ export function buildBackwardFormulaLine(
 }
 
 /**
+ * Build the crisp 1-line symbolic derivation chain for `strategy: "ratio-area"`
+ * Tab 1 ("① 建立比例尺" / "① Build Ratio Scale") cards.
+ * Preserves pure dimensionless scale ratios (e.g. `6 : 15 : 25`, `6k, 15k, 25k`, `1 : r`, `1 : 4 : 9`),
+ * while still preventing any unit-bearing computed area values (e.g. `375 cm²`, `90 cm²`).
+ */
+export function buildRatioScaleFormulaLine(
+  step: LabRatioScaleStep,
+  locale: "zh-HK" | "en",
+): string {
+  return stripLatexToUnicode(step.formula[locale])
+    .replace(/\b\d+(?:\.\d+)?\s*(?:cm²|m²|cm\^2|m\^2)\b/gi, "?")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
  * Clean a fallback theorem phrase into 1 or 2 compact single-language lines
  * (never mixing Chinese + English inside the same bubble, never including numeric results).
  */
@@ -395,11 +412,12 @@ function formatProofReasonForCallout(
  * - Up to 2 stacked compact lines when a step uses 2 theorems.
  */
 export function buildSvgCalloutForCard(options: {
-  stage: "translate" | "backward" | "forward";
+  stage: "translate" | "backward" | "ratio-scale" | "forward";
   calloutLocale: "zh-HK" | "en";
   allowedGivenNumbers: ReadonlySet<string>;
   translationItem?: LabTranslationItem | null;
   backwardNode?: LabBackwardNode | null;
+  ratioScaleStep?: LabRatioScaleStep | null;
   forwardStep?: LabForwardStep | null;
   proofReasons?: GeometryProofReason[];
   highlight?: HighlightSpec | null;
@@ -410,6 +428,7 @@ export function buildSvgCalloutForCard(options: {
     allowedGivenNumbers,
     translationItem,
     backwardNode,
+    ratioScaleStep,
     forwardStep,
     proofReasons = [],
     highlight,
@@ -433,13 +452,14 @@ export function buildSvgCalloutForCard(options: {
         : "derived"
       : backwardNode?.kind === "goal" || hasTarget
         ? "target"
-        : backwardNode?.unlockAuxOps?.length || hasAuxSeg
+        : backwardNode?.unlockAuxOps?.length || ratioScaleStep?.unlockAuxOps?.length || hasAuxSeg
           ? "auxiliary"
           : "primary";
 
   const calloutOffset =
     translationItem?.calloutOffset ??
     backwardNode?.calloutOffset ??
+    ratioScaleStep?.calloutOffset ??
     forwardStep?.calloutOffset ??
     highlight?.calloutOffset;
 
@@ -447,6 +467,7 @@ export function buildSvgCalloutForCard(options: {
   const customLabel =
     translationItem?.calloutLabel ??
     backwardNode?.calloutLabel ??
+    ratioScaleStep?.calloutLabel ??
     forwardStep?.calloutLabel;
   if (customLabel) {
     const rawCustom = stripLatexToUnicode(customLabel[calloutLocale]);
@@ -484,7 +505,27 @@ export function buildSvgCalloutForCard(options: {
 
   // 2. Fallback when no matched proof reason (e.g. auxiliary construction, area split, final sum)
   let fallbackLines: string[] = [];
-  if (stage === "backward" && backwardNode) {
+  if (stage === "ratio-scale" && ratioScaleStep) {
+    const chipText = ratioScaleStep.reasonChips[0]?.label[calloutLocale];
+    if (chipText) {
+      fallbackLines = formatFallbackTheoremLines(chipText, calloutLocale, allowedGivenNumbers);
+    }
+    if (fallbackLines.length === 0) {
+      fallbackLines = formatFallbackTheoremLines(
+        ratioScaleStep.title[calloutLocale],
+        calloutLocale,
+        allowedGivenNumbers,
+      );
+    }
+    if (fallbackLines.length === 0) {
+      fallbackLines = [
+        inferSemanticStepReason(
+          `${ratioScaleStep.title["zh-HK"]} ${ratioScaleStep.detail["zh-HK"]}`,
+          zhOnly,
+        ),
+      ];
+    }
+  } else if (stage === "backward" && backwardNode) {
     if (backwardNode.reasoning?.theorem) {
       fallbackLines = formatFallbackTheoremLines(
         backwardNode.reasoning.theorem[calloutLocale],

@@ -1150,6 +1150,8 @@ export const WAVE_8_2012: LabPrototype[] = [
     questionId: "dse-2012-p2-q17",
     wave: 8,
     topicIds: ["jr-22", "jr-23"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 8 · 兩條輔助線秒破平行四邊形面積比（Section A）",
       en: "Wave 8 · Two Aux Lines Unlock Parallelogram Area (Section A)",
@@ -1353,6 +1355,77 @@ export const WAVE_8_2012: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-12q17-1",
+        title: {
+          "zh-HK": "連輔助線 $AF$：沿直線 $ADG$ 建立底邊比 $AD : DG = 1 : 1$",
+          en: "Join aux line $AF$: equal-height ratio $AD : DG = 1 : 1$ along $ADG$",
+        },
+        formula: {
+          "zh-HK": "連 AF，沿 ADG：AD : DG = 1 : 1 ⟹ Area(△ADF) : Area(△DFG) = 1 : 1",
+          en: "Join AF; along ADG: AD : DG = 1 : 1 ⟹ Area(△ADF) : Area(△DFG) = 1 : 1",
+        },
+        detail: {
+          "zh-HK": "從頂點 $A$ 連出輔助線 $AF$，把外側圖形接進平行四邊形內部。$\\triangle ADF$ 與 $\\triangle DFG$ 共頂點 $F$、底邊同在直線 $ADG$ 上，高相同，故同高三角形面積比等於底邊比 $AD : DG = 1 : 1$。",
+          en: "Draw auxiliary segment $AF$ to connect into the parallelogram. Sharing vertex $F$ along line $ADG$, $\\triangle ADF$ and $\\triangle DFG$ have equal heights, so $\\mathrm{Area}(\\triangle ADF) : \\mathrm{Area}(\\triangle DFG) = AD : DG = 1 : 1$.",
+        },
+        figureAction: {
+          "zh-HK": "連出輔助線 $AF$，標亮沿 $ADG$ 共頂點 $F$ 且底比 $1 : 1$ 的 $\\triangle DFG$ 與 $\\triangle ADF$",
+          en: "Draw aux line $AF$ and highlight $\\triangle DFG$ & $\\triangle ADF$ along $ADG$ ($1 : 1$)",
+        },
+        unlockAuxOps: [
+          { op: "addSegment", a: "A", b: "F", role: "solution", solutionStep: 1 },
+        ],
+        highlightId: "h-rs-12q17-1",
+        calloutLabel: { "zh-HK": "同高・底比 1:1", en: "equal heights (1:1)" },
+        reasonChips: [
+          {
+            id: "rc-12q17-rs1",
+            label: { "zh-HK": "添輔助線 AF ＋ 同高面積比 (1:1)", en: "aux line AF + equal heights (1:1)" },
+            highlightId: "h-rs-12q17-1",
+          },
+        ],
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
+      },
+      {
+        id: "rs-12q17-2",
+        title: {
+          "zh-HK": "連對角線 $AC$：沿 $DFC$ 建立底比 $DF : FC = 3 : 4$ 並平分平行四邊形",
+          en: "Join diagonal $AC$: ratio $DF : FC = 3 : 4$ along $DFC$ & bisect //gram $ABCD$",
+        },
+        formula: {
+          "zh-HK": "連 AC：Area(△ADF) : Area(△AFC) = DF : FC = 3 : 4；Area(ABCD) = 2 × Area(△ACD)",
+          en: "Join AC: Area(△ADF) : Area(△AFC) = DF : FC = 3 : 4; Area(ABCD) = 2 × Area(△ACD)",
+        },
+        detail: {
+          "zh-HK": "再連出對角線 $AC$。$\\triangle ADF$ 與 $\\triangle AFC$ 共頂點 $A$、底邊同在 $DFC$ 上，同高面積比等於底邊比 $DF : FC = 3 : 4$，兩塊合併為 $\\triangle ACD$；且對角線 $AC$ 平分平行四邊形 $ABCD$，故 $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$。",
+          en: "Draw diagonal $AC$. Sharing vertex $A$ along $DFC$, $\\triangle ADF$ and $\\triangle AFC$ have equal heights with $\\mathrm{Area}(\\triangle ADF) : \\mathrm{Area}(\\triangle AFC) = DF : FC = 3 : 4$, combining into $\\triangle ACD$. Since diagonal $AC$ bisects //gram $ABCD$, $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$.",
+        },
+        figureAction: {
+          "zh-HK": "連出對角線 $AC$，標亮沿 $DFC$ 同高比 $3 : 4$ 的兩塊三角形與對角線平分的平行四邊形",
+          en: "Draw diagonal $AC$, highlighting the $3 : 4$ equal-height pair on $DFC$ and halved //gram $ABCD$",
+        },
+        unlockAuxOps: [
+          { op: "addSegment", a: "A", b: "C", role: "solution", solutionStep: 1 },
+        ],
+        highlightId: "h-rs-12q17-2",
+        calloutLabel: { "zh-HK": "同高・底比 3:4 / 對角線平分", en: "equal heights (3:4) / diag. halves" },
+        reasonChips: [
+          {
+            id: "rc-12q17-rs2",
+            label: { "zh-HK": "對角線 AC ＋ 同高比 (3:4) ＋ 平分平行四邊形", en: "diagonal AC + equal heights (3:4) + prop. of //gram" },
+            highlightId: "h-rs-12q17-2",
+          },
+        ],
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+          { id: "prop-pgram", zh: "平行四邊形性質", en: "prop. of //gram" },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
@@ -1363,6 +1436,7 @@ export const WAVE_8_2012: LabPrototype[] = [
           en: "Join $AF$. Equal heights from $F$ and $AD = DG$ give $\\mathrm{Area}(\\triangle ADF) = 3\\,\\mathrm{cm}^{2}$.",
         },
         highlightId: "h-fwd-12q17-1",
+        calloutLabel: { "zh-HK": "同高・底比 1:1", en: "equal heights (1:1)" },
         reasonChips: [
           {
             id: "rc-12q17-f1",
@@ -1381,13 +1455,14 @@ export const WAVE_8_2012: LabPrototype[] = [
         title: { "zh-HK": "連對角線 $AC$，沿 $DFC$ 由同高面積比得 $\\mathrm{Area}(\\triangle AFC) = 4\\,\\mathrm{cm}^{2}$", en: "Join $AC$: equal heights along $DFC$ give $\\mathrm{Area}(\\triangle AFC) = 4\\,\\mathrm{cm}^{2}$" },
         latex: [
           "\\mathrm{Area}(\\triangle AFC) = \\mathrm{Area}(\\triangle ADF) \\times \\dfrac{FC}{DF} = 3 \\times \\dfrac{4}{3} = 4\\,\\mathrm{cm}^{2} \\quad (\\text{同高三角形面積比})",
-          "\\mathrm{Area}(\\triangle ADC) = 3 + 4 = 7\\,\\mathrm{cm}^{2}",
+          "\\mathrm{Area}(\\triangle ACD) = 3 + 4 = 7\\,\\mathrm{cm}^{2}",
         ],
         explanation: {
-          "zh-HK": "連接對角線 $AC$。$\\triangle AFC$ 與 $\\triangle ADF$ 共頂點 $A$ 且底邊比 $FC:DF = 4:3$，得 $4\\,\\mathrm{cm}^{2}$，合得 $\\triangle ADC = 7\\,\\mathrm{cm}^{2}$。",
-          en: "Join $AC$. Equal heights from $A$ ($FC:DF = 4:3$) give $\\mathrm{Area}(\\triangle AFC) = 4$, so $\\mathrm{Area}(\\triangle ADC) = 7\\,\\mathrm{cm}^{2}$.",
+          "zh-HK": "連接對角線 $AC$。$\\triangle AFC$ 與 $\\triangle ADF$ 共頂點 $A$ 且底邊比 $FC:DF = 4:3$，得 $4\\,\\mathrm{cm}^{2}$，合得 $\\triangle ACD = 7\\,\\mathrm{cm}^{2}$。",
+          en: "Join $AC$. Equal heights from $A$ ($FC:DF = 4:3$) give $\\mathrm{Area}(\\triangle AFC) = 4$, so $\\mathrm{Area}(\\triangle ACD) = 7\\,\\mathrm{cm}^{2}$.",
         },
         highlightId: "h-fwd-12q17-2",
+        calloutLabel: { "zh-HK": "同高・底比 3:4", en: "equal heights (3:4)" },
         reasonChips: [
           {
             id: "rc-12q17-f2",
@@ -1404,12 +1479,13 @@ export const WAVE_8_2012: LabPrototype[] = [
       {
         step: 3,
         title: { "zh-HK": "對角線平分平行四邊形，乘以 $2$ 得 $14\\,\\mathrm{cm}^{2}$", en: "Diagonal halves parallelogram: double $7$ for $14\\,\\mathrm{cm}^{2}$" },
-        latex: "\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ADC) = 2 \\times 7 = 14\\,\\mathrm{cm}^{2} \\quad (\\text{對角線平分平行四邊形，選 B})",
+        latex: "\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD) = 2 \\times 7 = 14\\,\\mathrm{cm}^{2} \\quad (\\text{對角線平分平行四邊形，選 B})",
         explanation: {
           "zh-HK": "對角線 $AC$ 將平行四邊形 $ABCD$ 平分成兩塊全等三角形，故總面積為 $2 \\times 7 = 14\\,\\mathrm{cm}^{2}$（選 B）。",
           en: "Diagonal $AC$ bisects parallelogram $ABCD$, giving $2 \\times 7 = 14\\,\\mathrm{cm}^{2}$ (Option B).",
         },
         highlightId: "h-fwd-12q17-3",
+        calloutLabel: { "zh-HK": "對角線平分面積", en: "diagonal halves area" },
         reasonChips: [
           {
             id: "rc-12q17-f3",
@@ -1417,7 +1493,7 @@ export const WAVE_8_2012: LabPrototype[] = [
             highlightId: "h-fwd-12q17-3",
             derivedOverlay: {
               polygons: [
-                { points: ["A", "B", "C", "D"], tone: "target", strokeHidden: true, fillHidden: true, label: "14 cm²", labelOffset: [92, 46] },
+                { points: ["A", "B", "C", "D"], tone: "target", strokeHidden: true, label: "14 cm²", labelOffset: [92, 46] },
               ],
             },
           },
@@ -1475,6 +1551,39 @@ export const WAVE_8_2012: LabPrototype[] = [
         caption: { "zh-HK": "題幹直接資料：$\\mathrm{Area}(\\triangle DFG) = 3\\,\\mathrm{cm}^{2}$", en: "Direct stem data: $\\mathrm{Area}(\\triangle DFG) = 3$" },
         polygons: [{ points: ["D", "F", "G"], tone: "primary", label: "3" }],
       },
+      "h-rs-12q17-1": {
+        id: "h-rs-12q17-1",
+        caption: {
+          "zh-HK": "連輔助線 $AF$：沿直線 $ADG$ 共頂點 $F$，底邊比 $AD : DG = 1 : 1$",
+          en: "Aux line $AF$: equal heights from $F$ along $ADG$ with $AD : DG = 1 : 1$",
+        },
+        segments: [
+          { a: "A", b: "F", tone: "auxiliary", dashed: true },
+          { a: "A", b: "D", tone: "primary", label: "1", labelOffset: [-18, -6] },
+          { a: "D", b: "G", tone: "primary", label: "1", labelOffset: [-18, -6] },
+        ],
+        polygons: [
+          { points: ["D", "F", "G"], tone: "primary" },
+          { points: ["A", "D", "F"], tone: "secondary" },
+        ],
+      },
+      "h-rs-12q17-2": {
+        id: "h-rs-12q17-2",
+        caption: {
+          "zh-HK": "連對角線 $AC$：沿 $DFC$ 底邊比 $DF : FC = 3 : 4$，且 $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$",
+          en: "Diagonal $AC$: $DF : FC = 3 : 4$ along $DFC$, and $\\mathrm{Area}(ABCD) = 2 \\times \\mathrm{Area}(\\triangle ACD)$",
+        },
+        segments: [
+          { a: "A", b: "F", tone: "auxiliary", dashed: true },
+          { a: "A", b: "C", tone: "auxiliary", dashed: true },
+          { a: "D", b: "F", tone: "primary", label: "3", labelOffset: [0, -14] },
+          { a: "F", b: "C", tone: "primary", label: "4", labelOffset: [0, -14] },
+        ],
+        polygons: [
+          { points: ["A", "D", "F"], tone: "secondary" },
+          { points: ["A", "F", "C"], tone: "auxiliary" },
+        ],
+      },
       "h-t-af": {
         id: "h-t-af",
         caption: { "zh-HK": "預覽 $AF$：沿 $ADG$ 同高比 $1:1$ 得 $\\triangle ADF = 3$", en: "Preview $AF$: $\\triangle ADF = 3$" },
@@ -1506,7 +1615,7 @@ export const WAVE_8_2012: LabPrototype[] = [
       },
       "h-fwd-12q17-2": {
         id: "h-fwd-12q17-2",
-        caption: { "zh-HK": "沿 $DFC$ 同高比 $3:4$：$\\mathrm{Area}(\\triangle AFC) = 4 \\implies \\triangle ADC = 7$", en: "Equal heights $3:4$: $\\mathrm{Area}(\\triangle AFC) = 4$" },
+        caption: { "zh-HK": "沿 $DFC$ 同高比 $3:4$：$\\mathrm{Area}(\\triangle AFC) = 4 \\implies \\triangle ACD = 7$", en: "Equal heights $3:4$: $\\mathrm{Area}(\\triangle AFC) = 4$" },
         polygons: [
           { points: ["A", "D", "F"], tone: "secondary", label: "3" },
           { points: ["A", "F", "C"], tone: "derived", label: "4" },

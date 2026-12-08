@@ -969,6 +969,8 @@ export const WAVE_1_2026: LabPrototype[] = [
     questionId: "dse-2026-p2-q18",
     wave: 1,
     topicIds: ["jr-19", "jr-23"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 1 · 梯形連對角線拆面積 ＋ 雙平行相似求邊比（Section A）",
       en: "Wave 1 · Split Trapezium + Twin-Parallel Similarity (Section A)",
@@ -983,8 +985,8 @@ export const WAVE_1_2026: LabPrototype[] = [
     },
     summary: {
       "zh-HK":
-        "題目沒有高也沒有具體長度，只給比例與一個面積錨點 $\\mathrm{Area}(\\triangle ABD)=225\\text{ cm}^2$。只要連接對角線 $EC$，便把梯形 $CDEF$ 拆成兩個同高三角形 $\\triangle EDC + \\triangle EFC$：先借 $AB \\parallel DC$ 與 $BE:ED=2:3$ 兩步求出 $\\mathrm{Area}(\\triangle BCD)=375$ 與 $\\mathrm{Area}(\\triangle EDC)=225$；再趁兩組平行線證出 $\\triangle EBF \\sim \\triangle BDA$（AAA），並預先設整數份 $AB=15k, CD=25k$，立刻心算出 $EF=6k$（零分數！），最後由 $EF:DC=6:25$ 求得 $\\mathrm{Area}(\\triangle EFC)=54$，相加即得 $279\\text{ cm}^2$。",
-      en: "No heights or lengths are given—only ratios and $\\mathrm{Area}(\\triangle ABD)=225\\text{ cm}^2$. Drawing diagonal $EC$ splits trapezium $CDEF$ into equal-height $\\triangle EDC + \\triangle EFC$: first $AB \\parallel DC$ gives $\\mathrm{Area}(\\triangle BCD)=375$ and $ED:BD=3:5$ gives $\\mathrm{Area}(\\triangle EDC)=225$; next the two parallel pairs prove $\\triangle EBF \\sim \\triangle BDA$ (AAA), and setting integer parts $AB=15k, CD=25k$ yields $EF=6k$ with zero fractions, so $\\mathrm{Area}(\\triangle EFC)=\\frac{6}{25}(225)=54$ and $\\mathrm{Area}(CDEF)=279\\text{ cm}^2$.",
+        "題目沒有高也沒有具體長度，只給比例與一個面積錨點 $\\mathrm{Area}(\\triangle ABD)=225\\text{ cm}^2$。先趁兩組平行線證出 $\\triangle EBF \\sim \\triangle BDA$（AAA），統一三條平行邊連比 $EF : AB : CD = 6k : 15k : 25k$（零分數！）；再連對角線 $EC$ 逐塊面積傳遞：$\\mathrm{Area}(\\triangle BCD)=375$、$\\mathrm{Area}(\\triangle EDC)=225$、$\\mathrm{Area}(\\triangle EFC)=54$，相加即得 $279\\text{ cm}^2$。",
+      en: "No heights or lengths are given—only ratios and $\\mathrm{Area}(\\triangle ABD)=225\\text{ cm}^2$. First prove $\\triangle EBF \\sim \\triangle BDA$ (AAA) and unify the parallel base scale $EF : AB : CD = 6k : 15k : 25k$; then draw diagonal $EC$ and propagate block by block: $\\mathrm{Area}(\\triangle BCD)=375$, $\\mathrm{Area}(\\triangle EDC)=225$, $\\mathrm{Area}(\\triangle EFC)=54$, summing to $279\\text{ cm}^2$.",
     },
     stemSegments: [
       { text: { "zh-HK": "圖中，$ABCD$ 是一個梯形，其中 ", en: "In the figure, $ABCD$ is a trapezium with " } },
@@ -1416,24 +1418,108 @@ export const WAVE_1_2026: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-26q18-1",
+        title: {
+          "zh-HK": "AAA 相似求 EF : AB",
+          en: "Similar △s (AAA) for EF : AB",
+        },
+        formula: {
+          "zh-HK": "AB // EF, AD // BF ⟹ △EBF ∼ △BDA (AAA) ⟹ EF : AB = BE : BD = 2 : 5",
+          en: "AB // EF, AD // BF ⟹ △EBF ∼ △BDA (AAA) ⟹ EF : AB = BE : BD = 2 : 5",
+        },
+        detail: {
+          "zh-HK":
+            "以對角線 $BD$ 為截線：$AB // EF$ 得內錯角 $\\angle BEF = \\angle ABD$，$AD // BF$ 得內錯角 $\\angle EBF = \\angle ADB$，故 $\\triangle EBF \\sim \\triangle BDA$（AAA）。對應邊成比例給出 $EF : AB = BE : BD = 2 : (2+3) = 2 : 5$。",
+          en: "With transversal $BD$: $AB // EF$ gives alt. $\\angle BEF = \\angle ABD$ and $AD // BF$ gives alt. $\\angle EBF = \\angle ADB$, proving $\\triangle EBF \\sim \\triangle BDA$ (AAA). Corresponding sides yield $EF : AB = BE : BD = 2 : (2+3) = 2 : 5$.",
+        },
+        figureAction: {
+          "zh-HK": "對照相似三角形 $\\triangle EBF$ 與 $\\triangle BDA$，沿 $BD$ 讀出 $BE = 2$、$ED = 3$ 及 $AB // EF$",
+          en: "Compare similar $\\triangle EBF$ and $\\triangle BDA$ with $BE = 2$, $ED = 3$, and $AB // EF$",
+        },
+        highlightId: "h-rs-26q18-1",
+        calloutOffset: [5, 1],
+        calloutLabel: {
+          "zh-HK": "AAA 相似・2:5",
+          en: "Similar (AAA), 2:5",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-26q18-1",
+            label: {
+              "zh-HK": "內錯角 + AAA 相似 (EF : AB = 2 : 5)",
+              en: "alt. ∠s + AAA (EF : AB = 2 : 5)",
+            },
+            highlightId: "h-rs-26q18-1",
+          },
+        ],
+        proofReasons: [
+          { id: "alt-angles", zh: "平行線內錯角", en: "alt. ∠s, // lines" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
+      },
+      {
+        id: "rs-26q18-2",
+        title: {
+          "zh-HK": "統一三條平行邊連比",
+          en: "Unify Ratio Scale of Parallel Bases",
+        },
+        formula: {
+          "zh-HK": "AB : CD = 3 : 5 與 EF : AB = 2 : 5 ⟹ EF : AB : CD = 6 : 15 : 25（設 6k, 15k, 25k）",
+          en: "AB : CD = 3 : 5 & EF : AB = 2 : 5 ⟹ EF : AB : CD = 6 : 15 : 25 (let 6k, 15k, 25k)",
+        },
+        detail: {
+          "zh-HK":
+            "題幹給出 $AB : CD = 3 : 5$，上一步得出 $EF : AB = 2 : 5$。將公共邊 $AB$ 統一設為 $15k$，即時得整數連比 $EF = 6k$、$AB = 15k$、$CD = 25k$，後續面積傳遞全程免分數！",
+          en: "Unifying common base $AB = 15k$ across $AB : CD = 3 : 5$ and $EF : AB = 2 : 5$ gives integer scale $EF = 6k$, $AB = 15k$, and $CD = 25k$ with zero fractions!",
+        },
+        figureAction: {
+          "zh-HK": "在三條平行底邊上標記統一連比：$EF = 6k$、$AB = 15k$、$CD = 25k$",
+          en: "Mark the unified scale on the three parallel bases: $EF = 6k$, $AB = 15k$, $CD = 25k$",
+        },
+        highlightId: "h-rs-26q18-2",
+        calloutOffset: [10, 5],
+        calloutLabel: {
+          "zh-HK": "統一連比 6:15:25",
+          en: "Unify ratio 6:15:25",
+        },
+        reasonChips: [
+          {
+            id: "rc-rs-26q18-2",
+            label: {
+              "zh-HK": "設三底邊為 6k : 15k : 25k",
+              en: "Set parallel bases 6k : 15k : 25k",
+            },
+            highlightId: "h-rs-26q18-2",
+          },
+        ],
+        proofReasons: [
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
         title: {
-          "zh-HK": "由 $AB \\parallel DC$ 同高算出 $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$",
-          en: "Use $AB \\parallel DC$ equal height to find $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$",
+          "zh-HK": "由 $AB // DC$ 同高算出 $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$",
+          en: "Use $AB // DC$ equal heights to find $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$",
         },
         latex: [
-          "\\because AB \\parallel DC \\implies \\triangle BCD \\text{ 與 } \\triangle ABD \\text{ 同高}",
-          "\\dfrac{\\mathrm{Area}(\\triangle BCD)}{\\mathrm{Area}(\\triangle ABD)} = \\dfrac{CD}{AB} = \\dfrac{5}{3}",
-          "\\mathrm{Area}(\\triangle BCD) = \\dfrac{5}{3} \\times 225 = 375\\text{ cm}^2",
+          "\\because AB // DC \\implies \\triangle BCD \\text{ 與 } \\triangle ABD \\text{ 同高（底比 } AB : CD = 3 : 5\\text{）}",
+          "\\mathrm{Area}(\\triangle BCD) = 225 \\times \\dfrac{5}{3} = 375\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "$\\triangle BCD$ 與已知的 $\\triangle ABD$ 夾在平行線 $AB$ 與 $DC$ 之間，垂直高相等，故面積比直接等於底邊比 $CD:AB = 5:3$，算出 $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$。",
-          en: "Between parallel lines $AB$ and $DC$, $\\triangle BCD$ and $\\triangle ABD$ share equal height, so their areas scale as their bases $CD:AB = 5:3$, giving $375\\text{ cm}^2$.",
+          "zh-HK": "$\\triangle BCD$ 與已知的 $\\triangle ABD$（$225\\text{ cm}^2$）夾在平行線 $AB // DC$ 之間，垂直高相等，故面積比等於底邊比 $CD : AB = 5 : 3$，傳遞得 $\\mathrm{Area}(\\triangle BCD) = 375\\text{ cm}^2$。",
+          en: "Between parallel lines $AB // DC$, $\\triangle BCD$ and $\\triangle ABD$ ($225\\text{ cm}^2$) share equal heights, so $\\mathrm{Area}(\\triangle BCD) = 225 \\times \\frac{5}{3} = 375\\text{ cm}^2$.",
         },
         highlightId: "h-same-height-bcd-abd",
         calloutOffset: [85, -51],
+        calloutLabel: {
+          "zh-HK": "同高・底比 3:5",
+          en: "equal heights, 3:5",
+        },
         reasonChips: [
           {
             id: "rc-q18-f1",
@@ -1445,7 +1531,6 @@ export const WAVE_1_2026: LabPrototype[] = [
                   points: ["B", "C", "D"],
                   tone: "derived",
                   strokeHidden: true,
-                  fillHidden: true,
                   label: "375 cm²",
                   labelOffset: [98, -60],
                 },
@@ -1460,19 +1545,23 @@ export const WAVE_1_2026: LabPrototype[] = [
       {
         step: 2,
         title: {
-          "zh-HK": "連 $EC$，由共頂點 $C$ 同高算出 $\\mathrm{Area}(\\triangle EDC) = 225\\text{ cm}^2$",
-          en: "Draw $EC$ and share vertex $C$ to find $\\mathrm{Area}(\\triangle EDC) = 225\\text{ cm}^2$",
+          "zh-HK": "連輔助線 $EC$，同高算出 $\\mathrm{Area}(\\triangle EDC) = 225\\text{ cm}^2$",
+          en: "Draw $EC$; equal heights give $\\mathrm{Area}(\\triangle EDC) = 225\\text{ cm}^2$",
         },
         latex: [
-          "\\text{連接對角線 } EC\\text{（拆出 } \\triangle EDC\\text{）}",
-          "\\mathrm{Area}(\\triangle EDC) = \\dfrac{ED}{BE + ED} \\cdot \\mathrm{Area}(\\triangle BCD) = \\dfrac{3}{2+3} \\times 375 = 225\\text{ cm}^2",
+          "\\text{連接輔助線 } EC\\text{（}\\triangle EDC \\text{ 與 } \\triangle BCD \\text{ 共頂點 } C \\text{ 同高，底比 } BD : ED = 5 : 3\\text{）}",
+          "\\mathrm{Area}(\\triangle EDC) = 375 \\times \\dfrac{3}{5} = 225\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "連起對角線 $EC$ 後，$\\triangle EDC$ 與整塊 $\\triangle BCD$ 共用頂點 $C$ 且底邊同在直線 $BD$ 上（高相同），按底邊比 $3:5$ 立刻算出 $\\mathrm{Area}(\\triangle EDC) = 225\\text{ cm}^2$。",
-          en: "Drawing $EC$, $\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ along $BD$ (equal height), so $\\mathrm{Area}(\\triangle EDC) = \\frac{3}{5} \\times 375 = 225\\text{ cm}^2$.",
+          "zh-HK": "連接輔助對角線 $EC$ 後，$\\triangle EDC$ 與整塊 $\\triangle BCD$ 共用頂點 $C$ 且底邊同在直線 $BD$ 上（高相同），按底比 $BD : ED = 5 : 3$ 傳遞得 $\\mathrm{Area}(\\triangle EDC) = 375 \\times \\frac{3}{5} = 225\\text{ cm}^2$。",
+          en: "Drawing auxiliary line $EC$, $\\triangle EDC$ and $\\triangle BCD$ share vertex $C$ along $BD$ (equal heights), so $BD : ED = 5 : 3$ gives $\\mathrm{Area}(\\triangle EDC) = 375 \\times \\frac{3}{5} = 225\\text{ cm}^2$.",
         },
         highlightId: "h-same-height-edc-bcd",
         calloutOffset: [179, -58],
+        calloutLabel: {
+          "zh-HK": "同高・底比 5:3",
+          en: "equal heights, 5:3",
+        },
         reasonChips: [
           {
             id: "rc-q18-f2",
@@ -1484,7 +1573,6 @@ export const WAVE_1_2026: LabPrototype[] = [
                   points: ["E", "D", "C"],
                   tone: "derived",
                   strokeHidden: true,
-                  fillHidden: true,
                   label: "225 cm²",
                   labelOffset: [-40, 18],
                 },
@@ -1499,94 +1587,26 @@ export const WAVE_1_2026: LabPrototype[] = [
       {
         step: 3,
         title: {
-          "zh-HK": "由兩組平行線內錯角，證明 $\\triangle EBF \\sim \\triangle BDA$（AAA）",
-          en: "Use two pairs of alternate angles to prove $\\triangle EBF \\sim \\triangle BDA$ (AAA)",
+          "zh-HK": "由比例尺 $CD : EF = 25 : 6$ 同高算出 $\\mathrm{Area}(\\triangle EFC) = 54\\text{ cm}^2$",
+          en: "Use scale $CD : EF = 25 : 6$ equal heights for $\\mathrm{Area}(\\triangle EFC) = 54\\text{ cm}^2$",
         },
         latex: [
-          "\\angle BEF = \\angle ABD \\quad (\\text{alt. }\\angle\\text{s, } AB \\parallel EF)",
-          "\\angle EBF = \\angle ADB \\quad (\\text{alt. }\\angle\\text{s, } AD \\parallel BF)",
-          "\\angle EFB = \\angle BAD \\quad (\\angle\\text{ sum of }\\triangle) \\implies \\triangle EBF \\sim \\triangle BDA \\quad (\\text{AAA})",
+          "\\because EF // DC \\implies \\triangle EFC \\text{ 與 } \\triangle EDC \\text{ 同高（底比 } CD : EF = 25k : 6k = 25 : 6\\text{）}",
+          "\\mathrm{Area}(\\triangle EFC) = 225 \\times \\dfrac{6}{25} = 54\\text{ cm}^2",
         ],
         explanation: {
-          "zh-HK": "緊盯對角線 $BD$ 作截線：單箭號 $AB \\parallel EF$ 給出一對內錯角 $\\angle BEF = \\angle ABD$；雙箭號 $AD \\parallel BF$ 給出另一對內錯角 $\\angle EBF = \\angle ADB$，兩角相等加上第三角 $\\angle EFB = \\angle BAD$（三角形內角和），即證出 $\\triangle EBF \\sim \\triangle BDA$（AAA）。注意頂點順序必須寫作 $E\\leftrightarrow B,\\ B\\leftrightarrow D,\\ F\\leftrightarrow A$！",
-          en: "With transversal $BD$: single arrows $AB \\parallel EF$ give $\\angle BEF = \\angle ABD$, double arrows $AD \\parallel BF$ give $\\angle EBF = \\angle ADB$, and third pair $\\angle EFB = \\angle BAD$ follows from angle sum of triangle—proving $\\triangle EBF \\sim \\triangle BDA$ (AAA) with vertices matched $E\\leftrightarrow B, B\\leftrightarrow D, F\\leftrightarrow A$.",
-        },
-        highlightId: "h-similar-ebf-bda",
-        calloutOffset: [5, 1],
-        reasonChips: [
-          {
-            id: "rc-q18-f3",
-            label: { "zh-HK": "標出兩對相等內錯角 (AAA)", en: "Mark equal alt. angles (AAA)" },
-            highlightId: "h-similar-ebf-bda",
-            derivedOverlay: {
-              angles: [
-                { vertex: "E", arm1: "B", arm2: "F", tone: "derived", radius: 20 },
-                { vertex: "B", arm1: "A", arm2: "E", tone: "derived", radius: 24 },
-                { vertex: "B", arm1: "E", arm2: "F", tone: "secondary", radius: 28, doubleArc: true },
-                { vertex: "D", arm1: "A", arm2: "E", tone: "secondary", radius: 30, doubleArc: true },
-              ],
-            },
-          },
-        ],
-        proofReasons: [
-          { id: "alt-angles", zh: "平行線內錯角", en: "alt. ∠s, // lines" },
-          { id: "angle-sum-tri", zh: "三角形內角和", en: "∠ sum of △" },
-          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
-        ],
-      },
-      {
-        step: 4,
-        title: {
-          "zh-HK": "設整數份 $AB = 15k,\\ CD = 25k$，由相似比算出 $EF = 6k$",
-          en: "Set integer parts $AB = 15k, CD = 25k$ and find $EF = 6k$ by similar sides",
-        },
-        latex: [
-          "AB : CD = 3 : 5 \\implies \\text{設 } AB = 15k,\\; CD = 25k\\ (k > 0)",
-          "\\dfrac{EF}{AB} = \\dfrac{BE}{BD} = \\dfrac{2}{2+3} = \\dfrac{2}{5} \\quad (\\text{corr. sides, }\\sim\\triangle\\text{s})",
-          "EF = \\dfrac{2}{5}(15k) = 6k \\implies EF : CD = 6k : 25k = 6 : 25",
-        ],
-        explanation: {
-          "zh-HK": "直接把 $AB:CD = 3:5$ 同乘 $5$ 設成 $AB = 15k$ 與 $CD = 25k$，配合 $\\triangle EBF \\sim \\triangle BDA$ 的對應邊比例 $\\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$，無需出現任何分數就得到整數 $EF = 6k$，底邊比 $EF:CD = 6:25$ 一目了然！",
-          en: "Scaling $AB:CD = 3:5$ to $AB=15k, CD=25k$ makes $\\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$ yield the clean integer $EF = 6k$, directly giving $EF : CD = 6 : 25$.",
-        },
-        highlightId: "h-fwd-q18-scale",
-        reasonChips: [
-          {
-            id: "rc-q18-f4",
-            label: { "zh-HK": "在圖中標上 15k、25k 與 EF = 6k", en: "Mark 15k, 25k & EF = 6k on figure" },
-            highlightId: "h-fwd-q18-scale",
-            derivedOverlay: {
-              segments: [
-                { a: "A", b: "B", tone: "derived", strokeHidden: true, label: "15k", labelOffset: [0, -18] },
-                { a: "D", b: "C", tone: "derived", strokeHidden: true, label: "25k", labelOffset: [0, 18] },
-                { a: "E", b: "F", tone: "derived", strokeHidden: true, label: "6k", labelOffset: [11, -21] },
-              ],
-            },
-          },
-        ],
-        proofReasons: [
-          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
-        ],
-      },
-      {
-        step: 5,
-        title: {
-          "zh-HK": "由 $EF \\parallel DC$ 同高算出 $\\mathrm{Area}(\\triangle EFC) = 54\\text{ cm}^2$",
-          en: "Use $EF \\parallel DC$ equal height to find $\\mathrm{Area}(\\triangle EFC) = 54\\text{ cm}^2$",
-        },
-        latex: [
-          "\\because AB \\parallel DC \\text{ 且 } AB \\parallel EF \\implies EF \\parallel DC",
-          "\\mathrm{Area}(\\triangle EFC) = \\dfrac{EF}{DC}\\cdot \\mathrm{Area}(\\triangle EDC) = \\dfrac{6k}{25k} \\times 225 = 54\\text{ cm}^2",
-        ],
-        explanation: {
-          "zh-HK": "由於 $EF \\parallel DC$，$\\triangle EFC$ 與 $\\triangle EDC$ 夾在平行線之間等高，面積比直接等於上、下底之比 $6k : 25k = 6 : 25$，算得 $\\mathrm{Area}(\\triangle EFC) = \\frac{6}{25} \\times 225 = 54\\text{ cm}^2$。",
-          en: "Since $EF \\parallel DC$, $\\triangle EFC$ and $\\triangle EDC$ have the same height, so $\\mathrm{Area}(\\triangle EFC) = \\frac{6}{25} \\times 225 = 54\\text{ cm}^2$.",
+          "zh-HK": "調用步驟①建立的統一比例尺 $EF : CD = 6k : 25k = 6 : 25$。因 $EF // DC$ 令 $\\triangle EFC$ 與 $\\triangle EDC$ 同高，面積比直接等於底邊比，算得 $\\mathrm{Area}(\\triangle EFC) = 225 \\times \\frac{6}{25} = 54\\text{ cm}^2$。",
+          en: "Using the unified scale $EF : CD = 6k : 25k = 6 : 25$ from Tab 1, equal heights between $EF // DC$ yield $\\mathrm{Area}(\\triangle EFC) = 225 \\times \\frac{6}{25} = 54\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-q18-efc",
         calloutOffset: [187, -106],
+        calloutLabel: {
+          "zh-HK": "同高・底比 25:6",
+          en: "equal heights, 25:6",
+        },
         reasonChips: [
           {
-            id: "rc-q18-f5",
+            id: "rc-q18-f3",
             label: { "zh-HK": "標出 △EFC = 54 cm²", en: "Mark △EFC = 54 cm²" },
             highlightId: "h-fwd-q18-efc",
             derivedOverlay: {
@@ -1595,7 +1615,6 @@ export const WAVE_1_2026: LabPrototype[] = [
                   points: ["E", "F", "C"],
                   tone: "derived",
                   strokeHidden: true,
-                  fillHidden: true,
                   label: "54 cm²",
                   labelOffset: [-20, -17],
                 },
@@ -1608,24 +1627,28 @@ export const WAVE_1_2026: LabPrototype[] = [
         ],
       },
       {
-        step: 6,
+        step: 4,
         title: {
-          "zh-HK": "相加兩塊三角形得目標梯形 $CDEF = 279\\text{ cm}^2$",
-          en: "Sum both triangles: trapezium $CDEF = 279\\text{ cm}^2$",
+          "zh-HK": "合併面積得目標梯形 $CDEF = 279\\text{ cm}^2$",
+          en: "Sum areas: trapezium $CDEF = 279\\text{ cm}^2$",
         },
         latex: [
           "\\mathrm{Area}(CDEF) = \\mathrm{Area}(\\triangle EDC) + \\mathrm{Area}(\\triangle EFC)",
           "\\mathrm{Area}(CDEF) = 225 + 54 = 279\\text{ cm}^2\\quad (\\text{選 C})",
         ],
         explanation: {
-          "zh-HK": "將第 2 步的 $225\\text{ cm}^2$ 與第 5 步的 $54\\text{ cm}^2$ 相加，得梯形 $CDEF$ 的面積為 $279\\text{ cm}^2$（選 C）。",
+          "zh-HK": "將第 2 步的 $\\mathrm{Area}(\\triangle EDC) = 225\\text{ cm}^2$ 與第 3 步的 $\\mathrm{Area}(\\triangle EFC) = 54\\text{ cm}^2$ 相加，得目標梯形 $CDEF$ 的面積為 $279\\text{ cm}^2$（選 C）。",
           en: "Adding $\\mathrm{Area}(\\triangle EDC) = 225$ and $\\mathrm{Area}(\\triangle EFC) = 54$ yields $279\\text{ cm}^2$ (Option C).",
         },
         highlightId: "h-fwd-q18-total",
         calloutOffset: [16, -6],
+        calloutLabel: {
+          "zh-HK": "合併面積",
+          en: "Sum of areas",
+        },
         reasonChips: [
           {
-            id: "rc-q18-f6",
+            id: "rc-q18-f4",
             label: { "zh-HK": "目標梯形面積 = 279 cm²", en: "Total trapezium CDEF = 279 cm²" },
             highlightId: "h-fwd-q18-total",
             derivedOverlay: {
@@ -1634,7 +1657,6 @@ export const WAVE_1_2026: LabPrototype[] = [
                   points: ["C", "D", "E", "F"],
                   tone: "target",
                   strokeHidden: true,
-                  fillHidden: true,
                   label: "279 cm²",
                   labelOffset: [38, 14],
                 },
@@ -1971,6 +1993,39 @@ export const WAVE_1_2026: LabPrototype[] = [
         },
         polygons: [
           { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [38, 14] },
+        ],
+      },
+      "h-rs-26q18-1": {
+        id: "h-rs-26q18-1",
+        caption: {
+          "zh-HK": "雙組平行線截 $BD$ 證出 $\\triangle EBF \\sim \\triangle BDA$（AAA），$EF : AB = BE : BD = 2 : 5$",
+          en: "Two parallel pairs prove $\\triangle EBF \\sim \\triangle BDA$ (AAA), giving $EF : AB = BE : BD = 2 : 5$",
+        },
+        polygons: [
+          { points: ["E", "B", "F"], tone: "secondary", label: "△EBF" },
+          { points: ["B", "D", "A"], tone: "primary", dashed: true, label: "△BDA" },
+        ],
+        segments: [
+          { a: "B", b: "E", tone: "secondary", label: "2", labelOffset: [-16, -12] },
+          { a: "E", b: "D", tone: "primary", label: "3", labelOffset: [-16, -12] },
+          { a: "A", b: "B", tone: "primary", parallelCount: 1 },
+          { a: "E", b: "F", tone: "secondary", parallelCount: 1 },
+        ],
+        angles: [
+          { vertex: "E", arm1: "B", arm2: "F", tone: "secondary", radius: 20 },
+          { vertex: "B", arm1: "A", arm2: "E", tone: "secondary", radius: 24 },
+        ],
+      },
+      "h-rs-26q18-2": {
+        id: "h-rs-26q18-2",
+        caption: {
+          "zh-HK": "統一三條平行邊連比：$EF : AB : CD = 6k : 15k : 25k$",
+          en: "Unified ratio scale of parallel bases: $EF : AB : CD = 6k : 15k : 25k$",
+        },
+        segments: [
+          { a: "E", b: "F", tone: "auxiliary", parallelCount: 1, label: "6k", labelOffset: [11, -21] },
+          { a: "A", b: "B", tone: "primary", parallelCount: 1, label: "15k", labelOffset: [0, -18] },
+          { a: "D", b: "C", tone: "secondary", parallelCount: 1, label: "25k", labelOffset: [0, 18] },
         ],
       },
     },

@@ -919,6 +919,8 @@ export const WAVE_6_2015: LabPrototype[] = [
     questionId: "dse-2015-p2-q17",
     wave: 6,
     topicIds: ["jr-22", "jr-23"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 6 · 平行四邊形雙蝴蝶與同高面積接力（Section A）",
       en: "Wave 6 · Parallelogram Twin Butterflies & Equal-Height Relay (Section A)",
@@ -1193,23 +1195,94 @@ export const WAVE_6_2015: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-15q17-1",
+        title: {
+          "zh-HK": "第一組蝴蝶相似 $\\triangle DEF \\sim \\triangle CEB$（AAA，邊比 $2 : 3$）",
+          en: "First hourglass $\\triangle DEF \\sim \\triangle CEB$ (AAA, side ratio $2 : 3$)",
+        },
+        formula: {
+          "zh-HK": "AD // BC ⟹ △DEF ∼ △CEB (AAA)，邊比 DE : EC = 2 : 3",
+          en: "AD // BC ⟹ △DEF ∼ △CEB (AAA), side ratio DE : EC = 2 : 3",
+        },
+        detail: {
+          "zh-HK":
+            "因平行四邊形對邊延長得 $DF // CB$（即 $AD // BC$），在交點 $E$ 處形成第一組蝴蝶相似 $\\triangle DEF \\sim \\triangle CEB$（AAA），對應邊長比正是已知的 $DE : EC = 2 : 3$。",
+          en: "Since $DF // CB$ (from $AD // BC$ in //gram $ABCD$), the first hourglass $\\triangle DEF \\sim \\triangle CEB$ (AAA) at $E$ has side ratio $DE : EC = 2 : 3$.",
+        },
+        figureAction: {
+          "zh-HK": "鎖定第一組蝴蝶 $\\triangle DEF \\sim \\triangle CEB$ 與邊比 $DE : EC = 2 : 3$",
+          en: "Frame first hourglass $\\triangle DEF \\sim \\triangle CEB$ with side ratio $DE : EC = 2 : 3$",
+        },
+        highlightId: "h-rs-15q17-1",
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-15q17-rs1",
+            label: { "zh-HK": "第一組蝴蝶相似 (AAA，2 : 3)", en: "1st AAA hourglass (2 : 3)" },
+            highlightId: "h-rs-15q17-1",
+          },
+        ],
+      },
+      {
+        id: "rs-15q17-2",
+        title: {
+          "zh-HK": "第二組蝴蝶相似 $\\triangle ADE \\sim \\triangle GCE$＋對邊相等得 $BC : CG = 2 : 3$",
+          en: "Second hourglass $\\triangle ADE \\sim \\triangle GCE$ + opp. sides give $BC : CG = 2 : 3$",
+        },
+        formula: {
+          "zh-HK": "AD // BG ⟹ △ADE ∼ △GCE (AAA) ⟹ AD : CG = DE : EC = 2 : 3；又 AD = BC ⟹ BC : CG = 2 : 3",
+          en: "AD // BG ⟹ △ADE ∼ △GCE (AAA) ⟹ AD : CG = DE : EC = 2 : 3; AD = BC ⟹ BC : CG = 2 : 3",
+        },
+        detail: {
+          "zh-HK":
+            "同由 $AD // BG$ 得第二組蝴蝶相似 $\\triangle ADE \\sim \\triangle GCE$（AAA），對應邊比例給出 $AD : CG = DE : EC = 2 : 3$；再由平行四邊形對邊相等（$AD = BC$），立即把比例搬到底邊直線 $BG$ 上：$BC : CG = 2 : 3$。",
+          en: "Since $AD // BG$, the second hourglass $\\triangle ADE \\sim \\triangle GCE$ (AAA) yields $AD : CG = DE : EC = 2 : 3$. By opp. sides of //gram ($AD = BC$), we immediately get $BC : CG = 2 : 3$ along $BG$.",
+        },
+        figureAction: {
+          "zh-HK": "由第二組蝴蝶與 $AD = BC$，沿底邊 $BG$ 標出 $BC : CG = 2 : 3$",
+          en: "Transfer $2 : 3$ via $AD = BC$ to mark $BC : CG = 2 : 3$ along base $BG$",
+        },
+        highlightId: "h-rs-15q17-2",
+        calloutOffset: [135, 4],
+        proofReasons: [
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+          { id: "corr-sides-sim", zh: "相似三角形對應邊", en: "corr. sides, ~ △s" },
+          { id: "opp-sides-pgram", zh: "平行四邊形對邊", en: "opp. sides of //gram" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-15q17-rs2",
+            label: { "zh-HK": "第二組蝴蝶＋對邊相等 (BC : CG = 2 : 3)", en: "2nd hourglass + opp. sides (BC : CG = 2 : 3)" },
+            highlightId: "h-rs-15q17-2",
+          },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
-        title: { "zh-HK": "由第一組蝴蝶 $\\triangle DEF \\sim \\triangle CEB$（$2:3$）求 $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$", en: "First butterfly $\\triangle DEF \\sim \\triangle CEB$ ($2:3$) gives $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$" },
-        latex: [
-          "\\triangle DEF \\sim \\triangle CEB \\quad (\\text{AAA，因 } DF \\parallel CB)",
-          "\\mathrm{Area}(\\triangle CEB) = 8 \\times \\left(\\dfrac{3}{2}\\right)^2 = 8 \\times \\dfrac{9}{4} = 18\\text{ cm}^2 \\quad (\\text{相似三角形面積比})",
-        ],
+        title: {
+          "zh-HK": "相似・面積比 $2:3$：由 $\\triangle DEF \\sim \\triangle CEB$ 求 $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$",
+          en: "Similar area ratio ($2:3$): $\\triangle DEF \\sim \\triangle CEB$ gives $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$",
+        },
+        latex: "\\mathrm{Area}(\\triangle CEB) = 8 \\times \\left(\\dfrac{EC}{DE}\\right)^2 = 8 \\times \\left(\\dfrac{3}{2}\\right)^2 = 8 \\times \\dfrac{9}{4} = 18\\text{ cm}^2 \\quad (\\text{相似三角形面積比})",
         explanation: {
-          "zh-HK": "由 $DF \\parallel CB$ 得蝴蝶相似，邊比 $DE:EC = 2:3$、面積比 $4:9$，算得 $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$。",
-          en: "Since $DF \\parallel CB$, butterfly $\\triangle DEF \\sim \\triangle CEB$ ($2:3$) has area ratio $4:9$, giving $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$.",
+          "zh-HK":
+            "由第一組蝴蝶相似 $\\triangle DEF \\sim \\triangle CEB$，邊比 $2:3$ 得面積比 $4:9$，由已知 $\\mathrm{Area}(\\triangle DEF) = 8\\text{ cm}^2$ 立得 $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$。",
+          en: "From hourglass $\\triangle DEF \\sim \\triangle CEB$ with side ratio $2:3$, the area ratio is $4:9$, scaling $\\mathrm{Area}(\\triangle DEF) = 8\\text{ cm}^2$ to $\\mathrm{Area}(\\triangle CEB) = 18\\text{ cm}^2$.",
         },
         highlightId: "h-fwd-15q17-1",
+        proofReasons: [
+          { id: "area-ratio-sim", zh: "相似三角形面積比", en: "ratio of areas of ~ △s = (ratio of sides)²" },
+        ],
         reasonChips: [
           {
             id: "rc-15q17-f1",
-            label: { "zh-HK": "相似三角形面積比 (△CEB = 18)", en: "ratio of areas (18 cm²)" },
+            label: { "zh-HK": "相似・面積比 2:3 → △CEB = 18 cm²", en: "similar area ratio 2:3 (18 cm²)" },
             highlightId: "h-fwd-15q17-1",
             derivedOverlay: {
               polygons: [
@@ -1221,44 +1294,24 @@ export const WAVE_6_2015: LabPrototype[] = [
       },
       {
         step: 2,
-        title: { "zh-HK": "由第二組蝴蝶 $\\triangle ADE \\sim \\triangle GCE$ 及對邊相等得 $BC : CG = 2 : 3$", en: "Second butterfly $\\triangle ADE \\sim \\triangle GCE$ & $AD = BC$ give $BC : CG = 2 : 3$" },
-        latex: [
-          "\\triangle ADE \\sim \\triangle GCE \\quad (\\text{AAA，因 } AD \\parallel CG)",
-          "\\dfrac{AD}{CG} = \\dfrac{DE}{EC} = \\dfrac{2}{3}, \\quad \\text{又 } BC = AD \\; (\\text{平行四邊形對邊}) \\implies \\dfrac{BC}{CG} = \\dfrac{2}{3}",
-        ],
-        explanation: {
-          "zh-HK": "第二組蝴蝶給出 $AD : CG = 2 : 3$，配合平行四邊形對邊 $BC = AD$，立得底邊比 $BC : CG = 2 : 3$。",
-          en: "Butterfly $\\triangle ADE \\sim \\triangle GCE$ gives $AD:CG = 2:3$, and $BC = AD$ gives $BC:CG = 2:3$.",
+        title: {
+          "zh-HK": "同高・底比 $2:3$（沿 $BG$）：算出 $\\mathrm{Area}(\\triangle CEG) = 27\\text{ cm}^2$",
+          en: "Equal heights ($2:3$ along $BG$): conclude $\\mathrm{Area}(\\triangle CEG) = 27\\text{ cm}^2$",
         },
-        highlightId: "h-fwd-15q17-2",
-        calloutOffset: [135, 4],
+        latex: "\\mathrm{Area}(\\triangle CEG) = \\mathrm{Area}(\\triangle CEB) \\times \\dfrac{CG}{BC} = 18 \\times \\dfrac{3}{2} = 27\\text{ cm}^2 \\quad (\\text{同高三角形面積比，選 D})",
+        explanation: {
+          "zh-HK":
+            "$\\triangle CEG$ 與 $\\triangle CEB$ 共頂點 $E$（同高），沿底邊 $BG$ 的底邊比 $BC:CG = 2:3$，立得 $18 \\times \\frac{3}{2} = 27\\text{ cm}^2$（選 D）。",
+          en: "Sharing height from $E$ along $BG$ with $BC:CG = 2:3$, $\\mathrm{Area}(\\triangle CEG) = 18 \\times \\frac{3}{2} = 27\\text{ cm}^2$ (Option D).",
+        },
+        highlightId: "h-fwd-15q17-3",
+        proofReasons: [
+          { id: "equal-height-area", zh: "同高三角形面積比", en: "equal heights, area ratio = base ratio" },
+        ],
         reasonChips: [
           {
             id: "rc-15q17-f2",
-            label: { "zh-HK": "蝴蝶相似＋平行四邊形對邊 (2:3)", en: "AAA + opp. sides (2:3)" },
-            highlightId: "h-fwd-15q17-2",
-            derivedOverlay: {
-              segments: [
-                { a: "B", b: "C", tone: "derived", strokeHidden: true, label: "2", labelOffset: [0, 16] },
-                { a: "C", b: "G", tone: "derived", strokeHidden: true, label: "3", labelOffset: [0, 16] },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        step: 3,
-        title: { "zh-HK": "沿 $BG$ 用同高比算出 $\\mathrm{Area}(\\triangle CEG) = 27\\text{ cm}^2$", en: "Equal-height ratio along $BG$ concludes $\\mathrm{Area}(\\triangle CEG) = 27\\text{ cm}^2$" },
-        latex: "\\mathrm{Area}(\\triangle CEG) = \\mathrm{Area}(\\triangle CEB) \\times \\dfrac{CG}{BC} = 18 \\times \\dfrac{3}{2} = 27\\text{ cm}^2 \\quad (\\text{同高面積比，選 D})",
-        explanation: {
-          "zh-HK": "$\\triangle CEG$ 與 $\\triangle CEB$ 共頂點 $E$（同高），底邊比 $CG:BC = 3:2$，立得 $18 \\times \\frac{3}{2} = 27\\text{ cm}^2$（選 D）。",
-          en: "Sharing height from $E$ with $CG:BC = 3:2$, $\\mathrm{Area}(\\triangle CEG) = 18 \\times \\frac{3}{2} = 27\\text{ cm}^2$ (Option D).",
-        },
-        highlightId: "h-fwd-15q17-3",
-        reasonChips: [
-          {
-            id: "rc-15q17-f3",
-            label: { "zh-HK": "同高三角形面積比 (27 cm²)", en: "equal heights (27 cm²)" },
+            label: { "zh-HK": "同高・底比 2:3 → △CEG = 27 cm²", en: "equal heights 2:3 (27 cm²)" },
             highlightId: "h-fwd-15q17-3",
             derivedOverlay: {
               polygons: [
@@ -1325,6 +1378,30 @@ export const WAVE_6_2015: LabPrototype[] = [
         id: "h-given-area",
         caption: { "zh-HK": "題幹直接資料：$\\mathrm{Area}(\\triangle DEF) = 8\\text{ cm}^2$", en: "Direct stem data: $\\mathrm{Area}(\\triangle DEF) = 8$" },
         polygons: [{ points: ["D", "E", "F"], tone: "primary", label: "8" }],
+      },
+      "h-rs-15q17-1": {
+        id: "h-rs-15q17-1",
+        caption: { "zh-HK": "第一組蝴蝶相似 $\\triangle DEF \\sim \\triangle CEB$（邊比 $DE : EC = 2 : 3$）", en: "First hourglass $\\triangle DEF \\sim \\triangle CEB$ ($DE : EC = 2 : 3$)" },
+        polygons: [
+          { points: ["D", "E", "F"], tone: "primary" },
+          { points: ["C", "E", "B"], tone: "secondary" },
+        ],
+        segments: [
+          { a: "D", b: "E", tone: "auxiliary", label: "2", labelOffset: [-14, 4] },
+          { a: "E", b: "C", tone: "auxiliary", label: "3", labelOffset: [-14, 4] },
+        ],
+      },
+      "h-rs-15q17-2": {
+        id: "h-rs-15q17-2",
+        caption: { "zh-HK": "第二組蝴蝶 $\\triangle ADE \\sim \\triangle GCE$ 及 $BC = AD$ 得底邊比 $BC : CG = 2 : 3$", en: "Second hourglass $\\triangle ADE \\sim \\triangle GCE$ & $BC = AD$ give $BC : CG = 2 : 3$" },
+        polygons: [
+          { points: ["A", "D", "E"], tone: "secondary" },
+          { points: ["G", "C", "E"], tone: "primary" },
+        ],
+        segments: [
+          { a: "B", b: "C", tone: "auxiliary", label: "2", labelOffset: [0, 16] },
+          { a: "C", b: "G", tone: "auxiliary", label: "3", labelOffset: [0, 16] },
+        ],
       },
       "h-fwd-15q17-1": {
         id: "h-fwd-15q17-1",

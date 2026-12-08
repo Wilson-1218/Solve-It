@@ -984,6 +984,8 @@ export const WAVE_6_2016: LabPrototype[] = [
     questionId: "dse-2016-p2-q20",
     wave: 6,
     topicIds: ["jr-22", "jr-23"],
+    strategy: "ratio-area",
+    strategyVariant: "A",
     badge: {
       "zh-HK": "Wave 6 · 三並排正方形：設面積 $m$ 的母子相似比（Section A）",
       en: "Wave 6 · Three Adjacent Squares: Unit-Area $m$ Ratio (Section A)",
@@ -1252,6 +1254,72 @@ export const WAVE_6_2016: LabPrototype[] = [
         ],
       },
     ],
+    ratioScaleSteps: [
+      {
+        id: "rs-16q20-1",
+        title: {
+          "zh-HK": "三全等正方形定頂邊比 $1 : 2 : 3$ 與母子相似（AAA）",
+          en: "Three congruent squares give $1 : 2 : 3$ & nested AAA similarity",
+        },
+        formula: {
+          "zh-HK": "AD : AE : AH = 1 : 2 : 3，DP // EQ // HG ⟹ △ADP ∼ △AEQ ∼ △AHG (AAA，邊比 1 : 2 : 3)",
+          en: "AD : AE : AH = 1 : 2 : 3, DP // EQ // HG ⟹ △ADP ∼ △AEQ ∼ △AHG (AAA, side ratio 1 : 2 : 3)",
+        },
+        detail: {
+          "zh-HK":
+            "相鄰正方形共享豎直邊 $CD$ 與 $EF$，故三個正方形完全全等，頂邊三等分得 $AD : AE : AH = 1 : 2 : 3$。又因豎直邊平行 $DP // EQ // HG$，構成三層母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$（AAA），對應邊長比正是 $1 : 2 : 3$。",
+          en: "Adjacent squares share sides $CD$ and $EF$, so all three squares are congruent and $AD : AE : AH = 1 : 2 : 3$. Since $DP // EQ // HG$, nested $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$ (AAA) have side ratio $1 : 2 : 3$.",
+        },
+        figureAction: {
+          "zh-HK": "沿頂邊標定 $AD : AE : AH = 1 : 2 : 3$，並框出三層母子相似三角形",
+          en: "Mark $AD : AE : AH = 1 : 2 : 3$ along the top edge and frame the nested similar triangles",
+        },
+        highlightId: "h-rs-16q20-1",
+        proofReasons: [
+          { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
+          { id: "similar-aaa", zh: "相似三角形 (AAA)", en: "AAA" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-16q20-rs1",
+            label: { "zh-HK": "正方形性質＋母子相似 (1 : 2 : 3)", en: "prop. of square + nested AAA (1 : 2 : 3)" },
+            highlightId: "h-rs-16q20-1",
+          },
+        ],
+      },
+      {
+        id: "rs-16q20-2",
+        title: {
+          "zh-HK": "大長方形面積守恆：每格正方形 $= \\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$",
+          en: "Rectangle Area Conservation: Each Square $= \\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$",
+        },
+        formula: {
+          "zh-HK": "Area(ABGH) = 2 × Area(△AHG) = 3 × Area(ABCD) ⟹ Area(ABCD) = ⅔ × Area(△AHG)",
+          en: "Area(ABGH) = 2 × Area(△AHG) = 3 × Area(ABCD) ⟹ Area(ABCD) = ⅔ × Area(△AHG)",
+        },
+        detail: {
+          "zh-HK":
+            "對角線 $AG$ 將三個全等正方形拼成的大長方形 $ABGH$ 平分成兩半，故 $\\mathrm{Area}(ABGH) = 2 \\times \\mathrm{Area}(\\triangle AHG) = 3 \\times \\mathrm{Area}(ABCD)$，亦即每個正方形的面積都等於 $\\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$。",
+          en: "Diagonal $AG$ bisects the 3-square rectangle $ABGH$, so $\\mathrm{Area}(ABGH) = 2 \\times \\mathrm{Area}(\\triangle AHG) = 3 \\times \\mathrm{Area}(ABCD)$. Hence each square equals $\\frac{2}{3}\\mathrm{Area}(\\triangle AHG)$.",
+        },
+        figureAction: {
+          "zh-HK": "對照對角線 $AG$ 切出的 $\\triangle AHG$ 與三格全等正方形的面積關係",
+          en: "Compare $\\triangle AHG$ cut by diagonal $AG$ against the three congruent squares",
+        },
+        highlightId: "h-rs-16q20-2",
+        proofReasons: [
+          { id: "prop-rect", zh: "長方形性質", en: "prop. of rectangle" },
+          { id: "prop-square", zh: "正方形性質", en: "prop. of square" },
+        ],
+        reasonChips: [
+          {
+            id: "rc-16q20-rs2",
+            label: { "zh-HK": "長方形對角線平分＋三全等正方形", en: "diagonal halves rectangle + 3 squares" },
+            highlightId: "h-rs-16q20-2",
+          },
+        ],
+      },
+    ],
     forwardSteps: [
       {
         step: 1,
@@ -1432,11 +1500,35 @@ export const WAVE_6_2016: LabPrototype[] = [
       },
       "h-given-par": {
         id: "h-given-par",
-        caption: { "zh-HK": "題幹直接資料：正方形豎直邊平行 $CD \\parallel EF \\parallel GH$", en: "Direct stem data: $CD \\parallel EF \\parallel GH$" },
+        caption: { "zh-HK": "題幹直接資料：正方形豎直邊平行 $CD // EF // GH$", en: "Direct stem data: $CD // EF // GH$" },
         segments: [
           { a: "C", b: "D", tone: "primary", parallelCount: 1, parallelPos: 0.25 },
           { a: "F", b: "E", tone: "primary", parallelCount: 1, parallelPos: 0.18 },
           { a: "G", b: "H", tone: "primary", parallelCount: 1, parallelPos: 0.5 },
+        ],
+      },
+      "h-rs-16q20-1": {
+        id: "h-rs-16q20-1",
+        caption: { "zh-HK": "三全等正方形得 $AD : AE : AH = 1 : 2 : 3$ 及母子相似 $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$", en: "$AD : AE : AH = 1 : 2 : 3$ & nested $\\triangle ADP \\sim \\triangle AEQ \\sim \\triangle AHG$" },
+        polygons: [
+          { points: ["A", "D", "P"], tone: "primary" },
+          { points: ["A", "E", "Q"], tone: "secondary" },
+        ],
+        segments: [
+          { a: "D", b: "P", tone: "auxiliary", parallelCount: 1 },
+          { a: "E", b: "Q", tone: "auxiliary", parallelCount: 1 },
+          { a: "H", b: "G", tone: "auxiliary", parallelCount: 1 },
+        ],
+      },
+      "h-rs-16q20-2": {
+        id: "h-rs-16q20-2",
+        caption: { "zh-HK": "面積守恆：$\\mathrm{Area}(ABGH) = 2\\mathrm{Area}(\\triangle AHG) = 3\\mathrm{Area}(ABCD)$", en: "Area conservation: $\\mathrm{Area}(ABGH) = 2\\mathrm{Area}(\\triangle AHG) = 3\\mathrm{Area}(ABCD)$" },
+        polygons: [
+          { points: ["A", "H", "G"], tone: "secondary" },
+          { points: ["A", "B", "C", "D"], tone: "primary", dashed: true },
+        ],
+        segments: [
+          { a: "A", b: "G", tone: "auxiliary" },
         ],
       },
       "h-fwd-16q20-1": {

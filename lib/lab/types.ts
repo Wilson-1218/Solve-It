@@ -166,11 +166,31 @@ export type LabDistractor = {
   check: LabLocaleText;
 };
 
+export type LabStrategy = "backward" | "ratio-area";
+
+export type LabRatioAreaVariant = "A" | "B" | "C";
+
+export type LabRatioScaleStep = {
+  id: string;
+  title: LabLocaleText;
+  formula: LabLocaleText;
+  detail: LabLocaleText;
+  figureAction?: LabLocaleText;
+  highlightId: string;
+  reasonChips: LabReasonChip[];
+  proofReasons?: GeometryProofReason[];
+  unlockAuxOps?: Array<Record<string, unknown>>;
+  calloutOffset?: [number, number];
+  calloutLabel?: LabLocaleText;
+};
+
 export type LabPrototype = {
   id: string;
   questionId: string;
   wave?: number;
   topicIds?: string[];
+  strategy?: LabStrategy;
+  strategyVariant?: LabRatioAreaVariant;
   badge: LabLocaleText;
   title: LabLocaleText;
   topicTag: LabLocaleText;
@@ -180,6 +200,7 @@ export type LabPrototype = {
   directMarks: LabDirectMark[];
   translations: LabTranslationItem[];
   backwardNodes: LabBackwardNode[];
+  ratioScaleSteps?: LabRatioScaleStep[];
   forwardSteps: LabForwardStep[];
   takeaway: LabLocaleText;
   commonTrap: LabLocaleText;

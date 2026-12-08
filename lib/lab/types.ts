@@ -13,8 +13,14 @@ export type HighlightPolygon = {
   dashed?: boolean;
   strokeHidden?: boolean;
   fillHidden?: boolean;
+  leader?: boolean;
   label?: LabLabel;
   labelOffset?: [number, number];
+};
+
+export type HighlightCircle = {
+  centerId: string;
+  tone: HighlightTone;
 };
 
 export type HighlightSegment = {
@@ -95,6 +101,7 @@ export type HighlightSpec = {
   segments?: HighlightSegment[];
   angles?: HighlightAngle[];
   circleArcs?: HighlightCircleArc[];
+  circles?: HighlightCircle[];
   points?: HighlightPoint[];
   arrows?: HighlightArrow[];
   calloutOffset?: [number, number];
@@ -107,6 +114,7 @@ export type ResolvedOverlaySpec = {
   segments?: Array<Omit<HighlightSegment, "label"> & { label?: string }>;
   angles?: Array<Omit<HighlightAngle, "label"> & { label?: string }>;
   circleArcs?: Array<Omit<HighlightCircleArc, "label"> & { label?: string }>;
+  circles?: HighlightCircle[];
   points?: Array<Omit<HighlightPoint, "label"> & { label?: string }>;
   arrows?: Array<Omit<HighlightArrow, "label"> & { label?: string }>;
   calloutOffset?: [number, number];
@@ -170,6 +178,10 @@ export type CinemaVisualRatioRow = {
   highlightToken: string;
 };
 
+export type CinemaPersistentSuppress =
+  | { kind: "angle"; vertex: string; arm1: string; arm2: string }
+  | { kind: "polygon"; points: string[] };
+
 export type CinemaFrame = {
   id: string;
   phase: CinemaPhase;
@@ -187,6 +199,8 @@ export type CinemaFrame = {
   persistOverlay?: LabOverlaySpec;
   /** Render `persistOverlay` in the crisp cyan `.lab-ratio-scale-layer`, replacing unscaled edge labels */
   isRatioScalePersist?: boolean;
+  /** Temporarily hide previously persisted angle/polygon badges on crowded frames (e.g. final transfer arrow) */
+  suppressPersistent?: CinemaPersistentSuppress[];
   /** Auxiliary geometric constructions unlocked from this frame onward */
   unlockAuxOps?: Array<Record<string, unknown>>;
   /** Optional inline micro-checkpoint pausing playback until answered */
@@ -198,6 +212,11 @@ export type CinemaStemSegment = {
   /** Links strictly to a pure given highlight in `givenHighlights` (never aux lines or deductions!) */
   givenId?: string;
   isTarget?: boolean;
+};
+
+export type CinemaSetupSummaryItem = {
+  badge?: { zh: string; en: string };
+  text: LabLocaleText;
 };
 
 export type LabPrototype = {
@@ -215,6 +234,8 @@ export type LabPrototype = {
   givenHighlights: Record<string, HighlightSpec>;
   /** Pure target highlight when hovering the red target phrase in stem */
   targetHighlight: HighlightSpec;
+  /** Optional per-vertex label position nudge in SVG px (e.g. nudge E slightly clear of chord AC) */
+  vertexLabelOffsets?: Record<string, [number, number]>;
   /** 2-segment playback chapter labels */
   partLabels: {
     setup: LabLocaleText;
@@ -222,6 +243,8 @@ export type LabPrototype = {
   };
   /** Ordered movie frames: Part 1 (`setup`) followed by Part 2 (`solve`); Frame 0 is clean original figure */
   frames: CinemaFrame[];
+  /** Pre-solve setup/ratio conclusion displayed at the top of the final Step Summary modal */
+  setupSummary?: CinemaSetupSummaryItem[];
   /** Brief takeaway note shown in the final unlocked step-summary view */
   finalTakeaway: LabLocaleText;
 };

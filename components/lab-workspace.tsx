@@ -93,6 +93,12 @@ export function LabWorkspace({
     saveQaEntries(qaEntries);
   }, [qaEntries, qaHydrated]);
 
+  useEffect(() => {
+    document.title = zh
+      ? "互動精講 · 電影式大圖舞台｜Solve It"
+      : "Guided Cinema Lab｜Solve It";
+  }, [zh]);
+
   const toggleQaMode = useCallback(() => {
     setQaMode((prev) => {
       const next = !prev;

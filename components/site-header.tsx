@@ -70,7 +70,7 @@ export function SiteHeader() {
               type="button"
               aria-pressed={studyLangMode === "en-q-zh-exp"}
               data-testid="locale-en-q-zh-exp"
-              title="英文題目 ＋ 中文解釋"
+              title={locale === "zh-HK" ? "英文題目 ＋ 中文解釋" : "English Question + Chinese Explanation"}
               className={cn(studyLangMode === "en-q-zh-exp" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
               onClick={() => setStudyLangMode("en-q-zh-exp")}
             >

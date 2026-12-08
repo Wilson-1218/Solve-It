@@ -11,8 +11,8 @@ export const Q_2026_P2_Q18: LabPrototype = {
     en: "Area Ratios · Scale & Propagate",
   },
   title: {
-    "zh-HK": "2026 P2 Q18 · 統一連比 6k : 15k : 25k 推梯形面積",
-    en: "2026 P2 Q18 · Unify 6k : 15k : 25k Scale to Propagate Trapezium Area",
+    "zh-HK": "2026 P2 Q18 · 面積比例 · 梯形與相似三角形",
+    en: "2026 P2 Q18 · Area Ratios · Trapezium & Similar Triangles",
   },
   topicTag: {
     "zh-HK": "jr-19 / jr-22 相似與面積比",
@@ -160,23 +160,24 @@ export const Q_2026_P2_Q18: LabPrototype = {
       id: "s2-sim-aaa",
       phase: "setup",
       subtitle: {
-        "zh-HK": "兩對角相等即證 $\\triangle EBF \\sim \\triangle BDA$；且整條 $BD = 2 + 3 = 5$ 份，得出 $EF : AB$！",
-        en: "Two equal angle pairs prove $\\triangle EBF \\sim \\triangle BDA$; with $BD = 2 + 3 = 5$ parts, we get $EF : AB$!",
+        "zh-HK": "兩對角相等即證 $\\triangle EBF \\sim \\triangle BDA$；且整條 $BD = 2 + 3 = 5$ 份，得出 $EF : AB = 2 : 5$（即 $AB : EF = 5 : 2$）！",
+        en: "Two equal angle pairs prove $\\triangle EBF \\sim \\triangle BDA$; with $BD = 2 + 3 = 5$ parts, we get $EF : AB = 2 : 5$ (i.e. $AB : EF = 5 : 2$)!",
       },
       formula: {
-        "zh-HK": "$\\triangle EBF \\sim \\triangle BDA \\Longrightarrow \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{2+3} = \\frac{2}{5}$",
-        en: "$\\triangle EBF \\sim \\triangle BDA \\Longrightarrow \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{2+3} = \\frac{2}{5}$",
+        "zh-HK": "$\\triangle EBF \\sim \\triangle BDA \\Longrightarrow \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$，即 $AB : EF = 5 : 2$",
+        en: "$\\triangle EBF \\sim \\triangle BDA \\Longrightarrow \\frac{EF}{AB} = \\frac{BE}{BD} = \\frac{2}{5}$ (i.e. $AB : EF = 5 : 2$)",
       },
       highlight: {
         id: "h-s2-sim-aaa",
-        caption: { "zh-HK": "AAA 相似得出 EF : AB = 2 : 5", en: "AAA similarity gives EF : AB = 2 : 5" },
+        caption: { "zh-HK": "AAA 相似得出 AB : EF = 5 : 2", en: "AAA similarity gives AB : EF = 5 : 2" },
         polygons: [
           { points: ["E", "B", "F"], tone: "secondary" },
-          { points: ["B", "D", "A"], tone: "primary", dashed: true },
+          { points: ["B", "D", "A"], tone: "primary" },
         ],
         segments: [
           { a: "E", b: "F", tone: "secondary" },
           { a: "A", b: "B", tone: "primary" },
+          { a: "A", b: "D", tone: "primary" },
           { a: "B", b: "E", tone: "secondary" },
           { a: "B", b: "D", tone: "primary" },
         ],
@@ -252,30 +253,30 @@ export const Q_2026_P2_Q18: LabPrototype = {
         },
         options: [
           {
-            id: "opt-15k",
-            label: { "zh-HK": "設 $AB = 15k$（$3$ 與 $5$ 的最小公倍數）", en: "Let $AB = 15k$ (LCM of $3$ and $5$)" },
-            correct: true,
-            hint: {
-              "zh-HK": "漂亮！第一組乘 $3$、第二組乘 $5$，三條平行邊即時變整數 $6k : 15k : 25k$！",
-              en: "Nailed it! Multiply the first by $3$ and second by $5$ for clean integers $6k : 15k : 25k$!",
-            },
-          },
-          {
             id: "opt-5k",
-            label: { "zh-HK": "設 $AB = 5k$（因為兩邊都有 $5$）", en: "Let $AB = 5k$ (both contain $5$)" },
+            label: { "zh-HK": "設 $AB = 5k$", en: "Let $AB = 5k$" },
             correct: false,
             hint: {
-              "zh-HK": "看清楚！在 $AB : CD = 3 : 5$ 裡 $AB$ 佔 $3$ 份（$5$ 是 $CD$！），要取 $3$ 和 $5$ 的公倍數。",
-              en: "Careful! In $AB : CD = 3 : 5$, $AB$ is $3$ parts ($CD$ is $5$), so take the LCM of $3$ and $5$.",
+              "zh-HK": "再檢查第二組比 $AB : CD = 3 : 5$，$5$ 無法被 $3$ 整除，會變成分數！",
+              en: "Check $AB : CD = 3 : 5$: $5$ is not divisible by $3$, which produces fractions!",
             },
           },
           {
             id: "opt-10k",
-            label: { "zh-HK": "設 $AB = 10k$（$2 \\times 5$）", en: "Let $AB = 10k$ ($2 \\times 5$)" },
+            label: { "zh-HK": "設 $AB = 10k$", en: "Let $AB = 10k$" },
             correct: false,
             hint: {
-              "zh-HK": "$10$ 不能被 $3$ 整除，換成 $3$ 與 $5$ 的最小公倍數才不會出現分數！",
-              en: "$10$ is not divisible by $3$ — pick the LCM of $3$ and $5$ to keep all bases integers.",
+              "zh-HK": "$10$ 還是不能被 $3$ 整除！再試試能同時被 $5$ 和 $3$ 整除的倍數。",
+              en: "$10$ is still not divisible by $3$ — pick a multiple divisible by both $5$ and $3$.",
+            },
+          },
+          {
+            id: "opt-15k",
+            label: { "zh-HK": "設 $AB = 15k$", en: "Let $AB = 15k$" },
+            correct: true,
+            hint: {
+              "zh-HK": "漂亮！第一組乘 $3$、第二組乘 $5$，三條平行邊即時變整數 $6k : 15k : 25k$！",
+              en: "Nailed it! Multiply the first by $3$ and second by $5$ for clean integers $6k : 15k : 25k$!",
             },
           },
         ],
@@ -308,7 +309,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
       persistOverlay: {
         segments: [
           { a: "A", b: "B", tone: "primary", strokeHidden: true, label: "15k", labelOffset: [0, -20] },
-          { a: "E", b: "F", tone: "primary", strokeHidden: true, label: "6k", labelOffset: [0, -18] },
+          { a: "E", b: "F", tone: "primary", strokeHidden: true, label: "6k", labelOffset: [0, -24] },
           { a: "C", b: "D", tone: "primary", strokeHidden: true, label: "25k", labelOffset: [0, 22] },
         ],
       },
@@ -320,8 +321,8 @@ export const Q_2026_P2_Q18: LabPrototype = {
       id: "f1-bcd",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 1 步：$AB // DC$ 令 $\\triangle BCD$ 與 $\\triangle ABD$ 同高，沿青色底比 $15k : 25k$ 傳遞面積！",
-        en: "Step 1: $AB // DC$ gives equal heights for $\\triangle BCD$ and $\\triangle ABD$ — propagate area via $15k : 25k$!",
+        "zh-HK": "第 1 步：$AB // DC$ 令 $\\triangle BCD$ 與 $\\triangle ABD$ 同高，沿青色底比 $CD : AB = 25k : 15k$ 傳遞面積！",
+        en: "Step 1: $AB // DC$ gives equal heights for $\\triangle BCD$ and $\\triangle ABD$ — propagate area via base ratio $CD : AB = 25k : 15k$!",
       },
       formula: {
         "zh-HK": "$\\mathrm{Area}(\\triangle BCD) = 225 \\times \\frac{25k}{15k} = 225 \\times \\frac{5}{3} = 375\\,\\mathrm{cm}^2$",
@@ -470,7 +471,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
         id: "h-f4-efc",
         caption: { "zh-HK": "同高底比 6k : 25k 得 △EFC = 54 cm²", en: "Equal heights (6k : 25k) give Area(△EFC) = 54 cm²" },
         polygons: [
-          { points: ["E", "F", "C"], tone: "derived", label: "54 cm²", labelOffset: [22, -10] },
+          { points: ["E", "F", "C"], tone: "derived", label: "54 cm²", labelOffset: [118, 3], leader: true },
           { points: ["E", "D", "C"], tone: "secondary", label: "225 cm²", labelOffset: [-22, 12] },
         ],
         segments: [
@@ -480,11 +481,12 @@ export const Q_2026_P2_Q18: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "polygon", points: ["E", "D", "C"], offset: [-12, 8] },
-            to: { kind: "polygon", points: ["E", "F", "C"], offset: [18, -8] },
+            from: { kind: "polygon", points: ["E", "D", "C"], offset: [-12, 3] },
+            to: { kind: "polygon", points: ["E", "F", "C"], offset: [-2, -10] },
             tone: "derived",
-            curve: -30,
+            curve: 36,
             label: "× 6/25",
+            labelOffset: [-12, 12],
           },
         ],
       },
@@ -497,7 +499,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
       },
       persistOverlay: {
         polygons: [
-          { points: ["E", "F", "C"], tone: "derived", strokeHidden: true, label: "54 cm²", labelOffset: [22, -10] },
+          { points: ["E", "F", "C"], tone: "derived", strokeHidden: true, label: "54 cm²", labelOffset: [118, 3], leader: true },
         ],
       },
     },
@@ -516,7 +518,7 @@ export const Q_2026_P2_Q18: LabPrototype = {
         id: "h-f5-total",
         caption: { "zh-HK": "梯形 CDEF 面積 = 279 cm²", en: "Area of trapezium CDEF = 279 cm²" },
         polygons: [
-          { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [20, 14] },
+          { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [42, -22] },
         ],
         segments: [
           { a: "E", b: "C", tone: "auxiliary", dashed: true },
@@ -526,10 +528,23 @@ export const Q_2026_P2_Q18: LabPrototype = {
         custom: { "zh-HK": "兩塊面積相加", en: "Sum of two triangles" },
         tone: "target",
       },
+      suppressPersistent: [
+        { kind: "polygon", points: ["E", "D", "C"] },
+        { kind: "polygon", points: ["E", "F", "C"] },
+      ],
       persistOverlay: {
         polygons: [
-          { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [20, 14] },
+          { points: ["C", "D", "E", "F"], tone: "target", label: "279 cm²", labelOffset: [42, -22] },
         ],
+      },
+    },
+  ],
+  setupSummary: [
+    {
+      badge: { zh: "前置", en: "Setup" },
+      text: {
+        "zh-HK": "$\\triangle EBF \\sim \\triangle BDA\\;(\\mathrm{AAA}) \\Longrightarrow$ 統一連比 $EF : AB : CD = 6k : 15k : 25k$",
+        en: "$\\triangle EBF \\sim \\triangle BDA\\;(\\mathrm{AAA}) \\Longrightarrow$ unified scale $EF : AB : CD = 6k : 15k : 25k$",
       },
     },
   ],

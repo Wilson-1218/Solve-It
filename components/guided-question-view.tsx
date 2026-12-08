@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -134,20 +134,19 @@ export function GuidedQuestionView({
         .filter((x) => x.frame.phase === "solve"),
     [frames],
   );
+  const lastSetupFrameNo = setupFrames[setupFrames.length - 1]?.frameNo ?? 0;
   const firstSolveFrameNo = solveFrames[0]?.frameNo ?? totalFrames + 1;
 
   const stressOnMount = Boolean(qaMode && qaStressTest);
   const [frameNo, setFrameNo] = useState<number>(() => (stressOnMount ? totalFrames : 0));
+  const [maxReachedFrameNo, setMaxReachedFrameNo] = useState<number>(() =>
+    stressOnMount ? totalFrames : 0,
+  );
   const [cinemaViewMode, setCinemaViewMode] = useState<"original" | "givens" | "step">(() =>
     stressOnMount ? "step" : "original",
   );
   const [solvedCheckpoints, setSolvedCheckpoints] = useState<Record<string, boolean>>({});
-  const [checkpointFeedback, setCheckpointFeedback] = useState<{
-    checkpointId: string;
-    optionId: string;
-    correct: boolean;
-    hint: string;
-  } | null>(null);
+  const [checkpointSelections, setCheckpointSelections] = useState<Record<string, string>>({});
   const [stemHoverId, setStemHoverId] = useState<string | null>(null);
   const [revealMarksNonce, setRevealMarksNonce] = useState(0);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -158,12 +157,10 @@ export function GuidedQuestionView({
   const pickedChoice =
     controlledPickedChoice !== undefined ? controlledPickedChoice : localPickedChoice;
 
-  const autoAdvanceTimerRef = useRef<number | null>(null);
   const lockNoticeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
-      if (autoAdvanceTimerRef.current) window.clearTimeout(autoAdvanceTimerRef.current);
       if (lockNoticeTimerRef.current) window.clearTimeout(lockNoticeTimerRef.current);
     };
   }, []);
@@ -174,6 +171,7 @@ export function GuidedQuestionView({
     const activeStress = Boolean(qaMode && qaStressTest);
     if (activeStress && !prevStressRef.current) {
       setFrameNo(totalFrames);
+      setMaxReachedFrameNo(totalFrames);
       setCinemaViewMode("step");
       setRevealMarksNonce((n) => n + 1);
     }
@@ -198,7 +196,7 @@ export function GuidedQuestionView({
     return null;
   }, [frames, solvedCheckpoints, qaMode]);
 
-  // All setup checkpoints must be solved before Part 2 unlocks (unless QA mode)
+  // All setup checkpoints must be solved AND student must step through to the end of Part 1 (lastSetupFrameNo) before Part 2 unlocks
   const part2Unlocked = useMemo(() => {
     if (qaMode) return true;
     for (const { frame } of setupFrames) {
@@ -206,8 +204,8 @@ export function GuidedQuestionView({
         return false;
       }
     }
-    return true;
-  }, [setupFrames, solvedCheckpoints, qaMode]);
+    return maxReachedFrameNo >= lastSetupFrameNo;
+  }, [setupFrames, solvedCheckpoints, maxReachedFrameNo, lastSetupFrameNo, qaMode]);
 
   const currentFrame: CinemaFrame | null = frameNo > 0 ? frames[frameNo - 1] || null : null;
   const activeCheckpoint = currentFrame?.checkpoint || null;
@@ -228,6 +226,7 @@ export function GuidedQuestionView({
           );
           if (frameNo < firstUnsolvedCheckpointFrameNo) {
             setFrameNo(firstUnsolvedCheckpointFrameNo);
+            setMaxReachedFrameNo((prev) => Math.max(prev, firstUnsolvedCheckpointFrameNo));
             setCinemaViewMode("step");
             setRevealMarksNonce((n) => n + 1);
           }
@@ -236,20 +235,16 @@ export function GuidedQuestionView({
         if (clamped >= firstSolveFrameNo && !part2Unlocked) {
           showLockNotice(
             zh
-              ? "完成上半場思路佈局後，自動解鎖下半場計算！"
-              : "Complete Part 1 first to unlock Part 2 calculations!",
+              ? `請先完整播至上半場第 ${lastSetupFrameNo} 步，即可解鎖下半場計算！`
+              : `Step through Part 1 (up to step ${lastSetupFrameNo}) to unlock Part 2!`,
           );
           return;
         }
       }
-      if (autoAdvanceTimerRef.current) {
-        window.clearTimeout(autoAdvanceTimerRef.current);
-        autoAdvanceTimerRef.current = null;
-      }
-      setCheckpointFeedback(null);
       setLockNotice(null);
       setStemHoverId(null);
       setFrameNo(clamped);
+      setMaxReachedFrameNo((prev) => Math.max(prev, clamped));
       setCinemaViewMode(clamped > 0 ? "step" : "original");
       if (clamped > 0) {
         setRevealMarksNonce((n) => n + 1);
@@ -260,6 +255,7 @@ export function GuidedQuestionView({
       frameNo,
       firstUnsolvedCheckpointFrameNo,
       firstSolveFrameNo,
+      lastSetupFrameNo,
       part2Unlocked,
       showLockNotice,
       zh,
@@ -283,21 +279,14 @@ export function GuidedQuestionView({
   }, [frameNo, goToFrame]);
 
   const handleCheckpointPick = useCallback(
-    (checkpointId: string, optionId: string, correct: boolean, hint: string) => {
-      setCheckpointFeedback({ checkpointId, optionId, correct, hint });
+    (checkpointId: string, optionId: string, correct: boolean) => {
+      setCheckpointSelections((prev) => ({ ...prev, [checkpointId]: optionId }));
       if (correct) {
         setLockNotice(null);
         setSolvedCheckpoints((prev) => ({ ...prev, [checkpointId]: true }));
-        if (autoAdvanceTimerRef.current) window.clearTimeout(autoAdvanceTimerRef.current);
-        autoAdvanceTimerRef.current = window.setTimeout(() => {
-          setFrameNo((prev) => Math.min(totalFrames, prev + 1));
-          setCinemaViewMode("step");
-          setCheckpointFeedback(null);
-          setRevealMarksNonce((n) => n + 1);
-        }, 700);
       }
     },
-    [totalFrames],
+    [],
   );
 
   // Keyboard shortcuts: ArrowRight / Space = next, ArrowLeft = prev
@@ -395,14 +384,37 @@ export function GuidedQuestionView({
     if (cinemaViewMode === "original") return [];
     if (cinemaViewMode === "givens") return pureGivensPersistentItems;
     if (frameNo <= 0) return [];
+    const suppressList = frames[frameNo - 1]?.suppressPersistent || [];
+    const suppressedAngles = new Set(
+      suppressList
+        .filter((s): s is Extract<typeof s, { kind: "angle" }> => s.kind === "angle")
+        .map((s) => `${s.vertex}:${[s.arm1, s.arm2].sort().join("-")}`),
+    );
+    const suppressedPolys = new Set(
+      suppressList
+        .filter((s): s is Extract<typeof s, { kind: "polygon" }> => s.kind === "polygon")
+        .map((s) => [...s.points].sort().join("-")),
+    );
     const out: PersistentOverlayItem[] = [];
     for (let i = 0; i < frameNo; i += 1) {
       const f = frames[i];
       if (!f.persistOverlay) continue;
+      const overlay =
+        suppressedAngles.size > 0 || suppressedPolys.size > 0
+          ? {
+              ...f.persistOverlay,
+              angles: f.persistOverlay.angles?.filter(
+                (a) => !suppressedAngles.has(`${a.vertex}:${[a.arm1, a.arm2].sort().join("-")}`),
+              ),
+              polygons: f.persistOverlay.polygons?.filter(
+                (p) => !suppressedPolys.has([...p.points].sort().join("-")),
+              ),
+            }
+          : f.persistOverlay;
       out.push({
         id: `persist-${f.id}`,
         highlightId: f.highlight.id,
-        overlay: f.persistOverlay,
+        overlay,
         isRatioScale: Boolean(f.isRatioScalePersist),
       });
     }
@@ -568,6 +580,9 @@ export function GuidedQuestionView({
                 const hoverKey = seg.isTarget ? "__target__" : seg.givenId;
                 const text = seg.text[stemLocale];
                 if (!hoverKey) {
+                  if (!/\$|\\\(|\\\[/.test(text)) {
+                    return <Fragment key={idx}>{text}</Fragment>;
+                  }
                   return <RichMathText key={idx} text={text} />;
                 }
                 const active = stemHoverId === hoverKey;
@@ -581,7 +596,7 @@ export function GuidedQuestionView({
                     onFocus={() => setStemHoverId(hoverKey)}
                     onBlur={() => setStemHoverId(null)}
                     className={cn(
-                      "cursor-pointer rounded px-0.5 py-0.5 transition-colors [box-decoration-break:clone]",
+                      "mx-0.5 cursor-pointer rounded px-1 py-0.5 transition-colors [box-decoration-break:clone]",
                       seg.isTarget
                         ? active
                           ? "bg-[#ffe4e6] font-semibold text-[#be123c] underline decoration-[#e11d48] decoration-wavy underline-offset-3"
@@ -608,8 +623,9 @@ export function GuidedQuestionView({
               {choices.map((choice) => {
                 const letter = choice.label.replace(/[^A-D]/gi, "").toUpperCase();
                 const picked = pickedLetter === letter;
-                const right = reachedFinalFrame && picked && letter === answerLetter;
-                const wrong = reachedFinalFrame && picked && letter !== answerLetter;
+                const isAnswer = letter === answerLetter;
+                const right = reachedFinalFrame && isAnswer;
+                const wrong = reachedFinalFrame && picked && !isAnswer;
                 const pendingGuess = !reachedFinalFrame && picked;
                 const cleanText = normalizeChoiceText(choice.text);
                 return (
@@ -617,15 +633,16 @@ export function GuidedQuestionView({
                     <button
                       type="button"
                       data-testid={`mc-choice-${letter}`}
+                      data-revealed-answer={right ? "true" : undefined}
                       aria-pressed={picked}
                       onClick={() => {
                         setLocalPickedChoice(choice.label);
                         onPickChoice?.(choice.label);
                       }}
                       className={cn(
-                        "flex w-full items-center gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-all sm:text-[13px]",
+                        "flex w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-all sm:text-[13px]",
                         right
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500/30"
+                          ? "border-emerald-600 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500/35"
                           : wrong
                             ? "border-rose-500 bg-rose-50 text-rose-900"
                             : pendingGuess
@@ -633,10 +650,18 @@ export function GuidedQuestionView({
                               : "border-border bg-slate-50/50 text-slate-800 hover:border-slate-400 hover:bg-white",
                       )}
                     >
-                      <span className="shrink-0 font-bold">{choice.label}</span>
-                      <span className="min-w-0 truncate whitespace-nowrap">
-                        <RichMathText text={cleanText} />
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="shrink-0 font-bold">{choice.label}</span>
+                        <span className="min-w-0 truncate whitespace-nowrap">
+                          <RichMathText text={cleanText} />
+                        </span>
                       </span>
+                      {right ? (
+                        <CheckCircle2
+                          className="size-3.5 shrink-0 text-emerald-600"
+                          aria-hidden="true"
+                        />
+                      ) : null}
                     </button>
                   </li>
                 );
@@ -664,8 +689,15 @@ export function GuidedQuestionView({
                       ? `✓ 答對（選 ${answerLetter}）`
                       : `✓ Correct (${answerLetter})`
                     : zh
-                      ? `再核對最後一步算式！`
-                      : `Re-check the final step below!`}
+                      ? `正確答案為 ${answerLetter}，再核對最後一步！`
+                      : `Answer is ${answerLetter} — review the final step!`}
+              </div>
+            ) : reachedFinalFrame && answerLetter ? (
+              <div
+                data-testid="cinema-mc-feedback"
+                className="shrink-0 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11.5px] font-semibold text-emerald-900"
+              >
+                {zh ? `✓ 正確答案：${answerLetter}` : `✓ Answer: ${answerLetter}`}
               </div>
             ) : null}
           </div>
@@ -697,6 +729,7 @@ export function GuidedQuestionView({
           cinemaViewMode={cinemaViewMode}
           onCinemaViewModeChange={setCinemaViewMode}
           cinemaStageBadge={cinemaStageBadge}
+          vertexLabelOffsets={prototype.vertexLabelOffsets}
           hasStepLayer={frameNo > 0}
           givenMarkCount={pureGivensPersistentItems.length}
           defaultShowMarks={stressOnMount}
@@ -711,12 +744,12 @@ export function GuidedQuestionView({
       {/* ── BAND 3 (~18%): Movie Subtitle + KaTeX Formula + 2-Segment Playback Bar ─ */}
       <section
         data-testid="cinema-bottom-console"
-        className="shrink-0 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 shadow-2xs"
+        className="shrink-0 rounded-xl border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-2xs"
       >
         {/* Fixed-height Subtitle / Checkpoint Row */}
         <div
           data-testid="cinema-subtitle-area"
-          className="flex min-h-[58px] flex-col justify-center gap-1"
+          className="flex min-h-[54px] flex-col justify-center gap-1"
         >
           {frameNo === 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -732,70 +765,119 @@ export function GuidedQuestionView({
                   </p>
                 </div>
                 <p className="text-[11.5px] text-slate-500">
-                  {zh
-                    ? "上半場只做思路佈局／建比例尺（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
-                    : "Part 1 builds the plan/scale (zero spoilers), Part 2 solves forward · Keys: ← / →"}
+                  {isRatioArea
+                    ? zh
+                      ? "上半場只建立邊長比例尺（零劇透），下半場逐幀面積傳遞 · 支援鍵盤 ← / →"
+                      : "Part 1 builds the edge ratio scale (zero spoilers), Part 2 propagates areas · Keys: ← / →"
+                    : zh
+                      ? "上半場只做思路佈局（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
+                      : "Part 1 plans backwards (zero spoilers), Part 2 solves forward · Keys: ← / →"}
                 </p>
               </div>
             </div>
-          ) : isBlockedOnCheckpoint && activeCheckpoint ? (
-            <div data-testid="cinema-checkpoint" className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
-                  <HelpCircle className="size-3" aria-hidden="true" />
-                  {zh ? "關鍵思考" : "Checkpoint"}
-                </span>
-                <p className="text-[13px] font-semibold text-slate-900">
-                  <CinemaFormulaText text={activeCheckpoint.prompt[explainLocale]} />
-                </p>
-                {checkpointFeedback && checkpointFeedback.checkpointId === activeCheckpoint.id ? (
-                  <span
-                    data-testid="checkpoint-feedback"
-                    className={cn(
-                      "rounded-full px-2 py-0.5 text-[11px] font-semibold",
-                      checkpointFeedback.correct
-                        ? "bg-emerald-100 text-emerald-900"
-                        : "bg-rose-100 text-rose-800",
-                    )}
-                  >
-                    <CinemaFormulaText text={checkpointFeedback.hint} />
-                  </span>
-                ) : null}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {activeCheckpoint.options.map((opt) => {
-                  const picked =
-                    checkpointFeedback?.checkpointId === activeCheckpoint.id &&
-                    checkpointFeedback.optionId === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      data-testid={`checkpoint-opt-${opt.id}`}
-                      onClick={() =>
-                        handleCheckpointPick(
-                          activeCheckpoint.id,
-                          opt.id,
-                          opt.correct,
-                          opt.hint[explainLocale],
-                        )
-                      }
+          ) : currentFrame && activeCheckpoint ? (
+            (() => {
+              const cpSolved = Boolean(solvedCheckpoints[activeCheckpoint.id]);
+              const pickedOptId = checkpointSelections[activeCheckpoint.id];
+              const pickedOpt = activeCheckpoint.options.find((o) => o.id === pickedOptId) || null;
+              const correctOpt = activeCheckpoint.options.find((o) => o.correct) || null;
+              return (
+                <div
+                  data-testid={cpSolved ? "cinema-checkpoint-solved" : "cinema-checkpoint"}
+                  className="space-y-1"
+                >
+                  {/* Premise subtitle is ALWAYS retained above the checkpoint */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
                       className={cn(
-                        "rounded-lg border px-3 py-1 text-xs font-semibold transition-all sm:text-[13px]",
-                        picked && opt.correct
-                          ? "border-emerald-600 bg-emerald-600 text-white"
-                          : picked && !opt.correct
-                            ? "border-rose-400 bg-rose-50 text-rose-800"
-                            : "border-indigo-200 bg-indigo-50/70 text-indigo-950 hover:border-indigo-500 hover:bg-indigo-100/80",
+                        "shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-white",
+                        isRatioArea ? "bg-cyan-700" : "bg-indigo-700",
                       )}
                     >
-                      <CinemaFormulaText text={opt.label[explainLocale]} />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                      {prototype.partLabels.setup[explainLocale]}
+                    </span>
+                    <p
+                      data-testid="cinema-subtitle-text"
+                      className="min-w-0 flex-1 text-[12.5px] leading-snug font-medium text-slate-800"
+                    >
+                      <CinemaFormulaText text={currentFrame.subtitle[explainLocale]} />
+                    </p>
+                    {qaMode && onOpenQaLogger ? (
+                      <button
+                        type="button"
+                        onClick={handleQaQuickFlag}
+                        className="inline-flex shrink-0 items-center gap-1 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                      >
+                        <Flag className="size-2.5" aria-hidden="true" />
+                        記一筆
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {cpSolved && correctOpt ? (
+                    <div
+                      data-testid="checkpoint-solved-banner"
+                      className="flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/85 px-2.5 py-1 text-[12.5px] leading-snug text-emerald-950"
+                    >
+                      <span className="inline-flex shrink-0 items-center gap-1 font-bold text-emerald-700">
+                        <CheckCircle2 className="size-3.5" aria-hidden="true" />
+                        {zh ? "正確" : "Confirmed"}
+                      </span>
+                      <span className="font-semibold">
+                        <CinemaFormulaText text={correctOpt.label[explainLocale]} />
+                      </span>
+                      <span className="text-emerald-800">
+                        — <CinemaFormulaText text={correctOpt.hint[explainLocale]} />
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900">
+                          <HelpCircle className="size-3" aria-hidden="true" />
+                          {zh ? "關鍵思考" : "Checkpoint"}
+                        </span>
+                        <p className="text-[12.5px] leading-snug font-semibold text-slate-900">
+                          <CinemaFormulaText text={activeCheckpoint.prompt[explainLocale]} />
+                        </p>
+                        {pickedOpt && !pickedOpt.correct ? (
+                          <span
+                            data-testid="checkpoint-feedback"
+                            className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-800"
+                          >
+                            <CinemaFormulaText text={pickedOpt.hint[explainLocale]} />
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {activeCheckpoint.options.map((opt) => {
+                          const isWrongPicked = pickedOptId === opt.id && !opt.correct;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              data-testid={`checkpoint-opt-${opt.id}`}
+                              onClick={() =>
+                                handleCheckpointPick(activeCheckpoint.id, opt.id, opt.correct)
+                              }
+                              className={cn(
+                                "rounded-lg border px-2.5 py-0.5 text-xs font-semibold transition-all sm:text-[12.5px]",
+                                isWrongPicked
+                                  ? "border-rose-400 bg-rose-50 text-rose-800"
+                                  : "border-indigo-200 bg-indigo-50/70 text-indigo-950 hover:border-indigo-500 hover:bg-indigo-100/80",
+                              )}
+                            >
+                              <CinemaFormulaText text={opt.label[explainLocale]} />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
+              );
+            })()
           ) : currentFrame ? (
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -1012,8 +1094,8 @@ export function GuidedQuestionView({
                       title={
                         locked
                           ? zh
-                            ? "完成上半場關鍵思考後解鎖"
-                            : "Complete Part 1 checkpoint to unlock"
+                            ? "播完上半場並答對思考題後解鎖"
+                            : "Complete Part 1 to unlock"
                           : `${zh ? "第" : "Frame"} ${fNo}`
                       }
                     />
@@ -1110,7 +1192,7 @@ export function GuidedQuestionView({
         ) : null}
       </section>
 
-      {/* Unlocked Clean Step Summary Modal (100% consistent with Part 2 frames!) */}
+      {/* Unlocked Clean Step Summary Modal (Pre-solve Setup + Part 2 Forward Solve!) */}
       {summaryOpen ? (
         <div
           data-testid="cinema-summary-modal"
@@ -1118,7 +1200,7 @@ export function GuidedQuestionView({
           onClick={() => setSummaryOpen(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-5 shadow-xl"
+            className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1140,33 +1222,78 @@ export function GuidedQuestionView({
               </button>
             </div>
 
-            <ol className="mt-3 space-y-2.5 text-sm">
-              {solveFrames.map(({ frame }, idx) => (
-                <li
-                  key={frame.id}
-                  className="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2"
-                >
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-                    <span className="font-bold text-[#7c3aed]">
-                      {zh ? `第 ${idx + 1} 步` : `Step ${idx + 1}`}
-                    </span>
-                    {frame.callout?.theorem ? (
-                      <span className="rounded bg-purple-100/80 px-1.5 py-0.5 text-[11px] font-semibold text-purple-900">
-                        {studyLangMode === "en"
-                          ? frame.callout.theorem.en
-                          : studyLangMode === "en-q-zh-exp"
-                            ? `${frame.callout.theorem.zh} (${frame.callout.theorem.en})`
-                            : frame.callout.theorem.zh}
+            {prototype.setupSummary && prototype.setupSummary.length > 0 ? (
+              <div
+                data-testid="summary-setup-block"
+                className={cn(
+                  "mt-3 rounded-lg border px-3 py-2 text-xs",
+                  isRatioArea
+                    ? "border-cyan-200 bg-cyan-50/70 text-cyan-950"
+                    : "border-indigo-200 bg-indigo-50/70 text-indigo-950",
+                )}
+              >
+                <div className="space-y-1">
+                  {prototype.setupSummary.map((item, idx) => (
+                    <div key={idx} className="flex flex-wrap items-center gap-1.5 leading-snug">
+                      <span
+                        className={cn(
+                          "shrink-0 rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white",
+                          isRatioArea ? "bg-cyan-700" : "bg-indigo-700",
+                        )}
+                      >
+                        {zh ? "前置" : "Setup"}
                       </span>
-                    ) : null}
-                  </div>
-                  {frame.formula ? (
-                    <div className="mt-1 text-[14px] text-slate-950">
-                      <CinemaFormulaText text={frame.formula[explainLocale]} />
+                      {item.badge ? (
+                        <span className="rounded bg-white/80 px-1.5 py-0.5 text-[10.5px] font-semibold ring-1 ring-black/10">
+                          {studyLangMode === "en" ? item.badge.en : item.badge.zh}
+                        </span>
+                      ) : null}
+                      <span className="text-[13px] font-medium">
+                        <CinemaFormulaText text={item.text[explainLocale]} />
+                      </span>
                     </div>
-                  ) : null}
-                </li>
-              ))}
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <ol className="mt-3 space-y-2 text-sm">
+              {solveFrames.map(({ frame }, idx) => {
+                const reasonBadge = frame.callout?.theorem
+                  ? studyLangMode === "en"
+                    ? frame.callout.theorem.en
+                    : studyLangMode === "en-q-zh-exp"
+                      ? `${frame.callout.theorem.zh} (${frame.callout.theorem.en})`
+                      : frame.callout.theorem.zh
+                  : frame.callout?.custom
+                    ? frame.callout.custom[explainLocale]
+                    : null;
+                return (
+                  <li
+                    key={frame.id}
+                    className="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2"
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+                      <span className="font-bold text-[#7c3aed]">
+                        {zh ? `第 ${idx + 1} 步` : `Step ${idx + 1}`}
+                      </span>
+                      {reasonBadge ? (
+                        <span
+                          data-testid={`summary-step-badge-${idx + 1}`}
+                          className="rounded bg-purple-100/80 px-1.5 py-0.5 text-[11px] font-semibold text-purple-900"
+                        >
+                          {reasonBadge}
+                        </span>
+                      ) : null}
+                    </div>
+                    {frame.formula ? (
+                      <div className="mt-1 text-[14px] text-slate-950">
+                        <CinemaFormulaText text={frame.formula[explainLocale]} />
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ol>
 
             <div className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs leading-5 text-emerald-950">

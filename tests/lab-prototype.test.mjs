@@ -43,6 +43,7 @@ function collectVertexRefs(spec) {
   for (const s of spec.segments || []) { ids.add(s.a); ids.add(s.b); }
   for (const a of spec.angles || []) { ids.add(a.vertex); ids.add(a.arm1); ids.add(a.arm2); }
   for (const c of spec.circleArcs || []) { ids.add(c.centerId); ids.add(c.from); ids.add(c.to); }
+  for (const cir of spec.circles || []) ids.add(cir.centerId);
   for (const pt of spec.points || []) ids.add(pt.id);
   return [...ids];
 }
@@ -273,3 +274,51 @@ test("every referenced vertex exists in Simple-Diagram figure and zero forbidden
     assert.equal(fullText.includes("cm ²"), false, `${proto.id} has broken 'cm ²' spacing`);
   }
 });
+
+test("v2 Cinema P0/P1 guardrails: zero title/checkpoint spoilers, staggered answers, complete summary metadata, and canonical chevrons", () => {
+  const TITLE_SPOILERS = [/連弦/, /Join Chord/i, /統一連比/, /6k/, /15k/, /25k/, /輔助線/, /橋樑角/, /Bridge Angle/i];
+  const OPTION_SPOILERS = [/[（(]/, /最小公倍數/, /\bLCM\b/i];
+  const correctIndices = [];
+
+  for (const proto of LAB_PROTOTYPES) {
+    for (const pat of TITLE_SPOILERS) {
+      assert.equal(pat.test(proto.title["zh-HK"]), false, `${proto.id} title.zh-HK leaked spoiler ${pat}: ${proto.title["zh-HK"]}`);
+      assert.equal(pat.test(proto.title.en), false, `${proto.id} title.en leaked spoiler ${pat}: ${proto.title.en}`);
+    }
+
+    assert.ok((proto.setupSummary?.length || 0) >= 1, `${proto.id} must define setupSummary for Step Summary modal`);
+    for (const [idx, item] of (proto.setupSummary || []).entries()) {
+      if (item.badge) {
+        assert.equal(CJK_RE.test(item.badge.en), false, `${proto.id} setupSummary[${idx}].badge.en has CJK`);
+      }
+      assert.equal(CJK_RE.test(item.text.en), false, `${proto.id} setupSummary[${idx}].text.en has CJK`);
+      for (const loc of ["zh-HK", "en"]) {
+        const html = renderRichMathHtml(item.text[loc]);
+        assert.equal(html.includes("katex-error"), false, `${proto.id} setupSummary[${idx}].text.${loc} KaTeX error`);
+      }
+    }
+
+    for (const frame of proto.frames) {
+      if (frame.phase === "solve") {
+        assert.ok(
+          frame.callout?.theorem || frame.callout?.custom,
+          `${proto.id} solve frame ${frame.id} must define callout theorem or custom badge for Step Summary`,
+        );
+      }
+      if (frame.checkpoint) {
+        const idx = frame.checkpoint.options.findIndex((o) => o.correct);
+        assert.ok(idx > 0, `${proto.id} checkpoint ${frame.checkpoint.id} must not put correct answer at index 0`);
+        correctIndices.push(idx);
+        for (const opt of frame.checkpoint.options) {
+          for (const pat of OPTION_SPOILERS) {
+            assert.equal(pat.test(opt.label["zh-HK"]), false, `${proto.id} option ${opt.id} label.zh-HK has spoiler/parens: ${opt.label["zh-HK"]}`);
+            assert.equal(pat.test(opt.label.en), false, `${proto.id} option ${opt.id} label.en has spoiler/parens: ${opt.label.en}`);
+          }
+        }
+      }
+    }
+  }
+
+  assert.ok(new Set(correctIndices).size >= 2, `Expected staggered checkpoint answer indices across prototypes, got [${correctIndices.join(", ")}]`);
+});
+

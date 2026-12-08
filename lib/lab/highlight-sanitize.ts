@@ -244,6 +244,10 @@ export function normalizeHighlightForStage(
       });
       return { ...arc, tone: nextTone, label: nextLabel };
     }),
+    circles: localized.circles?.map((cir) => ({
+      ...cir,
+      tone: normalizeToneForStage(cir.tone, stage),
+    })),
     points: localized.points?.map((pt) => {
       const raw = pt.label;
       const nextLabel = preForward
@@ -293,6 +297,9 @@ export function extractHighlightVertexIds(spec: HighlightSpec | null): string[] 
     add(arc.centerId);
     add(arc.from);
     add(arc.to);
+  }
+  for (const cir of spec.circles || []) {
+    add(cir.centerId);
   }
   for (const pt of spec.points || []) {
     add(pt.id);

@@ -208,19 +208,23 @@ type QaDragController = {
 function OverlayElements({
   spec,
   pts,
+  circles,
   keyPrefix,
   isPersistent = false,
   isRatioScale = false,
   skipAngleLabels = false,
+  renderLayer = "all",
   dualMarkSegments,
   qaDrag,
 }: {
   spec: ResolvedOverlaySpec;
   pts: Record<string, LabPoint2D | undefined>;
+  circles?: Array<{ id: string; centerId: string; cx: number; cy: number; r: number }>;
   keyPrefix: string;
   isPersistent?: boolean;
   isRatioScale?: boolean;
   skipAngleLabels?: boolean;
+  renderLayer?: "all" | "geometry" | "labels";
   dualMarkSegments?: Set<string>;
   qaDrag?: QaDragController;
 }) {
@@ -228,9 +232,40 @@ function OverlayElements({
   const qaStyle = dragEnabled
     ? ({ pointerEvents: "all", cursor: "move" } as const)
     : undefined;
+  const showGeometry = renderLayer === "all" || renderLayer === "geometry";
+  const showLabels = renderLayer === "all" || renderLayer === "labels";
+  const seenChevronSegs = new Set<string>();
 
   return (
     <>
+      {showGeometry
+        ? (spec.circles || []).map((cir, index) => {
+            const match = circles?.find((c) => c.centerId === cir.centerId);
+            if (!match) return null;
+            const style = TONE_STYLE[cir.tone];
+            return (
+              <g key={`${keyPrefix}-cir-${index}`}>
+                <circle
+                  cx={match.cx}
+                  cy={match.cy}
+                  r={match.r}
+                  fill="none"
+                  stroke={style.glow}
+                  strokeWidth={8}
+                />
+                <circle
+                  cx={match.cx}
+                  cy={match.cy}
+                  r={match.r}
+                  fill="none"
+                  stroke={style.ink}
+                  strokeWidth={3.4}
+                />
+              </g>
+            );
+          })
+        : null}
+
       {(spec.polygons || []).map((poly, index) => {
         const polyPts = poly.points
           .map((id) => pts[id])
@@ -249,9 +284,30 @@ function OverlayElements({
         const ly = baseY + off.dy;
         const pillW = poly.label ? estimatePillWidth(poly.label) : 0;
         const hideShape = Boolean(poly.strokeHidden && poly.fillHidden);
+
+        // Optional short leader line from offset external pill back to polygon interior
+        let leaderLine: { x1: number; y1: number; x2: number; y2: number } | null = null;
+        if (showLabels && poly.leader && poly.label) {
+          const ldx = center.x - lx;
+          const ldy = center.y - ly;
+          const dist = Math.hypot(ldx, ldy);
+          if (dist > 18) {
+            const ux = ldx / dist;
+            const uy = ldy / dist;
+            const startPad = Math.min(dist * 0.4, pillW * 0.38);
+            const endPad = Math.max(8, dist * 0.14);
+            leaderLine = {
+              x1: lx + ux * startPad,
+              y1: ly + uy * startPad,
+              x2: center.x - ux * endPad,
+              y2: center.y - uy * endPad,
+            };
+          }
+        }
+
         return (
           <g key={`${keyPrefix}-poly-${index}`}>
-            {!hideShape ? (
+            {showGeometry && !hideShape ? (
               <polygon
                 points={pointsAttr}
                 fill={poly.fillHidden ? "none" : style.fill}
@@ -261,7 +317,31 @@ function OverlayElements({
                 strokeDasharray={poly.dashed ? "7 5" : undefined}
               />
             ) : null}
-            {poly.label ? (
+            {leaderLine ? (
+              <g className="lab-poly-leader">
+                <line
+                  x1={leaderLine.x1}
+                  y1={leaderLine.y1}
+                  x2={leaderLine.x2}
+                  y2={leaderLine.y2}
+                  stroke="#ffffff"
+                  strokeWidth={3.6}
+                  strokeLinecap="round"
+                />
+                <line
+                  x1={leaderLine.x1}
+                  y1={leaderLine.y1}
+                  x2={leaderLine.x2}
+                  y2={leaderLine.y2}
+                  stroke={style.ink}
+                  strokeWidth={1.6}
+                  strokeDasharray="3 2.5"
+                  strokeLinecap="round"
+                />
+                <circle cx={leaderLine.x2} cy={leaderLine.y2} r={2.6} fill={style.ink} />
+              </g>
+            ) : null}
+            {showLabels && poly.label ? (
               <g
                 transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}
                 style={qaStyle}
@@ -286,7 +366,7 @@ function OverlayElements({
                   height={22}
                   rx={6}
                   fill="#ffffff"
-                  fillOpacity={0.94}
+                  fillOpacity={0.95}
                   stroke={dragEnabled && (off.dx !== 0 || off.dy !== 0) ? "#d97706" : style.ink}
                   strokeWidth={dragEnabled ? 1.8 : 1.3}
                   strokeDasharray={dragEnabled ? "3 2" : undefined}
@@ -327,21 +407,25 @@ function OverlayElements({
         const pillW = arc.label ? estimatePillWidth(arc.label) : 0;
         return (
           <g key={`${keyPrefix}-carc-${index}`}>
-            <path
-              d={geom.path}
-              fill="none"
-              stroke={style.glow}
-              strokeWidth={8}
-              strokeLinecap="round"
-            />
-            <path
-              d={geom.path}
-              fill="none"
-              stroke={style.ink}
-              strokeWidth={3.6}
-              strokeLinecap="round"
-            />
-            {arc.label ? (
+            {showGeometry ? (
+              <>
+                <path
+                  d={geom.path}
+                  fill="none"
+                  stroke={style.glow}
+                  strokeWidth={8}
+                  strokeLinecap="round"
+                />
+                <path
+                  d={geom.path}
+                  fill="none"
+                  stroke={style.ink}
+                  strokeWidth={3.6}
+                  strokeLinecap="round"
+                />
+              </>
+            ) : null}
+            {showLabels && arc.label ? (
               <g
                 transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}
                 style={qaStyle}
@@ -393,27 +477,28 @@ function OverlayElements({
         const b = pts[seg.b];
         if (!a || !b) return null;
         const style = TONE_STYLE[seg.tone];
+        const sk = segmentKey(seg.a, seg.b);
         const dual = Boolean(
-          dualMarkSegments?.has(segmentKey(seg.a, seg.b)) ||
-            (seg.parallelCount && seg.tickCount),
+          dualMarkSegments?.has(sk) || (seg.parallelCount && seg.tickCount),
         );
         const pPos = seg.parallelPos ?? (dual ? (seg.a < seg.b ? 0.44 : 0.56) : 0.5);
         const tPos = seg.tickPos ?? (dual ? (seg.a < seg.b ? 0.56 : 0.44) : 0.5);
-        const chevrons = seg.parallelCount
-          ? parallelChevronPaths(a, b, seg.parallelCount, 9, pPos)
-          : [];
-        const ticks = seg.tickCount
-          ? equalTickPaths(a, b, seg.tickCount, 8, tPos)
-          : [];
+        let chevrons: string[] = [];
+        if (showGeometry && seg.parallelCount && !seenChevronSegs.has(sk)) {
+          seenChevronSegs.add(sk);
+          chevrons = parallelChevronPaths(a, b, seg.parallelCount, 9, pPos);
+        }
+        const ticks = showGeometry && seg.tickCount ? equalTickPaths(a, b, seg.tickCount, 8, tPos) : [];
         const mid = segmentMidpoint(a, b, seg.labelOffset);
         const elemKey = `${keyPrefix}:seg:${seg.a}-${seg.b}:${seg.label || index}`;
         const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
         const mx = mid.x + off.dx;
         const my = mid.y + off.dy;
         const pillW = seg.label ? estimatePillWidth(seg.label) : 0;
+        const drawSolidLine = showGeometry && !seg.strokeHidden && !(renderLayer === "geometry" && seg.dashed);
         return (
           <g key={`${keyPrefix}-seg-${index}`}>
-            {!seg.strokeHidden ? (
+            {drawSolidLine ? (
               <>
                 {!isPersistent ? (
                   <line
@@ -483,7 +568,7 @@ function OverlayElements({
                 />
               </g>
             ))}
-            {seg.label ? (
+            {showLabels && seg.label ? (
               <g
                 transform={`translate(${mx.toFixed(2)}, ${my.toFixed(2)})`}
                 style={qaStyle}
@@ -536,167 +621,169 @@ function OverlayElements({
         );
       })}
 
-      {(spec.angles || []).map((ang, index) => {
-        const v = pts[ang.vertex];
-        const a1 = pts[ang.arm1];
-        const a2 = pts[ang.arm2];
-        if (!v || !a1 || !a2) return null;
-        const style = TONE_STYLE[ang.tone];
-        const elemKey = `${keyPrefix}:ang:${ang.vertex}:${ang.arm1}-${ang.arm2}:${ang.label || index}`;
-        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
-        const angleKindText = ang.tone === "derived" ? "已算數值標籤" : "角度標籤";
+      {showGeometry
+        ? (spec.angles || []).map((ang, index) => {
+            const v = pts[ang.vertex];
+            const a1 = pts[ang.arm1];
+            const a2 = pts[ang.arm2];
+            if (!v || !a1 || !a2) return null;
+            const style = TONE_STYLE[ang.tone];
+            const elemKey = `${keyPrefix}:ang:${ang.vertex}:${ang.arm1}-${ang.arm2}:${ang.label || index}`;
+            const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+            const angleKindText = ang.tone === "derived" ? "已算數值標籤" : "角度標籤";
 
-        if (ang.rightAngle) {
-          const sq = rightAngleSquarePath(v, a1, a2, ang.radius ?? 14);
-          const baseX = sq.labelX + (ang.labelOffset?.[0] || 0);
-          const baseY = sq.labelY + (ang.labelOffset?.[1] || 0);
-          const lx = baseX + off.dx;
-          const ly = baseY + off.dy;
-          return (
-            <g key={`${keyPrefix}-ang-${index}`}>
-              <path d={sq.wedgePath} fill={style.fill} stroke="none" />
-              <path
-                d={sq.squarePath}
-                fill="none"
-                stroke={style.ink}
-                strokeWidth={2.6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {!skipAngleLabels && ang.label ? (
-                <g
-                  style={qaStyle}
-                  data-qa-draggable={dragEnabled ? elemKey : undefined}
-                  onPointerDown={
-                    dragEnabled
-                      ? (e) =>
-                          qaDrag?.onPointerDown(e, {
-                            elementKey: elemKey,
-                            elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
-                            labelText: ang.label!,
-                            x0: baseX,
-                            y0: baseY,
-                          })
-                      : undefined
-                  }
-                >
-                  {dragEnabled ? (
-                    <rect
-                      x={lx - 18}
-                      y={ly - 11}
-                      width={36}
-                      height={22}
-                      rx={5}
-                      fill="rgba(254, 243, 199, 0.35)"
-                      stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
-                      strokeWidth={1.2}
-                      strokeDasharray="2 2"
-                    />
-                  ) : null}
-                  <text
-                    x={lx}
-                    y={ly}
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                    fill={style.badgeText}
-                    stroke="#ffffff"
-                    strokeWidth={5.2}
+            if (ang.rightAngle) {
+              const sq = rightAngleSquarePath(v, a1, a2, ang.radius ?? 14);
+              const baseX = sq.labelX + (ang.labelOffset?.[0] || 0);
+              const baseY = sq.labelY + (ang.labelOffset?.[1] || 0);
+              const lx = baseX + off.dx;
+              const ly = baseY + off.dy;
+              return (
+                <g key={`${keyPrefix}-ang-${index}`}>
+                  <path d={sq.wedgePath} fill={style.fill} stroke="none" />
+                  <path
+                    d={sq.squarePath}
+                    fill="none"
+                    stroke={style.ink}
+                    strokeWidth={2.6}
+                    strokeLinecap="round"
                     strokeLinejoin="round"
-                    paintOrder="stroke fill"
-                    style={{ paintOrder: "stroke fill" }}
-                    fontSize={13.5}
-                    fontWeight={700}
-                  >
-                    {ang.label}
-                  </text>
+                  />
+                  {!skipAngleLabels && showLabels && ang.label ? (
+                    <g
+                      style={qaStyle}
+                      data-qa-draggable={dragEnabled ? elemKey : undefined}
+                      onPointerDown={
+                        dragEnabled
+                          ? (e) =>
+                              qaDrag?.onPointerDown(e, {
+                                elementKey: elemKey,
+                                elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
+                                labelText: ang.label!,
+                                x0: baseX,
+                                y0: baseY,
+                              })
+                          : undefined
+                      }
+                    >
+                      {dragEnabled ? (
+                        <rect
+                          x={lx - 18}
+                          y={ly - 11}
+                          width={36}
+                          height={22}
+                          rx={5}
+                          fill="rgba(254, 243, 199, 0.35)"
+                          stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
+                          strokeWidth={1.2}
+                          strokeDasharray="2 2"
+                        />
+                      ) : null}
+                      <text
+                        x={lx}
+                        y={ly}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fill={style.badgeText}
+                        stroke="#ffffff"
+                        strokeWidth={5.2}
+                        strokeLinejoin="round"
+                        paintOrder="stroke fill"
+                        style={{ paintOrder: "stroke fill" }}
+                        fontSize={13.5}
+                        fontWeight={700}
+                      >
+                        {ang.label}
+                      </text>
+                    </g>
+                  ) : null}
                 </g>
-              ) : null}
-            </g>
-          );
-        }
-        const geom = angleWedgeGeometry(
-          v,
-          a1,
-          a2,
-          ang.radius ?? 28,
-          15,
-          Boolean(ang.reflex),
-        );
-        const baseX = geom.labelX + (ang.labelOffset?.[0] || 0);
-        const baseY = geom.labelY + (ang.labelOffset?.[1] || 0);
-        const lx = baseX + off.dx;
-        const ly = baseY + off.dy;
-        const dragW = ang.label ? Math.max(28, estimatePillWidth(ang.label) - 4) : 28;
-        return (
-          <g key={`${keyPrefix}-ang-${index}`}>
-            <path d={geom.wedgePath} fill={style.fill} stroke="none" />
-            <path
-              d={geom.arcPath}
-              fill="none"
-              stroke={style.ink}
-              strokeWidth={2.8}
-              strokeLinecap="round"
-            />
-            {ang.doubleArc ? (
-              <path
-                d={geom.doubleArcPath}
-                fill="none"
-                stroke={style.ink}
-                strokeWidth={2.2}
-                strokeLinecap="round"
-              />
-            ) : null}
-            {!skipAngleLabels && ang.label ? (
-              <g
-                style={qaStyle}
-                data-qa-draggable={dragEnabled ? elemKey : undefined}
-                onPointerDown={
-                  dragEnabled
-                    ? (e) =>
-                        qaDrag?.onPointerDown(e, {
-                          elementKey: elemKey,
-                          elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
-                          labelText: ang.label!,
-                          x0: baseX,
-                          y0: baseY,
-                        })
-                    : undefined
-                }
-              >
-                {dragEnabled ? (
-                  <rect
-                    x={lx - dragW / 2}
-                    y={ly - 11}
-                    width={dragW}
-                    height={22}
-                    rx={5}
-                    fill="rgba(254, 243, 199, 0.35)"
-                    stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
-                    strokeWidth={1.2}
-                    strokeDasharray="2 2"
+              );
+            }
+            const geom = angleWedgeGeometry(
+              v,
+              a1,
+              a2,
+              ang.radius ?? 28,
+              15,
+              Boolean(ang.reflex),
+            );
+            const baseX = geom.labelX + (ang.labelOffset?.[0] || 0);
+            const baseY = geom.labelY + (ang.labelOffset?.[1] || 0);
+            const lx = baseX + off.dx;
+            const ly = baseY + off.dy;
+            const dragW = ang.label ? Math.max(28, estimatePillWidth(ang.label) - 4) : 28;
+            return (
+              <g key={`${keyPrefix}-ang-${index}`}>
+                <path d={geom.wedgePath} fill={style.fill} stroke="none" />
+                <path
+                  d={geom.arcPath}
+                  fill="none"
+                  stroke={style.ink}
+                  strokeWidth={2.8}
+                  strokeLinecap="round"
+                />
+                {ang.doubleArc ? (
+                  <path
+                    d={geom.doubleArcPath}
+                    fill="none"
+                    stroke={style.ink}
+                    strokeWidth={2.2}
+                    strokeLinecap="round"
                   />
                 ) : null}
-                <text
-                  x={lx}
-                  y={ly}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill={style.badgeText}
-                  stroke="#ffffff"
-                  strokeWidth={5.2}
-                  strokeLinejoin="round"
-                  paintOrder="stroke fill"
-                  style={{ paintOrder: "stroke fill" }}
-                  fontSize={13.5}
-                  fontWeight={700}
-                >
-                  {ang.label}
-                </text>
+                {!skipAngleLabels && showLabels && ang.label ? (
+                  <g
+                    style={qaStyle}
+                    data-qa-draggable={dragEnabled ? elemKey : undefined}
+                    onPointerDown={
+                      dragEnabled
+                        ? (e) =>
+                            qaDrag?.onPointerDown(e, {
+                              elementKey: elemKey,
+                              elementDesc: `${angleKindText} \`${ang.label}\` (角 \`∠${ang.arm1}${ang.vertex}${ang.arm2}\` / 頂點 \`${ang.vertex}\`)`,
+                              labelText: ang.label!,
+                              x0: baseX,
+                              y0: baseY,
+                            })
+                        : undefined
+                    }
+                  >
+                    {dragEnabled ? (
+                      <rect
+                        x={lx - dragW / 2}
+                        y={ly - 11}
+                        width={dragW}
+                        height={22}
+                        rx={5}
+                        fill="rgba(254, 243, 199, 0.35)"
+                        stroke={off.dx !== 0 || off.dy !== 0 ? "#d97706" : "rgba(217, 119, 6, 0.55)"}
+                        strokeWidth={1.2}
+                        strokeDasharray="2 2"
+                      />
+                    ) : null}
+                    <text
+                      x={lx}
+                      y={ly}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fill={style.badgeText}
+                      stroke="#ffffff"
+                      strokeWidth={5.2}
+                      strokeLinejoin="round"
+                      paintOrder="stroke fill"
+                      style={{ paintOrder: "stroke fill" }}
+                      fontSize={13.5}
+                      fontWeight={700}
+                    >
+                      {ang.label}
+                    </text>
+                  </g>
+                ) : null}
               </g>
-            ) : null}
-          </g>
-        );
-      })}
+            );
+          })
+        : null}
 
       {(spec.points || []).map((pt, index) => {
         const coord = pts[pt.id];
@@ -710,7 +797,7 @@ function OverlayElements({
         const ly = baseY + off.dy;
         return (
           <g key={`${keyPrefix}-pt-${index}`}>
-            {!pt.dotHidden ? (
+            {showGeometry && !pt.dotHidden ? (
               <>
                 <circle
                   cx={coord.x}
@@ -724,7 +811,7 @@ function OverlayElements({
                 <circle cx={coord.x} cy={coord.y} r={4.2} fill={style.ink} />
               </>
             ) : null}
-            {pt.label ? (
+            {showLabels && pt.label ? (
               <g
                 style={qaStyle}
                 data-qa-draggable={dragEnabled ? elemKey : undefined}
@@ -776,161 +863,212 @@ function OverlayElements({
         );
       })}
 
-      {(spec.arrows || []).map((arrow, index) => {
-        const resolveAnchor = (anchor: HighlightArrowAnchor): LabPoint2D | null => {
-          const dx = anchor.offset?.[0] || 0;
-          const dy = anchor.offset?.[1] || 0;
-          if (anchor.kind === "point") {
-            const p = pts[anchor.id];
-            return p ? { x: p.x + dx, y: p.y + dy } : null;
-          }
-          if (anchor.kind === "segment") {
-            const a = pts[anchor.a];
-            const b = pts[anchor.b];
-            if (!a || !b) return null;
-            const m = segmentMidpoint(a, b);
-            return { x: m.x + dx, y: m.y + dy };
-          }
-          if (anchor.kind === "polygon") {
-            const coords = anchor.points
-              .map((id) => pts[id])
-              .filter((p): p is LabPoint2D => Boolean(p));
-            if (coords.length < 3) return null;
-            const c = polygonCentroid(coords);
-            return { x: c.x + dx, y: c.y + dy };
-          }
-          const v = pts[anchor.vertex];
-          const a1 = pts[anchor.arm1];
-          const a2 = pts[anchor.arm2];
-          if (!v || !a1 || !a2) return null;
-          const geom = angleWedgeGeometry(
-            v,
-            a1,
-            a2,
-            anchor.radius ?? 30,
-            18,
-            Boolean(anchor.reflex),
-          );
-          return { x: geom.labelX + dx, y: geom.labelY + dy };
-        };
+      {showLabels
+        ? (spec.arrows || []).map((arrow, index) => {
+            const resolveAnchor = (anchor: HighlightArrowAnchor): LabPoint2D | null => {
+              const dx = anchor.offset?.[0] || 0;
+              const dy = anchor.offset?.[1] || 0;
+              if (anchor.kind === "point") {
+                const p = pts[anchor.id];
+                return p ? { x: p.x + dx, y: p.y + dy } : null;
+              }
+              if (anchor.kind === "segment") {
+                const a = pts[anchor.a];
+                const b = pts[anchor.b];
+                if (!a || !b) return null;
+                const m = segmentMidpoint(a, b);
+                return { x: m.x + dx, y: m.y + dy };
+              }
+              if (anchor.kind === "polygon") {
+                const coords = anchor.points
+                  .map((id) => pts[id])
+                  .filter((p): p is LabPoint2D => Boolean(p));
+                if (coords.length < 3) return null;
+                const c = polygonCentroid(coords);
+                return { x: c.x + dx, y: c.y + dy };
+              }
+              const v = pts[anchor.vertex];
+              const a1 = pts[anchor.arm1];
+              const a2 = pts[anchor.arm2];
+              if (!v || !a1 || !a2) return null;
+              const geom = angleWedgeGeometry(
+                v,
+                a1,
+                a2,
+                anchor.radius ?? 30,
+                18,
+                Boolean(anchor.reflex),
+              );
+              return { x: geom.labelX + dx, y: geom.labelY + dy };
+            };
 
-        const p0Raw = resolveAnchor(arrow.from);
-        const p2Raw = resolveAnchor(arrow.to);
-        if (!p0Raw || !p2Raw) return null;
+            const p0Raw = resolveAnchor(arrow.from);
+            const p2Raw = resolveAnchor(arrow.to);
+            if (!p0Raw || !p2Raw) return null;
 
-        const chordDx = p2Raw.x - p0Raw.x;
-        const chordDy = p2Raw.y - p0Raw.y;
-        const chordLen = Math.hypot(chordDx, chordDy);
-        if (chordLen < 12) return null;
+            const chordDx = p2Raw.x - p0Raw.x;
+            const chordDy = p2Raw.y - p0Raw.y;
+            const chordLen = Math.hypot(chordDx, chordDy);
+            if (chordLen < 12) return null;
 
-        const ux = chordDx / chordLen;
-        const uy = chordDy / chordLen;
-        const nx = -uy;
-        const ny = ux;
-        const bow = arrow.curve ?? 36;
+            const ux = chordDx / chordLen;
+            const uy = chordDy / chordLen;
+            const nx = -uy;
+            const ny = ux;
+            const bow = arrow.curve ?? 36;
 
-        // Midpoint control point bowed perpendicular to chord
-        const cx = (p0Raw.x + p2Raw.x) / 2 + nx * bow;
-        const cy = (p0Raw.y + p2Raw.y) / 2 + ny * bow;
+            // Midpoint control point bowed perpendicular to chord
+            const cx = (p0Raw.x + p2Raw.x) / 2 + nx * bow;
+            const cy = (p0Raw.y + p2Raw.y) / 2 + ny * bow;
 
-        // Trim endpoints along tangents: segment anchors stay tight on the segment itself (with start dot),
-        // while angle/polygon anchors keep breathing room around their label pills.
-        const startTx = cx - p0Raw.x;
-        const startTy = cy - p0Raw.y;
-        const startTLen = Math.hypot(startTx, startTy) || 1;
-        const fromIsSegment = arrow.from.kind === "segment";
-        const padStart = fromIsSegment ? 2.5 : Math.min(18, chordLen * 0.16);
-        const x0 = p0Raw.x + (startTx / startTLen) * padStart;
-        const y0 = p0Raw.y + (startTy / startTLen) * padStart;
+            // Trim endpoints along tangents: segment anchors stay tight on the segment itself (with start dot),
+            // while angle/polygon anchors keep breathing room around their label pills.
+            const startTx = cx - p0Raw.x;
+            const startTy = cy - p0Raw.y;
+            const startTLen = Math.hypot(startTx, startTy) || 1;
+            const fromIsSegment = arrow.from.kind === "segment";
+            const padStart = fromIsSegment ? 2.5 : Math.min(18, chordLen * 0.16);
+            const x0 = p0Raw.x + (startTx / startTLen) * padStart;
+            const y0 = p0Raw.y + (startTy / startTLen) * padStart;
 
-        const endTx = p2Raw.x - cx;
-        const endTy = p2Raw.y - cy;
-        const endTLen = Math.hypot(endTx, endTy) || 1;
-        const toIsSegment = arrow.to.kind === "segment";
-        const padEnd = toIsSegment ? 3.5 : Math.min(20, chordLen * 0.18);
-        const x2 = p2Raw.x - (endTx / endTLen) * padEnd;
-        const y2 = p2Raw.y - (endTy / endTLen) * padEnd;
+            const endTx = p2Raw.x - cx;
+            const endTy = p2Raw.y - cy;
+            const endTLen = Math.hypot(endTx, endTy) || 1;
+            const toIsSegment = arrow.to.kind === "segment";
+            const padEnd = toIsSegment ? 3.5 : Math.min(20, chordLen * 0.18);
+            const x2 = p2Raw.x - (endTx / endTLen) * padEnd;
+            const y2 = p2Raw.y - (endTy / endTLen) * padEnd;
 
-        // Crisp filled arrowhead triangle aligned to exact end tangent
-        const headLen = 9.5;
-        const headHalfW = 4.6;
-        const etx = endTx / endTLen;
-        const ety = endTy / endTLen;
-        const bx = x2 - etx * headLen;
-        const by = y2 - ety * headLen;
-        const leftX = bx - ety * headHalfW;
-        const leftY = by + etx * headHalfW;
-        const rightX = bx + ety * headHalfW;
-        const rightY = by - etx * headHalfW;
+            // Crisp filled arrowhead triangle aligned to exact end tangent
+            const headLen = 9.5;
+            const headHalfW = 4.6;
+            const etx = endTx / endTLen;
+            const ety = endTy / endTLen;
+            const bx = x2 - etx * headLen;
+            const by = y2 - ety * headLen;
+            const leftX = bx - ety * headHalfW;
+            const leftY = by + etx * headHalfW;
+            const rightX = bx + ety * headHalfW;
+            const rightY = by - etx * headHalfW;
 
-        // Quadratic Bézier midpoint Q(0.5) for optional tiny relation badge
-        const midX = 0.25 * x0 + 0.5 * cx + 0.25 * x2 + (arrow.labelOffset?.[0] || 0);
-        const midY = 0.25 * y0 + 0.5 * cy + 0.25 * y2 + (arrow.labelOffset?.[1] || 0);
-        const style = TONE_STYLE[arrow.tone];
-        const pathD = `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
-        const badgeW = arrow.label ? Math.max(42, estimatePillWidth(arrow.label) + 6) : 0;
+            // Quadratic Bézier midpoint Q(0.5) for optional tiny relation badge
+            const midX = 0.25 * x0 + 0.5 * cx + 0.25 * x2 + (arrow.labelOffset?.[0] || 0);
+            const midY = 0.25 * y0 + 0.5 * cy + 0.25 * y2 + (arrow.labelOffset?.[1] || 0);
+            const style = TONE_STYLE[arrow.tone];
+            const pathD = `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+            const badgeW = arrow.label ? Math.max(42, estimatePillWidth(arrow.label) + 6) : 0;
 
-        return (
-          <g key={`${keyPrefix}-arrow-${index}`} className="lab-relation-arrow" data-testid="lab-relation-arrow">
-            <path
-              d={pathD}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth={6}
-              strokeOpacity={0.92}
-              strokeLinecap="round"
-            />
-            <path
-              d={pathD}
-              fill="none"
-              stroke={style.ink}
-              strokeWidth={2.4}
-              strokeDasharray={arrow.dashed ? "6 4" : undefined}
-              strokeLinecap="round"
-            />
-            {fromIsSegment ? (
-              <circle
-                cx={p0Raw.x}
-                cy={p0Raw.y}
-                r={3.2}
-                fill={style.ink}
-                stroke="#ffffff"
-                strokeWidth={1.5}
-              />
-            ) : null}
-            <polygon
-              points={`${x2.toFixed(1)},${y2.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`}
-              fill={style.ink}
-              stroke="#ffffff"
-              strokeWidth={1}
-              strokeLinejoin="round"
-            />
-            {arrow.label ? (
-              <g transform={`translate(${midX.toFixed(1)}, ${midY.toFixed(1)})`}>
-                <rect
-                  x={-badgeW / 2}
-                  y={-10.5}
-                  width={badgeW}
-                  height={21}
-                  rx={10.5}
-                  fill="#ffffff"
-                  fillOpacity={0.97}
-                  stroke={style.ink}
-                  strokeWidth={1.4}
+            return (
+              <g key={`${keyPrefix}-arrow-${index}`} className="lab-relation-arrow" data-testid="lab-relation-arrow">
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={6}
+                  strokeOpacity={0.92}
+                  strokeLinecap="round"
                 />
-                <text
-                  x={0}
-                  y={0.5}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill={style.badgeText}
-                  fontSize={12}
-                  fontWeight={700}
-                >
-                  {renderSvgLabel(arrow.label, 12)}
-                </text>
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke={style.ink}
+                  strokeWidth={2.4}
+                  strokeDasharray={arrow.dashed ? "6 4" : undefined}
+                  strokeLinecap="round"
+                />
+                {fromIsSegment ? (
+                  <circle
+                    cx={p0Raw.x}
+                    cy={p0Raw.y}
+                    r={3.2}
+                    fill={style.ink}
+                    stroke="#ffffff"
+                    strokeWidth={1.5}
+                  />
+                ) : null}
+                <polygon
+                  points={`${x2.toFixed(1)},${y2.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`}
+                  fill={style.ink}
+                  stroke="#ffffff"
+                  strokeWidth={1}
+                  strokeLinejoin="round"
+                />
+                {arrow.label ? (
+                  <g transform={`translate(${midX.toFixed(1)}, ${midY.toFixed(1)})`}>
+                    <rect
+                      x={-badgeW / 2}
+                      y={-10.5}
+                      width={badgeW}
+                      height={21}
+                      rx={10.5}
+                      fill="#ffffff"
+                      fillOpacity={0.97}
+                      stroke={style.ink}
+                      strokeWidth={1.4}
+                    />
+                    <text
+                      x={0}
+                      y={0.5}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fill={style.badgeText}
+                      fontSize={12}
+                      fontWeight={700}
+                    >
+                      {renderSvgLabel(arrow.label, 12)}
+                    </text>
+                  </g>
+                ) : null}
               </g>
-            ) : null}
+            );
+          })
+        : null}
+    </>
+  );
+}
+
+function DashedAuxSegmentElements({
+  spec,
+  pts,
+  keyPrefix,
+  isPersistent = false,
+}: {
+  spec: ResolvedOverlaySpec;
+  pts: Record<string, LabPoint2D | undefined>;
+  keyPrefix: string;
+  isPersistent?: boolean;
+}) {
+  return (
+    <>
+      {(spec.segments || []).map((seg, index) => {
+        if (!seg.dashed || seg.strokeHidden) return null;
+        const a = pts[seg.a];
+        const b = pts[seg.b];
+        if (!a || !b) return null;
+        const style = TONE_STYLE[seg.tone];
+        return (
+          <g key={`${keyPrefix}-aux-${index}`}>
+            <line
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+              stroke="#ffffff"
+              strokeWidth={4.4}
+              strokeOpacity={0.94}
+              strokeLinecap="round"
+            />
+            <line
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+              stroke={style.ink}
+              strokeWidth={isPersistent ? 2.4 : 3.2}
+              strokeLinecap="round"
+              strokeDasharray="8 5"
+              className="lab-hl-dash"
+            />
           </g>
         );
       })}
@@ -1049,6 +1187,7 @@ export function LabFigureCanvas({
   cinemaViewMode,
   onCinemaViewModeChange,
   cinemaStageBadge = null,
+  vertexLabelOffsets,
   hasStepLayer = false,
   givenMarkCount = 0,
   defaultShowMarks = false,
@@ -1079,6 +1218,7 @@ export function LabFigureCanvas({
     label: string;
     tone: "neutral" | "setup-backwards" | "setup-ratio" | "solve";
   } | null;
+  vertexLabelOffsets?: Record<string, [number, number]>;
   hasStepLayer?: boolean;
   givenMarkCount?: number;
   defaultShowMarks?: boolean;
@@ -1481,11 +1621,23 @@ export function LabFigureCanvas({
     [qaMode, sketchMode, getQaOffset, startQaDrag],
   );
 
-  // When a vertex label has a non-zero QA drag offset, hide its original static <text> in model.svg
-  // so it renders cleanly at the dragged position without a ghost duplicate.
+  const getVertexOffset = useCallback(
+    (pointId: string): { dx: number; dy: number } => {
+      const qaOff = getQaOffset(`vertex:${pointId}`);
+      const baseOff = vertexLabelOffsets?.[pointId];
+      return {
+        dx: qaOff.dx + (baseOff?.[0] || 0),
+        dy: qaOff.dy + (baseOff?.[1] || 0),
+      };
+    },
+    [getQaOffset, vertexLabelOffsets],
+  );
+
+  // When a vertex label has a non-zero offset (or in cinemaMode where vertex labels render in top halo layer),
+  // hide its original static <text> in model.svg so there is never a ghost duplicate or clipped stroke.
   const renderedBaseSvg = useMemo(() => {
     const movedVertices = Object.values(model.labelsByPointId || []).filter((lab) => {
-      const off = getQaOffset(`vertex:${lab.pointId}`);
+      const off = getVertexOffset(lab.pointId);
       return off.dx !== 0 || off.dy !== 0;
     });
     if (movedVertices.length === 0) return model.svg;
@@ -1501,7 +1653,7 @@ export function LabFigureCanvas({
       );
       return isMoved ? "" : full;
     });
-  }, [model.svg, model.labelsByPointId, getQaOffset]);
+  }, [model.svg, model.labelsByPointId, getVertexOffset]);
 
   const pushHistory = useCallback((snapshot: SketchStroke[]) => {
     setHistory((prev) => [...prev.slice(-49), snapshot]);
@@ -2492,6 +2644,7 @@ export function LabFigureCanvas({
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               aria-hidden="true"
             >
+              {/* Layer 1: Base Geometry (polygon fills/borders, circles, arcs, solid segments, chevrons, ticks, dots) */}
               {showMarks && regularPersistent.length > 0 ? (
                 <g
                   className={cn(
@@ -2505,9 +2658,11 @@ export function LabFigureCanvas({
                       <OverlayElements
                         spec={item.overlay}
                         pts={pts}
+                        circles={model.circles}
                         keyPrefix={item.id}
                         isPersistent
                         skipAngleLabels
+                        renderLayer="geometry"
                         dualMarkSegments={dualMarkSegments}
                         qaDrag={qaDragController}
                       />
@@ -2526,10 +2681,100 @@ export function LabFigureCanvas({
                       <OverlayElements
                         spec={item.overlay}
                         pts={pts}
+                        circles={model.circles}
                         keyPrefix={item.id}
                         isPersistent
                         isRatioScale
                         skipAngleLabels
+                        renderLayer="geometry"
+                        dualMarkSegments={dualMarkSegments}
+                        qaDrag={qaDragController}
+                      />
+                    </g>
+                  ))}
+                </g>
+              ) : null}
+
+              {normalizedHighlight ? (
+                <g key={normalizedHighlight.id} className="lab-hl-layer">
+                  <OverlayElements
+                    spec={renderedHighlight || normalizedHighlight}
+                    pts={pts}
+                    circles={model.circles}
+                    keyPrefix="hl"
+                    skipAngleLabels
+                    renderLayer="geometry"
+                    dualMarkSegments={dualMarkSegments}
+                    qaDrag={qaDragController}
+                  />
+                </g>
+              ) : null}
+
+              {/* Layer 2: Dashed Auxiliary Lines (strictly ABOVE all polygon fills & solid borders) */}
+              <g data-testid="lab-aux-lines-layer" className="lab-aux-lines-layer">
+                {showMarks && regularPersistent.length > 0
+                  ? regularPersistent.map((item) => (
+                      <DashedAuxSegmentElements
+                        key={`aux-${item.id}`}
+                        spec={item.overlay}
+                        pts={pts}
+                        keyPrefix={item.id}
+                        isPersistent
+                      />
+                    ))
+                  : null}
+                {normalizedHighlight ? (
+                  <DashedAuxSegmentElements
+                    spec={renderedHighlight || normalizedHighlight}
+                    pts={pts}
+                    keyPrefix="hl"
+                  />
+                ) : null}
+              </g>
+
+              {/* Layer 3: Foreground Annotations (arrows with halo, polygon/segment/arc labels, vertex halos) */}
+              {showMarks && regularPersistent.length > 0 ? (
+                <g
+                  className={cn(
+                    "lab-persistent-layer",
+                    spotlightActive ? "lab-spotlight-dim" : undefined,
+                  )}
+                  style={!spotlightActive && normalizedHighlight ? { opacity: 0.85 } : undefined}
+                >
+                  {regularPersistent.map((item) => (
+                    <g key={`lbl-${item.id}`}>
+                      <OverlayElements
+                        spec={item.overlay}
+                        pts={pts}
+                        circles={model.circles}
+                        keyPrefix={item.id}
+                        isPersistent
+                        skipAngleLabels
+                        renderLayer="labels"
+                        dualMarkSegments={dualMarkSegments}
+                        qaDrag={qaDragController}
+                      />
+                    </g>
+                  ))}
+                </g>
+              ) : null}
+
+              {showMarks && ratioScalePersistent.length > 0 ? (
+                <g
+                  className="lab-ratio-scale-layer"
+                  style={spotlightActive ? { opacity: 0.92 } : undefined}
+                >
+                  {ratioScalePersistent.map((item) => (
+                    <g key={`lbl-${item.id}`}>
+                      <OverlayElements
+                        spec={item.overlay}
+                        pts={pts}
+                        circles={model.circles}
+                        keyPrefix={item.id}
+                        isPersistent
+                        isRatioScale
+                        skipAngleLabels
+                        renderLayer="labels"
                         dualMarkSegments={dualMarkSegments}
                         qaDrag={qaDragController}
                       />
@@ -2542,7 +2787,7 @@ export function LabFigureCanvas({
                 <g className="qa-vertex-drag-layer">
                   {Object.values(model.labelsByPointId || []).map((lab) => {
                     const elemKey = `vertex:${lab.pointId}`;
-                    const off = getQaOffset(elemKey);
+                    const off = getVertexOffset(lab.pointId);
                     const moved = off.dx !== 0 || off.dy !== 0;
                     const vx = lab.x + off.dx;
                     const vy = lab.y + off.dy;
@@ -2581,9 +2826,10 @@ export function LabFigureCanvas({
                             fontSize={lab.fontSize}
                             fill="#111827"
                             stroke="#ffffff"
-                            strokeWidth={3.6}
+                            strokeWidth={4.5}
                             strokeLinejoin="round"
                             paintOrder="stroke fill"
+                            style={{ paintOrder: "stroke fill" }}
                             textAnchor="middle"
                             dominantBaseline="middle"
                           >
@@ -2597,41 +2843,17 @@ export function LabFigureCanvas({
               ) : null}
 
               {normalizedHighlight ? (
-                <g key={normalizedHighlight.id} className="lab-hl-layer">
+                <g key={`fg-${normalizedHighlight.id}`} className="lab-hl-layer">
                   <OverlayElements
                     spec={renderedHighlight || normalizedHighlight}
                     pts={pts}
+                    circles={model.circles}
                     keyPrefix="hl"
                     skipAngleLabels
+                    renderLayer="labels"
                     dualMarkSegments={dualMarkSegments}
                     qaDrag={qaDragController}
                   />
-                  {spotlightActive && activeVertexLabels.length > 0 ? (
-                    <g className="lab-spotlight-vertices">
-                      {activeVertexLabels.map((lab) => {
-                        const off = getQaOffset(`vertex:${lab.pointId}`);
-                        return (
-                          <text
-                            key={`sv-${lab.pointId}`}
-                            x={lab.x + off.dx}
-                            y={lab.y + off.dy}
-                            fontFamily="STIX Two Text, Times New Roman, serif"
-                            fontStyle="italic"
-                            fontSize={lab.fontSize}
-                            fill="#111827"
-                            stroke="#ffffff"
-                            strokeWidth={3.6}
-                            strokeLinejoin="round"
-                            paintOrder="stroke fill"
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                          >
-                            {lab.text}
-                          </text>
-                        );
-                      })}
-                    </g>
-                  ) : null}
                   {!cinemaMode && callout && calloutLayout ? (
                     <g
                       key={`callout-${normalizedHighlight.id}-${callout.text}`}
@@ -2753,6 +2975,38 @@ export function LabFigureCanvas({
                   ) : null}
                 </g>
               ) : null}
+
+              {/* Vertex letter halos (nudged vertices always + active spotlight vertices crisp on top) */}
+              <g className="lab-spotlight-vertices">
+                {Object.values(model.labelsByPointId || []).map((lab) => {
+                  const off = getVertexOffset(lab.pointId);
+                  const isActive = activeVertexLabels.some((a) => a.pointId === lab.pointId);
+                  const isNudged = off.dx !== 0 || off.dy !== 0;
+                  if (!isNudged && !(spotlightActive && isActive)) return null;
+                  const dimmed = spotlightActive && !isActive;
+                  return (
+                    <text
+                      key={`sv-${lab.pointId}`}
+                      x={lab.x + off.dx}
+                      y={lab.y + off.dy}
+                      fontFamily="STIX Two Text, Times New Roman, serif"
+                      fontStyle="italic"
+                      fontSize={lab.fontSize}
+                      fill="#111827"
+                      fillOpacity={dimmed ? 0.18 : 1}
+                      stroke="#ffffff"
+                      strokeWidth={4.5}
+                      strokeLinejoin="round"
+                      paintOrder="stroke fill"
+                      style={{ paintOrder: "stroke fill" }}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                    >
+                      {lab.text}
+                    </text>
+                  );
+                })}
+              </g>
 
               {/* Topmost SVG angle-label layer: renders AFTER all lines, chords, dashed lines & arrows */}
               <g data-testid="lab-angle-labels-layer" className="lab-angle-labels-layer">

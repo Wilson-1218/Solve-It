@@ -11,8 +11,8 @@ export const Q_2026_P2_Q38: LabPrototype = {
     en: "Circle Angles · Backwards Plan",
   },
   title: {
-    "zh-HK": "2026 P2 Q38 · 連弦 BC 雙路鎖定橋樑角",
-    en: "2026 P2 Q38 · Join Chord BC to Unlock the Bridge Angle",
+    "zh-HK": "2026 P2 Q38 · 圓形求角 · 切線與平行線",
+    en: "2026 P2 Q38 · Circle Angles · Tangent & Parallel Lines",
   },
   topicTag: {
     "zh-HK": "cp-11 / cp-12 圓與切線",
@@ -76,6 +76,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
     "g-circle": {
       id: "g-circle",
       caption: { "zh-HK": "圓周上四點 A, B, C, D", en: "Four concyclic points A, B, C, D" },
+      circles: [{ centerId: "O", tone: "primary" }],
       points: [
         { id: "A", tone: "primary" },
         { id: "B", tone: "primary" },
@@ -146,11 +147,14 @@ export const Q_2026_P2_Q38: LabPrototype = {
     caption: { "zh-HK": "所求目標角 ∠ADE", en: "Target angle ∠ADE" },
     segments: [
       { a: "A", b: "D", tone: "target" },
-      { a: "B", b: "D", tone: "target" },
+      { a: "E", b: "D", tone: "target" },
     ],
     angles: [
-      { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 22, label: "?", labelOffset: [16, -22] },
+      { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 22, label: "?", labelOffset: [2, 4] },
     ],
+  },
+  vertexLabelOffsets: {
+    E: [-4, 4],
   },
   partLabels: {
     setup: { "zh-HK": "① 倒推找路", en: "① Plan Backwards" },
@@ -188,7 +192,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "C", b: "T", tone: "primary" },
         ],
         angles: [
-          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE", labelOffset: [-10, -14] },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE", labelOffset: [-2, -14] },
         ],
       },
       callout: {
@@ -209,21 +213,21 @@ export const Q_2026_P2_Q38: LabPrototype = {
         },
         options: [
           {
-            id: "opt-bc",
-            label: { "zh-HK": "連弦 $BC$", en: "Join chord $BC$" },
-            correct: true,
-            hint: {
-              "zh-HK": "答對！連 $BC$ 就能做出同弧 $AB$ 上的圓周角 $\\angle ACB$！",
-              en: "Spot on! Joining $BC$ forms inscribed angle $\\angle ACB$ on the same arc $AB$!",
-            },
-          },
-          {
             id: "opt-cd",
             label: { "zh-HK": "連弦 $CD$", en: "Join chord $CD$" },
             correct: false,
             hint: {
               "zh-HK": "連 $CD$ 無法把對著弧 $AB$ 的 $\\angle ADB$ 搬走，再看哪條弦跟 $AC$ 一起對著弧 $AB$？",
               en: "$CD$ does not subtend arc $AB$ with $AC$ — which chord shares arc $AB$ with $\\angle ADB$?",
+            },
+          },
+          {
+            id: "opt-bc",
+            label: { "zh-HK": "連弦 $BC$", en: "Join chord $BC$" },
+            correct: true,
+            hint: {
+              "zh-HK": "答對！連 $BC$ 就能做出同弧 $AB$ 上的圓周角 $\\angle ACB$！",
+              en: "Spot on! Joining $BC$ forms inscribed angle $\\angle ACB$ on the same arc $AB$!",
             },
           },
           {
@@ -316,7 +320,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
           { a: "B", b: "C", tone: "auxiliary", dashed: true },
         ],
         angles: [
-          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE", labelOffset: [-10, -14] },
+          { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "∠ADE", labelOffset: [-2, -14] },
           { vertex: "C", arm1: "A", arm2: "B", tone: "secondary", radius: 32, label: "∠ACB", labelOffset: [-4, -2] },
         ],
         arrows: [
@@ -391,16 +395,16 @@ export const Q_2026_P2_Q38: LabPrototype = {
       id: "s5-alt-lines",
       phase: "setup",
       subtitle: {
-        "zh-HK": "先找 $\\angle BAC$：已知 $AB // TC$，沿實線截線 $AC$ 看 Z 字形內錯角（雙弧），直接連去 $\\angle TCE$！",
-        en: "First find $\\angle BAC$: $AB // TC$ cut by chord $AC$ gives alternate angles (double arcs), linking to $\\angle TCE$!",
+        "zh-HK": "先找 $\\angle BAC$：已知 $AB // TC$，沿實線截線 $AC$ 看 Z 字形內錯角（雙弧），直接連去 $\\angle TCA$（即 $\\angle TCE$）！",
+        en: "First find $\\angle BAC$: $AB // TC$ cut by chord $AC$ gives alternate angles (double arcs), linking to $\\angle TCA$ (i.e. $\\angle TCE$)!",
       },
       formula: {
-        "zh-HK": "$\\angle BAC \\Longleftarrow \\angle TCE \\quad (AB // TC)$",
-        en: "$\\angle BAC \\Longleftarrow \\angle TCE \\quad (AB // TC)$",
+        "zh-HK": "$\\angle BAC \\Longleftarrow \\angle TCA = \\angle TCE \\quad (AB // TC)$",
+        en: "$\\angle BAC \\Longleftarrow \\angle TCA = \\angle TCE \\quad (AB // TC)$",
       },
       highlight: {
         id: "h-s5-alt-lines",
-        caption: { "zh-HK": "平行線內錯角 ∠BAC = ∠TCE", en: "Alternate angles ∠BAC = ∠TCE" },
+        caption: { "zh-HK": "平行線內錯角 ∠BAC = ∠TCA", en: "Alternate angles ∠BAC = ∠TCA" },
         segments: [
           { a: "A", b: "B", tone: "primary", parallelCount: 1 },
           { a: "A", b: "C", tone: "primary" },
@@ -416,7 +420,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
             to: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 32, offset: [10, -14] },
             tone: "secondary",
             dashed: true,
-            curve: 46,
+            curve: 68,
           },
         ],
       },
@@ -432,16 +436,16 @@ export const Q_2026_P2_Q38: LabPrototype = {
       id: "s6-alt-seg",
       phase: "setup",
       subtitle: {
-        "zh-HK": "再找 $\\angle ABC$：切線 $TC$ 與弦 $AC$ 夾出的 $\\angle TCE$，正好等於對面弓形的 $\\angle ABC$！",
-        en: "Next find $\\angle ABC$: tangent $TC$ and chord $AC$ form $\\angle TCE$, which equals $\\angle ABC$ in the alternate segment!",
+        "zh-HK": "再找 $\\angle ABC$：切線 $TC$ 與弦 $AC$ 夾出的 $\\angle TCA$（即 $\\angle TCE$），等於對面弓形的 $\\angle ABC$！",
+        en: "Next find $\\angle ABC$: tangent $TC$ and chord $AC$ form $\\angle TCA$ (i.e. $\\angle TCE$), equaling $\\angle ABC$ in the alternate segment!",
       },
       formula: {
-        "zh-HK": "$\\angle ABC \\Longleftarrow \\angle TCE$",
-        en: "$\\angle ABC \\Longleftarrow \\angle TCE$",
+        "zh-HK": "$\\angle ABC \\Longleftarrow \\angle TCA = \\angle TCE$",
+        en: "$\\angle ABC \\Longleftarrow \\angle TCA = \\angle TCE$",
       },
       highlight: {
         id: "h-s6-alt-seg",
-        caption: { "zh-HK": "交錯弓形的圓周角 ∠ABC = ∠TCE", en: "Angle in the alternate segment ∠ABC = ∠TCE" },
+        caption: { "zh-HK": "交錯弓形的圓周角 ∠ABC = ∠TCA", en: "Angle in the alternate segment ∠ABC = ∠TCA" },
         polygons: [{ points: ["A", "B", "C"], tone: "secondary", dashed: true }],
         segments: [
           {
@@ -465,7 +469,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
             to: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 30, offset: [4, -10] },
             tone: "secondary",
             dashed: true,
-            curve: -48,
+            curve: 52,
           },
         ],
       },
@@ -514,8 +518,8 @@ export const Q_2026_P2_Q38: LabPrototype = {
       id: "f1-cet",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 1 步：$A, E, C$ 共線，先用鄰補角把 $85^{\\circ}$ 送進 $\\triangle CET$。",
-        en: "Step 1: $A, E, C$ is a straight line, bringing $85^{\\circ}$ into $\\triangle CET$.",
+        "zh-HK": "第 1 步：$A, E, C$ 共線，先用直線上的鄰角把 $85^{\\circ}$ 送進 $\\triangle CET$。",
+        en: "Step 1: $A, E, C$ is a straight line; adjacent angles on a straight line bring $85^{\\circ}$ into $\\triangle CET$.",
       },
       formula: {
         "zh-HK": "$\\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}$",
@@ -592,12 +596,12 @@ export const Q_2026_P2_Q38: LabPrototype = {
       id: "f3-bac",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 3 步：由 $AB // TC$ 的內錯角（雙弧），把 $62^{\\circ}$ 搬去 $\\angle BAC$。",
-        en: "Step 3: Alternate angles ($AB // TC$, double arcs) transfer $62^{\\circ}$ up to $\\angle BAC$.",
+        "zh-HK": "第 3 步：由 $AB // TC$ 的內錯角（雙弧），把 $62^{\\circ}$ 從 $\\angle TCA$（即 $\\angle TCE$）搬去 $\\angle BAC$。",
+        en: "Step 3: Alternate angles ($AB // TC$, double arcs) transfer $62^{\\circ}$ from $\\angle TCA$ (i.e. $\\angle TCE$) up to $\\angle BAC$.",
       },
       formula: {
-        "zh-HK": "$\\angle TCE = 62^{\\circ} \\Longrightarrow \\angle BAC = 62^{\\circ}$",
-        en: "$\\angle TCE = 62^{\\circ} \\Longrightarrow \\angle BAC = 62^{\\circ}$",
+        "zh-HK": "$\\angle BAC = \\angle TCA = \\angle TCE = 62^{\\circ}$",
+        en: "$\\angle BAC = \\angle TCA = \\angle TCE = 62^{\\circ}$",
       },
       highlight: {
         id: "h-f3-bac",
@@ -616,7 +620,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
             from: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 32, offset: [12, -14] },
             to: { kind: "angle", vertex: "A", arm1: "B", arm2: "C", radius: 30, offset: [-16, 26] },
             tone: "derived",
-            curve: -48,
+            curve: -68,
           },
         ],
       },
@@ -637,12 +641,12 @@ export const Q_2026_P2_Q38: LabPrototype = {
       id: "f4-abc",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 4 步：再由交錯弓形的圓周角，把同一個 $62^{\\circ}$ 搬去 $\\angle ABC$！",
-        en: "Step 4: By angle in the alternate segment, transfer the same $62^{\\circ}$ over to $\\angle ABC$!",
+        "zh-HK": "第 4 步：再由交錯弓形的圓周角，把同一個 $62^{\\circ}$ 從 $\\angle TCA$（即 $\\angle TCE$）搬去 $\\angle ABC$！",
+        en: "Step 4: By angle in the alternate segment, transfer the same $62^{\\circ}$ from $\\angle TCA$ (i.e. $\\angle TCE$) over to $\\angle ABC$!",
       },
       formula: {
-        "zh-HK": "$\\angle TCE = 62^{\\circ} \\Longrightarrow \\angle ABC = 62^{\\circ}$",
-        en: "$\\angle TCE = 62^{\\circ} \\Longrightarrow \\angle ABC = 62^{\\circ}$",
+        "zh-HK": "$\\angle ABC = \\angle TCA = \\angle TCE = 62^{\\circ}$",
+        en: "$\\angle ABC = \\angle TCA = \\angle TCE = 62^{\\circ}$",
       },
       highlight: {
         id: "h-f4-abc",
@@ -663,7 +667,7 @@ export const Q_2026_P2_Q38: LabPrototype = {
             from: { kind: "angle", vertex: "C", arm1: "E", arm2: "T", radius: 30, offset: [4, -10] },
             to: { kind: "angle", vertex: "B", arm1: "A", arm2: "C", radius: 32, offset: [18, 0] },
             tone: "derived",
-            curve: 46,
+            curve: -52,
           },
         ],
       },
@@ -764,10 +768,22 @@ export const Q_2026_P2_Q38: LabPrototype = {
         },
         tone: "target",
       },
+      suppressPersistent: [
+        { kind: "angle", vertex: "E", arm1: "C", arm2: "T" },
+      ],
       persistOverlay: {
         angles: [
           { vertex: "D", arm1: "A", arm2: "E", tone: "target", radius: 26, label: "56°", labelOffset: [-8, -14] },
         ],
+      },
+    },
+  ],
+  setupSummary: [
+    {
+      badge: { zh: "前置", en: "Setup" },
+      text: {
+        "zh-HK": "連輔助弦 $BC$（用同弓形內的圓周角把 $\\angle ADE$ 轉成 $\\angle ACB$，接通 $\\angle TCE$）",
+        en: "Join auxiliary chord $BC$ (transfer $\\angle ADE$ to $\\angle ACB$ in the same segment, linking to $\\angle TCE$)",
       },
     },
   ],

@@ -15,12 +15,12 @@
 - [x] `[DONE]` `dse-2016-p2-q16`（`jr-22` · P2 MC · Ans **D**: $60\,\mathrm{cm}$）· 逆畢氏直角＋相似／畢氏求邊
 
 ## Wave 14｜P2 折線／多角關係 `I / II / III` ＋ 相似與三角比邊長（6 題）
-- [ ] `[TODO]` `dse-2020-p2-q19`（`jr-19` · P2 MC `I / II / III` · Ans **B**）· 平行折線多角關係（頂點 `T,P,Q,R,S`）
-- [ ] `[TODO]` `dse-2023-p2-q18`（`jr-19` · P2 MC `I / II / III` · Ans **A**）· 多角關係判斷（頂點 `T,L1,L0,R1,R0,B1,B2`）
-- [ ] `[TODO]` `dse-2024-p2-q19`（`jr-19` · P2 MC · Ans **D**）· 折線多角關係（頂點 `P0..P5`）
-- [ ] `[TODO]` `dse-2026-p2-q22`（`jr-19` · P2 MC · Ans **C**）· 平行折線角關係（頂點 `TL,BL,TR,M,BR`）
-- [ ] `[TODO]` `dse-2025-p2-q18`（`jr-22` · P2 MC · Ans **C**）· 逆畢氏直角＋兩邊成比例相似求邊
-- [ ] `[TODO]` `dse-2021-p2-q24`（`jr-22` · P2 MC · Ans **D**）· 直角三角形相似／三角比求邊長比
+- [x] `[DONE]` `dse-2020-p2-q19`（`jr-19` · P2 MC `I / II / III` · Ans **B**: 只有 II）· 平行折線多角關係（頂點 `T,P,Q,R,S`）
+- [x] `[DONE]` `dse-2023-p2-q18`（`jr-19` · P2 MC `I / II / III` · Ans **A**: 只有 I 及 II）· 多角關係判斷（頂點 `T,L1,L0,R1,R0,B1,B2`）
+- [x] `[DONE]` `dse-2024-p2-q19`（`jr-19` · P2 MC · Ans **D**: $p+q+r-s=540^{\circ}$）· 折線多角關係（頂點 `P0..P5`）
+- [x] `[DONE]` `dse-2026-p2-q22`（`jr-19` · P2 MC · Ans **C**: $p+r=q$）· 平行折線角關係（頂點 `TL,BL,TR,M,BR`）
+- [x] `[DONE]` `dse-2025-p2-q18`（`jr-22` · P2 MC · Ans **C**: $156\,\mathrm{cm}$）· 逆畢氏直角＋兩邊成比例相似求邊
+- [x] `[DONE]` `dse-2021-p2-q24`（`jr-22` · P2 MC · Ans **D**: $\tan\theta\sin\phi$）· 直角三角形相似／三角比求邊長比
 
 ## Wave 15｜P2 綜合圖形 `I / II / III` 與梯形比 ＋ Paper 1 雙小題證明（6 題）
 - [ ] `[TODO]` `dse-2024-p2-q21`（`jr-19`, `jr-23` · P2 MC `I / II / III` · Ans **B**）· 菱形＋平行線＋長方形三敘述判斷

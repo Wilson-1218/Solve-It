@@ -98,7 +98,7 @@
 - [x] `[DONE]` `dse-2017-p1-q10`（Type C · P1 `(a)(b)`）· `(a)` 全等 $\triangle OPS \cong \triangle ORS$ ＋ `(b)` 扇形 $OPQR$ 面積 $4\pi$（修正題庫舊誤植 $2\pi$，`sectors`）
 
 ### Wave B2-W4｜Paper 1 是非判斷 `Type D` ＋ 坐標圓無圖 `Type E` 收尾（4 題）
-- [ ] `[TODO]` `dse-2019-p1-q13`（Type D · P1 `(a)(b)`）· `(a)` 求 $\angle CBF=25^{\circ}$ ＋ `(b)` **判斷扇形周界是否少於 $60\text{ cm}$（No＋解釋，`sectors`）**
-- [ ] `[TODO]` `dse-2012-p1-q8`（Type D · P1 `(a)(b)`）· `(a)` 相似求 $AE=6$ ＋ `(b)` **判斷 $AC \perp BD$ 是否成立（Yes＋逆畢氏定理）**
-- [ ] `[TODO]` `dse-2018-p1-q19`（Type E · `cp-13` 無圖）· 圓心 $(8,2)$ 與切線 $kx-5y-21=0$（`customBaseOps` 補圖＋代數推演）
-- [ ] `[TODO]` `dse-2016-p1-q20`（Type E · `cp-13` 無圖）· 內心外心共線＋通過三點圓坐標（`customBaseOps` 補圖＋代數推演）
+- [x] `[DONE]` `dse-2019-p1-q13`（Type D · P1 `(a)(b)`）· `(a)` 求 $\angle CBF=25^{\circ}$ ＋ `(b)` **判斷扇形周界是否少於 $60\text{ cm}$（No＋解釋，`sectors`）**
+- [x] `[DONE]` `dse-2012-p1-q8`（Type D · P1 `(a)(b)`）· `(a)` 相似求 $AE=6$ ＋ `(b)` **判斷 $AC \perp BD$ 是否成立（Yes＋逆畢氏定理）**
+- [x] `[DONE]` `dse-2018-p1-q19`（Type E · `cp-13` 無圖）· 圓心 $(8,2)$ 與切線 $kx-5y-21=0$（`customBaseOps` 補圖＋代數推演）
+- [x] `[DONE]` `dse-2016-p1-q20`（Type E · `cp-13` 無圖）· 內心外心共線＋通過三點圓坐標（`customBaseOps` 補圖＋代數推演）

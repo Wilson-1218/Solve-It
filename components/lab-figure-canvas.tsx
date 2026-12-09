@@ -1642,7 +1642,7 @@ export function LabFigureCanvas({
         claimedTargetAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
       }
       for (const s of normalizedHighlight.segments || []) {
-        if (s.tone === "target") {
+        if (s.tone === "target" || s.label) {
           claimedTargetSegments.add(segmentKey(s.a, s.b));
         }
       }
@@ -1650,6 +1650,11 @@ export function LabFigureCanvas({
     for (const item of regularPersistent) {
       for (const a of item.overlay.angles || []) {
         claimedTargetAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
+      }
+      for (const s of item.overlay.segments || []) {
+        if (s.label) {
+          claimedTargetSegments.add(segmentKey(s.a, s.b));
+        }
       }
     }
     const localizedTarget = resolveOverlayForLocale(targetAnchor, effectiveLabelLocale);

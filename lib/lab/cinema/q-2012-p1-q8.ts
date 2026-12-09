@@ -138,7 +138,7 @@ export const Q_2012_P1_Q8: LabPrototype = {
         en: "Given CE = 20 cm",
       },
       segments: [
-        { a: "C", b: "E", tone: "primary", label: "20 cm", labelOffset: [4, 22] },
+        { a: "C", b: "E", tone: "primary", label: "20 cm", labelOffset: [-6, -24] },
       ],
     },
     "g-de": {
@@ -148,7 +148,7 @@ export const Q_2012_P1_Q8: LabPrototype = {
         en: "Given DE = 15 cm",
       },
       segments: [
-        { a: "D", b: "E", tone: "primary", label: "15 cm", labelOffset: [32, 4] },
+        { a: "D", b: "E", tone: "primary", label: "15 cm", labelOffset: [34, 28] },
       ],
     },
     "g-ab": {
@@ -169,7 +169,7 @@ export const Q_2012_P1_Q8: LabPrototype = {
       en: "(a) Identify similar △s & find AE; (b) Judge whether AC ⊥ BD",
     },
     segments: [
-      { a: "A", b: "E", tone: "target", label: "?", labelOffset: [-6, 22] },
+      { a: "A", b: "E", tone: "target", label: "?", labelOffset: [4, -18] },
     ],
   },
   targetLabel: {
@@ -206,11 +206,11 @@ export const Q_2012_P1_Q8: LabPrototype = {
           { points: ["B", "E", "C"], tone: "primary" },
         ],
         segments: [
-          { a: "A", b: "E", tone: "target", label: "?", labelOffset: [-6, 22] },
-          { a: "D", b: "E", tone: "primary", label: "15 cm", labelOffset: [32, 4] },
+          { a: "A", b: "E", tone: "target", label: "?", labelOffset: [4, -18] },
+          { a: "D", b: "E", tone: "primary", label: "15 cm", labelOffset: [34, 28] },
           { a: "A", b: "D", tone: "secondary" },
           { a: "B", b: "E", tone: "primary", label: "8 cm", labelOffset: [30, 18] },
-          { a: "C", b: "E", tone: "primary", label: "20 cm", labelOffset: [4, 22] },
+          { a: "C", b: "E", tone: "primary", label: "20 cm", labelOffset: [-6, -24] },
           { a: "B", b: "C", tone: "primary" },
         ],
       },
@@ -221,8 +221,8 @@ export const Q_2012_P1_Q8: LabPrototype = {
       persistOverlay: {
         segments: [
           { a: "B", b: "E", tone: "primary", strokeHidden: true, label: "8 cm", labelOffset: [30, 18] },
-          { a: "C", b: "E", tone: "primary", strokeHidden: true, label: "20 cm", labelOffset: [4, 22] },
-          { a: "D", b: "E", tone: "primary", strokeHidden: true, label: "15 cm", labelOffset: [32, 4] },
+          { a: "C", b: "E", tone: "primary", strokeHidden: true, label: "20 cm", labelOffset: [-6, -24] },
+          { a: "D", b: "E", tone: "primary", strokeHidden: true, label: "15 cm", labelOffset: [34, 28] },
         ],
       },
     },
@@ -399,7 +399,7 @@ export const Q_2012_P1_Q8: LabPrototype = {
         },
         polygons: [
           { points: ["A", "E", "D"], tone: "derived", label: "△AED", labelOffset: [-6, 12] },
-          { points: ["B", "E", "C"], tone: "secondary", label: "△BEC", labelOffset: [24, 2] },
+          { points: ["B", "E", "C"], tone: "secondary", label: "△BEC", labelOffset: [20, -14] },
         ],
         segments: [
           { a: "A", b: "E", tone: "derived" },
@@ -451,19 +451,19 @@ export const Q_2012_P1_Q8: LabPrototype = {
         segments: [
           { a: "A", b: "D", tone: "derived" },
           { a: "B", b: "C", tone: "secondary" },
-          { a: "C", b: "E", tone: "primary", label: "20 cm", labelOffset: [4, 22] },
-          { a: "D", b: "E", tone: "primary", label: "15 cm", labelOffset: [32, 4] },
+          { a: "C", b: "E", tone: "primary", label: "20 cm", labelOffset: [-6, -24] },
+          { a: "D", b: "E", tone: "primary", label: "15 cm", labelOffset: [34, 28] },
           { a: "B", b: "E", tone: "primary", label: "8 cm", labelOffset: [30, 18] },
           { a: "A", b: "E", tone: "target", label: "6 cm", labelOffset: [-6, 22] },
         ],
         arrows: [
           {
-            from: { kind: "segment", a: "C", b: "E" },
-            to: { kind: "segment", a: "D", b: "E" },
+            from: { kind: "segment", a: "C", b: "E", offset: [15, 3] },
+            to: { kind: "segment", a: "D", b: "E", offset: [3, -24] },
             tone: "secondary",
-            curve: -50,
+            curve: -30,
             label: "× 3/4",
-            labelOffset: [16, 16],
+            labelOffset: [26, 24],
           },
           {
             from: { kind: "segment", a: "B", b: "E" },

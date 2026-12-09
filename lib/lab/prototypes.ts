@@ -1,5 +1,6 @@
 import { Q_2012_P2_Q17 } from "./cinema/q-2012-p2-q17.ts";
 import { Q_2012_P2_Q20 } from "./cinema/q-2012-p2-q20.ts";
+import { Q_2012_P2_Q21 } from "./cinema/q-2012-p2-q21.ts";
 import { Q_2012_P2_Q41 } from "./cinema/q-2012-p2-q41.ts";
 import { Q_2013_P2_Q18 } from "./cinema/q-2013-p2-q18.ts";
 import { Q_2013_P2_Q19 } from "./cinema/q-2013-p2-q19.ts";
@@ -10,6 +11,8 @@ import { Q_2014_P2_Q21 } from "./cinema/q-2014-p2-q21.ts";
 import { Q_2014_P2_Q41 } from "./cinema/q-2014-p2-q41.ts";
 import { Q_2015_P2_Q17 } from "./cinema/q-2015-p2-q17.ts";
 import { Q_2015_P2_Q20 } from "./cinema/q-2015-p2-q20.ts";
+import { Q_2015_P2_Q21 } from "./cinema/q-2015-p2-q21.ts";
+import { Q_2015_P2_Q40 } from "./cinema/q-2015-p2-q40.ts";
 import { Q_2016_P2_Q20 } from "./cinema/q-2016-p2-q20.ts";
 import { Q_2017_P2_Q16 } from "./cinema/q-2017-p2-q16.ts";
 import { Q_2017_P2_Q21 } from "./cinema/q-2017-p2-q21.ts";
@@ -22,6 +25,7 @@ import { Q_2019_P2_Q21 } from "./cinema/q-2019-p2-q21.ts";
 import { Q_2019_P2_Q39 } from "./cinema/q-2019-p2-q39.ts";
 import { Q_2020_P2_Q17 } from "./cinema/q-2020-p2-q17.ts";
 import { Q_2020_P2_Q18 } from "./cinema/q-2020-p2-q18.ts";
+import { Q_2020_P2_Q22 } from "./cinema/q-2020-p2-q22.ts";
 import { Q_2020_P2_Q39 } from "./cinema/q-2020-p2-q39.ts";
 import { Q_2021_P2_Q20 } from "./cinema/q-2021-p2-q20.ts";
 import { Q_2021_P2_Q22 } from "./cinema/q-2021-p2-q22.ts";
@@ -30,6 +34,7 @@ import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
 import { Q_2022_P2_Q21 } from "./cinema/q-2022-p2-q21.ts";
 import { Q_2022_P2_Q22 } from "./cinema/q-2022-p2-q22.ts";
 import { Q_2022_P2_Q38 } from "./cinema/q-2022-p2-q38.ts";
+import { Q_2023_P2_Q16 } from "./cinema/q-2023-p2-q16.ts";
 import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
 import { Q_2023_P2_Q22 } from "./cinema/q-2023-p2-q22.ts";
 import { Q_2023_P2_Q38 } from "./cinema/q-2023-p2-q38.ts";
@@ -150,6 +155,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2018 Q22, 2017 Q21, 2015 Q20, 2020 Q39, 2022 Q22",
     },
   },
+  {
+    id: 10,
+    title: {
+      "zh-HK": "Wave 10 · 圓形長度與扇弓陰影面積（Type C P2）",
+      en: "Wave 10 · Circle Lengths & Shaded Sectors/Segments (Type C P2)",
+    },
+    subtitle: {
+      "zh-HK": "5 題 · 2020 Q22、2015 Q40、2023 Q16、2012 Q21、2015 Q21",
+      en: "5 questions · 2020 Q22, 2015 Q40, 2023 Q16, 2012 Q21, 2015 Q21",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -197,6 +213,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2015_P2_Q20,
   Q_2020_P2_Q39,
   Q_2022_P2_Q22,
+  Q_2020_P2_Q22,
+  Q_2015_P2_Q40,
+  Q_2023_P2_Q16,
+  Q_2012_P2_Q21,
+  Q_2015_P2_Q21,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

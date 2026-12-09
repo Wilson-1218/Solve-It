@@ -91,11 +91,11 @@
 - [x] `[DONE]` `dse-2015-p2-q21`（Type C · Ans **B**: $72\text{ cm}^2$）· 無附圖補畫正交直徑圓計算直角三角形面積（`customBaseOps`）
 
 ### Wave B2-W3｜Paper 1 單題與雙小題證明／計算（5 題 · Type A/C P1）
-- [ ] `[TODO]` `dse-2023-p1-q7`（Type A · P1 single）· 直徑半圓直角＋外角＋同弓形求雙角（$\angle RQS=27^{\circ},\angle PQS=63^{\circ}$）
-- [ ] `[TODO]` `dse-2015-p1-q8`（Type A · P1 single）· 等腰弦＋圓內接四邊形＋同弓形求雙角（$39^{\circ}, 22^{\circ}$）
-- [ ] `[TODO]` `dse-2018-p1-q8`（Type A · P1 single）· 平行弦＋圓內接四邊形以 $\theta$ 表示 $x, y$
-- [ ] `[TODO]` `dse-2020-p1-q18`（Type C · P1 `(a)(b)`）· `(a)` 切線弦角相似證明 $\triangle UTV \sim \triangle WTU$ ＋ `(b)` 半徑計算
-- [ ] `[TODO]` `dse-2017-p1-q10`（Type C · P1 `(a)(b)`）· `(a)` 全等 $\triangle OPS \cong \triangle ORS$ ＋ `(b)` 扇形 $OPQR$ 面積 $2\pi$（`sectors`）
+- [x] `[DONE]` `dse-2023-p1-q7`（Type A · P1 single）· 直徑半圓直角＋外角＋同弓形求雙角（$\angle RQS=27^{\circ},\angle PQS=63^{\circ}$）
+- [x] `[DONE]` `dse-2015-p1-q8`（Type A · P1 single）· 等腰弦＋圓內接四邊形＋同弓形求雙角（$39^{\circ}, 22^{\circ}$）
+- [x] `[DONE]` `dse-2018-p1-q8`（Type A · P1 single）· 平行弦＋圓內接四邊形以 $\theta$ 表示 $x, y$
+- [x] `[DONE]` `dse-2020-p1-q18`（Type C · P1 `(a)(b)`）· `(a)` 切線弦角相似證明 $\triangle UTV \sim \triangle WTU$ ＋ `(b)` 圓周與周界計算
+- [x] `[DONE]` `dse-2017-p1-q10`（Type C · P1 `(a)(b)`）· `(a)` 全等 $\triangle OPS \cong \triangle ORS$ ＋ `(b)` 扇形 $OPQR$ 面積 $4\pi$（修正題庫舊誤植 $2\pi$，`sectors`）
 
 ### Wave B2-W4｜Paper 1 是非判斷 `Type D` ＋ 坐標圓無圖 `Type E` 收尾（4 題）
 - [ ] `[TODO]` `dse-2019-p1-q13`（Type D · P1 `(a)(b)`）· `(a)` 求 $\angle CBF=25^{\circ}$ ＋ `(b)` **判斷扇形周界是否少於 $60\text{ cm}$（No＋解釋，`sectors`）**

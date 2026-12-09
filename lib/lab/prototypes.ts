@@ -33,6 +33,7 @@ import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
 import { Q_2019_P2_Q18 } from "./cinema/q-2019-p2-q18.ts";
 import { Q_2019_P2_Q21 } from "./cinema/q-2019-p2-q21.ts";
 import { Q_2019_P2_Q39 } from "./cinema/q-2019-p2-q39.ts";
+import { Q_2020_P1_Q8 } from "./cinema/q-2020-p1-q8.ts";
 import { Q_2020_P1_Q18 } from "./cinema/q-2020-p1-q18.ts";
 import { Q_2020_P2_Q17 } from "./cinema/q-2020-p2-q17.ts";
 import { Q_2020_P2_Q18 } from "./cinema/q-2020-p2-q18.ts";
@@ -41,23 +42,28 @@ import { Q_2020_P2_Q20 } from "./cinema/q-2020-p2-q20.ts";
 import { Q_2020_P2_Q22 } from "./cinema/q-2020-p2-q22.ts";
 import { Q_2020_P2_Q39 } from "./cinema/q-2020-p2-q39.ts";
 import { Q_2021_P2_Q18 } from "./cinema/q-2021-p2-q18.ts";
+import { Q_2021_P2_Q19 } from "./cinema/q-2021-p2-q19.ts";
 import { Q_2021_P2_Q20 } from "./cinema/q-2021-p2-q20.ts";
 import { Q_2021_P2_Q22 } from "./cinema/q-2021-p2-q22.ts";
 import { Q_2021_P2_Q24 } from "./cinema/q-2021-p2-q24.ts";
 import { Q_2021_P2_Q39 } from "./cinema/q-2021-p2-q39.ts";
+import { Q_2022_P1_Q8 } from "./cinema/q-2022-p1-q8.ts";
 import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
 import { Q_2022_P2_Q19 } from "./cinema/q-2022-p2-q19.ts";
 import { Q_2022_P2_Q21 } from "./cinema/q-2022-p2-q21.ts";
 import { Q_2022_P2_Q22 } from "./cinema/q-2022-p2-q22.ts";
 import { Q_2022_P2_Q38 } from "./cinema/q-2022-p2-q38.ts";
 import { Q_2023_P1_Q7 } from "./cinema/q-2023-p1-q7.ts";
+import { Q_2023_P1_Q8 } from "./cinema/q-2023-p1-q8.ts";
 import { Q_2023_P2_Q16 } from "./cinema/q-2023-p2-q16.ts";
 import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
 import { Q_2023_P2_Q18 } from "./cinema/q-2023-p2-q18.ts";
 import { Q_2023_P2_Q22 } from "./cinema/q-2023-p2-q22.ts";
+import { Q_2023_P2_Q23 } from "./cinema/q-2023-p2-q23.ts";
 import { Q_2023_P2_Q38 } from "./cinema/q-2023-p2-q38.ts";
 import { Q_2024_P2_Q17 } from "./cinema/q-2024-p2-q17.ts";
 import { Q_2024_P2_Q19 } from "./cinema/q-2024-p2-q19.ts";
+import { Q_2024_P2_Q21 } from "./cinema/q-2024-p2-q21.ts";
 import { Q_2024_P2_Q22 } from "./cinema/q-2024-p2-q22.ts";
 import { Q_2024_P2_Q38 } from "./cinema/q-2024-p2-q38.ts";
 import { Q_2025_P2_Q17 } from "./cinema/q-2025-p2-q17.ts";
@@ -231,6 +237,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "6 questions · 2020 Q19, 2023 Q18, 2024 Q19, 2026 Q22, 2025 Q18, 2021 Q24",
     },
   },
+  {
+    id: 15,
+    title: {
+      "zh-HK": "Wave 15 · 綜合多邊形判斷與 Paper 1 雙小題證明",
+      en: "Wave 15 · Polygon Statements, Trapezium Ratios & Paper 1 Proofs",
+    },
+    subtitle: {
+      "zh-HK": "6 題 · 2024 Q21、2021 Q19、2023 Q23、2020 P1 Q8、2022 P1 Q8、2023 P1 Q8",
+      en: "6 questions · 2024 Q21, 2021 Q19, 2023 Q23, 2020 P1 Q8, 2022 P1 Q8, 2023 P1 Q8",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -304,6 +321,12 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2026_P2_Q22,
   Q_2025_P2_Q18,
   Q_2021_P2_Q24,
+  Q_2024_P2_Q21,
+  Q_2021_P2_Q19,
+  Q_2023_P2_Q23,
+  Q_2020_P1_Q8,
+  Q_2022_P1_Q8,
+  Q_2023_P1_Q8,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

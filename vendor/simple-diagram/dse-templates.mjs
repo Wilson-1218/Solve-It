@@ -4207,11 +4207,11 @@ export const DSE_TEMPLATES = [
       {
         "op": "addPoint",
         "id": "C",
-        "x": 375,
+        "x": 405,
         "y": 225,
         "showDot": false,
         "label": "C",
-        "labelOx": 8,
+        "labelOx": -10,
         "labelOy": 14
       },
       {

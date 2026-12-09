@@ -184,12 +184,12 @@ export const Q_2018_P1_Q19: LabPrototype = {
       phase: "setup",
       partTag: "(a)",
       subtitle: {
-        "zh-HK": "無附圖先畫示意圖：連半徑 $GT$ 至切點 $T$，因 $L$ 切圓 $C$，故 $GT \\perp L$——圓心到直線的垂距就是 $r$！",
-        en: "Sketch the figure first: join radius $GT$ to contact point $T$. Since $L$ touches $C$, $GT \\perp L$, so the distance from $G$ to $L$ equals $r$!",
+        "zh-HK": "無附圖先畫示意圖：$L$ 切圓 $C$ 於唯一一點 $T$，因此把直線 $L$ 代入圓 $C$ 方程消元後只有重根，必有判別式 $\\Delta = 0$！",
+        en: "Sketch the figure first: line $L$ touches circle $C$ at a single point $T$, so substituting $L$ into $C$ yields a repeated root and discriminant $\\Delta = 0$!",
       },
       formula: {
-        "zh-HK": "$GT \\perp L \\implies r = \\text{圓心 } G(8,2) \\text{ 至 } L \\text{ 的垂直距離}$",
-        en: "$GT \\perp L \\implies r = \\text{perpendicular distance from } G(8,2) \\text{ to } L$",
+        "zh-HK": "$\\begin{cases} kx - 5y - 21 = 0 \\\\ (x-8)^2 + (y-2)^2 = r^2 \\end{cases} \\implies \\Delta = 0$",
+        en: "$\\begin{cases} kx - 5y - 21 = 0 \\\\ (x-8)^2 + (y-2)^2 = r^2 \\end{cases} \\implies \\Delta = 0$",
       },
       unlockAuxOps: [
         { op: "addSegment", id: "auxGT", a: "G", b: "T", dashed: true, stroke: "#059669" },
@@ -197,8 +197,8 @@ export const Q_2018_P1_Q19: LabPrototype = {
       highlight: {
         id: "h-s1-tangent-radius",
         caption: {
-          "zh-HK": "連半徑 GT 垂直於切線 L，垂距即半徑 r",
-          en: "Join radius GT perpendicular to tangent L; perpendicular distance equals r",
+          "zh-HK": "切線 L 與圓 C 僅交於唯一一點 T，聯立方程必有 Δ = 0",
+          en: "Tangent L meets circle C at a single point T, so Δ = 0",
         },
         circles: [{ centerId: "G", tone: "primary" }],
         segments: [
@@ -229,7 +229,7 @@ export const Q_2018_P1_Q19: LabPrototype = {
         ],
       },
       callout: {
-        theorem: { zh: "切線垂直於半徑", en: "tangent ⊥ radius" },
+        custom: { "zh-HK": "相切得判別式 Δ = 0", en: "Tangency gives Δ = 0" },
         tone: "auxiliary",
       },
       persistOverlay: {
@@ -429,18 +429,18 @@ export const Q_2018_P1_Q19: LabPrototype = {
       phase: "solve",
       partTag: "(a)",
       subtitle: {
-        "zh-HK": "因 $L$ 切圓 $C$ 於 $T$，由切線垂直於半徑知 $GT \\perp L$，圓心 $G(8, 2)$ 至 $L$ 的垂直距離等於 $r$，平方即得以 $k$ 表示的 $r^2$！",
-        en: "Since $L$ touches $C$ at $T$, $GT \\perp L$ (tangent $\\perp$ radius), so the perpendicular distance from $G(8, 2)$ to $L$ equals $r$; squaring gives $r^2$ in $k$!",
+        "zh-HK": "由 $L$ 得 $y = \\frac{kx - 21}{5}$，代入圓 $C$ 並乘 $25$ 得 $(k^2 + 25)x^2 - (62k + 400)x + (2561 - 25r^2) = 0$；因相切只有唯一交點，令 $\\Delta = 0$ 即得以 $k$ 表示的 $r^2$！",
+        en: "From $L$, $y = \\frac{kx - 21}{5}$; substitute into $C$ and multiply by $25$ to get $(k^2 + 25)x^2 - (62k + 400)x + (2561 - 25r^2) = 0$. Setting $\\Delta = 0$ yields $r^2$ in terms of $k$!",
       },
       formula: {
-        "zh-HK": "$r = \\frac{|8k - 5(2) - 21|}{\\sqrt{k^2 + 25}} \\implies r^2 = \\frac{64k^2 - 496k + 961}{k^2 + 25}$",
-        en: "$r = \\frac{|8k - 5(2) - 21|}{\\sqrt{k^2 + 25}} \\implies r^2 = \\frac{64k^2 - 496k + 961}{k^2 + 25}$",
+        "zh-HK": "$25(x - 8)^2 + (kx - 31)^2 = 25r^2$\n$\\Delta = 0 \\implies (k^2 + 25)r^2 = 64k^2 - 496k + 961$\n$\\implies r^2 = \\frac{64k^2 - 496k + 961}{k^2 + 25}$",
+        en: "$25(x - 8)^2 + (kx - 31)^2 = 25r^2$\n$\\Delta = 0 \\implies (k^2 + 25)r^2 = 64k^2 - 496k + 961$\n$\\implies r^2 = \\frac{64k^2 - 496k + 961}{k^2 + 25}$",
       },
       highlight: {
         id: "h-f2-r2-in-k",
         caption: {
-          "zh-HK": "切線垂直於半徑，圓心到切線距離等於半徑 r",
-          en: "Tangent ⊥ radius: distance from centre G to tangent L equals r",
+          "zh-HK": "聯立直線 L 與圓 C 的方程，令判別式 Δ = 0 求 r²",
+          en: "Substitute tangent L into circle C and set Δ = 0 to find r²",
         },
         circles: [{ centerId: "G", tone: "primary" }],
         segments: [
@@ -469,7 +469,7 @@ export const Q_2018_P1_Q19: LabPrototype = {
         ],
       },
       callout: {
-        theorem: { zh: "切線垂直於半徑", en: "tangent ⊥ radius" },
+        custom: { "zh-HK": "聯立方程判別式 Δ = 0", en: "Simultaneous eq. + Δ = 0" },
         tone: "derived",
       },
     },
@@ -728,10 +728,10 @@ export const Q_2018_P1_Q19: LabPrototype = {
   ],
   setupSummary: [
     {
-      badge: { zh: "切線垂距", en: "Tangent Distance" },
+      badge: { zh: "聯立判別", en: "Discriminant Δ=0" },
       text: {
-        "zh-HK": "因 $L$ 切圓 $C$ 於 $T$，$GT \\perp L$，圓心 $G(8, 2)$ 到切線 $L$ 的垂直距離即半徑 $r$，可直接以 $k$ 表示 $r^2$。",
-        en: "Since $L$ touches $C$ at $T$, $GT \\perp L$, so the perpendicular distance from $G(8, 2)$ to $L$ equals $r$, giving $r^2$ in $k$.",
+        "zh-HK": "因 $L$ 切圓 $C$ 於唯一點 $T$，把直線 $L$ 代入圓 $C$ 方程整理成關於 $x$ 的二次方程，再令判別式 $\\Delta = 0$，即得以 $k$ 表示的 $r^2$。",
+        en: "Since $L$ touches $C$ at one point $T$, substitute $L$ into $C$ to form a quadratic in $x$, then set $\\Delta = 0$ to express $r^2$ in terms of $k$.",
       },
     },
     {
@@ -763,7 +763,7 @@ export const Q_2018_P1_Q19: LabPrototype = {
     },
   ],
   finalTakeaway: {
-    "zh-HK": "無附圖坐標圓題先畫草圖把切點 $T$ 與內心 $G$ 標出：遇切線即用「圓心到切線垂距 $= r$」（免去繁複聯立判別式）；遇內切圓求角即連內心建直角三角形，先求半角再倍角，最後以三角形內角和確認 $\\angle DFE \\approx 105.8^{\\circ} > 90^{\\circ}$！",
-    en: "For figureless coordinate-circle problems, sketch contact point $T$ and in-centre $G$ first: use centre-to-tangent distance $= r$ (avoiding messy discriminant expansion), then join the in-centre to build right triangles, double the half-angles, and use the angle sum of $\\triangle DEF$ to confirm $\\angle DFE \\approx 105.8^{\\circ} > 90^{\\circ}$!",
+    "zh-HK": "無附圖坐標圓題先畫草圖把切點 $T$ 與內心 $G$ 標出：按 HKDSE 課程處理直線與圓相切，把 $L$ 代入圓 $C$ 並令判別式「$\\Delta = 0$」即可求得 $r^2$；遇內切圓求角即連內心建直角三角形，先求半角再倍角，最後以三角形內角和確認 $\\angle DFE \\approx 105.8^{\\circ} > 90^{\\circ}$！",
+    en: "For figureless coordinate-circle problems, sketch contact point $T$ and in-centre $G$ first: use simultaneous equations with $\\Delta = 0$ for tangency (following HKDSE syllabus), then join the in-centre to build right triangles, double the half-angles, and use the angle sum of $\\triangle DEF$ to confirm $\\angle DFE \\approx 105.8^{\\circ} > 90^{\\circ}$!",
   },
 };

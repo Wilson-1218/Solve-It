@@ -587,25 +587,25 @@ export const Q_2022_P2_Q22: LabPrototype = {
       id: "f6-corr-sides",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 6 步：用 $\\triangle CDE \\sim \\triangle CBA$ 的對應邊比例 $\\frac{13}{20}$，把 $CB = CE + 275$ 與 $CA = CD + 572$ 代入，列出兩條一次方程！",
-        en: "Step 6: Using the ratio $\\frac{13}{20}$ of corresponding sides in $\\triangle CDE \\sim \\triangle CBA$, substitute $CB = CE + 275$ and $CA = CD + 572$!",
+        "zh-HK": "第 6 步：設 $CD = x$、$CE = y$，用 $\\triangle CDE \\sim \\triangle CBA$ 的對應邊比例 $\\frac{13}{20}$，列出關於 $x$、$y$ 的聯立一次方程組！",
+        en: "Step 6: Let $CD = x$ and $CE = y$. Using the ratio $\\frac{13}{20}$ in $\\triangle CDE \\sim \\triangle CBA$, set up the simultaneous linear equations in $x$ and $y$!",
       },
       formula: {
-        "zh-HK": "$\\frac{CD}{CE + 275} = \\frac{13}{20},\\quad \\frac{CE}{CD + 572} = \\frac{13}{20}$",
-        en: "$\\frac{CD}{CE + 275} = \\frac{13}{20},\\quad \\frac{CE}{CD + 572} = \\frac{13}{20}$",
+        "zh-HK": "$\\frac{x}{y + 275} = \\frac{13}{20},\\quad \\frac{y}{x + 572} = \\frac{13}{20}$\n$\\implies \\begin{cases} 20x - 13y = 3575 \\\\ -13x + 20y = 7436 \\end{cases}$",
+        en: "$\\frac{x}{y + 275} = \\frac{13}{20},\\quad \\frac{y}{x + 572} = \\frac{13}{20}$\n$\\implies \\begin{cases} 20x - 13y = 3575 \\\\ -13x + 20y = 7436 \\end{cases}$",
       },
       highlight: {
         id: "h-f6-corr-sides",
         caption: {
-          "zh-HK": "對應邊比例建立 CD 與 CE 的兩條線性方程",
-          en: "Corresponding sides form two linear equations in CD and CE",
+          "zh-HK": "設 CD = x、CE = y 建立聯立一次方程組",
+          en: "Let CD = x and CE = y to form simultaneous linear equations",
         },
         polygons: [
           { points: ["C", "D", "E"], tone: "derived" },
         ],
         segments: [
-          { a: "C", b: "D", tone: "target", label: "CD", labelOffset: [0, 24] },
-          { a: "C", b: "E", tone: "secondary", label: "CE", labelOffset: [24, -22] },
+          { a: "C", b: "D", tone: "target", label: "CD = x", labelOffset: [0, 24] },
+          { a: "C", b: "E", tone: "secondary", label: "CE = y", labelOffset: [24, -22] },
           { a: "D", b: "E", tone: "derived", label: "429 cm", labelOffset: [42, 4] },
           { a: "A", b: "D", tone: "primary", label: "572 cm", labelOffset: [0, 24] },
           { a: "B", b: "E", tone: "primary", label: "275 cm", labelOffset: [26, -28] },
@@ -627,12 +627,12 @@ export const Q_2022_P2_Q22: LabPrototype = {
       id: "f7-final",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 7 步：化簡得 $20\\,CD = 13\\,CE + 3575$ 與 $20\\,CE = 13\\,CD + 7436$，乘 $20$ 後代入消去 $CE$，即解出 $CD = 728\\,\\mathrm{cm}$！（選 C）",
-        en: "Step 7: Cross-multiply to $20\\,CD = 13\\,CE + 3575$ and $20\\,CE = 13\\,CD + 7436$; eliminate $CE$ to obtain $CD = 728\\,\\mathrm{cm}$! (Ans: C)",
+        "zh-HK": "第 7 步：第一式乘 $20$、第二式乘 $13$ 後相加消去 $y$，即解出 $CD = x = 728\\,\\mathrm{cm}$！（選 C）",
+        en: "Step 7: Multiply the equations by $20$ and $13$ and add them to eliminate $y$, giving $CD = x = 728\\,\\mathrm{cm}$! (Ans: C)",
       },
       formula: {
-        "zh-HK": "$400\\,CD = 169\\,CD + 168168$ $\\implies 231\\,CD = 168168 \\implies CD = 728\\,\\mathrm{cm}$",
-        en: "$400\\,CD = 169\\,CD + 168168$ $\\implies 231\\,CD = 168168 \\implies CD = 728\\,\\mathrm{cm}$",
+        "zh-HK": "$\\begin{cases} 400x - 260y = 71500 \\\\ -169x + 260y = 96668 \\end{cases}$\n$\\implies 231x = 168168 \\implies CD = x = 728\\,\\mathrm{cm}$",
+        en: "$\\begin{cases} 400x - 260y = 71500 \\\\ -169x + 260y = 96668 \\end{cases}$\n$\\implies 231x = 168168 \\implies CD = x = 728\\,\\mathrm{cm}$",
       },
       highlight: {
         id: "h-f7-final",

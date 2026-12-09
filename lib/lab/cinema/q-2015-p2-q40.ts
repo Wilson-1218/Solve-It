@@ -194,25 +194,24 @@ export const Q_2015_P2_Q40: LabPrototype = {
       id: "s2-abe-90-plan",
       phase: "setup",
       subtitle: {
-        "zh-HK": "$AB$ 切圓於 $B$ 且 $BD$ 是直徑，由切線垂直於半徑得 $\\angle ABE = 90^{\\circ}$！直角 $\\triangle ABE$ 可求 $BE$，切線等長 $AC = AB$ 又可求 $CE$。",
-        en: "$AB$ is tangent at $B$ and $BD$ is a diameter, so $\\angle ABE = 90^{\\circ}$! Right $\\triangle ABE$ gives $BE$, and $AC = AB$ gives $CE$.",
+        "zh-HK": "$AB$ 切圓於 $B$ 且 $BD$ 是直徑，由切線垂直於半徑得 $\\angle ABE = 90^{\\circ}$！直角 $\\triangle ABE$ 已知兩邊，可直接求出 $BE$ 與 $\\angle E$！",
+        en: "$AB$ is tangent at $B$ and $BD$ is a diameter, so $\\angle ABE = 90^{\\circ}$! With two sides of right $\\triangle ABE$ known, we can directly find $BE$ and $\\angle E$!",
       },
       formula: {
-        "zh-HK": "$\\angle ABE = 90^{\\circ} \\implies$ 可求 $BE$；由 $AC = AB \\implies$ 可求 $CE$",
-        en: "$\\angle ABE = 90^{\\circ} \\implies BE$ is known; $AC = AB \\implies CE$ is known",
+        "zh-HK": "$\\angle ABE = 90^{\\circ} \\implies$ 可求 $BE$ 與 $\\angle E$",
+        en: "$\\angle ABE = 90^{\\circ} \\implies BE$ and $\\angle E$ are known",
       },
       highlight: {
         id: "h-s2-abe-90-plan",
         caption: {
-          "zh-HK": "由切線垂直於半徑鎖定直角 △ABE 與等長切線 AB = AC",
-          en: "Tangent ⊥ radius locks right △ABE and equal tangents AB = AC",
+          "zh-HK": "由切線垂直於半徑鎖定直角 △ABE，即可求 BE 與 ∠E",
+          en: "Tangent ⊥ radius locks right △ABE to find BE and ∠E",
         },
         polygons: [{ points: ["A", "B", "E"], tone: "secondary", fillHidden: true }],
         segments: [
-          { a: "A", b: "B", tone: "primary", tickCount: 1 },
-          { a: "A", b: "C", tone: "secondary", tickCount: 1 },
+          { a: "A", b: "B", tone: "primary" },
           { a: "B", b: "E", tone: "secondary" },
-          { a: "A", b: "E", tone: "secondary" },
+          { a: "A", b: "E", tone: "primary" },
           { a: "B", b: "D", tone: "target" },
         ],
         angles: [
@@ -225,6 +224,15 @@ export const Q_2015_P2_Q40: LabPrototype = {
             radius: 14,
             label: "90°",
             labelOffset: [-18, -14],
+          },
+          {
+            vertex: "E",
+            arm1: "A",
+            arm2: "B",
+            tone: "secondary",
+            radius: 46,
+            label: "∠E",
+            labelOffset: [4, -2],
           },
         ],
       },
@@ -240,25 +248,26 @@ export const Q_2015_P2_Q40: LabPrototype = {
       id: "s3-checkpoint-aux",
       phase: "setup",
       subtitle: {
-        "zh-HK": "$BE$ 與 $CE$ 皆可求；怎樣引進半徑 $r$ 求直徑 $BD$？",
-        en: "$BE$ and $CE$ are ready; how do we bring in radius $r$?",
+        "zh-HK": "$BE$ 與 $\\angle E$ 皆可求；怎樣引進半徑 $r$ 來求直徑 $BD$？",
+        en: "$BE$ and $\\angle E$ are ready; how do we bring in radius $r$?",
       },
       highlight: {
         id: "h-s3-checkpoint-aux",
         caption: {
-          "zh-HK": "思考如何把半徑 r 與切點 C 連入直角三角形",
-          en: "Think how to link radius r and tangent point C into a right triangle",
+          "zh-HK": "思考如何把半徑 r 與切點 C 連入含 ∠E 的直角三角形",
+          en: "Think how to link radius r and tangent point C into a right triangle with ∠E",
         },
         circles: [{ centerId: "O", tone: "secondary" }],
         segments: [
           { a: "B", b: "D", tone: "target", label: "?", labelOffset: [18, -20] },
-          { a: "C", b: "E", tone: "secondary" },
           { a: "B", b: "E", tone: "secondary" },
+          { a: "A", b: "E", tone: "primary" },
           { a: "A", b: "B", tone: "primary" },
         ],
         points: [{ id: "C", tone: "secondary" }],
         angles: [
           { vertex: "B", arm1: "A", arm2: "E", tone: "secondary", rightAngle: true, radius: 14 },
+          { vertex: "E", arm1: "A", arm2: "B", tone: "secondary", radius: 46, label: "∠E", labelOffset: [4, -2] },
         ],
       },
       callout: {
@@ -286,8 +295,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
             label: { "zh-HK": "連半徑 $OC$", en: "Join radius $OC$" },
             correct: true,
             hint: {
-              "zh-HK": "答對！$OC = r \\perp AE$，立得 $\\triangle OCE \\sim \\triangle ABE$！",
-              en: "Correct! $OC \\perp AE$ gives $\\triangle OCE \\sim \\triangle ABE$!",
+              "zh-HK": "答對！$OC = r \\perp AE$ 造出直角 $\\triangle OCE$，配合 $\\angle E$ 與 $OE = BE - r$ 立解 $r$！",
+              en: "Correct! $OC \\perp AE$ creates right $\\triangle OCE$, letting $\\angle E$ and $OE = BE - r$ solve $r$!",
             },
           },
           {
@@ -295,8 +304,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
             label: { "zh-HK": "連弦 $CD$", en: "Join chord $CD$" },
             correct: false,
             hint: {
-              "zh-HK": "弦 $CD$ 未能直接把 $r$ 與 $CE$ 配成比例。",
-              en: "$CD$ does not directly link $r$ with $CE$.",
+              "zh-HK": "弦 $CD$ 未能直接把 $r$ 放進含 $\\angle E$ 的直角三角形。",
+              en: "$CD$ does not put $r$ into a right triangle with $\\angle E$.",
             },
           },
         ],
@@ -306,12 +315,12 @@ export const Q_2015_P2_Q40: LabPrototype = {
       id: "s4-aux-oc",
       phase: "setup",
       subtitle: {
-        "zh-HK": "標出圓心 $O$ 並連半徑 $OC = r$！由切線垂直於半徑得 $\\angle OCE = 90^{\\circ}$，與 $\\triangle ABE$ 共用 $\\angle E$ 構成相似三角形，全題路線打通！",
-        en: "Mark centre $O$ and join radius $OC = r$! Tangent $\\perp$ radius gives $\\angle OCE = 90^{\\circ}$, so $\\triangle OCE \\sim \\triangle ABE$ via shared $\\angle E$!",
+        "zh-HK": "標出圓心 $O$ 並連半徑 $OC = r$！得 $\\angle OCE = 90^{\\circ}$，在直角 $\\triangle OCE$ 中利用 $\\angle E$ 與 $OE = BE - r$ 即直接解出 $r$！",
+        en: "Mark centre $O$ and join radius $OC = r$! Since $\\angle OCE = 90^{\\circ}$, using $\\angle E$ and $OE = BE - r$ in right $\\triangle OCE$ solves for $r$ directly!",
       },
       formula: {
-        "zh-HK": "路線：$BE \\to CE \\to \\triangle OCE \\sim \\triangle ABE \\to r \\to BD = 2r$",
-        en: "Plan: $BE \\to CE \\to \\triangle OCE \\sim \\triangle ABE \\to r \\to BD = 2r$",
+        "zh-HK": "路線：$BE \\to \\angle E\\;(\\sin E) \\to \\text{直角 } \\triangle OCE \\text{ 解 } r \\to BD = 2r$",
+        en: "Plan: $BE \\to \\angle E\\;(\\sin E) \\to \\text{right } \\triangle OCE \\text{ for } r \\to BD = 2r$",
       },
       unlockAuxOps: [
         { op: "addSegment", a: "O", b: "C", dashed: true, stroke: "#059669" },
@@ -320,8 +329,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
       highlight: {
         id: "h-s4-aux-oc",
         caption: {
-          "zh-HK": "連半徑 OC 構成相似直角三角形 △OCE ~ △ABE",
-          en: "Join radius OC to form similar right triangles △OCE ~ △ABE",
+          "zh-HK": "連半徑 OC 構成直角 △OCE，用 ∠E 即可解出 r",
+          en: "Join radius OC to form right △OCE and solve for r using ∠E",
         },
         polygons: [
           { points: ["O", "C", "E"], tone: "secondary" },
@@ -451,53 +460,61 @@ export const Q_2015_P2_Q40: LabPrototype = {
       },
     },
     {
-      id: "f3-ce",
+      id: "f3-angle-e",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 3 步：$AB$ 與 $AC$ 是從圓外一點 $A$ 引出的兩條切線，由切線性質得 $AC = AB = 6\\,\\mathrm{cm}$，故 $CE = AE - AC = 4\\,\\mathrm{cm}$！",
-        en: "Step 3: $AB$ and $AC$ are tangents from external point $A$, so tangent properties give $AC = AB = 6\\,\\mathrm{cm}$, hence $CE = AE - AC = 4\\,\\mathrm{cm}$!",
+        "zh-HK": "第 3 步：在直角 $\\triangle ABE$ 中，已知對邊 $AB = 6\\,\\mathrm{cm}$ 與斜邊 $AE = 10\\,\\mathrm{cm}$，直接求出 $\\angle E$ 的正弦值 $\\sin\\angle E = \\frac{3}{5}$！",
+        en: "Step 3: In right $\\triangle ABE$, with opposite side $AB = 6\\,\\mathrm{cm}$ and hypotenuse $AE = 10\\,\\mathrm{cm}$, directly find $\\sin\\angle E = \\frac{3}{5}$!",
       },
       formula: {
-        "zh-HK": "$AC = AB = 6\\,\\mathrm{cm} \\implies CE = 10 - 6 = 4\\,\\mathrm{cm}$",
-        en: "$AC = AB = 6\\,\\mathrm{cm} \\implies CE = 10 - 6 = 4\\,\\mathrm{cm}$",
+        "zh-HK": "$\\sin\\angle E = \\frac{AB}{AE} = \\frac{6}{10} = \\frac{3}{5}$",
+        en: "$\\sin\\angle E = \\frac{AB}{AE} = \\frac{6}{10} = \\frac{3}{5}$",
       },
       highlight: {
-        id: "h-f3-ce",
+        id: "h-f3-angle-e",
         caption: {
-          "zh-HK": "由切線性質得 AC = 6 cm，進而得出 CE = 4 cm",
-          en: "Tangent properties give AC = 6 cm, hence CE = 4 cm",
+          "zh-HK": "在直角 △ABE 中求得 sin ∠E = 6/10 = 3/5",
+          en: "In right △ABE, find sin ∠E = 6/10 = 3/5",
         },
-        circles: [{ centerId: "O", tone: "primary" }],
+        polygons: [{ points: ["A", "B", "E"], tone: "derived" }],
         segments: [
-          { a: "A", b: "B", tone: "primary", tickCount: 1, label: "6 cm", labelOffset: [34, 0] },
-          { a: "A", b: "C", tone: "derived", tickCount: 1, label: "6 cm", labelOffset: [-14, -22] },
-          { a: "C", b: "E", tone: "derived", label: "4 cm", labelOffset: [-18, -22] },
+          { a: "A", b: "B", tone: "derived", label: "6 cm", labelOffset: [34, 0] },
+          { a: "A", b: "E", tone: "derived", label: "AE = 10 cm", labelOffset: [-26, -58] },
+          { a: "B", b: "E", tone: "primary" },
         ],
         points: [
           { id: "A", tone: "primary" },
           { id: "B", tone: "primary" },
-          { id: "C", tone: "derived" },
+          { id: "E", tone: "derived" },
         ],
-        arrows: [
+        angles: [
+          { vertex: "B", arm1: "A", arm2: "E", tone: "primary", rightAngle: true, radius: 14 },
           {
-            from: { kind: "segment", a: "A", b: "B" },
-            to: { kind: "segment", a: "A", b: "C" },
+            vertex: "E",
+            arm1: "A",
+            arm2: "B",
             tone: "derived",
-            curve: -32,
+            radius: 46,
+            label: "sin E = 3/5",
+            labelOffset: [20, -10],
           },
         ],
       },
       callout: {
-        theorem: {
-          zh: "切線性質",
-          en: "tangent properties",
-        },
+        custom: { "zh-HK": "求 ∠E 的三角比", en: "Find trig ratio of ∠E" },
         tone: "derived",
       },
       persistOverlay: {
-        segments: [
-          { a: "A", b: "C", tone: "derived", strokeHidden: true, label: "6 cm", labelOffset: [-14, -22] },
-          { a: "C", b: "E", tone: "derived", strokeHidden: true, label: "4 cm", labelOffset: [-18, -22] },
+        angles: [
+          {
+            vertex: "E",
+            arm1: "A",
+            arm2: "B",
+            tone: "derived",
+            radius: 46,
+            label: "sin E = 3/5",
+            labelOffset: [20, -10],
+          },
         ],
       },
     },
@@ -554,102 +571,43 @@ export const Q_2015_P2_Q40: LabPrototype = {
       },
     },
     {
-      id: "f5-sim-oce-abe",
+      id: "f5-radius-trig",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 5 步：比較 $\\triangle OCE$ 與 $\\triangle ABE$，兩者共用 $\\angle E$ 且 $\\angle OCE = \\angle ABE = 90^{\\circ}$，故 $\\triangle OCE \\sim \\triangle ABE$，邊長比為 $CE : BE = 4 : 8 = 1 : 2$！",
-        en: "Step 5: $\\triangle OCE$ and $\\triangle ABE$ share $\\angle E$ and $\\angle OCE = \\angle ABE = 90^{\\circ}$, so $\\triangle OCE \\sim \\triangle ABE$ with ratio $CE : BE = 4 : 8 = 1 : 2$!",
+        "zh-HK": "第 5 步：在直角 $\\triangle OCE$ 中，$OC = r$ 且 $OE = BE - OB = 8 - r$，代入 $\\sin\\angle E = \\frac{3}{5}$ 即直接解出半徑 $r = 3\\,\\mathrm{cm}$！",
+        en: "Step 5: In right $\\triangle OCE$, $OC = r$ and $OE = BE - OB = 8 - r$. Substituting $\\sin\\angle E = \\frac{3}{5}$ directly solves radius $r = 3\\,\\mathrm{cm}$!",
       },
       formula: {
-        "zh-HK": "$\\triangle OCE \\sim \\triangle ABE \\implies \\frac{CE}{BE} = \\frac{4}{8} = \\frac{1}{2}$",
-        en: "$\\triangle OCE \\sim \\triangle ABE \\implies \\frac{CE}{BE} = \\frac{4}{8} = \\frac{1}{2}$",
+        "zh-HK": "$\\sin\\angle E = \\frac{OC}{OE} \\implies \\frac{r}{8 - r} = \\frac{3}{5}$\n$\\implies 5r = 24 - 3r \\implies r = 3\\,\\mathrm{cm}$",
+        en: "$\\sin\\angle E = \\frac{OC}{OE} \\implies \\frac{r}{8 - r} = \\frac{3}{5}$\n$\\implies 5r = 24 - 3r \\implies r = 3\\,\\mathrm{cm}$",
       },
       highlight: {
-        id: "h-f5-sim-oce-abe",
+        id: "h-f5-radius-trig",
         caption: {
-          "zh-HK": "相似三角形 △OCE ~ △ABE，相似比 CE : BE = 1 : 2",
-          en: "Similar △OCE ~ △ABE with side ratio CE : BE = 1 : 2",
+          "zh-HK": "在直角 △OCE 中代入 sin ∠E = 3/5，直接解出半徑 r = 3 cm",
+          en: "Substitute sin ∠E = 3/5 in right △OCE to solve radius r = 3 cm",
         },
-        polygons: [
-          { points: ["O", "C", "E"], tone: "derived" },
-          { points: ["A", "B", "E"], tone: "secondary", fillHidden: true },
-        ],
+        polygons: [{ points: ["O", "C", "E"], tone: "derived" }],
         segments: [
           { a: "O", b: "C", tone: "derived", dashed: true, label: "r", labelOffset: [32, -12] },
-          { a: "C", b: "E", tone: "derived", label: "4 cm", labelOffset: [-18, -22] },
-          { a: "O", b: "E", tone: "derived" },
-          { a: "A", b: "B", tone: "secondary", label: "6 cm", labelOffset: [34, 0] },
-          { a: "B", b: "E", tone: "secondary", label: "BE = 8 cm", labelOffset: [-6, 30] },
-          { a: "A", b: "E", tone: "secondary" },
+          { a: "O", b: "E", tone: "derived", label: "OE = 8 - r", labelOffset: [-26, -18] },
+          { a: "C", b: "E", tone: "derived" },
         ],
         angles: [
-          { vertex: "E", arm1: "C", arm2: "O", tone: "derived", radius: 46, label: "∠E", labelOffset: [4, -2] },
+          {
+            vertex: "E",
+            arm1: "A",
+            arm2: "B",
+            tone: "derived",
+            radius: 46,
+            label: "sin E = 3/5",
+            labelOffset: [20, -10],
+          },
           { vertex: "C", arm1: "O", arm2: "E", tone: "derived", rightAngle: true, radius: 14 },
-          { vertex: "B", arm1: "A", arm2: "E", tone: "secondary", rightAngle: true, radius: 14 },
-        ],
-        arrows: [
-          {
-            from: { kind: "segment", a: "C", b: "E" },
-            to: { kind: "segment", a: "B", b: "E" },
-            tone: "derived",
-            curve: -38,
-            label: "1 : 2",
-          },
         ],
       },
       callout: {
-        theorem: {
-          zh: "相似三角形",
-          en: "AAA",
-        },
-        tone: "derived",
-      },
-    },
-    {
-      id: "f6-radius",
-      phase: "solve",
-      subtitle: {
-        "zh-HK": "第 6 步：由相似三角形對應邊成比例，半徑 $OC$ 對應 $AB = 6\\,\\mathrm{cm}$，按比例 $\\frac{1}{2}$ 立得半徑 $OC = 3\\,\\mathrm{cm}$！",
-        en: "Step 6: By corresponding sides of similar triangles, radius $OC$ corresponds to $AB = 6\\,\\mathrm{cm}$ in ratio $\\frac{1}{2}$, giving $OC = 3\\,\\mathrm{cm}$!",
-      },
-      formula: {
-        "zh-HK": "$\\frac{OC}{AB} = \\frac{CE}{BE} \\implies \\frac{r}{6} = \\frac{4}{8} \\implies r = 3\\,\\mathrm{cm}$",
-        en: "$\\frac{OC}{AB} = \\frac{CE}{BE} \\implies \\frac{r}{6} = \\frac{4}{8} \\implies r = 3\\,\\mathrm{cm}$",
-      },
-      highlight: {
-        id: "h-f6-radius",
-        caption: {
-          "zh-HK": "對應邊比例解出圓半徑 OC = 3 cm",
-          en: "Corresponding sides solve radius OC = 3 cm",
-        },
-        polygons: [
-          { points: ["O", "C", "E"], tone: "derived" },
-          { points: ["A", "B", "E"], tone: "secondary", fillHidden: true },
-        ],
-        segments: [
-          { a: "A", b: "B", tone: "secondary", label: "6 cm", labelOffset: [34, 0] },
-          { a: "O", b: "C", tone: "derived", dashed: true, label: "3 cm", labelOffset: [-36, 18] },
-          { a: "C", b: "E", tone: "derived" },
-          { a: "O", b: "E", tone: "derived" },
-          { a: "B", b: "E", tone: "secondary" },
-          { a: "A", b: "E", tone: "secondary" },
-        ],
-        arrows: [
-          {
-            from: { kind: "segment", a: "A", b: "B" },
-            to: { kind: "segment", a: "O", b: "C" },
-            tone: "derived",
-            curve: 40,
-            label: "× 1/2",
-            labelOffset: [12, -4],
-          },
-        ],
-      },
-      callout: {
-        theorem: {
-          zh: "相似三角形對應邊",
-          en: "corr. sides, ~ △s",
-        },
+        custom: { "zh-HK": "用 ∠E 正弦求半徑 r", en: "Solve r using sin ∠E" },
         tone: "derived",
       },
       persistOverlay: {
@@ -659,18 +617,18 @@ export const Q_2015_P2_Q40: LabPrototype = {
       },
     },
     {
-      id: "f7-final",
+      id: "f6-final",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 7 步：$BD$ 是該圓的直徑，等於兩倍半徑 $2r$，故 $BD = 2 \\times 3 = 6\\,\\mathrm{cm}$！（選 C）",
-        en: "Step 7: $BD$ is a diameter of the circle, equal to twice the radius $2r$, so $BD = 2 \\times 3 = 6\\,\\mathrm{cm}$! (Ans: C)",
+        "zh-HK": "第 6 步：$BD$ 是該圓的直徑，等於兩倍半徑 $2r$，故 $BD = 2 \\times 3 = 6\\,\\mathrm{cm}$！（選 C）",
+        en: "Step 6: $BD$ is a diameter of the circle, equal to twice the radius $2r$, so $BD = 2 \\times 3 = 6\\,\\mathrm{cm}$! (Ans: C)",
       },
       formula: {
         "zh-HK": "$BD = 2 \\times OC = 2 \\times 3 = 6\\,\\mathrm{cm}$",
         en: "$BD = 2 \\times OC = 2 \\times 3 = 6\\,\\mathrm{cm}$",
       },
       highlight: {
-        id: "h-f7-final",
+        id: "h-f6-final",
         caption: {
           "zh-HK": "得出所求直徑 BD = 6 cm",
           en: "Final answer BD = 6 cm",
@@ -689,6 +647,7 @@ export const Q_2015_P2_Q40: LabPrototype = {
       suppressPersistent: [
         { kind: "angle", vertex: "B", arm1: "A", arm2: "E" },
         { kind: "angle", vertex: "C", arm1: "O", arm2: "E" },
+        { kind: "angle", vertex: "E", arm1: "A", arm2: "B" },
       ],
       callout: {
         custom: { "zh-HK": "直徑等於兩倍半徑", en: "Diameter = 2 × radius" },
@@ -703,22 +662,22 @@ export const Q_2015_P2_Q40: LabPrototype = {
   ],
   setupSummary: [
     {
-      badge: { zh: "切線兩寶", en: "2 Tangent Clues" },
+      badge: { zh: "求角 E", en: "Find ∠E" },
       text: {
-        "zh-HK": "先用切線垂直於半徑得 $\\angle ABE = 90^{\\circ}$ 求出 $BE$，再由切線等長 $AC = AB$ 得出 $CE$",
-        en: "Tangent $\\perp$ radius gives $\\angle ABE = 90^{\\circ}$ for $BE$, and equal tangents $AC = AB$ give $CE$",
+        "zh-HK": "先用切線垂直於半徑得 $\\angle ABE = 90^{\\circ}$，在直角 $\\triangle ABE$ 中求出 $BE = 8$ 與 $\\sin\\angle E = \\frac{3}{5}$",
+        en: "Tangent $\\perp$ radius gives $\\angle ABE = 90^{\\circ}$; right $\\triangle ABE$ yields $BE = 8$ and $\\sin\\angle E = \\frac{3}{5}$",
       },
     },
     {
-      badge: { zh: "連半徑相似", en: "Radius + Similarity" },
+      badge: { zh: "連半徑解 r", en: "Radius + Trig" },
       text: {
-        "zh-HK": "標出圓心 $O$ 並連半徑 $OC = r$，得 $\\angle OCE = 90^{\\circ}$ 及 $\\triangle OCE \\sim \\triangle ABE$，一次比例求 $r$ 後乘 $2$ 即得直徑 $BD$",
-        en: "Mark centre $O$ and join radius $OC = r$ for $\\angle OCE = 90^{\\circ}$ and $\\triangle OCE \\sim \\triangle ABE$, solving $r$ then $BD = 2r$",
+        "zh-HK": "標出圓心 $O$ 並連半徑 $OC = r$，得 $\\angle OCE = 90^{\\circ}$ 與 $OE = 8 - r$，代入 $\\sin\\angle E = \\frac{r}{8 - r} = \\frac{3}{5}$ 直接解出 $r$ 再求 $BD = 2r$",
+        en: "Mark centre $O$ and join radius $OC = r$ for $\\angle OCE = 90^{\\circ}$ and $OE = 8 - r$; solving $\\frac{r}{8 - r} = \\frac{3}{5}$ gives $r$ and $BD = 2r$",
       },
     },
   ],
   finalTakeaway: {
-    "zh-HK": "見「圓外兩切線＋直徑延長相交」：先靠 $\\angle ABE = 90^{\\circ}$ 求 $BE = 8\\,\\mathrm{cm}$ 與切線等長求 $CE = 4\\,\\mathrm{cm}$，再連半徑 $OC$ 造出 $\\triangle OCE \\sim \\triangle ABE$，按比例 $4 : 8 = 1 : 2$ 立得半徑 $r = 3\\,\\mathrm{cm}$、直徑 $BD = 6\\,\\mathrm{cm}$！",
-    en: "With two tangents and an extended diameter, use $\\angle ABE = 90^{\\circ}$ for $BE = 8\\,\\mathrm{cm}$ and $AC = AB$ for $CE = 4\\,\\mathrm{cm}$, then join radius $OC$ for $\\triangle OCE \\sim \\triangle ABE$ with ratio $1 : 2$, yielding $r = 3\\,\\mathrm{cm}$ and $BD = 6\\,\\mathrm{cm}$!",
+    "zh-HK": "見「切線＋直徑延長相交於 $E$」：先在直角 $\\triangle ABE$ 一次求出 $BE = 8\\,\\mathrm{cm}$ 與 $\\sin\\angle E = \\frac{3}{5}$，再連半徑 $OC = r$ 放入直角 $\\triangle OCE$，用 $\\frac{r}{8 - r} = \\frac{3}{5}$ 立解 $r = 3\\,\\mathrm{cm}$、直徑 $BD = 6\\,\\mathrm{cm}$，免去切線等長與相似三角形兩步！",
+    en: "With a tangent and extended diameter meeting at $E$, find $BE = 8\\,\\mathrm{cm}$ and $\\sin\\angle E = \\frac{3}{5}$ in right $\\triangle ABE$, then join radius $OC = r$ in right $\\triangle OCE$ so $\\frac{r}{8 - r} = \\frac{3}{5}$ gives $r = 3\\,\\mathrm{cm}$ and $BD = 6\\,\\mathrm{cm}$ directly!",
   },
 };

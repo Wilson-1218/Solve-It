@@ -445,5 +445,46 @@ test("5-question QA fixes maintain expected steps, terminology, and angle label 
   assert.equal(/弧\s*AE|arc\s*AE/i.test(q19Text), false);
 });
 
+test("QA batch fixes (items 6-10) satisfy algebra, trigonometry, coordinates, labels, and HKDSE syllabus", () => {
+  const byId = Object.fromEntries(LAB_PROTOTYPES.map((p) => [p.id, p]));
+
+  // 6. 2022 P2 Q22: defines x = CD, y = CE and displays simultaneous linear equations before elimination
+  const q22 = byId["dse-2022-p2-q22"];
+  assert.ok(q22);
+  const q22f6 = q22.frames.find((f) => f.id === "f6-corr-sides");
+  const q22f7 = q22.frames.find((f) => f.id === "f7-final");
+  assert.match(q22f6?.formula?.["zh-HK"] || "", /\\begin\{cases\}.*20x\s*-\s*13y\s*=\s*3575/s);
+  assert.match(q22f7?.formula?.["zh-HK"] || "", /231x\s*=\s*168168/);
+
+  // 7. 2015 P2 Q40: finds ∠E (sin E = 3/5) directly to solve r instead of similar triangles
+  const q40 = byId["dse-2015-p2-q40"];
+  assert.ok(q40);
+  assert.ok(q40.frames.some((f) => f.id === "f3-angle-e" && /sin\\angle E/.test(f.formula?.["zh-HK"] || "")));
+  assert.ok(q40.frames.some((f) => f.id === "f5-radius-trig" && /8\s*-\s*r/.test(f.formula?.["zh-HK"] || "")));
+  assert.equal(JSON.stringify(q40).includes("OCE \\sim"), false);
+
+  // 8. 2023 P2 Q16: point C lies accurately on circle c1 opposite A (AC is true diameter)
+  const pts2023 = computeLabPoints([{ op: "insertTemplate", id: "2023-P2-Q16" }]);
+  const rA = Math.hypot(pts2023.A.x - pts2023.O1.x, pts2023.A.y - pts2023.O1.y);
+  const rC = Math.hypot(pts2023.C.x - pts2023.O1.x, pts2023.C.y - pts2023.O1.y);
+  assert.equal(Math.abs(rC - rA) < 1e-6, true);
+
+  // 9. 2020 P1 Q18: places 1547π circumference label outside circle and persists onto (b)(ii) Frame 7/10
+  const q20 = byId["dse-2020-p1-q18"];
+  assert.ok(q20);
+  const q20f4 = q20.frames.find((f) => f.id === "f4-circumference");
+  assert.ok(q20f4?.highlight?.points?.some((pt) => typeof pt.label === "object" && /1547π/.test(pt.label["zh-HK"])));
+  assert.ok(q20f4?.persistOverlay?.points?.some((pt) => typeof pt.label === "object" && /1547π/.test(pt.label["zh-HK"])));
+
+  // 10. 2018 P1 Q19: uses HKDSE simultaneous equations + Δ = 0 (no out-of-syllabus point-to-line distance formula)
+  const q18 = byId["dse-2018-p1-q19"];
+  assert.ok(q18);
+  const q18Json = JSON.stringify(q18);
+  assert.equal(/\\sqrt\{k\^2\s*\+\s*25\}|垂距|perpendicular distance/i.test(q18Json), false);
+  const q18f2 = q18.frames.find((f) => f.id === "f2-r2-in-k");
+  assert.match(q18f2?.formula?.["zh-HK"] || "", /\\Delta\s*=\s*0/);
+});
+
+
 
 

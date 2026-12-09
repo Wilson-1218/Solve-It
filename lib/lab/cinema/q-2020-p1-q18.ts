@@ -458,6 +458,15 @@ export const Q_2020_P1_Q18: LabPrototype = {
           { a: "V", b: "W", tone: "derived", label: "1547 cm", labelOffset: [16, -24] },
           { a: "T", b: "V", tone: "primary", label: "325 cm", labelOffset: [16, -20] },
         ],
+        points: [
+          {
+            id: "O",
+            tone: "derived",
+            dotHidden: true,
+            label: { "zh-HK": "圓周 = 1547π cm", en: "C = 1547π cm" },
+            labelOffset: [128, -90],
+          },
+        ],
       },
       suppressPersistent: [
         { kind: "angle", vertex: "U", arm1: "T", arm2: "V" },
@@ -470,6 +479,15 @@ export const Q_2020_P1_Q18: LabPrototype = {
       persistOverlay: {
         segments: [
           { a: "V", b: "W", tone: "derived", strokeHidden: true, label: "1547 cm", labelOffset: [16, -24] },
+        ],
+        points: [
+          {
+            id: "O",
+            tone: "derived",
+            dotHidden: true,
+            label: { "zh-HK": "圓周 = 1547π cm", en: "C = 1547π cm" },
+            labelOffset: [128, -90],
+          },
         ],
       },
     },

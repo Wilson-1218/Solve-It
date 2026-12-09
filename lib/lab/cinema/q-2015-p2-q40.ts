@@ -590,7 +590,7 @@ export const Q_2015_P2_Q40: LabPrototype = {
         polygons: [{ points: ["O", "C", "E"], tone: "derived" }],
         segments: [
           { a: "O", b: "C", tone: "derived", dashed: true, label: "r", labelOffset: [32, -12] },
-          { a: "O", b: "E", tone: "derived", label: "OE = 8 - r", labelOffset: [-26, -18] },
+          { a: "O", b: "E", tone: "derived", label: "OE = 8 - r", labelOffset: [38, -16] },
           { a: "C", b: "E", tone: "derived" },
         ],
         angles: [

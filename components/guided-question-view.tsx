@@ -474,7 +474,8 @@ export function GuidedQuestionView({
     () => resolveFinalAnswerItems(prototype, question, explainLocale),
     [prototype, question, explainLocale],
   );
-  const answerLetter = (question.answer || "").trim().toUpperCase();
+  const answerLetter =
+    choices.length > 0 ? (question.answer || "").trim().toUpperCase() : "";
   const pickedLetter = pickedChoice?.replace(/[^A-D]/gi, "").toUpperCase() || "";
   const sectionLabel =
     stemLocale === "zh-HK"

@@ -240,8 +240,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
       id: "s3-checkpoint-aux",
       phase: "setup",
       subtitle: {
-        "zh-HK": "$BE$ 與 $CE$ 均能直接求出；要引入半徑 $r$ 來求直徑 $BD$，下一步應補哪條線？",
-        en: "Both $BE$ and $CE$ follow directly; which line brings radius $r$ in to find $BD$?",
+        "zh-HK": "$BE$ 與 $CE$ 皆可求；怎樣引進半徑 $r$ 求直徑 $BD$？",
+        en: "$BE$ and $CE$ are ready; how do we bring in radius $r$?",
       },
       highlight: {
         id: "h-s3-checkpoint-aux",
@@ -268,8 +268,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
       checkpoint: {
         id: "cp-2015-q40-aux",
         prompt: {
-          "zh-HK": "動動腦：標出圓心 $O$ 後連哪條線，能同時造出半徑 $r$ 與新直角？",
-          en: "Think: from centre $O$, which segment adds radius $r$ and a new right angle?",
+          "zh-HK": "由圓心 $O$ 連哪條線，能同時造出半徑 $r$ 與新直角？",
+          en: "From centre $O$, which line gives $r$ and a right angle?",
         },
         options: [
           {
@@ -277,8 +277,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
             label: { "zh-HK": "連弦 $BC$", en: "Join chord $BC$" },
             correct: false,
             hint: {
-              "zh-HK": "弦 $BC$ 不是半徑，也未能直接造出直角！",
-              en: "Chord $BC$ is not a radius and creates no right angle!",
+              "zh-HK": "弦 $BC$ 不是半徑，也無新直角。",
+              en: "$BC$ is neither a radius nor right-angled.",
             },
           },
           {
@@ -286,8 +286,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
             label: { "zh-HK": "連半徑 $OC$", en: "Join radius $OC$" },
             correct: true,
             hint: {
-              "zh-HK": "答對！$OC = r$ 且垂直切線 $AE$，立得 $\\triangle OCE \\sim \\triangle ABE$！",
-              en: "Spot on! $OC = r \\perp AE$ gives $\\triangle OCE \\sim \\triangle ABE$!",
+              "zh-HK": "答對！$OC = r \\perp AE$，立得 $\\triangle OCE \\sim \\triangle ABE$！",
+              en: "Correct! $OC \\perp AE$ gives $\\triangle OCE \\sim \\triangle ABE$!",
             },
           },
           {
@@ -295,8 +295,8 @@ export const Q_2015_P2_Q40: LabPrototype = {
             label: { "zh-HK": "連弦 $CD$", en: "Join chord $CD$" },
             correct: false,
             hint: {
-              "zh-HK": "連 $CD$ 未能直接把半徑 $r$ 與邊長 $CE$ 配成比例！",
-              en: "$CD$ does not directly link radius $r$ with side $CE$!",
+              "zh-HK": "弦 $CD$ 未能直接把 $r$ 與 $CE$ 配成比例。",
+              en: "$CD$ does not directly link $r$ with $CE$.",
             },
           },
         ],
@@ -628,7 +628,7 @@ export const Q_2015_P2_Q40: LabPrototype = {
         ],
         segments: [
           { a: "A", b: "B", tone: "secondary", label: "6 cm", labelOffset: [34, 0] },
-          { a: "O", b: "C", tone: "derived", dashed: true, label: "3 cm", labelOffset: [32, -12] },
+          { a: "O", b: "C", tone: "derived", dashed: true, label: "3 cm", labelOffset: [-36, 18] },
           { a: "C", b: "E", tone: "derived" },
           { a: "O", b: "E", tone: "derived" },
           { a: "B", b: "E", tone: "secondary" },
@@ -654,7 +654,7 @@ export const Q_2015_P2_Q40: LabPrototype = {
       },
       persistOverlay: {
         segments: [
-          { a: "O", b: "C", tone: "derived", strokeHidden: true, label: "3 cm", labelOffset: [32, -12] },
+          { a: "O", b: "C", tone: "derived", strokeHidden: true, label: "3 cm", labelOffset: [-36, 18] },
         ],
       },
     },
@@ -677,7 +677,7 @@ export const Q_2015_P2_Q40: LabPrototype = {
         },
         circles: [{ centerId: "O", tone: "primary" }],
         segments: [
-          { a: "O", b: "C", tone: "derived", dashed: true, label: "3 cm", labelOffset: [32, -12] },
+          { a: "O", b: "C", tone: "derived", dashed: true, label: "3 cm", labelOffset: [-36, 18] },
           { a: "B", b: "D", tone: "target", label: "BD = 6 cm", labelOffset: [0, 58] },
         ],
         points: [

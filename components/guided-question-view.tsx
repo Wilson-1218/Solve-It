@@ -274,8 +274,8 @@ export function GuidedQuestionView({
   const handleCheckpointPick = useCallback(
     (checkpointId: string, optionId: string, correct: boolean) => {
       setCheckpointSelections((prev) => ({ ...prev, [checkpointId]: optionId }));
+      setLockNoticeKey(null);
       if (correct) {
-        setLockNoticeKey(null);
         setSolvedCheckpoints((prev) => ({ ...prev, [checkpointId]: true }));
       }
     },

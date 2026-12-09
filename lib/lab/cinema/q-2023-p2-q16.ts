@@ -206,8 +206,8 @@ export const Q_2023_P2_Q16: LabPrototype = {
       id: "s2-checkpoint-split",
       phase: "setup",
       subtitle: {
-        "zh-HK": "小半圓 $DEB$ 只需知道半徑 $DG$；但大弓形 $DAB$ 的直邊只是弦 $BD$，並非大圓直徑，應怎樣拆開計算？",
-        en: "Semicircle $DEB$ only needs radius $DG$, but chord $BD$ is not a diameter of circle $ABCD$ — how should we split major segment $DAB$?",
+        "zh-HK": "弦 $BD$ 並非大圓直徑，應怎樣拆開計算大弓形 $DAB$？",
+        en: "Chord $BD$ is not a diameter — how to split major segment $DAB$?",
       },
       highlight: {
         id: "h-s2-checkpoint",
@@ -240,44 +240,44 @@ export const Q_2023_P2_Q16: LabPrototype = {
       checkpoint: {
         id: "cp-2023-q16-split",
         prompt: {
-          "zh-HK": "動動腦：要算出大圓 $ABCD$ 的大弓形 $DAB$ 面積，最關鍵的一步是甚麼？",
-          en: "Think: what is the key step to find the area of major segment $DAB$?",
+          "zh-HK": "求大弓形 $DAB$ 面積的關鍵一步是甚麼？",
+          en: "Key step for major segment $DAB$?",
         },
         options: [
           {
             id: "opt-semi",
             label: {
-              "zh-HK": "把大弓形 $DAB$ 直接當作大圓半圓計算",
-              en: "Treat major segment $DAB$ directly as a semicircle",
+              "zh-HK": "把大弓形 $DAB$ 當作半圓",
+              en: "Treat $DAB$ as a semicircle",
             },
             correct: false,
             hint: {
-              "zh-HK": "弦 $BD$ 並沒經過大圓圓心，大弓形 $DAB$ 比大圓半圓更大！",
-              en: "Chord $BD$ does not pass through the centre of circle $ABCD$, so major segment $DAB$ is larger than a semicircle!",
+              "zh-HK": "$BD$ 不是大圓直徑，大弓形比半圓更大！",
+              en: "$BD$ is not a diameter, so $DAB$ exceeds a semicircle.",
             },
           },
           {
             id: "opt-chords",
             label: {
-              "zh-HK": "連弦 $AD$ 與 $AB$ 把月牙切成三角形",
-              en: "Join chords $AD$ and $AB$ into triangles",
+              "zh-HK": "連弦 $AD$、$AB$ 切成三角形",
+              en: "Join chords $AD$ and $AB$",
             },
             correct: false,
             hint: {
-              "zh-HK": "陰影邊界是圓弧，只連弦 $AD$、$AB$ 仍無法處理弧邊面積。",
-              en: "The shaded region is bounded by circular arcs, so chords $AD$ and $AB$ alone cannot handle the curved area.",
+              "zh-HK": "陰影邊界是圓弧，連弦無法求弧邊面積。",
+              en: "Chords alone cannot give the curved arc area.",
             },
           },
           {
             id: "opt-centre-radii",
             label: {
-              "zh-HK": "標出大圓圓心 $O$ 並連半徑 $OD$、$OB$",
-              en: "Mark centre $O$ of circle $ABCD$ and join radii $OD$, $OB$",
+              "zh-HK": "標圓心 $O$ 並連半徑 $OD$、$OB$",
+              en: "Mark $O$ and join $OD$, $OB$",
             },
             correct: true,
             hint: {
-              "zh-HK": "答對！標出大圓圓心 $O$ 並連半徑 $OD$、$OB$ 後，大弓形便乾淨拆成「優扇形 $ODAB$ ＋ $\\triangle OBD$」！",
-              en: "Spot on! Marking centre $O$ and joining radii $OD$, $OB$ splits major segment $DAB$ into major sector $ODAB$ plus $\\triangle OBD$!",
+              "zh-HK": "答對！大弓形立刻拆成優扇形 $ODAB$ ＋ $\\triangle OBD$。",
+              en: "Right! That splits $DAB$ into sector $ODAB$ + $\\triangle OBD$.",
             },
           },
         ],
@@ -524,16 +524,16 @@ export const Q_2023_P2_Q16: LabPrototype = {
         ],
         angles: [
           { vertex: "G", arm1: "O1", arm2: "D", tone: "primary", rightAngle: true, radius: 13 },
-          { vertex: "O1", arm1: "D", arm2: "G", tone: "derived", radius: 22, label: "60°", labelOffset: [-10, 4] },
+          { vertex: "O1", arm1: "D", arm2: "G", tone: "derived", radius: 22, label: "60°", labelOffset: [-12, 2] },
         ],
       },
       callout: {
-        custom: { "zh-HK": "直角三角形餘弦比", en: "Cosine ratio in right △" },
+        theorem: { zh: "餘弦三角比", en: "cosine ratio" },
         tone: "derived",
       },
       persistOverlay: {
         angles: [
-          { vertex: "O1", arm1: "D", arm2: "G", tone: "derived", radius: 22, label: "60°", labelOffset: [-10, 4] },
+          { vertex: "O1", arm1: "D", arm2: "G", tone: "derived", radius: 22, label: "60°", labelOffset: [-12, 2] },
         ],
       },
     },
@@ -571,16 +571,16 @@ export const Q_2023_P2_Q16: LabPrototype = {
           { a: "O1", b: "G", tone: "primary" },
         ],
         angles: [
-          { vertex: "O1", arm1: "D", arm2: "G", tone: "primary", radius: 22, label: "60°", labelOffset: [-10, 4] },
-          { vertex: "O1", arm1: "G", arm2: "B", tone: "secondary", radius: 22, label: "60°", labelOffset: [-10, -2] },
+          { vertex: "O1", arm1: "D", arm2: "G", tone: "primary", radius: 22, label: "60°", labelOffset: [-12, 2] },
+          { vertex: "O1", arm1: "G", arm2: "B", tone: "secondary", radius: 22, label: "60°", labelOffset: [-12, -2] },
           { vertex: "O1", arm1: "D", arm2: "B", tone: "derived", radius: 34, reflex: true, label: "240°", labelOffset: [-4, 24] },
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "O1", arm1: "D", arm2: "G", radius: 22, offset: [6, 0] },
-            to: { kind: "angle", vertex: "O1", arm1: "G", arm2: "B", radius: 22, offset: [6, 0] },
+            from: { kind: "angle", vertex: "O1", arm1: "D", arm2: "G", radius: 22, offset: [10, 8] },
+            to: { kind: "angle", vertex: "O1", arm1: "G", arm2: "B", radius: 22, offset: [10, -8] },
             tone: "secondary",
-            curve: 24,
+            curve: 10,
           },
         ],
       },
@@ -635,7 +635,7 @@ export const Q_2023_P2_Q16: LabPrototype = {
         { kind: "angle", vertex: "O1", arm1: "D", arm2: "G" },
       ],
       callout: {
-        custom: { "zh-HK": "優扇形面積公式", en: "Major sector area" },
+        theorem: { zh: "扇形面積公式", en: "Area of sector" },
         tone: "derived",
       },
       persistOverlay: {
@@ -697,7 +697,7 @@ export const Q_2023_P2_Q16: LabPrototype = {
         { kind: "angle", vertex: "O1", arm1: "D", arm2: "B" },
       ],
       callout: {
-        custom: { "zh-HK": "三角形面積公式", en: "Area of △OBD" },
+        theorem: { zh: "三角形面積公式", en: "Area of △" },
         tone: "derived",
       },
       persistOverlay: {
@@ -754,7 +754,7 @@ export const Q_2023_P2_Q16: LabPrototype = {
         { kind: "angle", vertex: "O1", arm1: "D", arm2: "B" },
       ],
       callout: {
-        custom: { "zh-HK": "半圓面積公式", en: "Area of semicircle DEB" },
+        theorem: { zh: "半圓面積公式", en: "Area of semicircle" },
         tone: "secondary",
       },
       persistOverlay: {

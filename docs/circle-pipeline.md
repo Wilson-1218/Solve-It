@@ -84,11 +84,11 @@
 - [x] `[DONE]` `dse-2022-p2-q22`（Type C · Ans **C**: $728\text{ cm}$）· 直角三角形＋圓內接四邊形反角相似／畢氏求邊長
 
 ### Wave B2-W2｜圓與扇形／弓形陰影面積及長度 Type C P2（5 題 · `sectors` & `customBaseOps` 已就緒）
-- [ ] `[TODO]` `dse-2020-p2-q22`（Type C · Ans **C**: $7\text{ cm}$）· 半圓直徑＋畢氏定理求直徑＋三角比 $5\sqrt{5}\sin 40^{\circ}$
-- [ ] `[TODO]` `dse-2015-p2-q40`（Type C · Ans **C**: $6\text{ cm}$）· 雙切線等長＋直徑垂直＋畢氏定理＋直角相似／圓冪求直徑
-- [ ] `[TODO]` `dse-2023-p2-q16`（Type C · Ans **D**: $540\text{ cm}^2$）· **雙圓交疊 (`O1`, `G`)**＋垂徑定理＋扇形減三角形陰影面積（`sectors`）
-- [ ] `[TODO]` `dse-2012-p2-q21`（Type C · Ans **D**: $12\pi + 9\sqrt{3}$）· 半圓減弓形（等邊三角形＋$60^{\circ}$ 扇形）陰影面積（`sectors`）
-- [ ] `[TODO]` `dse-2015-p2-q21`（Type C · Ans **B**: $72\text{ cm}^2$）· 無附圖補畫正交直徑圓計算直角三角形面積（`customBaseOps`）
+- [x] `[DONE]` `dse-2020-p2-q22`（Type C · Ans **C**: $7\text{ cm}$）· 半圓直徑＋畢氏定理求直徑＋三角比 $5\sqrt{5}\sin 40^{\circ}$
+- [x] `[DONE]` `dse-2015-p2-q40`（Type C · Ans **C**: $6\text{ cm}$）· 雙切線等長＋直徑垂直＋畢氏定理＋直角相似／圓冪求直徑
+- [x] `[DONE]` `dse-2023-p2-q16`（Type C · Ans **D**: $540\text{ cm}^2$）· **雙圓交疊 (`O1`, `G`)**＋垂徑定理＋扇形減三角形陰影面積（`sectors`）
+- [x] `[DONE]` `dse-2012-p2-q21`（Type C · Ans **D**: $12\pi + 9\sqrt{3}$）· 半圓減弓形（等邊三角形＋$60^{\circ}$ 扇形）陰影面積（`sectors`）
+- [x] `[DONE]` `dse-2015-p2-q21`（Type C · Ans **B**: $72\text{ cm}^2$）· 無附圖補畫正交直徑圓計算直角三角形面積（`customBaseOps`）
 
 ### Wave B2-W3｜Paper 1 單題與雙小題證明／計算（5 題 · Type A/C P1）
 - [ ] `[TODO]` `dse-2023-p1-q7`（Type A · P1 single）· 直徑半圓直角＋外角＋同弓形求雙角（$\angle RQS=27^{\circ},\angle PQS=63^{\circ}$）

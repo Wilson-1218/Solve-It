@@ -77,11 +77,11 @@
 > **開工就緒**：`sectors`、Paper 1 無 MC 結論卡（`partTag` + `finalAnswers`）與 `customBaseOps` 已全部完成開發與測試，Batch 2 四個小波皆可按順序直接啟動。
 
 ### Wave B2-W1｜Type B 收尾 ＋ 雙圓求角 ＋ 現有圖型 Type C P2（5 題）
-- [ ] `[TODO]` `dse-2018-p2-q22`（Type B · Ans **B**: $28^{\circ}$）· $BD=DE$ 等腰＋外角弧差推等弧聯立
-- [ ] `[TODO]` `dse-2017-p2-q21`（Type B · Ans **C**: $40^{\circ}$）· 直徑半圓弧 $180^{\circ}$＋等弦 $BC=CD$ 換弧
-- [ ] `[TODO]` `dse-2015-p2-q20`（Type B · Ans **C**: $61^{\circ}$）· 直徑半圓弧＋等弦換算圓周角
-- [ ] `[TODO]` `dse-2020-p2-q39`（Type E · Ans **A**: $55^{\circ}$）· **雙圓公切線 (`O1`, `O2`)**＋交錯弓形跨圓傳遞角度
-- [ ] `[TODO]` `dse-2022-p2-q22`（Type C · Ans **C**: $728\text{ cm}$）· 直角三角形＋圓內接四邊形反角相似／畢氏求邊長
+- [x] `[DONE]` `dse-2018-p2-q22`（Type B · Ans **B**: $28^{\circ}$）· $BD=DE$ 等腰＋外角弧差推等弧聯立
+- [x] `[DONE]` `dse-2017-p2-q21`（Type B · Ans **C**: $40^{\circ}$）· 直徑半圓弧 $180^{\circ}$＋等弦 $BC=CD$ 換弧
+- [x] `[DONE]` `dse-2015-p2-q20`（Type B · Ans **C**: $61^{\circ}$）· 直徑半圓弧＋等弦換算圓周角
+- [x] `[DONE]` `dse-2020-p2-q39`（Type E · Ans **A**: $55^{\circ}$）· **雙圓公切線 (`O1`, `O2`)**＋交錯弓形跨圓傳遞角度
+- [x] `[DONE]` `dse-2022-p2-q22`（Type C · Ans **C**: $728\text{ cm}$）· 直角三角形＋圓內接四邊形反角相似／畢氏求邊長
 
 ### Wave B2-W2｜圓與扇形／弓形陰影面積及長度 Type C P2（5 題 · `sectors` & `customBaseOps` 已就緒）
 - [ ] `[TODO]` `dse-2020-p2-q22`（Type C · Ans **C**: $7\text{ cm}$）· 半圓直徑＋畢氏定理求直徑＋三角比 $5\sqrt{5}\sin 40^{\circ}$

@@ -191,8 +191,8 @@ export const Q_2012_P1_Q8: LabPrototype = {
         en: "Start with (a): intersecting chords $AC$ and $BD$ form bow-tie triangles $\\triangle AED$ and $\\triangle BEC$ with given sides $8$, $20$, $15\\,\\mathrm{cm}$ and target $AE$!",
       },
       formula: {
-        "zh-HK": "$BE = 8,\\; CE = 20,\\; DE = 15 \\implies \\text{鎖定 } \\triangle AED \\text{ 與 } \\triangle BEC$",
-        en: "$BE = 8,\\; CE = 20,\\; DE = 15 \\implies \\text{focus on } \\triangle AED \\text{ and } \\triangle BEC$",
+        "zh-HK": "$BE = 8,\\; CE = 20,\\; DE = 15 \\quad (\\triangle AED,\\; \\triangle BEC)$",
+        en: "$BE = 8,\\; CE = 20,\\; DE = 15 \\quad (\\triangle AED,\\; \\triangle BEC)$",
       },
       highlight: {
         id: "h-s1-spot-bow-tie",
@@ -388,8 +388,8 @@ export const Q_2012_P1_Q8: LabPrototype = {
         en: "Step 2 ((a)): With vertically opposite $\\angle AED = \\angle BEC$, all three angle pairs match, so $\\triangle AED \\sim \\triangle BEC$ ($A\\leftrightarrow B$, $E\\leftrightarrow E$, $D\\leftrightarrow C$)!",
       },
       formula: {
-        "zh-HK": "$\\triangle AED \\sim \\triangle BEC \\quad (\\mathrm{AAA})$",
-        en: "$\\triangle AED \\sim \\triangle BEC \\quad (\\mathrm{AAA})$",
+        "zh-HK": "$\\angle EAD = \\angle EBC,\\; \\angle EDA = \\angle ECB,\\; \\angle AED = \\angle BEC \\implies \\triangle AED \\sim \\triangle BEC\\;(\\mathrm{AAA})$",
+        en: "$\\angle EAD = \\angle EBC,\\; \\angle EDA = \\angle ECB,\\; \\angle AED = \\angle BEC \\implies \\triangle AED \\sim \\triangle BEC\\;(\\mathrm{AAA})$",
       },
       highlight: {
         id: "h-f2-similar-triangles",

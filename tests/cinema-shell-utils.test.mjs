@@ -3,13 +3,19 @@ import fs from "node:fs";
 import test from "node:test";
 import {
   areCheckpointLabelsEquivalent,
+  extractMajorPartKey,
   extractTargetSummary,
+  formatCinemaFormulaLines,
   formatLockNotice,
   getOnboardingTourCopy,
   normalizeChoiceText,
+  normalizeFormulaParens,
   resolveFinalAnswerItems,
+  splitStemSegmentsBySubparts,
+  stripLeadingPunctuationSpace,
 } from "../lib/lab/cinema-shell-utils.ts";
 import { LAB_PROTOTYPES } from "../lib/lab/prototypes.ts";
+import { renderCinemaRichMathHtml } from "../lib/math/rich-math.ts";
 
 test("normalizeChoiceText strips both ASCII period and Chinese full stop 。 cleanly", () => {
   assert.equal(normalizeChoiceText("$1:2$。"), "$1:2$");
@@ -144,4 +150,84 @@ test("getOnboardingTourCopy interpolates dynamic stage names and keeps EN 0 CJK"
   assert.equal(enCopy.finishLabel, "Start Solving ▶");
   assert.equal(/[\u3400-\u9fff]/.test(JSON.stringify(enCopy)), false);
 });
+
+test("splitStemSegmentsBySubparts splits all multi-part Paper 1 stems cleanly while keeping single-part stems unified", () => {
+  const byId = Object.fromEntries(LAB_PROTOTYPES.map((p) => [p.id, p]));
+  const multiIds = [
+    "dse-2017-p1-q10",
+    "dse-2020-p1-q18",
+    "dse-2019-p1-q13",
+    "dse-2012-p1-q8",
+    "dse-2018-p1-q19",
+    "dse-2016-p1-q20",
+  ];
+  for (const id of multiIds) {
+    const proto = byId[id];
+    assert.ok(proto, `${id} exists`);
+    for (const loc of ["zh-HK", "en"]) {
+      const split = splitStemSegmentsBySubparts(proto.stemSegments, loc);
+      assert.equal(split.parts.length, 2, `${id} [${loc}] splits into (a) and (b)`);
+      assert.equal(split.parts[0].label, "(a)");
+      assert.equal(split.parts[1].label, "(b)");
+      assert.ok(split.introSegments.length >= 1, `${id} [${loc}] retains shared premise`);
+      assert.ok(split.parts[0].segments.some((s) => s.isTarget), `${id} [${loc}] (a) keeps target`);
+      assert.ok(split.parts[1].segments.some((s) => s.isTarget), `${id} [${loc}] (b) keeps target`);
+      // Intro must not start or contain dangling (a) / (b) markers
+      const introStr = split.introSegments.map((s) => s.text[loc]).join("");
+      assert.equal(/\(a\)|\(b\)/.test(introStr), false, `${id} [${loc}] intro free of (a)/(b)`);
+    }
+  }
+
+  // Single-part MC and single-goal P1 stems stay unified
+  for (const singleId of ["dse-2026-p2-q38", "dse-2023-p1-q7"]) {
+    const split = splitStemSegmentsBySubparts(byId[singleId].stemSegments, "en");
+    assert.equal(split.parts.length, 0);
+  }
+
+  assert.equal(extractMajorPartKey("(a)"), "a");
+  assert.equal(extractMajorPartKey("(b)(ii)"), "b");
+  assert.equal(extractMajorPartKey(undefined), null);
+});
+
+test("stripLeadingPunctuationSpace & normalizeFormulaParens remove punctuation and paren gaps", () => {
+  assert.equal(stripLeadingPunctuationSpace(" , $OQ$"), ", $OQ$");
+  assert.equal(stripLeadingPunctuationSpace(" ；若"), "；若");
+  assert.equal(normalizeFormulaParens("( SSS ) and （ 已證 ）"), "(SSS) and （已證）");
+  assert.equal(
+    normalizeFormulaParens("$\\triangle OPS \\cong \\triangle ORS\\;(\\text{ SSS })$"),
+    "$\\triangle OPS \\cong \\triangle ORS\\;(\\text{SSS})$",
+  );
+});
+
+test("formatCinemaFormulaLines & renderCinemaRichMathHtml enforce 2-layer derivation and no mid-term CJK break", () => {
+  const s1Lines = formatCinemaFormulaLines(
+    "$OP = OR,\\; PS = RS,\\; OS = OS \\implies \\triangle OPS \\cong \\triangle ORS\\;(\\text{SSS})$",
+  );
+  assert.deepEqual(s1Lines, [
+    "$OP = OR,\\; PS = RS,\\; OS = OS$",
+    "$\\implies \\triangle OPS \\cong \\triangle ORS\\;(\\text{SSS})$",
+  ]);
+
+  // Short single-condition formula stays compact on 1 line
+  const shortLines = formatCinemaFormulaLines("$OB = OC \\implies \\angle OCB = \\angle OBC = 50^{\\circ}$");
+  assert.equal(shortLines.length, 1);
+
+  // Check renderCinemaRichMathHtml preserves (SSS) inside KaTeX without "( SSS )" and wraps plain CJK terms
+  const html = renderCinemaRichMathHtml(s1Lines[1], { protectChineseTerms: true });
+  assert.equal(/\(\s+SSS|\bSSS\s+\)/.test(html), false);
+  const proseHtml = renderCinemaRichMathHtml("三邊相等 ( SSS ) 與 等腰三角形底角", {
+    protectChineseTerms: true,
+  });
+  assert.match(proseHtml, /class="whitespace-nowrap">三邊相等<\/span>/);
+  assert.match(proseHtml, /class="whitespace-nowrap">\(SSS\)<\/span>/);
+  assert.match(proseHtml, /class="whitespace-nowrap">等腰三角形底角<\/span>/);
+  assert.equal(/[\u3400-\u9fff]/.test(renderCinemaRichMathHtml(s1Lines[1], { protectChineseTerms: true }).replace(/三邊相等/, "")), false);
+
+  // Verify Q_2017_P1_Q10 s1-part-a-plan contains explicit congruence conclusion after implies
+  const q17 = LAB_PROTOTYPES.find((p) => p.id === "dse-2017-p1-q10");
+  assert.ok(q17);
+  assert.match(q17.frames[0].formula["zh-HK"], /\\implies\s*\\triangle OPS \\cong \\triangle ORS/);
+  assert.match(q17.frames[0].formula.en, /\\implies\s*\\triangle OPS \\cong \\triangle ORS/);
+});
+
 

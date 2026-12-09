@@ -103,6 +103,64 @@ export function renderRichMathHtml(text: string) {
   return parts.join("");
 }
 
+function normalizeCinemaParens(text: string): string {
+  return String(text || "")
+    .replace(/(?<![\\a-zA-Z])\(\s+/g, "(")
+    .replace(/\s+(?<!\\)\)/g, ")")
+    .replace(/（\s+/g, "（")
+    .replace(/\s+）/g, "）")
+    .replace(
+      /\((?:\\[,;!~]|\s)*(\\(?:text|mathrm)\{)\s*([^}]+?)\s*\}(?:\\[,;!~]|\s)*\)/g,
+      "($1$2})",
+    );
+}
+
+const CINEMA_ATOMIC_TOKEN_RE =
+  /(\((?:SSS|SAS|ASA|AAS|RHS|AAA)\)|（[\u3400-\u9fffA-Za-z0-9]{1,14}）|[\u3400-\u9fff]{2,14}|\d+(?:\.\d+)?\s*cm²)/g;
+
+function escapeCinemaPlainText(text: string, protectChineseTerms: boolean): string {
+  if (!protectChineseTerms) return escapeText(text);
+  return text
+    .split(CINEMA_ATOMIC_TOKEN_RE)
+    .map((part, idx) => {
+      if (!part) return "";
+      if (idx % 2 === 1) {
+        const cleaned = part.replace(/\s+cm²$/, " cm²");
+        return `<span class="whitespace-nowrap">${escapeText(cleaned)}</span>`;
+      }
+      return escapeText(part);
+    })
+    .join("");
+}
+
+/**
+ * Direct Cinema formula/prose HTML renderer.
+ * Unlike `renderStepProseHtml`, this never pulls `\text{...}` out of KaTeX or
+ * adds spaces inside parentheses like `( SSS )`. When `protectChineseTerms` is
+ * true, CJK geometric phrases and congruence/similarity reasons stay unbreakable.
+ */
+export function renderCinemaRichMathHtml(
+  text: string,
+  options?: { protectChineseTerms?: boolean },
+): string {
+  const cleaned = normalizeCinemaParens(text);
+  if (!cleaned) return "";
+  const protect = Boolean(options?.protectChineseTerms);
+  const parts: string[] = [];
+  let last = 0;
+  for (const span of mathSpans(cleaned)) {
+    parts.push(escapeCinemaPlainText(cleaned.slice(last, span.start), protect));
+    const token = span.token;
+    if (token.startsWith("$$")) parts.push(renderTex(token.slice(2, -2), true));
+    else if (token.startsWith("\\[")) parts.push(renderTex(token.slice(2, -2), true));
+    else if (token.startsWith("\\(")) parts.push(renderTex(token.slice(2, -2), false));
+    else parts.push(renderTex(token.slice(1, -1), false));
+    last = span.end;
+  }
+  parts.push(escapeCinemaPlainText(cleaned.slice(last), protect));
+  return parts.join("");
+}
+
 const PROSE_BREAKS = ["Therefore, ", "Thus, ", ". Then ", ", so ", " and ", "Let "];
 
 export type MarkingPiece = { type: "text" | "math"; body: string };

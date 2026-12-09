@@ -29,46 +29,37 @@ import type { BankQuestion } from "@/lib/bank/types";
 import { buildCinemaCallout } from "@/lib/lab/callout-utils";
 import {
   areCheckpointLabelsEquivalent,
+  extractMajorPartKey,
   extractTargetSummary,
+  formatCinemaFormulaLines,
   formatLockNotice,
   normalizeChoiceText,
   resolveFinalAnswerItems,
+  splitStemSegmentsBySubparts,
+  stripLeadingPunctuationSpace,
   type LockNoticeKey,
 } from "@/lib/lab/cinema-shell-utils";
 import { extractAllowedGivenNumbers } from "@/lib/lab/highlight-sanitize";
 import type { QaIssueContext } from "@/lib/lab/qa-store";
-import type { CinemaFrame, LabPrototype } from "@/lib/lab/types";
+import type { CinemaFrame, CinemaStemSegment, LabPrototype } from "@/lib/lab/types";
+import { renderCinemaRichMathHtml } from "@/lib/math/rich-math";
 import { cn } from "@/lib/utils";
 
-/** Render KaTeX inline math seamlessly (falling back to clean Unicode if no TeX delimiters). */
-function CinemaFormulaText({ text }: { text: string }) {
-  if (/\$|\\\(|\\\[/.test(text)) {
-    return <RichMathText text={text} />;
-  }
-  const tokens = text.split(/(△|\b\d+(?:\.\d+)?\s*cm²)/g);
+/** Render Cinema KaTeX & prose cleanly without splitting `(SSS)` or breaking CJK geometric phrases. */
+function CinemaFormulaText({
+  text,
+  protectChineseTerms = false,
+}: {
+  text: string;
+  protectChineseTerms?: boolean;
+}) {
+  const html = renderCinemaRichMathHtml(text, { protectChineseTerms });
+  if (!html) return null;
   return (
-    <>
-      {tokens.map((tok, i) => {
-        if (tok === "△") {
-          return (
-            <span
-              key={i}
-              className="inline-block text-[1.22em] leading-none font-normal align-[-0.04em]"
-            >
-              △
-            </span>
-          );
-        }
-        if (/cm²$/.test(tok)) {
-          return (
-            <span key={i} className="whitespace-nowrap">
-              {tok.replace(/\s+cm²$/, " cm²")}
-            </span>
-          );
-        }
-        return <span key={i}>{tok}</span>;
-      })}
-    </>
+    <span
+      className={cn(protectChineseTerms && "cinema-formula")}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 }
 
@@ -227,6 +218,28 @@ export function GuidedQuestionView({
     activeCheckpoint && !solvedCheckpoints[activeCheckpoint.id] && !qaMode,
   );
   const reachedFinalFrame = frameNo >= totalFrames;
+
+  const stemLayout = useMemo(
+    () => splitStemSegmentsBySubparts(prototype.stemSegments, stemLocale),
+    [prototype.stemSegments, stemLocale],
+  );
+  const activeMajorPart = useMemo(
+    () => (currentFrame ? extractMajorPartKey(currentFrame.partTag) : null),
+    [currentFrame],
+  );
+  const lastSolveAFrameNo = useMemo(() => {
+    let last = 0;
+    for (let i = 0; i < frames.length; i += 1) {
+      if (frames[i].phase === "solve" && extractMajorPartKey(frames[i].partTag) === "a") {
+        last = i + 1;
+      }
+    }
+    return last;
+  }, [frames]);
+  const showPartACompleted =
+    activeMajorPart === "b" &&
+    (currentFrame?.phase === "solve" ||
+      (lastSolveAFrameNo > 0 && maxReachedFrameNo >= lastSolveAFrameNo));
 
   const goToFrame = useCallback(
     (target: number) => {
@@ -648,46 +661,157 @@ export function GuidedQuestionView({
               </span>
             </div>
 
-            <p
-              data-testid="cinema-stem"
-              data-tour="question-stem"
-              className="mt-0.5 text-[13px] leading-[1.48] text-slate-900 sm:text-[13.5px]"
-            >
-              {prototype.stemSegments.map((seg, idx) => {
-                const hoverKey = seg.isTarget ? "__target__" : seg.givenId;
-                const text = seg.text[stemLocale];
-                if (!hoverKey) {
-                  if (!/\$|\\\(|\\\[/.test(text)) {
-                    return <Fragment key={idx}>{text}</Fragment>;
+            {(() => {
+              const renderStemSegments = (
+                segments: CinemaStemSegment[],
+                suppressTargetStyle = false,
+              ) =>
+                segments.map((seg, idx) => {
+                  const hoverKey = seg.isTarget ? "__target__" : seg.givenId;
+                  const prevSeg = idx > 0 ? segments[idx - 1] : null;
+                  const prevHighlighted = Boolean(prevSeg?.isTarget || prevSeg?.givenId);
+                  const nextSeg = idx + 1 < segments.length ? segments[idx + 1] : null;
+                  const nextTextRaw = nextSeg ? nextSeg.text[stemLocale] : "";
+                  const nextStartsPunct = /^\s*[,.;:?!，。；：？！）)]/.test(nextTextRaw);
+
+                  let text = seg.text[stemLocale];
+                  if (!hoverKey && prevHighlighted) {
+                    text = stripLeadingPunctuationSpace(text);
                   }
-                  return <RichMathText key={idx} text={text} />;
-                }
-                const active = stemHoverId === hoverKey;
+                  if (!hoverKey) {
+                    if (!/\$|\\\(|\\\[/.test(text)) {
+                      return <Fragment key={idx}>{text}</Fragment>;
+                    }
+                    return <CinemaFormulaText key={idx} text={text} />;
+                  }
+
+                  const active = stemHoverId === hoverKey;
+                  const showTargetHighlight = Boolean(seg.isTarget && !suppressTargetStyle);
+                  if (seg.isTarget && suppressTargetStyle) {
+                    return (
+                      <span key={idx} className="font-medium text-slate-600">
+                        <CinemaFormulaText text={text} />
+                      </span>
+                    );
+                  }
+
+                  return (
+                    <span
+                      key={idx}
+                      tabIndex={0}
+                      data-stem-given={hoverKey}
+                      data-punct-flush={nextStartsPunct ? "true" : undefined}
+                      onMouseEnter={() => setStemHoverId(hoverKey)}
+                      onMouseLeave={() => setStemHoverId(null)}
+                      onFocus={() => setStemHoverId(hoverKey)}
+                      onBlur={() => setStemHoverId(null)}
+                      className={cn(
+                        "cursor-pointer rounded py-[1px] transition-colors [box-decoration-break:clone]",
+                        nextStartsPunct ? "pl-[2px] pr-0" : "px-[2px]",
+                        showTargetHighlight
+                          ? active
+                            ? cn(
+                                "bg-[#ffe4e6] font-semibold text-[#be123c] underline decoration-[#e11d48] decoration-wavy underline-offset-3",
+                                text.length <= 36 && "sm:whitespace-nowrap",
+                              )
+                            : cn(
+                                "bg-[#fff1f2] font-semibold text-[#be123c] underline decoration-[#e11d48]/60 decoration-wavy underline-offset-3 hover:bg-[#ffe4e6]",
+                                text.length <= 36 && "sm:whitespace-nowrap",
+                              )
+                          : active
+                            ? "bg-blue-100 text-blue-950"
+                            : "bg-blue-50/85 underline decoration-blue-400/50 decoration-dotted underline-offset-3 hover:bg-blue-100/90",
+                      )}
+                    >
+                      <CinemaFormulaText text={text} />
+                    </span>
+                  );
+                });
+
+              if (stemLayout.parts.length >= 2) {
+                const bothPartsShort =
+                  stemLayout.parts.length === 2 &&
+                  stemLayout.parts.every(
+                    (p) => p.segments.map((s) => s.text[stemLocale]).join("").length <= 38,
+                  );
                 return (
-                  <span
-                    key={idx}
-                    tabIndex={0}
-                    data-stem-given={hoverKey}
-                    onMouseEnter={() => setStemHoverId(hoverKey)}
-                    onMouseLeave={() => setStemHoverId(null)}
-                    onFocus={() => setStemHoverId(hoverKey)}
-                    onBlur={() => setStemHoverId(null)}
-                    className={cn(
-                      "mx-[1px] cursor-pointer rounded px-1 py-0.5 transition-colors [box-decoration-break:clone]",
-                      seg.isTarget
-                        ? active
-                          ? "bg-[#ffe4e6] font-semibold text-[#be123c] underline decoration-[#e11d48] decoration-wavy underline-offset-3 sm:whitespace-nowrap"
-                          : "bg-[#fff1f2] font-semibold text-[#be123c] underline decoration-[#e11d48]/60 decoration-wavy underline-offset-3 hover:bg-[#ffe4e6] sm:whitespace-nowrap"
-                        : active
-                          ? "bg-blue-100 text-blue-950"
-                          : "bg-blue-50/85 underline decoration-blue-400/50 decoration-dotted underline-offset-3 hover:bg-blue-100/90",
-                    )}
-                  >
-                    <RichMathText text={text} />
-                  </span>
+                  <div data-tour="question-stem" className="mt-0.5 space-y-0.5">
+                    <p
+                      data-testid="cinema-stem"
+                      className="text-[12.5px] leading-[1.38] text-slate-900 sm:text-[13px]"
+                    >
+                      {renderStemSegments(stemLayout.introSegments, false)}
+                    </p>
+                    <div
+                      data-testid="cinema-p1-subparts"
+                      className={cn(
+                        bothPartsShort
+                          ? "grid grid-cols-1 gap-x-4 gap-y-0.5 sm:grid-cols-2"
+                          : "flex flex-col gap-0.5",
+                      )}
+                    >
+                      {stemLayout.parts.map((part) => {
+                        const isDimmed =
+                          activeMajorPart !== null && activeMajorPart !== part.partKey;
+                        const isDoneA = part.partKey === "a" && showPartACompleted;
+                        return (
+                          <div
+                            key={part.partKey}
+                            data-testid={`p1-subpart-${part.partKey}`}
+                            data-part-active={
+                              activeMajorPart === null || activeMajorPart === part.partKey
+                                ? "true"
+                                : "false"
+                            }
+                            className={cn(
+                              "flex items-baseline gap-1.5 text-[12.5px] leading-[1.36] transition-opacity sm:text-[13px]",
+                              isDimmed
+                                ? isDoneA
+                                  ? "opacity-60"
+                                  : "opacity-45"
+                                : "text-slate-900",
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "inline-flex shrink-0 items-center gap-0.5 font-bold",
+                                isDoneA
+                                  ? "text-emerald-700"
+                                  : activeMajorPart === part.partKey
+                                    ? "text-slate-950"
+                                    : "text-slate-800",
+                              )}
+                            >
+                              <span>{part.label}</span>
+                              {isDoneA ? (
+                                <CheckCircle2
+                                  data-testid="p1-part-a-done-check"
+                                  className="size-3.5 text-emerald-600"
+                                  aria-hidden="true"
+                                />
+                              ) : null}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              {renderStemSegments(part.segments, isDimmed)}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
-              })}
-            </p>
+              }
+
+              return (
+                <p
+                  data-testid="cinema-stem"
+                  data-tour="question-stem"
+                  className="mt-0.5 text-[13px] leading-[1.48] text-slate-900 sm:text-[13.5px]"
+                >
+                  {renderStemSegments(prototype.stemSegments, false)}
+                </p>
+              );
+            })()}
           </div>
         </div>
 
@@ -1288,9 +1412,15 @@ export function GuidedQuestionView({
                   ) : currentFrame.formula ? (
                     <div
                       data-testid="cinema-formula-line"
-                      className="rounded-lg border border-slate-200/80 bg-slate-50/85 px-3 py-2 text-[14px] leading-relaxed text-slate-950"
+                      className="space-y-1 overflow-x-hidden rounded-lg border border-slate-200/80 bg-slate-50/85 px-3 py-2 text-[14px] leading-relaxed text-slate-950"
                     >
-                      <CinemaFormulaText text={currentFrame.formula[explainLocale]} />
+                      {formatCinemaFormulaLines(currentFrame.formula[explainLocale]).map(
+                        (line, idx) => (
+                          <div key={idx} className="leading-snug">
+                            <CinemaFormulaText text={line} protectChineseTerms />
+                          </div>
+                        ),
+                      )}
                     </div>
                   ) : null}
                 </div>
@@ -1327,7 +1457,7 @@ export function GuidedQuestionView({
                           </span>
                         ) : null}
                         <span className="min-w-0 text-emerald-950">
-                          <CinemaFormulaText text={item.text} />
+                          <CinemaFormulaText text={item.text} protectChineseTerms />
                         </span>
                       </div>
                     ))}
@@ -1704,8 +1834,14 @@ export function GuidedQuestionView({
                       ) : null}
                     </div>
                     {frame.formula ? (
-                      <div className="mt-1 text-[14px] text-slate-950">
-                        <CinemaFormulaText text={frame.formula[explainLocale]} />
+                      <div className="mt-1 space-y-0.5 text-[14px] text-slate-950">
+                        {formatCinemaFormulaLines(frame.formula[explainLocale]).map(
+                          (line, lIdx) => (
+                            <div key={lIdx} className="leading-snug">
+                              <CinemaFormulaText text={line} protectChineseTerms />
+                            </div>
+                          ),
+                        )}
                       </div>
                     ) : null}
                   </li>

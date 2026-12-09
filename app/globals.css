@@ -154,6 +154,16 @@
   }
 }
 
+.cinema-formula .katex {
+  white-space: normal;
+  font-size: 1em;
+}
+
+.cinema-formula .katex .mord.text,
+.cinema-formula .katex .cjk_fallback {
+  white-space: nowrap;
+}
+
 header,
 footer {
   background-color: var(--background);

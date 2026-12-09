@@ -217,8 +217,8 @@ export const Q_2017_P1_Q10: LabPrototype = {
         en: "Start with (a): to prove $\\triangle OPS \\cong \\triangle ORS$, inspect their sides — given $OP = OR$, $PS = RS$, plus common side $OS$ give all three pairs!",
       },
       formula: {
-        "zh-HK": "$OP = OR,\\; PS = RS,\\; OS = OS \\implies \\text{三邊相等（SSS）}$",
-        en: "$OP = OR,\\; PS = RS,\\; OS = OS \\implies \\mathrm{SSS}$",
+        "zh-HK": "$OP = OR,\\; PS = RS,\\; OS = OS \\implies \\triangle OPS \\cong \\triangle ORS\\;(\\text{SSS})$",
+        en: "$OP = OR,\\; PS = RS,\\; OS = OS \\implies \\triangle OPS \\cong \\triangle ORS\\;(\\mathrm{SSS})$",
       },
       highlight: {
         id: "h-s1-part-a-plan",

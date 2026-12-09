@@ -1,5 +1,5 @@
 import type { BankQuestion } from "../bank/types.ts";
-import type { LabPrototype } from "./types.ts";
+import type { CinemaStemSegment, LabPrototype } from "./types.ts";
 
 export type LockNoticeKey = "checkpoint_first" | "setup_complete" | "pick_option";
 
@@ -265,3 +265,258 @@ export function getOnboardingTourCopy(
     ],
   };
 }
+
+export type StemSubpartBucket = {
+  partKey: "a" | "b" | "c";
+  label: string;
+  segments: CinemaStemSegment[];
+};
+
+export type SplitStemResult = {
+  introSegments: CinemaStemSegment[];
+  parts: StemSubpartBucket[];
+};
+
+/**
+ * Extract major subpart key (`"a" | "b" | "c"`) from `frame.partTag`
+ * such as `"(a)"`, `"(b)"`, `"(b)(i)"`, or `"(b)(ii)"`.
+ */
+export function extractMajorPartKey(partTag?: string | null): "a" | "b" | "c" | null {
+  if (!partTag) return null;
+  const m = String(partTag).match(/\(([a-c])\)/i);
+  return m ? (m[1].toLowerCase() as "a" | "b" | "c") : null;
+}
+
+const SUBPART_MARKER_RE = /(?:^|(?<=[\s.。:：;；]))\(([a-c])\)\s*/g;
+
+function pushSubpartTextSegment(
+  target: CinemaStemSegment[],
+  template: CinemaStemSegment,
+  locale: "zh-HK" | "en",
+  value: string,
+) {
+  if (!value) return;
+  target.push({
+    ...template,
+    text: {
+      ...template.text,
+      [locale]: value,
+    },
+  });
+}
+
+function trimTrailingSpaceSegment(segments: CinemaStemSegment[], locale: "zh-HK" | "en") {
+  while (segments.length > 0) {
+    const last = segments[segments.length - 1];
+    const trimmed = last.text[locale].replace(/\s+$/, "");
+    if (!trimmed) {
+      segments.pop();
+      continue;
+    }
+    if (trimmed !== last.text[locale]) {
+      segments[segments.length - 1] = {
+        ...last,
+        text: { ...last.text, [locale]: trimmed },
+      };
+    }
+    break;
+  }
+}
+
+/**
+ * Split multi-part Paper 1 `stemSegments` into shared premise (`introSegments`)
+ * plus structured `(a)`, `(b)` subpart rows while preserving `givenId` and `isTarget`.
+ * Returns `parts: []` for single-part MC / single-goal P1 stems.
+ */
+export function splitStemSegmentsBySubparts(
+  stemSegments: CinemaStemSegment[],
+  locale: "zh-HK" | "en",
+): SplitStemResult {
+  const fullText = stemSegments.map((s) => s.text[locale]).join("");
+  if (!/\(a\)/.test(fullText) || !/\(b\)/.test(fullText)) {
+    return { introSegments: stemSegments, parts: [] };
+  }
+
+  const introSegments: CinemaStemSegment[] = [];
+  const parts: StemSubpartBucket[] = [];
+  let activeBucket: CinemaStemSegment[] = introSegments;
+  let needTrimLeadingSpace = false;
+
+  for (const seg of stemSegments) {
+    let raw = seg.text[locale];
+    if (needTrimLeadingSpace && !seg.givenId && !seg.isTarget) {
+      raw = raw.replace(/^\s+/, "");
+    }
+    needTrimLeadingSpace = false;
+
+    const matches = [...raw.matchAll(SUBPART_MARKER_RE)];
+    if (matches.length === 0) {
+      pushSubpartTextSegment(activeBucket, seg, locale, raw);
+      continue;
+    }
+
+    let cursor = 0;
+    for (const m of matches) {
+      const idx = m.index ?? 0;
+      const before = raw.slice(cursor, idx);
+      if (before) {
+        pushSubpartTextSegment(activeBucket, seg, locale, before);
+      }
+      trimTrailingSpaceSegment(activeBucket, locale);
+
+      const key = m[1].toLowerCase() as "a" | "b" | "c";
+      let bucket = parts.find((p) => p.partKey === key);
+      if (!bucket) {
+        bucket = { partKey: key, label: `(${key})`, segments: [] };
+        parts.push(bucket);
+      }
+      activeBucket = bucket.segments;
+      cursor = idx + m[0].length;
+    }
+
+    const tail = raw.slice(cursor).replace(/^\s+/, "");
+    if (tail) {
+      pushSubpartTextSegment(activeBucket, seg, locale, tail);
+    } else if (activeBucket.length === 0) {
+      needTrimLeadingSpace = true;
+    }
+  }
+
+  trimTrailingSpaceSegment(introSegments, locale);
+  for (const p of parts) {
+    trimTrailingSpaceSegment(p.segments, locale);
+  }
+
+  if (parts.length < 2) {
+    return { introSegments: stemSegments, parts: [] };
+  }
+  return { introSegments, parts };
+}
+
+/**
+ * Strip accidental leading spaces before English/Chinese punctuation marks
+ * immediately following an inline highlight chip (`OR ,` -> `OR,`).
+ */
+export function stripLeadingPunctuationSpace(text: string): string {
+  return String(text || "").replace(/^\s+([,.;:?!，。；：？！）)])/, "$1");
+}
+
+/**
+ * Clean inner spaces inside ASCII/CJK parentheses without touching `\(` / `\)`.
+ */
+export function normalizeFormulaParens(raw: string): string {
+  return String(raw || "")
+    .replace(/(?<![\\a-zA-Z])\(\s+/g, "(")
+    .replace(/\s+(?<!\\)\)/g, ")")
+    .replace(/（\s+/g, "（")
+    .replace(/\s+）/g, "）")
+    .replace(
+      /\((?:\\[,;!~]|\s)*(\\(?:text|mathrm)\{)\s*([^}]+?)\s*\}(?:\\[,;!~]|\s)*\)/g,
+      "($1$2})",
+    );
+}
+
+function findTopLevelArrowIndices(innerMath: string): Array<{ index: number; length: number }> {
+  const hits: Array<{ index: number; length: number }> = [];
+  let depth = 0;
+  for (let i = 0; i < innerMath.length; i += 1) {
+    const ch = innerMath[i];
+    if (ch === "\\" && (innerMath[i + 1] === "{" || innerMath[i + 1] === "}")) {
+      i += 1;
+      continue;
+    }
+    if (ch === "{") {
+      depth += 1;
+      continue;
+    }
+    if (ch === "}") {
+      depth = Math.max(0, depth - 1);
+      continue;
+    }
+    if (depth !== 0) continue;
+    if (innerMath.startsWith("\\Longrightarrow", i) && !/[a-zA-Z]/.test(innerMath[i + 15] || "")) {
+      hits.push({ index: i, length: 15 });
+      i += 14;
+      continue;
+    }
+    if (innerMath.startsWith("\\implies", i) && !/[a-zA-Z]/.test(innerMath[i + 8] || "")) {
+      hits.push({ index: i, length: 8 });
+      i += 7;
+      continue;
+    }
+    if (ch === "⟹") {
+      hits.push({ index: i, length: 1 });
+    }
+  }
+  return hits;
+}
+
+function countTopLevelConditions(lhs: string): number {
+  let depth = 0;
+  let separators = 0;
+  for (let i = 0; i < lhs.length; i += 1) {
+    const ch = lhs[i];
+    if (ch === "{") depth += 1;
+    else if (ch === "}") depth = Math.max(0, depth - 1);
+    else if (depth === 0 && (ch === "," || ch === ";")) {
+      separators += 1;
+    }
+  }
+  if (separators >= 1) return separators + 1;
+  const eqCount = (lhs.match(/=/g) || []).length;
+  return Math.max(1, eqCount);
+}
+
+/**
+ * Format a Cinema formula string into clean display lines for the narrow right
+ * spotlight card: strips `( SSS )` inner spaces and splits multi-condition or
+ * long derivations onto stacked lines cleanly before `\implies` / `\Longrightarrow`.
+ */
+export function formatCinemaFormulaLines(raw: string): string[] {
+  const cleaned = normalizeFormulaParens(raw).trim();
+  if (!cleaned) return [];
+  if (cleaned.includes("\n")) {
+    return cleaned
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
+
+  // Single `$...$` formula block
+  if (
+    cleaned.startsWith("$") &&
+    cleaned.endsWith("$") &&
+    cleaned.length > 2 &&
+    !/(?<!\\)\$/.test(cleaned.slice(1, -1))
+  ) {
+    const inner = cleaned.slice(1, -1).trim();
+    const arrows = findTopLevelArrowIndices(inner);
+    if (arrows.length === 0) return [cleaned];
+
+    const trimMathEdge = (s: string) =>
+      s.replace(/^(?:\\[,;!~]|\\quad|\\qquad|\s)+|(?:\\[,;!~]|\\quad|\\qquad|\s)+$/g, "").trim();
+
+    const firstLhs = trimMathEdge(inner.slice(0, arrows[0].index));
+    const lhsConditionCount = countTopLevelConditions(firstLhs);
+    const plainApproxLen = inner.replace(/\\[a-zA-Z]+|\{|\}/g, "").length;
+    const shouldSplit =
+      lhsConditionCount >= 2 ||
+      (arrows.length >= 2 && plainApproxLen >= 38) ||
+      (plainApproxLen >= 46 && firstLhs.length >= 20);
+
+    if (!shouldSplit) return [cleaned];
+
+    const out: string[] = [];
+    if (firstLhs) out.push(`$${firstLhs}$`);
+    for (let k = 0; k < arrows.length; k += 1) {
+      const start = arrows[k].index;
+      const end = k + 1 < arrows.length ? arrows[k + 1].index : inner.length;
+      const seg = trimMathEdge(inner.slice(start, end));
+      if (seg) out.push(`$${seg}$`);
+    }
+    return out.length > 0 ? out : [cleaned];
+  }
+
+  return [cleaned];
+}
+

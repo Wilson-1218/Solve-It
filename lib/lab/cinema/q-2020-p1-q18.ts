@@ -360,8 +360,8 @@ export const Q_2020_P1_Q18: LabPrototype = {
         en: "With common angle $\\angle UTV = \\angle WTU$, two pairs of angles match (hence all three), proving $\\triangle UTV \\sim \\triangle WTU$!",
       },
       formula: {
-        "zh-HK": "$\\angle UTV = \\angle WTU\\;\\text{（公共角）} \\implies \\triangle UTV \\sim \\triangle WTU$",
-        en: "$\\angle UTV = \\angle WTU\\;(\\text{common }\\angle) \\implies \\triangle UTV \\sim \\triangle WTU$",
+        "zh-HK": "$\\angle TUV = \\angle TWU,\\; \\angle UTV = \\angle WTU \\implies \\triangle UTV \\sim \\triangle WTU\\;(\\mathrm{AAA})$",
+        en: "$\\angle TUV = \\angle TWU,\\; \\angle UTV = \\angle WTU \\implies \\triangle UTV \\sim \\triangle WTU\\;(\\mathrm{AAA})$",
       },
       highlight: {
         id: "h-f2-prove-similar",

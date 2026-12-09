@@ -387,8 +387,8 @@ export const Q_2015_P2_Q20: LabPrototype = {
         en: "To find $\\angle ADC$ in $\\triangle ACD$: since $AD$ is a diameter, the angle in a semi-circle locks $\\angle ACD$ as a right angle!",
       },
       formula: {
-        "zh-HK": "$AD \\text{ 為直徑} \\Longrightarrow \\angle ACD \\text{ 為直角}$",
-        en: "$AD \\text{ is a diameter} \\Longrightarrow \\angle ACD \\text{ is a right angle}$",
+        "zh-HK": "$AD \\text{ 為直徑} \\Longrightarrow \\angle ACD = 90^{\\circ}$",
+        en: "$AD \\text{ is a diameter} \\Longrightarrow \\angle ACD = 90^{\\circ}$",
       },
       highlight: {
         id: "h-s4-semi-circle-plan",

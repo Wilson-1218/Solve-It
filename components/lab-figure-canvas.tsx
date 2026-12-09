@@ -1626,6 +1626,7 @@ export function LabFigureCanvas({
     const claimedTargetPolys = new Set<string>();
     const claimedTargetSectors = new Set<string>();
     const claimedTargetAngles = new Set<string>();
+    const claimedTargetSegments = new Set<string>();
     if (normalizedHighlight) {
       for (const p of normalizedHighlight.polygons || []) {
         if (p.tone === "target") {
@@ -1639,6 +1640,11 @@ export function LabFigureCanvas({
       }
       for (const a of normalizedHighlight.angles || []) {
         claimedTargetAngles.add(angleKey(a.vertex, a.arm1, a.arm2, overlayPts));
+      }
+      for (const s of normalizedHighlight.segments || []) {
+        if (s.tone === "target") {
+          claimedTargetSegments.add(segmentKey(s.a, s.b));
+        }
       }
     }
     for (const item of regularPersistent) {
@@ -1656,8 +1662,24 @@ export function LabFigureCanvas({
     const angles = (localizedTarget.angles || []).filter(
       (a) => !claimedTargetAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
     );
-    if (polygons.length === 0 && sectors.length === 0 && angles.length === 0) return null;
-    return { polygons, sectors, angles };
+    const isPureSegmentTarget =
+      (localizedTarget.polygons?.length || 0) === 0 &&
+      (localizedTarget.sectors?.length || 0) === 0 &&
+      (localizedTarget.angles?.length || 0) === 0;
+    const segments = isPureSegmentTarget
+      ? (localizedTarget.segments || []).filter(
+          (s) => s.tone === "target" && !claimedTargetSegments.has(segmentKey(s.a, s.b)),
+        )
+      : [];
+    if (
+      polygons.length === 0 &&
+      sectors.length === 0 &&
+      angles.length === 0 &&
+      segments.length === 0
+    ) {
+      return null;
+    }
+    return { polygons, sectors, angles, segments };
   }, [
     showTargetAnchor,
     targetAnchor,
@@ -3144,6 +3166,26 @@ export function LabFigureCanvas({
                       </g>
                     );
                   })}
+                  {resolvedTargetAnchor.segments.map((seg, index) => {
+                    const p1 = pts[seg.a];
+                    const p2 = pts[seg.b];
+                    if (!p1 || !p2) return null;
+                    return (
+                      <line
+                        key={`tgt-seg-${index}`}
+                        data-testid="lab-target-watermark-segment"
+                        x1={p1.x}
+                        y1={p1.y}
+                        x2={p2.x}
+                        y2={p2.y}
+                        stroke="#e11d48"
+                        strokeOpacity={0.38}
+                        strokeWidth={3.2}
+                        strokeDasharray="6 4"
+                        strokeLinecap="round"
+                      />
+                    );
+                  })}
                 </g>
               ) : null}
 
@@ -3568,6 +3610,36 @@ export function LabFigureCanvas({
                           paintOrder="stroke fill"
                           style={{ paintOrder: "stroke fill" }}
                           fontSize={11.5}
+                          fontWeight={700}
+                        >
+                          ?
+                        </text>
+                      );
+                    })}
+                  </g>
+                ) : null}
+                {resolvedTargetAnchor && resolvedTargetAnchor.segments.length > 0 ? (
+                  <g opacity={0.42} data-testid="lab-target-watermark-segment-labels">
+                    {resolvedTargetAnchor.segments.map((seg, index) => {
+                      const p1 = pts[seg.a];
+                      const p2 = pts[seg.b];
+                      if (!p1 || !p2) return null;
+                      const mx = (p1.x + p2.x) / 2 + (seg.labelOffset?.[0] || 0);
+                      const my = (p1.y + p2.y) / 2 + (seg.labelOffset?.[1] || 0);
+                      return (
+                        <text
+                          key={`tgt-seg-lbl-${index}`}
+                          x={mx}
+                          y={my}
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          fill="#be123c"
+                          stroke="#ffffff"
+                          strokeWidth={3.6}
+                          strokeLinejoin="round"
+                          paintOrder="stroke fill"
+                          style={{ paintOrder: "stroke fill" }}
+                          fontSize={12}
                           fontWeight={700}
                         >
                           ?

@@ -224,12 +224,8 @@ export const Q_2022_P2_Q22: LabPrototype = {
       id: "s3-sim-need-de",
       phase: "setup",
       subtitle: {
-        "zh-HK": "$\\triangle CDE$ 與大 $\\triangle CBA$ 共用 $\\angle C$ 且同有直角，故 $\\triangle CDE \\sim \\triangle CBA$！已知 $BA = 660\\,\\mathrm{cm}$，只要先找到 $DE$ 便鎖定相似比！",
-        en: "$\\triangle CDE$ and $\\triangle CBA$ share $\\angle C$ and a right angle, so $\\triangle CDE \\sim \\triangle CBA$! Since $BA = 660\\,\\mathrm{cm}$, finding $DE$ unlocks the ratio!",
-      },
-      formula: {
-        "zh-HK": "$\\triangle CDE \\sim \\triangle CBA \\implies$ 只要先求 $DE$，便能與 $BA$ 組成相似比！",
-        en: "$\\triangle CDE \\sim \\triangle CBA \\implies$ find $DE$ first to form the ratio $\\frac{DE}{BA}$!",
+        "zh-HK": "共角 $\\angle C$ 加雙直角得 $\\triangle CDE \\sim \\triangle CBA$；已知 $BA = 660\\,\\mathrm{cm}$，先求 $DE$ 便鎖定相似比！",
+        en: "Shared $\\angle C$ and right angles give $\\triangle CDE \\sim \\triangle CBA$. Find $DE$ to get $\\frac{DE}{BA}$!",
       },
       highlight: {
         id: "h-s3-sim-need-de",
@@ -257,7 +253,7 @@ export const Q_2022_P2_Q22: LabPrototype = {
       },
       callout: {
         theorem: {
-          zh: "相似三角形 (AAA)",
+          zh: "相似三角形",
           en: "AAA",
         },
         tone: "secondary",
@@ -265,8 +261,8 @@ export const Q_2022_P2_Q22: LabPrototype = {
       checkpoint: {
         id: "cp-2022-q22-aux",
         prompt: {
-          "zh-HK": "動動腦：想利用 $AB$、$BE$、$AD$ 及兩個直角求出 $DE$，應在四邊形 $ABED$ 內連哪條線？",
-          en: "Think: to find $DE$ using $AB$, $BE$, $AD$ and the two right angles, which line should we draw in $ABED$?",
+          "zh-HK": "動動腦：要在 $ABED$ 內借兩個直角求出 $DE$，應連哪條線？",
+          en: "Think: which line in $ABED$ uses both right angles to find $DE$?",
         },
         options: [
           {
@@ -274,8 +270,8 @@ export const Q_2022_P2_Q22: LabPrototype = {
             label: { "zh-HK": "連對角線 $BD$", en: "Join diagonal $BD$" },
             correct: false,
             hint: {
-              "zh-HK": "連 $BD$ 會把兩個直角都切開，無法直接套用畢氏定理把 $AB$、$BE$ 與 $AD$、$DE$ 串起來！",
-              en: "Joining $BD$ splits both right angles instead of keeping right triangles intact for Pythagoras!",
+              "zh-HK": "連 $BD$ 會切開兩個直角，無法直接用畢氏定理！",
+              en: "$BD$ splits both right angles instead of forming right triangles!",
             },
           },
           {
@@ -283,17 +279,17 @@ export const Q_2022_P2_Q22: LabPrototype = {
             label: { "zh-HK": "連對角線 $AE$", en: "Join diagonal $AE$" },
             correct: true,
             hint: {
-              "zh-HK": "答對！$AE$ 正好同時是直角 $\\triangle ABE$ 與直角 $\\triangle ADE$ 的公共斜邊，連用兩次畢氏定理即出 $DE$！",
-              en: "Spot on! $AE$ is the shared hypotenuse of right $\\triangle ABE$ and right $\\triangle ADE$, so two Pythagoras steps give $DE$!",
+              "zh-HK": "答對！$AE$ 是直角 $\\triangle ABE$ 與 $\\triangle ADE$ 的公共斜邊，兩次畢氏即出 $DE$！",
+              en: "Spot on! $AE$ is the shared hypotenuse of $\\triangle ABE$ and $\\triangle ADE$, giving $DE$!",
             },
           },
           {
             id: "opt-par",
-            label: { "zh-HK": "過 $E$ 作 $AB$ 的平行線", en: "Draw a line through $E$ parallel to $AB$" },
+            label: { "zh-HK": "過 $E$ 作 $AB$ 的平行線", en: "Line through $E$ parallel to $AB$" },
             correct: false,
             hint: {
-              "zh-HK": "額外作平行線會引入新未知點，試試直接連接四邊形 $ABED$ 的對角線保留兩個完整直角！",
-              en: "A parallel line adds an extra unknown point — try a diagonal of $ABED$ that preserves both right angles!",
+              "zh-HK": "平行線會多出未知點，試試連四邊形對角線保留兩直角！",
+              en: "That adds an unknown point — try a diagonal keeping both right angles!",
             },
           },
         ],
@@ -540,8 +536,8 @@ export const Q_2022_P2_Q22: LabPrototype = {
         en: "Step 5: $\\triangle CDE$ and $\\triangle CBA$ share $\\angle C$ and $\\angle CDE = \\angle CBA = 90^{\\circ}$, so they are similar with side ratio $DE : BA = 429 : 660 = 13 : 20$!",
       },
       formula: {
-        "zh-HK": "$\\triangle CDE \\sim \\triangle CBA\\;(\\mathrm{AAA}) \\implies \\frac{DE}{BA} = \\frac{429}{660} = \\frac{13}{20}$",
-        en: "$\\triangle CDE \\sim \\triangle CBA\\;(\\mathrm{AAA}) \\implies \\frac{DE}{BA} = \\frac{429}{660} = \\frac{13}{20}$",
+        "zh-HK": "$\\triangle CDE \\sim \\triangle CBA \\implies \\frac{DE}{BA} = \\frac{429}{660} = \\frac{13}{20}$",
+        en: "$\\triangle CDE \\sim \\triangle CBA \\implies \\frac{DE}{BA} = \\frac{429}{660} = \\frac{13}{20}$",
       },
       highlight: {
         id: "h-f5-sim-ratio",
@@ -581,7 +577,7 @@ export const Q_2022_P2_Q22: LabPrototype = {
       ],
       callout: {
         theorem: {
-          zh: "相似三角形 (AAA)",
+          zh: "相似三角形",
           en: "AAA",
         },
         tone: "derived",

@@ -229,8 +229,8 @@ export const Q_2016_P1_Q20_BUILD: LabPrototype = {
       partTag: "(a)",
       cropGroup: "part-a",
       subtitle: {
-        "zh-HK": "第 2 句：「內心 $I$、外心 $J$ 與 $P$ 共線」。為什麼 $I$ 在三角形內、$J$ 卻畫在 $OQ$ 下方外面？因**鈍角三角形的外心必落在鈍角對邊外側**，連線 $PJ$ 會穿過 $I$ 與 $OQ$！",
-        en: "Sentence 2: $P, I, J$ are collinear. Why is $I$ inside while $J$ sits **outside** below $OQ$? The circumcentre of an obtuse triangle always lies outside the side opposite the obtuse angle!",
+        "zh-HK": "第 2 句：「內心 $I$、外心 $J$ 與 $P$ 共線」。為什麼 $I$ 在三角形內、$J$ 卻畫在 $OQ$ 下方外面？因鈍角三角形的外心必落在鈍角對邊外側，連線 $PJ$ 會穿過 $I$ 與 $OQ$！",
+        en: "Sentence 2: $P, I, J$ are collinear. Why is $I$ inside while $J$ sits outside below $OQ$? The circumcentre of an obtuse triangle always lies outside the side opposite the obtuse angle!",
       },
       formula: {
         "zh-HK": "起圖②：內心 $I$（內）與外心 $J$（外）同在直線 $PJ$ 上",
@@ -606,8 +606,8 @@ export const Q_2016_P1_Q20_BUILD: LabPrototype = {
       partTag: "(b)(ii)",
       cropGroup: "part-bii",
       subtitle: {
-        "zh-HK": "第 7 步（(b)(ii) 拉遠展開）：固定斜率 $\\frac{3}{4}$ 的切線對圓 $C$ 必有**平行的兩條**！因 $L_1$ 的 $y$ 截距大於 $L_2$，**上方必為 $L_1$（截 $S,T$）、下方必為 $L_2$（截 $U,V$）**，與坐標軸圍成梯形 $STUV$。",
-        en: "Step 7 (Expand for (b)(ii)): there are **two parallel tangents** of slope $\\frac{3}{4}$! Since $L_1$ has the larger $y$-intercept, **upper-left is $L_1$ ($S, T$) and lower-right is $L_2$ ($U, V$)**, forming trapezium $STUV$.",
+        "zh-HK": "第 7 步（(b)(ii) 拉遠展開）：固定斜率 $\\frac{3}{4}$ 的切線對圓 $C$ 必有平行的兩條！因 $L_1$ 的 $y$ 截距大於 $L_2$，上方必為 $L_1$（截 $S,T$）、下方必為 $L_2$（截 $U,V$），與坐標軸圍成梯形 $STUV$。",
+        en: "Step 7 (Expand for (b)(ii)): there are two parallel tangents of slope $\\frac{3}{4}$! Since $L_1$ has the larger $y$-intercept, upper-left is $L_1$ ($S, T$) and lower-right is $L_2$ ($U, V$), forming trapezium $STUV$.",
       },
       formula: {
         "zh-HK": "疊圖④：展開坐標軸，分出上方切線 $L_1$ 與下方切線 $L_2$",

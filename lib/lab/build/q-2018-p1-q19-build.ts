@@ -241,8 +241,8 @@ export const Q_2018_P1_Q19_BUILD: LabPrototype = {
       partTag: "(a)",
       cropGroup: "part-a",
       subtitle: {
-        "zh-HK": "第 2 句：「$L: kx - 5y - 21 = 0$ 切 $C$ 於 $T$」。$L$ 過 $y$ 截距 $(0, -4.2)$ 且斜率隨 $k$ 變動，理論上過同一截距會有**兩條**可能切線（左上與右下）；(a) 未定出 $k$，先畫左上這條草圖表示相切於 $T$ 即可！",
-        en: "Sentence 2: $L: kx - 5y - 21 = 0$ touches $C$ at $T$. With fixed $y$-intercept $(0, -4.2)$ and unknown $k$, **two** tangents exist (upper-left & lower-right). Since $k$ is unknown in (a), sketching the upper-left tangent at $T$ suffices!",
+        "zh-HK": "第 2 句：「$L: kx - 5y - 21 = 0$ 切 $C$ 於 $T$」。$L$ 過 $y$ 截距 $(0, -4.2)$ 且斜率隨 $k$ 變動，理論上過同一截距會有兩條可能切線（左上與右下）；(a) 未定出 $k$，先畫左上這條草圖表示相切於 $T$ 即可！",
+        en: "Sentence 2: $L: kx - 5y - 21 = 0$ touches $C$ at $T$. With fixed $y$-intercept $(0, -4.2)$ and unknown $k$, two tangents exist (upper-left & lower-right). Since $k$ is unknown in (a), sketching the upper-left tangent at $T$ suffices!",
       },
       formula: {
         "zh-HK": "起圖②：畫一條切線 $L$ 貼圓於唯一切點 $T$",
@@ -486,8 +486,8 @@ export const Q_2018_P1_Q19_BUILD: LabPrototype = {
       partTag: "(b)(ii)",
       cropGroup: "part-b",
       subtitle: {
-        "zh-HK": "第 5 步（進入 (b)(ii) 疊圖）：圓 $C$ 要**內切**於 $\\triangle DEF$，三邊必須從外側包住圓 $C$！從 $D$ 與 $E$ 各自只有唯一一條向右下方夾住圓 $C$ 的切線，兩線交點就鎖定了點 $F$。",
-        en: "Step 5 (Expand for (b)(ii)): for $C$ to be the **incircle** of $\\triangle DEF$, all three sides must enclose and touch $C$! From $D$ and $E$, the unique other tangents around $G$ meet at $F$ on the lower-right.",
+        "zh-HK": "第 5 步（進入 (b)(ii) 疊圖）：圓 $C$ 要「內切」於 $\\triangle DEF$，三邊必須從外側包住圓 $C$！從 $D$ 與 $E$ 各自只有唯一一條向右下方夾住圓 $C$ 的切線，兩線交點就鎖定了點 $F$。",
+        en: "Step 5 (Expand for (b)(ii)): for $C$ to be the incircle of $\\triangle DEF$, all three sides must enclose and touch $C$! From $D$ and $E$, the unique other tangents around $G$ meet at $F$ on the lower-right.",
       },
       formula: {
         "zh-HK": "疊圖④：過 $D, E$ 作圓 $C$ 另一側切線，交於唯一頂點 $F$",
@@ -665,7 +665,7 @@ export const Q_2018_P1_Q19_BUILD: LabPrototype = {
           { a: "D", b: "F", tone: "secondary" },
         ],
         angles: [
-          { vertex: "D", arm1: "T", arm2: "F", tone: "derived", radius: 44, label: "≈15.0°", labelOffset: [16, 16] },
+          { vertex: "D", arm1: "T", arm2: "F", tone: "derived", radius: 44, label: "≈15.0°", labelOffset: [-8, 20] },
         ],
       },
       callout: {
@@ -674,7 +674,7 @@ export const Q_2018_P1_Q19_BUILD: LabPrototype = {
       },
       persistOverlay: {
         angles: [
-          { vertex: "D", arm1: "T", arm2: "F", tone: "derived", radius: 44, label: "≈15.0°", labelOffset: [16, 16] },
+          { vertex: "D", arm1: "T", arm2: "F", tone: "derived", radius: 44, label: "≈15.0°", labelOffset: [-8, 20] },
         ],
       },
     },

@@ -9,20 +9,24 @@ import { Q_2014_P2_Q17 } from "./cinema/q-2014-p2-q17.ts";
 import { Q_2014_P2_Q20 } from "./cinema/q-2014-p2-q20.ts";
 import { Q_2014_P2_Q21 } from "./cinema/q-2014-p2-q21.ts";
 import { Q_2014_P2_Q41 } from "./cinema/q-2014-p2-q41.ts";
+import { Q_2015_P1_Q8 } from "./cinema/q-2015-p1-q8.ts";
 import { Q_2015_P2_Q17 } from "./cinema/q-2015-p2-q17.ts";
 import { Q_2015_P2_Q20 } from "./cinema/q-2015-p2-q20.ts";
 import { Q_2015_P2_Q21 } from "./cinema/q-2015-p2-q21.ts";
 import { Q_2015_P2_Q40 } from "./cinema/q-2015-p2-q40.ts";
 import { Q_2016_P2_Q20 } from "./cinema/q-2016-p2-q20.ts";
+import { Q_2017_P1_Q10 } from "./cinema/q-2017-p1-q10.ts";
 import { Q_2017_P2_Q16 } from "./cinema/q-2017-p2-q16.ts";
 import { Q_2017_P2_Q21 } from "./cinema/q-2017-p2-q21.ts";
 import { Q_2017_P2_Q40 } from "./cinema/q-2017-p2-q40.ts";
+import { Q_2018_P1_Q8 } from "./cinema/q-2018-p1-q8.ts";
 import { Q_2018_P2_Q16 } from "./cinema/q-2018-p2-q16.ts";
 import { Q_2018_P2_Q22 } from "./cinema/q-2018-p2-q22.ts";
 import { Q_2018_P2_Q39 } from "./cinema/q-2018-p2-q39.ts";
 import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
 import { Q_2019_P2_Q21 } from "./cinema/q-2019-p2-q21.ts";
 import { Q_2019_P2_Q39 } from "./cinema/q-2019-p2-q39.ts";
+import { Q_2020_P1_Q18 } from "./cinema/q-2020-p1-q18.ts";
 import { Q_2020_P2_Q17 } from "./cinema/q-2020-p2-q17.ts";
 import { Q_2020_P2_Q18 } from "./cinema/q-2020-p2-q18.ts";
 import { Q_2020_P2_Q22 } from "./cinema/q-2020-p2-q22.ts";
@@ -34,6 +38,7 @@ import { Q_2022_P2_Q17 } from "./cinema/q-2022-p2-q17.ts";
 import { Q_2022_P2_Q21 } from "./cinema/q-2022-p2-q21.ts";
 import { Q_2022_P2_Q22 } from "./cinema/q-2022-p2-q22.ts";
 import { Q_2022_P2_Q38 } from "./cinema/q-2022-p2-q38.ts";
+import { Q_2023_P1_Q7 } from "./cinema/q-2023-p1-q7.ts";
 import { Q_2023_P2_Q16 } from "./cinema/q-2023-p2-q16.ts";
 import { Q_2023_P2_Q17 } from "./cinema/q-2023-p2-q17.ts";
 import { Q_2023_P2_Q22 } from "./cinema/q-2023-p2-q22.ts";
@@ -166,6 +171,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2020 Q22, 2015 Q40, 2023 Q16, 2012 Q21, 2015 Q21",
     },
   },
+  {
+    id: 11,
+    title: {
+      "zh-HK": "Wave 11 · 圓形 Paper 1 證明與計算專題（單題＆雙小題）",
+      en: "Wave 11 · Circle Paper 1 Proofs & Calculations (Single & Multi-part)",
+    },
+    subtitle: {
+      "zh-HK": "5 題 · 2023 P1 Q7、2015 P1 Q8、2018 P1 Q8、2020 P1 Q18、2017 P1 Q10",
+      en: "5 questions · 2023 P1 Q7, 2015 P1 Q8, 2018 P1 Q8, 2020 P1 Q18, 2017 P1 Q10",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -218,6 +234,11 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2023_P2_Q16,
   Q_2012_P2_Q21,
   Q_2015_P2_Q21,
+  Q_2023_P1_Q7,
+  Q_2015_P1_Q8,
+  Q_2018_P1_Q8,
+  Q_2020_P1_Q18,
+  Q_2017_P1_Q10,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

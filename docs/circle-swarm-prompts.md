@@ -48,14 +48,14 @@
 
 ---
 
-## 第二批：Batch 2（22 題 · Type B 收尾 ＋ 雙圓／長度面積 ＋ Paper 1 ＋ 誤標處置）
+## 第二批：Batch 2（19 題 · Type B 收尾 ＋ 雙圓／長度面積 ＋ Paper 1 ＋ 坐標圓無圖）
 
 > [!CAUTION]
-> **啟動條件**：Batch 2 中 **W2–W4 高度依賴三項共用引擎擴充**（扇形/弓形填色 `sectors`、Paper 1 無 MC／多小題／是非結論卡、無圖題 `customBaseOps`）以及對 3 題誤標 `cp-11`（`2016 P2 Q25/Q26/Q35`）的處置決策。執行本批前，Coordinator 須先完成前置工程（階段 0），才能派發對應小波 Workers！
+> **啟動條件**：Batch 2 中 **W2–W4 高度依賴三項共用引擎擴充**（扇形/弓形填色 `sectors`、Paper 1 無 MC／多小題／是非結論卡、無圖題 `customBaseOps`）。執行本批前，Coordinator 須先完成前置工程（階段 0），才能派發對應小波 Workers！（註：原誤標入 `cp-11` 的 `2016 P2 Q25/Q26/Q35` 已移回 `cp-10`／`cp-08`。）
 
 ```text
 /swarm
-請以 Coordinator 身份統籌執行「11 圓的基本性質」Batch 2 剩餘 22 題（見 docs/circle-pipeline.md 第四節 Wave B2-W1 至 B2-W4），嚴格依 CLAUDE.md（Rules 1–14）與 docs/circle-pipeline.md 執行。
+請以 Coordinator 身份統籌執行「11 圓的基本性質」Batch 2 剩餘 19 題（見 docs/circle-pipeline.md 第四節 Wave B2-W1 至 B2-W4），嚴格依 CLAUDE.md（Rules 1–14）與 docs/circle-pipeline.md 執行。
 
 ## 一、Batch 2 開工前置工程（階段 0 · Coordinator 本人完成後才開波）
 請先檢查並補齊以下共用引擎（W1 可先行，W2–W4 須對應擴充完成才派發）：
@@ -65,14 +65,12 @@
    - 於 `lib/lab/types.ts` 與 `components/guided-question-view.tsx` 支援無 MC 選項時於末幀揭示簡潔 P1 標準答案膠囊（支援 `partTag?: "(a)" | "(b)"` 與 Yes/No 判決卡），確保 `2023-p1-q7`、`2015-p1-q8`、`2018-p1-q8`、`2020-p1-q18`、`2017-p1-q10`、`2019-p1-q13`、`dse-2012-p1-q8` 在 `1280×712` 零捲軸且顯示標準答案。
 3. **[W3/W4 前必備] 無底圖題自訂幾何底圖 (`customBaseOps`)**：
    - 於 `LabPrototype` 新增選填 `customBaseOps?: Array<Record<string, unknown>>`，讓 `lib/lab/figure-render.mjs` 與 `tests/lab-prototype.test.mjs` 支援題庫 `figure: null` 之題目（`2015-p2-q21`、`2018-p1-q19`、`2016-p1-q20`）。
-4. **[W4 前必確認] 題庫誤標 `cp-11` 3 題處置**：
-   - 針對誤標為 `cp-11` 的 `2016-p2-q35`（線性規劃）、`2016-p2-q26`（中垂線）、`2016-p2-q25`（垂直線），確認以直角坐標網格作圖並註記跨課題標籤，或依指示將其移出 `cp-11`。
 
-## 二、外一批、內四波排程（6 ➔ 6 ➔ 5 ➔ 5）
+## 二、外一批、內四波排程（6 ➔ 6 ➔ 5 ➔ 2）
 - Wave B2-W1（6 題 · 可直接與前置並行）：`dse-2018-p2-q22`, `dse-2017-p2-q21`, `dse-2015-p2-q20`, `dse-2020-p2-q39`（雙圓）, `dse-2022-p2-q22`, `dse-2020-p2-q22`
 - Wave B2-W2（6 題 · 需 `sectors` ＋ P1 單問卡）：`dse-2015-p2-q40`, `dse-2023-p2-q16`（雙圓陰影）, `dse-2012-p2-q21`, `dse-2023-p1-q7`, `dse-2015-p1-q8`, `dse-2018-p1-q8`
 - Wave B2-W3（5 題 · 需 `(a)(b)` 分段＋是非卡＋`customBaseOps`）：`dse-2015-p2-q21`, `dse-2020-p1-q18`, `dse-2017-p1-q10`, `dse-2019-p1-q13`, `dse-2012-p1-q8`
-- Wave B2-W4（5 題 · 坐標圓與誤標收尾）：`dse-2018-p1-q19`, `dse-2016-p1-q20`, `dse-2016-p2-q35`, `dse-2016-p2-q26`, `dse-2016-p2-q25`
+- Wave B2-W4（2 題 · 坐標圓無圖收尾）：`dse-2018-p1-q19`, `dse-2016-p1-q20`
 
 ## 三、權限隔離、子題型繪圖避坑與雙路 QA 煞車
 1. **權限隔離**：階段 0 完成後，所有量產小波的 Content Authors 僅能新增/編輯各自獲配的 `lib/lab/cinema/q-<id>.ts`，**嚴禁更改任何共用引擎與外殼**；由 Coordinator 統一註冊、測試、部署、彙整修復與 commit。

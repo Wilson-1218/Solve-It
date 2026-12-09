@@ -57,7 +57,7 @@
       "name": "Inequalities and linear programming",
       "level": "compulsory",
       "strand": "Number and Algebra",
-      "count": 33
+      "count": 34
     },
     {
       "id": "cp-09",
@@ -71,14 +71,14 @@
       "name": "Equations of straight lines",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 56
+      "count": 58
     },
     {
       "id": "cp-11",
       "name": "Basic properties of circles",
       "level": "compulsory",
       "strand": "Measures, Shape and Space",
-      "count": 45
+      "count": 42
     },
     {
       "id": "cp-12",
@@ -4069,9 +4069,9 @@
       "section": "A",
       "qNo": 25,
       "type": "mc",
-      "primaryTopic": "cp-11",
+      "primaryTopic": "cp-10",
       "topicIds": [
-        "cp-11"
+        "cp-10"
       ]
     },
     {
@@ -4081,9 +4081,9 @@
       "section": "A",
       "qNo": 26,
       "type": "mc",
-      "primaryTopic": "cp-11",
+      "primaryTopic": "cp-10",
       "topicIds": [
-        "cp-11"
+        "cp-10"
       ]
     },
     {
@@ -4189,9 +4189,9 @@
       "section": "B",
       "qNo": 35,
       "type": "mc",
-      "primaryTopic": "cp-11",
+      "primaryTopic": "cp-08",
       "topicIds": [
-        "cp-11"
+        "cp-08"
       ]
     },
     {

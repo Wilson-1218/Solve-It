@@ -1,3 +1,4 @@
+import { Q_2012_P1_Q8 } from "./cinema/q-2012-p1-q8.ts";
 import { Q_2012_P2_Q17 } from "./cinema/q-2012-p2-q17.ts";
 import { Q_2012_P2_Q20 } from "./cinema/q-2012-p2-q20.ts";
 import { Q_2012_P2_Q21 } from "./cinema/q-2012-p2-q21.ts";
@@ -14,15 +15,18 @@ import { Q_2015_P2_Q17 } from "./cinema/q-2015-p2-q17.ts";
 import { Q_2015_P2_Q20 } from "./cinema/q-2015-p2-q20.ts";
 import { Q_2015_P2_Q21 } from "./cinema/q-2015-p2-q21.ts";
 import { Q_2015_P2_Q40 } from "./cinema/q-2015-p2-q40.ts";
+import { Q_2016_P1_Q20 } from "./cinema/q-2016-p1-q20.ts";
 import { Q_2016_P2_Q20 } from "./cinema/q-2016-p2-q20.ts";
 import { Q_2017_P1_Q10 } from "./cinema/q-2017-p1-q10.ts";
 import { Q_2017_P2_Q16 } from "./cinema/q-2017-p2-q16.ts";
 import { Q_2017_P2_Q21 } from "./cinema/q-2017-p2-q21.ts";
 import { Q_2017_P2_Q40 } from "./cinema/q-2017-p2-q40.ts";
 import { Q_2018_P1_Q8 } from "./cinema/q-2018-p1-q8.ts";
+import { Q_2018_P1_Q19 } from "./cinema/q-2018-p1-q19.ts";
 import { Q_2018_P2_Q16 } from "./cinema/q-2018-p2-q16.ts";
 import { Q_2018_P2_Q22 } from "./cinema/q-2018-p2-q22.ts";
 import { Q_2018_P2_Q39 } from "./cinema/q-2018-p2-q39.ts";
+import { Q_2019_P1_Q13 } from "./cinema/q-2019-p1-q13.ts";
 import { Q_2019_P2_Q16 } from "./cinema/q-2019-p2-q16.ts";
 import { Q_2019_P2_Q21 } from "./cinema/q-2019-p2-q21.ts";
 import { Q_2019_P2_Q39 } from "./cinema/q-2019-p2-q39.ts";
@@ -182,6 +186,17 @@ export const WAVE_CATALOG: WaveMeta[] = [
       en: "5 questions · 2023 P1 Q7, 2015 P1 Q8, 2018 P1 Q8, 2020 P1 Q18, 2017 P1 Q10",
     },
   },
+  {
+    id: 12,
+    title: {
+      "zh-HK": "Wave 12 · 圓形 Paper 1 是非判斷與坐標圓收官（Type D/E）",
+      en: "Wave 12 · Circle Paper 1 Claims & Coordinate Circles Finale (Type D/E)",
+    },
+    subtitle: {
+      "zh-HK": "4 題 · 2019 P1 Q13、2012 P1 Q8、2018 P1 Q19、2016 P1 Q20",
+      en: "4 questions · 2019 P1 Q13, 2012 P1 Q8, 2018 P1 Q19, 2016 P1 Q20",
+    },
+  },
 ];
 
 export const LAB_PROTOTYPES: LabPrototype[] = [
@@ -239,6 +254,10 @@ export const LAB_PROTOTYPES: LabPrototype[] = [
   Q_2018_P1_Q8,
   Q_2020_P1_Q18,
   Q_2017_P1_Q10,
+  Q_2019_P1_Q13,
+  Q_2012_P1_Q8,
+  Q_2018_P1_Q19,
+  Q_2016_P1_Q20,
 ];
 
 export const GUIDED_BY_QUESTION_ID: Record<string, LabPrototype> = Object.fromEntries(

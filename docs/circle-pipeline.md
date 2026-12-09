@@ -19,22 +19,19 @@
 
 ---
 
-## 二、引擎相容性預檢（Batch 2 開工前必看）
+## 二、引擎相容性預檢與整備狀態（Batch 2 已全數就緒）
 
 > [!IMPORTANT]
-> **Batch 1（全部 22 題：17 題 Type A P2 ＋ 5 題 Type B P2）已通過 100% 引擎相容性檢查**：全數具完整 `figure.ops` 與四選一 MC 選項，且均使用現有 `LabFigureCanvas` 已支援的 `angles`、`segments`、`polygons`、`circleArcs` 與常駐目標錨點，**可零引擎改動立即啟動 `/swarm`！**
+> **Batch 1（22/22 題）已全數完成上線**；且 **Batch 2 所需 3 項共用引擎擴充與 3 題誤標清理已全數完成整備**，Batch 2 Workers 全程禁改共用引擎即可直接啟動 `/swarm`！
 
-以下 **3 項擴充** 僅影響 **Batch 2（特別是 W2–W4）**，須於對應小波開始前由架構負責人完成，避免 Swarm 量產中途撞牆（另原先誤標入 `cp-11` 之 `2016 P2 Q25/Q26/Q35` 已從題庫移回 `cp-10` 與 `cp-08`）：
-
-1. **扇形／弓形曲線陰影填色（`HighlightSector`）**：
-   - **影響題目**：`dse-2023-p2-q16`（雙圓交疊陰影）、`dse-2012-p2-q21`（半圓扣弓形陰影）、`dse-2019-p1-q13`（扇形 `OBC`）、`dse-2017-p1-q10`（扇形 `OPQR`）。
-   - **現況缺口**：[types.ts](file:///home/antigravity/Wilson-1218/Solve-It/lib/lab/types.ts) 目前只有直線多邊形 `polygons` 與純描邊 `circleArcs`，無法對弧線扇形／弓形做區域半透明填色與弱化斜線目標錨點。
-2. **Paper 1 無 MC 答案卡＋多小題 `(a)(b)`／是非判斷 UI**：
-   - **影響題目**：全部 9 題 Paper 1（`dse-2023-p1-q7`、`dse-2015-p1-q8`、`dse-2018-p1-q8`、`dse-2020-p1-q18`、`dse-2017-p1-q10`、`dse-2019-p1-q13`、`dse-2012-p1-q8`、`dse-2018-p1-q19`、`dse-2016-p1-q20`）。
-   - **現況缺口**：[guided-question-view.tsx](file:///home/antigravity/Wilson-1218/Solve-It/components/guided-question-view.tsx) 目前在 `choices.length === 0` 時會隱藏頂部選項區且無「最終作答結論條／是非判決標籤（Yes/No + 解釋）」，亦缺少小題切換標籤（如 `(a)` / `(b)`）。
-3. **無原始底圖題的程式化底圖 (`customBaseOps`)**：
-   - **影響題目**：`dse-2015-p2-q21`、`dse-2018-p1-q19`、`dse-2016-p1-q20`（三題在 `all-questions.json` 內均為 `figure: null`）。
-   - **現況缺口**：[lab-prototype.test.mjs](file:///home/antigravity/Wilson-1218/Solve-It/tests/lab-prototype.test.mjs#L58) 強制斷言 `q.figure?.ops?.length > 0`，須支援於 `LabPrototype` 選填 `customBaseOps` 並讓繪圖器與測試讀入。
+1. **`[DONE]` 扇形／弓形曲線陰影填色（`HighlightSector` / `sectors`）**：
+   - **適用題目**：`dse-2023-p2-q16`、`dse-2012-p2-q21`、`dse-2019-p1-q13`、`dse-2017-p1-q10`。
+   - **已實作位置**：[figure-render.mjs](file:///home/antigravity/Wilson-1218/Solve-It/lib/lab/figure-render.mjs) (`curvedRegionPath`)、[types.ts](file:///home/antigravity/Wilson-1218/Solve-It/lib/lab/types.ts) (`HighlightSector`)、[highlight-sanitize.ts](file:///home/antigravity/Wilson-1218/Solve-It/lib/lab/highlight-sanitize.ts) 與 [lab-figure-canvas.tsx](file:///home/antigravity/Wilson-1218/Solve-It/components/lab-figure-canvas.tsx)（同時支援 `kind: "sector" | "segment"`、大小弧／`via`／`clockwise` 及 Layer 0 淡紅斜紋目標錨點）。
+2. **`[DONE]` Paper 1 無 MC 外殼＋多小題 `(a)(b)`／是非判斷結算卡**：
+   - **適用題目**：全部 9 題 Paper 1（含 `Type D` 2 題是非判斷：`dse-2019-p1-q13`、`dse-2012-p1-q8`；傳統 `I / II / III` 為 0 題）。
+   - **已實作位置**：[cinema-shell-utils.ts](file:///home/antigravity/Wilson-1218/Solve-It/lib/lab/cinema-shell-utils.ts) (`resolveFinalAnswerItems`) 與 [guided-question-view.tsx](file:///home/antigravity/Wilson-1218/Solve-It/components/guided-question-view.tsx)（無選項自動收合、每幀 `partTag?: "(a)" | "(b)"`、尾幀 `cinema-p1-answer-card` 結論卡）。
+3. **`[DONE]` 無原始底圖題程式化底圖 (`customBaseOps`) ＋ 誤標清理**：
+   - **已實作位置**：`LabPrototype.customBaseOps` 已接入 [guided-question-view.tsx](file:///home/antigravity/Wilson-1218/Solve-It/components/guided-question-view.tsx)、[lab-qa-wall-modal.tsx](file:///home/antigravity/Wilson-1218/Solve-It/components/lab-qa-wall-modal.tsx) 與測試腳本（供 `2015-p2-q21`、`2018-p1-q19`、`2016-p1-q20` 使用）；誤標 `cp-11` 之 `2016 P2 Q25/Q26` 已移回 `cp-10`，`Q35` 已移回 `cp-08`。
 
 ---
 
@@ -74,35 +71,34 @@
 
 ---
 
-## 四、Batch 2 產線排程（19 題 · Type B 收尾＋雙圓＋面積計算＋Paper 1＋坐標圓無圖）
+## 四、Batch 2 產線排程（19 題 · 每小波 4–5 題：`5 + 5 + 5 + 4`）
 
-> [!WARNING]
-> **開工順序依賴**：B2-W1 可直接沿用現有雙圓／三角／相似引擎先行；**B2-W2 起必須先補齊 `HighlightSpec.sectors` 與無 MC／P1 結論卡；B2-W3 起須補齊 P1 `(a)(b)` 雙小題／是非結論與 `customBaseOps`**。
+> [!TIP]
+> **開工就緒**：`sectors`、Paper 1 無 MC 結論卡（`partTag` + `finalAnswers`）與 `customBaseOps` 已全部完成開發與測試，Batch 2 四個小波皆可按順序直接啟動。
 
-### Wave B2-W1｜Type B 收尾 ＋ 雙圓求角 ＋ 現有圖型 Type C P2（6 題）
+### Wave B2-W1｜Type B 收尾 ＋ 雙圓求角 ＋ 現有圖型 Type C P2（5 題）
 - [ ] `[TODO]` `dse-2018-p2-q22`（Type B · Ans **B**: $28^{\circ}$）· $BD=DE$ 等腰＋外角弧差推等弧聯立
 - [ ] `[TODO]` `dse-2017-p2-q21`（Type B · Ans **C**: $40^{\circ}$）· 直徑半圓弧 $180^{\circ}$＋等弦 $BC=CD$ 換弧
 - [ ] `[TODO]` `dse-2015-p2-q20`（Type B · Ans **C**: $61^{\circ}$）· 直徑半圓弧＋等弦換算圓周角
 - [ ] `[TODO]` `dse-2020-p2-q39`（Type E · Ans **A**: $55^{\circ}$）· **雙圓公切線 (`O1`, `O2`)**＋交錯弓形跨圓傳遞角度
 - [ ] `[TODO]` `dse-2022-p2-q22`（Type C · Ans **C**: $728\text{ cm}$）· 直角三角形＋圓內接四邊形反角相似／畢氏求邊長
-- [ ] `[TODO]` `dse-2020-p2-q22`（Type C · Ans **C**: $7\text{ cm}$）· 半圓直徑＋畢氏定理求直徑＋三角比 $5\sqrt{5}\sin 40^{\circ}$
 
-### Wave B2-W2｜弧形/扇形陰影 Type C ＋ 無 MC 單題 Type A P1（6 題 · 前置：補 `sectors` 填色 & P1 單問結論卡）
+### Wave B2-W2｜圓與扇形／弓形陰影面積及長度 Type C P2（5 題 · `sectors` & `customBaseOps` 已就緒）
+- [ ] `[TODO]` `dse-2020-p2-q22`（Type C · Ans **C**: $7\text{ cm}$）· 半圓直徑＋畢氏定理求直徑＋三角比 $5\sqrt{5}\sin 40^{\circ}$
 - [ ] `[TODO]` `dse-2015-p2-q40`（Type C · Ans **C**: $6\text{ cm}$）· 雙切線等長＋直徑垂直＋畢氏定理＋直角相似／圓冪求直徑
-- [ ] `[TODO]` `dse-2023-p2-q16`（Type C · Ans **D**: $540\text{ cm}^2$）· **雙圓交疊 (`O1`, `G`)**＋垂徑定理＋扇形減三角形陰影面積
-- [ ] `[TODO]` `dse-2012-p2-q21`（Type C · Ans **D**: $12\pi + 9\sqrt{3}$）· 半圓減弓形（等邊三角形＋$60^{\circ}$ 扇形）陰影面積
+- [ ] `[TODO]` `dse-2023-p2-q16`（Type C · Ans **D**: $540\text{ cm}^2$）· **雙圓交疊 (`O1`, `G`)**＋垂徑定理＋扇形減三角形陰影面積（`sectors`）
+- [ ] `[TODO]` `dse-2012-p2-q21`（Type C · Ans **D**: $12\pi + 9\sqrt{3}$）· 半圓減弓形（等邊三角形＋$60^{\circ}$ 扇形）陰影面積（`sectors`）
+- [ ] `[TODO]` `dse-2015-p2-q21`（Type C · Ans **B**: $72\text{ cm}^2$）· 無附圖補畫正交直徑圓計算直角三角形面積（`customBaseOps`）
+
+### Wave B2-W3｜Paper 1 單題與雙小題證明／計算（5 題 · Type A/C P1）
 - [ ] `[TODO]` `dse-2023-p1-q7`（Type A · P1 single）· 直徑半圓直角＋外角＋同弓形求雙角（$\angle RQS=27^{\circ},\angle PQS=63^{\circ}$）
 - [ ] `[TODO]` `dse-2015-p1-q8`（Type A · P1 single）· 等腰弦＋圓內接四邊形＋同弓形求雙角（$39^{\circ}, 22^{\circ}$）
 - [ ] `[TODO]` `dse-2018-p1-q8`（Type A · P1 single）· 平行弦＋圓內接四邊形以 $\theta$ 表示 $x, y$
-
-### Wave B2-W3｜多小題 `(a)(b)` Type C/D P1 ＋ 無圖補繪（5 題 · 前置：補 `(a)(b)` 分段條、是非結論卡 & `customBaseOps`）
-- [ ] `[TODO]` `dse-2015-p2-q21`（Type C · Ans **B**: $72\text{ cm}^2$）· 無附圖補畫正交直徑圓計算直角三角形面積
 - [ ] `[TODO]` `dse-2020-p1-q18`（Type C · P1 `(a)(b)`）· `(a)` 切線弦角相似證明 $\triangle UTV \sim \triangle WTU$ ＋ `(b)` 半徑計算
-- [ ] `[TODO]` `dse-2017-p1-q10`（Type C · P1 `(a)(b)`）· `(a)` 全等 $\triangle OPS \cong \triangle ORS$ ＋ `(b)` 扇形 $OPQR$ 面積 $2\pi$
-- [ ] `[TODO]` `dse-2019-p1-q13`（Type D · P1 `(a)(b)`）· `(a)` 求 $\angle CBF=25^{\circ}$ ＋ `(b)` **判斷扇形周界是否少於 $60\text{ cm}$（No＋解釋）**
+- [ ] `[TODO]` `dse-2017-p1-q10`（Type C · P1 `(a)(b)`）· `(a)` 全等 $\triangle OPS \cong \triangle ORS$ ＋ `(b)` 扇形 $OPQR$ 面積 $2\pi$（`sectors`）
+
+### Wave B2-W4｜Paper 1 是非判斷 `Type D` ＋ 坐標圓無圖 `Type E` 收尾（4 題）
+- [ ] `[TODO]` `dse-2019-p1-q13`（Type D · P1 `(a)(b)`）· `(a)` 求 $\angle CBF=25^{\circ}$ ＋ `(b)` **判斷扇形周界是否少於 $60\text{ cm}$（No＋解釋，`sectors`）**
 - [ ] `[TODO]` `dse-2012-p1-q8`（Type D · P1 `(a)(b)`）· `(a)` 相似求 $AE=6$ ＋ `(b)` **判斷 $AC \perp BD$ 是否成立（Yes＋逆畢氏定理）**
-
-### Wave B2-W4｜坐標圓方程無圖收尾（2 題 · `cp-13` 跨單元）
-- [ ] `[TODO]` `dse-2018-p1-q19`（Type E · `cp-13` 無圖）· 圓心 $(8,2)$ 與切線 $kx-5y-21=0$（補直角坐標示意圖＋代數推演）
-- [ ] `[TODO]` `dse-2016-p1-q20`（Type E · `cp-13` 無圖）· 內心外心共線＋通過三點圓坐標（補圖＋代數推演）
-
+- [ ] `[TODO]` `dse-2018-p1-q19`（Type E · `cp-13` 無圖）· 圓心 $(8,2)$ 與切線 $kx-5y-21=0$（`customBaseOps` 補圖＋代數推演）
+- [ ] `[TODO]` `dse-2016-p1-q20`（Type E · `cp-13` 無圖）· 內心外心共線＋通過三點圓坐標（`customBaseOps` 補圖＋代數推演）

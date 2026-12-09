@@ -27,6 +27,7 @@ import {
   extractTargetSummary,
   formatLockNotice,
   normalizeChoiceText,
+  resolveFinalAnswerItems,
   type LockNoticeKey,
 } from "@/lib/lab/cinema-shell-utils";
 import { extractAllowedGivenNumbers } from "@/lib/lab/highlight-sanitize";
@@ -338,6 +339,7 @@ export function GuidedQuestionView({
         highlightId: spec.id,
         overlay: {
           polygons: spec.polygons,
+          sectors: spec.sectors,
           segments: spec.segments,
           angles: spec.angles,
           circleArcs: spec.circleArcs,
@@ -351,6 +353,7 @@ export function GuidedQuestionView({
       highlightId: tgt.id,
       overlay: {
         polygons: tgt.polygons,
+        sectors: tgt.sectors,
         segments: tgt.segments,
         angles: tgt.angles,
         circleArcs: tgt.circleArcs,
@@ -387,12 +390,17 @@ export function GuidedQuestionView({
         .filter((s): s is Extract<typeof s, { kind: "polygon" }> => s.kind === "polygon")
         .map((s) => [...s.points].sort().join("-")),
     );
+    const suppressedSectors = new Set(
+      suppressList
+        .filter((s): s is Extract<typeof s, { kind: "sector" }> => s.kind === "sector")
+        .map((s) => `${s.kindMode || "sector"}:${s.centerId}:${[s.from, s.to].sort().join("-")}`),
+    );
     const out: PersistentOverlayItem[] = [];
     for (let i = 0; i < frameNo; i += 1) {
       const f = frames[i];
       if (!f.persistOverlay) continue;
       const overlay =
-        suppressedAngles.size > 0 || suppressedPolys.size > 0
+        suppressedAngles.size > 0 || suppressedPolys.size > 0 || suppressedSectors.size > 0
           ? {
               ...f.persistOverlay,
               angles: f.persistOverlay.angles?.filter(
@@ -400,6 +408,12 @@ export function GuidedQuestionView({
               ),
               polygons: f.persistOverlay.polygons?.filter(
                 (p) => !suppressedPolys.has([...p.points].sort().join("-")),
+              ),
+              sectors: f.persistOverlay.sectors?.filter(
+                (sec) =>
+                  !suppressedSectors.has(
+                    `${sec.kind || "sector"}:${sec.centerId}:${[sec.from, sec.to].sort().join("-")}`,
+                  ),
               ),
             }
           : f.persistOverlay;
@@ -444,12 +458,21 @@ export function GuidedQuestionView({
           ? "ratio-scale"
           : "setup";
 
+  const baseTemplateOps = useMemo(
+    () => (prototype.customBaseOps?.length ? prototype.customBaseOps : question.figure?.ops) || [],
+    [prototype.customBaseOps, question.figure?.ops],
+  );
+
   const choices = useMemo(
     () =>
       stemLocale === "zh-HK" && question.choicesZh?.length
         ? question.choicesZh
         : question.choices || [],
     [stemLocale, question.choicesZh, question.choices],
+  );
+  const finalAnswerItems = useMemo(
+    () => resolveFinalAnswerItems(prototype, question, explainLocale),
+    [prototype, question, explainLocale],
   );
   const answerLetter = (question.answer || "").trim().toUpperCase();
   const pickedLetter = pickedChoice?.replace(/[^A-D]/gi, "").toUpperCase() || "";
@@ -704,7 +727,7 @@ export function GuidedQuestionView({
         >
           <LabFigureCanvas
             key={prototype.id}
-            templateOps={question.figure?.ops || []}
+            templateOps={baseTemplateOps}
             allPossibleMarkOps={allPossibleMarkOps}
             activeMarkOps={activeMarkOps}
             persistentItems={persistentItems}
@@ -787,6 +810,15 @@ export function GuidedQuestionView({
                       {currentFrame.phase === "solve"
                         ? prototype.partLabels.solve[explainLocale]
                         : prototype.partLabels.setup[explainLocale]}
+                    </span>
+                  ) : null}
+
+                  {currentFrame?.partTag ? (
+                    <span
+                      data-testid="lab-part-tag"
+                      className="rounded bg-slate-800 px-1.5 py-0.5 text-[10.5px] font-bold text-white"
+                    >
+                      {currentFrame.partTag}
                     </span>
                   ) : null}
                 </div>
@@ -1064,9 +1096,9 @@ export function GuidedQuestionView({
             </div>
           </div>
 
-          {/* 4. Right Panel Bottom Action / Lock Notice */}
+          {/* 4. Right Panel Bottom Action / Paper 1 Final Answer / Lock Notice */}
           {(lockNotice && (!activeCheckpoint || solvedCheckpoints[activeCheckpoint.id])) || reachedFinalFrame ? (
-            <div className="shrink-0 space-y-2 border-t border-slate-100 pt-2">
+            <div className="shrink-0 space-y-1.5 border-t border-slate-100 pt-2">
               {lockNotice && (!activeCheckpoint || solvedCheckpoints[activeCheckpoint.id]) ? (
                 <p
                   data-testid="cinema-lock-notice"
@@ -1074,6 +1106,31 @@ export function GuidedQuestionView({
                 >
                   {lockNotice}
                 </p>
+              ) : null}
+              {reachedFinalFrame && choices.length === 0 && finalAnswerItems.length > 0 ? (
+                <div
+                  data-testid="cinema-p1-answer-card"
+                  className="rounded-lg border border-emerald-300 bg-emerald-50/90 px-2.5 py-2 text-[12px] leading-snug text-emerald-950"
+                >
+                  <div className="flex items-center gap-1.5 font-bold text-emerald-800">
+                    <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <span>{explainLocale === "zh-HK" ? "最終答案" : "Final Answer"}</span>
+                  </div>
+                  <div className="mt-1 space-y-1">
+                    {finalAnswerItems.map((item, idx) => (
+                      <div key={idx} className="flex items-baseline gap-1.5 font-semibold">
+                        {item.part ? (
+                          <span className="shrink-0 rounded bg-emerald-700 px-1 py-0.2 text-[10.5px] font-bold text-white">
+                            {item.part}
+                          </span>
+                        ) : null}
+                        <span className="min-w-0 text-emerald-950">
+                          <CinemaFormulaText text={item.text} />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               ) : null}
               {reachedFinalFrame ? (
                 <button
@@ -1330,9 +1387,13 @@ export function GuidedQuestionView({
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 text-emerald-600" aria-hidden="true" />
                 <h2 className="text-sm font-bold text-slate-900">
-                  {zh
-                    ? `${questionCode} · 完整解題步驟總覽（答案：${answerLetter}）`
-                    : `${questionCode} · Complete Step Summary (Answer: ${answerLetter})`}
+                  {answerLetter
+                    ? zh
+                      ? `${questionCode} · 完整解題步驟總覽（答案：${answerLetter}）`
+                      : `${questionCode} · Complete Step Summary (Answer: ${answerLetter})`
+                    : zh
+                      ? `${questionCode} · 完整解題步驟總覽`
+                      : `${questionCode} · Complete Step Summary`}
                 </h2>
               </div>
               <button
@@ -1344,6 +1405,31 @@ export function GuidedQuestionView({
                 <X className="size-4" />
               </button>
             </div>
+
+            {choices.length === 0 && finalAnswerItems.length > 0 ? (
+              <div
+                data-testid="summary-p1-answers"
+                className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3 py-2 text-xs text-emerald-950"
+              >
+                <p className="font-bold text-emerald-800">
+                  {explainLocale === "zh-HK" ? "最終答案" : "Final Answer"}
+                </p>
+                <div className="mt-1 space-y-1">
+                  {finalAnswerItems.map((item, idx) => (
+                    <div key={idx} className="flex items-baseline gap-1.5 text-[13px] font-semibold">
+                      {item.part ? (
+                        <span className="shrink-0 rounded bg-emerald-700 px-1.5 py-0.2 text-[10.5px] font-bold text-white">
+                          {item.part}
+                        </span>
+                      ) : null}
+                      <span>
+                        <CinemaFormulaText text={item.text} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             {prototype.setupSummary && prototype.setupSummary.length > 0 ? (
               <div

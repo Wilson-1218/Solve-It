@@ -1,6 +1,12 @@
+import type { BankQuestion } from "../bank/types.ts";
 import type { LabPrototype } from "./types.ts";
 
 export type LockNoticeKey = "checkpoint_first" | "setup_complete" | "pick_option";
+
+export type ResolvedFinalAnswerItem = {
+  part?: string;
+  text: string;
+};
 
 /**
  * Derive a compact 1-line mathematical target string for the right-panel
@@ -29,6 +35,18 @@ export function extractTargetSummary(
     .map((s) => s.text[explainLocale])
     .join(" ")
     .trim();
+  const sectors = prototype.targetHighlight?.sectors;
+  if (sectors && sectors.length > 0) {
+    if (rawStemTarget) {
+      return rawStemTarget
+        .replace(/\s*(?:的面積(?:為|是)|為|是|=|is|:)\s*$/i, "")
+        .replace(/[.。]\s*$/, "")
+        .trim();
+    }
+    const sec = sectors[0];
+    const kindWord = sec.kind === "segment" ? "Segment" : "Sector";
+    return `$\\mathrm{${kindWord}}(${sec.centerId}${sec.from}${sec.to})$`;
+  }
   const angles = prototype.targetHighlight?.angles;
   if (angles && angles.length > 0) {
     const mathMatches = [...rawStemTarget.matchAll(/\$[^$]+\$/g)].map((m) =>
@@ -47,6 +65,54 @@ export function extractTargetSummary(
       .trim();
   }
   return "";
+}
+
+/**
+ * Resolve Paper 1 / non-MC final answer items for the last frame & summary modal.
+ * Returns empty array for standard 4-choice MC questions (which use choice buttons).
+ */
+export function resolveFinalAnswerItems(
+  prototype: Pick<LabPrototype, "finalAnswers">,
+  question: Pick<BankQuestion, "choices" | "choicesZh" | "answer" | "answerZh" | "parts">,
+  explainLocale: "zh-HK" | "en",
+): ResolvedFinalAnswerItem[] {
+  if (prototype.finalAnswers && prototype.finalAnswers.length > 0) {
+    return prototype.finalAnswers
+      .map((item) => ({
+        part: item.part?.trim() || undefined,
+        text: item.text[explainLocale].trim(),
+      }))
+      .filter((item) => item.text.length > 0);
+  }
+  const hasMc =
+    (Array.isArray(question.choices) && question.choices.length > 0) ||
+    (Array.isArray(question.choicesZh) && question.choicesZh.length > 0);
+  if (hasMc) return [];
+
+  if (Array.isArray(question.parts) && question.parts.length > 0) {
+    const out: ResolvedFinalAnswerItem[] = [];
+    for (const part of question.parts) {
+      const raw =
+        explainLocale === "zh-HK"
+          ? part.answerZh || part.answer || ""
+          : part.answer || part.answerZh || "";
+      const cleaned = raw.replace(/\s*[.。]\s*$/, "").trim();
+      if (cleaned) {
+        out.push({
+          part: part.label?.trim() || undefined,
+          text: cleaned,
+        });
+      }
+    }
+    if (out.length > 0) return out;
+  }
+
+  const single =
+    explainLocale === "zh-HK"
+      ? question.answerZh || question.answer || ""
+      : question.answer || question.answerZh || "";
+  const cleanedSingle = single.replace(/\s*[.。]\s*$/, "").trim();
+  return cleanedSingle ? [{ text: cleanedSingle }] : [];
 }
 
 /**

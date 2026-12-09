@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import {
   extractTargetSummary,
   formatLockNotice,
   normalizeChoiceText,
+  resolveFinalAnswerItems,
 } from "../lib/lab/cinema-shell-utils.ts";
 import { LAB_PROTOTYPES } from "../lib/lab/prototypes.ts";
 
@@ -52,4 +54,65 @@ test("extractTargetSummary derives compact, zero-CJK-in-EN target labels across 
     extractTargetSummary(q20, "en"),
     "$\\mathrm{Area}(PQTU) : \\mathrm{Area}(QRST)$",
   );
+  // Sector target fallback derives cleanly when targetLabel is omitted
+  assert.equal(
+    extractTargetSummary(
+      {
+        targetHighlight: {
+          id: "t",
+          caption: { "zh-HK": "陰影面積", en: "Shaded area" },
+          sectors: [{ kind: "segment", centerId: "O", from: "A", to: "B", tone: "target" }],
+        },
+        stemSegments: [],
+      },
+      "en",
+    ),
+    "$\\mathrm{Segment}(OAB)$",
+  );
+});
+
+test("resolveFinalAnswerItems handles MC, Paper 1 single-part, and Paper 1 multi-part (a)(b) cleanly", () => {
+  const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
+  const byId = Object.fromEntries(bank.map((q) => [q.id, q]));
+
+  // MC question yields empty (MC UI uses choice buttons instead)
+  const mcQ = byId["dse-2026-p2-q38"];
+  assert.deepEqual(resolveFinalAnswerItems({}, mcQ, "zh-HK"), []);
+
+  // Paper 1 single-part from answer field
+  const p1Single = byId["dse-2023-p1-q7"];
+  assert.deepEqual(resolveFinalAnswerItems({}, p1Single, "en"), [
+    { text: "$\\angle RQS=27^{\\circ},\\ \\angle PQS=63^{\\circ}$" },
+  ]);
+
+  // Paper 1 single-part stored inside empty-label parts[0]
+  const p1PartZero = byId["dse-2015-p1-q8"];
+  assert.deepEqual(resolveFinalAnswerItems({}, p1PartZero, "zh-HK"), [
+    { part: undefined, text: "$\\angle BDC=39^{\\circ},\\ \\angle ABE=22^{\\circ}$" },
+  ]);
+
+  // Paper 1 multi-part (a)(b) Yes/No judgement with bilingual resolution & zero CJK in EN
+  const p1Multi = byId["dse-2019-p1-q13"];
+  const zhMulti = resolveFinalAnswerItems({}, p1Multi, "zh-HK");
+  const enMulti = resolveFinalAnswerItems({}, p1Multi, "en");
+  assert.equal(zhMulti.length, 2);
+  assert.equal(zhMulti[0].part, "(a)");
+  assert.equal(zhMulti[1].part, "(b)");
+  assert.match(zhMulti[1].text, /否/);
+  assert.equal(/[\u3400-\u9fff]/.test(enMulti.map((x) => x.text).join(" ")), false);
+  assert.match(enMulti[1].text, /not less than/i);
+
+  // Explicit prototype.finalAnswers overrides bank fallback
+  const overrideItems = resolveFinalAnswerItems(
+    {
+      finalAnswers: [
+        { part: "(a)", text: { "zh-HK": "已證 $\\triangle UTV \\sim \\triangle WTU$", en: "Proved $\\triangle UTV \\sim \\triangle WTU$" } },
+        { part: "(b)", text: { "zh-HK": "$r = 10\\,\\mathrm{cm}$", en: "$r = 10\\,\\mathrm{cm}$" } },
+      ],
+    },
+    byId["dse-2020-p1-q18"],
+    "en",
+  );
+  assert.equal(overrideItems.length, 2);
+  assert.equal(overrideItems[1].text, "$r = 10\\,\\mathrm{cm}$");
 });

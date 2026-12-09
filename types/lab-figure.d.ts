@@ -98,6 +98,30 @@ declare module "@/lib/lab/figure-render.mjs" {
     radius: number;
   };
 
+  export function curvedRegionPath(
+    center: LabPoint2D,
+    from: LabPoint2D,
+    to: LabPoint2D,
+    options?: {
+      kind?: "sector" | "segment";
+      major?: boolean;
+      via?: LabPoint2D | null;
+      clockwise?: boolean;
+    },
+  ): {
+    kind: "sector" | "segment";
+    path: string;
+    arcPath: string;
+    centerX: number;
+    centerY: number;
+    midX: number;
+    midY: number;
+    radius: number;
+    largeArcFlag: 0 | 1;
+    sweepFlag: 0 | 1;
+    delta: number;
+  };
+
   export function polygonCentroid(points: LabPoint2D[]): LabPoint2D;
 
   export function segmentMidpoint(

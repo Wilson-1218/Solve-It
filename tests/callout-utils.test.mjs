@@ -70,7 +70,8 @@ test("every v2 Cinema frame callout avoids vertex/pill obstacles cleanly across 
   for (const proto of LAB_PROTOTYPES) {
     const q = bankById[proto.questionId];
     assert.ok(q, `Missing bank question ${proto.questionId}`);
-    const templateOps = q.figure?.ops || [];
+    const templateOps =
+      (proto.customBaseOps?.length ? proto.customBaseOps : q.figure?.ops) || [];
     const allAux = proto.frames.flatMap((f) => f.unlockAuxOps || []);
     const crop = computeLabCrop(templateOps, allAux);
     const model = buildLabFigureModel(templateOps, allAux, crop);

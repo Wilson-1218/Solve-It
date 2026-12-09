@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { buildLabFigureModel, computeLabCrop, computeLabPoints } from "../lib/lab/figure-render.mjs";
-import { extractAllowedGivenNumbers, isComputedNumericLabel, resolveOverlayForLocale } from "../lib/lab/highlight-sanitize.ts";
+import { buildLabFigureModel, computeLabCrop, computeLabPoints, curvedRegionPath } from "../lib/lab/figure-render.mjs";
+import { extractAllowedGivenNumbers, isComputedNumericLabel, normalizeHighlightForStage, resolveOverlayForLocale } from "../lib/lab/highlight-sanitize.ts";
 import { LAB_PROTOTYPES } from "../lib/lab/prototypes.ts";
 import { terminologyWarnings } from "../lib/lab/syllabus.ts";
 import { renderRichMathHtml } from "../lib/math/rich-math.ts";
@@ -20,6 +20,7 @@ function collectOverlayLabels(spec, locale) {
   const resolved = resolveOverlayForLocale(spec, locale);
   const labels = [];
   for (const p of resolved.polygons || []) if (p.label) labels.push({ label: p.label, tone: p.tone });
+  for (const sec of resolved.sectors || []) if (sec.label) labels.push({ label: sec.label, tone: sec.tone });
   for (const s of resolved.segments || []) if (s.label) labels.push({ label: s.label, tone: s.tone });
   for (const a of resolved.angles || []) if (a.label) labels.push({ label: a.label, tone: a.tone, rightAngle: a.rightAngle });
   for (const c of resolved.circleArcs || []) if (c.label) labels.push({ label: c.label, tone: c.tone });
@@ -30,6 +31,7 @@ function collectOverlayLabels(spec, locale) {
 function collectOverlayTones(spec) {
   const tones = [];
   for (const p of spec.polygons || []) tones.push({ tone: p.tone, dashed: Boolean(p.dashed) });
+  for (const sec of spec.sectors || []) tones.push({ tone: sec.tone, dashed: Boolean(sec.dashed) });
   for (const s of spec.segments || []) tones.push({ tone: s.tone, dashed: Boolean(s.dashed) });
   for (const a of spec.angles || []) tones.push({ tone: a.tone, dashed: false });
   for (const c of spec.circleArcs || []) tones.push({ tone: c.tone, dashed: false });
@@ -40,6 +42,12 @@ function collectOverlayTones(spec) {
 function collectVertexRefs(spec) {
   const ids = new Set();
   for (const p of spec.polygons || []) for (const id of p.points) ids.add(id);
+  for (const sec of spec.sectors || []) {
+    ids.add(sec.centerId);
+    ids.add(sec.from);
+    ids.add(sec.to);
+    if (sec.via) ids.add(sec.via);
+  }
   for (const s of spec.segments || []) { ids.add(s.a); ids.add(s.b); }
   for (const a of spec.angles || []) { ids.add(a.vertex); ids.add(a.arm1); ids.add(a.arm2); }
   for (const c of spec.circleArcs || []) { ids.add(c.centerId); ids.add(c.from); ids.add(c.to); }
@@ -55,7 +63,8 @@ test("v2 Cinema prototypes have valid structure, checkpoints, and bank linkage",
   for (const proto of LAB_PROTOTYPES) {
     const q = bankById[proto.questionId];
     assert.ok(q, `Bank question ${proto.questionId} must exist`);
-    assert.ok(q.figure?.ops?.length > 0, `${proto.id} must have figure ops`);
+    const baseOps = (proto.customBaseOps?.length ? proto.customBaseOps : q.figure?.ops) || [];
+    assert.ok(baseOps.length > 0, `${proto.id} must have figure ops or customBaseOps`);
 
     const setupFrames = proto.frames.filter((f) => f.phase === "setup");
     const solveFrames = proto.frames.filter((f) => f.phase === "solve");
@@ -193,7 +202,10 @@ function collectArrowVertexRefs(spec) {
       if (anchor.kind === "point") ids.push(anchor.id);
       else if (anchor.kind === "segment") ids.push(anchor.a, anchor.b);
       else if (anchor.kind === "polygon") ids.push(...anchor.points);
-      else if (anchor.kind === "angle") ids.push(anchor.vertex, anchor.arm1, anchor.arm2);
+      else if (anchor.kind === "sector") {
+        ids.push(anchor.centerId, anchor.from, anchor.to);
+        if (anchor.via) ids.push(anchor.via);
+      } else if (anchor.kind === "angle") ids.push(anchor.vertex, anchor.arm1, anchor.arm2);
     }
   }
   return ids;
@@ -204,7 +216,8 @@ test("every referenced vertex exists in Simple-Diagram figure and zero forbidden
 
   for (const proto of LAB_PROTOTYPES) {
     const q = bankById[proto.questionId];
-    const templateOps = q.figure?.ops || [];
+    const templateOps =
+      (proto.customBaseOps?.length ? proto.customBaseOps : q.figure?.ops) || [];
     const allAux = proto.frames.flatMap((f) => f.unlockAuxOps || []);
     const crop = computeLabCrop(templateOps, allAux);
     const model = buildLabFigureModel(templateOps, allAux, crop);
@@ -321,4 +334,70 @@ test("v2 Cinema P0/P1 guardrails: zero title/checkpoint spoilers, staggered answ
 
   assert.ok(new Set(correctIndices).size >= 2, `Expected staggered checkpoint answer indices across prototypes, got [${correctIndices.join(", ")}]`);
 });
+
+test("curvedRegionPath builds exact sector & segment SVG paths with largeArcFlag, sweepFlag, and semicircle via", () => {
+  const O = { x: 100, y: 100 };
+  const A = { x: 200, y: 100 }; // angle 0
+  const B = { x: 100, y: 200 }; // angle +pi/2 (90 deg clockwise on screen)
+  const C = { x: 0, y: 100 };   // angle pi (semicircle from A)
+  const Top = { x: 100, y: 0 }; // angle -pi/2
+  const Bot = { x: 100, y: 200 };
+
+  // 1. Minor sector OAB: M center L from A ... Z, largeArc=0, sweep=1
+  const minorSec = curvedRegionPath(O, A, B, { kind: "sector" });
+  assert.equal(minorSec.largeArcFlag, 0);
+  assert.equal(minorSec.sweepFlag, 1);
+  assert.match(minorSec.path, /^M100\.00,100\.00 L200\.00,100\.00 A100\.00,100\.00 0 0 1 100\.00,200\.00 Z$/);
+  assert.ok(minorSec.centerX > 100 && minorSec.centerY > 100);
+
+  // 2. Minor segment AB: M from A ... Z (closed by chord), largeArc=0, sweep=1
+  const minorSeg = curvedRegionPath(O, A, B, { kind: "segment" });
+  assert.equal(minorSeg.largeArcFlag, 0);
+  assert.equal(minorSeg.sweepFlag, 1);
+  assert.match(minorSeg.path, /^M200\.00,100\.00 A100\.00,100\.00 0 0 1 100\.00,200\.00 Z$/);
+  assert.ok(minorSeg.centerX > 150 && minorSeg.centerY > 150);
+
+  // 3. Major sector OAB: reflex arc (270 deg), flips largeArc=1 and sweep=0
+  const majorSec = curvedRegionPath(O, A, B, { kind: "sector", major: true });
+  assert.equal(majorSec.largeArcFlag, 1);
+  assert.equal(majorSec.sweepFlag, 0);
+  assert.match(majorSec.path, / 1 0 100\.00,200\.00 Z$/);
+  assert.ok(majorSec.centerX < 100 && majorSec.centerY < 100);
+
+  // 4. Semicircle disambiguation via intermediate point (Top vs Bot)
+  const upperSemi = curvedRegionPath(O, A, C, { kind: "segment", via: Top });
+  assert.equal(upperSemi.sweepFlag, 0);
+  assert.ok(upperSemi.midY < 100);
+  const lowerSemi = curvedRegionPath(O, A, C, { kind: "segment", via: Bot });
+  assert.equal(lowerSemi.sweepFlag, 1);
+  assert.ok(lowerSemi.midY > 100);
+
+  // 5. Explicit clockwise override
+  const cwMajor = curvedRegionPath(O, A, Top, { kind: "sector", clockwise: true });
+  assert.equal(cwMajor.sweepFlag, 1);
+  assert.equal(cwMajor.largeArcFlag, 1);
+});
+
+test("normalizeHighlightForStage sanitizes numeric sector labels in Part 1 and restores them in Part 2", () => {
+  const spec = {
+    id: "sec-test",
+    caption: { "zh-HK": "弓形陰影", en: "Shaded segment" },
+    sectors: [
+      { kind: "segment", centerId: "O", from: "A", to: "B", tone: "target", label: { "zh-HK": "面積 = 12.5 cm²", en: "Area = 12.5 cm²" } },
+    ],
+  };
+  const preSolve = normalizeHighlightForStage(spec, {
+    stage: "setup",
+    allowedGivenNumbers: new Set(["6"]),
+    labelLocale: "en",
+  });
+  assert.equal(preSolve.sectors[0].label, "Area = ?");
+  const solve = normalizeHighlightForStage(spec, {
+    stage: "solve",
+    allowedGivenNumbers: new Set(["6"]),
+    labelLocale: "en",
+  });
+  assert.equal(solve.sectors[0].label, "Area = 12.5 cm²");
+});
+
 

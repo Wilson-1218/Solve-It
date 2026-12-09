@@ -35,6 +35,7 @@ import {
   circleArcPath,
   computeLabCrop,
   computeLabPoints,
+  curvedRegionPath,
   equalTickPaths,
   type LabPoint2D,
   parallelChevronPaths,
@@ -175,6 +176,25 @@ function segmentKey(a: string, b: string) {
 
 function polygonKey(points: string[]) {
   return [...points].sort().join("-");
+}
+
+function sectorKey(sec: {
+  kind?: "sector" | "segment";
+  centerId: string;
+  from: string;
+  to: string;
+  via?: string;
+  major?: boolean;
+  clockwise?: boolean;
+}) {
+  return [
+    sec.kind || "sector",
+    sec.centerId,
+    [sec.from, sec.to].sort().join("-"),
+    sec.via || "",
+    sec.major ? "major" : "minor",
+    sec.clockwise === undefined ? "" : sec.clockwise ? "cw" : "ccw",
+  ].join(":");
 }
 
 export type QaOffsetCommitPayload = {
@@ -382,6 +402,130 @@ function OverlayElements({
                   fontWeight={700}
                 >
                   {renderSvgLabel(poly.label, 12.5)}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+
+      {(spec.sectors || []).map((sec, index) => {
+        const center = pts[sec.centerId];
+        const from = pts[sec.from];
+        const to = pts[sec.to];
+        if (!center || !from || !to) return null;
+        const via = sec.via ? pts[sec.via] : undefined;
+        const geom = curvedRegionPath(center, from, to, {
+          kind: sec.kind,
+          major: Boolean(sec.major),
+          via: via || null,
+          clockwise: sec.clockwise,
+        });
+        const style = TONE_STYLE[sec.tone];
+        const baseX = geom.centerX + (sec.labelOffset?.[0] || 0);
+        const baseY = geom.centerY + (sec.labelOffset?.[1] || 0);
+        const elemKey = `${keyPrefix}:sec:${sec.kind || "sector"}:${sec.centerId}:${sec.from}-${sec.to}:${sec.label || index}`;
+        const off = qaDrag?.getOffset(elemKey) || { dx: 0, dy: 0 };
+        const lx = baseX + off.dx;
+        const ly = baseY + off.dy;
+        const pillW = sec.label ? estimatePillWidth(sec.label) : 0;
+        const hideShape = Boolean(sec.strokeHidden && sec.fillHidden);
+
+        let leaderLine: { x1: number; y1: number; x2: number; y2: number } | null = null;
+        if (showLabels && sec.leader && sec.label) {
+          const ldx = geom.centerX - lx;
+          const ldy = geom.centerY - ly;
+          const dist = Math.hypot(ldx, ldy);
+          if (dist > 18) {
+            const ux = ldx / dist;
+            const uy = ldy / dist;
+            const startPad = Math.min(dist * 0.4, pillW * 0.38);
+            const endPad = Math.max(8, dist * 0.14);
+            leaderLine = {
+              x1: lx + ux * startPad,
+              y1: ly + uy * startPad,
+              x2: geom.centerX - ux * endPad,
+              y2: geom.centerY - uy * endPad,
+            };
+          }
+        }
+
+        return (
+          <g key={`${keyPrefix}-sec-${index}`} data-testid="lab-overlay-sector">
+            {showGeometry && !hideShape ? (
+              <path
+                d={geom.path}
+                fill={sec.fillHidden ? "none" : style.fill}
+                stroke={sec.strokeHidden ? "none" : style.ink}
+                strokeWidth={sec.strokeHidden ? 0 : 2.8}
+                strokeLinejoin="round"
+                strokeDasharray={sec.dashed ? "7 5" : undefined}
+              />
+            ) : null}
+            {leaderLine ? (
+              <g className="lab-poly-leader">
+                <line
+                  x1={leaderLine.x1}
+                  y1={leaderLine.y1}
+                  x2={leaderLine.x2}
+                  y2={leaderLine.y2}
+                  stroke="#ffffff"
+                  strokeWidth={3.6}
+                  strokeLinecap="round"
+                />
+                <line
+                  x1={leaderLine.x1}
+                  y1={leaderLine.y1}
+                  x2={leaderLine.x2}
+                  y2={leaderLine.y2}
+                  stroke={style.ink}
+                  strokeWidth={1.6}
+                  strokeDasharray="3 2.5"
+                  strokeLinecap="round"
+                />
+                <circle cx={leaderLine.x2} cy={leaderLine.y2} r={2.6} fill={style.ink} />
+              </g>
+            ) : null}
+            {showLabels && sec.label ? (
+              <g
+                transform={`translate(${lx.toFixed(2)}, ${ly.toFixed(2)})`}
+                style={qaStyle}
+                data-qa-draggable={dragEnabled ? elemKey : undefined}
+                onPointerDown={
+                  dragEnabled
+                    ? (e) =>
+                        qaDrag?.onPointerDown(e, {
+                          elementKey: elemKey,
+                          elementDesc: `扇/弓形標籤 \`${sec.label}\` (\`${sec.centerId}${sec.from}${sec.to}\`)`,
+                          labelText: sec.label!,
+                          x0: baseX,
+                          y0: baseY,
+                        })
+                    : undefined
+                }
+              >
+                <rect
+                  x={-pillW / 2}
+                  y={-11}
+                  width={pillW}
+                  height={22}
+                  rx={6}
+                  fill="#ffffff"
+                  fillOpacity={0.95}
+                  stroke={dragEnabled && (off.dx !== 0 || off.dy !== 0) ? "#d97706" : style.ink}
+                  strokeWidth={dragEnabled ? 1.8 : 1.3}
+                  strokeDasharray={dragEnabled ? "3 2" : undefined}
+                />
+                <text
+                  x={0}
+                  y={1}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill={style.badgeText}
+                  fontSize={12.5}
+                  fontWeight={700}
+                >
+                  {renderSvgLabel(sec.label, 12.5)}
                 </text>
               </g>
             ) : null}
@@ -887,6 +1031,20 @@ function OverlayElements({
                 if (coords.length < 3) return null;
                 const c = polygonCentroid(coords);
                 return { x: c.x + dx, y: c.y + dy };
+              }
+              if (anchor.kind === "sector") {
+                const center = pts[anchor.centerId];
+                const from = pts[anchor.from];
+                const to = pts[anchor.to];
+                if (!center || !from || !to) return null;
+                const via = anchor.via ? pts[anchor.via] : undefined;
+                const geom = curvedRegionPath(center, from, to, {
+                  kind: anchor.mode,
+                  major: Boolean(anchor.major),
+                  via: via || null,
+                  clockwise: anchor.clockwise,
+                });
+                return { x: geom.centerX + dx, y: geom.centerY + dy };
               }
               const v = pts[anchor.vertex];
               const a1 = pts[anchor.arm1];
@@ -1466,11 +1624,17 @@ export function LabFigureCanvas({
   const resolvedTargetAnchor = useMemo(() => {
     if (!showTargetAnchor || !targetAnchor || cinemaViewMode === "original") return null;
     const claimedTargetPolys = new Set<string>();
+    const claimedTargetSectors = new Set<string>();
     const claimedTargetAngles = new Set<string>();
     if (normalizedHighlight) {
       for (const p of normalizedHighlight.polygons || []) {
         if (p.tone === "target") {
           claimedTargetPolys.add(polygonKey(p.points));
+        }
+      }
+      for (const sec of normalizedHighlight.sectors || []) {
+        if (sec.tone === "target") {
+          claimedTargetSectors.add(sectorKey(sec));
         }
       }
       for (const a of normalizedHighlight.angles || []) {
@@ -1486,11 +1650,14 @@ export function LabFigureCanvas({
     const polygons = (localizedTarget.polygons || []).filter(
       (p) => !claimedTargetPolys.has(polygonKey(p.points)),
     );
+    const sectors = (localizedTarget.sectors || []).filter(
+      (sec) => !claimedTargetSectors.has(sectorKey(sec)),
+    );
     const angles = (localizedTarget.angles || []).filter(
       (a) => !claimedTargetAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
     );
-    if (polygons.length === 0 && angles.length === 0) return null;
-    return { polygons, angles };
+    if (polygons.length === 0 && sectors.length === 0 && angles.length === 0) return null;
+    return { polygons, sectors, angles };
   }, [
     showTargetAnchor,
     targetAnchor,
@@ -2843,7 +3010,9 @@ export function LabFigureCanvas({
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               aria-hidden="true"
             >
-              {resolvedTargetAnchor && resolvedTargetAnchor.polygons.length > 0 ? (
+              {resolvedTargetAnchor &&
+              (resolvedTargetAnchor.polygons.length > 0 ||
+                resolvedTargetAnchor.sectors.length > 0) ? (
                 <defs>
                   <pattern
                     id={hatchIdA}
@@ -2880,7 +3049,7 @@ export function LabFigureCanvas({
                 </defs>
               ) : null}
 
-              {/* Layer 0: Persistent Subtle Target Watermark (polygons hatch & dashed outline / ghost target angle arc) */}
+              {/* Layer 0: Persistent Subtle Target Watermark (polygons & sectors hatch + dashed outline / ghost target angle arc) */}
               {resolvedTargetAnchor ? (
                 <g data-testid="lab-target-anchor-layer" className="lab-target-anchor-layer">
                   {resolvedTargetAnchor.polygons.map((poly, index) => {
@@ -2897,6 +3066,32 @@ export function LabFigureCanvas({
                         key={`tgt-poly-${index}`}
                         data-testid="lab-target-watermark-poly"
                         points={pointsAttr}
+                        fill={`url(#${isSecond ? hatchIdB : hatchIdA})`}
+                        stroke={isSecond ? "rgba(217, 119, 6, 0.32)" : "rgba(225, 29, 72, 0.28)"}
+                        strokeWidth={1.6}
+                        strokeDasharray="4 3"
+                        strokeLinejoin="round"
+                      />
+                    );
+                  })}
+                  {resolvedTargetAnchor.sectors.map((sec, index) => {
+                    const center = pts[sec.centerId];
+                    const from = pts[sec.from];
+                    const to = pts[sec.to];
+                    if (!center || !from || !to) return null;
+                    const via = sec.via ? pts[sec.via] : undefined;
+                    const geom = curvedRegionPath(center, from, to, {
+                      kind: sec.kind,
+                      major: Boolean(sec.major),
+                      via: via || null,
+                      clockwise: sec.clockwise,
+                    });
+                    const isSecond = (resolvedTargetAnchor.polygons.length + index) % 2 === 1;
+                    return (
+                      <path
+                        key={`tgt-sec-${index}`}
+                        data-testid="lab-target-watermark-sector"
+                        d={geom.path}
                         fill={`url(#${isSecond ? hatchIdB : hatchIdA})`}
                         stroke={isSecond ? "rgba(217, 119, 6, 0.32)" : "rgba(225, 29, 72, 0.28)"}
                         strokeWidth={1.6}

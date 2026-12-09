@@ -49,6 +49,10 @@ export function resolveOverlayForLocale(
       ...p,
       label: resolveLabLabel(p.label, locale),
     })),
+    sectors: spec.sectors?.map((sec) => ({
+      ...sec,
+      label: resolveLabLabel(sec.label, locale),
+    })),
     segments: spec.segments?.map((s) => ({
       ...s,
       label: resolveLabLabel(s.label, locale),
@@ -91,6 +95,7 @@ export function extractAllowedGivenNumbers(
     for (const a of spec.angles || []) collectLabelNumbers(a.label, allowed);
     for (const s of spec.segments || []) collectLabelNumbers(s.label, allowed);
     for (const p of spec.polygons || []) collectLabelNumbers(p.label, allowed);
+    for (const sec of spec.sectors || []) collectLabelNumbers(sec.label, allowed);
     for (const arc of spec.circleArcs || []) collectLabelNumbers(arc.label, allowed);
     for (const pt of spec.points || []) collectLabelNumbers(pt.label, allowed);
   }
@@ -210,6 +215,16 @@ export function normalizeHighlightForStage(
       });
       return { ...poly, tone: nextTone, label: nextLabel };
     }),
+    sectors: localized.sectors?.map((sec) => {
+      const raw = sec.label;
+      const nextLabel = preForward
+        ? sanitizeLabelForPreForward(raw, sec.tone, allowedGivenNumbers)
+        : raw;
+      const nextTone = normalizeToneForStage(sec.tone, stage, {
+        maskedToQuestion: Boolean(nextLabel && nextLabel.includes("?")),
+      });
+      return { ...sec, tone: nextTone, label: nextLabel };
+    }),
     segments: localized.segments?.map((seg) => {
       const isDashedAuxPreview = Boolean(seg.dashed && !seg.tickCount && !seg.parallelCount);
       const raw = seg.label;
@@ -283,6 +298,12 @@ export function extractHighlightVertexIds(spec: HighlightSpec | null): string[] 
   };
   for (const poly of spec.polygons || []) {
     for (const id of poly.points) add(id);
+  }
+  for (const sec of spec.sectors || []) {
+    add(sec.centerId);
+    add(sec.from);
+    add(sec.to);
+    add(sec.via);
   }
   for (const seg of spec.segments || []) {
     add(seg.a);

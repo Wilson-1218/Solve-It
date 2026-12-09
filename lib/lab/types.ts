@@ -60,6 +60,26 @@ export type HighlightCircleArc = {
   labelOffset?: [number, number];
 };
 
+export type HighlightSector = {
+  /** "sector" closes through centerId; "segment" closes directly by chord from-to */
+  kind?: "sector" | "segment";
+  centerId: string;
+  from: string;
+  to: string;
+  /** Optional point on the desired arc (disambiguates semicircles or major/minor choice) */
+  via?: string;
+  tone: HighlightTone;
+  major?: boolean;
+  /** Optional explicit screen-space sweep direction (true = clockwise, false = counter-clockwise) */
+  clockwise?: boolean;
+  dashed?: boolean;
+  strokeHidden?: boolean;
+  fillHidden?: boolean;
+  leader?: boolean;
+  label?: LabLabel;
+  labelOffset?: [number, number];
+};
+
 export type HighlightPoint = {
   id: string;
   tone: HighlightTone;
@@ -80,6 +100,17 @@ export type HighlightArrowAnchor =
       offset?: [number, number];
     }
   | { kind: "polygon"; points: string[]; offset?: [number, number] }
+  | {
+      kind: "sector";
+      centerId: string;
+      from: string;
+      to: string;
+      mode?: "sector" | "segment";
+      via?: string;
+      major?: boolean;
+      clockwise?: boolean;
+      offset?: [number, number];
+    }
   | { kind: "segment"; a: string; b: string; offset?: [number, number] };
 
 export type HighlightArrow = {
@@ -98,6 +129,7 @@ export type HighlightSpec = {
   id: string;
   caption: LabLocaleText;
   polygons?: HighlightPolygon[];
+  sectors?: HighlightSector[];
   segments?: HighlightSegment[];
   angles?: HighlightAngle[];
   circleArcs?: HighlightCircleArc[];
@@ -111,6 +143,7 @@ export type LabOverlaySpec = Omit<HighlightSpec, "id" | "caption">;
 
 export type ResolvedOverlaySpec = {
   polygons?: Array<Omit<HighlightPolygon, "label"> & { label?: string }>;
+  sectors?: Array<Omit<HighlightSector, "label"> & { label?: string }>;
   segments?: Array<Omit<HighlightSegment, "label"> & { label?: string }>;
   angles?: Array<Omit<HighlightAngle, "label"> & { label?: string }>;
   circleArcs?: Array<Omit<HighlightCircleArc, "label"> & { label?: string }>;
@@ -180,11 +213,14 @@ export type CinemaVisualRatioRow = {
 
 export type CinemaPersistentSuppress =
   | { kind: "angle"; vertex: string; arm1: string; arm2: string }
-  | { kind: "polygon"; points: string[] };
+  | { kind: "polygon"; points: string[] }
+  | { kind: "sector"; kindMode?: "sector" | "segment"; centerId: string; from: string; to: string };
 
 export type CinemaFrame = {
   id: string;
   phase: CinemaPhase;
+  /** Optional subpart pill for Paper 1 multi-part questions (e.g. "(a)", "(b)") */
+  partTag?: string;
   /** Concise 1-line movie subtitle in plain Form-5 language */
   subtitle: LabLocaleText;
   /** Single crisp bilingual formula line (zero Chinese allowed in `en`!) */
@@ -199,7 +235,7 @@ export type CinemaFrame = {
   persistOverlay?: LabOverlaySpec;
   /** Render `persistOverlay` in the crisp cyan `.lab-ratio-scale-layer`, replacing unscaled edge labels */
   isRatioScalePersist?: boolean;
-  /** Temporarily hide previously persisted angle/polygon badges on crowded frames (e.g. final transfer arrow) */
+  /** Temporarily hide previously persisted angle/polygon/sector badges on crowded frames (e.g. final transfer arrow) */
   suppressPersistent?: CinemaPersistentSuppress[];
   /** Auxiliary geometric constructions unlocked from this frame onward */
   unlockAuxOps?: Array<Record<string, unknown>>;
@@ -219,6 +255,13 @@ export type CinemaSetupSummaryItem = {
   text: LabLocaleText;
 };
 
+export type CinemaFinalAnswerItem = {
+  /** Optional subpart label such as "(a)" or "(b)" */
+  part?: string;
+  /** Final answer or proof/judgement conclusion (KaTeX supported; EN must have zero CJK) */
+  text: LabLocaleText;
+};
+
 export type LabPrototype = {
   id: string;
   questionId: string;
@@ -228,6 +271,8 @@ export type LabPrototype = {
   badge: LabLocaleText;
   title: LabLocaleText;
   topicTag: LabLocaleText;
+  /** Optional programmatic SimpleDiagram base ops when bank `question.figure` is null */
+  customBaseOps?: Array<Record<string, unknown>>;
   /** Compact stem broken into pure-given hover spans */
   stemSegments: CinemaStemSegment[];
   /** Pure given highlights ONLY — used exclusively on stem hover (zero spoilers, zero aux lines) */
@@ -247,6 +292,8 @@ export type LabPrototype = {
   frames: CinemaFrame[];
   /** Pre-solve setup/ratio conclusion displayed at the top of the final Step Summary modal */
   setupSummary?: CinemaSetupSummaryItem[];
+  /** Structured final answer(s) for Paper 1 / non-MC questions (supports single or (a)/(b) subparts) */
+  finalAnswers?: CinemaFinalAnswerItem[];
   /** Brief takeaway note shown in the final unlocked step-summary view */
   finalTakeaway: LabLocaleText;
 };

@@ -1330,6 +1330,7 @@ function AngleLabelElements({
 export function LabFigureCanvas({
   templateOps,
   allPossibleMarkOps,
+  cropOps,
   activeMarkOps,
   persistentItems = [],
   directMarkCount = 0,
@@ -1352,6 +1353,7 @@ export function LabFigureCanvas({
   revealMarksNonce = 0,
   targetAnchor = null,
   showTargetAnchor = false,
+  blankPlaceholder = false,
   qaMode = false,
   qaOffsets,
   onQaOffsetCommit,
@@ -1359,6 +1361,7 @@ export function LabFigureCanvas({
 }: {
   templateOps: unknown[];
   allPossibleMarkOps: Array<Record<string, unknown>>;
+  cropOps?: Array<Record<string, unknown>>;
   activeMarkOps: Array<Record<string, unknown>>;
   persistentItems?: PersistentOverlayItem[];
   directMarkCount?: number;
@@ -1385,6 +1388,7 @@ export function LabFigureCanvas({
   revealMarksNonce?: number;
   targetAnchor?: HighlightSpec | null;
   showTargetAnchor?: boolean;
+  blankPlaceholder?: boolean;
   qaMode?: boolean;
   qaOffsets?: Record<string, { dx: number; dy: number }>;
   onQaOffsetCommit?: (payload: QaOffsetCommitPayload) => void;
@@ -1421,9 +1425,11 @@ export function LabFigureCanvas({
           userCleanSelection.revealNonce === revealMarksNonce
         );
 
+  const effectiveCropOps = cropOps ?? allPossibleMarkOps;
+
   const fixedCrop = useMemo(
-    () => computeLabCrop(templateOps, allPossibleMarkOps),
-    [templateOps, allPossibleMarkOps],
+    () => computeLabCrop(templateOps, effectiveCropOps),
+    [templateOps, effectiveCropOps],
   );
 
   const model = useMemo(
@@ -1657,15 +1663,26 @@ export function LabFigureCanvas({
         }
       }
     }
+    const isPointReady = (id: string) =>
+      !blankPlaceholder || Boolean(model.pointsById?.[id]);
     const localizedTarget = resolveOverlayForLocale(targetAnchor, effectiveLabelLocale);
     const polygons = (localizedTarget.polygons || []).filter(
-      (p) => !claimedTargetPolys.has(polygonKey(p.points)),
+      (p) =>
+        p.points.every(isPointReady) && !claimedTargetPolys.has(polygonKey(p.points)),
     );
     const sectors = (localizedTarget.sectors || []).filter(
-      (sec) => !claimedTargetSectors.has(sectorKey(sec)),
+      (sec) =>
+        isPointReady(sec.centerId) &&
+        isPointReady(sec.from) &&
+        isPointReady(sec.to) &&
+        !claimedTargetSectors.has(sectorKey(sec)),
     );
     const angles = (localizedTarget.angles || []).filter(
-      (a) => !claimedTargetAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
+      (a) =>
+        isPointReady(a.vertex) &&
+        isPointReady(a.arm1) &&
+        isPointReady(a.arm2) &&
+        !claimedTargetAngles.has(angleKey(a.vertex, a.arm1, a.arm2, overlayPts)),
     );
     const isPureSegmentTarget =
       (localizedTarget.polygons?.length || 0) === 0 &&
@@ -1673,7 +1690,11 @@ export function LabFigureCanvas({
       (localizedTarget.angles?.length || 0) === 0;
     const segments = isPureSegmentTarget
       ? (localizedTarget.segments || []).filter(
-          (s) => s.tone === "target" && !claimedTargetSegments.has(segmentKey(s.a, s.b)),
+          (s) =>
+            s.tone === "target" &&
+            isPointReady(s.a) &&
+            isPointReady(s.b) &&
+            !claimedTargetSegments.has(segmentKey(s.a, s.b)),
         )
       : [];
     if (
@@ -1693,6 +1714,8 @@ export function LabFigureCanvas({
     regularPersistent,
     overlayPts,
     effectiveLabelLocale,
+    blankPlaceholder,
+    model,
   ]);
 
   const dualMarkSegments = useMemo(() => {
@@ -2989,6 +3012,33 @@ export function LabFigureCanvas({
             {zh
               ? "直接在圖上畫線或標角 · 直線會自動吸附頂點 · 橡皮擦劃過即擦"
               : "Draw or mark directly · Line snaps to vertices · Swipe rubber to erase"}
+          </div>
+        ) : null}
+
+        {blankPlaceholder &&
+        templateOps.length === 0 &&
+        activeMarkOps.length === 0 &&
+        !activeHighlight &&
+        persistentItems.length === 0 &&
+        strokes.length === 0 &&
+        !draftStroke ? (
+          <div
+            data-testid="lab-blank-canvas-hint"
+            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-6"
+          >
+            <div className="flex max-w-md flex-col items-center gap-1.5 rounded-2xl border border-dashed border-slate-300/90 bg-white/85 px-6 py-5 text-center shadow-2xs backdrop-blur-xs">
+              <span className="rounded-full bg-slate-900 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-white">
+                {zh ? "無附圖長題 · 空白起手" : "No Given Figure · Blank Canvas"}
+              </span>
+              <p className="text-[13.5px] font-semibold text-slate-800">
+                {zh ? "試試根據題幹先自己起草圖，或按「開始推演」逐句建圖" : "Try sketching from the stem first, or click Start to build sentence by sentence"}
+              </p>
+              <p className="text-[11.5px] leading-relaxed text-slate-500">
+                {zh
+                  ? "點左側「試畫」可先動手畫圖 · 滑鼠移過上方藍色文字可即時預覽對應圖形"
+                  : "Click Draw on the left rail to sketch · Hover highlighted clues above to preview"}
+              </p>
+            </div>
           </div>
         ) : null}
 

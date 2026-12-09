@@ -18,7 +18,8 @@ import { LabQaIssueModal } from "@/components/lab-qa-issue-modal";
 import { LabQaWallModal } from "@/components/lab-qa-wall-modal";
 import { useLocale } from "@/components/locale-provider";
 import type { BankQuestion } from "@/lib/bank/types";
-import { LAB_PROTOTYPES, WAVE_CATALOG } from "@/lib/lab/prototypes";
+import { LAB_PROTOTYPES, WAVE_CATALOG, type WaveMeta } from "@/lib/lab/prototypes";
+import type { LabPrototype } from "@/lib/lab/types";
 import {
   addQaIssue,
   formatQaBatchPrompt,
@@ -33,17 +34,30 @@ import {
 } from "@/lib/lab/qa-store";
 import { cn } from "@/lib/utils";
 
-const ALL_PROTOTYPE_IDS = LAB_PROTOTYPES.map((p) => p.questionId);
-
 export function LabWorkspace({
   questions,
+  prototypes = LAB_PROTOTYPES,
+  waveCatalog = WAVE_CATALOG,
+  pageTitleZh = "互動精講 · 電影式大圖舞台｜Solve It",
+  pageTitleEn = "Guided Cinema Lab｜Solve It",
+  drawerTitleZh,
+  drawerTitleEn,
+  disableAutoTour = false,
 }: {
   questions: Record<string, BankQuestion>;
+  prototypes?: LabPrototype[];
+  waveCatalog?: WaveMeta[];
+  pageTitleZh?: string;
+  pageTitleEn?: string;
+  drawerTitleZh?: string;
+  drawerTitleEn?: string;
+  disableAutoTour?: boolean;
 }) {
   const { locale } = useLocale();
   const zh = locale === "zh-HK";
 
-  const [selectedId, setSelectedId] = useState<string>(LAB_PROTOTYPES[0].id);
+  const prototypeIds = useMemo(() => prototypes.map((p) => p.questionId), [prototypes]);
+  const [selectedId, setSelectedId] = useState<string>(prototypes[0]?.id || "");
 
   // Hidden QA Mode state (activated via ?qa=1 URL param or Alt/Ctrl+Shift+Q; invisible in normal UI)
   const [qaMode, setQaMode] = useState(false);
@@ -74,7 +88,7 @@ export function LabWorkspace({
       }
       const qParam = params.get("q");
       if (qParam) {
-        const match = LAB_PROTOTYPES.find(
+        const match = prototypes.find(
           (item) => item.id === qParam || item.questionId === qParam,
         );
         if (match) setSelectedId(match.id);
@@ -86,7 +100,7 @@ export function LabWorkspace({
       window.cancelAnimationFrame(rafId);
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     };
-  }, []);
+  }, [prototypes]);
 
   useEffect(() => {
     if (!qaHydrated) return;
@@ -94,10 +108,8 @@ export function LabWorkspace({
   }, [qaEntries, qaHydrated]);
 
   useEffect(() => {
-    document.title = zh
-      ? "互動精講 · 電影式大圖舞台｜Solve It"
-      : "Guided Cinema Lab｜Solve It";
-  }, [zh]);
+    document.title = zh ? pageTitleZh : pageTitleEn;
+  }, [zh, pageTitleZh, pageTitleEn]);
 
   const toggleQaMode = useCallback(() => {
     setQaMode((prev) => {
@@ -132,12 +144,12 @@ export function LabWorkspace({
   }, [toggleQaMode]);
 
   const currentIndex = useMemo(() => {
-    const idx = LAB_PROTOTYPES.findIndex((item) => item.id === selectedId);
+    const idx = prototypes.findIndex((item) => item.id === selectedId);
     return idx >= 0 ? idx : 0;
-  }, [selectedId]);
+  }, [prototypes, selectedId]);
 
-  const prototype = LAB_PROTOTYPES[currentIndex] || LAB_PROTOTYPES[0];
-  const question = questions[prototype.questionId];
+  const prototype = prototypes[currentIndex] || prototypes[0];
+  const question = prototype?.inlineQuestion || questions[prototype?.questionId];
 
   const selectQuestion = useCallback((id: string) => {
     setSelectedId(id);
@@ -151,10 +163,10 @@ export function LabWorkspace({
   }, []);
 
   const handleNextQuestion = useCallback(() => {
-    if (LAB_PROTOTYPES.length <= 1) return;
-    const next = LAB_PROTOTYPES[(currentIndex + 1) % LAB_PROTOTYPES.length];
+    if (prototypes.length <= 1) return;
+    const next = prototypes[(currentIndex + 1) % prototypes.length];
     selectQuestion(next.id);
-  }, [currentIndex, selectQuestion]);
+  }, [prototypes, currentIndex, selectQuestion]);
 
   const currentQuestionQaOffsets = useMemo(
     () => getOffsetsForQuestion(qaEntries, prototype.questionId),
@@ -191,7 +203,7 @@ export function LabWorkspace({
   );
 
   const handleCopyPrompt = useCallback(async () => {
-    const prompt = formatQaBatchPrompt(qaEntries, ALL_PROTOTYPE_IDS);
+    const prompt = formatQaBatchPrompt(qaEntries, prototypeIds);
     try {
       await navigator.clipboard.writeText(prompt);
     } catch {
@@ -200,11 +212,23 @@ export function LabWorkspace({
     setCopiedPrompt(true);
     showToast(`已複製 ${qaEntries.length} 筆修正清單！`);
     window.setTimeout(() => setCopiedPrompt(false), 2200);
-  }, [qaEntries, showToast]);
+  }, [qaEntries, prototypeIds, showToast]);
 
   const headerPillLabel = question
-    ? `${question.year} ${question.paper} Q${question.qNo} · ${prototype.badge[locale]} (${currentIndex + 1}/${LAB_PROTOTYPES.length})`
+    ? `${question.year} ${question.paper} Q${question.qNo} · ${prototype.badge[locale]} (${currentIndex + 1}/${prototypes.length})`
     : prototype.title[locale];
+
+  const resolvedDrawerTitle = zh
+    ? drawerTitleZh || `電影式互動精講（${prototypes.length} 題）`
+    : drawerTitleEn || `Cinema Guided Lab (${prototypes.length})`;
+
+  const resolvedQuestions = useMemo(() => {
+    const merged: Record<string, BankQuestion> = { ...questions };
+    for (const p of prototypes) {
+      if (p.inlineQuestion) merged[p.questionId] = p.inlineQuestion;
+    }
+    return merged;
+  }, [questions, prototypes]);
 
   return (
     <div className="lab-wide-page lab-cinema-shell mx-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden px-2.5 py-1.5 sm:px-3">
@@ -217,15 +241,11 @@ export function LabWorkspace({
         {({ close }) => (
           <div className="space-y-3 p-1">
             <div className="flex items-center justify-between border-b border-border/70 pb-1.5 text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">
-                {zh
-                  ? `電影式互動精講（${LAB_PROTOTYPES.length} 題）`
-                  : `Cinema Guided Lab (${LAB_PROTOTYPES.length})`}
-              </span>
+              <span className="font-semibold text-foreground">{resolvedDrawerTitle}</span>
               <span>{zh ? "點選切換題目" : "Click to switch"}</span>
             </div>
-            {WAVE_CATALOG.map((wave) => {
-              const items = LAB_PROTOTYPES.filter((p) => p.wave === wave.id);
+            {waveCatalog.map((wave) => {
+              const items = prototypes.filter((p) => p.wave === wave.id);
               if (items.length === 0) return null;
               return (
                 <div key={wave.id} className="space-y-1.5">
@@ -235,8 +255,8 @@ export function LabWorkspace({
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {items.map((item) => {
-                      const globalIdx = LAB_PROTOTYPES.findIndex((p) => p.id === item.id);
-                      const bankQ = questions[item.questionId];
+                      const globalIdx = prototypes.findIndex((p) => p.id === item.id);
+                      const bankQ = resolvedQuestions[item.questionId];
                       const active = item.id === prototype.id;
                       const code = bankQ
                         ? `${bankQ.year} ${bankQ.paper} Q${bankQ.qNo}`
@@ -323,7 +343,7 @@ export function LabWorkspace({
               className="inline-flex items-center gap-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-amber-900 hover:bg-amber-100/70"
             >
               <Grid2x2 className="size-3" />
-              總覽牆 ({LAB_PROTOTYPES.length})
+              總覽牆 ({prototypes.length})
             </button>
           </div>
           <div className="flex items-center gap-1.5">
@@ -407,7 +427,8 @@ export function LabWorkspace({
           key={prototype.id}
           prototype={prototype}
           question={question}
-          onNextQuestion={LAB_PROTOTYPES.length > 1 ? handleNextQuestion : undefined}
+          onNextQuestion={prototypes.length > 1 ? handleNextQuestion : undefined}
+          disableAutoTour={disableAutoTour}
           qaMode={qaMode}
           qaStressTest={qaStressTest}
           qaOffsets={qaMode ? currentQuestionQaOffsets : undefined}
@@ -441,8 +462,8 @@ export function LabWorkspace({
 
       <LabQaWallModal
         open={qaMode && qaWallOpen}
-        prototypes={LAB_PROTOTYPES}
-        questions={questions}
+        prototypes={prototypes}
+        questions={resolvedQuestions}
         currentId={prototype.id}
         qaEntries={qaEntries}
         onSelectQuestion={(id) => selectQuestion(id)}

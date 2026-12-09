@@ -163,4 +163,6 @@ declare module "@/lib/lab/figure-render.mjs" {
     size?: number,
     t?: number,
   ): string[];
+
+  export function dedupeDiagramOps<T = unknown>(ops: T[]): T[];
 }

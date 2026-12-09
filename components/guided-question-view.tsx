@@ -27,6 +27,7 @@ import { useLocale } from "@/components/locale-provider";
 import { RichMathText } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
 import { buildCinemaCallout } from "@/lib/lab/callout-utils";
+import { dedupeDiagramOps } from "@/lib/lab/figure-render.mjs";
 import {
   areCheckpointLabelsEquivalent,
   extractMajorPartKey,
@@ -63,18 +64,7 @@ function CinemaFormulaText({
   );
 }
 
-function dedupeAuxOps(ops: Array<Record<string, unknown>>): Array<Record<string, unknown>> {
-  const seen = new Set<string>();
-  const out: Array<Record<string, unknown>> = [];
-  for (const op of ops) {
-    const key = JSON.stringify(op);
-    if (!seen.has(key)) {
-      seen.add(key);
-      out.push(op);
-    }
-  }
-  return out;
-}
+const dedupeAuxOps = dedupeDiagramOps;
 
 export function GuidedQuestionView({
   prototype,
@@ -84,6 +74,7 @@ export function GuidedQuestionView({
   onPickChoice,
   embedded = false,
   onNextQuestion,
+  disableAutoTour = false,
   qaMode = false,
   qaStressTest = false,
   qaOffsets,
@@ -100,6 +91,7 @@ export function GuidedQuestionView({
   /** Optional legacy prop kept for caller compatibility */
   showOfficialMarkingToggle?: boolean;
   onNextQuestion?: () => void;
+  disableAutoTour?: boolean;
   qaMode?: boolean;
   qaStressTest?: boolean;
   qaOffsets?: Record<string, { dx: number; dy: number }>;
@@ -305,6 +297,7 @@ export function GuidedQuestionView({
         setTourOpen(true);
         return;
       }
+      if (disableAutoTour) return;
       if (params.get("qa") === "1") return;
       if (typeof navigator !== "undefined" && navigator.webdriver === true) return;
       try {
@@ -318,7 +311,7 @@ export function GuidedQuestionView({
       }
     });
     return () => window.cancelAnimationFrame(rafId);
-  }, [embedded, frameNo]);
+  }, [embedded, frameNo, disableAutoTour]);
 
   useEffect(() => {
     if (embedded) return;
@@ -397,16 +390,104 @@ export function GuidedQuestionView({
     [prototype.givenHighlights, question.stem, question.stemZh],
   );
 
-  // All auxiliary ops across the entire script (for fixedCrop stability so canvas never shifts!)
+  // All base, auxiliary, and stem-preview ops across the entire script (for overlayPts coordinate resolution)
   const allPossibleMarkOps = useMemo(
-    () => dedupeAuxOps(frames.flatMap((f) => f.unlockAuxOps || [])),
-    [frames],
+    () =>
+      dedupeAuxOps([
+        ...frames.flatMap((f) => [...(f.unlockBaseOps || []), ...(f.unlockAuxOps || [])]),
+        ...Object.values(prototype.givenBuildOps || {}).flat(),
+      ]),
+    [frames, prototype.givenBuildOps],
   );
+
+  // Staged camera crop: if frames define `cropGroup`, zoom compactly up to the last frame of the current group
+  const activeCropGroup = frameNo === 0 ? frames[0]?.cropGroup : currentFrame?.cropGroup;
+  const groupCropOps = useMemo(() => {
+    if (!activeCropGroup) return undefined;
+    let lastIdx = -1;
+    for (let i = frames.length - 1; i >= 0; i -= 1) {
+      if (frames[i].cropGroup === activeCropGroup) {
+        lastIdx = i;
+        break;
+      }
+    }
+    if (lastIdx < 0) return undefined;
+    const opsInGroup = frames
+      .slice(0, lastIdx + 1)
+      .flatMap((f) => [...(f.unlockBaseOps || []), ...(f.unlockAuxOps || [])]);
+    return dedupeAuxOps(opsInGroup);
+  }, [activeCropGroup, frames]);
+
+  const rawBaseTemplateOps = useMemo(
+    () => (prototype.customBaseOps?.length ? prototype.customBaseOps : question.figure?.ops) || [],
+    [prototype.customBaseOps, question.figure?.ops],
+  );
+
+  const activeProgressiveBaseOps = useMemo(() => {
+    const unlockedSoFar = frames.slice(0, frameNo).flatMap((f) => f.unlockBaseOps || []);
+    if (prototype.blankStart && stemHoverId && prototype.givenBuildOps?.[stemHoverId]) {
+      return dedupeAuxOps([...unlockedSoFar, ...prototype.givenBuildOps[stemHoverId]]);
+    }
+    if (prototype.blankStart && cinemaViewMode === "original") {
+      return [];
+    }
+    if (prototype.blankStart && cinemaViewMode === "givens" && frameNo === 0) {
+      return dedupeAuxOps(Object.values(prototype.givenBuildOps || {}).flat());
+    }
+    return dedupeAuxOps(unlockedSoFar);
+  }, [frames, frameNo, prototype.blankStart, prototype.givenBuildOps, stemHoverId, cinemaViewMode]);
+
+  const baseTemplateOps = useMemo(
+    () => dedupeAuxOps([...rawBaseTemplateOps, ...activeProgressiveBaseOps]),
+    [rawBaseTemplateOps, activeProgressiveBaseOps],
+  );
+
+  const builtPointIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const op of baseTemplateOps) {
+      if (
+        op &&
+        typeof op === "object" &&
+        "op" in op &&
+        op.op === "addPoint" &&
+        "id" in op &&
+        typeof op.id === "string"
+      ) {
+        ids.add(op.id);
+      }
+    }
+    return ids;
+  }, [baseTemplateOps]);
 
   // Pure stem givens ONLY (for [📌 標出已知] — strictly zero aux lines, zero deductions!)
   const pureGivensPersistentItems = useMemo<PersistentOverlayItem[]>(() => {
+    const canShowSpec = (spec: {
+      polygons?: Array<{ points: string[] }>;
+      sectors?: Array<{ centerId: string; from: string; to: string }>;
+      segments?: Array<{ a: string; b: string }>;
+      angles?: Array<{ vertex: string; arm1: string; arm2: string }>;
+      circleArcs?: Array<{ centerId: string; from: string; to: string }>;
+      points?: Array<{ id: string }>;
+    }) => {
+      if (!prototype.blankStart || frameNo === 0) return true;
+      for (const p of spec.polygons || []) if (!p.points.every((id) => builtPointIds.has(id))) return false;
+      for (const s of spec.sectors || []) {
+        if (!builtPointIds.has(s.centerId) || !builtPointIds.has(s.from) || !builtPointIds.has(s.to)) return false;
+      }
+      for (const s of spec.segments || []) if (!builtPointIds.has(s.a) || !builtPointIds.has(s.b)) return false;
+      for (const a of spec.angles || []) {
+        if (!builtPointIds.has(a.vertex) || !builtPointIds.has(a.arm1) || !builtPointIds.has(a.arm2)) return false;
+      }
+      for (const c of spec.circleArcs || []) {
+        if (!builtPointIds.has(c.centerId) || !builtPointIds.has(c.from) || !builtPointIds.has(c.to)) return false;
+      }
+      for (const pt of spec.points || []) if (!builtPointIds.has(pt.id)) return false;
+      return true;
+    };
+
     const out: PersistentOverlayItem[] = [];
     for (const [gid, spec] of Object.entries(prototype.givenHighlights)) {
+      if (!canShowSpec(spec)) continue;
       out.push({
         id: `given-${gid}`,
         highlightId: spec.id,
@@ -421,20 +502,22 @@ export function GuidedQuestionView({
       });
     }
     const tgt = prototype.targetHighlight;
-    out.push({
-      id: `given-${tgt.id}`,
-      highlightId: tgt.id,
-      overlay: {
-        polygons: tgt.polygons,
-        sectors: tgt.sectors,
-        segments: tgt.segments,
-        angles: tgt.angles,
-        circleArcs: tgt.circleArcs,
-        points: tgt.points,
-      },
-    });
+    if (canShowSpec(tgt)) {
+      out.push({
+        id: `given-${tgt.id}`,
+        highlightId: tgt.id,
+        overlay: {
+          polygons: tgt.polygons,
+          sectors: tgt.sectors,
+          segments: tgt.segments,
+          angles: tgt.angles,
+          circleArcs: tgt.circleArcs,
+          points: tgt.points,
+        },
+      });
+    }
     return out;
-  }, [prototype.givenHighlights, prototype.targetHighlight]);
+  }, [prototype.givenHighlights, prototype.targetHighlight, prototype.blankStart, frameNo, builtPointIds]);
 
   // Active auxiliary ops unlocked up to current frameNo (only in "step" mode — NEVER in "original" or "givens"!)
   const activeMarkOps = useMemo(() => {
@@ -530,11 +613,6 @@ export function GuidedQuestionView({
         : prototype.strategy === "ratio-area"
           ? "ratio-scale"
           : "setup";
-
-  const baseTemplateOps = useMemo(
-    () => (prototype.customBaseOps?.length ? prototype.customBaseOps : question.figure?.ops) || [],
-    [prototype.customBaseOps, question.figure?.ops],
-  );
 
   const choices = useMemo(
     () =>
@@ -915,6 +993,7 @@ export function GuidedQuestionView({
             key={prototype.id}
             templateOps={baseTemplateOps}
             allPossibleMarkOps={allPossibleMarkOps}
+            cropOps={groupCropOps}
             activeMarkOps={activeMarkOps}
             persistentItems={persistentItems}
             directMarkCount={persistentItems.length}
@@ -936,6 +1015,7 @@ export function GuidedQuestionView({
             revealMarksNonce={revealMarksNonce}
             targetAnchor={prototype.targetHighlight}
             showTargetAnchor={frameNo > 0 && frameNo < totalFrames}
+            blankPlaceholder={Boolean(prototype.blankStart)}
             qaMode={qaMode}
             qaOffsets={qaOffsets}
             onQaOffsetCommit={onQaOffsetCommit}
@@ -1126,25 +1206,45 @@ export function GuidedQuestionView({
                 <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
                   <div className="flex items-center gap-2">
                     <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 text-[10.5px] font-bold text-white">
-                      {zh ? "原題圖" : "Original"}
+                      {prototype.blankStart
+                        ? zh
+                          ? "無圖起手"
+                          : "Blank Start"
+                        : zh
+                          ? "原題圖"
+                          : "Original"}
                     </span>
                     <p className="text-[13.5px] font-bold text-slate-900">
-                      {zh ? "先觀察原題圖形" : "Inspect the Original Figure"}
+                      {prototype.blankStart
+                        ? zh
+                          ? "從空白畫布讀題起圖"
+                          : "Build the Figure from Scratch"
+                        : zh
+                          ? "先觀察原題圖形"
+                          : "Inspect the Original Figure"}
                     </p>
                   </div>
                   <p className="text-[12.5px] leading-relaxed text-slate-700">
-                    {zh
-                      ? "滑鼠移過上方藍色螢光條件可對照圖上已知；亦可點左側「已知」或「試畫」先在圖上畫線嘗試，準備好按下方「開始推演」！"
-                      : "Hover highlighted givens above to locate them on the figure, or use Givens / Draw on the left rail to explore before clicking Start!"}
+                    {prototype.blankStart
+                      ? zh
+                        ? "滑鼠移過上方藍色條件可先預覽個別圖形；亦可按左側「試畫」自己畫草圖，再點下方「開始推演」逐句畫出並解釋為何這樣畫！"
+                        : "Hover highlighted clues above to preview each shape, or click Draw on the left rail to sketch first, then click Start to build sentence by sentence!"
+                      : zh
+                        ? "滑鼠移過上方藍色螢光條件可對照圖上已知；亦可點左側「已知」或「試畫」先在圖上畫線嘗試，準備好按下方「開始推演」！"
+                        : "Hover highlighted givens above to locate them on the figure, or use Givens / Draw on the left rail to explore before clicking Start!"}
                   </p>
                   <p className="border-t border-slate-200/70 pt-2 text-[11.5px] leading-relaxed text-slate-500">
-                    {isRatioArea
+                    {prototype.blankStart
                       ? zh
-                        ? "上半場只建立邊長比例尺（零劇透），下半場逐幀面積傳遞 · 支援鍵盤 ← / →"
-                        : "Part 1 builds the edge ratio scale (zero spoilers), Part 2 propagates areas · Keys: ← / →"
-                      : zh
-                        ? "上半場只做思路佈局（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
-                        : "Part 1 plans backwards (zero spoilers), Part 2 solves forward · Keys: ← / →"}
+                        ? "上半場先緊湊放大並逐句建圖（零劇透），進入 (b) 再按新條件疊圖展開 · 鍵盤 ← / →"
+                        : "Part 1 zooms compactly & builds sentence by sentence (spoiler-free); Part (b) expands as new clues arrive · Keys: ← / →"
+                      : isRatioArea
+                        ? zh
+                          ? "上半場只建立邊長比例尺（零劇透），下半場逐幀面積傳遞 · 支援鍵盤 ← / →"
+                          : "Part 1 builds the edge ratio scale (zero spoilers), Part 2 propagates areas · Keys: ← / →"
+                        : zh
+                          ? "上半場只做思路佈局（零劇透），下半場逐幀順推計算 · 支援鍵盤 ← / →"
+                          : "Part 1 plans backwards (zero spoilers), Part 2 solves forward · Keys: ← / →"}
                   </p>
                 </div>
               ) : currentFrame && activeCheckpoint ? (

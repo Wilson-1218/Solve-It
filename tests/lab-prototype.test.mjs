@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { buildLabFigureModel, computeLabCrop, computeLabPoints, curvedRegionPath } from "../lib/lab/figure-render.mjs";
+import { buildLabFigureModel, computeLabCrop, computeLabPoints, curvedRegionPath, dedupeDiagramOps } from "../lib/lab/figure-render.mjs";
 import { extractAllowedGivenNumbers, isComputedNumericLabel, normalizeHighlightForStage, resolveOverlayForLocale } from "../lib/lab/highlight-sanitize.ts";
 import { LAB_PROTOTYPES } from "../lib/lab/prototypes.ts";
+import { LAB_BUILD_PROTOTYPES } from "../lib/lab/lab-build-prototypes.ts";
 import { terminologyWarnings } from "../lib/lab/syllabus.ts";
 import { renderRichMathHtml } from "../lib/math/rich-math.ts";
 
@@ -484,6 +485,70 @@ test("QA batch fixes (items 6-10) satisfy algebra, trigonometry, coordinates, la
   const q18f2 = q18.frames.find((f) => f.id === "f2-r2-in-k");
   assert.match(q18f2?.formula?.["zh-HK"] || "", /\\Delta\s*=\s*0/);
 });
+
+test("lab-build progressive prototypes start blank, stage compact crops, use HKDSE methods, and keep EN 0-CJK", () => {
+  assert.equal(LAB_BUILD_PROTOTYPES.length, 2);
+
+  for (const proto of LAB_BUILD_PROTOTYPES) {
+    assert.equal(proto.blankStart, true, proto.id);
+    assert.equal(proto.customBaseOps?.length ?? 0, 0, `${proto.id} starts blank`);
+    assert.ok(proto.givenBuildOps && Object.keys(proto.givenBuildOps).length >= 3, proto.id);
+
+    // Every frame & callout EN text has zero CJK and zero forbidden 弦切角
+    for (const f of proto.frames) {
+      assert.equal(CJK_RE.test(f.subtitle.en), false, `${proto.id}/${f.id} subtitle.en`);
+      if (f.formula?.en) assert.equal(CJK_RE.test(f.formula.en), false, `${proto.id}/${f.id} formula.en`);
+      if (f.callout?.custom?.en) assert.equal(CJK_RE.test(f.callout.custom.en), false, `${proto.id}/${f.id} callout.en`);
+      if (f.callout?.theorem?.en) assert.equal(CJK_RE.test(f.callout.theorem.en), false, `${proto.id}/${f.id} theorem.en`);
+      if (f.checkpoint) {
+        assert.equal(CJK_RE.test(f.checkpoint.prompt.en), false);
+        for (const opt of f.checkpoint.options) {
+          assert.equal(CJK_RE.test(opt.label.en), false);
+          assert.equal(CJK_RE.test(opt.hint.en), false);
+        }
+      }
+      assert.equal(JSON.stringify(f).includes("弦切角"), false);
+    }
+
+    // All vertices referenced in highlights resolve cleanly when all progressive ops are applied
+    const allOps = dedupeDiagramOps([
+      ...proto.frames.flatMap((f) => [...(f.unlockBaseOps || []), ...(f.unlockAuxOps || [])]),
+      ...Object.values(proto.givenBuildOps || {}).flat(),
+    ]);
+    const pts = computeLabPoints([], allOps);
+    for (const f of proto.frames) {
+      for (const s of f.highlight.segments || []) {
+        assert.ok(pts[s.a], `${proto.id}/${f.id} missing ${s.a}`);
+        assert.ok(pts[s.b], `${proto.id}/${f.id} missing ${s.b}`);
+      }
+      for (const p of f.highlight.polygons || []) {
+        for (const v of p.points) assert.ok(pts[v], `${proto.id}/${f.id} missing ${v}`);
+      }
+    }
+
+    // Verify no out-of-syllabus point-to-line perpendicular distance formula in either pilot
+    const jsonAll = JSON.stringify(proto);
+    assert.equal(/\\sqrt\{k\^2\s*\+\s*25\}|3\(56\)|perpendicular distance|垂距/i.test(jsonAll), false, proto.id);
+  }
+
+  // Verify staged crop groups start compactly zoomed and expand smoothly
+  const [q19Build, q20Build] = LAB_BUILD_PROTOTYPES;
+  const cropBoxArea = (ops) => {
+    const c = computeLabCrop([], ops);
+    return (c.maxX - c.minX) * (c.maxY - c.minY);
+  };
+  const opsUpToGroup = (proto, group) => {
+    let last = -1;
+    proto.frames.forEach((f, idx) => {
+      if (f.cropGroup === group) last = idx;
+    });
+    return proto.frames.slice(0, last + 1).flatMap((f) => [...(f.unlockBaseOps || []), ...(f.unlockAuxOps || [])]);
+  };
+  assert.ok(cropBoxArea(opsUpToGroup(q19Build, "part-a")) < cropBoxArea(opsUpToGroup(q19Build, "part-b")));
+  assert.ok(cropBoxArea(opsUpToGroup(q20Build, "part-a")) < cropBoxArea(opsUpToGroup(q20Build, "part-bi")));
+  assert.ok(cropBoxArea(opsUpToGroup(q20Build, "part-bi")) < cropBoxArea(opsUpToGroup(q20Build, "part-bii")));
+});
+
 
 
 

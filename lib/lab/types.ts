@@ -1,3 +1,5 @@
+import type { BankQuestion } from "../bank/types.ts";
+
 export type LabLocaleText = {
   "zh-HK": string;
   en: string;
@@ -237,8 +239,12 @@ export type CinemaFrame = {
   isRatioScalePersist?: boolean;
   /** Temporarily hide previously persisted angle/polygon/sector badges on crowded frames (e.g. final transfer arrow) */
   suppressPersistent?: CinemaPersistentSuppress[];
+  /** Solid problem-statement geometry progressively drawn from this frame onward (distinct from dashed aux lines) */
+  unlockBaseOps?: Array<Record<string, unknown>>;
   /** Auxiliary geometric constructions unlocked from this frame onward */
   unlockAuxOps?: Array<Record<string, unknown>>;
+  /** Optional named camera framing group so multi-stage problems can zoom compactly first then expand */
+  cropGroup?: string;
   /** Optional inline micro-checkpoint pausing playback until answered */
   checkpoint?: CinemaCheckpoint;
 };
@@ -273,6 +279,12 @@ export type LabPrototype = {
   topicTag: LabLocaleText;
   /** Optional programmatic SimpleDiagram base ops when bank `question.figure` is null */
   customBaseOps?: Array<Record<string, unknown>>;
+  /** True when Frame 0 starts intentionally blank and the figure is drawn progressively sentence by sentence */
+  blankStart?: boolean;
+  /** Preview SimpleDiagram ops rendered when hovering a `givenId` span on a blank Frame 0 */
+  givenBuildOps?: Record<string, Array<Record<string, unknown>>>;
+  /** Optional self-contained BankQuestion metadata (enables non-DSE or sandbox questions without modifying all-questions.json) */
+  inlineQuestion?: BankQuestion;
   /** Compact stem broken into pure-given hover spans */
   stemSegments: CinemaStemSegment[];
   /** Pure given highlights ONLY — used exclusively on stem hover (zero spoilers, zero aux lines) */

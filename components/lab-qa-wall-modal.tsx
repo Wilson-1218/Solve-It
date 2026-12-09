@@ -49,7 +49,10 @@ function MiniStressCard({
   const { model, pts, overlays } = useMemo(() => {
     const templateOps =
       (prototype.customBaseOps?.length ? prototype.customBaseOps : question.figure?.ops) || [];
-    const auxOps = prototype.frames.flatMap((f) => f.unlockAuxOps || []);
+    const auxOps = prototype.frames.flatMap((f) => [
+      ...(f.unlockBaseOps || []),
+      ...(f.unlockAuxOps || []),
+    ]);
     const crop = computeLabCrop(templateOps, auxOps);
     const built = buildLabFigureModel(templateOps, auxOps, crop);
     const points = auxOps.length > 0 ? computeLabPoints(templateOps, auxOps, crop) : built.pointsById;

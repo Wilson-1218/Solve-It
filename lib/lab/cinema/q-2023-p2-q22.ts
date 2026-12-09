@@ -314,41 +314,24 @@ export const Q_2023_P2_Q22: LabPrototype = {
       },
     },
     {
-      id: "s2-equal-arcs",
+      id: "s2-isos-stu",
       phase: "setup",
       subtitle: {
         "zh-HK":
-          "由等弦 $ST = TU$ 得等弧 $\\widehat{ST} = \\widehat{TU}$，所對圓周角相等，設 $\\angle TUS = \\angle TSU = x$。",
-        en: "Equal chords $ST = TU$ give equal arcs $\\widehat{ST} = \\widehat{TU}$, so their inscribed angles match: let $\\angle TUS = \\angle TSU = x$.",
+          "由等弦 $ST = TU$ 鎖定等腰 $\\triangle STU$，直接得底角相等：設 $\\angle TUS = \\angle TSU = x$。",
+        en: "Since $ST = TU$, $\\triangle STU$ is isosceles, so its base angles match directly: let $\\angle TUS = \\angle TSU = x$.",
       },
       formula: {
         "zh-HK": "設 $\\angle TUS = \\angle TSU = x \\implies \\angle RSU = x + 48^{\\circ}$",
         en: "Let $\\angle TUS = \\angle TSU = x \\implies \\angle RSU = x + 48^{\\circ}$",
       },
       highlight: {
-        id: "h-s2-equal-arcs",
+        id: "h-s2-isos-stu",
         caption: {
-          "zh-HK": "等弦對等弧 ST = TU，設對角為 x",
-          en: "Equal chords ST = TU give equal arcs; set angles to x",
+          "zh-HK": "等腰 △STU 底角相等，設底角為 x",
+          en: "Base angles of isos. △STU are equal; set to x",
         },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "S",
-            to: "T",
-            tone: "secondary",
-            label: { "zh-HK": "弧 ST", en: "Arc ST" },
-            labelOffset: [16, 4],
-          },
-          {
-            centerId: "O",
-            from: "T",
-            to: "U",
-            tone: "secondary",
-            label: { "zh-HK": "弧 TU", en: "Arc TU" },
-            labelOffset: [4, -18],
-          },
-        ],
+        polygons: [{ points: ["S", "T", "U"], tone: "secondary" }],
         segments: [
           { a: "S", b: "T", tone: "secondary", tickCount: 1 },
           { a: "T", b: "U", tone: "secondary", tickCount: 1 },
@@ -375,8 +358,8 @@ export const Q_2023_P2_Q22: LabPrototype = {
       },
       callout: {
         theorem: {
-          zh: "等弦對等弧",
-          en: "equal chords, equal arcs",
+          zh: "等腰三角形底角",
+          en: "base ∠s, isos. △",
         },
         tone: "secondary",
       },
@@ -419,8 +402,8 @@ export const Q_2023_P2_Q22: LabPrototype = {
             },
             correct: false,
             hint: {
-              "zh-HK": "$\\angle SRU$ 對著的是兩段等弧合起來的整條弧 $SU$，並不等於單段弧對著的 $x$ 喔！",
-              en: "$\\angle SRU$ subtends both equal arcs combined, so it is not equal to $x$!",
+              "zh-HK": "$\\angle SRU$ 不是等腰 $\\triangle STU$ 的底角，不能由 $ST = TU$ 直接等於 $x$ 喔！",
+              en: "$\\angle SRU$ is not a base angle of isosceles $\\triangle STU$, so $ST = TU$ does not make it $x$!",
             },
           },
         ],
@@ -672,8 +655,8 @@ export const Q_2023_P2_Q22: LabPrototype = {
       phase: "solve",
       subtitle: {
         "zh-HK":
-          "第 1 步：由 $ST = TU$ 知兩段等弧 $\\widehat{ST} = \\widehat{TU}$，所對圓周角相等，設 $\\angle TUS = \\angle TSU = x$。",
-        en: "Step 1: Since $ST = TU$, equal arcs $\\widehat{ST} = \\widehat{TU}$ subtend equal angles; let $\\angle TUS = \\angle TSU = x$.",
+          "第 1 步：已知 $ST = TU$，$\\triangle STU$ 為等腰三角形。由等腰三角形底角，設 $\\angle TUS = \\angle TSU = x$。",
+        en: "Step 1: Since $ST = TU$, $\\triangle STU$ is isosceles. By base angles of an isosceles triangle, let $\\angle TUS = \\angle TSU = x$.",
       },
       formula: {
         "zh-HK": "$ST = TU \\Longrightarrow \\angle TUS = \\angle TSU = x$",
@@ -682,27 +665,10 @@ export const Q_2023_P2_Q22: LabPrototype = {
       highlight: {
         id: "h-f1-base-x",
         caption: {
-          "zh-HK": "等弦對等圓周角設 ∠TUS = ∠TSU = x",
-          en: "Equal chords subtend equal angles: ∠TUS = ∠TSU = x",
+          "zh-HK": "等腰 △STU 底角設 ∠TUS = ∠TSU = x",
+          en: "Base angles of isos. △STU: ∠TUS = ∠TSU = x",
         },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "S",
-            to: "T",
-            tone: "secondary",
-            label: { "zh-HK": "弧 ST", en: "Arc ST" },
-            labelOffset: [16, 4],
-          },
-          {
-            centerId: "O",
-            from: "T",
-            to: "U",
-            tone: "secondary",
-            label: { "zh-HK": "弧 TU", en: "Arc TU" },
-            labelOffset: [4, -18],
-          },
-        ],
+        polygons: [{ points: ["S", "T", "U"], tone: "derived" }],
         segments: [
           { a: "S", b: "T", tone: "derived", tickCount: 1 },
           { a: "T", b: "U", tone: "derived", tickCount: 1 },
@@ -729,8 +695,8 @@ export const Q_2023_P2_Q22: LabPrototype = {
       },
       callout: {
         theorem: {
-          zh: "等弦對等圓周角",
-          en: "equal chords, equal ∠s",
+          zh: "等腰三角形底角",
+          en: "base ∠s, isos. △",
         },
         tone: "derived",
       },
@@ -1354,11 +1320,11 @@ export const Q_2023_P2_Q22: LabPrototype = {
   ],
   setupSummary: [
     {
-      badge: { zh: "等弦等弧", en: "Equal Chords" },
+      badge: { zh: "等腰底角", en: "Isos. Base ∠s" },
       text: {
         "zh-HK":
-          "由 $ST = TU$ 得等弧 $\\widehat{ST} = \\widehat{TU}$，設對出的圓周角 $\\angle TUS = \\angle TSU = x$",
-        en: "From $ST = TU$, equal arcs $\\widehat{ST} = \\widehat{TU}$ give equal inscribed angles $\\angle TUS = \\angle TSU = x$",
+          "由 $ST = TU$ 得 $\\triangle STU$ 為等腰三角形，直接由等腰三角形底角設 $\\angle TUS = \\angle TSU = x$",
+        en: "From $ST = TU$, isosceles $\\triangle STU$ directly gives $\\angle TUS = \\angle TSU = x$ by base angles",
       },
     },
     {
@@ -1372,7 +1338,7 @@ export const Q_2023_P2_Q22: LabPrototype = {
   ],
   finalTakeaway: {
     "zh-HK":
-      "圓內接四邊形見「等弦＋雙外延交角」：由 $ST = TU$ 設圓周角為 $x$，用兩個三角形外角與圓內接四邊形對角把 $\\triangle RSU$ 三角全寫成 $x$，一條內角和方程即解出目標角！",
-    en: "When a cyclic quadrilateral combines equal chords with two external intersections, setting $\\angle TUS = \\angle TSU = x$ lets exterior angles and opposite cyclic angles express all three angles of $\\triangle RSU$ in $x$ for one clean equation.",
+      "圓內接四邊形見「等腰對邊＋雙外延交角」：由 $ST = TU$ 配合等腰三角形底角設 $x$，用兩個三角形外角與圓內接四邊形對角把 $\\triangle RSU$ 三角全寫成 $x$，一條內角和方程即解出目標角！",
+    en: "When a cyclic quadrilateral pairs equal adjacent chords with two external intersections, base angles of isosceles $\\triangle STU$ give $x$, letting exterior angles and opposite cyclic angles express $\\triangle RSU$ in one clean equation.",
   },
 };

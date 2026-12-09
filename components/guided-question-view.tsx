@@ -19,11 +19,16 @@ import {
   type PersistentOverlayItem,
   type QaOffsetCommitPayload,
 } from "@/components/lab-figure-canvas";
+import {
+  LabOnboardingTour,
+  SOLVEIT_LAB_ONBOARDING_STORAGE_KEY,
+} from "@/components/lab-onboarding-tour";
 import { useLocale } from "@/components/locale-provider";
 import { RichMathText } from "@/components/rich-math-text";
 import type { BankQuestion } from "@/lib/bank/types";
 import { buildCinemaCallout } from "@/lib/lab/callout-utils";
 import {
+  areCheckpointLabelsEquivalent,
   extractTargetSummary,
   formatLockNotice,
   normalizeChoiceText,
@@ -156,6 +161,9 @@ export function GuidedQuestionView({
   const lockNotice = lockNoticeKey
     ? formatLockNotice(lockNoticeKey, explainLocale, lastSetupFrameNo)
     : null;
+  const isBilingualCheckpoint = studyLangMode === "en-q-zh-exp";
+  const [tourOpen, setTourOpen] = useState(false);
+  const [tourStepIndex, setTourStepIndex] = useState(0);
   const [localPickedChoice, setLocalPickedChoice] = useState<string | null>(
     () => initialPickedChoice,
   );
@@ -163,6 +171,7 @@ export function GuidedQuestionView({
     controlledPickedChoice !== undefined ? controlledPickedChoice : localPickedChoice;
 
   const lockNoticeTimerRef = useRef<number | null>(null);
+  const tourAutoCheckedRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -257,6 +266,56 @@ export function GuidedQuestionView({
     ],
   );
 
+  const closeTour = useCallback(() => {
+    setTourOpen(false);
+    try {
+      window.localStorage.setItem(SOLVEIT_LAB_ONBOARDING_STORAGE_KEY, "done");
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const startTour = useCallback(() => {
+    goToFrame(0);
+    setTourStepIndex(0);
+    setTourOpen(true);
+  }, [goToFrame]);
+
+  useEffect(() => {
+    if (embedded) return;
+    if (tourAutoCheckedRef.current) return;
+    tourAutoCheckedRef.current = true;
+    const rafId = window.requestAnimationFrame(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tour") === "1") {
+        setTourStepIndex(0);
+        setTourOpen(true);
+        return;
+      }
+      if (params.get("qa") === "1") return;
+      if (typeof navigator !== "undefined" && navigator.webdriver === true) return;
+      try {
+        if (window.localStorage.getItem(SOLVEIT_LAB_ONBOARDING_STORAGE_KEY) === "done") return;
+      } catch {
+        // Ignore storage errors
+      }
+      if (frameNo === 0) {
+        setTourStepIndex(0);
+        setTourOpen(true);
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [embedded, frameNo]);
+
+  useEffect(() => {
+    if (embedded) return;
+    function onStartTourEvent() {
+      startTour();
+    }
+    window.addEventListener("solveit:start-lab-tour", onStartTourEvent);
+    return () => window.removeEventListener("solveit:start-lab-tour", onStartTourEvent);
+  }, [embedded, startTour]);
+
   const handleNext = useCallback(() => {
     if (frameNo >= totalFrames) return;
     if (isBlockedOnCheckpoint) {
@@ -300,6 +359,7 @@ export function GuidedQuestionView({
         if (event.key === "Escape") setSummaryOpen(false);
         return;
       }
+      if (tourOpen) return;
       if (event.key === "ArrowRight" || event.key === " ") {
         // Don't hijack Space if user focused a button
         if (event.key === " " && target?.tagName === "BUTTON") return;
@@ -312,7 +372,7 @@ export function GuidedQuestionView({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleNext, handlePrev, summaryOpen]);
+  }, [handleNext, handlePrev, summaryOpen, tourOpen]);
 
   // Allowed stem-given numbers (strictly from pure givenHighlights + stem)
   const allowedGivenNumbers = useMemo(
@@ -590,6 +650,7 @@ export function GuidedQuestionView({
 
             <p
               data-testid="cinema-stem"
+              data-tour="question-stem"
               className="mt-0.5 text-[13px] leading-[1.48] text-slate-900 sm:text-[13.5px]"
             >
               {prototype.stemSegments.map((seg, idx) => {
@@ -970,44 +1031,109 @@ export function GuidedQuestionView({
                       {cpSolved && correctOpt ? (
                         <div
                           data-testid="checkpoint-solved-banner"
-                          className="space-y-1 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2.5 text-[12.5px] leading-relaxed text-emerald-950"
+                          className="space-y-1 rounded-xl border border-emerald-200 bg-emerald-50/90 px-2.5 py-2 text-[12px] leading-snug text-emerald-950"
                         >
-                          <div className="flex items-center gap-1.5 font-bold text-emerald-700">
-                            <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                          <div className="flex flex-wrap items-baseline gap-1.5 font-bold text-emerald-700">
+                            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 self-center" aria-hidden="true" />
                             <span>{zh ? "正確" : "Confirmed"}</span>
                             <span className="font-semibold text-emerald-950">
-                              <CinemaFormulaText text={correctOpt.label[explainLocale]} />
+                              <CinemaFormulaText
+                                text={
+                                  isBilingualCheckpoint
+                                    ? correctOpt.label["zh-HK"]
+                                    : correctOpt.label[explainLocale]
+                                }
+                              />
                             </span>
+                            {isBilingualCheckpoint &&
+                            !areCheckpointLabelsEquivalent(
+                              correctOpt.label["zh-HK"],
+                              correctOpt.label.en,
+                            ) ? (
+                              <span
+                                data-testid="checkpoint-solved-en"
+                                className="text-[11px] font-medium text-emerald-800/80"
+                              >
+                                (<CinemaFormulaText text={correctOpt.label.en} />)
+                              </span>
+                            ) : null}
                           </div>
                           <p className="text-emerald-900">
-                            <CinemaFormulaText text={correctOpt.hint[explainLocale]} />
+                            <CinemaFormulaText
+                              text={
+                                isBilingualCheckpoint
+                                  ? correctOpt.hint["zh-HK"]
+                                  : correctOpt.hint[explainLocale]
+                              }
+                            />
                           </p>
+                          {isBilingualCheckpoint &&
+                          !areCheckpointLabelsEquivalent(
+                            correctOpt.hint["zh-HK"],
+                            correctOpt.hint.en,
+                          ) ? (
+                            <p
+                              data-testid="checkpoint-solved-hint-en"
+                              className="text-[11px] leading-snug text-emerald-800/80"
+                            >
+                              <CinemaFormulaText text={correctOpt.hint.en} />
+                            </p>
+                          ) : null}
                         </div>
                       ) : (
-                        <div className="space-y-2 rounded-xl border border-amber-200/80 bg-amber-50/50 p-2.5">
-                          <div className="space-y-1">
+                        <div
+                          className={cn(
+                            "rounded-xl border border-amber-200/80 bg-amber-50/50",
+                            isBilingualCheckpoint ? "space-y-1.5 p-2" : "space-y-2 p-2.5",
+                          )}
+                        >
+                          <div className="space-y-0.5">
                             <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900">
                               <HelpCircle className="size-3" aria-hidden="true" />
                               {zh ? "關鍵思考" : "Checkpoint"}
                             </span>
                             <p className="text-[12.5px] leading-snug font-semibold text-slate-900">
-                              <CinemaFormulaText text={activeCheckpoint.prompt[explainLocale]} />
+                              <CinemaFormulaText
+                                text={
+                                  isBilingualCheckpoint
+                                    ? activeCheckpoint.prompt["zh-HK"]
+                                    : activeCheckpoint.prompt[explainLocale]
+                                }
+                              />
                             </p>
+                            {isBilingualCheckpoint &&
+                            !areCheckpointLabelsEquivalent(
+                              activeCheckpoint.prompt["zh-HK"],
+                              activeCheckpoint.prompt.en,
+                            ) ? (
+                              <p
+                                data-testid="checkpoint-prompt-en"
+                                className="text-[11px] leading-snug text-slate-500"
+                              >
+                                <CinemaFormulaText text={activeCheckpoint.prompt.en} />
+                              </p>
+                            ) : null}
                           </div>
 
                           {lockNotice ? (
                             <p
                               data-testid="cinema-lock-notice"
-                              className="rounded-lg border border-amber-300 bg-amber-100/90 px-2.5 py-1.5 text-[11.5px] leading-snug font-semibold text-amber-950"
+                              className="rounded-lg border border-amber-300 bg-amber-100/90 px-2.5 py-1 text-[11px] leading-snug font-semibold text-amber-950"
                             >
                               {lockNotice}
                             </p>
                           ) : null}
 
-                          <div className="flex flex-col gap-1.5">
+                          <div className={cn("flex flex-col", isBilingualCheckpoint ? "gap-1" : "gap-1.5")}>
                             {activeCheckpoint.options.map((opt) => {
                               const isWrongPicked =
                                 pickedOptId === opt.id && !opt.correct;
+                              const showOptEn =
+                                isBilingualCheckpoint &&
+                                !areCheckpointLabelsEquivalent(
+                                  opt.label["zh-HK"],
+                                  opt.label.en,
+                                );
                               return (
                                 <button
                                   key={opt.id}
@@ -1021,13 +1147,33 @@ export function GuidedQuestionView({
                                     )
                                   }
                                   className={cn(
-                                    "w-full rounded-lg border px-2.5 py-1.5 text-left text-[12.5px] font-semibold transition-all",
+                                    "w-full rounded-lg border px-2.5 text-left text-[12.5px] font-semibold transition-all",
+                                    isBilingualCheckpoint ? "py-1" : "py-1.5",
                                     isWrongPicked
                                       ? "border-rose-400 bg-rose-50 text-rose-800"
                                       : "border-indigo-200 bg-white text-indigo-950 hover:border-indigo-500 hover:bg-indigo-50/80",
                                   )}
                                 >
-                                  <CinemaFormulaText text={opt.label[explainLocale]} />
+                                  <span className="block leading-snug">
+                                    <CinemaFormulaText
+                                      text={
+                                        isBilingualCheckpoint
+                                          ? opt.label["zh-HK"]
+                                          : opt.label[explainLocale]
+                                      }
+                                    />
+                                  </span>
+                                  {showOptEn ? (
+                                    <span
+                                      data-testid={`checkpoint-opt-en-${opt.id}`}
+                                      className={cn(
+                                        "mt-0.5 block text-[11px] leading-snug font-normal",
+                                        isWrongPicked ? "text-rose-600/90" : "text-slate-500",
+                                      )}
+                                    >
+                                      <CinemaFormulaText text={opt.label.en} />
+                                    </span>
+                                  ) : null}
                                 </button>
                               );
                             })}
@@ -1036,9 +1182,29 @@ export function GuidedQuestionView({
                           {pickedOpt && !pickedOpt.correct ? (
                             <div
                               data-testid="checkpoint-feedback"
-                              className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[12px] leading-snug font-semibold text-rose-800"
+                              className="space-y-0.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11.5px] leading-snug font-semibold text-rose-800"
                             >
-                              <CinemaFormulaText text={pickedOpt.hint[explainLocale]} />
+                              <p>
+                                <CinemaFormulaText
+                                  text={
+                                    isBilingualCheckpoint
+                                      ? pickedOpt.hint["zh-HK"]
+                                      : pickedOpt.hint[explainLocale]
+                                  }
+                                />
+                              </p>
+                              {isBilingualCheckpoint &&
+                              !areCheckpointLabelsEquivalent(
+                                pickedOpt.hint["zh-HK"],
+                                pickedOpt.hint.en,
+                              ) ? (
+                                <p
+                                  data-testid="checkpoint-feedback-en"
+                                  className="text-[11px] leading-snug font-normal text-rose-600/90"
+                                >
+                                  <CinemaFormulaText text={pickedOpt.hint.en} />
+                                </p>
+                              ) : null}
                             </div>
                           ) : null}
                         </div>
@@ -1187,6 +1353,10 @@ export function GuidedQuestionView({
               {zh ? "原圖" : "Orig"}
             </button>
 
+            <div
+              data-tour="stage-progress"
+              className="flex min-w-0 flex-1 items-center gap-2"
+            >
             {/* Segment 1: Setup / Build Ratio Scale */}
             <div
               data-testid="cinema-segment-setup"
@@ -1302,6 +1472,7 @@ export function GuidedQuestionView({
                 })}
               </div>
             </div>
+            </div>
 
             <span
               data-testid="cinema-frame-counter"
@@ -1341,6 +1512,7 @@ export function GuidedQuestionView({
               <button
                 type="button"
                 data-testid="cinema-next"
+                data-tour="next-step"
                 onClick={handleNext}
                 className={cn(
                   "inline-flex h-8 items-center gap-1 rounded-lg px-3 text-xs font-semibold text-white shadow-2xs transition-colors",
@@ -1515,6 +1687,17 @@ export function GuidedQuestionView({
           </div>
         </div>
       ) : null}
+
+      <LabOnboardingTour
+        open={tourOpen}
+        stepIndex={tourStepIndex}
+        stage1Title={prototype.partLabels.setup[explainLocale]}
+        stage2Title={prototype.partLabels.solve[explainLocale]}
+        explainLocale={explainLocale}
+        onNext={() => setTourStepIndex((s) => Math.min(3, s + 1))}
+        onPrev={() => setTourStepIndex((s) => Math.max(0, s - 1))}
+        onClose={closeTour}
+      />
     </div>
   );
 }

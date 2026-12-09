@@ -154,3 +154,114 @@ export function formatLockNotice(
         : "Pick an option below before continuing!";
   }
 }
+
+function normalizeMathComparable(text: string): string {
+  return String(text || "")
+    .replace(/\s+/g, "")
+    .replace(/\{(\d+|\\circ)\}/g, "$1")
+    .replace(/[.。]+$/g, "")
+    .trim();
+}
+
+/**
+ * Determine whether zh and en checkpoint option labels represent identical
+ * pure-math expressions so `英題中解` avoids printing duplicate lines.
+ */
+export function areCheckpointLabelsEquivalent(zhText: string, enText: string): boolean {
+  const a = normalizeMathComparable(zhText);
+  const b = normalizeMathComparable(enText);
+  return a.length > 0 && a === b;
+}
+
+export type OnboardingTourTarget =
+  | "question-stem"
+  | "draw-toggle"
+  | "stage-progress"
+  | "next-step";
+
+export type OnboardingTourStepSpec = {
+  target: OnboardingTourTarget;
+  title: string;
+  body: string;
+};
+
+export type OnboardingTourCopy = {
+  steps: OnboardingTourStepSpec[];
+  skipLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  finishLabel: string;
+  stepCounter: (index: number, total: number) => string;
+};
+
+/**
+ * Resolve the 4-step `/lab` Spotlight Onboarding Tour copy dynamically from the
+ * active question's two part labels and explanation locale (`zh-HK` or `en`).
+ */
+export function getOnboardingTourCopy(
+  stage1Title: string,
+  stage2Title: string,
+  explainLocale: "zh-HK" | "en",
+): OnboardingTourCopy {
+  const isZh = explainLocale === "zh-HK";
+  if (isZh) {
+    return {
+      skipLabel: "先跳過",
+      prevLabel: "上一步",
+      nextLabel: "下一步",
+      finishLabel: "開始推演 ▶",
+      stepCounter: (i, total) => `${i + 1} / ${total}`,
+      steps: [
+        {
+          target: "question-stem",
+          title: "① 先看題，對照下圖",
+          body: "滑鼠掃過彩色條件，圖上會即時亮出對應已知——先看清手上有什麼線索。",
+        },
+        {
+          target: "draw-toggle",
+          title: "② 不妨先「試畫」兩筆（可選）",
+          body: "按這裡可直接在圖上畫輔助線、標角度。就算卡住也沒關係，試過再看精講會通透得多！",
+        },
+        {
+          target: "stage-progress",
+          title: "③ 拆成兩段：先找路，再計數",
+          body: `這題分「${stage1Title}」和「${stage2Title}」兩段——上半場專心拆思路、絕不劇透，下半場才動手計數。`,
+        },
+        {
+          target: "next-step",
+          title: "④ 準備好？開始推演！",
+          body: "按這裡一步步看推演，去到關鍵位會停一停考你一下。",
+        },
+      ],
+    };
+  }
+  return {
+    skipLabel: "Skip",
+    prevLabel: "Back",
+    nextLabel: "Next",
+    finishLabel: "Start Solving ▶",
+    stepCounter: (i, total) => `${i + 1} / ${total}`,
+    steps: [
+      {
+        target: "question-stem",
+        title: "1. Check the Givens First",
+        body: "Hover over the colour-coded clues to see them light up on the figure.",
+      },
+      {
+        target: "draw-toggle",
+        title: "2. Have a Quick Sketch (Optional)",
+        body: "Draw auxiliary lines or mark angles right on the figure. Even getting stuck helps the steps click faster.",
+      },
+      {
+        target: "stage-progress",
+        title: "3. Two Parts: Plan First, Calculate Next",
+        body: `Split into ${stage1Title} and ${stage2Title}: map out the strategy spoiler-free first, then crunch the numbers.`,
+      },
+      {
+        target: "next-step",
+        title: "4. Ready? Let's Walk Through It",
+        body: "Step through at your own pace—we'll pause at key turning points for a quick check.",
+      },
+    ],
+  };
+}

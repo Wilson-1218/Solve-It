@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import {
+  areCheckpointLabelsEquivalent,
   extractTargetSummary,
   formatLockNotice,
+  getOnboardingTourCopy,
   normalizeChoiceText,
   resolveFinalAnswerItems,
 } from "../lib/lab/cinema-shell-utils.ts";
@@ -116,3 +118,30 @@ test("resolveFinalAnswerItems handles MC, Paper 1 single-part, and Paper 1 multi
   assert.equal(overrideItems.length, 2);
   assert.equal(overrideItems[1].text, "$r = 10\\,\\mathrm{cm}$");
 });
+
+test("areCheckpointLabelsEquivalent deduplicates pure-math identical zh/en options and preserves bilingual text", () => {
+  assert.equal(areCheckpointLabelsEquivalent("$32r^2$", "$32r^2$"), true);
+  assert.equal(areCheckpointLabelsEquivalent("$50^{\\circ}$", "$50^{\\circ}$"), true);
+  assert.equal(areCheckpointLabelsEquivalent("$1:2$", " $1 : 2$ "), true);
+  assert.equal(areCheckpointLabelsEquivalent("設 $AB = 15k$", "Let $AB = 15k$"), false);
+  assert.equal(
+    areCheckpointLabelsEquivalent("連弦 $BC$", "Join chord $BC$"),
+    false,
+  );
+});
+
+test("getOnboardingTourCopy interpolates dynamic stage names and keeps EN 0 CJK", () => {
+  const zhAngle = getOnboardingTourCopy("① 倒推找路", "② 順推求角", "zh-HK");
+  const zhRatio = getOnboardingTourCopy("① 建立比例尺", "② 面積傳遞", "zh-HK");
+  assert.match(zhAngle.steps[2].body, /「① 倒推找路」和「② 順推求角」/);
+  assert.match(zhRatio.steps[2].body, /「① 建立比例尺」和「② 面積傳遞」/);
+  assert.equal(zhAngle.skipLabel, "先跳過");
+  assert.equal(zhAngle.finishLabel, "開始推演 ▶");
+
+  const enCopy = getOnboardingTourCopy("1. Build Scale", "2. Area Propagation", "en");
+  assert.match(enCopy.steps[2].body, /1\. Build Scale and 2\. Area Propagation/);
+  assert.equal(enCopy.skipLabel, "Skip");
+  assert.equal(enCopy.finishLabel, "Start Solving ▶");
+  assert.equal(/[\u3400-\u9fff]/.test(JSON.stringify(enCopy)), false);
+});
+

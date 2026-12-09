@@ -77,9 +77,11 @@ test("v2 Cinema prototypes have valid structure, checkpoints, and bank linkage",
       assert.equal(proto.frames[i].phase, "solve", `${proto.id} has setup frame after solve frame`);
     }
 
-    // At least 1 turning-point checkpoint in Part 1
+    // At least 1 turning-point checkpoint in Part 1 (except prototypes with 0 checkpoints by design, e.g. dse-2014-p2-q17)
     const checkpoints = setupFrames.filter((f) => Boolean(f.checkpoint));
-    assert.ok(checkpoints.length >= 1, `${proto.id} must include >= 1 Part 1 checkpoint`);
+    if (proto.id !== "dse-2014-p2-q17") {
+      assert.ok(checkpoints.length >= 1, `${proto.id} must include >= 1 Part 1 checkpoint`);
+    }
     for (const { checkpoint } of checkpoints) {
       assert.ok(checkpoint.options.length >= 2, `${proto.id} checkpoint needs >= 2 options`);
       const correctCount = checkpoint.options.filter((o) => o.correct).length;
@@ -399,5 +401,49 @@ test("normalizeHighlightForStage sanitizes numeric sector labels in Part 1 and r
   });
   assert.equal(solve.sectors[0].label, "Area = 12.5 cm²");
 });
+
+test("5-question QA fixes maintain expected steps, terminology, and angle label offsets", () => {
+  const byId = Object.fromEntries(LAB_PROTOTYPES.map((p) => [p.id, p]));
+
+  // 1. 2014 P2 Q17 (jr-23): atomic setup without confusing checkpoint
+  const q14 = byId["dse-2014-p2-q17"];
+  assert.ok(q14);
+  assert.equal(
+    q14.frames.filter((f) => f.phase === "setup" && Boolean(f.checkpoint)).length,
+    0,
+  );
+  assert.equal(q14.frames[1].id, "s2-aux-ad");
+
+  // 2. 2012 P2 Q41 (cp-11): ∠BOC / 144° offset shifted right & down cleanly
+  const q12 = byId["dse-2012-p2-q41"];
+  assert.ok(q12);
+  const f4 = q12.frames.find((f) => f.id === "f4-boc");
+  assert.ok(f4);
+  const bocAngle = f4.highlight.angles?.find(
+    (a) => a.vertex === "O" && a.arm1 === "B" && a.arm2 === "C",
+  );
+  assert.deepEqual(bocAngle?.labelOffset, [38, 43]);
+
+  // 3. 2025 P2 Q22 (cp-11): explicit equal-arcs formation step present in Part 1 and Part 2
+  const q25 = byId["dse-2025-p2-q22"];
+  assert.ok(q25);
+  assert.ok(q25.frames.some((f) => f.id === "s7-equal-arcs-form" && f.callout?.theorem?.zh === "等角對等弧"));
+  assert.ok(q25.frames.some((f) => f.id === "f5-equal-arcs-form" && f.callout?.theorem?.zh === "等角對等弧"));
+
+  // 4. 2023 P2 Q22 (cp-11): uses base angles of isosceles triangle instead of equal arcs detour
+  const q23 = byId["dse-2023-p2-q22"];
+  assert.ok(q23);
+  const f1 = q23.frames.find((f) => f.id === "f1-base-x");
+  assert.equal(f1?.callout?.theorem?.zh, "等腰三角形底角");
+  assert.equal(f1?.callout?.theorem?.en, "base ∠s, isos. △");
+  assert.equal(f1?.highlight?.circleArcs?.length ?? 0, 0);
+
+  // 5. 2019 P2 Q39 (cp-11): alt segment steps do not mention arc AE / 弧 AE
+  const q19 = byId["dse-2019-p2-q39"];
+  assert.ok(q19);
+  const q19Text = JSON.stringify(q19);
+  assert.equal(/弧\s*AE|arc\s*AE/i.test(q19Text), false);
+});
+
 
 

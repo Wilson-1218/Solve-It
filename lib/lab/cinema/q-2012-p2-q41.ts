@@ -358,13 +358,13 @@ export const Q_2012_P2_Q41: LabPrototype = {
             tone: "secondary",
             radius: 24,
             label: "∠BOC",
-            labelOffset: [0, -18],
+            labelOffset: [38, 43],
           },
         ],
         arrows: [
           {
             from: { kind: "angle", vertex: "A", arm1: "C", arm2: "B", radius: 40, offset: [14, 18] },
-            to: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [-8, -32] },
+            to: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [32, 30] },
             tone: "target",
             dashed: true,
             curve: 46,
@@ -407,7 +407,7 @@ export const Q_2012_P2_Q41: LabPrototype = {
             tone: "target",
             radius: 24,
             label: "∠BOC",
-            labelOffset: [0, -20],
+            labelOffset: [38, 43],
           },
           {
             vertex: "B",
@@ -430,14 +430,14 @@ export const Q_2012_P2_Q41: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [22, -22] },
+            from: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [44, 24] },
             to: { kind: "angle", vertex: "B", arm1: "O", arm2: "P", radius: 68, offset: [38, -30] },
             tone: "secondary",
             dashed: true,
             curve: 24,
           },
           {
-            from: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [-22, -20] },
+            from: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [18, 28] },
             to: { kind: "angle", vertex: "C", arm1: "O", arm2: "B", radius: 40, offset: [-26, -16] },
             tone: "secondary",
             dashed: true,
@@ -872,7 +872,7 @@ export const Q_2012_P2_Q41: LabPrototype = {
             tone: "derived",
             radius: 24,
             label: "144°",
-            labelOffset: [0, -18],
+            labelOffset: [38, 43],
           },
         ],
       },
@@ -896,7 +896,7 @@ export const Q_2012_P2_Q41: LabPrototype = {
             tone: "derived",
             radius: 24,
             label: "144°",
-            labelOffset: [0, -18],
+            labelOffset: [38, 43],
           },
         ],
       },
@@ -930,7 +930,7 @@ export const Q_2012_P2_Q41: LabPrototype = {
             tone: "derived",
             radius: 24,
             label: "144°",
-            labelOffset: [0, -18],
+            labelOffset: [38, 43],
           },
           {
             vertex: "A",
@@ -944,7 +944,7 @@ export const Q_2012_P2_Q41: LabPrototype = {
         ],
         arrows: [
           {
-            from: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [-8, -32] },
+            from: { kind: "angle", vertex: "O", arm1: "B", arm2: "C", radius: 24, offset: [32, 30] },
             to: { kind: "angle", vertex: "A", arm1: "C", arm2: "B", radius: 40, offset: [14, 18] },
             tone: "derived",
             curve: -46,

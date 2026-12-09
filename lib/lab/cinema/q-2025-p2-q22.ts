@@ -341,34 +341,16 @@ export const Q_2025_P2_Q22: LabPrototype = {
       id: "s4-bisector-x",
       phase: "setup",
       subtitle: {
-        "zh-HK": "剩下 $\\angle SUT$ 對著弧 $ST$！設角平分線的一半 $\\angle URT = x$，由 $RT$ 平分 $\\angle SRU$，得 $\\angle SRT = x$ 及等弧 $\\overset{\\frown}{ST} = \\overset{\\frown}{TU}$。",
-        en: "Only $\\angle SUT$ on arc $ST$ remains! Let $\\angle URT = x$; since $RT$ bisects $\\angle SRU$, $\\angle SRT = x$ and $\\overset{\\frown}{ST} = \\overset{\\frown}{TU}$.",
+        "zh-HK": "剩下 $\\angle SUT$ 對著弧 $ST$！設 $\\angle URT = x$，由 $RT$ 平分 $\\angle SRU$ 直接得 $\\angle SRT = x$。",
+        en: "Only $\\angle SUT$ on arc $ST$ remains! Let $\\angle URT = x$; since $RT$ bisects $\\angle SRU$, $\\angle SRT = x$.",
       },
       formula: {
-        "zh-HK": "設 $\\angle URT = x \\implies \\angle SRT = x \\quad (\\overset{\\frown}{ST} = \\overset{\\frown}{TU})$",
-        en: "Let $\\angle URT = x \\implies \\angle SRT = x \\quad (\\overset{\\frown}{ST} = \\overset{\\frown}{TU})$",
+        "zh-HK": "設 $\\angle URT = x \\implies \\angle SRT = x$",
+        en: "Let $\\angle URT = x \\implies \\angle SRT = x$",
       },
       highlight: {
         id: "h-s4-bisector-x",
-        caption: { "zh-HK": "角平分線設 ∠URT = ∠SRT = x，所對弧 TU = 弧 ST", en: "Angle bisector gives ∠URT = ∠SRT = x and equal arcs TU, ST" },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "T",
-            to: "U",
-            tone: "secondary",
-            label: { "zh-HK": "等弧 TU", en: "Arc TU" },
-            labelOffset: [-14, 10],
-          },
-          {
-            centerId: "O",
-            from: "S",
-            to: "T",
-            tone: "secondary",
-            label: { "zh-HK": "等弧 ST", en: "Arc ST" },
-            labelOffset: [10, 12],
-          },
-        ],
+        caption: { "zh-HK": "角平分線得 ∠URT = ∠SRT = x", en: "Angle bisector gives ∠URT = ∠SRT = x" },
         segments: [
           { a: "R", b: "U", tone: "secondary" },
           { a: "R", b: "T", tone: "secondary" },
@@ -449,37 +431,19 @@ export const Q_2025_P2_Q22: LabPrototype = {
       },
     },
     {
-      id: "s6-parallel-arcs",
+      id: "s6-parallel-alt",
       phase: "setup",
       subtitle: {
-        "zh-HK": "還差一條方程解 $x$！用上已知平行線 $RT // VU$，沿截線 $UR$ 看內錯角得 $\\angle VUR = x$，平行弦夾出等弧 $\\overset{\\frown}{VR} = \\overset{\\frown}{TU}$！",
-        en: "We still need an equation for $x$! With $RT // VU$ cut by $UR$, alternate angles give $\\angle VUR = x$, trapping equal arcs $\\overset{\\frown}{VR} = \\overset{\\frown}{TU}$!",
+        "zh-HK": "還差一條方程解 $x$！用上平行線 $RT // VU$，沿截線 $UR$ 看內錯角得 $\\angle VUR = \\angle URT = x$。",
+        en: "We still need an equation for $x$! With $RT // VU$ cut by $UR$, alternate angles give $\\angle VUR = \\angle URT = x$.",
       },
       formula: {
-        "zh-HK": "$\\angle VUR = \\angle URT = x \\quad (\\overset{\\frown}{VR} = \\overset{\\frown}{TU} = \\overset{\\frown}{ST})$",
-        en: "$\\angle VUR = \\angle URT = x \\quad (\\overset{\\frown}{VR} = \\overset{\\frown}{TU} = \\overset{\\frown}{ST})$",
+        "zh-HK": "$\\angle VUR = \\angle URT = x \\quad (\\text{平行線內錯角})$",
+        en: "$\\angle VUR = \\angle URT = x \\quad (\\text{alt. } \\angle\\text{s, } RT // VU)$",
       },
       highlight: {
-        id: "h-s6-parallel-arcs",
-        caption: { "zh-HK": "平行線內錯角 ∠VUR = ∠URT = x，夾出等弧 VR = TU", en: "Alternate angles ∠VUR = ∠URT = x trap equal arcs VR and TU" },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "T",
-            to: "U",
-            tone: "secondary",
-            label: { "zh-HK": "等弧 TU", en: "Arc TU" },
-            labelOffset: [-14, 10],
-          },
-          {
-            centerId: "O",
-            from: "V",
-            to: "R",
-            tone: "secondary",
-            label: { "zh-HK": "等弧 VR", en: "Arc VR" },
-            labelOffset: [12, -10],
-          },
-        ],
+        id: "h-s6-parallel-alt",
+        caption: { "zh-HK": "平行線內錯角 ∠VUR = ∠URT = x", en: "Alternate angles ∠VUR = ∠URT = x" },
         segments: [
           { a: "R", b: "T", tone: "primary", parallelCount: 1 },
           { a: "V", b: "U", tone: "primary", parallelCount: 1 },
@@ -508,18 +472,55 @@ export const Q_2025_P2_Q22: LabPrototype = {
       },
     },
     {
-      id: "s7-equal-arcs-plan",
+      id: "s7-equal-arcs-form",
       phase: "setup",
       subtitle: {
-        "zh-HK": "對照兩側複合弧：$\\overset{\\frown}{UV} = \\overset{\\frown}{RS}$（對 $33^{\\circ}$）且 $\\overset{\\frown}{VR} = \\overset{\\frown}{ST}$（對 $x$），故 $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$，$\\angle UTR$ 與 $\\angle RUT$ 均為 $33^{\\circ}+x$，在 $\\triangle RTU$ 列方程即破題！",
-        en: "Compare both compound arcs: $\\overset{\\frown}{UV} = \\overset{\\frown}{RS}$ ($33^{\\circ}$) and $\\overset{\\frown}{VR} = \\overset{\\frown}{ST}$ ($x$), so $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$ gives $\\angle UTR = \\angle RUT = 33^{\\circ}+x$ — closing $\\triangle RTU$!",
+        "zh-HK": "怎樣形成兩組「等弧」？由等圓周角對等弧：$33^{\\circ}$ 對應 $\\overset{\\frown}{RS} = \\overset{\\frown}{UV}$，而 $x$ 對應 $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$！",
+        en: "How are the equal arcs formed? Equal inscribed angles subtend equal arcs: $33^{\\circ}$ gives $\\overset{\\frown}{RS} = \\overset{\\frown}{UV}$, and $x$ gives $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$!",
+      },
+      formula: {
+        "zh-HK": "$\\overset{\\frown}{RS} = \\overset{\\frown}{UV}\\;(33^{\\circ}),\\quad \\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}\\;(x)$",
+        en: "$\\overset{\\frown}{RS} = \\overset{\\frown}{UV}\\;(33^{\\circ}),\\quad \\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}\\;(x)$",
+      },
+      highlight: {
+        id: "h-s7-equal-arcs-form",
+        caption: { "zh-HK": "等圓周角對等弧：兩組等弧形成來源", en: "Equal inscribed angles subtend equal arcs" },
+        circleArcs: [
+          { centerId: "O", from: "R", to: "S", tone: "primary", label: { "zh-HK": "弧 RS", en: "Arc RS" }, labelOffset: [12, 0] },
+          { centerId: "O", from: "U", to: "V", tone: "primary", label: { "zh-HK": "弧 UV", en: "Arc UV" }, labelOffset: [-10, -8] },
+          { centerId: "O", from: "S", to: "T", tone: "secondary", label: { "zh-HK": "弧 ST", en: "Arc ST" }, labelOffset: [10, 10] },
+          { centerId: "O", from: "T", to: "U", tone: "secondary", label: { "zh-HK": "弧 TU", en: "Arc TU" }, labelOffset: [-14, 10] },
+          { centerId: "O", from: "V", to: "R", tone: "secondary", label: { "zh-HK": "弧 VR", en: "Arc VR" }, labelOffset: [8, -12] },
+        ],
+        angles: [
+          { vertex: "T", arm1: "R", arm2: "S", tone: "primary", radius: 48, label: "33°", labelOffset: [4, -4] },
+          { vertex: "R", arm1: "U", arm2: "V", tone: "primary", radius: 52, label: "33°", labelOffset: [-4, -2] },
+          { vertex: "R", arm1: "S", arm2: "T", tone: "secondary", radius: 44, label: "x", labelOffset: [0, 4] },
+          { vertex: "R", arm1: "U", arm2: "T", tone: "secondary", radius: 34, label: "x", labelOffset: [-4, 0] },
+          { vertex: "U", arm1: "V", arm2: "R", tone: "secondary", radius: 34, label: "x", labelOffset: [4, -4] },
+        ],
+      },
+      callout: {
+        theorem: {
+          zh: "等角對等弧",
+          en: "equal ∠s, equal arcs",
+        },
+        tone: "secondary",
+      },
+    },
+    {
+      id: "s8-equal-arcs-plan",
+      phase: "setup",
+      subtitle: {
+        "zh-HK": "把兩組等弧相加：$\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$，故所對圓周角 $\\angle UTR = \\angle RUT = 33^{\\circ}+x$，在 $\\triangle RTU$ 列方程即破題！",
+        en: "Adding the two equal pairs gives $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$, so $\\angle UTR = \\angle RUT = 33^{\\circ}+x$ — closing $\\triangle RTU$!",
       },
       formula: {
         "zh-HK": "$\\triangle RTU$ 三角為 $x,\\; 33^{\\circ}+x,\\; 33^{\\circ}+x \\Longrightarrow$ 進下半場列方程求 $x$",
         en: "Angles of $\\triangle RTU$ are $x,\\; 33^{\\circ}+x,\\; 33^{\\circ}+x \\Longrightarrow$ ready to solve for $x$",
       },
       highlight: {
-        id: "h-s7-equal-arcs-plan",
+        id: "h-s8-equal-arcs-plan",
         caption: { "zh-HK": "等弧 UVR = RST 鎖定 △RTU 內角和方程", en: "Equal arcs UVR = RST close the △RTU angle-sum equation" },
         polygons: [{ points: ["R", "T", "U"], tone: "secondary" }],
         circleArcs: [
@@ -622,34 +623,16 @@ export const Q_2025_P2_Q22: LabPrototype = {
       id: "f2-bisector",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 2 步：設 $\\angle URT = x$。已知 $RT$ 為 $\\angle SRU$ 的角平分線，故 $\\angle SRT = x$，兩角所對的弧 $TU$ 與弧 $ST$ 相等。",
-        en: "Step 2: Let $\\angle URT = x$. Since $RT$ bisects $\\angle SRU$, $\\angle SRT = x$, so their subtended arcs $TU$ and $ST$ are equal.",
+        "zh-HK": "第 2 步：設 $\\angle URT = x$。已知 $RT$ 為 $\\angle SRU$ 的角平分線，故 $\\angle SRT = x$。",
+        en: "Step 2: Let $\\angle URT = x$. Since $RT$ bisects $\\angle SRU$, we also have $\\angle SRT = x$.",
       },
       formula: {
-        "zh-HK": "設 $\\angle URT = x \\implies \\angle SRT = x \\quad (\\overset{\\frown}{ST} = \\overset{\\frown}{TU})$",
-        en: "Let $\\angle URT = x \\implies \\angle SRT = x \\quad (\\overset{\\frown}{ST} = \\overset{\\frown}{TU})$",
+        "zh-HK": "設 $\\angle URT = x \\implies \\angle SRT = x$",
+        en: "Let $\\angle URT = x \\implies \\angle SRT = x$",
       },
       highlight: {
         id: "h-f2-bisector",
-        caption: { "zh-HK": "角平分線得 ∠URT = ∠SRT = x（等弧 TU = ST）", en: "Angle bisector gives ∠URT = ∠SRT = x (equal arcs TU, ST)" },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "T",
-            to: "U",
-            tone: "derived",
-            label: { "zh-HK": "等弧 TU", en: "Arc TU" },
-            labelOffset: [-14, 10],
-          },
-          {
-            centerId: "O",
-            from: "S",
-            to: "T",
-            tone: "derived",
-            label: { "zh-HK": "等弧 ST", en: "Arc ST" },
-            labelOffset: [10, 12],
-          },
-        ],
+        caption: { "zh-HK": "角平分線得 ∠URT = ∠SRT = x", en: "Angle bisector gives ∠URT = ∠SRT = x" },
         segments: [
           { a: "R", b: "U", tone: "derived" },
           { a: "R", b: "T", tone: "derived" },
@@ -743,34 +726,16 @@ export const Q_2025_P2_Q22: LabPrototype = {
       id: "f4-vur",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 4 步：已知 $RT // VU$，沿截線 $UR$ 由平行線內錯角得 $\\angle VUR = \\angle URT = x$，平行弦夾出等弧 $\\overset{\\frown}{VR} = \\overset{\\frown}{TU}$。",
-        en: "Step 4: Since $RT // VU$ cut by $UR$, alternate angles give $\\angle VUR = \\angle URT = x$, trapping equal arcs $\\overset{\\frown}{VR} = \\overset{\\frown}{TU}$.",
+        "zh-HK": "第 4 步：已知 $RT // VU$，沿截線 $UR$ 由平行線內錯角得 $\\angle VUR = \\angle URT = x$。",
+        en: "Step 4: Since $RT // VU$ cut by transversal $UR$, alternate angles give $\\angle VUR = \\angle URT = x$.",
       },
       formula: {
-        "zh-HK": "$\\angle VUR = \\angle URT = x \\quad (\\overset{\\frown}{VR} = \\overset{\\frown}{TU} = \\overset{\\frown}{ST})$",
-        en: "$\\angle VUR = \\angle URT = x \\quad (\\overset{\\frown}{VR} = \\overset{\\frown}{TU} = \\overset{\\frown}{ST})$",
+        "zh-HK": "$RT // VU \\implies \\angle VUR = \\angle URT = x$",
+        en: "$RT // VU \\implies \\angle VUR = \\angle URT = x$",
       },
       highlight: {
         id: "h-f4-vur",
-        caption: { "zh-HK": "平行線內錯角傳遞 x 至 ∠VUR，得等弧 VR = TU", en: "Alternate angles transfer x to ∠VUR, giving equal arcs VR and TU" },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "T",
-            to: "U",
-            tone: "derived",
-            label: { "zh-HK": "等弧 TU", en: "Arc TU" },
-            labelOffset: [-14, 10],
-          },
-          {
-            centerId: "O",
-            from: "V",
-            to: "R",
-            tone: "derived",
-            label: { "zh-HK": "等弧 VR", en: "Arc VR" },
-            labelOffset: [12, -10],
-          },
-        ],
+        caption: { "zh-HK": "平行線內錯角傳遞 x 至 ∠VUR", en: "Alternate angles transfer x to ∠VUR" },
         segments: [
           { a: "R", b: "T", tone: "derived", parallelCount: 1 },
           { a: "V", b: "U", tone: "derived", parallelCount: 1 },
@@ -803,18 +768,97 @@ export const Q_2025_P2_Q22: LabPrototype = {
       },
     },
     {
-      id: "f5-utr",
+      id: "f5-equal-arcs-form",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 5 步：因 $\\overset{\\frown}{UV} = \\overset{\\frown}{RS}$（對 $33^{\\circ}$）且 $\\overset{\\frown}{VR} = \\overset{\\frown}{ST}$（對 $x$），故 $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$，由等弧對等圓周角得 $\\angle UTR = \\angle RUT = 33^{\\circ} + x$！",
-        en: "Step 5: Since $\\overset{\\frown}{UV} = \\overset{\\frown}{RS}$ (from $33^{\\circ}$) and $\\overset{\\frown}{VR} = \\overset{\\frown}{ST}$ (from $x$), $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$, so equal arcs give $\\angle UTR = \\angle RUT = 33^{\\circ} + x$!",
+        "zh-HK": "第 5 步（等弧形成）：同圓內等角對等弧！兩隻 $33^{\\circ}$ 圓周角對出 $\\overset{\\frown}{RS} = \\overset{\\frown}{UV}$；三隻 $x$ 圓周角對出 $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$！",
+        en: "Step 5 (Equal Arcs Formed): Equal inscribed angles subtend equal arcs! Both $33^{\\circ}$ angles give $\\overset{\\frown}{RS} = \\overset{\\frown}{UV}$, and the three $x$ angles give $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$!",
+      },
+      formula: {
+        "zh-HK": "$33^{\\circ} \\Rightarrow \\overset{\\frown}{RS} = \\overset{\\frown}{UV},\\quad x \\Rightarrow \\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$",
+        en: "$33^{\\circ} \\Rightarrow \\overset{\\frown}{RS} = \\overset{\\frown}{UV},\\quad x \\Rightarrow \\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$",
+      },
+      highlight: {
+        id: "h-f5-equal-arcs-form",
+        caption: { "zh-HK": "等圓周角對等弧：兩組 33° 弧與三組 x 弧", en: "Equal inscribed ∠s form equal arcs: two 33° arcs and three x arcs" },
+        circleArcs: [
+          {
+            centerId: "O",
+            from: "R",
+            to: "S",
+            tone: "primary",
+            label: { "zh-HK": "33°", en: "33°" },
+            labelOffset: [12, 0],
+          },
+          {
+            centerId: "O",
+            from: "U",
+            to: "V",
+            tone: "primary",
+            label: { "zh-HK": "33°", en: "33°" },
+            labelOffset: [-14, -10],
+          },
+          {
+            centerId: "O",
+            from: "S",
+            to: "T",
+            tone: "derived",
+            label: { "zh-HK": "x", en: "x" },
+            labelOffset: [10, 12],
+          },
+          {
+            centerId: "O",
+            from: "T",
+            to: "U",
+            tone: "derived",
+            label: { "zh-HK": "x", en: "x" },
+            labelOffset: [-12, 10],
+          },
+          {
+            centerId: "O",
+            from: "V",
+            to: "R",
+            tone: "derived",
+            label: { "zh-HK": "x", en: "x" },
+            labelOffset: [12, -12],
+          },
+        ],
+        segments: [
+          { a: "T", b: "R", tone: "secondary" },
+          { a: "T", b: "S", tone: "secondary" },
+          { a: "R", b: "U", tone: "secondary" },
+          { a: "R", b: "V", tone: "secondary" },
+          { a: "U", b: "V", tone: "secondary" },
+        ],
+        angles: [
+          { vertex: "T", arm1: "R", arm2: "S", tone: "primary", radius: 34, label: "33°" },
+          { vertex: "R", arm1: "U", arm2: "V", tone: "primary", radius: 38, label: "33°" },
+          { vertex: "R", arm1: "U", arm2: "T", tone: "derived", radius: 34, label: "x", labelOffset: [-4, 0] },
+          { vertex: "R", arm1: "S", arm2: "T", tone: "derived", radius: 44, label: "x", labelOffset: [0, 4] },
+          { vertex: "U", arm1: "V", arm2: "R", tone: "derived", radius: 34, label: "x", labelOffset: [4, -4] },
+        ],
+      },
+      callout: {
+        theorem: {
+          zh: "等角對等弧",
+          en: "equal ∠s, equal arcs",
+        },
+        tone: "derived",
+      },
+    },
+    {
+      id: "f6-utr",
+      phase: "solve",
+      subtitle: {
+        "zh-HK": "第 6 步：合併相鄰等弧得 $\\overset{\\frown}{UVR} = \\overset{\\frown}{UV} + \\overset{\\frown}{VR} = \\overset{\\frown}{RS} + \\overset{\\frown}{ST} = \\overset{\\frown}{RST}$，故由等弧對等圓周角得 $\\angle UTR = \\angle RUT = 33^{\\circ} + x$！",
+        en: "Step 6: Adding the adjacent equal arcs gives $\\overset{\\frown}{UVR} = \\overset{\\frown}{UV} + \\overset{\\frown}{VR} = \\overset{\\frown}{RS} + \\overset{\\frown}{ST} = \\overset{\\frown}{RST}$, so equal arcs give $\\angle UTR = \\angle RUT = 33^{\\circ} + x$!",
       },
       formula: {
         "zh-HK": "$\\overset{\\frown}{UVR} = \\overset{\\frown}{RST} \\implies \\angle UTR = \\angle RUT = 33^{\\circ} + x$",
         en: "$\\overset{\\frown}{UVR} = \\overset{\\frown}{RST} \\implies \\angle UTR = \\angle RUT = 33^{\\circ} + x$",
       },
       highlight: {
-        id: "h-f5-utr",
+        id: "h-f6-utr",
         caption: { "zh-HK": "等弧 UVR = RST 對等圓周角，得 ∠UTR = 33°+x", en: "Equal arcs UVR = RST give equal inscribed angles ∠UTR = 33°+x" },
         circleArcs: [
           {
@@ -872,18 +916,18 @@ export const Q_2025_P2_Q22: LabPrototype = {
       },
     },
     {
-      id: "f6-solve-x",
+      id: "f7-solve-x",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 6 步：在 $\\triangle RTU$ 內用三角形內角和列方程，一次解出未知角 $x = 38^{\\circ}$！",
-        en: "Step 6: Apply the angle sum of $\\triangle RTU$ to form one equation and solve for $x = 38^{\\circ}$!",
+        "zh-HK": "第 7 步：在 $\\triangle RTU$ 內用三角形內角和列方程，一次解出未知角 $x = 38^{\\circ}$！",
+        en: "Step 7: Apply the angle sum of $\\triangle RTU$ to form one equation and solve for $x = 38^{\\circ}$!",
       },
       formula: {
         "zh-HK": "$x + (33^{\\circ}+x) + (33^{\\circ}+x) = 180^{\\circ} \\implies 3x = 114^{\\circ} \\implies x = 38^{\\circ}$",
         en: "$x + (33^{\\circ}+x) + (33^{\\circ}+x) = 180^{\\circ} \\implies 3x = 114^{\\circ} \\implies x = 38^{\\circ}$",
       },
       highlight: {
-        id: "h-f6-solve-x",
+        id: "h-f7-solve-x",
         caption: { "zh-HK": "△RTU 內角和方程解出 x = 38°", en: "Angle sum of △RTU solves x = 38°" },
         polygons: [{ points: ["R", "T", "U"], tone: "derived" }],
         segments: [
@@ -919,18 +963,18 @@ export const Q_2025_P2_Q22: LabPrototype = {
       },
     },
     {
-      id: "f7-final",
+      id: "f8-final",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 7 步：把 $x = 38^{\\circ}$ 代回目標角 $\\angle RUT = 33^{\\circ} + x$，即得 $\\angle RUT = 71^{\\circ}$！（選 D）",
-        en: "Step 7: Substitute $x = 38^{\\circ}$ into target $\\angle RUT = 33^{\\circ} + x$ to get $\\angle RUT = 71^{\\circ}$! (Ans: D)",
+        "zh-HK": "第 8 步：把 $x = 38^{\\circ}$ 代回目標角 $\\angle RUT = 33^{\\circ} + x$，即得 $\\angle RUT = 71^{\\circ}$！（選 D）",
+        en: "Step 8: Substitute $x = 38^{\\circ}$ into target $\\angle RUT = 33^{\\circ} + x$ to get $\\angle RUT = 71^{\\circ}$! (Ans: D)",
       },
       formula: {
         "zh-HK": "$\\angle RUT = 33^{\\circ} + 38^{\\circ} = 71^{\\circ}$",
         en: "$\\angle RUT = 33^{\\circ} + 38^{\\circ} = 71^{\\circ}$",
       },
       highlight: {
-        id: "h-f7-final",
+        id: "h-f8-final",
         caption: { "zh-HK": "得出所求角 ∠RUT = 71°", en: "Final answer ∠RUT = 71°" },
         circleArcs: [
           {
@@ -991,10 +1035,10 @@ export const Q_2025_P2_Q22: LabPrototype = {
       },
     },
     {
-      badge: { zh: "平行夾等弧", en: "Parallel Arcs" },
+      badge: { zh: "等角對等弧", en: "Equal Arcs" },
       text: {
-        "zh-HK": "設 $\\angle URT = x$，由角平分線與 $RT // VU$ 得三組等弧 $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$，鎖定 $\\triangle RTU$ 內角和方程",
-        en: "Let $\\angle URT = x$; the angle bisector and $RT // VU$ yield three equal arcs $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$, closing the $\\triangle RTU$ equation",
+        "zh-HK": "由兩隻 $33^{\\circ}$ 圓周角得 $\\overset{\\frown}{RS} = \\overset{\\frown}{UV}$，再設 $\\angle URT = x$ 配合角平分線與 $RT // VU$ 得 $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$，組成等弧 $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$ 解 $\\triangle RTU$",
+        en: "The two $33^{\\circ}$ angles give $\\overset{\\frown}{RS} = \\overset{\\frown}{UV}$, while letting $\\angle URT = x$ with the angle bisector and $RT // VU$ gives $\\overset{\\frown}{ST} = \\overset{\\frown}{TU} = \\overset{\\frown}{VR}$, forming $\\overset{\\frown}{UVR} = \\overset{\\frown}{RST}$ to solve $\\triangle RTU$",
       },
     },
   ],

@@ -469,8 +469,8 @@ export const Q_2019_P2_Q39: LabPrototype = {
       id: "s6-alt-seg",
       phase: "setup",
       subtitle: {
-        "zh-HK": "先找 $\\angle ADE$：切線 $TA$ 與弦 $AE$ 夾住弧 $AE$ 形成 $\\angle EAT = 38^{\\circ}$，直接等於對面弓形的 $\\angle ADE$！",
-        en: "First find $\\angle ADE$: tangent $TA$ and chord $AE$ on arc $AE$ give $\\angle EAT = 38^{\\circ}$, equaling $\\angle ADE$!",
+        "zh-HK": "先找 $\\angle ADE$：由交錯弓形的圓周角，切線 $TA$ 與弦 $AE$ 所夾的 $\\angle EAT = 38^{\\circ}$，直接等於對面弓形的 $\\angle ADE$！",
+        en: "First find $\\angle ADE$: by angle in the alternate segment, $\\angle EAT = 38^{\\circ}$ between tangent $TA$ and chord $AE$ directly equals $\\angle ADE$!",
       },
       formula: {
         "zh-HK": "$\\angle ADE \\Longleftarrow \\angle EAT = 38^{\\circ}$",
@@ -482,16 +482,6 @@ export const Q_2019_P2_Q39: LabPrototype = {
           "zh-HK": "交錯弓形的圓周角 ∠ADE = ∠EAT",
           en: "Angle in the alternate segment ∠ADE = ∠EAT",
         },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "A",
-            to: "E",
-            tone: "secondary",
-            label: { "zh-HK": "弧 AE", en: "Arc AE" },
-            labelOffset: [46, 0],
-          },
-        ],
         polygons: [{ points: ["A", "D", "E"], tone: "secondary", dashed: true }],
         segments: [
           {
@@ -700,16 +690,6 @@ export const Q_2019_P2_Q39: LabPrototype = {
           "zh-HK": "交錯弓形的圓周角得 ∠ADE = 38°",
           en: "Angle in the alternate segment gives ∠ADE = 38°",
         },
-        circleArcs: [
-          {
-            centerId: "O",
-            from: "A",
-            to: "E",
-            tone: "secondary",
-            label: { "zh-HK": "弧 AE", en: "Arc AE" },
-            labelOffset: [46, 0],
-          },
-        ],
         polygons: [{ points: ["A", "D", "E"], tone: "secondary", dashed: true }],
         segments: [
           { a: "A", b: "T", tone: "derived" },

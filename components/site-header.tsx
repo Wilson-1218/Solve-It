@@ -101,6 +101,21 @@ export function SiteHeader() {
               {messages.locale.en}
             </button>
           </div>
+          {isLab ? (
+            <button
+              type="button"
+              data-testid="lab-tour-replay"
+              onClick={() => window.dispatchEvent(new CustomEvent("solveit:start-lab-tour"))}
+              title={
+                studyLangMode === "en"
+                  ? "Show 4-step guided stage walkthrough"
+                  : "重播 4 步實景功能導覽"
+              }
+              className="ml-1 shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900"
+            >
+              {studyLangMode === "en" ? "? Guide" : "? 導覽"}
+            </button>
+          ) : null}
         </nav>
       </div>
     </header>

@@ -2535,6 +2535,7 @@ export function LabFigureCanvas({
             <button
               type="button"
               data-testid="lab-sketch-toggle"
+              data-tour="draw-toggle"
               aria-pressed={sketchMode}
               onClick={toggleSketchMode}
               title={

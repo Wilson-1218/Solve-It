@@ -114,67 +114,48 @@ export const Q_2014_P2_Q17: LabPrototype = {
       },
     },
     {
-      id: "s2-parallel-band",
+      id: "s2-aux-ad",
       phase: "setup",
       subtitle: {
-        "zh-HK": "注意看線條 $BD$ 與對面平行線 $AE$：$AE$ 上的每一點到 $BD$ 的垂直距離完全相同！",
-        en: "Notice the parallel strip between $BD$ and $AE$: every point on $AE$ sits at the exact same height above $BD$!",
+        "zh-HK": "連輔助線 $AD$：既讓 $\\triangle BDA$ 與 $\\triangle BCD$ 共用底比 $3k:2k$，又可沿 $AE \\parallel BD$ 把 $\\triangle BDA$ 等積變為 $\\triangle BDE$！",
+        en: "Draw auxiliary line $AD$: $\\triangle BDA$ pairs with $\\triangle BCD$ by $3k:2k$, and $AE \\parallel BD$ shears $\\triangle BDA$ directly into $\\triangle BDE$!",
       },
+      formula: {
+        "zh-HK": "作輔助線 $AD$（連通底比 $3k : 2k$ 與 $AE \\parallel BD$ 同底同高變形）",
+        en: "Draw auxiliary line $AD$ (bridging $3k : 2k$ base ratio and $AE \\parallel BD$ equal-height shear)",
+      },
+      unlockAuxOps: [
+        { op: "addSegment", a: "A", b: "D", dashed: true, stroke: "#059669" },
+      ],
       highlight: {
-        id: "h-s2-parallel",
-        caption: { "zh-HK": "AE // BD 令頂點可沿 AE 自由滑動", en: "Vertex can slide along AE at fixed height" },
+        id: "h-s2-aux-ad",
+        caption: { "zh-HK": "連輔助線 AD 鎖定 △BDA 與 △BDE 等積橋樑", en: "Join AD to bridge △BDA and △BDE between AE // BD" },
+        polygons: [
+          { points: ["A", "B", "D"], tone: "primary", dashed: true },
+          { points: ["B", "D", "E"], tone: "secondary", dashed: true },
+        ],
         segments: [
+          { a: "A", b: "D", tone: "auxiliary", dashed: true, label: { "zh-HK": "連 AD", en: "Join AD" }, labelOffset: [-6, -10] },
           { a: "A", b: "E", tone: "primary", parallelCount: 1 },
           { a: "B", b: "D", tone: "secondary", parallelCount: 1 },
         ],
         arrows: [
           {
-            from: { kind: "segment", a: "A", b: "E", offset: [-20, 26] },
-            to: { kind: "segment", a: "A", b: "E", offset: [22, -28] },
+            from: { kind: "polygon", points: ["A", "B", "D"], offset: [-8, -10] },
+            to: { kind: "polygon", points: ["B", "D", "E"], offset: [-8, -4] },
             tone: "secondary",
             dashed: true,
-            curve: -24,
+            curve: 34,
           },
         ],
       },
       callout: {
-        custom: { "zh-HK": "平行線間等距特性", en: "Constant parallel distance" },
-        tone: "secondary",
+        custom: { "zh-HK": "作輔助線 AD 搭橋", en: "Draw aux AD bridge" },
+        tone: "auxiliary",
       },
-      checkpoint: {
-        id: "cp-2014-q17-slide",
-        prompt: {
-          "zh-HK": "動動腦：因為 $AE \\parallel BD$，若以 $BD$ 為共同底邊，點 $A$ 與線 $AE$ 上哪一個頂點到 $BD$ 的垂直高完全相等？",
-          en: "Think: Since $AE \\parallel BD$, with base $BD$, which vertex on line $AE$ has the same perpendicular height to $BD$ as point $A$?",
-        },
-        options: [
-          {
-            id: "opt-c",
-            label: { "zh-HK": "點 $C$", en: "Point $C$" },
-            correct: false,
-            hint: {
-              "zh-HK": "點 $C$ 在底線 $AC$ 另一側，並不在平行線 $AE$ 上啊！",
-              en: "Point $C$ lies on the extension of $AB$, not on the parallel line $AE$!",
-            },
-          },
-          {
-            id: "opt-e",
-            label: { "zh-HK": "點 $E$", en: "Point $E$" },
-            correct: true,
-            hint: {
-              "zh-HK": "答對了！點 $A$ 與點 $E$ 都在平行線 $AE$ 上，因此同底 $BD$ 對應的高完全相同！",
-              en: "Spot on! Both $A$ and $E$ lie on $AE \\parallel BD$, so they share the exact same height!",
-            },
-          },
-          {
-            id: "opt-d",
-            label: { "zh-HK": "點 $D$", en: "Point $D$" },
-            correct: false,
-            hint: {
-              "zh-HK": "點 $D$ 本身就在底邊 $BD$ 上，高是 $0$！",
-              en: "Point $D$ is already an endpoint of base $BD$!",
-            },
-          },
+      persistOverlay: {
+        segments: [
+          { a: "A", b: "D", tone: "auxiliary", dashed: true },
         ],
       },
       isRatioScalePersist: true,
@@ -185,16 +166,13 @@ export const Q_2014_P2_Q17: LabPrototype = {
       id: "f1-bda",
       phase: "solve",
       subtitle: {
-        "zh-HK": "第 1 步：連輔助線 $AD$；$\\triangle BDA$ 與已知 $\\triangle BCD$（$4\\,\\mathrm{cm}^2$）共頂點 $D$，按底比 $3k : 2k$ 算出 $\\triangle BDA$！",
-        en: "Step 1: Draw $AD$; $\\triangle BDA$ and $\\triangle BCD$ ($4\\,\\mathrm{cm}^2$) share vertex $D$, giving $\\triangle BDA$ by $3k : 2k$!",
+        "zh-HK": "第 1 步：$\\triangle BDA$ 與已知 $\\triangle BCD$（$4\\,\\mathrm{cm}^2$）共頂點 $D$，按底比 $3k : 2k$ 直接算出 $\\triangle BDA$！",
+        en: "Step 1: $\\triangle BDA$ and $\\triangle BCD$ ($4\\,\\mathrm{cm}^2$) share vertex $D$, giving $\\triangle BDA$ directly by $3k : 2k$!",
       },
       formula: {
         "zh-HK": "$\\mathrm{Area}(\\triangle BDA) = 4 \\times \\frac{3k}{2k} = 6\\,\\mathrm{cm}^2$",
         en: "$\\mathrm{Area}(\\triangle BDA) = 4 \\times \\frac{3k}{2k} = 6\\,\\mathrm{cm}^2$",
       },
-      unlockAuxOps: [
-        { op: "addSegment", a: "A", b: "D", dashed: true, stroke: "#059669" },
-      ],
       highlight: {
         id: "h-f1-bda",
         caption: { "zh-HK": "同高底比 3k : 2k 得 △BDA = 6 cm²", en: "Base ratio 3k : 2k gives △BDA = 6 cm²" },

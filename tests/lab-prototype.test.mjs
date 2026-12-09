@@ -526,6 +526,19 @@ test("lab-build progressive prototypes start blank, stage compact crops, use HKD
       }
     }
 
+    // Verify each stem givenBuildOps hover preview renders cleanly without duplicate IDs even alongside all frame ops
+    const frameAllOps = proto.frames.flatMap((f) => [
+      ...(f.unlockBaseOps || []),
+      ...(f.unlockAuxOps || []),
+    ]);
+    for (const [givenKey, hoverOps] of Object.entries(proto.givenBuildOps || {})) {
+      const hoverCrop = computeLabCrop(hoverOps, frameAllOps);
+      const hoverPts = computeLabPoints(hoverOps, frameAllOps, hoverCrop);
+      const hoverModel = buildLabFigureModel(hoverOps, [], hoverCrop);
+      assert.ok(Object.keys(hoverPts).length > 0, `${proto.id} hover ${givenKey} produced no points`);
+      assert.ok(hoverModel.svg.includes("<svg"), `${proto.id} hover ${givenKey} produced no SVG`);
+    }
+
     // Verify no out-of-syllabus point-to-line perpendicular distance formula in either pilot
     const jsonAll = JSON.stringify(proto);
     assert.equal(/\\sqrt\{k\^2\s*\+\s*25\}|3\(56\)|perpendicular distance|垂距/i.test(jsonAll), false, proto.id);

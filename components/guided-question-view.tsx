@@ -822,11 +822,19 @@ export function GuidedQuestionView({
         {/* Right Single-Step Spotlight Panel (~328px-336px; strictly current 1 frame ONLY!) */}
         <aside
           data-testid="cinema-spotlight-panel"
-          className="flex min-h-0 w-full shrink-0 flex-col justify-between gap-2 overflow-y-auto rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs md:w-[328px] lg:w-[336px]"
+          className={cn(
+            "flex min-h-0 w-full shrink-0 flex-col justify-between overflow-y-auto rounded-xl border border-slate-200/90 bg-white shadow-2xs md:w-[328px] lg:w-[336px]",
+            isBilingualCheckpoint && activeCheckpoint ? "gap-1.5 p-2.5" : "gap-2 p-3",
+          )}
         >
-          <div className="space-y-2">
+          <div className={isBilingualCheckpoint && activeCheckpoint ? "space-y-1.5" : "space-y-2"}>
             {/* 1. Stage Status Header + Anti-spoiler Sub-hint */}
-            <div className="space-y-1 border-b border-slate-100 pb-1.5">
+            <div
+              className={cn(
+                "border-b border-slate-100",
+                isBilingualCheckpoint && activeCheckpoint ? "space-y-0.5 pb-1" : "space-y-1 pb-1.5",
+              )}
+            >
               <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
@@ -897,7 +905,7 @@ export function GuidedQuestionView({
                 ) : null}
               </div>
 
-              {canvasStage !== "solve" ? (
+              {canvasStage !== "solve" && !(isBilingualCheckpoint && activeCheckpoint) ? (
                 <p className="text-[11px] leading-snug text-slate-500">
                   {canvasStage === "ratio-scale"
                     ? zh
@@ -913,7 +921,12 @@ export function GuidedQuestionView({
             {targetAnchorLabel ? (
               <div
                 data-testid="cinema-target-bar"
-                className="flex items-center gap-1.5 rounded-lg border border-rose-200/80 bg-rose-50/75 px-2.5 py-1 text-[11.5px] leading-tight text-rose-900"
+                className={cn(
+                  "flex items-center gap-1.5 rounded-lg border border-rose-200/80 bg-rose-50/75 px-2.5 text-rose-900",
+                  isBilingualCheckpoint && activeCheckpoint
+                    ? "py-0.5 text-[11px] leading-tight"
+                    : "py-1 text-[11.5px] leading-tight",
+                )}
               >
                 <span aria-hidden="true" className="shrink-0 text-[11px]">
                   🎯
@@ -932,7 +945,8 @@ export function GuidedQuestionView({
               <div
                 data-testid="lab-theorem-plaque"
                 className={cn(
-                  "rounded-xl border border-l-[4px] px-3 py-2 shadow-2xs",
+                  "rounded-xl border border-l-[4px] shadow-2xs",
+                  isBilingualCheckpoint && activeCheckpoint ? "px-2.5 py-1.5" : "px-3 py-2",
                   activeCallout.tone === "target"
                     ? "border-rose-200/90 border-l-[#e11d48] bg-[#fff1f2]/90"
                     : activeCallout.tone === "auxiliary"
@@ -942,13 +956,14 @@ export function GuidedQuestionView({
                         : "border-blue-200/90 border-l-[#2563eb] bg-[#eff6ff]/90",
                 )}
               >
-                <p className="text-[10.5px] font-semibold tracking-wider text-slate-500 uppercase">
+                <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
                   {zh ? "本步依據" : "Reason"}
                 </p>
                 <p
                   data-testid="lab-callout-zh"
                   className={cn(
-                    "mt-0.5 text-[15px] leading-snug font-bold",
+                    "font-bold leading-snug",
+                    isBilingualCheckpoint && activeCheckpoint ? "text-[13.5px]" : "mt-0.5 text-[15px]",
                     activeCallout.tone === "target"
                       ? "text-[#be123c]"
                       : activeCallout.tone === "auxiliary"
@@ -964,7 +979,8 @@ export function GuidedQuestionView({
                   <p
                     data-testid="lab-callout-en-sub"
                     className={cn(
-                      "mt-0.5 font-mono text-[12px] leading-snug font-semibold opacity-80",
+                      "mt-0.5 font-mono leading-snug font-semibold opacity-80",
+                      isBilingualCheckpoint && activeCheckpoint ? "text-[11px]" : "text-[12px]",
                       activeCallout.tone === "target"
                         ? "text-[#be123c]"
                         : activeCallout.tone === "auxiliary"
@@ -1018,12 +1034,17 @@ export function GuidedQuestionView({
                   return (
                     <div
                       data-testid={cpSolved ? "cinema-checkpoint-solved" : "cinema-checkpoint"}
-                      className="space-y-2.5"
+                      className={isBilingualCheckpoint ? "space-y-1.5" : "space-y-2.5"}
                     >
                       {/* Premise subtitle ALWAYS retained above checkpoint */}
                       <p
                         data-testid="cinema-subtitle-text"
-                        className="text-[13px] leading-relaxed font-medium text-slate-800"
+                        className={cn(
+                          "font-medium text-slate-800",
+                          isBilingualCheckpoint
+                            ? "text-[12px] leading-snug"
+                            : "text-[13px] leading-relaxed",
+                        )}
                       >
                         <CinemaFormulaText text={currentFrame.subtitle[explainLocale]} />
                       </p>
@@ -1084,15 +1105,22 @@ export function GuidedQuestionView({
                         <div
                           className={cn(
                             "rounded-xl border border-amber-200/80 bg-amber-50/50",
-                            isBilingualCheckpoint ? "space-y-1.5 p-2" : "space-y-2 p-2.5",
+                            isBilingualCheckpoint ? "space-y-1 p-1.5" : "space-y-2 p-2.5",
                           )}
                         >
                           <div className="space-y-0.5">
-                            <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900">
-                              <HelpCircle className="size-3" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0 text-[10px] font-bold text-amber-900">
+                              <HelpCircle className="size-2.5" aria-hidden="true" />
                               {zh ? "關鍵思考" : "Checkpoint"}
                             </span>
-                            <p className="text-[12.5px] leading-snug font-semibold text-slate-900">
+                            <p
+                              className={cn(
+                                "font-semibold text-slate-900",
+                                isBilingualCheckpoint
+                                  ? "text-[12px] leading-tight"
+                                  : "text-[12.5px] leading-snug",
+                              )}
+                            >
                               <CinemaFormulaText
                                 text={
                                   isBilingualCheckpoint
@@ -1108,7 +1136,7 @@ export function GuidedQuestionView({
                             ) ? (
                               <p
                                 data-testid="checkpoint-prompt-en"
-                                className="text-[11px] leading-snug text-slate-500"
+                                className="text-[10.5px] leading-tight text-slate-500"
                               >
                                 <CinemaFormulaText text={activeCheckpoint.prompt.en} />
                               </p>
@@ -1118,7 +1146,7 @@ export function GuidedQuestionView({
                           {lockNotice ? (
                             <p
                               data-testid="cinema-lock-notice"
-                              className="rounded-lg border border-amber-300 bg-amber-100/90 px-2.5 py-1 text-[11px] leading-snug font-semibold text-amber-950"
+                              className="rounded-lg border border-amber-300 bg-amber-100/90 px-2 py-0.5 text-[10.5px] leading-tight font-semibold text-amber-950"
                             >
                               {lockNotice}
                             </p>
@@ -1147,14 +1175,16 @@ export function GuidedQuestionView({
                                     )
                                   }
                                   className={cn(
-                                    "w-full rounded-lg border px-2.5 text-left text-[12.5px] font-semibold transition-all",
-                                    isBilingualCheckpoint ? "py-1" : "py-1.5",
+                                    "w-full rounded-lg border text-left font-semibold transition-all",
+                                    isBilingualCheckpoint
+                                      ? "px-2 py-0.5 text-[12px]"
+                                      : "px-2.5 py-1.5 text-[12.5px]",
                                     isWrongPicked
                                       ? "border-rose-400 bg-rose-50 text-rose-800"
                                       : "border-indigo-200 bg-white text-indigo-950 hover:border-indigo-500 hover:bg-indigo-50/80",
                                   )}
                                 >
-                                  <span className="block leading-snug">
+                                  <span className="block leading-tight">
                                     <CinemaFormulaText
                                       text={
                                         isBilingualCheckpoint
@@ -1167,7 +1197,7 @@ export function GuidedQuestionView({
                                     <span
                                       data-testid={`checkpoint-opt-en-${opt.id}`}
                                       className={cn(
-                                        "mt-0.5 block text-[11px] leading-snug font-normal",
+                                        "block text-[10.5px] leading-tight font-normal",
                                         isWrongPicked ? "text-rose-600/90" : "text-slate-500",
                                       )}
                                     >
@@ -1182,7 +1212,12 @@ export function GuidedQuestionView({
                           {pickedOpt && !pickedOpt.correct ? (
                             <div
                               data-testid="checkpoint-feedback"
-                              className="space-y-0.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11.5px] leading-snug font-semibold text-rose-800"
+                              className={cn(
+                                "space-y-0.5 rounded-lg border border-rose-200 bg-rose-50 font-semibold text-rose-800",
+                                isBilingualCheckpoint
+                                  ? "px-2 py-1 text-[11px] leading-tight"
+                                  : "px-2.5 py-1.5 text-[12px] leading-snug",
+                              )}
                             >
                               <p>
                                 <CinemaFormulaText
@@ -1200,7 +1235,7 @@ export function GuidedQuestionView({
                               ) ? (
                                 <p
                                   data-testid="checkpoint-feedback-en"
-                                  className="text-[11px] leading-snug font-normal text-rose-600/90"
+                                  className="text-[10.5px] leading-tight font-normal text-rose-600/90"
                                 >
                                   <CinemaFormulaText text={pickedOpt.hint.en} />
                                 </p>

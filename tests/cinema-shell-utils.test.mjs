@@ -11,6 +11,7 @@ import {
   normalizeChoiceText,
   normalizeFormulaParens,
   resolveFinalAnswerItems,
+  splitStemSegmentsByStatements,
   splitStemSegmentsBySubparts,
   stripLeadingPunctuationSpace,
 } from "../lib/lab/cinema-shell-utils.ts";
@@ -301,5 +302,49 @@ test("formatCinemaFormulaLines alignEquals produces neat KaTeX aligned blocks wi
     }
   }
 });
+
+test("splitStemSegmentsByStatements splits I./II./III. stems into stacked items while ignoring vertex $I$", () => {
+  const statementIds = [
+    "dse-2020-p2-q19",
+    "dse-2021-p2-q19",
+    "dse-2023-p2-q18",
+    "dse-2024-p2-q21",
+  ];
+  for (const id of statementIds) {
+    const proto = LAB_PROTOTYPES.find((p) => p.id === id);
+    assert.ok(proto, `missing ${id}`);
+    for (const loc of ["zh-HK", "en"]) {
+      const split = splitStemSegmentsByStatements(proto.stemSegments, loc);
+      assert.equal(split.statements.length, 3, `${id} (${loc}) should split into 3 statements`);
+      assert.deepEqual(
+        split.statements.map((s) => s.label),
+        ["I.", "II.", "III."],
+      );
+      for (const st of split.statements) {
+        const txt = st.segments.map((s) => s.text[loc]).join("");
+        assert.ok(txt.length > 0 && !/^(I|II|III)\./.test(txt), `${id} (${loc}) statement text clean: ${txt}`);
+      }
+    }
+  }
+
+  // Verify 2024 P2 Q21 preserves "$CD$ meets $EF$ at $I$." in introSegments
+  const q21 = LAB_PROTOTYPES.find((p) => p.id === "dse-2024-p2-q21");
+  const q21En = splitStemSegmentsByStatements(q21.stemSegments, "en");
+  const introEn = q21En.introSegments.map((s) => s.text.en).join("");
+  assert.match(introEn, /at \$I\$\. Which must be true\?$/);
+  assert.equal(q21En.statements[0].segments[0].text.en, "$CI = FI$");
+
+  // Verify 2023 P2 Q18 preserves givenId hover bindings on I/II/III segments
+  const q18 = LAB_PROTOTYPES.find((p) => p.id === "dse-2023-p2-q18");
+  const q18Zh = splitStemSegmentsByStatements(q18.stemSegments, "zh-HK");
+  assert.equal(q18Zh.statements[0].segments[0].givenId, "g-ab");
+  assert.equal(q18Zh.statements[1].segments[0].givenId, "g-cd");
+  assert.equal(q18Zh.statements[2].segments[0].givenId, "g-abcd");
+
+  // Non-statement stem returns empty statements
+  const nonStmt = LAB_PROTOTYPES.find((p) => p.id === "dse-2026-p2-q38");
+  assert.equal(splitStemSegmentsByStatements(nonStmt.stemSegments, "en").statements.length, 0);
+});
+
 
 

@@ -393,6 +393,133 @@ export function splitStemSegmentsBySubparts(
   return { introSegments, parts };
 }
 
+export type StemStatementItem = {
+  numeral: "I" | "II" | "III";
+  label: string;
+  segments: CinemaStemSegment[];
+};
+
+export type SplitStatementsResult = {
+  introSegments: CinemaStemSegment[];
+  statements: StemStatementItem[];
+};
+
+type StatementMarkerMatch = {
+  numeral: "I" | "II" | "III";
+  segIdx: number;
+  start: number;
+  end: number;
+};
+
+/**
+ * Split `I. ... II. ... III. ...` multiple-statement judgment stems into premise (`introSegments`)
+ * plus structured vertical rows (`statements`) while ignoring vertex `I` inside `$...$` math.
+ * Returns `statements: []` when fewer than 3 ordered `I.` / `II.` / `III.` markers exist outside math.
+ */
+export function splitStemSegmentsByStatements(
+  stemSegments: CinemaStemSegment[],
+  locale: "zh-HK" | "en",
+): SplitStatementsResult {
+  const markers: StatementMarkerMatch[] = [];
+
+  for (let segIdx = 0; segIdx < stemSegments.length; segIdx += 1) {
+    const raw = stemSegments[segIdx].text[locale];
+    let inMath = false;
+    for (let k = 0; k < raw.length; k += 1) {
+      const ch = raw[k];
+      if (ch === "$" && (k === 0 || raw[k - 1] !== "\\")) {
+        inMath = !inMath;
+        continue;
+      }
+      if (inMath) continue;
+      if (k > 0 && /[A-Za-z0-9]/.test(raw[k - 1])) continue;
+      const m = raw.slice(k).match(/^(III|II|I)[.．](?=\s|$)/);
+      if (m) {
+        markers.push({
+          numeral: m[1] as "I" | "II" | "III",
+          segIdx,
+          start: k,
+          end: k + m[0].length,
+        });
+        k += m[0].length - 1;
+      }
+    }
+  }
+
+  const cmpPos = (a: StatementMarkerMatch, b: StatementMarkerMatch) =>
+    a.segIdx !== b.segIdx ? a.segIdx - b.segIdx : a.start - b.start;
+
+  const mIII = [...markers].reverse().find((m) => m.numeral === "III");
+  if (!mIII) return { introSegments: stemSegments, statements: [] };
+  const mII = [...markers].reverse().find((m) => m.numeral === "II" && cmpPos(m, mIII) < 0);
+  if (!mII) return { introSegments: stemSegments, statements: [] };
+  const mI = [...markers].reverse().find((m) => m.numeral === "I" && cmpPos(m, mII) < 0);
+  if (!mI) return { introSegments: stemSegments, statements: [] };
+
+  const ordered = [mI, mII, mIII];
+  const introSegments: CinemaStemSegment[] = [];
+  const statements: StemStatementItem[] = ordered.map((m) => ({
+    numeral: m.numeral,
+    label: `${m.numeral}.`,
+    segments: [],
+  }));
+
+  for (let segIdx = 0; segIdx < stemSegments.length; segIdx += 1) {
+    const seg = stemSegments[segIdx];
+    const raw = seg.text[locale];
+    const segMarkers = ordered
+      .map((m, idx) => ({ m, stmtIdx: idx }))
+      .filter((x) => x.m.segIdx === segIdx);
+
+    if (segMarkers.length === 0) {
+      const firstAfter = ordered.findIndex((m) => segIdx < m.segIdx);
+      const targetBucket =
+        firstAfter === -1
+          ? statements[statements.length - 1].segments
+          : firstAfter === 0
+            ? introSegments
+            : statements[firstAfter - 1].segments;
+      let val = raw;
+      if (targetBucket !== introSegments && targetBucket.length === 0 && !seg.givenId && !seg.isTarget) {
+        val = val.replace(/^[\s\u3000]+/, "");
+      }
+      pushSubpartTextSegment(targetBucket, seg, locale, val);
+      continue;
+    }
+
+    let cursor = 0;
+    for (const { m, stmtIdx } of segMarkers) {
+      const before = raw.slice(cursor, m.start);
+      const prevBucket = stmtIdx === 0 ? introSegments : statements[stmtIdx - 1].segments;
+      if (before) {
+        const cleanBefore =
+          prevBucket !== introSegments && prevBucket.length === 0 && !seg.givenId && !seg.isTarget
+            ? before.replace(/^[\s\u3000]+/, "")
+            : before;
+        pushSubpartTextSegment(prevBucket, seg, locale, cleanBefore);
+      }
+      trimTrailingSpaceSegment(prevBucket, locale);
+      cursor = m.end;
+    }
+
+    const lastStmtIdx = segMarkers[segMarkers.length - 1].stmtIdx;
+    const tail = raw.slice(cursor).replace(/^[\s\u3000]+/, "");
+    if (tail) {
+      pushSubpartTextSegment(statements[lastStmtIdx].segments, seg, locale, tail);
+    }
+  }
+
+  trimTrailingSpaceSegment(introSegments, locale);
+  for (const st of statements) {
+    trimTrailingSpaceSegment(st.segments, locale);
+  }
+
+  if (statements.some((st) => st.segments.length === 0)) {
+    return { introSegments: stemSegments, statements: [] };
+  }
+  return { introSegments, statements };
+}
+
 /**
  * Strip accidental leading spaces before English/Chinese punctuation marks
  * immediately following an inline highlight chip (`OR ,` -> `OR,`).

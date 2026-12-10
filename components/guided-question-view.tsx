@@ -36,6 +36,7 @@ import {
   formatLockNotice,
   normalizeChoiceText,
   resolveFinalAnswerItems,
+  splitStemSegmentsByStatements,
   splitStemSegmentsBySubparts,
   stripLeadingPunctuationSpace,
   type LockNoticeKey,
@@ -213,6 +214,10 @@ export function GuidedQuestionView({
 
   const stemLayout = useMemo(
     () => splitStemSegmentsBySubparts(prototype.stemSegments, stemLocale),
+    [prototype.stemSegments, stemLocale],
+  );
+  const statementLayout = useMemo(
+    () => splitStemSegmentsByStatements(prototype.stemSegments, stemLocale),
     [prototype.stemSegments, stemLocale],
   );
   const activeMajorPart = useMemo(
@@ -880,6 +885,38 @@ export function GuidedQuestionView({
                 );
               }
 
+              if (statementLayout.statements.length >= 2) {
+                return (
+                  <div data-tour="question-stem" className="mt-0.5 space-y-0.5">
+                    <p
+                      data-testid="cinema-stem"
+                      className="text-[12.5px] leading-[1.35] text-slate-900 sm:text-[13px]"
+                    >
+                      {renderStemSegments(statementLayout.introSegments, false)}
+                    </p>
+                    <ul
+                      data-testid="cinema-stem-statements"
+                      className="flex flex-col gap-0.5"
+                    >
+                      {statementLayout.statements.map((stmt) => (
+                        <li
+                          key={stmt.numeral}
+                          data-testid={`stem-statement-${stmt.numeral}`}
+                          className="flex items-baseline gap-1 text-[12.5px] leading-[1.3] text-slate-900 sm:text-[13px]"
+                        >
+                          <span className="w-6 shrink-0 font-bold text-slate-950">
+                            {stmt.label}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            {renderStemSegments(stmt.segments, false)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              }
+
               return (
                 <p
                   data-testid="cinema-stem"
@@ -1024,150 +1061,156 @@ export function GuidedQuestionView({
         </section>
 
         {/* Right Single-Step Spotlight Panel (~328px-336px; strictly current 1 frame ONLY!) */}
-        <aside
-          data-testid="cinema-spotlight-panel"
-          className={cn(
-            "flex min-h-0 w-full shrink-0 flex-col justify-between overflow-y-auto rounded-xl border border-slate-200/90 bg-white shadow-2xs md:w-[328px] lg:w-[336px]",
-            isBilingualCheckpoint && activeCheckpoint ? "gap-1.5 p-2.5" : "gap-2 p-3",
-          )}
-        >
-          <div className={isBilingualCheckpoint && activeCheckpoint ? "space-y-1.5" : "space-y-2"}>
-            {/* 1. Stage Status Header + Anti-spoiler Sub-hint */}
-            <div
+        {(() => {
+          const compactAside = Boolean(
+            (isBilingualCheckpoint && activeCheckpoint) ||
+              statementLayout.statements.length >= 2,
+          );
+          return (
+            <aside
+              data-testid="cinema-spotlight-panel"
               className={cn(
-                "border-b border-slate-100",
-                isBilingualCheckpoint && activeCheckpoint ? "space-y-0.5 pb-1" : "space-y-1 pb-1.5",
+                "flex min-h-0 w-full shrink-0 flex-col justify-between overflow-y-auto rounded-xl border border-slate-200/90 bg-white shadow-2xs md:w-[328px] lg:w-[336px]",
+                compactAside ? "gap-1.5 p-2.5" : "gap-2 p-3",
               )}
             >
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    data-testid="lab-stage-pill"
-                    data-stage-tone={cinemaStageBadge.tone}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold tracking-wide",
-                      cinemaStageBadge.tone === "setup-backwards"
-                        ? "border-amber-300/90 bg-amber-50 text-amber-800"
-                        : cinemaStageBadge.tone === "setup-ratio"
-                          ? "border-cyan-300/90 bg-cyan-50 text-cyan-800"
-                          : cinemaStageBadge.tone === "solve"
-                            ? "border-purple-300/90 bg-purple-50 text-purple-800"
-                            : "border-slate-200 bg-slate-50 text-slate-700",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "size-2 rounded-full",
-                        cinemaStageBadge.tone === "setup-backwards"
-                          ? "bg-amber-500"
-                          : cinemaStageBadge.tone === "setup-ratio"
-                            ? "bg-cyan-500"
-                            : cinemaStageBadge.tone === "solve"
-                              ? "bg-purple-600"
-                              : "bg-slate-400",
-                      )}
-                    />
-                    <span>{cinemaStageBadge.label}</span>
-                  </span>
+              <div className={compactAside ? "space-y-1.5" : "space-y-2"}>
+                {/* 1. Stage Status Header + Anti-spoiler Sub-hint */}
+                <div
+                  className={cn(
+                    "border-b border-slate-100",
+                    compactAside ? "space-y-0.5 pb-1" : "space-y-1 pb-1.5",
+                  )}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        data-testid="lab-stage-pill"
+                        data-stage-tone={cinemaStageBadge.tone}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold tracking-wide",
+                          cinemaStageBadge.tone === "setup-backwards"
+                            ? "border-amber-300/90 bg-amber-50 text-amber-800"
+                            : cinemaStageBadge.tone === "setup-ratio"
+                              ? "border-cyan-300/90 bg-cyan-50 text-cyan-800"
+                              : cinemaStageBadge.tone === "solve"
+                                ? "border-purple-300/90 bg-purple-50 text-purple-800"
+                                : "border-slate-200 bg-slate-50 text-slate-700",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "size-2 rounded-full",
+                            cinemaStageBadge.tone === "setup-backwards"
+                              ? "bg-amber-500"
+                              : cinemaStageBadge.tone === "setup-ratio"
+                                ? "bg-cyan-500"
+                                : cinemaStageBadge.tone === "solve"
+                                  ? "bg-purple-600"
+                                  : "bg-slate-400",
+                          )}
+                        />
+                        <span>{cinemaStageBadge.label}</span>
+                      </span>
 
-                  {currentFrame ? (
-                    <span
-                      className={cn(
-                        "rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white",
-                        currentFrame.phase === "solve"
-                          ? "bg-[#7c3aed]"
-                          : isRatioArea
-                            ? "bg-cyan-700"
-                            : "bg-indigo-700",
-                      )}
-                    >
-                      {currentFrame.phase === "solve"
-                        ? prototype.partLabels.solve[explainLocale]
-                        : prototype.partLabels.setup[explainLocale]}
-                    </span>
-                  ) : null}
+                      {currentFrame ? (
+                        <span
+                          className={cn(
+                            "rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white",
+                            currentFrame.phase === "solve"
+                              ? "bg-[#7c3aed]"
+                              : isRatioArea
+                                ? "bg-cyan-700"
+                                : "bg-indigo-700",
+                          )}
+                        >
+                          {currentFrame.phase === "solve"
+                            ? prototype.partLabels.solve[explainLocale]
+                            : prototype.partLabels.setup[explainLocale]}
+                        </span>
+                      ) : null}
 
-                  {currentFrame?.partTag ? (
-                    <span
-                      data-testid="lab-part-tag"
-                      className="rounded bg-slate-800 px-1.5 py-0.5 text-[10.5px] font-bold text-white"
-                    >
-                      {currentFrame.partTag}
-                    </span>
+                      {currentFrame?.partTag ? (
+                        <span
+                          data-testid="lab-part-tag"
+                          className="rounded bg-slate-800 px-1.5 py-0.5 text-[10.5px] font-bold text-white"
+                        >
+                          {currentFrame.partTag}
+                        </span>
+                      ) : null}
+                    </div>
+
+                    {qaMode && onOpenQaLogger ? (
+                      <button
+                        type="button"
+                        onClick={handleQaQuickFlag}
+                        className="inline-flex shrink-0 items-center gap-1 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                      >
+                        <Flag className="size-2.5" aria-hidden="true" />
+                        記一筆
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {canvasStage !== "solve" && !(isBilingualCheckpoint && activeCheckpoint) ? (
+                    <p className="text-[11px] leading-snug text-slate-500">
+                      {canvasStage === "ratio-scale"
+                        ? zh
+                          ? "① 只構建邊長比例尺，不顯示面積結果"
+                          : "① Edge scale only — areas hidden until ②"
+                        : zh
+                          ? "上半場只做思路佈局，下半場才顯示計算結果"
+                          : "Plan first — computed values appear in Part 2"}
+                    </p>
                   ) : null}
                 </div>
 
-                {qaMode && onOpenQaLogger ? (
-                  <button
-                    type="button"
-                    onClick={handleQaQuickFlag}
-                    className="inline-flex shrink-0 items-center gap-1 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-rose-700 hover:bg-rose-100"
+                {targetAnchorLabel ? (
+                  <div
+                    data-testid="cinema-target-bar"
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-lg border border-rose-200/80 bg-rose-50/75 px-2.5 text-rose-900",
+                      compactAside
+                        ? "py-0.5 text-[11px] leading-tight"
+                        : "py-1 text-[11.5px] leading-tight",
+                    )}
                   >
-                    <Flag className="size-2.5" aria-hidden="true" />
-                    記一筆
-                  </button>
+                    <span aria-hidden="true" className="shrink-0 text-[11px]">
+                      🎯
+                    </span>
+                    <span className="shrink-0 font-bold text-rose-700">
+                      {explainLocale === "zh-HK" ? "目標：" : "Target:"}
+                    </span>
+                    <span className="min-w-0 truncate font-semibold text-rose-950">
+                      <CinemaFormulaText text={targetAnchorLabel} />
+                    </span>
+                  </div>
                 ) : null}
-              </div>
 
-              {canvasStage !== "solve" && !(isBilingualCheckpoint && activeCheckpoint) ? (
-                <p className="text-[11px] leading-snug text-slate-500">
-                  {canvasStage === "ratio-scale"
-                    ? zh
-                      ? "① 只構建邊長比例尺，不顯示面積結果"
-                      : "① Edge scale only — areas hidden until ②"
-                    : zh
-                      ? "上半場只做思路佈局，下半場才顯示計算結果"
-                      : "Plan first — computed values appear in Part 2"}
-                </p>
-              ) : null}
-            </div>
-
-            {targetAnchorLabel ? (
-              <div
-                data-testid="cinema-target-bar"
-                className={cn(
-                  "flex items-center gap-1.5 rounded-lg border border-rose-200/80 bg-rose-50/75 px-2.5 text-rose-900",
-                  isBilingualCheckpoint && activeCheckpoint
-                    ? "py-0.5 text-[11px] leading-tight"
-                    : "py-1 text-[11.5px] leading-tight",
-                )}
-              >
-                <span aria-hidden="true" className="shrink-0 text-[11px]">
-                  🎯
-                </span>
-                <span className="shrink-0 font-bold text-rose-700">
-                  {explainLocale === "zh-HK" ? "目標：" : "Target:"}
-                </span>
-                <span className="min-w-0 truncate font-semibold text-rose-950">
-                  <CinemaFormulaText text={targetAnchorLabel} />
-                </span>
-              </div>
-            ) : null}
-
-            {/* 2. Reason / Theorem Plaque */}
-            {activeCallout && activeCallout.lines.length > 0 ? (
-              <div
-                data-testid="lab-theorem-plaque"
-                className={cn(
-                  "rounded-xl border border-l-[4px] shadow-2xs",
-                  isBilingualCheckpoint && activeCheckpoint ? "px-2.5 py-1.5" : "px-3 py-2",
-                  activeCallout.tone === "target"
-                    ? "border-rose-200/90 border-l-[#e11d48] bg-[#fff1f2]/90"
-                    : activeCallout.tone === "auxiliary"
-                      ? "border-emerald-200/90 border-l-[#059669] bg-[#ecfdf5]/90"
-                      : activeCallout.tone === "derived"
-                        ? "border-purple-200/90 border-l-[#7c3aed] bg-[#f5f3ff]/90"
-                        : "border-blue-200/90 border-l-[#2563eb] bg-[#eff6ff]/90",
-                )}
-              >
-                <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
-                  {zh ? "本步依據" : "Reason"}
-                </p>
-                <p
-                  data-testid="lab-callout-zh"
-                  className={cn(
-                    "font-bold leading-snug",
-                    isBilingualCheckpoint && activeCheckpoint ? "text-[13.5px]" : "mt-0.5 text-[15px]",
+                {/* 2. Reason / Theorem Plaque */}
+                {activeCallout && activeCallout.lines.length > 0 ? (
+                  <div
+                    data-testid="lab-theorem-plaque"
+                    className={cn(
+                      "rounded-xl border border-l-[4px] shadow-2xs",
+                      compactAside ? "px-2.5 py-1.5" : "px-3 py-2",
+                      activeCallout.tone === "target"
+                        ? "border-rose-200/90 border-l-[#e11d48] bg-[#fff1f2]/90"
+                        : activeCallout.tone === "auxiliary"
+                          ? "border-emerald-200/90 border-l-[#059669] bg-[#ecfdf5]/90"
+                          : activeCallout.tone === "derived"
+                            ? "border-purple-200/90 border-l-[#7c3aed] bg-[#f5f3ff]/90"
+                            : "border-blue-200/90 border-l-[#2563eb] bg-[#eff6ff]/90",
+                    )}
+                  >
+                    <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+                      {zh ? "本步依據" : "Reason"}
+                    </p>
+                    <p
+                      data-testid="lab-callout-zh"
+                      className={cn(
+                        "font-bold leading-snug",
+                        isBilingualCheckpoint && activeCheckpoint ? "text-[13.5px]" : "mt-0.5 text-[15px]",
                     activeCallout.tone === "target"
                       ? "text-[#be123c]"
                       : activeCallout.tone === "auxiliary"
@@ -1201,7 +1244,7 @@ export function GuidedQuestionView({
             ) : null}
 
             {/* 3. Single-Frame Narrative, KaTeX Formula & Checkpoint */}
-            <div data-testid="cinema-subtitle-area" className="space-y-2.5">
+            <div data-testid="cinema-subtitle-area" className={compactAside ? "space-y-1.5" : "space-y-2.5"}>
               {frameNo === 0 ? (
                 <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
                   <div className="flex items-center gap-2">
@@ -1582,7 +1625,9 @@ export function GuidedQuestionView({
               ) : null}
             </div>
           ) : null}
-        </aside>
+            </aside>
+          );
+        })()}
       </div>
 
       {/* ── BAND 3 (~46px): Bottom Thin 2-Segment Cinema Playback Bar ─────── */}

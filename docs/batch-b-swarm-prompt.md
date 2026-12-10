@@ -1,7 +1,7 @@
 # Batch B（`jr-23` ＋ `jr-21` ＋ `jr-16`，23 題）`/swarm` 總控啟動指引
 
 > 本指引嚴格對齊 [docs/batch-b-pipeline.md](file:///home/antigravity/Wilson-1218/Solve-It/docs/batch-b-pipeline.md) 與 [CLAUDE.md](file:///home/antigravity/Wilson-1218/Solve-It/CLAUDE.md)（Rules 1–18）。
-> **執行時序提醒**：Batch B 會註冊 **Wave 17–20** 至 `lib/lab/prototypes.ts` 並更新線上 Worker；請在 **Batch A（Wave 13–16）完成 `git commit` 且上一個 Swarm 結案後** 再啟動本指引，避免兩批改動同時衝突 `prototypes.ts` 與線上部署。
+> **前置就緒狀態**：Batch A（Wave 13–16，共 81 題在線）、Rule 17（`I./II./III.` 判斷項目自動分行列出）及 Rule 18（右欄公式 `=` 垂直對齊與放大字體）均已上線並通過驗證，可直接啟動 Batch B（Wave 17–20）。
 
 ---
 
@@ -32,10 +32,14 @@
    - 每幀只做 1 件事、只用 1 個定理；`title` 零劇透；`Part 1 (setup)` 嚴禁出現任何未推導出的新角度或新長度面積數值；Checkpoint 答對位置須跨題錯開，且保持前提句於提問上方；`EN` 模式 **0 中文字元**。
    - **完整構成邊高亮（Rule 2）**：菱形／平行四邊形性質、平行線內錯／同位角、全等／相似兩三角形之全部構成邊與對應角皆須一併點亮。
    - **角度與長度標籤避讓（Rules 6 & 11–12）**：角度數值緊貼角弧附 5px 白描邊；大數值長題（如 `2021-p2-q38` 的 `960 cm, 597 cm`）留意多邊標註間距，過渡幀適時使用 `suppressPersistent` 清理舊數值避免壓字。
-2. **Paper 1 全等證明題專屬（Wave 19：`2013-p1-q7`, `2016-p1-q13`, `2024-p1-q8`, `2019-p1-q14`｜Rules 15 & 17）**：
+2. **右欄公式卡純數學與等號對齊（Rule 18）**：
+   - `frame.formula`（含 `zh-HK` 與 `en`）一律保持**純數學式 `$...$`（將中文白話說明放 `subtitle`）**，讓共用引擎自動依箭頭（`\implies`／`\Longrightarrow`）、逗號獨立式與連等式拆行，並以 KaTeX `\begin{aligned}` 垂直對齊 `=`（多行對齊總寬度不超過右欄 308px 盒寬）。
+3. **`I. / II. / III.` 判斷題幹（Rule 17｜`2022-p2-q20`, `2023-p2-q21`, `2025-p2-q19`, `2016-p2-q15`, `2016-p2-q19`）**：
+   - `stemSegments` 在 `$...$` 數學式之外保留標準有序標記 `I.`、`II.`、`III.`，共用引擎會自動拆為問句下方三行直向對齊項目；下半場每項敘述獨立成幀檢驗 `✓` / `✗`。
+4. **Paper 1 全等證明題專屬（Wave 19：`2013-p1-q7`, `2016-p1-q13`, `2024-p1-q8`, `2019-p1-q14`｜Rules 15 & 17）**：
    - 每幀必須定義 `partTag: "(a)" | "(b)"` 與完整 `finalAnswers` / `setupSummary`。
    - 全等證明公式嚴禁在 `⟹` 後直接塞長中文理由，一律拆為標準兩層（條件行＋`\implies \triangle ... \cong \triangle ...\;(\text{SSS/SAS/AAS/ASA/RHS})`），清除 `( SAS )` 內側空白。
-3. **扇形與弓形面積專屬（Wave 20：`jr-16` 5 題｜Rule 15）**：
+5. **扇形與弓形面積專屬（Wave 20：`jr-16` 5 題｜Rule 15）**：
    - 嚴格採用既有 `sectors` 欄位：`{ kind: "sector" | "segment", centerId, from, to, via?, major?, clockwise?, tone, label? }`。
    - `targetHighlight` 若設定曲線扇弓區域（例如 `2013-p2-q16` 弓形陰影、`2019-p2-q38` 扇弓差集），引擎會自動在中間幀渲染淡紅斜紋底標與右上 `🎯` 目標條。
    - 做「扇形減三角形」或「同心大扇減小扇」拆解時，嚴格遵守 **面積大拆小規則（Rule 4）** 與算術符號箭頭（如 `−`）。
@@ -43,8 +47,8 @@
 
 ## 四、每小波 2 路 Soft Black-Box QA ＆ 防燒額度煞車
 1. 每波部署上線後，於 `https://jietifang.liwuishing.workers.dev/lab` 派 **2 名互不看原始碼的 Soft Black-Box QA Workers**（**嚴禁打開 `lib/lab/cinema/*.ts` 原始碼**），用 Playwright `1280×712` 對該波全部題目進行 3 語全幀檢查：
-   - 斷言全數幀在 `中文 / 英題中解 / EN` 下 `scrollHeight === 712`、右側 `aside.scrollHeight <= aside.clientHeight`、EN 全頁 0 CJK、0 console/page/KaTeX error；
-   - 檢查 `🎯` 目標條與淡紅斜紋／弱化 `?` 底標、Wave 19 Paper 1 `(a)/(b)` 焦點連動與兩層全等公式、Wave 20 `sectors` 曲線包邊方向是否精準無包反；
+   - 斷言全數幀在 `中文 / 英題中解 / EN` 下 `scrollHeight === 712`、右側 `aside.scrollHeight <= aside.clientHeight`、公式卡 `scrollWidth <= clientWidth`、EN 全頁 0 CJK、0 console/page/KaTeX error；
+   - 檢查 `🎯` 目標條與淡紅斜紋／弱化 `?` 底標、Wave 18/19/20 `I./II./III.` 三行直向排列、Wave 19 Paper 1 `(a)/(b)` 焦點連動與兩層全等公式、Wave 20 `sectors` 曲線包邊方向是否精準無包反；
    - 截圖關鍵幀並用 `view_file` 目視檢查，揪出任何標籤壓線、圓弧反包或文字截斷。
 2. **防燒額度煞車**：
    - Coordinator 匯總 Triage 後指派原 Author 定向修復，**單題最多自動修 2 輪**；第 2 輪仍未過則標記 `[NEEDS_HUMAN]`（必要時暫不註冊於 `prototypes.ts`）並繼續推進下一波。

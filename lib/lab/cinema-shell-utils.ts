@@ -745,10 +745,18 @@ function splitMixedOrMultiDollarLine(line: string): string[] {
   if (!isPureSingleMathBlock(line)) {
     const arrowBreak = line.match(/^([\s\S]+?)\s*\\(Longrightarrow|implies)\s*([\s\S]+)$/);
     if (arrowBreak && /(?<!\\)\$/.test(arrowBreak[1])) {
-      const part1 = arrowBreak[1].endsWith("$") ? arrowBreak[1] : `${arrowBreak[1]}$`;
-      const part2Raw = arrowBreak[3].startsWith("$") ? arrowBreak[3].slice(1) : arrowBreak[3];
-      const part2 = `$\\${arrowBreak[2]} ${part2Raw.endsWith("$") ? part2Raw : `${part2Raw}$`}`;
-      return [part1.trim(), part2.trim()];
+      let part1 = arrowBreak[1].trim();
+      const unescapedBefore = (part1.match(/(?<!\\)\$/g) || []).length;
+      if (unescapedBefore % 2 === 1) {
+        part1 = part1.endsWith("$") ? part1.slice(0, -1).trim() : `${part1}$`;
+      }
+      const part2Body = arrowBreak[3].replace(/^\$/, "").trim();
+      const unescapedAfter = (part2Body.match(/(?<!\\)\$/g) || []).length;
+      const part2 =
+        unescapedAfter % 2 === 1
+          ? `$\\${arrowBreak[2]} ${part2Body}`
+          : `$\\${arrowBreak[2]} ${part2Body}$`;
+      return [part1, part2].filter(Boolean);
     }
     // Check multiple `$...$` blocks separated solely by outside-math punctuation (`；`, `，`, `;`, `,`)
     if (/^\s*\$[^$]+\$(?:\s*[；;，,]\s*\$[^$]+\$)+\s*$/.test(line)) {
@@ -788,8 +796,8 @@ function flushAlignedRun(run: Array<Extract<StructuredLine, { kind: "eq" }>>, al
     const validEnd = Math.max(idx + 1, end - 1);
     const group = run.slice(idx, validEnd);
     if (group.length >= 2) {
-      const body = group.map((r) => `${r.lhs} &${r.op} ${r.rhs}`).join(" \\\\\n");
-      out.push(`$\\begin{aligned}\n${body}\n\\end{aligned}$`);
+      const body = group.map((r) => `${r.lhs} &${r.op} ${r.rhs}`).join(" \\\\ ");
+      out.push(`$\\begin{aligned} ${body} \\end{aligned}$`);
     } else {
       out.push(`$${group[0].rawMath}$`);
     }

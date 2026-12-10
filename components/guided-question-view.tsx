@@ -1514,7 +1514,9 @@ export function GuidedQuestionView({
                       data-testid="cinema-formula-line"
                       className={cn(
                         "space-y-1.5 overflow-x-hidden rounded-lg border border-slate-200/90 bg-slate-50/90 px-3.5 text-[15px] leading-relaxed text-slate-950",
-                        activeCheckpoint ? "py-2" : "py-2.5",
+                        activeCheckpoint || (reachedFinalFrame && choices.length === 0)
+                          ? "py-1.5"
+                          : "py-2",
                       )}
                     >
                       {formatCinemaFormulaLines(currentFrame.formula[explainLocale], {

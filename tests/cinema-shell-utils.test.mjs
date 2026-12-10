@@ -263,7 +263,7 @@ test("formatCinemaFormulaLines alignEquals produces neat KaTeX aligned blocks wi
   assert.match(distLines[1], /GD &= \\sqrt\{10\^2 \+ 37\^2\} = \\sqrt\{1469\}/);
   assert.match(distLines[1], /GE &= \\sqrt\{8\^2 \+ 6\.2\^2\} = \\sqrt\{102\.44\}/);
 
-  // 4. Every formula across all prototypes renders with zero KaTeX parse errors
+  // 4. Every formula across all prototypes renders cleanly into KaTeX HTML with zero raw TeX or error leaks
   for (const proto of LAB_PROTOTYPES) {
     for (const frame of proto.frames) {
       if (!frame.formula) continue;
@@ -275,6 +275,18 @@ test("formatCinemaFormulaLines alignEquals produces neat KaTeX aligned blocks wi
             false,
             `${proto.id}/${frame.id} (${loc}) failed KaTeX render: ${block}`,
           );
+          assert.equal(
+            html.includes("\\begin{"),
+            false,
+            `${proto.id}/${frame.id} (${loc}) leaked raw \\begin{}: ${block}`,
+          );
+          if (/\$/.test(block)) {
+            assert.match(
+              html,
+              /class="katex"/,
+              `${proto.id}/${frame.id} (${loc}) did not render KaTeX: ${block}`,
+            );
+          }
         }
       }
     }

@@ -263,6 +263,15 @@ test("formatCinemaFormulaLines alignEquals produces neat KaTeX aligned blocks wi
   assert.match(distLines[1], /GD &= \\sqrt\{10\^2 \+ 37\^2\} = \\sqrt\{1469\}/);
   assert.match(distLines[1], /GE &= \\sqrt\{8\^2 \+ 6\.2\^2\} = \\sqrt\{102\.44\}/);
 
+  // 3b. Wide LHS + wide RHS drops out of aligned grouping instead of overflowing right-panel box width
+  const wideQuadLines = formatCinemaFormulaLines(
+    "$25(x - 8)^2 + (kx - 31)^2 = 25r^2,\\; \\Delta = 0 \\implies (k^2 + 25)r^2 = 64k^2 - 496k + 961 \\implies r^2 = \\frac{64k^2 - 496k + 961}{k^2 + 25}$",
+    { alignEquals: true },
+  );
+  assert.equal(wideQuadLines.length, 3);
+  assert.match(wideQuadLines[0], /25\(x - 8\)\^2 \+ \(kx - 31\)\^2 &= 25r\^2/);
+  assert.equal(wideQuadLines[2], "$\\implies r^2 = \\frac{64k^2 - 496k + 961}{k^2 + 25}$");
+
   // 4. Every formula across all prototypes renders cleanly into KaTeX HTML with zero raw TeX or error leaks
   for (const proto of LAB_PROTOTYPES) {
     for (const frame of proto.frames) {

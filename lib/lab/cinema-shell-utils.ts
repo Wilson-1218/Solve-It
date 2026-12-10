@@ -787,8 +787,9 @@ function flushAlignedRun(run: Array<Extract<StructuredLine, { kind: "eq" }>>, al
       const slice = run.slice(idx, end);
       const maxLhs = Math.max(...slice.map((r) => estimateMathVisualLen(r.lhs)));
       const maxRhs = Math.max(...slice.map((r) => estimateMathVisualLen(r.rhs)));
+      // Greedily group sub-runs that fit safely within the 280px inner right-panel formula card (~26 visual chars at 1.08em KaTeX)
       const isPureChain = slice.slice(1).every((r) => r.fromChain && !r.lhs);
-      if (slice.length >= 2 && !isPureChain && maxLhs + maxRhs > 35) {
+      if (slice.length >= 2 && !isPureChain && maxLhs + maxRhs > 26) {
         break;
       }
       end += 1;

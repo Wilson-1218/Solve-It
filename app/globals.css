@@ -156,7 +156,17 @@
 
 .cinema-formula .katex {
   white-space: normal;
-  font-size: 1em;
+  font-size: 1.08em;
+  line-height: 1.45;
+}
+
+.cinema-formula .katex .mtable .arraycolsep {
+  width: 0.25em;
+}
+
+.cinema-formula .katex .mtable td {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 
 .cinema-formula .katex .mord.text,

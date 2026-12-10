@@ -416,6 +416,31 @@ export function normalizeFormulaParens(raw: string): string {
     );
 }
 
+export type FormatCinemaFormulaOptions = {
+  /** Align `=` / `\approx` vertically inside KaTeX `\begin{aligned}` for multi-step derivations. */
+  alignEquals?: boolean;
+};
+
+const ARROW_TOKENS = ["\\Longrightarrow", "\\Longleftarrow", "\\implies", "\\iff", "⟹"] as const;
+
+function estimateMathVisualLen(tex: string): number {
+  let s = String(tex || "");
+  // Fractions stack vertically; visual width equals roughly max(numerator, denominator)
+  for (let pass = 0; pass < 4; pass += 1) {
+    const next = s.replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_m, a, b) =>
+      "X".repeat(Math.max(2, Math.max(String(a).replace(/\\[a-zA-Z]+/g, "X").length, String(b).replace(/\\[a-zA-Z]+/g, "X").length))),
+    );
+    if (next === s) break;
+    s = next;
+  }
+  return s
+    .replace(/\\(?:mathrm|text|mathbf|left|right|overset|frown)\b/g, "")
+    .replace(/\\(?:triangle|angle|circ|pi|Delta|sqrt|times|cdot|approx|cong|sim)\b/g, "X")
+    .replace(/\\(?:Longrightarrow|Longleftarrow|implies|iff)\b|⟹/g, "XXX")
+    .replace(/\\(?:quad|qquad|,|;|!)/g, "")
+    .replace(/[{}^_\\$\s]/g, "").length;
+}
+
 function findTopLevelArrowIndices(innerMath: string): Array<{ index: number; length: number }> {
   const hits: Array<{ index: number; length: number }> = [];
   let depth = 0;
@@ -434,89 +459,391 @@ function findTopLevelArrowIndices(innerMath: string): Array<{ index: number; len
       continue;
     }
     if (depth !== 0) continue;
-    if (innerMath.startsWith("\\Longrightarrow", i) && !/[a-zA-Z]/.test(innerMath[i + 15] || "")) {
-      hits.push({ index: i, length: 15 });
-      i += 14;
-      continue;
-    }
-    if (innerMath.startsWith("\\implies", i) && !/[a-zA-Z]/.test(innerMath[i + 8] || "")) {
-      hits.push({ index: i, length: 8 });
-      i += 7;
-      continue;
-    }
-    if (ch === "⟹") {
-      hits.push({ index: i, length: 1 });
+    for (const tok of ARROW_TOKENS) {
+      if (
+        innerMath.startsWith(tok, i) &&
+        (tok === "⟹" || !/[a-zA-Z]/.test(innerMath[i + tok.length] || ""))
+      ) {
+        hits.push({ index: i, length: tok.length });
+        i += tok.length - 1;
+        break;
+      }
     }
   }
   return hits;
 }
 
-function countTopLevelConditions(lhs: string): number {
-  let depth = 0;
-  let separators = 0;
-  for (let i = 0; i < lhs.length; i += 1) {
-    const ch = lhs[i];
-    if (ch === "{") depth += 1;
-    else if (ch === "}") depth = Math.max(0, depth - 1);
-    else if (depth === 0 && (ch === "," || ch === ";")) {
-      separators += 1;
+function findTopLevelEqIndices(
+  innerMath: string,
+): Array<{ index: number; length: number; op: string }> {
+  const hits: Array<{ index: number; length: number; op: string }> = [];
+  let brace = 0;
+  let paren = 0;
+  for (let i = 0; i < innerMath.length; i += 1) {
+    const ch = innerMath[i];
+    if (ch === "\\" && (innerMath[i + 1] === "{" || innerMath[i + 1] === "}" || innerMath[i + 1] === "(" || innerMath[i + 1] === ")")) {
+      i += 1;
+      continue;
+    }
+    if (ch === "{") {
+      brace += 1;
+      continue;
+    }
+    if (ch === "}") {
+      brace = Math.max(0, brace - 1);
+      continue;
+    }
+    if (ch === "(") {
+      paren += 1;
+      continue;
+    }
+    if (ch === ")") {
+      paren = Math.max(0, paren - 1);
+      continue;
+    }
+    if (brace !== 0 || paren !== 0) continue;
+    if (innerMath.startsWith("\\approx", i) && !/[a-zA-Z]/.test(innerMath[i + 7] || "")) {
+      hits.push({ index: i, length: 7, op: "\\approx" });
+      i += 6;
+      continue;
+    }
+    if (ch === "=") {
+      hits.push({ index: i, length: 1, op: "=" });
     }
   }
-  if (separators >= 1) return separators + 1;
-  const eqCount = (lhs.match(/=/g) || []).length;
+  return hits;
+}
+
+function splitTopLevelCommas(innerMath: string): string[] {
+  const parts: string[] = [];
+  let brace = 0;
+  let paren = 0;
+  let bracket = 0;
+  let start = 0;
+  for (let i = 0; i < innerMath.length; i += 1) {
+    const ch = innerMath[i];
+    if (ch === "\\" && /[{}()\[\],;:!]/.test(innerMath[i + 1] || "")) {
+      i += 1;
+      continue;
+    }
+    if (ch === "{") {
+      brace += 1;
+      continue;
+    }
+    if (ch === "}") {
+      brace = Math.max(0, brace - 1);
+      continue;
+    }
+    if (ch === "(") {
+      paren += 1;
+      continue;
+    }
+    if (ch === ")") {
+      paren = Math.max(0, paren - 1);
+      continue;
+    }
+    if (ch === "[") {
+      bracket += 1;
+      continue;
+    }
+    if (ch === "]") {
+      bracket = Math.max(0, bracket - 1);
+      continue;
+    }
+    if (brace === 0 && paren === 0 && bracket === 0 && (ch === "," || ch === ";")) {
+      parts.push(innerMath.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(innerMath.slice(start));
+  return parts;
+}
+
+function countTopLevelConditions(lhs: string): number {
+  const parts = splitTopLevelCommas(lhs);
+  if (parts.length >= 2) return parts.length;
+  const eqCount = findTopLevelEqIndices(lhs).length;
   return Math.max(1, eqCount);
 }
 
+const trimMathEdge = (s: string) =>
+  s.replace(/^(?:\\[,;:!~]|\\quad|\\qquad|\s)+|(?:\\[,;:!~]|\\quad|\\qquad|\s)+$/g, "").trim();
+
+function isPureSingleMathBlock(line: string): boolean {
+  return (
+    line.startsWith("$") &&
+    line.endsWith("$") &&
+    line.length > 2 &&
+    !/(?<!\\)\$/.test(line.slice(1, -1))
+  );
+}
+
+type StructuredLine =
+  | { kind: "eq"; lhs: string; op: string; rhs: string; fromChain: boolean; rawMath: string }
+  | { kind: "other"; text: string };
+
+function expandMathInnerToRows(inner: string, allowChainSplit: boolean): StructuredLine[] {
+  if (/\\begin\{(?:aligned|cases|array|matrix|pmatrix|bmatrix)\}/.test(inner)) {
+    return [{ kind: "other", text: `$${inner}$` }];
+  }
+
+  // 1. Split at top-level arrows if warranted
+  const arrows = findTopLevelArrowIndices(inner);
+  let arrowSegments: string[];
+  if (arrows.length === 0) {
+    arrowSegments = [inner];
+  } else {
+    const firstLhs = trimMathEdge(inner.slice(0, arrows[0].index));
+    const afterFirst = trimMathEdge(inner.slice(arrows[0].index + arrows[0].length));
+    const lhsCond = countTopLevelConditions(firstLhs);
+    const firstHasEq = findTopLevelEqIndices(firstLhs).length >= 1;
+    const afterHasEq = findTopLevelEqIndices(afterFirst).length >= 1;
+    const afterHasCommaEq = splitTopLevelCommas(afterFirst).filter((p) => findTopLevelEqIndices(p).length >= 1).length >= 2;
+    const totalVis = estimateMathVisualLen(inner);
+    const shouldSplitArrows =
+      arrows.length >= 2 ||
+      lhsCond >= 2 ||
+      totalVis >= 34 ||
+      (firstHasEq && afterHasEq && (totalVis >= 26 || /\\(?:d|t)?frac/.test(inner))) ||
+      (firstHasEq && afterHasCommaEq);
+
+    if (!shouldSplitArrows) {
+      arrowSegments = [inner];
+    } else {
+      arrowSegments = [];
+      if (firstLhs) arrowSegments.push(firstLhs);
+      for (let k = 0; k < arrows.length; k += 1) {
+        const start = arrows[k].index;
+        const end = k + 1 < arrows.length ? arrows[k + 1].index : inner.length;
+        const seg = trimMathEdge(inner.slice(start, end));
+        if (seg) arrowSegments.push(seg);
+      }
+    }
+  }
+
+  // 2. Within each arrow segment, split top-level equation-separating commas / semicolons
+  const stmtSegments: string[] = [];
+  for (const seg of arrowSegments) {
+    const rawCommaParts = splitTopLevelCommas(seg).map(trimMathEdge).filter(Boolean);
+    if (rawCommaParts.length >= 2) {
+      const partEqCounts = rawCommaParts.map((p) => findTopLevelEqIndices(p).length);
+      const eqPartsCount = partEqCounts.filter((c) => c >= 1).length;
+      const allEqOrLeadingCoord =
+        eqPartsCount === rawCommaParts.length ||
+        (eqPartsCount === rawCommaParts.length - 1 &&
+          /^[A-Z]\([^)]*\)$/.test(rawCommaParts[0].replace(/^\\(?:implies|Longrightarrow|Longleftarrow)\s*/, "")));
+      const hasChainedEq = partEqCounts.some((c) => c >= 2);
+      const hasComplexExpr = /\\(?:d|t)?frac|\\sqrt/.test(seg);
+      const segVis = estimateMathVisualLen(seg);
+      const allShortSimple =
+        rawCommaParts.every((p, idx) => partEqCounts[idx] <= 1 && estimateMathVisualLen(p) <= 13) &&
+        !hasComplexExpr;
+      const shouldSplitCommas =
+        allEqOrLeadingCoord &&
+        !allShortSimple &&
+        (hasChainedEq || hasComplexExpr || (rawCommaParts.length === 2 && segVis >= 23) || segVis >= 28);
+
+      if (shouldSplitCommas) {
+        stmtSegments.push(...rawCommaParts);
+        continue;
+      }
+    }
+    stmtSegments.push(seg);
+  }
+
+  // 3. Expand chained equalities (`A = B = C = D`) & convert pure single-eq lines into StructuredLine
+  const rows: StructuredLine[] = [];
+  for (const stmt of stmtSegments) {
+    const stmtArrows = findTopLevelArrowIndices(stmt);
+    const stmtCommas = splitTopLevelCommas(stmt).filter((p) => trimMathEdge(p).length > 0);
+    if (stmtArrows.length > 0 && stmtArrows[0].index > 0) {
+      rows.push({ kind: "other", text: `$${stmt}$` });
+      continue;
+    }
+    if (stmtCommas.length >= 2) {
+      rows.push({ kind: "other", text: `$${stmt}$` });
+      continue;
+    }
+
+    const eqs = findTopLevelEqIndices(stmt);
+    if (eqs.length === 0) {
+      rows.push({ kind: "other", text: `$${stmt}$` });
+      continue;
+    }
+
+    if (eqs.length === 1) {
+      const lhs = trimMathEdge(stmt.slice(0, eqs[0].index));
+      const rhs = trimMathEdge(stmt.slice(eqs[0].index + eqs[0].length));
+      if (lhs && rhs) {
+        rows.push({ kind: "eq", lhs, op: eqs[0].op, rhs, fromChain: false, rawMath: stmt });
+      } else {
+        rows.push({ kind: "other", text: `$${stmt}$` });
+      }
+      continue;
+    }
+
+    // eqs.length >= 2 (chained equality like `A = B = C` or `Area(...) = ... = ... = 225 cm²`)
+    const stmtVis = estimateMathVisualLen(stmt);
+    const hasComplex = /\\(?:d|t)?frac|\\sqrt/.test(stmt);
+    const trailingZeroEq =
+      eqs.length === 2 && trimMathEdge(stmt.slice(eqs[1].index + eqs[1].length)) === "0";
+    const shouldExpandChain =
+      allowChainSplit &&
+      !trailingZeroEq &&
+      ((eqs.length >= 3 && stmtVis >= 21) ||
+        (eqs.length === 2 && (stmtVis >= 27 || (hasComplex && stmtVis >= 20))));
+
+    const firstLhs = trimMathEdge(stmt.slice(0, eqs[0].index));
+    if (!shouldExpandChain || !firstLhs) {
+      if (firstLhs) {
+        const restAfterFirst = trimMathEdge(stmt.slice(eqs[0].index + eqs[0].length));
+        rows.push({
+          kind: "eq",
+          lhs: firstLhs,
+          op: eqs[0].op,
+          rhs: restAfterFirst,
+          fromChain: false,
+          rawMath: stmt,
+        });
+      } else {
+        rows.push({ kind: "other", text: `$${stmt}$` });
+      }
+      continue;
+    }
+
+    // Expand chain into aligned rows: first row has LHS, subsequent rows have empty LHS
+    for (let k = 0; k < eqs.length; k += 1) {
+      const rhsStart = eqs[k].index + eqs[k].length;
+      const rhsEnd = k + 1 < eqs.length ? eqs[k + 1].index : stmt.length;
+      const rhs = trimMathEdge(stmt.slice(rhsStart, rhsEnd));
+      if (k === 0) {
+        rows.push({
+          kind: "eq",
+          lhs: firstLhs,
+          op: eqs[0].op,
+          rhs,
+          fromChain: true,
+          rawMath: `${firstLhs} ${eqs[0].op} ${rhs}`,
+        });
+      } else {
+        rows.push({
+          kind: "eq",
+          lhs: "",
+          op: eqs[k].op,
+          rhs,
+          fromChain: true,
+          rawMath: `${eqs[k].op} ${rhs}`,
+        });
+      }
+    }
+  }
+  return rows;
+}
+
+function splitMixedOrMultiDollarLine(line: string): string[] {
+  // Check pattern: `<prose> \Longrightarrow <math>` (e.g. `作輔助線 $EC \Longrightarrow ...$`)
+  if (!isPureSingleMathBlock(line)) {
+    const arrowBreak = line.match(/^([\s\S]+?)\s*\\(Longrightarrow|implies)\s*([\s\S]+)$/);
+    if (arrowBreak && /(?<!\\)\$/.test(arrowBreak[1])) {
+      const part1 = arrowBreak[1].endsWith("$") ? arrowBreak[1] : `${arrowBreak[1]}$`;
+      const part2Raw = arrowBreak[3].startsWith("$") ? arrowBreak[3].slice(1) : arrowBreak[3];
+      const part2 = `$\\${arrowBreak[2]} ${part2Raw.endsWith("$") ? part2Raw : `${part2Raw}$`}`;
+      return [part1.trim(), part2.trim()];
+    }
+    // Check multiple `$...$` blocks separated solely by outside-math punctuation (`；`, `，`, `;`, `,`)
+    if (/^\s*\$[^$]+\$(?:\s*[；;，,]\s*\$[^$]+\$)+\s*$/.test(line)) {
+      const spans = line.match(/\$[^$]+\$/g) || [];
+      if (
+        spans.length >= 2 &&
+        spans.filter((p) => findTopLevelEqIndices(p.slice(1, -1)).length >= 1).length >= 2
+      ) {
+        return spans;
+      }
+    }
+  }
+  return [line];
+}
+
+function flushAlignedRun(run: Array<Extract<StructuredLine, { kind: "eq" }>>, alignEquals: boolean): string[] {
+  if (run.length === 0) return [];
+  if (!alignEquals || run.length === 1) {
+    return run.map((r) => `$${r.rawMath}$`);
+  }
+
+  // Greedily group sub-runs that fit safely within the 284px right-panel formula card (~35 visual chars)
+  const out: string[] = [];
+  let idx = 0;
+  while (idx < run.length) {
+    let end = idx + 1;
+    while (end <= run.length) {
+      const slice = run.slice(idx, end);
+      const maxLhs = Math.max(...slice.map((r) => estimateMathVisualLen(r.lhs)));
+      const maxRhs = Math.max(...slice.map((r) => estimateMathVisualLen(r.rhs)));
+      const isPureChain = slice.slice(1).every((r) => r.fromChain && !r.lhs);
+      if (slice.length >= 2 && !isPureChain && maxLhs + maxRhs > 35) {
+        break;
+      }
+      end += 1;
+    }
+    const validEnd = Math.max(idx + 1, end - 1);
+    const group = run.slice(idx, validEnd);
+    if (group.length >= 2) {
+      const body = group.map((r) => `${r.lhs} &${r.op} ${r.rhs}`).join(" \\\\\n");
+      out.push(`$\\begin{aligned}\n${body}\n\\end{aligned}$`);
+    } else {
+      out.push(`$${group[0].rawMath}$`);
+    }
+    idx = validEnd;
+  }
+  return out;
+}
+
 /**
- * Format a Cinema formula string into clean display lines for the narrow right
- * spotlight card: strips `( SSS )` inner spaces and splits multi-condition or
- * long derivations onto stacked lines cleanly before `\implies` / `\Longrightarrow`.
+ * Format a Cinema formula string into clean display lines for the right spotlight card:
+ * strips `( SSS )` inner spaces, breaks chained derivations/equations cleanly onto
+ * separate rows, and optionally aligns `=` / `\approx` via KaTeX `\begin{aligned}`.
  */
-export function formatCinemaFormulaLines(raw: string): string[] {
+export function formatCinemaFormulaLines(
+  raw: string,
+  options?: FormatCinemaFormulaOptions,
+): string[] {
   const cleaned = normalizeFormulaParens(raw).trim();
   if (!cleaned) return [];
-  if (cleaned.includes("\n")) {
-    return cleaned
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-  }
+  const alignEquals = Boolean(options?.alignEquals);
 
-  // Single `$...$` formula block
-  if (
-    cleaned.startsWith("$") &&
-    cleaned.endsWith("$") &&
-    cleaned.length > 2 &&
-    !/(?<!\\)\$/.test(cleaned.slice(1, -1))
-  ) {
-    const inner = cleaned.slice(1, -1).trim();
-    const arrows = findTopLevelArrowIndices(inner);
-    if (arrows.length === 0) return [cleaned];
+  const initialLines = cleaned
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .flatMap(splitMixedOrMultiDollarLine);
 
-    const trimMathEdge = (s: string) =>
-      s.replace(/^(?:\\[,;!~]|\\quad|\\qquad|\s)+|(?:\\[,;!~]|\\quad|\\qquad|\s)+$/g, "").trim();
-
-    const firstLhs = trimMathEdge(inner.slice(0, arrows[0].index));
-    const lhsConditionCount = countTopLevelConditions(firstLhs);
-    const plainApproxLen = inner.replace(/\\[a-zA-Z]+|\{|\}/g, "").length;
-    const shouldSplit =
-      lhsConditionCount >= 2 ||
-      (arrows.length >= 2 && plainApproxLen >= 38) ||
-      (plainApproxLen >= 46 && firstLhs.length >= 20);
-
-    if (!shouldSplit) return [cleaned];
-
-    const out: string[] = [];
-    if (firstLhs) out.push(`$${firstLhs}$`);
-    for (let k = 0; k < arrows.length; k += 1) {
-      const start = arrows[k].index;
-      const end = k + 1 < arrows.length ? arrows[k + 1].index : inner.length;
-      const seg = trimMathEdge(inner.slice(start, end));
-      if (seg) out.push(`$${seg}$`);
+  const structured: StructuredLine[] = [];
+  for (const line of initialLines) {
+    if (isPureSingleMathBlock(line)) {
+      const inner = line.slice(1, -1).trim();
+      structured.push(...expandMathInnerToRows(inner, alignEquals));
+    } else {
+      structured.push({ kind: "other", text: line });
     }
-    return out.length > 0 ? out : [cleaned];
   }
 
-  return [cleaned];
+  const out: string[] = [];
+  let eqRun: Array<Extract<StructuredLine, { kind: "eq" }>> = [];
+  for (const item of structured) {
+    if (item.kind === "eq") {
+      eqRun.push(item);
+    } else {
+      if (eqRun.length > 0) {
+        out.push(...flushAlignedRun(eqRun, alignEquals));
+        eqRun = [];
+      }
+      out.push(item.text);
+    }
+  }
+  if (eqRun.length > 0) {
+    out.push(...flushAlignedRun(eqRun, alignEquals));
+  }
+  return out.length > 0 ? out : [cleaned];
 }
+
 

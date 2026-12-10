@@ -385,8 +385,8 @@ export const Q_2018_P2_Q22: LabPrototype = {
         en: "Step 1: Let $\\angle CED = x$. In $\\triangle BDE$, since $BD = DE$, equal base angles give $\\angle DBE = x$ (i.e. $\\angle CBD = x$).",
       },
       formula: {
-        "zh-HK": "設 $\\angle CED = x$，由 $BD = DE$ 得 $\\angle DBE = \\angle CED = x$",
-        en: "Let $\\angle CED = x$; since $BD = DE$, $\\angle DBE = \\angle CED = x$",
+        "zh-HK": "$\\angle CED = x,\\; BD = DE \\implies \\angle DBE = \\angle CED = x$",
+        en: "$\\angle CED = x,\\; BD = DE \\implies \\angle DBE = \\angle CED = x$",
       },
       highlight: {
         id: "h-f1-isos-dbe",

@@ -1512,15 +1512,18 @@ export function GuidedQuestionView({
                   ) : currentFrame.formula ? (
                     <div
                       data-testid="cinema-formula-line"
-                      className="space-y-1 overflow-x-hidden rounded-lg border border-slate-200/80 bg-slate-50/85 px-3 py-2 text-[14px] leading-relaxed text-slate-950"
-                    >
-                      {formatCinemaFormulaLines(currentFrame.formula[explainLocale]).map(
-                        (line, idx) => (
-                          <div key={idx} className="leading-snug">
-                            <CinemaFormulaText text={line} protectChineseTerms />
-                          </div>
-                        ),
+                      className={cn(
+                        "space-y-1.5 overflow-x-hidden rounded-lg border border-slate-200/90 bg-slate-50/90 px-3.5 text-[15px] leading-relaxed text-slate-950",
+                        activeCheckpoint ? "py-2" : "py-2.5",
                       )}
+                    >
+                      {formatCinemaFormulaLines(currentFrame.formula[explainLocale], {
+                        alignEquals: true,
+                      }).map((line, idx) => (
+                        <div key={idx} className="leading-snug">
+                          <CinemaFormulaText text={line} protectChineseTerms />
+                        </div>
+                      ))}
                     </div>
                   ) : null}
                 </div>
@@ -1934,14 +1937,14 @@ export function GuidedQuestionView({
                       ) : null}
                     </div>
                     {frame.formula ? (
-                      <div className="mt-1 space-y-0.5 text-[14px] text-slate-950">
-                        {formatCinemaFormulaLines(frame.formula[explainLocale]).map(
-                          (line, lIdx) => (
-                            <div key={lIdx} className="leading-snug">
-                              <CinemaFormulaText text={line} protectChineseTerms />
-                            </div>
-                          ),
-                        )}
+                      <div className="mt-1 space-y-1 text-[14.5px] text-slate-950">
+                        {formatCinemaFormulaLines(frame.formula[explainLocale], {
+                          alignEquals: true,
+                        }).map((line, lIdx) => (
+                          <div key={lIdx} className="leading-snug">
+                            <CinemaFormulaText text={line} protectChineseTerms />
+                          </div>
+                        ))}
                       </div>
                     ) : null}
                   </li>

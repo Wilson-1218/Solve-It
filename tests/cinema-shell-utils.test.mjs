@@ -230,4 +230,55 @@ test("formatCinemaFormulaLines & renderCinemaRichMathHtml enforce 2-layer deriva
   assert.match(q17.frames[0].formula.en, /\\implies\s*\\triangle OPS \\cong \\triangle ORS/);
 });
 
+test("formatCinemaFormulaLines alignEquals produces neat KaTeX aligned blocks without errors across all prototypes", () => {
+  // 1. Multi-arrow + statement comma + chained equality derivation aligns on `=`
+  const pythLines = formatCinemaFormulaLines(
+    "$(13k)^2 - (12k)^2 = 60^2 \\Longrightarrow 25k^2 = 3600 \\Longrightarrow k = 12,\\; XY = 13(12) = 156\\,\\mathrm{cm}$",
+    { alignEquals: true },
+  );
+  assert.equal(pythLines.length, 1);
+  assert.match(pythLines[0], /^\$\\begin\{aligned\}/);
+  assert.match(pythLines[0], /\(13k\)\^2 - \(12k\)\^2 &= 60\^2/);
+  assert.match(pythLines[0], /\\Longrightarrow 25k\^2 &= 3600/);
+  assert.match(pythLines[0], /\\Longrightarrow k &= 12/);
+  assert.match(pythLines[0], /XY &= 13\(12\) = 156\\,\\mathrm\{cm\}/);
+
+  // 2. Chained equalities with fractions stack neatly on `=`
+  const chainLines = formatCinemaFormulaLines(
+    "$\\mathrm{Area}(\\triangle EDC) = \\mathrm{Area}(\\triangle BCD) \\times \\frac{3}{5} = 375 \\times \\frac{3}{5} = 225\\,\\mathrm{cm}^2$",
+    { alignEquals: true },
+  );
+  assert.equal(chainLines.length, 1);
+  assert.match(chainLines[0], /\\mathrm\{Area\}\(\\triangle EDC\) &= \\mathrm\{Area\}\(\\triangle BCD\) \\times \\frac\{3\}\{5\}/);
+  assert.match(chainLines[0], /&= 375 \\times \\frac\{3\}\{5\}/);
+  assert.match(chainLines[0], /&= 225\\,\\mathrm\{cm\}\^2/);
+
+  // 3. Coordinate point + equation list splits without splitting inside (0, -4.2)
+  const distLines = formatCinemaFormulaLines(
+    "$E(0, -4.2)$；$GD = \\sqrt{10^2 + 37^2} = \\sqrt{1469}$，$GE = \\sqrt{8^2 + 6.2^2} = \\sqrt{102.44}$",
+    { alignEquals: true },
+  );
+  assert.equal(distLines[0], "$E(0, -4.2)$");
+  assert.match(distLines[1], /\\begin\{aligned\}/);
+  assert.match(distLines[1], /GD &= \\sqrt\{10\^2 \+ 37\^2\} = \\sqrt\{1469\}/);
+  assert.match(distLines[1], /GE &= \\sqrt\{8\^2 \+ 6\.2\^2\} = \\sqrt\{102\.44\}/);
+
+  // 4. Every formula across all prototypes renders with zero KaTeX parse errors
+  for (const proto of LAB_PROTOTYPES) {
+    for (const frame of proto.frames) {
+      if (!frame.formula) continue;
+      for (const loc of ["zh-HK", "en"]) {
+        for (const block of formatCinemaFormulaLines(frame.formula[loc], { alignEquals: true })) {
+          const html = renderCinemaRichMathHtml(block, { protectChineseTerms: true });
+          assert.equal(
+            html.includes("katex-error"),
+            false,
+            `${proto.id}/${frame.id} (${loc}) failed KaTeX render: ${block}`,
+          );
+        }
+      }
+    }
+  }
+});
+
 

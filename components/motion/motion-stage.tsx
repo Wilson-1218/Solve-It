@@ -209,16 +209,16 @@ export function MotionStage({
             <div
               key={activeTheorem.id}
               data-testid="motion-theorem-toast"
-              className="pointer-events-none absolute top-3 right-3 z-10 max-w-[230px] rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 shadow-lg backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200"
-              style={{ borderLeftWidth: "4px", borderLeftColor: pal.stroke }}
+              className="pointer-events-none absolute top-3.5 right-3.5 z-10 max-w-[275px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-4 py-2.5 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200"
+              style={{ borderLeftWidth: "5px", borderLeftColor: pal.stroke }}
             >
-              <p className="text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                 本步定理 · Theorem
               </p>
-              <p className="mt-0.5 text-[13.5px] leading-snug font-bold" style={{ color: pal.stroke }}>
+              <p className="mt-0.5 text-[16px] leading-snug font-bold" style={{ color: pal.stroke }}>
                 {activeTheorem.zh}
               </p>
-              <p className="mt-0.5 font-mono text-[11.5px] leading-snug font-semibold text-slate-200">
+              <p className="mt-0.5 font-mono text-[13.5px] leading-snug font-semibold text-slate-100">
                 {activeTheorem.en}
               </p>
             </div>
@@ -543,7 +543,6 @@ export function MotionStage({
             const movingArc = `M ${p1x.toFixed(2)} ${p1y.toFixed(2)} A ${curRadius.toFixed(1)} ${curRadius.toFixed(1)} 0 ${large} ${sweepFlag} ${p2x.toFixed(2)} ${p2y.toFixed(2)}`;
 
             const arrived = rawP >= 0.86;
-            const trailFade = arrived ? Math.max(0.32, 1 - (rawP - 0.86) * 4) : 0.85;
             const targetAnchor = toGeo.labelAnchor((action.to.radius ?? 28) + 16, action.labelOffset);
             const glideBisector = curStart + curSweep / 2;
             const movingLabelPt = {
@@ -555,16 +554,6 @@ export function MotionStage({
               <g key={action.id}>
                 {/* Subtle source ring */}
                 <path d={fromGeo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.6} opacity={0.45} />
-
-                {/* Curved trail guide */}
-                <path
-                  d={trail.d}
-                  fill="none"
-                  stroke={pal.stroke}
-                  strokeWidth={2}
-                  strokeDasharray="5 4"
-                  opacity={trailFade}
-                />
 
                 {/* Moving wedge during flight */}
                 {!arrived ? (

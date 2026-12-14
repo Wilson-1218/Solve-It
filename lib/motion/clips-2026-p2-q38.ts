@@ -5,7 +5,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
   questionId: "dse-2026-p2-q38",
   code: "2026 P2 Q38",
   title: "圓形求角 · 切線與平行線",
-  voiceStyle: "校內老師粵語口吻 · 54 秒有聲微電影 PoC",
+  voiceStyle: "校內老師粵語口吻 · 56 秒有聲微電影 PoC",
   stemZh:
     "在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知 $AB // TC$。若 $\\angle AED = 85^{\\circ}$ 及 $\\angle CTE = 23^{\\circ}$，則 $\\angle ADE =$",
   stemEn:
@@ -77,16 +77,16 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
     },
   },
   clips: [
-    // ── CLIP 1 (0 - 6.5s) ─────────────────────────────────────────────────────
+    // ── 逆推 1 (0 - 7.5s) ─────────────────────────────────────────────────────
     {
       id: "clip-1-read",
       stepNo: 1,
       title: "審題定目標：∠ADE 即 ∠ADB",
       phase: "setup",
-      phaseLabel: "① 審題與找路",
-      duration: 6.5,
+      phaseLabel: "逆推 1",
+      duration: 7.5,
       baseDimOpacity: 0.72,
-      camera: { label: "全圖總覽" },
+      camera: { label: "逆推 · 全圖總覽" },
       actions: [
         {
           id: "c1-par-ab",
@@ -95,8 +95,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           b: "B",
           tone: "given",
           parallelCount: 1,
-          start: 0.5,
-          end: 1.6,
+          start: 1.5,
+          end: 2.5,
           linger: true,
         },
         {
@@ -106,8 +106,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           b: "T",
           tone: "given",
           parallelCount: 1,
-          start: 0.8,
-          end: 1.9,
+          start: 1.8,
+          end: 2.8,
           linger: true,
         },
         {
@@ -117,10 +117,11 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           arm1: "A",
           arm2: "D",
           tone: "given",
-          radius: 24,
+          radius: 18,
           label: "85°",
-          start: 1.7,
-          end: 2.7,
+          labelOffset: [-6, -12],
+          start: 2.6,
+          end: 3.6,
           linger: true,
         },
         {
@@ -133,8 +134,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 42,
           label: "23°",
           labelOffset: [-6, -2],
-          start: 2.1,
-          end: 3.1,
+          start: 3.0,
+          end: 4.0,
           linger: true,
         },
         {
@@ -143,8 +144,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           a: "A",
           b: "D",
           tone: "target",
-          start: 3.4,
-          end: 4.3,
+          start: 4.4,
+          end: 5.3,
           linger: true,
         },
         {
@@ -153,8 +154,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           a: "D",
           b: "B",
           tone: "target",
-          start: 4.1,
-          end: 5.1,
+          start: 5.0,
+          end: 6.0,
           linger: true,
         },
         {
@@ -164,24 +165,24 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           arm1: "A",
           arm2: "B",
           tone: "target",
-          radius: 30,
+          radius: 22,
           label: "?",
-          labelOffset: [-4, 2],
-          start: 4.7,
-          end: 5.9,
+          labelOffset: [10, 6],
+          start: 5.6,
+          end: 6.8,
           linger: true,
         },
       ],
       narration: [
-        { id: "n1-1", at: 0.0, text: "我哋先望清楚題目畀咗啲咩條件：" },
-        { id: "n1-2", at: 1.2, text: "AB 同切線 TC 平行，仲有呢兩隻角 85° 同 23°。" },
-        { id: "n1-3", at: 3.3, text: "題目想搵 ∠ADE；大家留意，點 E 就喺 BD 上面，" },
-        { id: "n1-4", at: 4.8, text: "所以 ∠ADE 伸長少少睇，就係對住弧 AB 嘅圓周角 ∠ADB。" },
+        { id: "n1-0", at: 0.0, text: "今題分兩半做：我哋先做「逆推」，由目標倒推搵解題路線。" },
+        { id: "n1-1", at: 1.8, text: "先睇清已知：AB 平行切線 TC，仲有 85° 同 23°。" },
+        { id: "n1-2", at: 4.2, text: "目標係 ∠ADE；因為點 E 喺 BD 上面，" },
+        { id: "n1-3", at: 5.6, text: "所以 ∠ADE 伸長睇，就係對住弧 AB 嘅圓周角 ∠ADB。" },
       ],
       formulas: [
         {
           id: "f1-1",
-          at: 4.3,
+          at: 5.2,
           latex: "\\angle ADE = \\angle ADB",
           reasonZh: "點 E 在弦 BD 上",
           reasonEn: "E lies on chord BD",
@@ -189,19 +190,39 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── CLIP 2 (6.5 - 15.0s) + PAUSE CHECKPOINT ───────────────────────────────
+    // ── 逆推 2 (7.5 - 16.0s) + PAUSE CHECKPOINT ───────────────────────────────
     {
       id: "clip-2-aux-bc",
       stepNo: 2,
       title: "點解連弦 BC：把目標角搬去 ∠ACB",
       phase: "setup",
-      phaseLabel: "① 審題與找路",
+      phaseLabel: "逆推 2",
       duration: 8.5,
       baseDimOpacity: 0.45,
-      camera: { points: ["A", "B", "C", "D", "O"], pad: 36, label: "聚焦圓內接圖形" },
+      camera: { points: ["A", "B", "C", "D", "O"], pad: 36, label: "逆推 · 聚焦圓內接圖形" },
       carryForward: [
-        { kind: "angle", id: "cf1-aed", vertex: "E", arm1: "A", arm2: "D", tone: "given", radius: 22, label: "85°" },
-        { kind: "angle", id: "cf1-cte", vertex: "T", arm1: "C", arm2: "E", tone: "given", radius: 40, label: "23°", labelOffset: [-6, -2] },
+        {
+          kind: "angle",
+          id: "cf1-aed",
+          vertex: "E",
+          arm1: "A",
+          arm2: "D",
+          tone: "given",
+          radius: 18,
+          label: "85°",
+          labelOffset: [-6, -12],
+        },
+        {
+          kind: "angle",
+          id: "cf1-cte",
+          vertex: "T",
+          arm1: "C",
+          arm2: "E",
+          tone: "given",
+          radius: 40,
+          label: "23°",
+          labelOffset: [-6, -2],
+        },
       ],
       theorems: [
         {
@@ -252,7 +273,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
         {
           id: "c2-glide-adb-acb",
           kind: "glide-angle",
-          from: { vertex: "D", arm1: "A", arm2: "B", radius: 28 },
+          from: { vertex: "D", arm1: "A", arm2: "B", radius: 22 },
           to: { vertex: "C", arm1: "A", arm2: "B", radius: 30 },
           tone: "target",
           curveLift: -28,
@@ -281,7 +302,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
       checkpoint: {
         id: "cp-tri-abc",
-        prompt: "依家目標搬入咗 △ABC，要計頂角 ∠ACB，只需搵齊邊兩隻角？",
+        prompt: "目標搬入咗 △ABC，要計頂角 ∠ACB，只需搵齊邊兩隻角？",
         options: [
           {
             id: "opt-cad",
@@ -306,20 +327,40 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       },
     },
 
-    // ── CLIP 3 (15.0 - 24.5s) ─────────────────────────────────────────────────
+    // ── 逆推 3 (16.0 - 25.5s) ─────────────────────────────────────────────────
     {
       id: "clip-3-paths",
       stepNo: 3,
       title: "雙路匯合：內錯角＋交錯弓形指向 ∠TCE",
       phase: "setup",
-      phaseLabel: "① 審題與找路",
+      phaseLabel: "逆推 3",
       duration: 9.5,
       baseDimOpacity: 0.4,
-      camera: { label: "找橋樑角 ∠TCE" },
+      camera: { label: "逆推 · 匯合 ∠TCE" },
       carryForward: [
         { kind: "segment", id: "cf-bc", a: "B", b: "C", style: "dashed", tone: "aux" },
-        { kind: "angle", id: "cf-aed", vertex: "E", arm1: "A", arm2: "D", tone: "given", radius: 22, label: "85°" },
-        { kind: "angle", id: "cf-cte", vertex: "T", arm1: "C", arm2: "E", tone: "given", radius: 40, label: "23°", labelOffset: [-6, -2] },
+        {
+          kind: "angle",
+          id: "cf-aed",
+          vertex: "E",
+          arm1: "A",
+          arm2: "D",
+          tone: "given",
+          radius: 18,
+          label: "85°",
+          labelOffset: [-6, -12],
+        },
+        {
+          kind: "angle",
+          id: "cf-cte",
+          vertex: "T",
+          arm1: "C",
+          arm2: "E",
+          tone: "given",
+          radius: 40,
+          label: "23°",
+          labelOffset: [-6, -2],
+        },
         { kind: "angle", id: "cf-acb", vertex: "C", arm1: "A", arm2: "B", tone: "target", radius: 28, label: "?" },
       ],
       theorems: [
@@ -363,8 +404,6 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           to: { vertex: "C", arm1: "A", arm2: "T", radius: 34 },
           tone: "aux",
           curveLift: 36,
-          label: "橋樑角",
-          labelOffset: [16, 10],
           stampTarget: true,
           start: 5.3,
           end: 7.9,
@@ -396,16 +435,16 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── CLIP 4 (24.5 - 35.5s) ── ZOOM IN ON △CET ─────────────────────────────
+    // ── 順推 1 (25.5 - 37.5s) ── ZOOM IN ON △CET ─────────────────────────────
     {
       id: "clip-4-solve-cet",
       stepNo: 4,
-      title: "推進 △CET：兩步算出橋樑角 62°",
+      title: "推進 △CET：兩步算出 ∠TCE = 62°",
       phase: "solve",
-      phaseLabel: "② 順推計算",
-      duration: 11.0,
+      phaseLabel: "順推 1",
+      duration: 12.0,
       baseDimOpacity: 0.14,
-      camera: { points: ["C", "E", "T"], pad: 46, label: "聚焦右下 △CET" },
+      camera: { points: ["C", "E", "T"], pad: 46, label: "順推 · 聚焦右下 △CET" },
       carryForward: [
         { kind: "angle", id: "cf4-aed", vertex: "E", arm1: "A", arm2: "D", tone: "given", radius: 22, label: "85°" },
         { kind: "angle", id: "cf4-cte", vertex: "T", arm1: "C", arm2: "E", tone: "given", radius: 42, label: "23°", labelOffset: [-6, -2] },
@@ -413,26 +452,26 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       theorems: [
         {
           id: "th-4-adj",
-          start: 2.8,
-          end: 6.4,
+          start: 3.6,
+          end: 7.4,
           tone: "derived",
           zh: "直線上的鄰角",
           en: "adj. ∠s on st. line",
         },
         {
           id: "th-4-tri",
-          start: 6.4,
-          end: 11.0,
+          start: 7.4,
+          end: 12.0,
           tone: "bridge",
           zh: "三角形內角和",
           en: "∠ sum of △",
         },
       ],
       actions: [
-        { id: "c4-poly", kind: "poly-fill", points: ["C", "E", "T"], tone: "derived", opacity: 0.12, start: 0.4, end: 2.0, linger: true },
-        { id: "c4-edge-ec", kind: "draw-segment", a: "E", b: "C", tone: "given", start: 0.6, end: 1.5, linger: true },
-        { id: "c4-edge-et", kind: "draw-segment", a: "E", b: "T", tone: "given", start: 0.9, end: 1.8, linger: true },
-        { id: "c4-edge-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", start: 1.2, end: 2.1, linger: true },
+        { id: "c4-poly", kind: "poly-fill", points: ["C", "E", "T"], tone: "derived", opacity: 0.12, start: 1.0, end: 2.5, linger: true },
+        { id: "c4-edge-ec", kind: "draw-segment", a: "E", b: "C", tone: "given", start: 1.2, end: 2.1, linger: true },
+        { id: "c4-edge-et", kind: "draw-segment", a: "E", b: "T", tone: "given", start: 1.5, end: 2.4, linger: true },
+        { id: "c4-edge-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", start: 1.8, end: 2.7, linger: true },
         {
           id: "c4-sweep-95",
           kind: "sweep-angle",
@@ -443,8 +482,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 24,
           label: "95°",
           labelOffset: [4, 2],
-          start: 3.0,
-          end: 5.1,
+          start: 3.8,
+          end: 6.0,
           linger: true,
         },
         {
@@ -457,29 +496,29 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 30,
           label: "62°",
           labelOffset: [6, 2],
-          start: 6.6,
-          end: 9.4,
+          start: 7.5,
+          end: 10.3,
           linger: true,
         },
       ],
       narration: [
-        { id: "n4-1", at: 0.0, text: "我哋暫時唔好理上面啲線，集中望實右下角 △CET。" },
-        { id: "n4-2", at: 2.5, text: "A、E、C 係一直線，用直線上的鄰角：" },
-        { id: "n4-3", at: 3.9, text: "180° 減 85°，即刻得到三角形入面呢隻角係 95°。" },
-        { id: "n4-4", at: 6.3, text: "再喺 △CET 用三角形內角和減走埋 23°，" },
-        { id: "n4-5", at: 8.5, text: "就順利算出橋樑角 ∠TCE = 62°。" },
+        { id: "n4-0", at: 0.0, text: "路線搵齊啦！而家正式進入「順推」，開始動手計數。" },
+        { id: "n4-1", at: 1.8, text: "暫時唔理上面啲線，集中望實右下角 △CET。" },
+        { id: "n4-2", at: 3.5, text: "A、E、C 係一直線，用直線上的鄰角：" },
+        { id: "n4-3", at: 4.9, text: "180° 減 85°，即刻得到入面呢隻 ∠CET = 95°。" },
+        { id: "n4-4", at: 7.4, text: "再用三角形內角和減走埋 23°，順利算出 ∠TCE = 62°。" },
       ],
       formulas: [
         {
           id: "f4-1",
-          at: 3.2,
+          at: 4.2,
           latex: "\\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}",
           reasonZh: "直線上的鄰角",
           reasonEn: "adj. ∠s on st. line",
         },
         {
           id: "f4-2",
-          at: 7.2,
+          at: 8.2,
           latex: "\\angle TCE = 180^{\\circ} - 95^{\\circ} - 23^{\\circ} = 62^{\\circ}",
           reasonZh: "三角形內角和",
           reasonEn: "∠ sum of △",
@@ -487,16 +526,16 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── CLIP 5 (35.5 - 44.5s) ── DOUBLE 62° GLIDE BACK ────────────────────────
+    // ── 順推 2 (37.5 - 46.5s) ── DOUBLE 62° GLIDE BACK ────────────────────────
     {
       id: "clip-5-glide-62",
       stepNo: 5,
       title: "把 62° 雙路搬返入 △ABC",
       phase: "solve",
-      phaseLabel: "② 順推計算",
+      phaseLabel: "順推 2",
       duration: 9.0,
       baseDimOpacity: 0.55,
-      camera: { label: "全圖視角 · 雙路搬角" },
+      camera: { label: "順推 · 雙路搬角" },
       carryForward: [
         { kind: "segment", id: "cf5-bc", a: "B", b: "C", style: "dashed", tone: "aux" },
         { kind: "angle", id: "cf5-tce", vertex: "C", arm1: "E", arm2: "T", tone: "bridge", radius: 28, label: "62°", labelOffset: [6, 2] },
@@ -573,16 +612,16 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── CLIP 6 (44.5 - 54.0s) ── FINAL 56° GLIDE BACK TO TARGET ───────────────
+    // ── 順推 3 (46.5 - 56.0s) ── FINAL 56° GLIDE BACK TO TARGET ───────────────
     {
       id: "clip-6-final",
       stepNo: 6,
       title: "計出 ∠ACB = 56° 並搬回目標 ∠ADE",
       phase: "solve",
-      phaseLabel: "② 順推計算",
+      phaseLabel: "順推 3",
       duration: 9.5,
       baseDimOpacity: 0.65,
-      camera: { points: ["A", "B", "C", "D", "O"], pad: 34, label: "聚焦目標回傳" },
+      camera: { points: ["A", "B", "C", "D", "O"], pad: 34, label: "順推 · 目標回傳" },
       carryForward: [
         { kind: "segment", id: "cf6-bc", a: "B", b: "C", style: "dashed", tone: "aux" },
         { kind: "angle", id: "cf6-bac", vertex: "A", arm1: "B", arm2: "C", tone: "derived", doubleArc: true, radius: 24, label: "62°" },
@@ -638,11 +677,11 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           id: "c6-glide-final",
           kind: "glide-angle",
           from: { vertex: "C", arm1: "A", arm2: "B", radius: 30 },
-          to: { vertex: "D", arm1: "A", arm2: "B", radius: 30 },
+          to: { vertex: "D", arm1: "A", arm2: "B", radius: 24 },
           tone: "target",
           curveLift: 28,
           label: "56°",
-          labelOffset: [-4, 2],
+          labelOffset: [4, 2],
           stampTarget: true,
           start: 5.0,
           end: 7.5,

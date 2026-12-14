@@ -7,6 +7,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  SkipForward,
   Sparkles,
   Volume2,
   X,
@@ -47,13 +48,35 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     [lesson.clips],
   );
 
+  // Partition clips into 逆推 (setup) and 順推 (solve) groups
+  const { setupEntries, solveEntries, setupEndPct } = useMemo(() => {
+    const setup: Array<{ idx: number; localNo: number; id: string }> = [];
+    const solve: Array<{ idx: number; localNo: number; id: string }> = [];
+    let setupDur = 0;
+    lesson.clips.forEach((c, idx) => {
+      if (c.phase === "setup") {
+        setup.push({ idx, localNo: setup.length + 1, id: c.id });
+        setupDur += c.duration;
+      } else {
+        solve.push({ idx, localNo: solve.length + 1, id: c.id });
+      }
+    });
+    return {
+      setupEntries: setup,
+      solveEntries: solve,
+      setupEndPct: totalDuration > 0 ? (setupDur / totalDuration) * 100 : 50,
+    };
+  }, [lesson.clips, totalDuration]);
+
   const [globalTime, setGlobalTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playMode, setPlayMode] = useState<"continuous" | "step">("continuous");
   const [speed, setSpeed] = useState<0.75 | 1 | 1.25>(1);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [solvedCheckpoints, setSolvedCheckpoints] = useState<Record<string, boolean>>({});
   const [wrongOptionByCp, setWrongOptionByCp] = useState<Record<string, string | null>>({});
   const [pausedCheckpointId, setPausedCheckpointId] = useState<string | null>(null);
+  const [pausedClipEndIdx, setPausedClipEndIdx] = useState<number | null>(null);
   const [askAiOpen, setAskAiOpen] = useState(false);
   const [stemLang, setStemLang] = useState<"en-q-zh-exp" | "zh-HK">("en-q-zh-exp");
 
@@ -82,23 +105,30 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
       setGlobalTime((prev) => {
         const next = prev + dt;
-        // Check if we crossed the end of a clip with an unsolved checkpoint
         for (let i = 0; i < lesson.clips.length; i += 1) {
           const c = lesson.clips[i];
           const range = clipRanges[i];
-          if (
-            c.checkpoint &&
-            !solvedCheckpoints[c.checkpoint.id] &&
-            prev < range.end - 0.04 &&
-            next >= range.end - 0.04
-          ) {
+          const crossedEnd = prev < range.end - 0.04 && next >= range.end - 0.04;
+          if (!crossedEnd) continue;
+
+          // 1. Always pause at an unsolved interactive Checkpoint
+          if (c.checkpoint && !solvedCheckpoints[c.checkpoint.id]) {
             setIsPlaying(false);
             setPausedCheckpointId(c.checkpoint.id);
+            setPausedClipEndIdx(null);
+            return range.end - 0.02;
+          }
+
+          // 2. In "逐段停" (step) mode, pause cleanly at the end of every non-final clip
+          if (playMode === "step" && i < lesson.clips.length - 1) {
+            setIsPlaying(false);
+            setPausedClipEndIdx(i);
             return range.end - 0.02;
           }
         }
         if (next >= totalDuration) {
           setIsPlaying(false);
+          setPausedClipEndIdx(null);
           return totalDuration;
         }
         return next;
@@ -111,15 +141,33 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, [isPlaying, speed, totalDuration, lesson.clips, clipRanges, solvedCheckpoints]);
+  }, [isPlaying, speed, playMode, totalDuration, lesson.clips, clipRanges, solvedCheckpoints]);
+
+  const jumpToClip = useCallback(
+    (idx: number, autoPlay = false) => {
+      const r = clipRanges[idx];
+      if (!r) return;
+      setPausedCheckpointId(null);
+      setPausedClipEndIdx(null);
+      setGlobalTime(r.start + 0.01);
+      if (autoPlay) setIsPlaying(true);
+    },
+    [clipRanges],
+  );
 
   const togglePlay = useCallback(() => {
     if (pausedCheckpointId && !solvedCheckpoints[pausedCheckpointId]) {
       return;
     }
+    // If paused at end of a clip in step mode, pressing Play jumps smoothly into the next clip
+    if (!isPlaying && pausedClipEndIdx !== null && pausedClipEndIdx + 1 < lesson.clips.length) {
+      jumpToClip(pausedClipEndIdx + 1, true);
+      return;
+    }
+    setPausedClipEndIdx(null);
     setGlobalTime((t) => (t >= totalDuration - 0.05 ? 0 : t));
     setIsPlaying((p) => !p);
-  }, [pausedCheckpointId, solvedCheckpoints, totalDuration]);
+  }, [pausedCheckpointId, solvedCheckpoints, isPlaying, pausedClipEndIdx, lesson.clips.length, jumpToClip, totalDuration]);
 
   // Spacebar play/pause shortcut
   useEffect(() => {
@@ -134,18 +182,11 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [togglePlay]);
 
-  const jumpToClip = (idx: number, autoPlay = false) => {
-    const r = clipRanges[idx];
-    if (!r) return;
-    setPausedCheckpointId(null);
-    setGlobalTime(r.start + 0.01);
-    if (autoPlay) setIsPlaying(true);
-  };
-
   const replayCurrentClip = () => {
     const r = clipRanges[clipIndex];
     if (!r) return;
     setPausedCheckpointId(null);
+    setPausedClipEndIdx(null);
     setGlobalTime(r.start + 0.01);
     setIsPlaying(true);
   };
@@ -176,6 +217,11 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         localTime >= clip.duration - 0.25 ||
         solvedCheckpoints[activeCheckpoint.id]),
   );
+
+  const showStepPausePrompt =
+    !showCheckpointCard &&
+    pausedClipEndIdx === clipIndex &&
+    clipIndex + 1 < lesson.clips.length;
 
   const answerRevealed =
     clipIndex === lesson.clips.length - 1 && localTime >= clip.duration - 2.2;
@@ -210,7 +256,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     () => ({
       questionId: lesson.questionId,
       clipId: clip.id,
-      clipStep: `${clip.stepNo}/${lesson.clips.length}`,
+      phaseLabel: clip.phaseLabel,
       clipTitle: clip.title,
       timestampSec: Number(globalTime.toFixed(1)),
       activeSpokenLine: clip.narration[activeNarrationIdx]?.text || "",
@@ -220,8 +266,10 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         s.kind === "segment" ? `aux segment ${s.a}${s.b}` : `${s.vertex}:${s.label}`,
       ),
     }),
-    [lesson.questionId, lesson.clips.length, clip, globalTime, activeNarrationIdx, activeTheorem, revealedFormulas],
+    [lesson.questionId, clip, globalTime, activeNarrationIdx, activeTheorem, revealedFormulas],
   );
+
+  const isSetupPhase = clip.phase === "setup";
 
   return (
     <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-slate-950 text-slate-100">
@@ -322,14 +370,14 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
           </p>
         )}
 
-        <div className="mt-1.5 grid grid-cols-4 gap-2">
+        <div className="mt-1 grid grid-cols-4 gap-2">
           {lesson.choices.map((ch) => {
             const isAns = answerRevealed && ch.label === lesson.answer;
             return (
               <div
                 key={ch.label}
                 className={cn(
-                  "flex items-center justify-between rounded-lg border px-2.5 py-1 text-xs transition-all",
+                  "flex items-center justify-between rounded-lg border px-2.5 py-0.5 text-xs transition-all",
                   isAns
                     ? "border-emerald-400 bg-emerald-500/20 font-bold text-emerald-200 shadow-sm shadow-emerald-500/10"
                     : "border-slate-800 bg-slate-900/80 text-slate-300",
@@ -346,8 +394,8 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         </div>
       </section>
 
-      {/* ── Main Cinema Stage (Canvas + Right Synced Script Panel) ─────────── */}
-      <main className="flex min-h-0 flex-1 gap-3 p-3">
+      {/* ── Main Full-Height Cinema Stage (Big SVG Canvas + Integrated Right Console Card) ── */}
+      <main className="flex min-h-0 flex-1 gap-3 p-2.5">
         <div className="min-w-0 flex-1">
           <MotionStage
             scene={scene}
@@ -358,23 +406,88 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
           />
         </div>
 
-        {/* Right Panel: Narration Script + Live Formulas + Interactive Pause */}
-        <aside className="flex w-[368px] shrink-0 flex-col justify-between gap-1.5 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/90 p-2.5">
+        {/* Integrated Right Panel: Phase Stepper + Narration + Formulas + Docked Timeline Scrubber */}
+        <aside className="flex w-[392px] shrink-0 flex-col justify-between gap-2 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/92 p-3">
+          {/* Top Section: 逆推 1-2-3 / 順推 1-2-3 Color-Coded Stepper + Script + Formulas */}
           <div className="space-y-2">
-            {/* Clip header */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-              <div>
+            {/* Color-coded 逆推 / 順推 step bar */}
+            <div
+              data-testid="motion-phase-stepper"
+              className="flex items-center justify-between gap-1.5 rounded-xl border border-slate-800 bg-slate-950/75 p-1.5"
+            >
+              {/* 逆推 Group (Amber) */}
+              <div className="flex items-center gap-1 rounded-lg bg-amber-500/10 px-1.5 py-1 ring-1 ring-amber-400/25">
+                <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">逆推</span>
+                {setupEntries.map((item) => {
+                  const active = item.idx === clipIndex;
+                  const passed = item.idx < clipIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-testid={`motion-clip-pill-${item.idx + 1}`}
+                      onClick={() => jumpToClip(item.idx)}
+                      className={cn(
+                        "flex size-6 items-center justify-center rounded-md text-[11px] font-extrabold transition-all",
+                        active
+                          ? "bg-amber-400 text-slate-950 shadow-sm shadow-amber-400/30"
+                          : passed
+                            ? "bg-amber-500/25 text-amber-200 hover:bg-amber-500/35"
+                            : "bg-slate-800/90 text-slate-400 hover:bg-slate-700 hover:text-amber-200",
+                      )}
+                    >
+                      {item.localNo}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="text-[10px] font-bold text-slate-600">➔</span>
+
+              {/* 順推 Group (Violet) */}
+              <div className="flex items-center gap-1 rounded-lg bg-purple-500/10 px-1.5 py-1 ring-1 ring-purple-400/25">
+                <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">順推</span>
+                {solveEntries.map((item) => {
+                  const active = item.idx === clipIndex;
+                  const passed = item.idx < clipIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-testid={`motion-clip-pill-${item.idx + 1}`}
+                      onClick={() => jumpToClip(item.idx)}
+                      className={cn(
+                        "flex size-6 items-center justify-center rounded-md text-[11px] font-extrabold transition-all",
+                        active
+                          ? "bg-purple-400 text-slate-950 shadow-sm shadow-purple-400/30"
+                          : passed
+                            ? "bg-purple-500/25 text-purple-200 hover:bg-purple-500/35"
+                            : "bg-slate-800/90 text-slate-400 hover:bg-slate-700 hover:text-purple-200",
+                      )}
+                    >
+                      {item.localNo}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Clip Title + Replay Clip */}
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
+              <div className="min-w-0">
                 <span
                   className={cn(
-                    "inline-block rounded px-2 py-0.5 text-[10.5px] font-bold",
-                    clip.phase === "solve"
-                      ? "bg-purple-500/20 text-purple-300"
-                      : "bg-emerald-500/20 text-emerald-300",
+                    "inline-block rounded px-1.5 py-0.5 text-[10.5px] font-bold",
+                    isSetupPhase
+                      ? "bg-amber-500/20 text-amber-300"
+                      : "bg-purple-500/20 text-purple-300",
                   )}
                 >
-                  {clip.phaseLabel} · Clip {clip.stepNo}/{lesson.clips.length}
+                  {clip.phaseLabel}
                 </span>
-                <h2 className="mt-0.5 text-[13.5px] font-bold text-white">{clip.title}</h2>
+                <h2 className="mt-0.5 truncate text-[13.5px] font-bold text-white">
+                  {clip.title}
+                </h2>
               </div>
               <button
                 type="button"
@@ -390,7 +503,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             {/* Spoken Cantonese Teacher Script with live timing highlight */}
             <div className="space-y-1">
               <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                老師粵語講解字幕（同步時間軸）
+                老師粵語講解字幕（點擊句子跳轉）
               </p>
               <div className="space-y-1 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2">
                 {clip.narration.map((cue, idx) => {
@@ -402,12 +515,15 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                       key={cue.id}
                       onClick={() => {
                         const base = clipRanges[clipIndex]?.start ?? 0;
+                        setPausedClipEndIdx(null);
                         setGlobalTime(base + cue.at + 0.05);
                       }}
                       className={cn(
                         "cursor-pointer rounded-lg px-2 py-0.5 text-[12.5px] leading-snug transition-all",
                         isCurrent
-                          ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
+                          ? isSetupPhase
+                            ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
+                            : "border-l-2 border-purple-400 bg-purple-400/12 font-medium text-purple-100"
                           : isPast
                             ? "text-slate-400 hover:text-slate-200"
                             : "text-slate-600 hover:text-slate-400",
@@ -473,7 +589,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                         className="inline-flex items-center gap-1 rounded-md bg-emerald-500 px-2.5 py-1 text-xs font-bold text-slate-950 hover:bg-emerald-400"
                       >
                         <Play className="size-3 fill-current" />
-                        繼續播放 Clip {clipIndex + 2}
+                        繼續播放 {lesson.clips[clipIndex + 1].phaseLabel}
                       </button>
                     ) : null}
                   </div>
@@ -518,112 +634,166 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                 )}
               </div>
             ) : null}
+
+            {/* Step-by-Step Mode Pause Prompt */}
+            {showStepPausePrompt ? (
+              <div
+                data-testid="motion-step-pause-banner"
+                className="flex items-center justify-between gap-2 rounded-xl border border-sky-400/40 bg-sky-500/10 px-2.5 py-2"
+              >
+                <span className="text-[11.5px] font-medium text-sky-200">
+                  ⏸️ 逐段停頓：消化完再繼續下一段
+                </span>
+                <button
+                  type="button"
+                  onClick={() => jumpToClip(clipIndex + 1, true)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-sky-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:bg-sky-300"
+                >
+                  <SkipForward className="size-3" />
+                  {lesson.clips[clipIndex + 1].phaseLabel}
+                </button>
+              </div>
+            ) : null}
           </div>
 
-          {/* Bottom quick call-to-action */}
-          <div className="flex items-center justify-between border-t border-slate-800 pt-2 text-[11px] text-slate-400">
-            <span>拖曳下方進度條或按空白鍵可暫停細看</span>
-            <button
-              type="button"
-              onClick={() => {
-                setIsPlaying(false);
-                setAskAiOpen(true);
-              }}
-              className="font-semibold text-indigo-300 hover:text-indigo-200"
-            >
-              呢步唔明？問 AI →
-            </button>
+          {/* ── Docked Playback Deck Inside Right Card (Frees full canvas height!) ── */}
+          <div
+            data-testid="motion-right-timeline"
+            className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/90 p-2.5"
+          >
+            {/* Two-tone Scrubber (Amber 逆推 | Violet 順推) */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[10.5px] font-semibold">
+                <div className="flex items-center gap-2">
+                  <span className="text-amber-300">● 逆推</span>
+                  <span className="text-purple-300">● 順推</span>
+                </div>
+                <span className="font-mono text-slate-300">
+                  {globalTime.toFixed(1)}s / {totalDuration.toFixed(0)}s
+                </span>
+              </div>
+              <div className="relative flex items-center">
+                {/* Phase boundary visual track underlay */}
+                <div className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="absolute inset-y-0 left-0 bg-amber-500/35"
+                    style={{ width: `${setupEndPct}%` }}
+                  />
+                  <div
+                    className="absolute inset-y-0 right-0 bg-purple-500/35"
+                    style={{ width: `${100 - setupEndPct}%` }}
+                  />
+                  <div
+                    className="absolute inset-y-0 w-[2px] bg-white/70"
+                    style={{ left: `${setupEndPct}%` }}
+                  />
+                </div>
+                <input
+                  type="range"
+                  aria-label="Timeline scrubber"
+                  min={0}
+                  max={totalDuration}
+                  step={0.05}
+                  value={globalTime}
+                  onChange={(e) => {
+                    setIsPlaying(false);
+                    setPausedCheckpointId(null);
+                    setPausedClipEndIdx(null);
+                    setGlobalTime(Number(e.target.value));
+                  }}
+                  className={cn(
+                    "relative z-10 h-3 w-full cursor-pointer appearance-none bg-transparent",
+                    isSetupPhase ? "accent-amber-400" : "accent-purple-400",
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Play/Pause + Continuous/Step Toggle + Speed */}
+            <div className="flex items-center justify-between gap-1.5">
+              <button
+                type="button"
+                data-testid="motion-play-toggle"
+                onClick={togglePlay}
+                className={cn(
+                  "inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg px-3 text-xs font-extrabold text-slate-950 transition-colors",
+                  isSetupPhase
+                    ? "bg-amber-400 hover:bg-amber-300"
+                    : "bg-purple-400 hover:bg-purple-300",
+                )}
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="size-3.5 fill-current" /> 暫停
+                  </>
+                ) : showStepPausePrompt ? (
+                  <>
+                    <SkipForward className="size-3.5" /> 下一段
+                  </>
+                ) : (
+                  <>
+                    <Play className="size-3.5 fill-current" />{" "}
+                    {globalTime >= totalDuration - 0.1 ? "重播" : "播放"}
+                  </>
+                )}
+              </button>
+
+              {/* Continuous vs Step-pause mode toggle */}
+              <div
+                className="flex shrink-0 items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[10.5px]"
+                title="連播：自動播放全部片段；逐段停：每段結束自動停頓方便消化"
+              >
+                <button
+                  type="button"
+                  data-testid="play-mode-continuous"
+                  onClick={() => {
+                    setPlayMode("continuous");
+                    setPausedClipEndIdx(null);
+                  }}
+                  className={cn(
+                    "rounded px-1.5 py-0.5 font-semibold transition-colors",
+                    playMode === "continuous"
+                      ? "bg-slate-600 text-white"
+                      : "text-slate-400 hover:text-slate-200",
+                  )}
+                >
+                  連播
+                </button>
+                <button
+                  type="button"
+                  data-testid="play-mode-step"
+                  onClick={() => setPlayMode("step")}
+                  className={cn(
+                    "rounded px-1.5 py-0.5 font-semibold transition-colors",
+                    playMode === "step"
+                      ? "bg-sky-500 text-slate-950"
+                      : "text-slate-400 hover:text-slate-200",
+                  )}
+                >
+                  逐段停
+                </button>
+              </div>
+
+              {/* Playback Speed */}
+              <div className="flex shrink-0 items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[10.5px]">
+                {([0.75, 1, 1.25] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSpeed(s)}
+                    className={cn(
+                      "rounded px-1.5 py-0.5 font-semibold",
+                      speed === s ? "bg-slate-600 text-white" : "text-slate-400 hover:text-slate-200",
+                    )}
+                  >
+                    {s}x
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </aside>
       </main>
-
-      {/* ── Bottom Segmented Timeline Player (~48px) ───────────────────────── */}
-      <div
-        role="region"
-        aria-label="Playback bar"
-        className="flex h-12 shrink-0 items-center gap-3 border-t border-slate-800 bg-slate-900 px-4"
-      >
-        <button
-          type="button"
-          data-testid="motion-play-toggle"
-          onClick={togglePlay}
-          className="inline-flex h-8 w-24 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-300"
-        >
-          {isPlaying ? (
-            <>
-              <Pause className="size-3.5 fill-current" /> 暫停
-            </>
-          ) : (
-            <>
-              <Play className="size-3.5 fill-current" /> {globalTime >= totalDuration - 0.1 ? "重播" : "播放"}
-            </>
-          )}
-        </button>
-
-        {/* Clip Pills */}
-        <div className="hidden items-center gap-1 lg:flex">
-          {lesson.clips.map((c, idx) => {
-            const active = idx === clipIndex;
-            const passed = idx < clipIndex;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                data-testid={`motion-clip-pill-${idx + 1}`}
-                onClick={() => jumpToClip(idx)}
-                className={cn(
-                  "rounded-lg px-2 py-1 text-[11px] font-bold transition-all",
-                  active
-                    ? "bg-sky-500 text-slate-950"
-                    : passed
-                      ? "bg-slate-800 text-sky-300 hover:bg-slate-700"
-                      : "bg-slate-800/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200",
-                )}
-              >
-                {c.stepNo}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Continuous timeline scrubber */}
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <input
-            type="range"
-            aria-label="Timeline scrubber"
-            min={0}
-            max={totalDuration}
-            step={0.05}
-            value={globalTime}
-            onChange={(e) => {
-              setIsPlaying(false);
-              setPausedCheckpointId(null);
-              setGlobalTime(Number(e.target.value));
-            }}
-            className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-amber-400"
-          />
-          <span className="w-20 shrink-0 text-right font-mono text-xs text-slate-300">
-            {globalTime.toFixed(1)}s / {totalDuration.toFixed(0)}s
-          </span>
-        </div>
-
-        {/* Playback Speed */}
-        <div className="flex shrink-0 items-center rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 text-[11px]">
-          {([0.75, 1, 1.25] as const).map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setSpeed(s)}
-              className={cn(
-                "rounded px-1.5 py-0.5 font-semibold",
-                speed === s ? "bg-slate-600 text-white" : "text-slate-400 hover:text-slate-200",
-              )}
-            >
-              {s}x
-            </button>
-          ))}
-        </div>
-      </div>
 
       {/* ── Contextual Ask-AI Preview Modal (Step 3 Gemini API Context Demo) ──── */}
       {askAiOpen ? (
@@ -633,7 +803,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
               <div className="flex items-center gap-2">
                 <Sparkles className="size-4 text-indigo-400" />
                 <h3 className="text-sm font-bold text-white">
-                  針對 Clip {clip.stepNo}（{globalTime.toFixed(1)}s）問 AI（Gemini Context 預覽）
+                  針對 {clip.phaseLabel}（{globalTime.toFixed(1)}s）問 AI（Gemini Context 預覽）
                 </h3>
               </div>
               <button

@@ -291,9 +291,9 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
       </div>
 
       {/* ── Compact Question Stem & MC Bar ─────────────────────────────────── */}
-      <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-4 py-2">
+      <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-4 py-1.5">
         {stemLang === "en-q-zh-exp" ? (
-          <p className="text-[13px] leading-relaxed text-slate-200">
+          <p className="text-[12.5px] leading-snug text-slate-200">
             <RichMathText text="In the figure, $ABCD$ is a circle. $AC$ and $BD$ intersect at $E$. $BD$ is produced to $T$ so that $TC$ is tangent to the circle. Given" />
             {hoverChip("AB // TC", "$AB // TC$")}
             <RichMathText text=". If" />
@@ -302,12 +302,12 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
             <RichMathText text=", then" />
             {hoverChip("∠ADE", "$\\angle ADE =$", true)}
-            <span className="ml-2 text-[11px] text-slate-400">
-              （滑鼠移過藍／紅條件可預覽原圖）
+            <span className="ml-1.5 hidden text-[11px] text-slate-400 2xl:inline">
+              （懸停亮圖）
             </span>
           </p>
         ) : (
-          <p className="text-[13px] leading-relaxed text-slate-200">
+          <p className="text-[12.5px] leading-snug text-slate-200">
             <RichMathText text="在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知" />
             {hoverChip("AB // TC", "$AB // TC$")}
             <RichMathText text="。若" />
@@ -316,8 +316,8 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
             <RichMathText text="，則" />
             {hoverChip("∠ADE", "$\\angle ADE =$", true)}
-            <span className="ml-2 text-[11px] text-slate-400">
-              （滑鼠移過藍／紅條件可預覽原圖）
+            <span className="ml-1.5 hidden text-[11px] text-slate-400 xl:inline">
+              （懸停亮圖）
             </span>
           </p>
         )}
@@ -394,6 +394,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
               </p>
               <div className="space-y-1 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2">
                 {clip.narration.map((cue, idx) => {
+                  if (showCheckpointCard && idx !== activeNarrationIdx) return null;
                   const isCurrent = idx === activeNarrationIdx;
                   const isPast = idx < activeNarrationIdx;
                   return (
@@ -429,7 +430,10 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                   {revealedFormulas.map((f) => (
                     <div
                       key={f.id}
-                      className="rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1.5"
+                      className={cn(
+                        "rounded-xl border border-slate-800 bg-slate-950/85 px-2.5",
+                        showCheckpointCard ? "py-1" : "py-1.5",
+                      )}
                     >
                       <div className="text-[14px] text-white">
                         <RichMathText text={`$${f.latex}$`} />
@@ -454,9 +458,9 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             {showCheckpointCard && activeCheckpoint ? (
               <div
                 data-testid="motion-checkpoint"
-                className="space-y-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-2.5"
+                className="space-y-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 p-2"
               >
-                <p className="text-xs font-bold text-amber-200">
+                <p className="text-xs leading-snug font-bold text-amber-200">
                   ⏸️ 停一停思考：{activeCheckpoint.prompt}
                 </p>
                 {solvedCheckpoints[activeCheckpoint.id] ? (
@@ -491,7 +495,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                             }
                           }}
                           className={cn(
-                            "block w-full rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors",
+                            "block w-full rounded-lg border px-2.5 py-1 text-left text-xs transition-colors",
                             pickedWrong
                               ? "border-rose-400 bg-rose-500/20 text-rose-200"
                               : "border-slate-700 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:bg-slate-800",

@@ -502,9 +502,11 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
             {/* Spoken Cantonese Teacher Script with live timing highlight */}
             <div className="space-y-1">
-              <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                老師粵語講解字幕（點擊句子跳轉）
-              </p>
+              {!showCheckpointCard ? (
+                <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                  老師粵語講解字幕（點擊句子跳轉）
+                </p>
+              ) : null}
               <div className="space-y-1 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2">
                 {clip.narration.map((cue, idx) => {
                   if (showCheckpointCard && idx !== activeNarrationIdx) return null;
@@ -539,11 +541,13 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             {/* Revealed KaTeX Formula Lines */}
             {revealedFormulas.length > 0 ? (
               <div className="space-y-1">
-                <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                  關鍵算式與依據
-                </p>
+                {!showCheckpointCard ? (
+                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                    關鍵算式與依據
+                  </p>
+                ) : null}
                 <div className="space-y-1">
-                  {revealedFormulas.map((f) => (
+                  {(showCheckpointCard ? revealedFormulas.slice(-1) : revealedFormulas).map((f) => (
                     <div
                       key={f.id}
                       className={cn(

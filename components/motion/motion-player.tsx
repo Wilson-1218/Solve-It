@@ -10,6 +10,7 @@ import {
   SkipForward,
   Sparkles,
   Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import {
@@ -78,6 +79,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
   const [globalTime, setGlobalTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [playMode, setPlayMode] = useState<"continuous" | "step">("continuous");
   const [speed, setSpeed] = useState<0.75 | 1 | 1.25>(1);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
@@ -100,15 +102,91 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   );
   const { clip, clipIndex, localTime } = resolved;
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const loadedAudioSrcRef = useRef<string>("");
   const lastTickRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const globalTimeRef = useRef<number>(globalTime);
 
-  // 60fps timeline clock (future `<audio>.currentTime` drops directly into this loop)
+  useEffect(() => {
+    globalTimeRef.current = globalTime;
+  }, [globalTime]);
+
+  const startAudioAt = useCallback(
+    (targetIdx: number, targetLocalSec: number) => {
+      const audio = audioRef.current;
+      const targetClip = lesson.clips[targetIdx];
+      if (!audio || !targetClip?.audioSrc || isMuted) return;
+
+      const desiredSrc = targetClip.audioSrc;
+      const clampedSec = Math.max(0, Math.min(targetLocalSec, Math.max(0, targetClip.duration - 0.08)));
+
+      const playFromTarget = () => {
+        audio.playbackRate = speed;
+        audio.muted = isMuted;
+        try {
+          if (Math.abs(audio.currentTime - clampedSec) > 0.12) {
+            audio.currentTime = clampedSec;
+          }
+        } catch {
+          // ignore if media not seekable yet
+        }
+        void audio.play().catch(() => {
+          // Graceful fallback to RAF timer if browser blocks autoplay
+        });
+      };
+
+      if (loadedAudioSrcRef.current !== desiredSrc) {
+        loadedAudioSrcRef.current = desiredSrc;
+        audio.src = desiredSrc;
+        audio.load();
+        const onReady = () => {
+          audio.removeEventListener("loadedmetadata", onReady);
+          playFromTarget();
+        };
+        if (audio.readyState >= 1) {
+          playFromTarget();
+        } else {
+          audio.addEventListener("loadedmetadata", onReady);
+          void audio.play().catch(() => {});
+        }
+      } else {
+        playFromTarget();
+      }
+    },
+    [lesson.clips, isMuted, speed],
+  );
+
+  // Sync audio playbackRate & mute state live whenever user toggles speed or mute
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.playbackRate = speed;
+    audio.muted = isMuted;
+    if (isMuted) {
+      audio.pause();
+    } else if (isPlaying) {
+      const res = resolveClipAtGlobalTime(lesson.clips, globalTimeRef.current);
+      startAudioAt(res.clipIndex, res.localTime);
+    }
+  }, [speed, isMuted, isPlaying, lesson.clips, startAudioAt]);
+
+  // Pause audio immediately whenever playback pauses
+  useEffect(() => {
+    if (!isPlaying && audioRef.current) {
+      audioRef.current.pause();
+    }
+  }, [isPlaying]);
+
+  // 60fps Audio Master Clock (tracks `<audio>.currentTime` when voice is playing, falls back cleanly when muted/no-audio)
   useEffect(() => {
     if (!isPlaying) {
       lastTickRef.current = null;
       return;
     }
+
+    const startResolved = resolveClipAtGlobalTime(lesson.clips, globalTimeRef.current);
+    startAudioAt(startResolved.clipIndex, startResolved.localTime);
 
     const tick = (now: number) => {
       if (lastTickRef.current === null) {
@@ -117,37 +195,86 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
       const dt = ((now - lastTickRef.current) / 1000) * speed;
       lastTickRef.current = now;
 
-      setGlobalTime((prev) => {
-        const next = prev + dt;
-        for (let i = 0; i < lesson.clips.length; i += 1) {
-          const c = lesson.clips[i];
-          const range = clipRanges[i];
-          const crossedEnd = prev < range.end - 0.04 && next >= range.end - 0.04;
-          if (!crossedEnd) continue;
+      const prev = globalTimeRef.current;
+      const curResolved = resolveClipAtGlobalTime(lesson.clips, prev);
+      const curIdx = curResolved.clipIndex;
+      const curClip = curResolved.clip;
+      const curRange = clipRanges[curIdx];
+      const audio = audioRef.current;
 
-          // 1. Always pause at an unsolved interactive Checkpoint
-          if (c.checkpoint && !solvedCheckpoints[c.checkpoint.id]) {
-            setIsPlaying(false);
-            setPausedCheckpointId(c.checkpoint.id);
-            setPausedClipEndIdx(null);
-            return range.end - 0.02;
-          }
-
-          // 2. In "逐段停" (step) mode, pause cleanly at the end of every non-final clip
-          if (playMode === "step" && i < lesson.clips.length - 1) {
-            setIsPlaying(false);
-            setPausedClipEndIdx(i);
-            return range.end - 0.02;
+      let next = prev + dt;
+      if (
+        audio &&
+        !isMuted &&
+        curClip.audioSrc &&
+        loadedAudioSrcRef.current === curClip.audioSrc
+      ) {
+        if (audio.ended) {
+          next = curRange.end;
+        } else if (!audio.paused && audio.readyState >= 2 && Number.isFinite(audio.currentTime)) {
+          const audioGlobal = curRange.start + Math.min(audio.currentTime, curClip.duration);
+          // Follow audio master clock smoothly (guard against momentary 0 before seek settles)
+          if (audioGlobal >= prev - 0.15) {
+            next = audioGlobal;
           }
         }
-        if (next >= totalDuration) {
+      }
+
+      const crossedEnd = prev < curRange.end - 0.04 && next >= curRange.end - 0.04;
+      if (crossedEnd) {
+        // 1. Always pause at an unsolved interactive Checkpoint
+        if (curClip.checkpoint && !solvedCheckpoints[curClip.checkpoint.id]) {
+          audio?.pause();
+          setIsPlaying(false);
+          setPausedCheckpointId(curClip.checkpoint.id);
+          setPausedClipEndIdx(null);
+          const stopAt = curRange.end - 0.02;
+          globalTimeRef.current = stopAt;
+          setGlobalTime(stopAt);
+          return;
+        }
+
+        // 2. In "逐段停" (step) mode, pause cleanly at the end of every non-final clip
+        if (playMode === "step" && curIdx < lesson.clips.length - 1) {
+          audio?.pause();
+          setIsPlaying(false);
+          setPausedClipEndIdx(curIdx);
+          const stopAt = curRange.end - 0.02;
+          globalTimeRef.current = stopAt;
+          setGlobalTime(stopAt);
+          return;
+        }
+
+        // 3. Last clip finished
+        if (curIdx >= lesson.clips.length - 1) {
+          audio?.pause();
           setIsPlaying(false);
           setPausedClipEndIdx(null);
-          return totalDuration;
+          globalTimeRef.current = totalDuration;
+          setGlobalTime(totalDuration);
+          return;
         }
-        return next;
-      });
 
+        // 4. Continuous mode: seamlessly advance into next clip & fire next clip audio
+        const nextClipStart = clipRanges[curIdx + 1].start + 0.01;
+        globalTimeRef.current = nextClipStart;
+        setGlobalTime(nextClipStart);
+        startAudioAt(curIdx + 1, 0);
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
+
+      if (next >= totalDuration) {
+        audio?.pause();
+        setIsPlaying(false);
+        setPausedClipEndIdx(null);
+        globalTimeRef.current = totalDuration;
+        setGlobalTime(totalDuration);
+        return;
+      }
+
+      globalTimeRef.current = next;
+      setGlobalTime(next);
       rafRef.current = requestAnimationFrame(tick);
     };
 
@@ -155,7 +282,17 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, [isPlaying, speed, playMode, totalDuration, lesson.clips, clipRanges, solvedCheckpoints]);
+  }, [
+    isPlaying,
+    isMuted,
+    speed,
+    playMode,
+    totalDuration,
+    lesson.clips,
+    clipRanges,
+    solvedCheckpoints,
+    startAudioAt,
+  ]);
 
   const jumpToClip = useCallback(
     (idx: number, autoPlay = false) => {
@@ -163,10 +300,18 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
       if (!r) return;
       setPausedCheckpointId(null);
       setPausedClipEndIdx(null);
-      setGlobalTime(r.start + 0.01);
-      if (autoPlay) setIsPlaying(true);
+      const nextT = r.start + 0.01;
+      globalTimeRef.current = nextT;
+      setGlobalTime(nextT);
+      if (autoPlay) {
+        setIsPlaying(true);
+        startAudioAt(idx, 0);
+      } else {
+        audioRef.current?.pause();
+        setIsPlaying(false);
+      }
     },
-    [clipRanges],
+    [clipRanges, startAudioAt],
   );
 
   const togglePlay = useCallback(() => {
@@ -179,9 +324,27 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
       return;
     }
     setPausedClipEndIdx(null);
-    setGlobalTime((t) => (t >= totalDuration - 0.05 ? 0 : t));
-    setIsPlaying((p) => !p);
-  }, [pausedCheckpointId, solvedCheckpoints, isPlaying, pausedClipEndIdx, lesson.clips.length, jumpToClip, totalDuration]);
+    if (!isPlaying) {
+      const targetT = globalTimeRef.current >= totalDuration - 0.05 ? 0 : globalTimeRef.current;
+      globalTimeRef.current = targetT;
+      setGlobalTime(targetT);
+      const targetRes = resolveClipAtGlobalTime(lesson.clips, targetT);
+      startAudioAt(targetRes.clipIndex, targetRes.localTime);
+      setIsPlaying(true);
+    } else {
+      audioRef.current?.pause();
+      setIsPlaying(false);
+    }
+  }, [
+    pausedCheckpointId,
+    solvedCheckpoints,
+    isPlaying,
+    pausedClipEndIdx,
+    lesson.clips,
+    jumpToClip,
+    totalDuration,
+    startAudioAt,
+  ]);
 
   // Spacebar play/pause shortcut
   useEffect(() => {
@@ -201,8 +364,11 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     if (!r) return;
     setPausedCheckpointId(null);
     setPausedClipEndIdx(null);
-    setGlobalTime(r.start + 0.01);
+    const nextT = r.start + 0.01;
+    globalTimeRef.current = nextT;
+    setGlobalTime(nextT);
     setIsPlaying(true);
+    startAudioAt(clipIndex, 0);
   };
 
   // Active narration line & revealed formulas at `localTime`
@@ -606,8 +772,14 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                       key={cue.id}
                       onClick={() => {
                         const base = clipRanges[clipIndex]?.start ?? 0;
+                        const nextLocal = cue.at + 0.02;
+                        const nextGlobal = base + nextLocal;
                         setPausedClipEndIdx(null);
-                        setGlobalTime(base + cue.at + 0.05);
+                        globalTimeRef.current = nextGlobal;
+                        setGlobalTime(nextGlobal);
+                        if (isPlaying) {
+                          startAudioAt(clipIndex, nextLocal);
+                        }
                       }}
                       className={cn(
                         "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
@@ -833,7 +1005,8 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                   <span className="text-purple-300">● 順推</span>
                 </div>
                 <span className="font-mono text-slate-300">
-                  {globalTime.toFixed(1)}s / {totalDuration.toFixed(0)}s
+                  {`${Math.floor(globalTime / 60)}:${String(Math.floor(globalTime % 60)).padStart(2, "0")}`} /{" "}
+                  {`${Math.floor(totalDuration / 60)}:${String(Math.floor(totalDuration % 60)).padStart(2, "0")}`}
                 </span>
               </div>
               <div className="relative flex items-center">
@@ -860,10 +1033,13 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                   step={0.05}
                   value={globalTime}
                   onChange={(e) => {
+                    const nextT = Number(e.target.value);
+                    audioRef.current?.pause();
                     setIsPlaying(false);
                     setPausedCheckpointId(null);
                     setPausedClipEndIdx(null);
-                    setGlobalTime(Number(e.target.value));
+                    globalTimeRef.current = nextT;
+                    setGlobalTime(nextT);
                   }}
                   className={cn(
                     "relative z-10 h-3 w-full cursor-pointer appearance-none bg-transparent",
@@ -873,34 +1049,62 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
               </div>
             </div>
 
-            {/* Play/Pause + Continuous/Step Toggle + Speed */}
-            <div className="flex items-center justify-between gap-1.5">
-              <button
-                type="button"
-                data-testid="motion-play-toggle"
-                onClick={togglePlay}
-                className={cn(
-                  "inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg px-3 text-xs font-extrabold text-slate-950 transition-colors",
-                  isSetupPhase
-                    ? "bg-amber-400 hover:bg-amber-300"
-                    : "bg-purple-400 hover:bg-purple-300",
-                )}
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause className="size-3.5 fill-current" /> 暫停
-                  </>
-                ) : showStepPausePrompt ? (
-                  <>
-                    <SkipForward className="size-3.5" /> 下一段
-                  </>
-                ) : (
-                  <>
-                    <Play className="size-3.5 fill-current" />{" "}
-                    {globalTime >= totalDuration - 0.1 ? "重播" : "播放"}
-                  </>
-                )}
-              </button>
+            {/* Play/Pause + Mute + Continuous/Step Toggle + Speed */}
+            <div className="flex items-center justify-between gap-1">
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  data-testid="motion-play-toggle"
+                  onClick={togglePlay}
+                  className={cn(
+                    "inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg px-2.5 text-xs font-extrabold text-slate-950 transition-colors",
+                    isSetupPhase
+                      ? "bg-amber-400 hover:bg-amber-300"
+                      : "bg-purple-400 hover:bg-purple-300",
+                  )}
+                >
+                  {isPlaying ? (
+                    <>
+                      <Pause className="size-3.5 fill-current" /> 暫停
+                    </>
+                  ) : showStepPausePrompt ? (
+                    <>
+                      <SkipForward className="size-3.5" /> 下一段
+                    </>
+                  ) : (
+                    <>
+                      <Play className="size-3.5 fill-current" />{" "}
+                      {globalTime >= totalDuration - 0.1 ? "重播" : "播放"}
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  data-testid="motion-mute-toggle"
+                  onClick={() => setIsMuted((m) => !m)}
+                  title={isMuted ? "開啟粵語老師配音" : "靜音（只看動畫與字幕）"}
+                  aria-label={isMuted ? "開啟配音" : "靜音"}
+                  className={cn(
+                    "inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
+                    isMuted
+                      ? "border-slate-700 bg-slate-900 text-slate-400 hover:text-slate-200"
+                      : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25",
+                  )}
+                >
+                  {isMuted ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
+                </button>
+              </div>
+
+              {/* Hidden master audio track + next-clip background preloader */}
+              <audio ref={audioRef} preload="auto" className="hidden" />
+              {lesson.clips[clipIndex + 1]?.audioSrc ? (
+                <audio
+                  key={lesson.clips[clipIndex + 1].audioSrc}
+                  src={lesson.clips[clipIndex + 1].audioSrc}
+                  preload="auto"
+                  className="hidden"
+                />
+              ) : null}
 
               {/* Continuous vs Step-pause mode toggle */}
               <div

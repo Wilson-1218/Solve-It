@@ -90,6 +90,8 @@ export type NarrationCue = {
   /** Clip-local time when this phrase starts being spoken */
   at: number;
   text: string;
+  /** Optional Cantonese TTS spoken script override (spaces letters, spells out math symbols) */
+  speech?: string;
   /** Optional KaTeX inline expression rendered cleanly alongside prose */
   mathHint?: string;
 };
@@ -186,6 +188,8 @@ export type MotionClip = {
   phase: "setup" | "solve";
   phaseLabel: string;
   duration: number;
+  /** Pre-rendered Cantonese voiceover MP3 path (e.g. /audio/dse-2026-p2-q38/clip-1-read.mp3) */
+  audioSrc?: string;
   /** Opacity of base exam figure lines (0.14..1.0) so non-active clutter recedes */
   baseDimOpacity: number;
   camera?: MotionCameraSpec;

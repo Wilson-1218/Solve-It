@@ -58,7 +58,7 @@ test("resolveClipAtGlobalTime maps 0..53s seamlessly across all 6 Q38 micro-clip
   assert.equal(start.clipIndex, 0);
   assert.equal(start.localTime, 0);
 
-  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 28);
+  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 78);
   assert.equal(zoomClip.clip.id, "clip-4-solve-cet");
   assert.equal(zoomClip.clip.phase, "solve");
 
@@ -88,6 +88,17 @@ test("MOTION_2026_P2_Q38 pick-angles checkpoint hotspots resolve cleanly with sp
       false,
       `Hotspot SVG label ${hs.label} should not contain CJK characters`,
     );
+  }
+});
+
+test("MOTION_2026_P2_Q38 has pre-rendered MiniMax Cantonese MP3 files for every clip", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  for (const clip of MOTION_2026_P2_Q38.clips) {
+    assert.ok(clip.audioSrc && clip.audioSrc.startsWith("/audio/"), `Missing audioSrc on ${clip.id}`);
+    const fullPath = path.join(process.cwd(), "public", clip.audioSrc);
+    const stat = fs.statSync(fullPath);
+    assert.ok(stat.size > 10_000, `Audio file too small for ${clip.id}: ${stat.size} bytes`);
   }
 });
 

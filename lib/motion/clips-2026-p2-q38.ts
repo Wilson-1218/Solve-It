@@ -5,7 +5,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
   questionId: "dse-2026-p2-q38",
   code: "2026 P2 Q38",
   title: "圓形求角 · 切線與平行線",
-  voiceStyle: "校內老師粵語口吻 · 58 秒有聲微電影 PoC",
+  voiceStyle: "MiniMax Speech 2.8 HD · 香港粵語老師配音",
   stemZh:
     "在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知 $AB // TC$。若 $\\angle AED = 85^{\\circ}$ 及 $\\angle CTE = 23^{\\circ}$，則 $\\angle ADE =$",
   stemEn:
@@ -77,14 +77,15 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
     },
   },
   clips: [
-    // ── 逆推 1 (0 - 7.5s) ─────────────────────────────────────────────────────
+    // ── 逆推 1 (0.0 - 20.8s) ──────────────────────────────────────────────────
     {
       id: "clip-1-read",
       stepNo: 1,
       title: "審題定目標：∠ADE 即 ∠ADB",
       phase: "setup",
       phaseLabel: "逆推 1",
-      duration: 7.5,
+      duration: 20.8,
+      audioSrc: "/audio/dse-2026-p2-q38/clip-1-read.mp3",
       baseDimOpacity: 0.72,
       camera: { label: "逆推 · 全圖總覽" },
       actions: [
@@ -95,8 +96,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           b: "B",
           tone: "given",
           parallelCount: 1,
-          start: 1.5,
-          end: 2.5,
+          start: 5.8,
+          end: 7.2,
           linger: true,
         },
         {
@@ -106,8 +107,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           b: "T",
           tone: "given",
           parallelCount: 1,
-          start: 1.8,
-          end: 2.8,
+          start: 6.4,
+          end: 7.8,
           linger: true,
         },
         {
@@ -120,8 +121,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 18,
           label: "85°",
           labelOffset: [-6, -12],
-          start: 2.6,
-          end: 3.6,
+          start: 8.4,
+          end: 9.8,
           linger: true,
         },
         {
@@ -134,8 +135,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 42,
           label: "23°",
           labelOffset: [-6, -2],
-          start: 3.0,
-          end: 4.0,
+          start: 9.6,
+          end: 11.0,
           linger: true,
         },
         {
@@ -144,8 +145,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           a: "A",
           b: "D",
           tone: "target",
-          start: 4.4,
-          end: 5.3,
+          start: 12.0,
+          end: 13.4,
           linger: true,
         },
         {
@@ -154,8 +155,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           a: "D",
           b: "B",
           tone: "target",
-          start: 5.0,
-          end: 6.0,
+          start: 13.4,
+          end: 15.0,
           linger: true,
         },
         {
@@ -168,21 +169,21 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 22,
           label: "?",
           labelOffset: [10, 6],
-          start: 5.6,
-          end: 6.8,
+          start: 16.0,
+          end: 18.2,
           linger: true,
         },
       ],
       narration: [
         { id: "n1-0", at: 0.0, text: "今題分兩半做：我哋先做「逆推」，由目標倒推搵解題路線。" },
-        { id: "n1-1", at: 1.8, text: "先睇清已知：AB 平行切線 TC，仲有 85° 同 23°。" },
-        { id: "n1-2", at: 4.2, text: "目標係 ∠ADE；因為點 E 喺 BD 上面，" },
-        { id: "n1-3", at: 5.6, text: "所以 ∠ADE 伸長睇，就係對住弧 AB 嘅圓周角 ∠ADB。" },
+        { id: "n1-1", at: 5.12, text: "先睇清已知：AB 平行切線 TC，仲有 85° 同 23°。" },
+        { id: "n1-2", at: 11.78, text: "目標係 ∠ADE；因為點 E 喺 BD 上面，" },
+        { id: "n1-3", at: 15.6, text: "所以 ∠ADE 伸長睇，就係對住弧 AB 嘅圓周角 ∠ADB。" },
       ],
       formulas: [
         {
           id: "f1-1",
-          at: 5.2,
+          at: 16.5,
           latex: "\\angle ADE = \\angle ADB",
           reasonZh: "點 E 在弦 BD 上",
           reasonEn: "E lies on chord BD",
@@ -190,14 +191,15 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── 逆推 2 (7.5 - 18.0s) + PAUSE CHECKPOINT ───────────────────────────────
+    // ── 逆推 2 (20.8 - 50.5s) + PAUSE CHECKPOINT ──────────────────────────────
     {
       id: "clip-2-aux-bc",
       stepNo: 2,
       title: "點解連弦 BC：把目標角搬去 ∠ACB",
       phase: "setup",
       phaseLabel: "逆推 2",
-      duration: 10.5,
+      duration: 29.7,
+      audioSrc: "/audio/dse-2026-p2-q38/clip-2-aux-bc.mp3",
       baseDimOpacity: 0.45,
       camera: { points: ["A", "B", "C", "D", "O"], pad: 36, label: "逆推 · 聚焦圓內接圖形" },
       carryForward: [
@@ -227,8 +229,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       theorems: [
         {
           id: "th-2-same-seg",
-          start: 4.5,
-          end: 10.5,
+          start: 15.5,
+          end: 29.7,
           tone: "target",
           zh: "同弓形內的圓周角",
           en: "∠s in the same segment",
@@ -243,8 +245,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           style: "dashed",
           tone: "aux",
           penTip: true,
-          start: 1.5,
-          end: 3.1,
+          start: 5.6,
+          end: 8.2,
           linger: true,
         },
         {
@@ -255,8 +257,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           to: "A",
           tone: "target",
           strokeWidth: 3.0,
-          start: 3.2,
-          end: 4.5,
+          start: 11.8,
+          end: 14.5,
           linger: true,
         },
         {
@@ -266,8 +268,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           tone: "aux",
           opacity: 0.14,
           strokeOutline: false,
-          start: 2.8,
-          end: 4.6,
+          start: 9.2,
+          end: 11.4,
           linger: true,
         },
         {
@@ -279,27 +281,27 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           curveLift: -28,
           label: "?",
           stampTarget: true,
-          start: 4.6,
-          end: 6.9,
+          start: 15.8,
+          end: 19.4,
           linger: true,
         },
       ],
       narration: [
         { id: "n2-1", at: 0.0, text: "但 ∠ADB 暫時未連過去條切線 TC，點算？" },
-        { id: "n2-2", at: 1.4, text: "既然 C 係切點，我哋由 B 畫條輔助弦去 C 連起佢。" },
-        { id: "n2-3", at: 3.4, text: "畫完即刻見到：∠ADB 同 ∠ACB 對住同一條弧 AB，" },
-        { id: "n2-4", at: 5.4, text: "用同弓形內的圓周角，改搵 ∠ACB 就等於答案！" },
+        { id: "n2-2", at: 4.44, text: "既然 C 係切點，我哋由 B 畫條輔助弦去 C 連起佢。" },
+        { id: "n2-3", at: 9.16, text: "畫完即刻見到：∠ADB 同 ∠ACB 對住同一條弧 AB，" },
+        { id: "n2-4", at: 15.52, text: "用同弓形內的圓周角，改搵 ∠ACB 就等於答案！" },
         {
           id: "n2-5",
-          at: 7.4,
+          at: 20.96,
           text: "停一停考下你：目標已經搬入 △ABC，想計頂角 ∠ACB，你直接喺左圖點選仲差邊兩隻角？",
         },
       ],
       formulas: [
-        { id: "f2-1", at: 1.8, latex: "\\text{連輔助弦 } BC" },
+        { id: "f2-1", at: 6.2, latex: "\\text{連輔助弦 } BC" },
         {
           id: "f2-2",
-          at: 4.8,
+          at: 16.2,
           latex: "\\angle ADB = \\angle ACB",
           reasonZh: "同弓形內的圓周角",
           reasonEn: "∠s in the same segment",
@@ -308,7 +310,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       checkpoint: {
         kind: "pick-angles",
         id: "cp-tri-abc",
-        askAt: 7.4,
+        askAt: 20.96,
         prompt: "喺左圖點選 △ABC 仲差嘅 2 隻角：",
         requiredCount: 2,
         stageHint: "直接喺圖上點選 2 隻角",
@@ -376,14 +378,15 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       },
     },
 
-    // ── 逆推 3 (16.0 - 25.5s) ─────────────────────────────────────────────────
+    // ── 逆推 3 (50.5 - 75.3s) ─────────────────────────────────────────────────
     {
       id: "clip-3-paths",
       stepNo: 3,
       title: "雙路匯合：內錯角＋交錯弓形指向 ∠TCE",
       phase: "setup",
       phaseLabel: "逆推 3",
-      duration: 9.5,
+      duration: 24.8,
+      audioSrc: "/audio/dse-2026-p2-q38/clip-3-paths.mp3",
       baseDimOpacity: 0.4,
       camera: { label: "逆推 · 匯合 ∠TCE" },
       carryForward: [
@@ -415,25 +418,25 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       theorems: [
         {
           id: "th-3-alt",
-          start: 2.0,
-          end: 5.2,
+          start: 7.5,
+          end: 14.7,
           tone: "bridge",
           zh: "內錯角，AB // TC",
           en: "alt. ∠s, AB // TC",
         },
         {
           id: "th-3-alt-seg",
-          start: 5.2,
-          end: 9.5,
+          start: 14.8,
+          end: 24.8,
           tone: "aux",
           zh: "交錯弓形的圓周角",
           en: "∠ in alt. segment",
         },
       ],
       actions: [
-        { id: "c3-z-ab", kind: "draw-segment", a: "A", b: "B", tone: "given", parallelCount: 1, start: 0.7, end: 1.6, linger: true },
-        { id: "c3-z-ac", kind: "draw-segment", a: "A", b: "C", tone: "bridge", start: 1.2, end: 2.1, linger: true },
-        { id: "c3-z-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", parallelCount: 1, start: 1.6, end: 2.5, linger: true },
+        { id: "c3-z-ab", kind: "draw-segment", a: "A", b: "B", tone: "given", parallelCount: 1, start: 4.6, end: 6.0, linger: true },
+        { id: "c3-z-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", parallelCount: 1, start: 5.4, end: 6.8, linger: true },
+        { id: "c3-z-ac", kind: "draw-segment", a: "A", b: "C", tone: "bridge", start: 6.6, end: 8.2, linger: true },
         {
           id: "c3-glide-bac-tce",
           kind: "glide-angle",
@@ -442,8 +445,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           tone: "bridge",
           doubleArc: true,
           curveLift: -32,
-          start: 2.3,
-          end: 4.6,
+          start: 10.5,
+          end: 13.8,
           linger: true,
         },
         {
@@ -454,29 +457,29 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           tone: "aux",
           curveLift: 36,
           stampTarget: true,
-          start: 5.3,
-          end: 7.9,
+          start: 19.6,
+          end: 22.8,
           linger: true,
         },
       ],
       narration: [
         { id: "n3-1", at: 0.0, text: "好，咁點搵呢兩隻角呢？原來兩隻都指去同一個位。" },
-        { id: "n3-2", at: 1.4, text: "先睇第一隻：由 AB // TC，沿截線 AC 望 Z 字形內錯角，" },
-        { id: "n3-3", at: 3.2, text: "∠BAC 就等於下面切線夾出嚟嘅 ∠TCE。" },
-        { id: "n3-4", at: 5.2, text: "跟住睇埋 ∠ABC：對返切線 TC 同弦 AC 嘅交錯弓形，" },
-        { id: "n3-5", at: 7.3, text: "佢又係等於 ∠TCE！只要集中計到 ∠TCE 就搞掂。" },
+        { id: "n3-2", at: 3.92, text: "先睇第一隻：由 AB // TC，沿截線 AC 望 Z 字形內錯角，" },
+        { id: "n3-3", at: 10.47, text: "∠BAC 就等於下面切線夾出嚟嘅 ∠TCE。" },
+        { id: "n3-4", at: 14.77, text: "跟住睇埋 ∠ABC：對返切線 TC 同弦 AC 嘅交錯弓形，" },
+        { id: "n3-5", at: 20.27, text: "佢又係等於 ∠TCE！只要集中計到 ∠TCE 就搞掂。" },
       ],
       formulas: [
         {
           id: "f3-1",
-          at: 2.6,
+          at: 11.2,
           latex: "\\angle BAC = \\angle TCE",
           reasonZh: "內錯角，AB // TC",
           reasonEn: "alt. ∠s, AB // TC",
         },
         {
           id: "f3-2",
-          at: 6.0,
+          at: 20.3,
           latex: "\\angle ABC = \\angle TCE",
           reasonZh: "交錯弓形的圓周角",
           reasonEn: "∠ in alt. segment",
@@ -484,14 +487,15 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── 順推 1 (25.5 - 37.5s) ── ZOOM IN ON △CET ─────────────────────────────
+    // ── 順推 1 (75.3 - 100.8s) ── ZOOM IN ON △CET ─────────────────────────────
     {
       id: "clip-4-solve-cet",
       stepNo: 4,
       title: "推進 △CET：兩步算出 ∠TCE = 62°",
       phase: "solve",
       phaseLabel: "順推 1",
-      duration: 12.0,
+      duration: 25.5,
+      audioSrc: "/audio/dse-2026-p2-q38/clip-4-solve-cet.mp3",
       baseDimOpacity: 0.14,
       camera: { points: ["C", "E", "T"], pad: 46, label: "順推 · 聚焦右下 △CET" },
       carryForward: [
@@ -501,26 +505,26 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       theorems: [
         {
           id: "th-4-adj",
-          start: 3.6,
-          end: 7.4,
+          start: 9.8,
+          end: 18.6,
           tone: "derived",
           zh: "直線上的鄰角",
           en: "adj. ∠s on st. line",
         },
         {
           id: "th-4-tri",
-          start: 7.4,
-          end: 12.0,
+          start: 18.7,
+          end: 25.5,
           tone: "bridge",
           zh: "三角形內角和",
           en: "∠ sum of △",
         },
       ],
       actions: [
-        { id: "c4-poly", kind: "poly-fill", points: ["C", "E", "T"], tone: "derived", opacity: 0.12, start: 1.0, end: 2.5, linger: true },
-        { id: "c4-edge-ec", kind: "draw-segment", a: "E", b: "C", tone: "given", start: 1.2, end: 2.1, linger: true },
-        { id: "c4-edge-et", kind: "draw-segment", a: "E", b: "T", tone: "given", start: 1.5, end: 2.4, linger: true },
-        { id: "c4-edge-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", start: 1.8, end: 2.7, linger: true },
+        { id: "c4-poly", kind: "poly-fill", points: ["C", "E", "T"], tone: "derived", opacity: 0.12, start: 4.5, end: 6.5, linger: true },
+        { id: "c4-edge-ec", kind: "draw-segment", a: "E", b: "C", tone: "given", start: 5.0, end: 6.2, linger: true },
+        { id: "c4-edge-et", kind: "draw-segment", a: "E", b: "T", tone: "given", start: 5.5, end: 6.7, linger: true },
+        { id: "c4-edge-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", start: 6.0, end: 7.2, linger: true },
         {
           id: "c4-sweep-95",
           kind: "sweep-angle",
@@ -531,8 +535,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 24,
           label: "95°",
           labelOffset: [4, 2],
-          start: 3.8,
-          end: 6.0,
+          start: 13.4,
+          end: 16.5,
           linger: true,
         },
         {
@@ -545,29 +549,29 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           radius: 30,
           label: "62°",
           labelOffset: [6, 2],
-          start: 7.5,
-          end: 10.3,
+          start: 19.8,
+          end: 23.4,
           linger: true,
         },
       ],
       narration: [
         { id: "n4-0", at: 0.0, text: "路線搵齊啦！而家正式進入「順推」，開始動手計數。" },
-        { id: "n4-1", at: 1.8, text: "暫時唔理上面啲線，集中望實右下角 △CET。" },
-        { id: "n4-2", at: 3.5, text: "A、E、C 係一直線，用直線上的鄰角：" },
-        { id: "n4-3", at: 4.9, text: "180° 減 85°，即刻得到入面呢隻 ∠CET = 95°。" },
-        { id: "n4-4", at: 7.4, text: "再用三角形內角和減走埋 23°，順利算出 ∠TCE = 62°。" },
+        { id: "n4-1", at: 4.26, text: "暫時唔理上面啲線，集中望實右下角 △CET。" },
+        { id: "n4-2", at: 8.76, text: "A、E、C 係一直線，用直線上的鄰角：" },
+        { id: "n4-3", at: 12.83, text: "180° 減 85°，即刻得到入面呢隻 ∠CET = 95°。" },
+        { id: "n4-4", at: 18.67, text: "再用三角形內角和減走埋 23°，順利算出 ∠TCE = 62°。" },
       ],
       formulas: [
         {
           id: "f4-1",
-          at: 4.2,
+          at: 13.8,
           latex: "\\angle CET = 180^{\\circ} - 85^{\\circ} = 95^{\\circ}",
           reasonZh: "直線上的鄰角",
           reasonEn: "adj. ∠s on st. line",
         },
         {
           id: "f4-2",
-          at: 8.2,
+          at: 20.5,
           latex: "\\angle TCE = 180^{\\circ} - 95^{\\circ} - 23^{\\circ} = 62^{\\circ}",
           reasonZh: "三角形內角和",
           reasonEn: "∠ sum of △",
@@ -575,14 +579,15 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── 順推 2 (37.5 - 46.5s) ── DOUBLE 62° GLIDE BACK ────────────────────────
+    // ── 順推 2 (100.8 - 116.5s) ── DOUBLE 62° GLIDE BACK ──────────────────────
     {
       id: "clip-5-glide-62",
       stepNo: 5,
       title: "把 62° 雙路搬返入 △ABC",
       phase: "solve",
       phaseLabel: "順推 2",
-      duration: 9.0,
+      duration: 15.7,
+      audioSrc: "/audio/dse-2026-p2-q38/clip-5-glide-62.mp3",
       baseDimOpacity: 0.55,
       camera: { label: "順推 · 雙路搬角" },
       carryForward: [
@@ -592,24 +597,24 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       theorems: [
         {
           id: "th-5-alt",
-          start: 1.5,
-          end: 4.8,
+          start: 5.3,
+          end: 10.3,
           tone: "derived",
           zh: "內錯角，AB // TC",
           en: "alt. ∠s, AB // TC",
         },
         {
           id: "th-5-alt-seg",
-          start: 4.8,
-          end: 9.0,
+          start: 10.3,
+          end: 15.7,
           tone: "derived",
           zh: "交錯弓形的圓周角",
           en: "∠ in alt. segment",
         },
       ],
       actions: [
-        { id: "c5-ab", kind: "draw-segment", a: "A", b: "B", tone: "given", parallelCount: 1, start: 0.4, end: 1.2, linger: true },
-        { id: "c5-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", parallelCount: 1, start: 0.6, end: 1.4, linger: true },
+        { id: "c5-ab", kind: "draw-segment", a: "A", b: "B", tone: "given", parallelCount: 1, start: 1.5, end: 2.8, linger: true },
+        { id: "c5-ct", kind: "draw-segment", a: "C", b: "T", tone: "given", parallelCount: 1, start: 2.0, end: 3.3, linger: true },
         {
           id: "c5-glide-bac",
           kind: "glide-angle",
@@ -620,8 +625,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           curveLift: 34,
           label: "62°",
           stampTarget: true,
-          start: 1.7,
-          end: 4.6,
+          start: 5.8,
+          end: 9.2,
           linger: true,
         },
         {
@@ -633,27 +638,27 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           curveLift: -38,
           label: "62°",
           stampTarget: true,
-          start: 4.9,
-          end: 7.9,
+          start: 11.0,
+          end: 14.6,
           linger: true,
         },
       ],
       narration: [
         { id: "n5-1", at: 0.0, text: "拎住呢個 62°，我哋一步一步搬返入去 △ABC：" },
-        { id: "n5-2", at: 1.5, text: "第一，靠平行線內錯角，將 62° 搬上去 ∠BAC。" },
-        { id: "n5-3", at: 4.8, text: "第二，靠交錯弓形的圓周角，將 62° 再搬過去 ∠ABC！" },
+        { id: "n5-2", at: 5.3, text: "第一，靠平行線內錯角，將 62° 搬上去 ∠BAC。" },
+        { id: "n5-3", at: 10.35, text: "第二，靠交錯弓形的圓周角，將 62° 再搬過去 ∠ABC！" },
       ],
       formulas: [
         {
           id: "f5-1",
-          at: 2.6,
+          at: 6.5,
           latex: "\\angle BAC = \\angle TCE = 62^{\\circ}",
           reasonZh: "內錯角，AB // TC",
           reasonEn: "alt. ∠s, AB // TC",
         },
         {
           id: "f5-2",
-          at: 5.8,
+          at: 11.8,
           latex: "\\angle ABC = \\angle TCE = 62^{\\circ}",
           reasonZh: "交錯弓形的圓周角",
           reasonEn: "∠ in alt. segment",
@@ -661,14 +666,15 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── 順推 3 (46.5 - 56.0s) ── FINAL 56° GLIDE BACK TO TARGET ───────────────
+    // ── 順推 3 (116.5 - 136.4s) ── FINAL 56° GLIDE BACK TO TARGET ─────────────
     {
       id: "clip-6-final",
       stepNo: 6,
       title: "計出 ∠ACB = 56° 並搬回目標 ∠ADE",
       phase: "solve",
       phaseLabel: "順推 3",
-      duration: 9.5,
+      duration: 19.9,
+      audioSrc: "/audio/dse-2026-p2-q38/clip-6-final.mp3",
       baseDimOpacity: 0.65,
       camera: { points: ["A", "B", "C", "D", "O"], pad: 34, label: "順推 · 目標回傳" },
       carryForward: [
@@ -679,16 +685,16 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       theorems: [
         {
           id: "th-6-tri",
-          start: 1.4,
-          end: 4.9,
+          start: 2.2,
+          end: 11.7,
           tone: "derived",
           zh: "三角形內角和",
           en: "∠ sum of △",
         },
         {
           id: "th-6-same-seg",
-          start: 4.9,
-          end: 9.5,
+          start: 11.8,
+          end: 19.9,
           tone: "target",
           zh: "同弓形內的圓周角",
           en: "∠s in the same segment",
@@ -696,7 +702,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
       revealChoiceAtEnd: "B",
       actions: [
-        { id: "c6-tri", kind: "poly-fill", points: ["A", "B", "C"], tone: "derived", opacity: 0.14, start: 0.3, end: 2.0, linger: true },
+        { id: "c6-tri", kind: "poly-fill", points: ["A", "B", "C"], tone: "derived", opacity: 0.14, start: 0.5, end: 2.6, linger: true },
         {
           id: "c6-sweep-56",
           kind: "sweep-angle",
@@ -706,8 +712,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           tone: "target",
           radius: 30,
           label: "56°",
-          start: 1.5,
-          end: 4.0,
+          start: 6.4,
+          end: 10.0,
           linger: true,
         },
         {
@@ -718,8 +724,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           to: "A",
           tone: "target",
           strokeWidth: 3.0,
-          start: 4.2,
-          end: 5.8,
+          start: 12.0,
+          end: 14.0,
           linger: true,
         },
         {
@@ -732,28 +738,28 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           label: "56°",
           labelOffset: [4, 2],
           stampTarget: true,
-          start: 5.0,
-          end: 7.5,
+          start: 13.6,
+          end: 17.0,
           linger: true,
         },
       ],
       narration: [
         { id: "n6-1", at: 0.0, text: "最後望實 △ABC，三隻角加埋等於 180°：" },
-        { id: "n6-2", at: 1.5, text: "180° 減 62° 再減 62°，即得頂角 ∠ACB = 56°。" },
-        { id: "n6-3", at: 4.8, text: "再由一開始嘅同弓形內的圓周角，將 56° 搬返去 ∠ADE，" },
-        { id: "n6-4", at: 7.4, text: "答案就係 B，成題解完！" },
+        { id: "n6-2", at: 5.39, text: "180° 減 62° 再減 62°，即得頂角 ∠ACB = 56°。" },
+        { id: "n6-3", at: 11.78, text: "再由一開始嘅同弓形內的圓周角，將 56° 搬返去 ∠ADE，" },
+        { id: "n6-4", at: 17.73, text: "答案就係 B，成題解完！" },
       ],
       formulas: [
         {
           id: "f6-1",
-          at: 2.0,
+          at: 6.8,
           latex: "\\angle ACB = 180^{\\circ} - 62^{\\circ} - 62^{\\circ} = 56^{\\circ}",
           reasonZh: "三角形內角和",
           reasonEn: "∠ sum of △",
         },
         {
           id: "f6-2",
-          at: 5.4,
+          at: 14.5,
           latex: "\\angle ADE = \\angle ACB = 56^{\\circ}\\;\\text{（選 B）}",
           reasonZh: "同弓形內的圓周角",
           reasonEn: "∠s in the same segment",

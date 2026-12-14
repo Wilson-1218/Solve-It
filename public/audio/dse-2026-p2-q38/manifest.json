@@ -1,0 +1,213 @@
+{
+  "lessonId": "dse-2026-p2-q38",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（M)",
+  "speed": 1.14,
+  "generatedAt": "2026-12-14T18:53:27.754Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2026-p2-q38/clip-1-read.mp3",
+      "durationSec": 20.74,
+      "audioBytes": 167316,
+      "usageCharacters": 216,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.72,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推搵解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.12,
+          "endSec": 11.33,
+          "speech": "先睇清已知：A B 平行切線 T C，仲有 八十五度 同 二十三度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 11.78,
+          "endSec": 15.2,
+          "speech": "目標係 角 A D E；因為點 E 喺 B D 上面，"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 15.6,
+          "endSec": 20.59,
+          "speech": "所以 角 A D E 伸長睇，就係對住弧 A B 嘅圓周角 角 A D B。"
+        }
+      ]
+    },
+    "clip-2-aux-bc": {
+      "audioSrc": "/audio/dse-2026-p2-q38/clip-2-aux-bc.mp3",
+      "durationSec": 29.63,
+      "audioBytes": 238452,
+      "usageCharacters": 298,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 4.04,
+          "speech": "但 角 A D B 暫時未連過去條切線 T C，點算？"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 4.44,
+          "endSec": 8.76,
+          "speech": "既然 C 係切點，我哋由 B 畫條輔助弦去 C 連起佢。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 9.16,
+          "endSec": 15.12,
+          "speech": "畫完即刻見到：角 A D B 同 角 A C B 對住同一條弧 A B，"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 15.52,
+          "endSec": 20.5,
+          "speech": "用同弓形內的圓周角，改搵 角 A C B 就等於答案！"
+        },
+        {
+          "id": "n2-5",
+          "startSec": 20.96,
+          "endSec": 29.47,
+          "speech": "停一停考下你：目標已經搬入 三角形 A B C，想計頂角 角 A C B，你直接喺左圖點選仲差邊兩隻角？"
+        }
+      ]
+    },
+    "clip-3-paths": {
+      "audioSrc": "/audio/dse-2026-p2-q38/clip-3-paths.mp3",
+      "durationSec": 24.7,
+      "audioBytes": 198996,
+      "usageCharacters": 270,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "好，咁點搵呢兩隻角呢？原來兩隻都指去同一個位。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 3.92,
+          "endSec": 10.07,
+          "speech": "先睇第一隻：由 A B 平行 T C，沿截線 A C 望 Z 字形內錯角，"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 10.47,
+          "endSec": 14.33,
+          "speech": "角 B A C 就等於下面切線夾出嚟嘅 角 T C E。"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 14.77,
+          "endSec": 19.87,
+          "speech": "跟住睇埋 角 A B C：對返切線 T C 同弦 A C 嘅交錯弓形，"
+        },
+        {
+          "id": "n3-5",
+          "startSec": 20.27,
+          "endSec": 24.55,
+          "speech": "佢又係等於 角 T C E！只要集中計到 角 T C E 就搞掂。"
+        }
+      ]
+    },
+    "clip-4-solve-cet": {
+      "audioSrc": "/audio/dse-2026-p2-q38/clip-4-solve-cet.mp3",
+      "durationSec": 25.42,
+      "audioBytes": 204756,
+      "usageCharacters": 275,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.86,
+          "speech": "路線搵齊啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.26,
+          "endSec": 8.3,
+          "speech": "暫時唔理上面啲線，集中望實右下角 三角形 C E T。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 8.76,
+          "endSec": 12.43,
+          "speech": "A、E、C 係一直線，用直線上的鄰角："
+        },
+        {
+          "id": "n4-3",
+          "startSec": 12.83,
+          "endSec": 18.27,
+          "speech": "一百八十度 減 八十五度，即刻得到入面呢隻 角 C E T 等於 九十五度。"
+        },
+        {
+          "id": "n4-4",
+          "startSec": 18.67,
+          "endSec": 25.27,
+          "speech": "再用三角形內角和減走埋 二十三度，順利算出 角 T C E 等於 六十二度。"
+        }
+      ]
+    },
+    "clip-5-glide-62": {
+      "audioSrc": "/audio/dse-2026-p2-q38/clip-5-glide-62.mp3",
+      "durationSec": 15.66,
+      "audioBytes": 126708,
+      "usageCharacters": 170,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 4.9,
+          "speech": "拎住呢個 六十二度，我哋一步一步搬返入去 三角形 A B C："
+        },
+        {
+          "id": "n5-2",
+          "startSec": 5.3,
+          "endSec": 9.95,
+          "speech": "第一，靠平行線內錯角，將 六十二度 搬上去 角 B A C。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 10.35,
+          "endSec": 15.52,
+          "speech": "第二，靠交錯弓形的圓周角，將 六十二度 再搬過去 角 A B C！"
+        }
+      ]
+    },
+    "clip-6-final": {
+      "audioSrc": "/audio/dse-2026-p2-q38/clip-6-final.mp3",
+      "durationSec": 19.8,
+      "audioBytes": 159828,
+      "usageCharacters": 218,
+      "cues": [
+        {
+          "id": "n6-1",
+          "startSec": 0,
+          "endSec": 4.99,
+          "speech": "最後望實 三角形 A B C，三隻角加埋等於 一百八十度："
+        },
+        {
+          "id": "n6-2",
+          "startSec": 5.39,
+          "endSec": 11.35,
+          "speech": "一百八十度 減 六十二度 再減 六十二度，即得頂角 角 A C B 等於 五十六度。"
+        },
+        {
+          "id": "n6-3",
+          "startSec": 11.78,
+          "endSec": 17.33,
+          "speech": "再由一開始嘅同弓形內的圓周角，將 五十六度 搬返去 角 A D E，"
+        },
+        {
+          "id": "n6-4",
+          "startSec": 17.73,
+          "endSec": 19.65,
+          "speech": "答案就係 B，成題解完！"
+        }
+      ]
+    }
+  }
+}

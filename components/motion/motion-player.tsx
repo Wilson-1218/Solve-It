@@ -214,7 +214,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   );
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
+    <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-slate-950 text-slate-100">
       {/* ── Top Bar (~44px) ────────────────────────────────────────────────── */}
       <header className="flex h-11 shrink-0 items-center justify-between border-b border-slate-800/90 bg-slate-900/90 px-4">
         <div className="flex items-center gap-3">

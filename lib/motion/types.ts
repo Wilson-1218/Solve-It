@@ -1,0 +1,219 @@
+import type { LabPoint2D } from "@/lib/lab/figure-render.mjs";
+
+export type MotionTone =
+  | "given"      // Sky blue (#38bdf8) - question givens
+  | "target"     // Coral rose (#fb7185) - target to find
+  | "aux"        // Emerald (#34d399) - auxiliary construction
+  | "bridge"     // Amber (#fbbf24) - bridge / intermediate reasoning
+  | "derived";   // Violet (#c084fc) - computed / proved result
+
+export type MotionCameraSpec = {
+  /** Point IDs to frame during this clip; omits to fit full diagram */
+  points?: string[];
+  /** Extra SVG unit padding around focus bounding box */
+  pad?: number;
+  /** Semantic camera badge shown on stage */
+  label?: string;
+};
+
+export type MotionActionBase = {
+  id: string;
+  /** Clip-local start time (seconds) */
+  start: number;
+  /** Clip-local end time (seconds) */
+  end: number;
+  tone: MotionTone;
+  /** Remain dimly or brightly visible for remainder of this clip after `end` */
+  linger?: boolean;
+};
+
+export type DrawSegmentAction = MotionActionBase & {
+  kind: "draw-segment";
+  a: string;
+  b: string;
+  style?: "solid" | "dashed";
+  strokeWidth?: number;
+  parallelCount?: 1 | 2;
+  /** Show glowing pen dot at tip while drawing */
+  penTip?: boolean;
+};
+
+export type ArcGlowAction = MotionActionBase & {
+  kind: "arc-glow";
+  centerId: string;
+  from: string;
+  to: string;
+  via?: string;
+  strokeWidth?: number;
+};
+
+export type PolyFillAction = MotionActionBase & {
+  kind: "poly-fill";
+  points: string[];
+  opacity?: number;
+  strokeOutline?: boolean;
+};
+
+export type SweepAngleAction = MotionActionBase & {
+  kind: "sweep-angle";
+  vertex: string;
+  arm1: string;
+  arm2: string;
+  radius?: number;
+  doubleArc?: boolean;
+  label?: string;
+  labelOffset?: [number, number];
+};
+
+export type GlideAngleAction = MotionActionBase & {
+  kind: "glide-angle";
+  from: { vertex: string; arm1: string; arm2: string; radius?: number };
+  to: { vertex: string; arm1: string; arm2: string; radius?: number };
+  doubleArc?: boolean;
+  /** Perpendicular curve lift in SVG units (+ or -) */
+  curveLift?: number;
+  label?: string;
+  labelOffset?: [number, number];
+  /** Keep glowing arc + label stamped on target after arrival */
+  stampTarget?: boolean;
+};
+
+export type MotionAction =
+  | DrawSegmentAction
+  | ArcGlowAction
+  | PolyFillAction
+  | SweepAngleAction
+  | GlideAngleAction;
+
+export type NarrationCue = {
+  id: string;
+  /** Clip-local time when this phrase starts being spoken */
+  at: number;
+  text: string;
+  /** Optional KaTeX inline expression rendered cleanly alongside prose */
+  mathHint?: string;
+};
+
+export type FormulaCue = {
+  id: string;
+  /** Clip-local time when this math line reveals */
+  at: number;
+  latex: string;
+  reason?: string;
+};
+
+export type MotionCheckpoint = {
+  id: string;
+  prompt: string;
+  options: Array<{
+    id: string;
+    label: string;
+    correct: boolean;
+    feedback: string;
+  }>;
+  solvedSummary: string;
+};
+
+export type PersistentStamp =
+  | {
+      kind: "segment";
+      id: string;
+      a: string;
+      b: string;
+      style?: "solid" | "dashed";
+      tone: MotionTone;
+    }
+  | {
+      kind: "angle";
+      id: string;
+      vertex: string;
+      arm1: string;
+      arm2: string;
+      radius?: number;
+      doubleArc?: boolean;
+      tone: MotionTone;
+      label: string;
+      labelOffset?: [number, number];
+    };
+
+export type MotionClip = {
+  id: string;
+  stepNo: number;
+  title: string;
+  phase: "setup" | "solve";
+  phaseLabel: string;
+  duration: number;
+  /** Opacity of base exam figure lines (0.14..1.0) so non-active clutter recedes */
+  baseDimOpacity: number;
+  camera?: MotionCameraSpec;
+  /** Facts/constructions already established BEFORE this clip starts */
+  carryForward?: PersistentStamp[];
+  actions: MotionAction[];
+  narration: NarrationCue[];
+  formulas: FormulaCue[];
+  checkpoint?: MotionCheckpoint;
+  /** Highlight MC choice letter when revealed (e.g., "B") */
+  revealChoiceAtEnd?: string;
+};
+
+export type CompiledCircle = {
+  id: string;
+  centerId: string;
+  cx: number;
+  cy: number;
+  r: number;
+};
+
+export type CompiledSegment = {
+  id: string;
+  a: string;
+  b: string;
+  dashed: boolean;
+};
+
+export type CompiledLabel = {
+  pointId: string;
+  text: string;
+  x: number;
+  y: number;
+};
+
+export type ViewBoxRect = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+
+export type CompiledMotionScene = {
+  points: Record<string, LabPoint2D>;
+  circles: CompiledCircle[];
+  segments: CompiledSegment[];
+  labels: CompiledLabel[];
+  fullViewBox: ViewBoxRect;
+};
+
+export type MotionLesson = {
+  id: string;
+  questionId: string;
+  code: string;
+  title: string;
+  voiceStyle: string;
+  stemZh: string;
+  stemEn: string;
+  choices: Array<{ label: string; text: string }>;
+  answer: string;
+  /** SimpleDiagram ops array compiled via applyOps(emptyDiagram(), baseOps) */
+  baseOps: Array<Record<string, unknown>>;
+  /** Optional explicit vertex highlight map for hovering given clauses */
+  givenHighlights?: Record<
+    string,
+    {
+      label: string;
+      segments?: Array<[string, string]>;
+      circles?: string[];
+      angles?: Array<{ vertex: string; arm1: string; arm2: string; text?: string }>;
+    }
+  >;
+  clips: MotionClip[];
+};

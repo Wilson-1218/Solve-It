@@ -55,6 +55,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   const [wrongOptionByCp, setWrongOptionByCp] = useState<Record<string, string | null>>({});
   const [pausedCheckpointId, setPausedCheckpointId] = useState<string | null>(null);
   const [askAiOpen, setAskAiOpen] = useState(false);
+  const [stemLang, setStemLang] = useState<"en-q-zh-exp" | "zh-HK">("en-q-zh-exp");
 
   const resolved = useMemo(
     () => resolveClipAtGlobalTime(lesson.clips, globalTime),
@@ -197,6 +198,14 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     </button>
   );
 
+  const activeTheorem = useMemo(
+    () =>
+      (clip.theorems || []).find(
+        (th) => localTime >= th.start && localTime <= th.end,
+      ) || null,
+    [clip.theorems, localTime],
+  );
+
   const aiContextSnapshot = useMemo(
     () => ({
       questionId: lesson.questionId,
@@ -205,12 +214,13 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
       clipTitle: clip.title,
       timestampSec: Number(globalTime.toFixed(1)),
       activeSpokenLine: clip.narration[activeNarrationIdx]?.text || "",
+      activeTheorem: activeTheorem ? `${activeTheorem.zh} (${activeTheorem.en})` : null,
       revealedFormulas: revealedFormulas.map((f) => f.latex),
       carriedFacts: (clip.carryForward || []).map((s) =>
         s.kind === "segment" ? `aux segment ${s.a}${s.b}` : `${s.vertex}:${s.label}`,
       ),
     }),
-    [lesson.questionId, lesson.clips.length, clip, globalTime, activeNarrationIdx, revealedFormulas],
+    [lesson.questionId, lesson.clips.length, clip, globalTime, activeNarrationIdx, activeTheorem, revealedFormulas],
   );
 
   return (
@@ -228,13 +238,37 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
           <h1 className="text-sm font-bold text-white">
             {lesson.code} · {lesson.title}
           </h1>
-          <span className="hidden items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 md:inline-flex">
+          <span className="hidden items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 xl:inline-flex">
             <Volume2 className="size-3 text-emerald-400" />
-            待接粵語聲軌（現由擬真時鐘驅動）
+            粵語主力講解 ＋ 中英雙語定理
           </span>
         </div>
 
         <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 text-[11px]">
+            <button
+              type="button"
+              data-testid="play-lang-en-q"
+              onClick={() => setStemLang("en-q-zh-exp")}
+              className={cn(
+                "rounded px-2 py-0.5 font-semibold transition-colors",
+                stemLang === "en-q-zh-exp" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
+              )}
+            >
+              英題粵講
+            </button>
+            <button
+              type="button"
+              data-testid="play-lang-zh"
+              onClick={() => setStemLang("zh-HK")}
+              className={cn(
+                "rounded px-2 py-0.5 font-semibold transition-colors",
+                stemLang === "zh-HK" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
+              )}
+            >
+              全中文
+            </button>
+          </div>
           <button
             type="button"
             data-testid="play-ask-ai-btn"
@@ -258,19 +292,35 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
       {/* ── Compact Question Stem & MC Bar ─────────────────────────────────── */}
       <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-4 py-2">
-        <p className="text-[13px] leading-relaxed text-slate-200">
-          <RichMathText text="在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知" />
-          {hoverChip("AB // TC", "$AB // TC$")}
-          <RichMathText text="。若" />
-          {hoverChip("85°", "$\\angle AED = 85^{\\circ}$")}
-          <RichMathText text=" 及" />
-          {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
-          <RichMathText text="，則" />
-          {hoverChip("∠ADE", "$\\angle ADE =$", true)}
-          <span className="ml-2 text-[11px] text-slate-400">
-            （滑鼠移過藍／紅詞可即時亮圖）
-          </span>
-        </p>
+        {stemLang === "en-q-zh-exp" ? (
+          <p className="text-[13px] leading-relaxed text-slate-200">
+            <RichMathText text="In the figure, $ABCD$ is a circle. $AC$ and $BD$ intersect at $E$. $BD$ is produced to $T$ so that $TC$ is tangent to the circle. Given" />
+            {hoverChip("AB // TC", "$AB // TC$")}
+            <RichMathText text=". If" />
+            {hoverChip("85°", "$\\angle AED = 85^{\\circ}$")}
+            <RichMathText text=" and" />
+            {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
+            <RichMathText text=", then" />
+            {hoverChip("∠ADE", "$\\angle ADE =$", true)}
+            <span className="ml-2 text-[11px] text-slate-400">
+              （滑鼠移過藍／紅條件可預覽原圖）
+            </span>
+          </p>
+        ) : (
+          <p className="text-[13px] leading-relaxed text-slate-200">
+            <RichMathText text="在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知" />
+            {hoverChip("AB // TC", "$AB // TC$")}
+            <RichMathText text="。若" />
+            {hoverChip("85°", "$\\angle AED = 85^{\\circ}$")}
+            <RichMathText text=" 及" />
+            {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
+            <RichMathText text="，則" />
+            {hoverChip("∠ADE", "$\\angle ADE =$", true)}
+            <span className="ml-2 text-[11px] text-slate-400">
+              （滑鼠移過藍／紅條件可預覽原圖）
+            </span>
+          </p>
+        )}
 
         <div className="mt-1.5 grid grid-cols-4 gap-2">
           {lesson.choices.map((ch) => {
@@ -384,9 +434,14 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                       <div className="text-[14px] text-white">
                         <RichMathText text={`$${f.latex}$`} />
                       </div>
-                      {f.reason ? (
-                        <p className="mt-0.5 text-[10.5px] font-medium text-sky-300">
-                          依據：{f.reason}
+                      {f.reasonZh || f.reasonEn ? (
+                        <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[10.5px] font-medium">
+                          {f.reasonZh ? (
+                            <span className="text-sky-300">依據：{f.reasonZh}</span>
+                          ) : null}
+                          {f.reasonEn ? (
+                            <span className="font-mono text-slate-300/90">· {f.reasonEn}</span>
+                          ) : null}
                         </p>
                       ) : null}
                     </div>

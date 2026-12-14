@@ -197,6 +197,34 @@ export function MotionStage({
         </span>
       </div>
 
+      {/* Synced Bilingual Theorem Toast docked in top-right empty margin (zero diagram overlap) */}
+      {!hoverSpotlight &&
+        (() => {
+          const activeTheorem = (clip.theorems || []).find(
+            (th) => localTime >= th.start && localTime <= th.end,
+          );
+          if (!activeTheorem) return null;
+          const pal = MOTION_PALETTE[activeTheorem.tone];
+          return (
+            <div
+              key={activeTheorem.id}
+              data-testid="motion-theorem-toast"
+              className="pointer-events-none absolute top-3 right-3 z-10 max-w-[230px] rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 shadow-lg backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200"
+              style={{ borderLeftWidth: "4px", borderLeftColor: pal.stroke }}
+            >
+              <p className="text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase">
+                本步定理 · Theorem
+              </p>
+              <p className="mt-0.5 text-[13.5px] leading-snug font-bold" style={{ color: pal.stroke }}>
+                {activeTheorem.zh}
+              </p>
+              <p className="mt-0.5 font-mono text-[11.5px] leading-snug font-semibold text-slate-200">
+                {activeTheorem.en}
+              </p>
+            </div>
+          );
+        })()}
+
       {/* Color legend pill */}
       <div className="pointer-events-none absolute bottom-2.5 left-3 z-10 flex flex-wrap items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-[10.5px] text-slate-300 backdrop-blur-xs">
         <span className="inline-flex items-center gap-1">

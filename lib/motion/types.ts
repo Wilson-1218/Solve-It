@@ -99,7 +99,18 @@ export type FormulaCue = {
   /** Clip-local time when this math line reveals */
   at: number;
   latex: string;
-  reason?: string;
+  reasonZh?: string;
+  reasonEn?: string;
+};
+
+export type TheoremToastCue = {
+  id: string;
+  /** Clip-local window when this theorem card appears on top-right of canvas */
+  start: number;
+  end: number;
+  tone: MotionTone;
+  zh: string;
+  en: string;
 };
 
 export type MotionCheckpoint = {
@@ -149,6 +160,7 @@ export type MotionClip = {
   /** Facts/constructions already established BEFORE this clip starts */
   carryForward?: PersistentStamp[];
   actions: MotionAction[];
+  theorems?: TheoremToastCue[];
   narration: NarrationCue[];
   formulas: FormulaCue[];
   checkpoint?: MotionCheckpoint;

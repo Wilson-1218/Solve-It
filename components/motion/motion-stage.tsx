@@ -13,11 +13,13 @@ import {
   quadBezier,
 } from "@/lib/motion/scene-compiler";
 import type {
+  AngleHotspot,
   CompiledMotionScene,
   MotionAction,
   MotionClip,
   MotionTone,
   PersistentStamp,
+  PickAnglesCheckpoint,
   ViewBoxRect,
 } from "@/lib/motion/types";
 
@@ -28,12 +30,23 @@ export type HoverSpotlight = {
   angles?: Array<{ vertex: string; arm1: string; arm2: string; text?: string }>;
 } | null;
 
+export type InteractiveAnglePickState = {
+  checkpoint: PickAnglesCheckpoint;
+  pickedCorrectIds: string[];
+  triedWrongIds: string[];
+  hoveredId: string | null;
+  solved: boolean;
+  onHover: (id: string | null) => void;
+  onPick: (hotspot: AngleHotspot) => void;
+};
+
 type MotionStageProps = {
   scene: CompiledMotionScene;
   clips: MotionClip[];
   clipIndex: number;
   localTime: number;
   hoverSpotlight?: HoverSpotlight;
+  interactivePick?: InteractiveAnglePickState | null;
 };
 
 function chevronPath(
@@ -84,9 +97,11 @@ export function MotionStage({
   clipIndex,
   localTime,
   hoverSpotlight,
+  interactivePick,
 }: MotionStageProps) {
   const clip = clips[clipIndex] || clips[0];
   const prevClip = clipIndex > 0 ? clips[clipIndex - 1] : null;
+  const isPickActive = Boolean(interactivePick && !hoverSpotlight);
 
   const currentCamBox: ViewBoxRect = useMemo(
     () =>
@@ -171,7 +186,13 @@ export function MotionStage({
   return (
     <div
       data-testid="motion-stage"
-      className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] shadow-inner"
+      className={
+        isPickActive && !interactivePick?.solved
+          ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-amber-400/75 bg-[#0b1120] shadow-[0_0_28px_rgba(251,191,36,0.14)] transition-all"
+          : isPickActive && interactivePick?.solved
+            ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-emerald-400/60 bg-[#0b1120] shadow-[0_0_24px_rgba(52,211,153,0.12)] transition-all"
+            : "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] shadow-inner transition-all"
+      }
     >
       {/* Subtle blueprint dot grid */}
       <div
@@ -183,18 +204,40 @@ export function MotionStage({
         }}
       />
 
-      {/* Camera / Focus indicator badge */}
+      {/* Camera / Focus indicator badge (switches to interactive pick banner during pick-angles checkpoint) */}
       <div className="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/85 px-2.5 py-1 text-[11px] font-semibold text-slate-200 backdrop-blur-xs">
+        {isPickActive && interactivePick ? (
           <span
-            className="size-2 rounded-full"
-            style={{
-              backgroundColor:
-                clip.phase === "solve" ? MOTION_PALETTE.derived.stroke : MOTION_PALETTE.aux.stroke,
-            }}
-          />
-          {hoverSpotlight ? `題幹預覽：${hoverSpotlight.label}` : clip.camera?.label || "全圖視角"}
-        </span>
+            data-testid="motion-pick-banner"
+            className={
+              interactivePick.solved
+                ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-emerald-500/20 px-3 py-1 text-[12px] font-bold text-emerald-200 shadow-lg backdrop-blur-sm"
+                : "inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-500/20 px-3 py-1 text-[12px] font-bold text-amber-100 shadow-lg backdrop-blur-sm"
+            }
+          >
+            <span
+              className={
+                interactivePick.solved
+                  ? "size-2 rounded-full bg-emerald-400"
+                  : "size-2 animate-ping rounded-full bg-amber-300"
+              }
+            />
+            {interactivePick.solved
+              ? `✓ 已點選正確 ${interactivePick.checkpoint.requiredCount} 隻角`
+              : `👆 ${interactivePick.checkpoint.stageHint || "直接喺圖上點選角"}（${interactivePick.pickedCorrectIds.length} / ${interactivePick.checkpoint.requiredCount}）`}
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/85 px-2.5 py-1 text-[11px] font-semibold text-slate-200 backdrop-blur-xs">
+            <span
+              className="size-2 rounded-full"
+              style={{
+                backgroundColor:
+                  clip.phase === "solve" ? MOTION_PALETTE.derived.stroke : MOTION_PALETTE.aux.stroke,
+              }}
+            />
+            {hoverSpotlight ? `題幹預覽：${hoverSpotlight.label}` : clip.camera?.label || "全圖視角"}
+          </span>
+        )}
       </div>
 
       {/* Synced Bilingual Theorem Toast docked in top-right empty margin (zero diagram overlap) */}
@@ -675,8 +718,186 @@ export function MotionStage({
           </g>
         ) : null}
 
+        {/* 8.5 Interactive Direct-on-Diagram Angle Picking Layer */}
+        {isPickActive && interactivePick ? (
+          <g data-testid="motion-angle-pick-layer">
+            {/* Highlight the two bounding arms of the currently hovered hotspot so students unmistakably see which angle it is */}
+            {(() => {
+              const hoveredHs = interactivePick.checkpoint.hotspots.find(
+                (h) => h.id === interactivePick.hoveredId,
+              );
+              if (!hoveredHs || interactivePick.solved) return null;
+              const pv = scene.points[hoveredHs.vertex];
+              const p1 = scene.points[hoveredHs.arm1];
+              const p2 = scene.points[hoveredHs.arm2];
+              if (!pv || !p1 || !p2) return null;
+              const isPicked = interactivePick.pickedCorrectIds.includes(hoveredHs.id);
+              const strokeCol = isPicked ? "#34d399" : "#fbbf24";
+              return (
+                <g className="pointer-events-none">
+                  <line
+                    x1={pv.x}
+                    y1={pv.y}
+                    x2={p1.x}
+                    y2={p1.y}
+                    stroke={strokeCol}
+                    strokeWidth={3.2}
+                    strokeOpacity={0.85}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1={pv.x}
+                    y1={pv.y}
+                    x2={p2.x}
+                    y2={p2.y}
+                    stroke={strokeCol}
+                    strokeWidth={3.2}
+                    strokeOpacity={0.85}
+                    strokeLinecap="round"
+                  />
+                </g>
+              );
+            })()}
+
+            {interactivePick.checkpoint.hotspots.map((hs) => {
+              const isPickedCorrect = interactivePick.pickedCorrectIds.includes(hs.id);
+              const isTriedWrong = interactivePick.triedWrongIds.includes(hs.id);
+              const isHovered = interactivePick.hoveredId === hs.id;
+
+              // Once solved, keep only the picked correct angles glowing cleanly
+              if (interactivePick.solved && !isPickedCorrect) return null;
+
+              const visR = hs.radius ?? 28;
+              const hitR = hs.hitRadius ?? visR + 18;
+              const visGeo = computeAngleArcGeo(scene.points, hs.vertex, hs.arm1, hs.arm2, visR);
+              const hitGeo = computeAngleArcGeo(scene.points, hs.vertex, hs.arm1, hs.arm2, hitR);
+              if (!visGeo || !hitGeo) return null;
+
+              const midArcPt = visGeo.labelAnchor(visR * 0.72);
+              const labelPt = visGeo.labelAnchor(visR + 17, hs.labelOffset);
+
+              const fill = isPickedCorrect
+                ? "rgba(52, 211, 153, 0.36)"
+                : isHovered
+                  ? "rgba(251, 191, 36, 0.36)"
+                  : isTriedWrong
+                    ? "rgba(251, 113, 133, 0.16)"
+                    : "rgba(251, 191, 36, 0.14)";
+              const stroke = isPickedCorrect
+                ? "#34d399"
+                : isHovered
+                  ? "#fbbf24"
+                  : isTriedWrong
+                    ? "#fb7185"
+                    : "#fde68a";
+              const strokeDash = isPickedCorrect || isHovered ? undefined : "4 3";
+              const strokeWidth = isPickedCorrect || isHovered ? 3 : 2.1;
+
+              return (
+                <g
+                  key={hs.id}
+                  data-testid={`angle-hotspot-${hs.id}`}
+                  data-state={isPickedCorrect ? "correct" : isTriedWrong ? "wrong" : "idle"}
+                  role="button"
+                  tabIndex={interactivePick.solved ? -1 : 0}
+                  aria-label={hs.label}
+                  className={interactivePick.solved ? "outline-none" : "cursor-pointer outline-none"}
+                  onMouseEnter={() => {
+                    if (!interactivePick.solved) interactivePick.onHover(hs.id);
+                  }}
+                  onMouseLeave={() => {
+                    if (!interactivePick.solved) interactivePick.onHover(null);
+                  }}
+                  onFocus={() => {
+                    if (!interactivePick.solved) interactivePick.onHover(hs.id);
+                  }}
+                  onBlur={() => {
+                    if (!interactivePick.solved) interactivePick.onHover(null);
+                  }}
+                  onClick={() => {
+                    if (!interactivePick.solved) interactivePick.onPick(hs);
+                  }}
+                  onKeyDown={(e) => {
+                    if (!interactivePick.solved && (e.key === "Enter" || e.key === " ")) {
+                      e.preventDefault();
+                      interactivePick.onPick(hs);
+                    }
+                  }}
+                >
+                  {/* Generous invisible hit wedge for effortless mouse/touch picking */}
+                  <path d={hitGeo.wedgePath(1)} fill="rgba(0,0,0,0.001)" />
+
+                  {/* Visible interactive wedge + arc */}
+                  <path d={visGeo.wedgePath(1)} fill={fill} />
+                  <path
+                    d={visGeo.arcPath(1)}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={strokeDash}
+                    strokeLinecap="round"
+                  />
+
+                  {/* Subtle pulsing tap dot on idle unpicked candidates (zero spoiler: identical on all candidates) */}
+                  {!isPickedCorrect && !isTriedWrong && !isHovered ? (
+                    <circle
+                      cx={midArcPt.x}
+                      cy={midArcPt.y}
+                      r={3.2}
+                      fill="#fde68a"
+                      className="animate-pulse"
+                    />
+                  ) : null}
+
+                  {/* Label on hover or after pick (pure math symbols only) */}
+                  {isPickedCorrect ? (
+                    <text
+                      x={labelPt.x}
+                      y={labelPt.y}
+                      fill="#34d399"
+                      fontSize="13.5"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      style={labelTextStyle}
+                    >
+                      ✓ {hs.label}
+                    </text>
+                  ) : isHovered ? (
+                    <text
+                      x={labelPt.x}
+                      y={labelPt.y}
+                      fill="#fbbf24"
+                      fontSize="13.5"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      style={labelTextStyle}
+                    >
+                      {hs.label}
+                    </text>
+                  ) : isTriedWrong ? (
+                    <text
+                      x={midArcPt.x}
+                      y={midArcPt.y}
+                      fill="#fb7185"
+                      fontSize="12"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      style={labelTextStyle}
+                    >
+                      ✗
+                    </text>
+                  ) : null}
+                </g>
+              );
+            })}
+          </g>
+        ) : null}
+
         {/* 9. Vertex letters always crisp on top with dark halo */}
-        <g>
+        <g className="pointer-events-none">
           {scene.labels.map((lab) => (
             <text
               key={`lbl-${lab.pointId}`}

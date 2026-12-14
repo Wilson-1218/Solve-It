@@ -113,7 +113,8 @@ export type TheoremToastCue = {
   en: string;
 };
 
-export type MotionCheckpoint = {
+export type ChoiceCheckpoint = {
+  kind?: "choice";
   id: string;
   prompt: string;
   options: Array<{
@@ -124,6 +125,33 @@ export type MotionCheckpoint = {
   }>;
   solvedSummary: string;
 };
+
+export type AngleHotspot = {
+  id: string;
+  /** Math label shown on hover / after pick (e.g. "∠BAC") */
+  label: string;
+  vertex: string;
+  arm1: string;
+  arm2: string;
+  radius?: number;
+  /** Larger invisible click wedge radius so tapping acute angles feels effortless */
+  hitRadius?: number;
+  labelOffset?: [number, number];
+  correct: boolean;
+  feedback: string;
+};
+
+export type PickAnglesCheckpoint = {
+  kind: "pick-angles";
+  id: string;
+  prompt: string;
+  requiredCount: number;
+  stageHint?: string;
+  hotspots: AngleHotspot[];
+  solvedSummary: string;
+};
+
+export type MotionCheckpoint = ChoiceCheckpoint | PickAnglesCheckpoint;
 
 export type PersistentStamp =
   | {

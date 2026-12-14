@@ -12,13 +12,21 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import { MotionStage, type HoverSpotlight } from "@/components/motion/motion-stage";
+import {
+  MotionStage,
+  type HoverSpotlight,
+  type InteractiveAnglePickState,
+} from "@/components/motion/motion-stage";
 import { RichMathText } from "@/components/rich-math-text";
 import {
   compileSimpleDiagramScene,
   resolveClipAtGlobalTime,
 } from "@/lib/motion/scene-compiler";
-import type { MotionLesson } from "@/lib/motion/types";
+import type {
+  AngleHotspot,
+  MotionLesson,
+  PickAnglesCheckpoint,
+} from "@/lib/motion/types";
 import { cn } from "@/lib/utils";
 
 type MotionPlayerProps = {
@@ -75,6 +83,12 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [solvedCheckpoints, setSolvedCheckpoints] = useState<Record<string, boolean>>({});
   const [wrongOptionByCp, setWrongOptionByCp] = useState<Record<string, string | null>>({});
+  const [pickedAnglesByCp, setPickedAnglesByCp] = useState<Record<string, string[]>>({});
+  const [triedWrongAnglesByCp, setTriedWrongAnglesByCp] = useState<Record<string, string[]>>({});
+  const [pickFeedbackByCp, setPickFeedbackByCp] = useState<
+    Record<string, { tone: "good" | "bad"; text: string } | null>
+  >({});
+  const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null);
   const [pausedCheckpointId, setPausedCheckpointId] = useState<string | null>(null);
   const [pausedClipEndIdx, setPausedClipEndIdx] = useState<number | null>(null);
   const [askAiOpen, setAskAiOpen] = useState(false);
@@ -217,6 +231,77 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         localTime >= clip.duration - 0.25 ||
         solvedCheckpoints[activeCheckpoint.id]),
   );
+
+  const handlePickAngle = useCallback(
+    (cp: PickAnglesCheckpoint, hs: AngleHotspot) => {
+      if (solvedCheckpoints[cp.id]) return;
+      if (hs.correct) {
+        const existing = pickedAnglesByCp[cp.id] || [];
+        const nextPicked = existing.includes(hs.id) ? existing : [...existing, hs.id];
+        setPickedAnglesByCp((prev) => ({ ...prev, [cp.id]: nextPicked }));
+        if (nextPicked.length >= cp.requiredCount) {
+          setSolvedCheckpoints((prev) => ({ ...prev, [cp.id]: true }));
+          setPausedCheckpointId(null);
+          setHoveredHotspotId(null);
+          setPickFeedbackByCp((prev) => ({ ...prev, [cp.id]: null }));
+        } else {
+          setPickFeedbackByCp((prev) => ({
+            ...prev,
+            [cp.id]: { tone: "good", text: hs.feedback },
+          }));
+        }
+      } else {
+        setTriedWrongAnglesByCp((prev) => {
+          const existing = prev[cp.id] || [];
+          if (existing.includes(hs.id)) return prev;
+          return { ...prev, [cp.id]: [...existing, hs.id] };
+        });
+        setPickFeedbackByCp((prev) => ({
+          ...prev,
+          [cp.id]: { tone: "bad", text: hs.feedback },
+        }));
+      }
+    },
+    [pickedAnglesByCp, solvedCheckpoints],
+  );
+
+  const resetPickCheckpoint = useCallback((cpId: string) => {
+    setSolvedCheckpoints((prev) => ({ ...prev, [cpId]: false }));
+    setPickedAnglesByCp((prev) => ({ ...prev, [cpId]: [] }));
+    setTriedWrongAnglesByCp((prev) => ({ ...prev, [cpId]: [] }));
+    setPickFeedbackByCp((prev) => ({ ...prev, [cpId]: null }));
+    setHoveredHotspotId(null);
+    setPausedCheckpointId(cpId);
+  }, []);
+
+  const interactivePick: InteractiveAnglePickState | null = useMemo(() => {
+    if (
+      !activeCheckpoint ||
+      activeCheckpoint.kind !== "pick-angles" ||
+      !(pausedCheckpointId === activeCheckpoint.id || localTime >= clip.duration - 0.25)
+    ) {
+      return null;
+    }
+    return {
+      checkpoint: activeCheckpoint,
+      pickedCorrectIds: pickedAnglesByCp[activeCheckpoint.id] || [],
+      triedWrongIds: triedWrongAnglesByCp[activeCheckpoint.id] || [],
+      hoveredId: hoveredHotspotId,
+      solved: Boolean(solvedCheckpoints[activeCheckpoint.id]),
+      onHover: setHoveredHotspotId,
+      onPick: (hs) => handlePickAngle(activeCheckpoint, hs),
+    };
+  }, [
+    activeCheckpoint,
+    pausedCheckpointId,
+    localTime,
+    clip.duration,
+    pickedAnglesByCp,
+    triedWrongAnglesByCp,
+    hoveredHotspotId,
+    solvedCheckpoints,
+    handlePickAngle,
+  ]);
 
   const showStepPausePrompt =
     !showCheckpointCard &&
@@ -403,6 +488,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             clipIndex={clipIndex}
             localTime={localTime}
             hoverSpotlight={hoverSpotlight}
+            interactivePick={interactivePick}
           />
         </div>
 
@@ -571,7 +657,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
               </div>
             ) : null}
 
-            {/* Interactive Checkpoint Card */}
+            {/* Interactive Checkpoint Card (supports both direct-on-diagram pick-angles and choice) */}
             {showCheckpointCard && activeCheckpoint ? (
               <div
                 data-testid="motion-checkpoint"
@@ -583,17 +669,91 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                 {solvedCheckpoints[activeCheckpoint.id] ? (
                   <div className="space-y-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 p-2 text-xs text-emerald-200">
                     <p className="font-semibold">{activeCheckpoint.solvedSummary}</p>
-                    {clipIndex + 1 < lesson.clips.length ? (
-                      <button
-                        type="button"
-                        onClick={() => jumpToClip(clipIndex + 1, true)}
-                        className="inline-flex items-center gap-1 rounded-md bg-emerald-500 px-2.5 py-1 text-xs font-bold text-slate-950 hover:bg-emerald-400"
-                      >
-                        <Play className="size-3 fill-current" />
-                        繼續播放 {lesson.clips[clipIndex + 1].phaseLabel}
-                      </button>
-                    ) : null}
+                    <div className="flex items-center justify-between gap-2">
+                      {clipIndex + 1 < lesson.clips.length ? (
+                        <button
+                          type="button"
+                          onClick={() => jumpToClip(clipIndex + 1, true)}
+                          className="inline-flex items-center gap-1 rounded-md bg-emerald-500 px-2.5 py-1 text-xs font-bold text-slate-950 hover:bg-emerald-400"
+                        >
+                          <Play className="size-3 fill-current" />
+                          繼續播放 {lesson.clips[clipIndex + 1].phaseLabel}
+                        </button>
+                      ) : null}
+                      {activeCheckpoint.kind === "pick-angles" ? (
+                        <button
+                          type="button"
+                          onClick={() => resetPickCheckpoint(activeCheckpoint.id)}
+                          className="text-[11px] font-medium text-emerald-300/80 underline-offset-2 hover:text-emerald-200 hover:underline"
+                        >
+                          再試一次
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
+                ) : activeCheckpoint.kind === "pick-angles" ? (
+                  (() => {
+                    const pickedIds = pickedAnglesByCp[activeCheckpoint.id] || [];
+                    const pickedHotspots = pickedIds
+                      .map((id) => activeCheckpoint.hotspots.find((h) => h.id === id))
+                      .filter(Boolean);
+                    const hoveredHs = activeCheckpoint.hotspots.find(
+                      (h) => h.id === hoveredHotspotId,
+                    );
+                    const fb = pickFeedbackByCp[activeCheckpoint.id];
+                    return (
+                      <div className="space-y-1.5">
+                        {/* Live selection slots */}
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {Array.from({ length: activeCheckpoint.requiredCount }).map((_, slotIdx) => {
+                            const filled = pickedHotspots[slotIdx];
+                            return (
+                              <div
+                                key={slotIdx}
+                                data-testid={`pick-slot-${slotIdx + 1}`}
+                                className={cn(
+                                  "flex items-center justify-center rounded-lg border px-2 py-1.5 text-xs font-bold transition-all",
+                                  filled
+                                    ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200"
+                                    : "border-dashed border-amber-400/45 bg-slate-950/60 text-amber-200/75",
+                                )}
+                              >
+                                {filled ? `✓ ${filled.label}` : `👆 點左圖第 ${slotIdx + 1} 隻角`}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Live hover bridge: diagram wedge <-> 3-letter symbol */}
+                        <div className="flex items-center justify-between rounded-md bg-slate-950/70 px-2 py-1 text-[11px] text-slate-300">
+                          <span>滑鼠移過左圖虛線角即會顯示角名</span>
+                          <span
+                            data-testid="pick-hover-readout"
+                            className={cn(
+                              "font-mono font-bold",
+                              hoveredHs ? "text-amber-300" : "text-slate-500",
+                            )}
+                          >
+                            {hoveredHs ? hoveredHs.label : "—"}
+                          </span>
+                        </div>
+
+                        {fb ? (
+                          <p
+                            data-testid="pick-feedback"
+                            className={cn(
+                              "rounded-md px-2 py-1 text-[11px] leading-snug font-medium",
+                              fb.tone === "good"
+                                ? "border border-emerald-400/35 bg-emerald-500/15 text-emerald-200"
+                                : "border border-rose-400/35 bg-rose-500/15 text-rose-200",
+                            )}
+                          >
+                            {fb.text}
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })()
                 ) : (
                   <div className="space-y-1">
                     {activeCheckpoint.options.map((opt) => {

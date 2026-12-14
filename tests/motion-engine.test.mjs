@@ -66,3 +66,24 @@ test("resolveClipAtGlobalTime maps 0..53s seamlessly across all 6 Q38 micro-clip
   assert.equal(end.clipIndex, MOTION_2026_P2_Q38.clips.length - 1);
   assert.equal(end.localTime, end.clip.duration);
 });
+
+test("MOTION_2026_P2_Q38 pick-angles checkpoint hotspots resolve cleanly with zero CJK SVG labels", () => {
+  const scene = compileSimpleDiagramScene(MOTION_2026_P2_Q38.baseOps);
+  const clip2 = MOTION_2026_P2_Q38.clips.find((c) => c.id === "clip-2-aux-bc");
+  assert.ok(clip2?.checkpoint && clip2.checkpoint.kind === "pick-angles");
+
+  const cp = clip2.checkpoint;
+  const correctHotspots = cp.hotspots.filter((h) => h.correct);
+  assert.equal(correctHotspots.length, cp.requiredCount);
+
+  for (const hs of cp.hotspots) {
+    const geo = computeAngleArcGeo(scene.points, hs.vertex, hs.arm1, hs.arm2, hs.radius ?? 28);
+    assert.ok(geo, `Hotspot ${hs.id} failed to compute angle arc geometry`);
+    assert.equal(
+      /[\u4e00-\u9fff]/.test(hs.label),
+      false,
+      `Hotspot SVG label ${hs.label} should not contain CJK characters`,
+    );
+  }
+});
+

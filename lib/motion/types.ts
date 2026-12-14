@@ -78,12 +78,25 @@ export type GlideAngleAction = MotionActionBase & {
   stampTarget?: boolean;
 };
 
+export type PulseAngleAction = MotionActionBase & {
+  kind: "pulse-angle";
+  vertex: string;
+  arm1: string;
+  arm2: string;
+  radius?: number;
+  /** Highlight both bounding arms while pulsing (default true) */
+  highlightArms?: boolean;
+  label?: string;
+  labelOffset?: [number, number];
+};
+
 export type MotionAction =
   | DrawSegmentAction
   | ArcGlowAction
   | PolyFillAction
   | SweepAngleAction
-  | GlideAngleAction;
+  | GlideAngleAction
+  | PulseAngleAction;
 
 export type NarrationCue = {
   id: string;

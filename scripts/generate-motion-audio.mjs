@@ -15,8 +15,21 @@ import { MOTION_2026_P2_Q38 } from "../lib/motion/clips-2026-p2-q38.ts";
 
 const DEFAULT_ENDPOINT = process.env.MINIMAX_API_ENDPOINT || "https://api.minimax.io/v1/t2a_v2";
 const DEFAULT_MODEL = process.env.MINIMAX_TTS_MODEL || "speech-2.8-hd";
-const DEFAULT_VOICE = process.env.MINIMAX_VOICE_ID || "Cantonese_ProfessionalHost（M)";
-const DEFAULT_SPEED = Number(process.env.MINIMAX_TTS_SPEED || "1.14");
+const DEFAULT_VOICE = process.env.MINIMAX_VOICE_ID || "Cantonese_PlayfulMan";
+const DEFAULT_SPEED = Number(process.env.MINIMAX_TTS_SPEED || "1.0");
+
+// Common English words that happen to be 2-3 uppercase letters (only space these so TTS spells letters)
+const ENGLISH_WORD_TOKENS = new Set([
+  "AD", "AM", "AN", "AS", "AT", "BE", "BY", "DO", "GO", "HE", "HI", "IF",
+  "IN", "IS", "IT", "ME", "MY", "NO", "OF", "OH", "OK", "ON", "OR", "SO",
+  "TO", "UP", "US", "WE", "ACE", "ADD", "AGE", "AID", "BAD", "BAG", "BED",
+  "BEE", "CAB", "CAD", "CAT", "DAB", "DAD", "EAT", "END", "FED", "GET",
+  "HAD", "ODD", "PAD", "SAT", "SEA", "SET", "TAB", "TAD", "TAG", "TEA",
+]);
+
+function formatGeoLetters(letters) {
+  return ENGLISH_WORD_TOKENS.has(letters) ? letters.split("").join(" ") : letters;
+}
 
 function parseArgs(argv) {
   const opts = {
@@ -25,7 +38,7 @@ function parseArgs(argv) {
     voice: DEFAULT_VOICE,
     speed: DEFAULT_SPEED,
     clip: null,
-    pauseSec: 0.3,
+    pauseSec: 0.32,
   };
   for (const arg of argv) {
     if (arg.startsWith("--voice=")) opts.voice = arg.slice("--voice=".length);
@@ -57,19 +70,19 @@ function intToCantonese(num) {
 }
 
 /**
- * Normalize on-screen Cantonese geometry subtitles into natural spoken Cantonese for MiniMax TTS:
+ * Normalize on-screen Cantonese geometry subtitles into smooth spoken Cantonese for MiniMax TTS:
  * - Spell out ∠, △, //, °, = cleanly
- * - Space uppercase geometric vertex chains (ADE -> A D E) so TTS never pronounces them as English words
+ * - Keep geometric acronyms (AB, TC, BC, ADB, ACB...) smoothly connected unless they match an English word
  */
 export function normalizeCantoneseMathSpeech(text) {
   let out = text
     .replace(/[「」]/g, "")
-    .replace(/\/\/+/g, " 平行 ")
-    .replace(/∠\s*([A-Z]{2,4})/g, (_, letters) => `角 ${letters.split("").join(" ")}`)
-    .replace(/△\s*([A-Z]{3})/g, (_, letters) => `三角形 ${letters.split("").join(" ")}`)
+    .replace(/\s*\/\/+\s*/g, "平行")
+    .replace(/∠\s*([A-Z]{2,4})/g, (_, letters) => `角${formatGeoLetters(letters)}`)
+    .replace(/△\s*([A-Z]{3})/g, (_, letters) => `三角形${formatGeoLetters(letters)}`)
     .replace(/(\d+)°/g, (_, n) => `${intToCantonese(Number(n))}度`)
-    .replace(/\s*=\s*/g, " 等於 ")
-    .replace(/\b([A-Z]{2,4})\b/g, (_, letters) => letters.split("").join(" "))
+    .replace(/\s*=\s*/g, "等於")
+    .replace(/\b([A-Z]{2,4})\b/g, (_, letters) => formatGeoLetters(letters))
     .replace(/\s+/g, " ")
     .trim();
 
@@ -78,6 +91,30 @@ export function normalizeCantoneseMathSpeech(text) {
     out += "。";
   }
   return out;
+}
+
+function extractEntityMentions(subtitles) {
+  const mentions = [];
+  const entityRe = /(角[A-Z]{2,3}|弧[A-Z]{2}|三角形[A-Z]{3}|[A-Z]{2}平行[A-Z]{2}|切線[A-Z]{2}|[A-Z]{2})/g;
+  for (const seg of subtitles) {
+    const words = seg.timestamped_words || [];
+    if (!words.length) continue;
+    const text = seg.text || "";
+    let match;
+    while ((match = entityRe.exec(text)) !== null) {
+      const mStart = seg.text_begin + match.index;
+      const mEnd = mStart + match[0].length;
+      const hitWords = words.filter((w) => w.word_begin < mEnd && w.word_end > mStart);
+      if (hitWords.length > 0) {
+        mentions.push({
+          token: match[0],
+          startSec: Number((hitWords[0].time_begin / 1000).toFixed(2)),
+          endSec: Number((hitWords[hitWords.length - 1].time_end / 1000).toFixed(2)),
+        });
+      }
+    }
+  }
+  return mentions;
 }
 
 async function synthesizeClip(clip, opts, apiKey) {
@@ -102,7 +139,7 @@ async function synthesizeClip(clip, opts, apiKey) {
       stream: false,
       language_boost: "Chinese,Yue",
       subtitle_enable: true,
-      subtitle_type: "sentence",
+      subtitle_type: "word",
       voice_setting: {
         voice_id: opts.voice,
         speed: opts.speed,
@@ -157,6 +194,7 @@ async function synthesizeClip(clip, opts, apiKey) {
     return { id: cue.id, startSec: fallbackStart, endSec: fallbackStart, speech: cue.speech };
   });
 
+  const mentions = extractEntityMentions(subtitles);
   const audioBuffer = Buffer.from(json.data.audio, "hex");
   const durationSec = Number(((json.extra_info?.audio_length || 0) / 1000).toFixed(2));
 
@@ -167,7 +205,7 @@ async function synthesizeClip(clip, opts, apiKey) {
     usageCharacters: json.extra_info?.usage_characters || 0,
     audioBytes: audioBuffer.length,
     cues: cueTimings,
-    rawSubtitles: subtitles,
+    mentions,
   };
 }
 
@@ -226,6 +264,7 @@ async function main() {
       audioBytes: result.audioBytes,
       usageCharacters: result.usageCharacters,
       cues: result.cues,
+      mentions: result.mentions,
     };
 
     totalChars += result.usageCharacters;
@@ -237,6 +276,12 @@ async function main() {
     );
     for (const c of result.cues) {
       console.log(`    [${c.startSec.toFixed(2)}s -> ${c.endSec.toFixed(2)}s] ${c.id}: ${c.speech}`);
+    }
+    if (result.mentions.length) {
+      console.log(
+        "    mentions:",
+        result.mentions.map((m) => `${m.token}@${m.startSec}-${m.endSec}s`).join(" | "),
+      );
     }
   }
 

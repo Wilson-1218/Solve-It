@@ -58,7 +58,7 @@ test("resolveClipAtGlobalTime maps 0..53s seamlessly across all 6 Q38 micro-clip
   assert.equal(start.clipIndex, 0);
   assert.equal(start.localTime, 0);
 
-  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 78);
+  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 100);
   assert.equal(zoomClip.clip.id, "clip-4-solve-cet");
   assert.equal(zoomClip.clip.phase, "solve");
 

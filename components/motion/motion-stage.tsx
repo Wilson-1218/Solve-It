@@ -654,6 +654,106 @@ export function MotionStage({
             );
           })}
 
+        {/* 7.5 Voice-synced angle mention callouts (pulse-angle: brief glowing arms + arc + math angle name) */}
+        {!hoverSpotlight &&
+          clip.actions.map((action) => {
+            if (action.kind !== "pulse-angle") return null;
+            if (localTime < action.start) return null;
+            if (localTime > action.end && action.linger !== true) return null;
+
+            const dur = Math.max(0.05, action.end - action.start);
+            const rawP = clamp01((localTime - action.start) / dur);
+            // Smooth fade-in -> glowing hold -> fade-out envelope
+            const env =
+              action.linger === true
+                ? easeOutCubic(clamp01(rawP / 0.25))
+                : rawP < 0.16
+                  ? easeOutCubic(rawP / 0.16)
+                  : rawP > 0.8
+                    ? easeOutCubic(clamp01((1 - rawP) / 0.2))
+                    : 1;
+
+            const r = action.radius ?? 28;
+            const geo = computeAngleArcGeo(scene.points, action.vertex, action.arm1, action.arm2, r);
+            if (!geo) return null;
+            const pal = MOTION_PALETTE[action.tone];
+            const pv = scene.points[action.vertex];
+            const p1 = scene.points[action.arm1];
+            const p2 = scene.points[action.arm2];
+            const anchor = geo.labelAnchor(r + 16, action.labelOffset);
+
+            return (
+              <g key={action.id} opacity={env}>
+                {action.highlightArms !== false && pv && p1 && p2 ? (
+                  <g>
+                    <line
+                      x1={pv.x}
+                      y1={pv.y}
+                      x2={p1.x}
+                      y2={p1.y}
+                      stroke={pal.glow}
+                      strokeWidth={4.5}
+                      strokeOpacity={0.45}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={pv.x}
+                      y1={pv.y}
+                      x2={p1.x}
+                      y2={p1.y}
+                      stroke={pal.stroke}
+                      strokeWidth={2.0}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={pv.x}
+                      y1={pv.y}
+                      x2={p2.x}
+                      y2={p2.y}
+                      stroke={pal.glow}
+                      strokeWidth={4.5}
+                      strokeOpacity={0.45}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={pv.x}
+                      y1={pv.y}
+                      x2={p2.x}
+                      y2={p2.y}
+                      stroke={pal.stroke}
+                      strokeWidth={2.0}
+                      strokeLinecap="round"
+                    />
+                  </g>
+                ) : null}
+                <path d={geo.wedgePath(1)} fill={pal.fill} />
+                <path
+                  d={geo.arcPath(1)}
+                  fill="none"
+                  stroke={pal.glow}
+                  strokeWidth={4.5}
+                  strokeLinecap="round"
+                  opacity={0.55}
+                />
+                <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={2.1} strokeLinecap="round" />
+                {action.label ? (
+                  <text
+                    x={anchor.x}
+                    y={anchor.y}
+                    fill={pal.stroke}
+                    fontSize="13.5"
+                    fontWeight="800"
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    style={labelTextStyle}
+                  >
+                    {action.label}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
+
         {/* 8. Stem Hover Spotlight (instant pure-given preview on hover) */}
         {hoverSpotlight ? (
           <g>

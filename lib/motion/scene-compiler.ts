@@ -367,7 +367,10 @@ export function resolveClipAtGlobalTime(
       return {
         clip,
         clipIndex: i,
-        localTime: Math.min(clip.duration, Math.max(0, clamped - cursor)),
+        localTime:
+          i === clips.length - 1 && clamped >= totalDuration
+            ? clip.duration
+            : Math.min(clip.duration, Math.max(0, clamped - cursor)),
         clipStartGlobal: cursor,
         clipEndGlobal: next,
         totalDuration,

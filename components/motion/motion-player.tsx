@@ -476,7 +476,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     clipIndex + 1 < lesson.clips.length;
 
   const answerRevealed =
-    clipIndex === lesson.clips.length - 1 && localTime >= clip.duration - 4.5;
+    clipIndex === lesson.clips.length - 1 && localTime >= clip.duration - 2.6;
 
   const hoverChip = (key: string, display: string, isTarget = false) => (
     <button

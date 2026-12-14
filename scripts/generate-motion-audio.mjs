@@ -15,7 +15,7 @@ import { MOTION_2026_P2_Q38 } from "../lib/motion/clips-2026-p2-q38.ts";
 
 const DEFAULT_ENDPOINT = process.env.MINIMAX_API_ENDPOINT || "https://api.minimax.io/v1/t2a_v2";
 const DEFAULT_MODEL = process.env.MINIMAX_TTS_MODEL || "speech-2.8-hd";
-const DEFAULT_VOICE = process.env.MINIMAX_VOICE_ID || "Cantonese_PlayfulMan";
+const DEFAULT_VOICE = process.env.MINIMAX_VOICE_ID || "Cantonese_ProfessionalHost（F)";
 const DEFAULT_SPEED = Number(process.env.MINIMAX_TTS_SPEED || "1.0");
 
 // Common English words that happen to be 2-3 uppercase letters (only space these so TTS spells letters)

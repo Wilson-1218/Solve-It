@@ -215,8 +215,12 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
   return (
     <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-slate-950 text-slate-100">
-      {/* ── Top Bar (~44px) ────────────────────────────────────────────────── */}
-      <header className="flex h-11 shrink-0 items-center justify-between border-b border-slate-800/90 bg-slate-900/90 px-4">
+      {/* ── Top Bar (~40px) ────────────────────────────────────────────────── */}
+      <div
+        role="region"
+        aria-label="Player header"
+        className="flex h-10 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4"
+      >
         <div className="flex items-center gap-3">
           <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35">
             微電影時間軸 PoC
@@ -250,7 +254,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             對照舊版 /lab
           </Link>
         </div>
-      </header>
+      </div>
 
       {/* ── Compact Question Stem & MC Bar ─────────────────────────────────── */}
       <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-4 py-2">
@@ -305,10 +309,10 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         </div>
 
         {/* Right Panel: Narration Script + Live Formulas + Interactive Pause */}
-        <aside className="flex w-[360px] shrink-0 flex-col justify-between gap-2.5 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
-          <div className="space-y-2.5">
+        <aside className="flex w-[368px] shrink-0 flex-col justify-between gap-1.5 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/90 p-2.5">
+          <div className="space-y-2">
             {/* Clip header */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
               <div>
                 <span
                   className={cn(
@@ -320,7 +324,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                 >
                   {clip.phaseLabel} · Clip {clip.stepNo}/{lesson.clips.length}
                 </span>
-                <h2 className="mt-1 text-sm font-bold text-white">{clip.title}</h2>
+                <h2 className="mt-0.5 text-[13.5px] font-bold text-white">{clip.title}</h2>
               </div>
               <button
                 type="button"
@@ -334,11 +338,11 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             </div>
 
             {/* Spoken Cantonese Teacher Script with live timing highlight */}
-            <div className="space-y-1.5">
-              <p className="text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase">
+            <div className="space-y-1">
+              <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                 老師粵語講解字幕（同步時間軸）
               </p>
-              <div className="space-y-1.5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2.5">
+              <div className="space-y-1 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2">
                 {clip.narration.map((cue, idx) => {
                   const isCurrent = idx === activeNarrationIdx;
                   const isPast = idx < activeNarrationIdx;
@@ -350,7 +354,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                         setGlobalTime(base + cue.at + 0.05);
                       }}
                       className={cn(
-                        "cursor-pointer rounded-lg px-2 py-1 text-[13px] leading-relaxed transition-all",
+                        "cursor-pointer rounded-lg px-2 py-0.5 text-[12.5px] leading-snug transition-all",
                         isCurrent
                           ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
                           : isPast
@@ -367,21 +371,21 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
             {/* Revealed KaTeX Formula Lines */}
             {revealedFormulas.length > 0 ? (
-              <div className="space-y-1.5">
-                <p className="text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase">
+              <div className="space-y-1">
+                <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                   關鍵算式與依據
                 </p>
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   {revealedFormulas.map((f) => (
                     <div
                       key={f.id}
-                      className="rounded-xl border border-slate-800 bg-slate-950/85 px-3 py-2"
+                      className="rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1.5"
                     >
-                      <div className="text-[14.5px] text-white">
+                      <div className="text-[14px] text-white">
                         <RichMathText text={`$${f.latex}$`} />
                       </div>
                       {f.reason ? (
-                        <p className="mt-0.5 text-[11px] font-medium text-sky-300">
+                        <p className="mt-0.5 text-[10.5px] font-medium text-sky-300">
                           依據：{f.reason}
                         </p>
                       ) : null}
@@ -474,13 +478,17 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         </aside>
       </main>
 
-      {/* ── Bottom Segmented Timeline Player (~56px) ───────────────────────── */}
-      <footer className="flex h-14 shrink-0 items-center gap-3 border-t border-slate-800 bg-slate-900/95 px-4">
+      {/* ── Bottom Segmented Timeline Player (~48px) ───────────────────────── */}
+      <div
+        role="region"
+        aria-label="Playback bar"
+        className="flex h-12 shrink-0 items-center gap-3 border-t border-slate-800 bg-slate-900 px-4"
+      >
         <button
           type="button"
           data-testid="motion-play-toggle"
           onClick={togglePlay}
-          className="inline-flex h-9 w-24 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-300"
+          className="inline-flex h-8 w-24 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-300"
         >
           {isPlaying ? (
             <>
@@ -556,7 +564,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             </button>
           ))}
         </div>
-      </footer>
+      </div>
 
       {/* ── Contextual Ask-AI Preview Modal (Step 3 Gemini API Context Demo) ──── */}
       {askAiOpen ? (

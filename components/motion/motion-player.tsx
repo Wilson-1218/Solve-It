@@ -407,16 +407,16 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         </div>
 
         {/* Integrated Right Panel: Phase Stepper + Narration + Formulas + Docked Timeline Scrubber */}
-        <aside className="flex w-[392px] shrink-0 flex-col justify-between gap-2 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/92 p-3">
+        <aside className="flex w-[392px] shrink-0 flex-col justify-between gap-1.5 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/92 p-2.5">
           {/* Top Section: 逆推 1-2-3 / 順推 1-2-3 Color-Coded Stepper + Script + Formulas */}
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {/* Color-coded 逆推 / 順推 step bar */}
             <div
               data-testid="motion-phase-stepper"
-              className="flex items-center justify-between gap-1.5 rounded-xl border border-slate-800 bg-slate-950/75 p-1.5"
+              className="flex items-center justify-between gap-1.5 rounded-xl border border-slate-800 bg-slate-950/75 p-1"
             >
               {/* 逆推 Group (Amber) */}
-              <div className="flex items-center gap-1 rounded-lg bg-amber-500/10 px-1.5 py-1 ring-1 ring-amber-400/25">
+              <div className="flex items-center gap-1 rounded-lg bg-amber-500/10 px-1.5 py-0.5 ring-1 ring-amber-400/25">
                 <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">逆推</span>
                 {setupEntries.map((item) => {
                   const active = item.idx === clipIndex;
@@ -445,7 +445,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
               <span className="text-[10px] font-bold text-slate-600">➔</span>
 
               {/* 順推 Group (Violet) */}
-              <div className="flex items-center gap-1 rounded-lg bg-purple-500/10 px-1.5 py-1 ring-1 ring-purple-400/25">
+              <div className="flex items-center gap-1 rounded-lg bg-purple-500/10 px-1.5 py-0.5 ring-1 ring-purple-400/25">
                 <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">順推</span>
                 {solveEntries.map((item) => {
                   const active = item.idx === clipIndex;
@@ -473,11 +473,11 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             </div>
 
             {/* Clip Title + Replay Clip */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1">
               <div className="min-w-0">
                 <span
                   className={cn(
-                    "inline-block rounded px-1.5 py-0.5 text-[10.5px] font-bold",
+                    "inline-block rounded px-1.5 py-0.5 text-[10px] font-bold",
                     isSetupPhase
                       ? "bg-amber-500/20 text-amber-300"
                       : "bg-purple-500/20 text-purple-300",
@@ -485,7 +485,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                 >
                   {clip.phaseLabel}
                 </span>
-                <h2 className="mt-0.5 truncate text-[13.5px] font-bold text-white">
+                <h2 className="mt-0.5 truncate text-[13px] font-bold text-white">
                   {clip.title}
                 </h2>
               </div>
@@ -501,13 +501,13 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             </div>
 
             {/* Spoken Cantonese Teacher Script with live timing highlight */}
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {!showCheckpointCard ? (
                 <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                   老師粵語講解字幕（點擊句子跳轉）
                 </p>
               ) : null}
-              <div className="space-y-1 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2">
+              <div className="space-y-0.5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-1.5">
                 {clip.narration.map((cue, idx) => {
                   if (showCheckpointCard && idx !== activeNarrationIdx) return null;
                   const isCurrent = idx === activeNarrationIdx;
@@ -521,7 +521,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                         setGlobalTime(base + cue.at + 0.05);
                       }}
                       className={cn(
-                        "cursor-pointer rounded-lg px-2 py-0.5 text-[12.5px] leading-snug transition-all",
+                        "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
                         isCurrent
                           ? isSetupPhase
                             ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
@@ -540,7 +540,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
 
             {/* Revealed KaTeX Formula Lines */}
             {revealedFormulas.length > 0 ? (
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 {!showCheckpointCard ? (
                   <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                     關鍵算式與依據
@@ -550,12 +550,9 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                   {(showCheckpointCard ? revealedFormulas.slice(-1) : revealedFormulas).map((f) => (
                     <div
                       key={f.id}
-                      className={cn(
-                        "rounded-xl border border-slate-800 bg-slate-950/85 px-2.5",
-                        showCheckpointCard ? "py-1" : "py-1.5",
-                      )}
+                      className="rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1"
                     >
-                      <div className="text-[14px] text-white">
+                      <div className="text-[13.5px] text-white">
                         <RichMathText text={`$${f.latex}$`} />
                       </div>
                       {f.reasonZh || f.reasonEn ? (
@@ -663,7 +660,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
           {/* ── Docked Playback Deck Inside Right Card (Frees full canvas height!) ── */}
           <div
             data-testid="motion-right-timeline"
-            className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/90 p-2.5"
+            className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-2"
           >
             {/* Two-tone Scrubber (Amber 逆推 | Violet 順推) */}
             <div className="space-y-1">

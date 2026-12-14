@@ -225,10 +225,13 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   }, [hoverKey, lesson.givenHighlights]);
 
   const activeCheckpoint = clip.checkpoint || null;
+  const checkpointAskAt = activeCheckpoint
+    ? (activeCheckpoint.askAt ?? clip.duration - 0.25)
+    : Number.POSITIVE_INFINITY;
   const showCheckpointCard = Boolean(
     activeCheckpoint &&
       (pausedCheckpointId === activeCheckpoint.id ||
-        localTime >= clip.duration - 0.25 ||
+        localTime >= checkpointAskAt ||
         solvedCheckpoints[activeCheckpoint.id]),
   );
 
@@ -278,7 +281,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     if (
       !activeCheckpoint ||
       activeCheckpoint.kind !== "pick-angles" ||
-      !(pausedCheckpointId === activeCheckpoint.id || localTime >= clip.duration - 0.25)
+      !(pausedCheckpointId === activeCheckpoint.id || localTime >= checkpointAskAt)
     ) {
       return null;
     }
@@ -295,7 +298,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     activeCheckpoint,
     pausedCheckpointId,
     localTime,
-    clip.duration,
+    checkpointAskAt,
     pickedAnglesByCp,
     triedWrongAnglesByCp,
     hoveredHotspotId,

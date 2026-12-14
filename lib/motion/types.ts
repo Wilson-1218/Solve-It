@@ -116,6 +116,8 @@ export type TheoremToastCue = {
 export type ChoiceCheckpoint = {
   kind?: "choice";
   id: string;
+  /** Clip-local time when narration begins asking this checkpoint question */
+  askAt?: number;
   prompt: string;
   options: Array<{
     id: string;
@@ -144,6 +146,8 @@ export type AngleHotspot = {
 export type PickAnglesCheckpoint = {
   kind: "pick-angles";
   id: string;
+  /** Clip-local time when narration begins asking this checkpoint question */
+  askAt?: number;
   prompt: string;
   requiredCount: number;
   stageHint?: string;

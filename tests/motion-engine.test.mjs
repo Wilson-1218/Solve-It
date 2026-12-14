@@ -58,7 +58,7 @@ test("resolveClipAtGlobalTime maps 0..53s seamlessly across all 6 Q38 micro-clip
   assert.equal(start.clipIndex, 0);
   assert.equal(start.localTime, 0);
 
-  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 26);
+  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 28);
   assert.equal(zoomClip.clip.id, "clip-4-solve-cet");
   assert.equal(zoomClip.clip.phase, "solve");
 
@@ -67,12 +67,16 @@ test("resolveClipAtGlobalTime maps 0..53s seamlessly across all 6 Q38 micro-clip
   assert.equal(end.localTime, end.clip.duration);
 });
 
-test("MOTION_2026_P2_Q38 pick-angles checkpoint hotspots resolve cleanly with zero CJK SVG labels", () => {
+test("MOTION_2026_P2_Q38 pick-angles checkpoint hotspots resolve cleanly with spoken question cue", () => {
   const scene = compileSimpleDiagramScene(MOTION_2026_P2_Q38.baseOps);
   const clip2 = MOTION_2026_P2_Q38.clips.find((c) => c.id === "clip-2-aux-bc");
   assert.ok(clip2?.checkpoint && clip2.checkpoint.kind === "pick-angles");
 
   const cp = clip2.checkpoint;
+  assert.ok(typeof cp.askAt === "number" && cp.askAt < clip2.duration);
+  const askCue = clip2.narration.find((n) => Math.abs(n.at - cp.askAt) < 0.05);
+  assert.ok(askCue && askCue.text.includes("停一停"), "Clip 2 narration should read the checkpoint question at askAt");
+
   const correctHotspots = cp.hotspots.filter((h) => h.correct);
   assert.equal(correctHotspots.length, cp.requiredCount);
 

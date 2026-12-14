@@ -140,7 +140,7 @@ export function MotionStage({
   const labelTextStyle = {
     paintOrder: "stroke" as const,
     stroke: "#0b1120",
-    strokeWidth: 5,
+    strokeWidth: 4,
     strokeLinejoin: "round" as const,
   };
 
@@ -158,13 +158,13 @@ export function MotionStage({
     return (
       <g key={key} opacity={0.86}>
         <path d={geo.wedgePath(1)} fill={pal.fill} />
-        <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={2.2} />
+        <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.65} />
         {stamp.doubleArc ? (
           <path
-            d={geo.arcPath(1, (stamp.radius ?? 26) + 4.5)}
+            d={geo.arcPath(1, (stamp.radius ?? 26) + 4)}
             fill="none"
             stroke={pal.stroke}
-            strokeWidth={1.6}
+            strokeWidth={1.2}
           />
         ) : null}
         <text
@@ -303,7 +303,7 @@ export function MotionStage({
               r={cir.r}
               fill="none"
               stroke="#cbd5e1"
-              strokeWidth={1.9}
+              strokeWidth={1.35}
             />
           ))}
           {scene.segments.map((seg) => {
@@ -318,7 +318,7 @@ export function MotionStage({
                 x2={pb.x}
                 y2={pb.y}
                 stroke="#cbd5e1"
-                strokeWidth={1.85}
+                strokeWidth={1.3}
                 strokeDasharray={seg.dashed ? "5 5" : undefined}
                 strokeLinecap="round"
               />
@@ -342,9 +342,9 @@ export function MotionStage({
                   x2={pb.x}
                   y2={pb.y}
                   stroke={pal.stroke}
-                  strokeOpacity={0.78}
-                  strokeWidth={2.2}
-                  strokeDasharray={stamp.style === "dashed" ? "6 5" : undefined}
+                  strokeOpacity={0.8}
+                  strokeWidth={1.6}
+                  strokeDasharray={stamp.style === "dashed" ? "5 4" : undefined}
                   strokeLinecap="round"
                 />
               );
@@ -373,7 +373,7 @@ export function MotionStage({
                 fill={pal.stroke}
                 fillOpacity={(action.opacity ?? 0.14) * easeP}
                 stroke={action.strokeOutline ? pal.stroke : "none"}
-                strokeWidth={1.5}
+                strokeWidth={1.1}
               />
             );
           })}
@@ -391,20 +391,21 @@ export function MotionStage({
             if (!cir || !pFrom || !pTo) return null;
             const d = circleMinorArcPath(cir, pFrom, pTo, easeP);
             const pal = MOTION_PALETTE[action.tone];
+            const arcW = action.strokeWidth ?? 2.6;
             return (
               <g key={action.id}>
                 <path
                   d={d}
                   fill="none"
                   stroke={pal.glow}
-                  strokeWidth={(action.strokeWidth ?? 4) + 5}
+                  strokeWidth={arcW + 3.2}
                   strokeLinecap="round"
                 />
                 <path
                   d={d}
                   fill="none"
                   stroke={pal.stroke}
-                  strokeWidth={action.strokeWidth ?? 4}
+                  strokeWidth={arcW}
                   strokeLinecap="round"
                 />
               </g>
@@ -425,7 +426,7 @@ export function MotionStage({
             const tipX = pa.x + (pb.x - pa.x) * p;
             const tipY = pa.y + (pb.y - pa.y) * p;
             const pal = MOTION_PALETTE[action.tone];
-            const sw = action.strokeWidth ?? 2.8;
+            const sw = action.strokeWidth ?? 1.9;
             return (
               <g key={action.id}>
                 {/* Subtle outer glow */}
@@ -435,9 +436,9 @@ export function MotionStage({
                   x2={tipX}
                   y2={tipY}
                   stroke={pal.glow}
-                  strokeWidth={sw + 4}
+                  strokeWidth={sw + 2.5}
                   strokeLinecap="round"
-                  opacity={0.5}
+                  opacity={0.38}
                 />
                 {action.style === "dashed" ? (
                   <line
@@ -447,7 +448,7 @@ export function MotionStage({
                     y2={tipY}
                     stroke={pal.stroke}
                     strokeWidth={sw}
-                    strokeDasharray="6 5"
+                    strokeDasharray="5 4"
                     strokeLinecap="round"
                   />
                 ) : (
@@ -468,14 +469,14 @@ export function MotionStage({
                     d={chevronPath(pa.x, pa.y, pb.x, pb.y, action.parallelCount)}
                     fill="none"
                     stroke={pal.stroke}
-                    strokeWidth={2}
+                    strokeWidth={1.5}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     opacity={clamp01((p - 0.55) / 0.35)}
                   />
                 ) : null}
                 {action.penTip && rawP < 0.99 ? (
-                  <circle cx={tipX} cy={tipY} r={4.5} fill="#ffffff" stroke={pal.stroke} strokeWidth={2.2} />
+                  <circle cx={tipX} cy={tipY} r={3.3} fill="#ffffff" stroke={pal.stroke} strokeWidth={1.7} />
                 ) : null}
               </g>
             );
@@ -502,13 +503,13 @@ export function MotionStage({
             return (
               <g key={action.id}>
                 <path d={geo.wedgePath(p)} fill={pal.fill} />
-                <path d={geo.arcPath(p)} fill="none" stroke={pal.stroke} strokeWidth={2.6} strokeLinecap="round" />
+                <path d={geo.arcPath(p)} fill="none" stroke={pal.stroke} strokeWidth={1.85} strokeLinecap="round" />
                 {action.doubleArc ? (
                   <path
-                    d={geo.arcPath(p, (action.radius ?? 28) + 5)}
+                    d={geo.arcPath(p, (action.radius ?? 28) + 4.5)}
                     fill="none"
                     stroke={pal.stroke}
-                    strokeWidth={1.9}
+                    strokeWidth={1.35}
                     strokeLinecap="round"
                   />
                 ) : null}
@@ -596,13 +597,13 @@ export function MotionStage({
             return (
               <g key={action.id}>
                 {/* Subtle source ring */}
-                <path d={fromGeo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.6} opacity={0.45} />
+                <path d={fromGeo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.2} opacity={0.45} />
 
                 {/* Moving wedge during flight */}
                 {!arrived ? (
                   <g>
-                    <path d={movingWedge} fill={pal.fill} stroke={pal.glow} strokeWidth={4} />
-                    <path d={movingArc} fill="none" stroke={pal.stroke} strokeWidth={2.8} />
+                    <path d={movingWedge} fill={pal.fill} stroke={pal.glow} strokeWidth={2.4} />
+                    <path d={movingArc} fill="none" stroke={pal.stroke} strokeWidth={1.95} />
                     {action.label ? (
                       <text
                         x={movingLabelPt.x}
@@ -624,13 +625,13 @@ export function MotionStage({
                 {arrived && action.stampTarget !== false ? (
                   <g>
                     <path d={toGeo.wedgePath(1)} fill={pal.fill} />
-                    <path d={toGeo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={2.8} />
+                    <path d={toGeo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.95} />
                     {action.doubleArc ? (
                       <path
-                        d={toGeo.arcPath(1, (action.to.radius ?? 28) + 5)}
+                        d={toGeo.arcPath(1, (action.to.radius ?? 28) + 4.5)}
                         fill="none"
                         stroke={pal.stroke}
-                        strokeWidth={2}
+                        strokeWidth={1.35}
                       />
                     ) : null}
                     {action.label ? (
@@ -667,7 +668,7 @@ export function MotionStage({
                   r={cir.r}
                   fill="none"
                   stroke={MOTION_PALETTE.given.stroke}
-                  strokeWidth={3.2}
+                  strokeWidth={2.1}
                 />
               );
             })}
@@ -683,7 +684,7 @@ export function MotionStage({
                   x2={pb.x}
                   y2={pb.y}
                   stroke={MOTION_PALETTE.given.stroke}
-                  strokeWidth={3.2}
+                  strokeWidth={2.1}
                   strokeLinecap="round"
                 />
               );
@@ -697,7 +698,7 @@ export function MotionStage({
               return (
                 <g key={`hov-a-${i}`}>
                   <path d={geo.wedgePath(1)} fill={pal.fill} />
-                  <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={2.8} />
+                  <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.95} />
                   {ang.text ? (
                     <text
                       x={anchor.x}
@@ -741,7 +742,7 @@ export function MotionStage({
                     x2={p1.x}
                     y2={p1.y}
                     stroke={strokeCol}
-                    strokeWidth={3.2}
+                    strokeWidth={2.0}
                     strokeOpacity={0.85}
                     strokeLinecap="round"
                   />
@@ -751,7 +752,7 @@ export function MotionStage({
                     x2={p2.x}
                     y2={p2.y}
                     stroke={strokeCol}
-                    strokeWidth={3.2}
+                    strokeWidth={2.0}
                     strokeOpacity={0.85}
                     strokeLinecap="round"
                   />
@@ -791,7 +792,7 @@ export function MotionStage({
                     ? "#fb7185"
                     : "#fde68a";
               const strokeDash = isPickedCorrect || isHovered ? undefined : "4 3";
-              const strokeWidth = isPickedCorrect || isHovered ? 3 : 2.1;
+              const strokeWidth = isPickedCorrect || isHovered ? 2.1 : 1.45;
 
               return (
                 <g

@@ -5,7 +5,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
   questionId: "dse-2026-p2-q38",
   code: "2026 P2 Q38",
   title: "圓形求角 · 切線與平行線",
-  voiceStyle: "校內老師粵語口吻 · 56 秒有聲微電影 PoC",
+  voiceStyle: "校內老師粵語口吻 · 58 秒有聲微電影 PoC",
   stemZh:
     "在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知 $AB // TC$。若 $\\angle AED = 85^{\\circ}$ 及 $\\angle CTE = 23^{\\circ}$，則 $\\angle ADE =$",
   stemEn:
@@ -190,14 +190,14 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       ],
     },
 
-    // ── 逆推 2 (7.5 - 16.0s) + PAUSE CHECKPOINT ───────────────────────────────
+    // ── 逆推 2 (7.5 - 18.0s) + PAUSE CHECKPOINT ───────────────────────────────
     {
       id: "clip-2-aux-bc",
       stepNo: 2,
       title: "點解連弦 BC：把目標角搬去 ∠ACB",
       phase: "setup",
       phaseLabel: "逆推 2",
-      duration: 8.5,
+      duration: 10.5,
       baseDimOpacity: 0.45,
       camera: { points: ["A", "B", "C", "D", "O"], pad: 36, label: "逆推 · 聚焦圓內接圖形" },
       carryForward: [
@@ -228,7 +228,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
         {
           id: "th-2-same-seg",
           start: 4.5,
-          end: 8.5,
+          end: 10.5,
           tone: "target",
           zh: "同弓形內的圓周角",
           en: "∠s in the same segment",
@@ -254,7 +254,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           from: "B",
           to: "A",
           tone: "target",
-          strokeWidth: 4.5,
+          strokeWidth: 3.0,
           start: 3.2,
           end: 4.5,
           linger: true,
@@ -288,7 +288,12 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
         { id: "n2-1", at: 0.0, text: "但 ∠ADB 暫時未連過去條切線 TC，點算？" },
         { id: "n2-2", at: 1.4, text: "既然 C 係切點，我哋由 B 畫條輔助弦去 C 連起佢。" },
         { id: "n2-3", at: 3.4, text: "畫完即刻見到：∠ADB 同 ∠ACB 對住同一條弧 AB，" },
-        { id: "n2-4", at: 5.5, text: "用同弓形內的圓周角，改搵 ∠ACB 就等於答案！" },
+        { id: "n2-4", at: 5.4, text: "用同弓形內的圓周角，改搵 ∠ACB 就等於答案！" },
+        {
+          id: "n2-5",
+          at: 7.4,
+          text: "停一停考下你：目標已經搬入 △ABC，想計頂角 ∠ACB，你直接喺左圖點選仲差邊兩隻角？",
+        },
       ],
       formulas: [
         { id: "f2-1", at: 1.8, latex: "\\text{連輔助弦 } BC" },
@@ -303,7 +308,8 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
       checkpoint: {
         kind: "pick-angles",
         id: "cp-tri-abc",
-        prompt: "目標已搬入 △ABC！直接喺左圖點選仲差邊 2 隻角，就可以計出頂角 ∠ACB？",
+        askAt: 7.4,
+        prompt: "喺左圖點選 △ABC 仲差嘅 2 隻角：",
         requiredCount: 2,
         stageHint: "直接喺圖上點選 2 隻角",
         hotspots: [
@@ -711,7 +717,7 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
           from: "B",
           to: "A",
           tone: "target",
-          strokeWidth: 4.5,
+          strokeWidth: 3.0,
           start: 4.2,
           end: 5.8,
           linger: true,

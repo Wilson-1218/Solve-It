@@ -1,0 +1,388 @@
+{
+  "lessonId": "dse-2022-p2-q21",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T05:38:23.942Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2022-p2-q21/clip-1-read.mp3",
+      "durationSec": 34.63,
+      "audioBytes": 278484,
+      "usageCharacters": 321,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.44,
+          "endSec": 14.34,
+          "speech": "先睇清已知：O 係圓心，仲有 角 A B O等於三十六度 同圓心角 角 B O C等於一百六十四度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.83,
+          "endSec": 24.54,
+          "speech": "目標係左邊嘅 角 A C O；圖入面已有半徑 O B 同 O C，但圓周上嘅點 A 仲未連去圓心 O。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 24.96,
+          "endSec": 34.49,
+          "speech": "既然 O 係圓心，第一步即刻連輔助半徑 O A，同時封出 三角形 O A C 同 三角形 O A B 兩隻等腰三角形！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ABO",
+          "startSec": 8.47,
+          "endSec": 9.19
+        },
+        {
+          "token": "角BOC",
+          "startSec": 11.67,
+          "endSec": 12.52
+        },
+        {
+          "token": "角ACO",
+          "startSec": 15.81,
+          "endSec": 17.09
+        },
+        {
+          "token": "OB",
+          "startSec": 19.27,
+          "endSec": 19.99
+        },
+        {
+          "token": "OC",
+          "startSec": 20.33,
+          "endSec": 20.8
+        },
+        {
+          "token": "OA",
+          "startSec": 28.07,
+          "endSec": 28.46
+        },
+        {
+          "token": "三角形OAC",
+          "startSec": 29.78,
+          "endSec": 30.97
+        },
+        {
+          "token": "三角形OAB",
+          "startSec": 31.27,
+          "endSec": 32.64
+        }
+      ]
+    },
+    "clip-2-isos-base": {
+      "audioSrc": "/audio/dse-2022-p2-q21/clip-2-isos-base.mp3",
+      "durationSec": 29.2,
+      "audioBytes": 234996,
+      "usageCharacters": 274,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 9.33,
+          "speech": "連咗半徑 O A，因為 O A、O B、O C 係半徑，三角形 O A C 同 三角形 O A B 都係等腰三角形。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 9.75,
+          "endSec": 17.66,
+          "speech": "望實左邊等腰 三角形 O A C，只要知圓心頂角 角 A O C，就計到目標底角 角 A C O！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 18.14,
+          "endSec": 29.05,
+          "speech": "停一停考下你：三角形 O A C 等於 角 A C O 嘅底角，同 三角形 O A B 等於 三十六度 嘅底角，喺左圖點選呢兩隻角！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "OA",
+          "startSec": 0.77,
+          "endSec": 1.24
+        },
+        {
+          "token": "OA",
+          "startSec": 1.96,
+          "endSec": 2.35
+        },
+        {
+          "token": "OB",
+          "startSec": 2.47,
+          "endSec": 3.03
+        },
+        {
+          "token": "OC",
+          "startSec": 3.16,
+          "endSec": 3.67
+        },
+        {
+          "token": "三角形OAC",
+          "startSec": 4.31,
+          "endSec": 6.06
+        },
+        {
+          "token": "三角形OAB",
+          "startSec": 6.36,
+          "endSec": 7.68
+        },
+        {
+          "token": "三角形OAC",
+          "startSec": 10.86,
+          "endSec": 12.14
+        },
+        {
+          "token": "角AOC",
+          "startSec": 14.18,
+          "endSec": 15
+        },
+        {
+          "token": "角ACO",
+          "startSec": 16.66,
+          "endSec": 17.47
+        },
+        {
+          "token": "三角形OAC",
+          "startSec": 19.25,
+          "endSec": 20.96
+        },
+        {
+          "token": "角ACO",
+          "startSec": 21.47,
+          "endSec": 22.49
+        },
+        {
+          "token": "三角形OAB",
+          "startSec": 23.35,
+          "endSec": 24.88
+        }
+      ]
+    },
+    "clip-3-plan-centre": {
+      "audioSrc": "/audio/dse-2022-p2-q21/clip-3-plan-centre.mp3",
+      "durationSec": 31.39,
+      "audioBytes": 252564,
+      "usageCharacters": 313,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 4.8,
+          "speech": "好啦，咁點求等腰 三角形 O A C 嘅圓心頂角 角 A O C 呢？"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 5.22,
+          "endSec": 13.3,
+          "speech": "望實圓心 O：角 A O C、角 A O B 同 角 B O C 圍埋一圈，周角加埋係 三百六十度！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 13.78,
+          "endSec": 21.61,
+          "speech": "已知 角 B O C等於一百六十四度，只要先求右邊嘅 角 A O B，減一減就得到 角 A O C。"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 22.03,
+          "endSec": 31.23,
+          "speech": "而喺等腰 三角形 O A B，由底角 角 O A B等於三十六度 用內角和就計到 角 A O B！成條路線打通晒。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OAC",
+          "startSec": 1.24,
+          "endSec": 2.56
+        },
+        {
+          "token": "角AOC",
+          "startSec": 3.71,
+          "endSec": 4.57
+        },
+        {
+          "token": "角AOC",
+          "startSec": 6.58,
+          "endSec": 7.57
+        },
+        {
+          "token": "角AOB",
+          "startSec": 7.69,
+          "endSec": 8.68
+        },
+        {
+          "token": "角BOC",
+          "startSec": 8.89,
+          "endSec": 9.91
+        },
+        {
+          "token": "角BOC",
+          "startSec": 14.08,
+          "endSec": 14.89
+        },
+        {
+          "token": "角AOB",
+          "startSec": 18.39,
+          "endSec": 19.16
+        },
+        {
+          "token": "角AOC",
+          "startSec": 20.7,
+          "endSec": 21.38
+        },
+        {
+          "token": "三角形OAB",
+          "startSec": 22.63,
+          "endSec": 23.74
+        },
+        {
+          "token": "角OAB",
+          "startSec": 24.81,
+          "endSec": 25.53
+        },
+        {
+          "token": "角AOB",
+          "startSec": 28.48,
+          "endSec": 29.46
+        }
+      ]
+    },
+    "clip-4-solve-centre": {
+      "audioSrc": "/audio/dse-2022-p2-q21/clip-4-solve-centre.mp3",
+      "durationSec": 35.17,
+      "audioBytes": 282804,
+      "usageCharacters": 354,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.6,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.02,
+          "endSec": 14.45,
+          "speech": "第一步望實右邊等腰 三角形 O A B：因為半徑 O A 等於 O B，用等腰三角形底角，將 三十六度 搬上去 角 O A B。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 14.94,
+          "endSec": 22.85,
+          "speech": "再用三角形內角和：一百八十度 減兩個 三十六度，即刻算出圓心角 角 A O B等於一百零八度！"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 23.32,
+          "endSec": 35.03,
+          "speech": "第二步望住圓心 O：用同頂角，由 三百六十度 減走 一百零八度 同已知嘅 一百六十四度，順利算出 角 A O C等於八十八度。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OAB",
+          "startSec": 5.73,
+          "endSec": 6.97
+        },
+        {
+          "token": "OA",
+          "startSec": 8.2,
+          "endSec": 8.67
+        },
+        {
+          "token": "OB",
+          "startSec": 9.1,
+          "endSec": 9.53
+        },
+        {
+          "token": "角OAB",
+          "startSec": 13.5,
+          "endSec": 14.26
+        },
+        {
+          "token": "角AOB",
+          "startSec": 20.48,
+          "endSec": 21.34
+        },
+        {
+          "token": "角AOC",
+          "startSec": 32.54,
+          "endSec": 33.73
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2022-p2-q21/clip-5-final.mp3",
+      "durationSec": 25.31,
+      "audioBytes": 203892,
+      "usageCharacters": 255,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 5.31,
+          "speech": "最後拉近望實左邊嘅等腰 三角形 O A C，準備做埋最後一步！"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 5.73,
+          "endSec": 12.67,
+          "speech": "因為 O A 同 O C 都係半徑，等腰三角形底角相等，角 A C O 就等於 角 O A C。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 13.14,
+          "endSec": 22.67,
+          "speech": "用三角形內角和：一百八十度 減走圓心頂角 八十八度 再除二，即刻算出目標 角 A C O等於四十六度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 23.09,
+          "endSec": 25.16,
+          "speech": "答案就係 B，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OAC",
+          "startSec": 2.26,
+          "endSec": 3.46
+        },
+        {
+          "token": "OA",
+          "startSec": 5.99,
+          "endSec": 6.33
+        },
+        {
+          "token": "OC",
+          "startSec": 6.54,
+          "endSec": 6.97
+        },
+        {
+          "token": "角ACO",
+          "startSec": 9.87,
+          "endSec": 11.11
+        },
+        {
+          "token": "角OAC",
+          "startSec": 11.62,
+          "endSec": 12.43
+        },
+        {
+          "token": "角ACO",
+          "startSec": 20.13,
+          "endSec": 21.29
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "lessonId": "dse-2017-p2-q40",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T05:35:29.733Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2017-p2-q40/clip-1-read.mp3",
+      "durationSec": 32,
+      "audioBytes": 257460,
+      "usageCharacters": 316,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.8,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.22,
+          "endSec": 14.33,
+          "speech": "先睇清已知：O 係圓心，D E 係切點 A 嘅切線，仲有 角 B A D等於六十八度 同 角 B C O等於二十六度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.79,
+          "endSec": 23.82,
+          "speech": "目標係求左上角嘅 角 A B C；圖入面圓心 O 已經連咗半徑 O A 同 O C，但係仲未連過去頂點 B。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 24.24,
+          "endSec": 31.86,
+          "speech": "一睇到圓心 O 同圓周上面三點 A、B、C，連多條半徑就可以一次過做齊等腰三角形！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "DE",
+          "startSec": 7.27,
+          "endSec": 7.86
+        },
+        {
+          "token": "角BAD",
+          "startSec": 10.04,
+          "endSec": 10.77
+        },
+        {
+          "token": "角BCO",
+          "startSec": 12.09,
+          "endSec": 12.98
+        },
+        {
+          "token": "角ABC",
+          "startSec": 16.33,
+          "endSec": 17.39
+        },
+        {
+          "token": "OA",
+          "startSec": 20.38,
+          "endSec": 20.85
+        },
+        {
+          "token": "OC",
+          "startSec": 21.06,
+          "endSec": 21.41
+        }
+      ]
+    },
+    "clip-2-aux-ob": {
+      "audioSrc": "/audio/dse-2017-p2-q40/clip-2-aux-ob.mp3",
+      "durationSec": 38.05,
+      "audioBytes": 305844,
+      "usageCharacters": 368,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 8.72,
+          "speech": "既然 O 係圓心，我哋由 O 畫條輔助半徑去 B 連起佢，三條半徑 O A、O B 同 O C 全部相等。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 9.14,
+          "endSec": 19.45,
+          "speech": "連起 O B 之後，目標角 角 A B C 就順勢一分為二，拆成左邊嘅 角 O B A 同右邊嘅 角 O B C，將佢哋相加就係答案。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 19.9,
+          "endSec": 26.63,
+          "speech": "而且左邊 三角形 O A B 同右邊 三角形 O B C 啱啱好都係等腰三角形。"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 27.05,
+          "endSec": 37.91,
+          "speech": "停一停考下你：用等腰三角形底角相等，邊兩隻底角分別等於 角 O B A 同 角 O B C？你直接喺左圖點選呢兩隻角！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "OA",
+          "startSec": 5.8,
+          "endSec": 6.27
+        },
+        {
+          "token": "OB",
+          "startSec": 6.4,
+          "endSec": 6.91
+        },
+        {
+          "token": "OC",
+          "startSec": 7.13,
+          "endSec": 7.59
+        },
+        {
+          "token": "OB",
+          "startSec": 9.44,
+          "endSec": 9.83
+        },
+        {
+          "token": "角ABC",
+          "startSec": 10.81,
+          "endSec": 11.7
+        },
+        {
+          "token": "角OBA",
+          "startSec": 14.86,
+          "endSec": 15.59
+        },
+        {
+          "token": "角OBC",
+          "startSec": 16.57,
+          "endSec": 17.16
+        },
+        {
+          "token": "三角形OAB",
+          "startSec": 20.59,
+          "endSec": 21.78
+        },
+        {
+          "token": "三角形OBC",
+          "startSec": 22.76,
+          "endSec": 24
+        },
+        {
+          "token": "角OBA",
+          "startSec": 33.32,
+          "endSec": 34.13
+        },
+        {
+          "token": "角OBC",
+          "startSec": 34.39,
+          "endSec": 35.11
+        }
+      ]
+    },
+    "clip-3-tangent-perp": {
+      "audioSrc": "/audio/dse-2017-p2-q40/clip-3-tangent-perp.mp3",
+      "durationSec": 40.68,
+      "audioBytes": 326868,
+      "usageCharacters": 381,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 3.14,
+          "speech": "好啦，咁而家左右兩隻角點樣接通題目已知呢？"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 3.56,
+          "endSec": 13.7,
+          "speech": "先睇右半邊 角 O B C：因為 O B等於O C，由等腰三角形底角，佢直接等於右邊已知嘅 角 B C O。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 14.18,
+          "endSec": 22.78,
+          "speech": "再睇左半邊 角 O B A：因為 O A等於O B，同樣由等腰三角形底角，佢等於下面嘅 角 O A B。"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 23.2,
+          "endSec": 31.63,
+          "speech": "最後望實切點 A：因為 D E 係切線，由切線垂直於半徑，成隻 角 O A D 係直角 九十度。"
+        },
+        {
+          "id": "n3-5",
+          "startSec": 32.11,
+          "endSec": 40.54,
+          "speech": "用直角 九十度 減走已知嘅 角 B A D 就計到 角 O A B，成條解題路線完全接通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角OBC",
+          "startSec": 4.46,
+          "endSec": 5.44
+        },
+        {
+          "token": "OB",
+          "startSec": 6.29,
+          "endSec": 6.76
+        },
+        {
+          "token": "OC",
+          "startSec": 7.14,
+          "endSec": 7.57
+        },
+        {
+          "token": "角BCO",
+          "startSec": 12.01,
+          "endSec": 13.37
+        },
+        {
+          "token": "角OBA",
+          "startSec": 15.03,
+          "endSec": 15.89
+        },
+        {
+          "token": "OA",
+          "startSec": 16.74,
+          "endSec": 17.17
+        },
+        {
+          "token": "OB",
+          "startSec": 17.59,
+          "endSec": 17.93
+        },
+        {
+          "token": "角OAB",
+          "startSec": 21.73,
+          "endSec": 22.59
+        },
+        {
+          "token": "DE",
+          "startSec": 25.16,
+          "endSec": 25.54
+        },
+        {
+          "token": "角OAD",
+          "startSec": 29.38,
+          "endSec": 30.15
+        },
+        {
+          "token": "角BAD",
+          "startSec": 34.67,
+          "endSec": 35.56
+        },
+        {
+          "token": "角OAB",
+          "startSec": 36.59,
+          "endSec": 37.48
+        }
+      ]
+    },
+    "clip-4-solve-left": {
+      "audioSrc": "/audio/dse-2017-p2-q40/clip-4-solve-left.mp3",
+      "durationSec": 30.31,
+      "audioBytes": 243924,
+      "usageCharacters": 319,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.44,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.86,
+          "endSec": 7.89,
+          "speech": "我哋先拉近望實切點 A 同左邊 三角形 O A B。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 8.31,
+          "endSec": 13.33,
+          "speech": "第一步，由切線垂直於半徑，得知 角 O A D等於九十度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 13.82,
+          "endSec": 21.22,
+          "speech": "用 九十度 減去已知嘅 角 B A D等於六十八度，即刻算出 角 O A B等於二十二度。"
+        },
+        {
+          "id": "n4-4",
+          "startSec": 21.64,
+          "endSec": 30.15,
+          "speech": "第二步，因為 O A等於O B，由等腰三角形底角，將 二十二度 搬上去，得到 角 O B A等於二十二度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OAB",
+          "startSec": 6.46,
+          "endSec": 7.7
+        },
+        {
+          "token": "角OAD",
+          "startSec": 11.22,
+          "endSec": 12.07
+        },
+        {
+          "token": "角BAD",
+          "startSec": 15.65,
+          "endSec": 16.64
+        },
+        {
+          "token": "角OAB",
+          "startSec": 18.9,
+          "endSec": 19.92
+        },
+        {
+          "token": "OA",
+          "startSec": 22.58,
+          "endSec": 22.92
+        },
+        {
+          "token": "OB",
+          "startSec": 23.3,
+          "endSec": 23.65
+        },
+        {
+          "token": "角OBA",
+          "startSec": 28,
+          "endSec": 28.81
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2017-p2-q40/clip-5-final.mp3",
+      "durationSec": 27.94,
+      "audioBytes": 224916,
+      "usageCharacters": 269,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 5.61,
+          "speech": "跟住拉回全圖，望實右邊等腰 三角形 O B C，做埋最後兩步。"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 6.03,
+          "endSec": 16.56,
+          "speech": "因為 O B等於O C，由等腰三角形底角，將右邊已知嘅 二十六度 直接搬過去，得到 角 O B C等於二十六度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 17.02,
+          "endSec": 25.24,
+          "speech": "最後喺頂點 B 將兩隻角合併：二十二度 加 二十六度，順利計出目標 角 A B C等於四十八度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 25.66,
+          "endSec": 27.77,
+          "speech": "答案就係 B，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OBC",
+          "startSec": 2.65,
+          "endSec": 3.88
+        },
+        {
+          "token": "OB",
+          "startSec": 6.29,
+          "endSec": 6.8
+        },
+        {
+          "token": "OC",
+          "startSec": 7.23,
+          "endSec": 7.61
+        },
+        {
+          "token": "角OBC",
+          "startSec": 14.1,
+          "endSec": 15.08
+        },
+        {
+          "token": "角ABC",
+          "startSec": 22.83,
+          "endSec": 23.85
+        }
+      ]
+    }
+  }
+}

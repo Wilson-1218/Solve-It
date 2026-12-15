@@ -1,0 +1,386 @@
+{
+  "lessonId": "dse-2024-p2-q22",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T05:39:28.734Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2024-p2-q22/clip-1-read.mp3",
+      "durationSec": 26.32,
+      "audioBytes": 211956,
+      "usageCharacters": 247,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.31,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.73,
+          "endSec": 16.03,
+          "speech": "先睇清已知：A C 同 B E 兩條都係圓嘅直徑，仲有 角 A B E等於四十六度 同 角 D B E等於十六度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 16.52,
+          "endSec": 21.62,
+          "speech": "目標係求 角 A P D；留意直線 A C 同 B D 相交於點 P，"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 22.04,
+          "endSec": 26.16,
+          "speech": "用對頂角，角 A P D 就等於下面嘅 角 B P C！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 6.75,
+          "endSec": 7.56
+        },
+        {
+          "token": "BE",
+          "startSec": 7.82,
+          "endSec": 8.38
+        },
+        {
+          "token": "角ABE",
+          "startSec": 10.89,
+          "endSec": 11.87
+        },
+        {
+          "token": "角DBE",
+          "startSec": 13.41,
+          "endSec": 14.78
+        },
+        {
+          "token": "角APD",
+          "startSec": 17.16,
+          "endSec": 17.97
+        },
+        {
+          "token": "AC",
+          "startSec": 19.04,
+          "endSec": 19.59
+        },
+        {
+          "token": "BD",
+          "startSec": 19.89,
+          "endSec": 20.36
+        },
+        {
+          "token": "角APD",
+          "startSec": 22.81,
+          "endSec": 23.92
+        },
+        {
+          "token": "角BPC",
+          "startSec": 25.07,
+          "endSec": 25.88
+        }
+      ]
+    },
+    "clip-2-aux-bc": {
+      "audioSrc": "/audio/dse-2024-p2-q22/clip-2-aux-bc.mp3",
+      "durationSec": 35.14,
+      "audioBytes": 282516,
+      "usageCharacters": 357,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.91,
+          "speech": "而家目標轉咗去 角 B P C，但係 B 同 C 之間仲未連線，圍唔成三角形。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 6.33,
+          "endSec": 11.13,
+          "speech": "既然 A C 係直徑，我哋由 B 畫條輔助弦去 C 連起佢！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 11.62,
+          "endSec": 20.14,
+          "speech": "畫完即刻一箭雙鵰：第一，由半圓上的圓周角，直徑 A C 對住嘅 角 A B C 就係直角 九十度；"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 20.56,
+          "endSec": 26.09,
+          "speech": "第二，目標角 角 B P C 順理成章坐正喺 三角形 B P C 入面。"
+        },
+        {
+          "id": "n2-5",
+          "startSec": 26.56,
+          "endSec": 35,
+          "speech": "停一停考下你：目標已經鎖入 三角形 B P C，想計 角 B P C，你直接喺左圖點選仲差邊兩隻角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角BPC",
+          "startSec": 1.07,
+          "endSec": 1.71
+        },
+        {
+          "token": "AC",
+          "startSec": 6.59,
+          "endSec": 6.97
+        },
+        {
+          "token": "AC",
+          "startSec": 16.4,
+          "endSec": 16.96
+        },
+        {
+          "token": "角ABC",
+          "startSec": 17.55,
+          "endSec": 18.58
+        },
+        {
+          "token": "角BPC",
+          "startSec": 21.8,
+          "endSec": 22.56
+        },
+        {
+          "token": "三角形BPC",
+          "startSec": 24.27,
+          "endSec": 25.55
+        },
+        {
+          "token": "三角形BPC",
+          "startSec": 29,
+          "endSec": 30.15
+        },
+        {
+          "token": "角BPC",
+          "startSec": 30.96,
+          "endSec": 31.64
+        }
+      ]
+    },
+    "clip-3-paths": {
+      "audioSrc": "/audio/dse-2024-p2-q22/clip-3-paths.mp3",
+      "durationSec": 36.36,
+      "audioBytes": 292308,
+      "usageCharacters": 359,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 4.11,
+          "speech": "好啦，點求 角 P B C 同 角 P C B 呢？一條條拆。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 4.53,
+          "endSec": 12.97,
+          "speech": "先睇 角 P B C：直角 角 A B C 由 四十六度、十六度 同 角 P B C 拼埋，用 九十度 減走佢哋就得！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 13.39,
+          "endSec": 18.79,
+          "speech": "再睇 角 P C B：仲有直徑 B E 未用！由 A 連條輔助弦去 E。"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 19.26,
+          "endSec": 26.96,
+          "speech": "由半圓上的圓周角，角 B A E 係直角 九十度，咁 三角形 A B E 嘅 角 A E B 即刻有得計。"
+        },
+        {
+          "id": "n3-5",
+          "startSec": 27.38,
+          "endSec": 36.19,
+          "speech": "最後對住弧 A B，用同弓形內的圓周角，角 P C B 等於 角 A E B！路線全通。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角PBC",
+          "startSec": 0.77,
+          "endSec": 1.58
+        },
+        {
+          "token": "角PCB",
+          "startSec": 1.83,
+          "endSec": 2.69
+        },
+        {
+          "token": "角PBC",
+          "startSec": 4.83,
+          "endSec": 5.47
+        },
+        {
+          "token": "角ABC",
+          "startSec": 6.41,
+          "endSec": 7.35
+        },
+        {
+          "token": "角PBC",
+          "startSec": 9.44,
+          "endSec": 10.34
+        },
+        {
+          "token": "角PCB",
+          "startSec": 13.69,
+          "endSec": 14.37
+        },
+        {
+          "token": "BE",
+          "startSec": 15.52,
+          "endSec": 15.91
+        },
+        {
+          "token": "角BAE",
+          "startSec": 20.79,
+          "endSec": 21.77
+        },
+        {
+          "token": "三角形ABE",
+          "startSec": 23.57,
+          "endSec": 24.97
+        },
+        {
+          "token": "角AEB",
+          "startSec": 25.1,
+          "endSec": 25.95
+        },
+        {
+          "token": "弧AB",
+          "startSec": 28.02,
+          "endSec": 28.7
+        },
+        {
+          "token": "角PCB",
+          "startSec": 31.09,
+          "endSec": 32.75
+        },
+        {
+          "token": "角AEB",
+          "startSec": 33.52,
+          "endSec": 34.84
+        }
+      ]
+    },
+    "clip-4-solve-angles": {
+      "audioSrc": "/audio/dse-2024-p2-q22/clip-4-solve-angles.mp3",
+      "durationSec": 31.86,
+      "audioBytes": 256308,
+      "usageCharacters": 307,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.44,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.86,
+          "endSec": 12.38,
+          "speech": "第一步，直角 角 A B C 係 九十度：減 四十六度 再減 十六度，即得 角 P B C等於二十八度！"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 12.85,
+          "endSec": 24.27,
+          "speech": "第二步，望直角 三角形 A B E：用三角形內角和，一百八十度 減 九十度 再減 四十六度，算出 角 A E B等於四十四度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 24.69,
+          "endSec": 31.7,
+          "speech": "再由同弓形內的圓周角，沿弧 A B 將 四十四度 搬落去 角 P C B！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ABC",
+          "startSec": 4.84,
+          "endSec": 5.87
+        },
+        {
+          "token": "角PBC",
+          "startSec": 9.92,
+          "endSec": 11.03
+        },
+        {
+          "token": "三角形ABE",
+          "startSec": 14.09,
+          "endSec": 15.49
+        },
+        {
+          "token": "角AEB",
+          "startSec": 21.81,
+          "endSec": 22.83
+        },
+        {
+          "token": "弧AB",
+          "startSec": 27.03,
+          "endSec": 28.14
+        },
+        {
+          "token": "角PCB",
+          "startSec": 29.89,
+          "endSec": 31.47
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2024-p2-q22/clip-5-final.mp3",
+      "durationSec": 23.4,
+      "audioBytes": 188628,
+      "usageCharacters": 244,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 6.3,
+          "speech": "最後拉近望實 三角形 B P C，兩隻底角 二十八度 同 四十四度 都齊晒啦！"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 6.72,
+          "endSec": 15.82,
+          "speech": "用三角形內角和，一百八十度 減 二十八度 再減 四十四度，即刻算出 角 B P C等於一百零八度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 16.3,
+          "endSec": 21.1,
+          "speech": "再由一開始嘅對頂角，將 一百零八度 搬回目標 角 A P D，"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 21.52,
+          "endSec": 23.26,
+          "speech": "答案就係 B，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形BPC",
+          "startSec": 1.11,
+          "endSec": 2.39
+        },
+        {
+          "token": "角BPC",
+          "startSec": 12.69,
+          "endSec": 14.14
+        },
+        {
+          "token": "角APD",
+          "startSec": 20.23,
+          "endSec": 20.95
+        }
+      ]
+    }
+  }
+}

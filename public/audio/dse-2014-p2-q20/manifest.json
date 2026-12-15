@@ -1,0 +1,334 @@
+{
+  "lessonId": "dse-2014-p2-q20",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T05:36:26.109Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2014-p2-q20/clip-1-read.mp3",
+      "durationSec": 28.15,
+      "audioBytes": 226644,
+      "usageCharacters": 257,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.93,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.35,
+          "endSec": 12.75,
+          "speech": "先睇清已知：A C 係圓嘅直徑，仲有底角 角 A D E等於二十八度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 13.17,
+          "endSec": 21.08,
+          "speech": "目標係求左上角嘅 角 C B E；但係直徑 A C 暫時仲未同 B 點圍成直角三角形。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 21.56,
+          "endSec": 27.98,
+          "speech": "一睇到直徑 A C 配上圓周上一點 B，第一步就係要將直徑條件用出嚟！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 6.29,
+          "endSec": 7.22
+        },
+        {
+          "token": "角ADE",
+          "startSec": 9.44,
+          "endSec": 10.85
+        },
+        {
+          "token": "角CBE",
+          "startSec": 14.53,
+          "endSec": 15.9
+        },
+        {
+          "token": "AC",
+          "startSec": 17.14,
+          "endSec": 17.78
+        },
+        {
+          "token": "AC",
+          "startSec": 22.29,
+          "endSec": 22.75
+        }
+      ]
+    },
+    "clip-2-aux-ab": {
+      "audioSrc": "/audio/dse-2014-p2-q20/clip-2-aux-ab.mp3",
+      "durationSec": 29.12,
+      "audioBytes": 234420,
+      "usageCharacters": 279,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "既然 A C 係直徑，我哋由 A 畫條輔助弦去 B 連起佢。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 5.44,
+          "endSec": 11.35,
+          "speech": "連完即刻見到半圓上的圓周角：成隻 角 A B C 就係直角 九十度！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 11.77,
+          "endSec": 18.88,
+          "speech": "望實頂點 B，弦 B E 將呢隻直角一分為二，當中下面嗰份就係目標角 角 C B E。"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 19.36,
+          "endSec": 28.98,
+          "speech": "停一停考下你：想用直角 角 A B C 減出目標角 角 C B E，你直接喺左圖點選應該改求邊隻角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 0.26,
+          "endSec": 0.68
+        },
+        {
+          "token": "角ABC",
+          "startSec": 8.9,
+          "endSec": 9.79
+        },
+        {
+          "token": "BE",
+          "startSec": 13.14,
+          "endSec": 13.82
+        },
+        {
+          "token": "角CBE",
+          "startSec": 18,
+          "endSec": 18.73
+        },
+        {
+          "token": "角ABC",
+          "startSec": 21.8,
+          "endSec": 22.91
+        },
+        {
+          "token": "角CBE",
+          "startSec": 24.06,
+          "endSec": 25.51
+        }
+      ]
+    },
+    "clip-3-same-seg": {
+      "audioSrc": "/audio/dse-2014-p2-q20/clip-3-same-seg.mp3",
+      "durationSec": 28.44,
+      "audioBytes": 228948,
+      "usageCharacters": 275,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 5.23,
+          "speech": "好啦，咁我哋點樣求呢隻 角 A B E 呢？睇下佢兩條邊對住圓周邊一段！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 5.65,
+          "endSec": 11.18,
+          "speech": "角 A B E 嘅兩條邊 B A 同 B E，正正對住右上角呢段弧 A E。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 11.6,
+          "endSec": 18.92,
+          "speech": "再望去下面已知嘅 角 A D E，佢兩條邊 D A 同 D E 同樣對住同一條弧 A E！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 19.4,
+          "endSec": 28.3,
+          "speech": "用同弓形內的圓周角，角 A B E 就直接等於 角 A D E！成條解題路線完全接通。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ABE",
+          "startSec": 1.28,
+          "endSec": 2.13
+        },
+        {
+          "token": "角ABE",
+          "startSec": 5.69,
+          "endSec": 6.29
+        },
+        {
+          "token": "BA",
+          "startSec": 7.14,
+          "endSec": 7.61
+        },
+        {
+          "token": "BE",
+          "startSec": 7.91,
+          "endSec": 8.34
+        },
+        {
+          "token": "弧AE",
+          "startSec": 10.38,
+          "endSec": 10.98
+        },
+        {
+          "token": "角ADE",
+          "startSec": 13.05,
+          "endSec": 13.9
+        },
+        {
+          "token": "DA",
+          "startSec": 15.18,
+          "endSec": 15.65
+        },
+        {
+          "token": "DE",
+          "startSec": 15.95,
+          "endSec": 16.42
+        },
+        {
+          "token": "弧AE",
+          "startSec": 17.91,
+          "endSec": 18.73
+        },
+        {
+          "token": "角ABE",
+          "startSec": 21.23,
+          "endSec": 22.6
+        },
+        {
+          "token": "角ADE",
+          "startSec": 24.18,
+          "endSec": 25.25
+        }
+      ]
+    },
+    "clip-4-solve-transfer": {
+      "audioSrc": "/audio/dse-2014-p2-q20/clip-4-solve-transfer.mp3",
+      "durationSec": 23,
+      "audioBytes": 185460,
+      "usageCharacters": 245,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.31,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.73,
+          "endSec": 9.94,
+          "speech": "第一步，因為 A C 係直徑，由半圓上的圓周角，即刻得 角 A B C等於九十度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 10.4,
+          "endSec": 15.42,
+          "speech": "第二步，望實同一條弧 A E，用同弓形內的圓周角，"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 15.84,
+          "endSec": 22.86,
+          "speech": "將下面已知嘅 二十八度 由 角 A D E 直接搬上去，得出 角 A B E等於二十八度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 4.46,
+          "endSec": 4.84
+        },
+        {
+          "token": "角ABC",
+          "startSec": 8,
+          "endSec": 8.73
+        },
+        {
+          "token": "弧AE",
+          "startSec": 11.85,
+          "endSec": 12.58
+        },
+        {
+          "token": "角ADE",
+          "startSec": 17.93,
+          "endSec": 18.78
+        },
+        {
+          "token": "角ABE",
+          "startSec": 20.53,
+          "endSec": 21.34
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2014-p2-q20/clip-5-final.mp3",
+      "durationSec": 24.44,
+      "audioBytes": 196980,
+      "usageCharacters": 256,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 6,
+          "speech": "最後拉近望實頂點 B 同直角 三角形 A B C，準備做埋最後一步。"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 6.42,
+          "endSec": 14.24,
+          "speech": "成隻大角 角 A B C 係半圓直角 九十度，而上面嗰份 角 A B E 剛才已經搬咗 二十八度 入去。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 14.72,
+          "endSec": 21.74,
+          "speech": "喺頂點 B 直接相減：九十度 減 二十八度，即刻算出目標角 角 C B E等於六十二度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 22.16,
+          "endSec": 24.27,
+          "speech": "答案就係 B，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ABC",
+          "startSec": 2.6,
+          "endSec": 3.88
+        },
+        {
+          "token": "角ABC",
+          "startSec": 7.18,
+          "endSec": 7.95
+        },
+        {
+          "token": "角ABE",
+          "startSec": 11.02,
+          "endSec": 11.79
+        },
+        {
+          "token": "角CBE",
+          "startSec": 19.5,
+          "endSec": 20.39
+        }
+      ]
+    }
+  }
+}

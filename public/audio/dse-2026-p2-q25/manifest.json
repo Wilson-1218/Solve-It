@@ -1,0 +1,385 @@
+{
+  "lessonId": "dse-2026-p2-q25",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T05:35:54.570Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2026-p2-q25/clip-1-read.mp3",
+      "durationSec": 29.56,
+      "audioBytes": 237876,
+      "usageCharacters": 288,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.44,
+          "endSec": 17.07,
+          "speech": "先睇清已知：點 O 係圓心，P R 同 O Q 相交於點 T，仲有 角 P O T等於八十二度 同 角 P T Q等於一百零四度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 17.53,
+          "endSec": 23.06,
+          "speech": "目標係左邊嘅 角 Q S R，佢係對住右邊條弧 Q R 嘅圓周角。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 23.48,
+          "endSec": 29.39,
+          "speech": "但係 八十二度 同 一百零四度 全部聚喺右邊，點樣將目標搬過去接通已知呢？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "PR",
+          "startSec": 8.04,
+          "endSec": 8.9
+        },
+        {
+          "token": "OQ",
+          "startSec": 9.19,
+          "endSec": 9.75
+        },
+        {
+          "token": "角POT",
+          "startSec": 11.8,
+          "endSec": 12.74
+        },
+        {
+          "token": "角PTQ",
+          "startSec": 14.1,
+          "endSec": 15.34
+        },
+        {
+          "token": "角QSR",
+          "startSec": 18.59,
+          "endSec": 19.49
+        },
+        {
+          "token": "弧QR",
+          "startSec": 21.15,
+          "endSec": 22.01
+        }
+      ]
+    },
+    "clip-2-aux-pq": {
+      "audioSrc": "/audio/dse-2026-p2-q25/clip-2-aux-pq.mp3",
+      "durationSec": 28.98,
+      "audioBytes": 233268,
+      "usageCharacters": 290,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 4.72,
+          "speech": "既然 O 係圓心，圖上已經畫好兩條半徑 O P 同 O Q。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 5.14,
+          "endSec": 12.38,
+          "speech": "我哋由 P 畫條輔助弦去 Q，即刻圍出等腰 三角形 O P Q，又喺圓周上多咗隻新角。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 12.8,
+          "endSec": 17.51,
+          "speech": "望實右邊條弧 Q R，目標 角 Q S R 就係對住呢條弧。"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 18,
+          "endSec": 28.81,
+          "speech": "停一停考下你：連咗輔助弦 P Q 之後，圖入面邊一隻圓周角同 角 Q S R 對住同一條弧 Q R？你直接喺左圖點選嗰隻角！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "OP",
+          "startSec": 3.46,
+          "endSec": 3.88
+        },
+        {
+          "token": "OQ",
+          "startSec": 4.1,
+          "endSec": 4.44
+        },
+        {
+          "token": "三角形OPQ",
+          "startSec": 8.59,
+          "endSec": 9.83
+        },
+        {
+          "token": "弧QR",
+          "startSec": 13.61,
+          "endSec": 14.29
+        },
+        {
+          "token": "角QSR",
+          "startSec": 15.1,
+          "endSec": 16.17
+        },
+        {
+          "token": "PQ",
+          "startSec": 20.68,
+          "endSec": 21.07
+        },
+        {
+          "token": "角QSR",
+          "startSec": 23.59,
+          "endSec": 24.65
+        },
+        {
+          "token": "弧QR",
+          "startSec": 25.55,
+          "endSec": 26.06
+        }
+      ]
+    },
+    "clip-3-split-p": {
+      "audioSrc": "/audio/dse-2026-p2-q25/clip-3-split-p.mp3",
+      "durationSec": 39.1,
+      "audioBytes": 314196,
+      "usageCharacters": 364,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 7.62,
+          "speech": "啱晒！由同弓形內的圓周角，目標 角 Q S R 就等於 角 Q P R，我哋將目標搬過去點 P。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 8.04,
+          "endSec": 17.88,
+          "speech": "望實點 P：線段 P T 剛好將成隻 角 O P Q 拆開，所以 角 Q P R 等於 角 O P Q 減 角 O P T。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 18.36,
+          "endSec": 28.88,
+          "speech": "先睇第一隻 角 O P Q：半徑 O P 等於 O Q，三角形 O P Q 係等腰三角形，頂角 八十二度 已知，底角即刻可求！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 29.34,
+          "endSec": 38.95,
+          "speech": "再睇第二隻 角 O P T：O、T、Q 係一直線，一百零四度 正正係 三角形 O P T 嘅外角，兩路完全接通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角QSR",
+          "startSec": 2.99,
+          "endSec": 3.84
+        },
+        {
+          "token": "角QPR",
+          "startSec": 4.39,
+          "endSec": 5.29
+        },
+        {
+          "token": "PT",
+          "startSec": 9.66,
+          "endSec": 10.09
+        },
+        {
+          "token": "角OPQ",
+          "startSec": 11.45,
+          "endSec": 12.22
+        },
+        {
+          "token": "角QPR",
+          "startSec": 13.46,
+          "endSec": 14.78
+        },
+        {
+          "token": "角OPQ",
+          "startSec": 15.38,
+          "endSec": 16.23
+        },
+        {
+          "token": "角OPT",
+          "startSec": 16.57,
+          "endSec": 17.6
+        },
+        {
+          "token": "角OPQ",
+          "startSec": 19.08,
+          "endSec": 20.02
+        },
+        {
+          "token": "OP",
+          "startSec": 21,
+          "endSec": 21.39
+        },
+        {
+          "token": "OQ",
+          "startSec": 21.77,
+          "endSec": 22.2
+        },
+        {
+          "token": "三角形OPQ",
+          "startSec": 22.24,
+          "endSec": 23.99
+        },
+        {
+          "token": "角OPT",
+          "startSec": 30.06,
+          "endSec": 31.09
+        },
+        {
+          "token": "三角形OPT",
+          "startSec": 35.61,
+          "endSec": 36.76
+        }
+      ]
+    },
+    "clip-4-solve-opq-opt": {
+      "audioSrc": "/audio/dse-2026-p2-q25/clip-4-solve-opq-opt.mp3",
+      "durationSec": 36.4,
+      "audioBytes": 292596,
+      "usageCharacters": 370,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.6,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.02,
+          "endSec": 11.64,
+          "speech": "第一步，集中望實等腰 三角形 O P Q：因為半徑 O P 等於 O Q，兩隻底角相等。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 12.06,
+          "endSec": 18.49,
+          "speech": "用 一百八十度 減頂角 八十二度 再除二，順利算出 角 O P Q等於四十九度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 18.97,
+          "endSec": 27.99,
+          "speech": "第二步，轉望入面嘅 三角形 O P T：O、T、Q 係一直線，角 P T Q等於一百零四度 係佢嘅外角。"
+        },
+        {
+          "id": "n4-4",
+          "startSec": 28.41,
+          "endSec": 36.24,
+          "speech": "由三角形外角等於兩內對角之和，一百零四度 減 八十二度，即刻算出 角 O P T等於二十二度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OPQ",
+          "startSec": 5.82,
+          "endSec": 7.1
+        },
+        {
+          "token": "OP",
+          "startSec": 8.46,
+          "endSec": 8.93
+        },
+        {
+          "token": "OQ",
+          "startSec": 9.31,
+          "endSec": 9.7
+        },
+        {
+          "token": "角OPQ",
+          "startSec": 16.33,
+          "endSec": 17.1
+        },
+        {
+          "token": "三角形OPT",
+          "startSec": 20.42,
+          "endSec": 22.08
+        },
+        {
+          "token": "角PTQ",
+          "startSec": 24.3,
+          "endSec": 25.62
+        },
+        {
+          "token": "角OPT",
+          "startSec": 34.3,
+          "endSec": 34.98
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2026-p2-q25/clip-5-final.mp3",
+      "durationSec": 25.78,
+      "audioBytes": 207636,
+      "usageCharacters": 259,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 8.82,
+          "speech": "最後拉闊視角，回到點 P 做相減：成隻 角 O P Q 係 四十九度，減走入面隻 角 O P T等於二十二度，"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 9.24,
+          "endSec": 12.76,
+          "speech": "即刻計出中間嘅 角 Q P R等於二十七度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 13.24,
+          "endSec": 20.26,
+          "speech": "再由同弓形內的圓周角，將對住弧 Q R 嘅 二十七度 搬回左邊目標 角 Q S R，"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 20.68,
+          "endSec": 25.61,
+          "speech": "所以 角 Q S R等於二十七度，答案係 B，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角OPQ",
+          "startSec": 3.88,
+          "endSec": 4.48
+        },
+        {
+          "token": "角OPT",
+          "startSec": 6.78,
+          "endSec": 7.47
+        },
+        {
+          "token": "角QPR",
+          "startSec": 10.35,
+          "endSec": 11.16
+        },
+        {
+          "token": "弧QR",
+          "startSec": 16.19,
+          "endSec": 17
+        },
+        {
+          "token": "角QSR",
+          "startSec": 19.17,
+          "endSec": 20.11
+        },
+        {
+          "token": "角QSR",
+          "startSec": 20.94,
+          "endSec": 21.96
+        }
+      ]
+    }
+  }
+}

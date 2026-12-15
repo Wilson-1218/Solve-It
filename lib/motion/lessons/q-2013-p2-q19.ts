@@ -46,6 +46,7 @@ export const MOTION_2013_P2_Q19: MotionLesson = {
     { op: "setMeta", autoScaleText: false, hideExportPoints: true },
     { op: "addPoint", id: "O", x: 310, y: 235, hidden: true },
     { op: "addPoint", id: "Rad", x: 445, y: 235, hidden: true },
+    { op: "addPoint", id: "CamBot", x: 310, y: 386, hidden: true },
     { op: "addCircle", id: "c", centerId: "O", throughId: "Rad" },
     { op: "addPoint", id: "A", onCircle: "c", deg: -155, showDot: false },
     { op: "addPoint", id: "D", onCircle: "c", deg: -81, showDot: false },
@@ -848,7 +849,7 @@ export const MOTION_2013_P2_Q19: MotionLesson = {
       duration: 23.7,
       audioSrc: "/audio/dse-2013-p2-q19/clip-4-solve-x.mp3",
       baseDimOpacity: 0.2,
-      camera: { points: ["E", "B", "C", "D"], pad: 38, label: "順推 · 聚焦 △EBC 解方程" },
+      camera: { points: ["E", "B", "C", "D", "CamBot"], pad: 34, label: "順推 · 聚焦 △EBC 解方程" },
       carryForward: [
         {
           kind: "angle",

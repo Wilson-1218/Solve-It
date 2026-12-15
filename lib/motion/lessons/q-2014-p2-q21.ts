@@ -266,7 +266,7 @@ export const MOTION_2014_P2_Q21: MotionLesson = {
         {
           id: "f1-1",
           at: 24.2,
-          latex: "\\angle QOR = 180^{\\circ} - (\\angle OQR + \\angle ORQ)",
+          latex: "\\angle QOR = 180^{\\circ} - (\\text{兩隻底角之和})",
           reasonZh: "三角形內角和",
           reasonEn: "∠ sum of △",
         },

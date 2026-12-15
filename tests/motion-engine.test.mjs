@@ -230,6 +230,23 @@ test("compileSimpleDiagramScene compiles Simple-Diagram semicircle/arc sectors (
   assert.match(scene.arcs[0].d, /^M .* A .* 0 0 1 /);
 });
 
+test("lightweight MOTION_LESSON_IDS catalog stays in 1:1 parity with MOTION_LESSONS registry", async () => {
+  const { MOTION_LESSONS } = await import("../lib/motion/registry.ts");
+  const { MOTION_LESSON_IDS, MOTION_LESSON_COUNT, hasMotionLesson } = await import(
+    "../lib/motion/catalog.ts"
+  );
+  assert.equal(MOTION_LESSON_COUNT, MOTION_LESSONS.length);
+  assert.deepEqual(
+    [...MOTION_LESSON_IDS],
+    MOTION_LESSONS.map((l) => l.id),
+  );
+  for (const lesson of MOTION_LESSONS) {
+    assert.equal(hasMotionLesson(lesson.id), true);
+  }
+  assert.equal(hasMotionLesson("non-existent-q"), false);
+});
+
+
 
 
 

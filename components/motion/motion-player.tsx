@@ -671,7 +671,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="shrink-0 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35">
-            微電影講解
+            {lessons && lessons.length > 1 ? `微電影講解 · ${lessons.length} 題` : "微電影講解"}
           </span>
           {lessons && lessons.length > 1 && onSelectLesson ? (
             <select
@@ -760,7 +760,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             href={`/lab?q=${lesson.questionId}`}
             className="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
           >
-            對照舊版 /lab
+            圖文精講
           </Link>
         </div>
       </div>

@@ -4,27 +4,28 @@ import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocale } from "@/components/locale-provider";
 import { compulsoryTopics, strands } from "@/lib/catalogue";
+import { MOTION_LESSON_COUNT } from "@/lib/motion/catalog";
 import { cn } from "@/lib/utils";
 
 const years = Array.from({ length: 15 }, (_, index) => 2026 - index);
 
 const cards = [
   {
-    zhTitle: "三階段防劇透流程：從線索到計算",
-    enTitle: "Three-stage spoiler-free flow: clues to calculation",
-    zh: "每道互動精講收斂為 ① 審題線索 → ② 從所求倒推 → ③ 順向計算；最後一步前只展示純幾何關係，絕不劇透計算結果。",
-    en: "Each guided problem flows through ① Clues → ② Backwards → ③ Solve; pure geometric relations stay spoiler-free until numeric calculation in Step ③.",
+    zhTitle: "有聲幾何微電影：先試畫、再逆推、後順推",
+    enTitle: "Voice-guided geometry animations: sketch, plan, then solve",
+    zh: "每題開播前可先用「試試看」畫輔助線，開播後自動收起草稿零干擾；配香港粵語老師講解、考評局中英雙語定理牌及圖上互動點角停頓，支援連播與逐段停重播。",
+    en: "Sketch auxiliary lines first with Try It (auto-hidden during playback), then watch Cantonese voice-synced animations with bilingual HKDSE theorem callouts and on-diagram interactive angle picking.",
   },
   {
-    zhTitle: "左圖柔焦聚焦與空間就近氣泡",
-    enTitle: "Spotlight focus & spatial SVG callout bubbles",
-    zh: "點選卡片或按 ↑↓ 鍵，左圖即時柔焦淡化非重點線條，並在頂點或邊旁直接浮出短推導氣泡，眼睛全程只需盯著圖形。",
-    en: "Click any card or press ↑↓ to spotlight the active geometry and pop a crisp callout bubble right beside the vertex or edge on the 1:1 SVG figure.",
+    zhTitle: "互動圖文精講與空間對照",
+    enTitle: "Step-by-step interactive walkthroughs",
+    zh: "64 題平面幾何與圓形圖文精講，覆蓋 2012–2026 卷一與卷二；滑鼠懸停題幹條件即時亮圖，每一步只聚焦當步定理與算式。",
+    en: "64 step-by-step geometry & circle walkthroughs across 2012–2026 Paper 1 and Paper 2, with hover-to-highlight givens and focused single-step overlays.",
   },
   {
     zhTitle: "2012–2026 中英雙語 DSE 完整題庫",
     enTitle: "Full 2012–2026 bilingual HKDSE bank",
-    zh: "完整收錄 15 年共 961 道（卷一 286 ＋ 卷二 675）中英雙語題幹、選項與官方評卷參考，右上角「中文 | EN」一鍵切換。",
+    zh: "完整收錄 15 年共 961 道（卷一 286 ＋ 卷二 675）中英雙語題幹、選項與官方評卷參考，右上角「中文 | 英題中解 | EN」一鍵切換。",
     en: "All 15 years (961 questions: Paper 1: 286, Paper 2: 675) with bilingual Chinese/English stems, choices, and official marking schemes.",
   },
 ];
@@ -41,18 +42,39 @@ export function HomeView() {
         </h1>
         <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl">
           {zh
-            ? "香港 DSE 數學科（必修部分）中英雙語互動解題平台"
-            : "A bilingual interactive study platform for HKDSE Mathematics (Compulsory Part)"}
+            ? "香港 DSE 數學科（必修部分）有聲動畫與中英雙語解題平台"
+            : "A bilingual interactive & animated study platform for HKDSE Mathematics"}
         </p>
         <p className="mt-4 max-w-2xl leading-8 text-muted-foreground">
           {zh
-            ? "完整收錄 2012–2026 全 15 年共 961 道中英雙語試題及 260 幅 1:1 向量圖。審題線索 → 從所求倒推 → 順向計算，帶你真正看懂每一步。"
-            : "All 15 years, 2012–2026: 961 bilingual questions and 260 1:1 vector figures. Clues, backward reasoning, then forward calculation — zero numeric spoilers until the final step."}
+            ? `完整收錄 2012–2026 全 15 年共 961 道中英雙語試題及 260 幅 1:1 向量圖。全新「有聲動畫精講」已上線全套 ${MOTION_LESSON_COUNT} 題 DSE 圓形求角微電影——先試畫草稿，再由粵語老師帶你逆推找路、互動點角與順推計數。`
+            : `All 15 years, 2012–2026: 961 bilingual questions and 260 1:1 vector figures. Explore our new ${MOTION_LESSON_COUNT}-lesson HKDSE Circle Angles animated series with Cantonese narration, sketch-first mode, and on-diagram interactive checks.`}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Link href="/lab" className={entryClass}>
-            {zh ? "互動精講 · Wave 1–8" : "Guided Walkthroughs · Wave 1–8"}
-            <span className="mt-0.5 block text-xs font-normal opacity-80">
+          <Link
+            href="/play"
+            data-testid="home-play-cta"
+            className={cn(
+              entryClass,
+              "bg-slate-950 ring-1 ring-amber-400/60 hover:bg-slate-900",
+            )}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <span className="text-amber-300">▶</span>
+              {zh ? "有聲動畫精講 · 圓形求角全集" : "Animated Lessons · Circle Angles"}
+              <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                NEW
+              </span>
+            </span>
+            <span className="mt-0.5 block text-xs font-normal text-slate-300">
+              {zh
+                ? `全 ${MOTION_LESSON_COUNT} 題 2012–2026 真題 · 粵語配音 ＋ 試畫點圖`
+                : `All ${MOTION_LESSON_COUNT} × 2012–2026 P2 Circle Angles · Cantonese Voice`}
+            </span>
+          </Link>
+          <Link href="/lab" className={cn(entryClass, "border bg-white text-foreground hover:bg-muted")}>
+            {zh ? "圖文互動精講 · Wave 1–8" : "Guided Walkthroughs · Wave 1–8"}
+            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
               {zh ? "64 題 2012–2026 平面幾何與圓形" : "64 × 2012–2026 Geometry & Circles"}
             </span>
           </Link>

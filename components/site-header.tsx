@@ -13,13 +13,15 @@ export function SiteHeader() {
   const { locale, studyLangMode, setStudyLangMode } = useLocale();
   const pathname = usePathname();
   const isLab = pathname.startsWith("/lab");
+  const isPlay = pathname.startsWith("/play");
+  const isCompactStage = isLab || isPlay;
 
   return (
     <header data-site-header="true" className="sticky top-0 z-40 shrink-0 border-b border-border/80 bg-white">
       <div
         className={cn(
           "flex flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:gap-x-3 sm:px-4",
-          isLab ? "py-1 sm:py-1" : "py-2 sm:py-2.5",
+          isCompactStage ? "py-1 sm:py-1" : "py-2 sm:py-2.5",
         )}
       >
         <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
@@ -39,14 +41,30 @@ export function SiteHeader() {
         <nav className="order-2 ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1 md:order-3 md:ml-0">
           <QuickJump />
           <Link
+            href="/play"
+            data-testid="nav-play"
+            className={cn(
+              "shrink-0 whitespace-nowrap rounded-lg px-1.5 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-sm",
+              isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
+              isPlay
+                ? "bg-slate-900 text-amber-300"
+                : "bg-amber-50 text-amber-900 ring-1 ring-amber-300/70 hover:bg-amber-100",
+            )}
+          >
+            <span className="sm:hidden">{locale === "zh-HK" ? "▶ 動畫" : "▶ Play"}</span>
+            <span className="hidden sm:inline">
+              {locale === "zh-HK" ? "▶ 動畫精講" : "▶ Animated"}
+            </span>
+          </Link>
+          <Link
             href="/lab"
             className={cn(
               "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold hover:bg-muted sm:px-2.5 sm:text-sm",
-              isLab ? "py-1 sm:py-1" : "py-1 sm:py-2",
+              isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
               pathname.startsWith("/lab") ? "bg-accent text-primary" : "text-foreground",
             )}
           >
-            <span className="sm:hidden">{locale === "zh-HK" ? "精講" : "Guided"}</span>
+            <span className="sm:hidden">{locale === "zh-HK" ? "圖文" : "Guided"}</span>
             <span className="hidden sm:inline">{locale === "zh-HK" ? "互動精講" : "Guided"}</span>
           </Link>
           <Link
@@ -54,7 +72,7 @@ export function SiteHeader() {
             prefetch={false}
             className={cn(
               "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:text-sm",
-              isLab ? "py-1 sm:py-1" : "py-1 sm:py-2",
+              isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
             )}
           >
             {messages.nav.papers[locale]}
@@ -63,7 +81,7 @@ export function SiteHeader() {
             href="/topics"
             className={cn(
               "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:text-sm",
-              isLab ? "py-1 sm:py-1" : "py-1 sm:py-2",
+              isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
             )}
           >
             {messages.nav.topics[locale]}
@@ -130,6 +148,7 @@ function HeaderTrail() {
   const paper = pathname.match(/^\/papers\/(\d+)\/(p[12])/);
   let label = messages.nav.home[locale];
   if (topic) label = `${String(topic.officialUnitNumber).padStart(2, "0")} ${topic.name[locale]}`;
+  else if (pathname.startsWith("/play")) label = messages.nav.play[locale];
   else if (pathname.startsWith("/lab")) label = messages.nav.lab[locale];
   else if (pathname.startsWith("/methods")) label = messages.nav.methods[locale];
   else if (pathname.startsWith("/topics")) label = messages.nav.topics[locale];

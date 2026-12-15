@@ -7,6 +7,7 @@ import { useLocale } from "@/components/locale-provider";
 import { messages } from "@/lib/i18n/messages";
 import type { BankQuestion } from "@/lib/bank/types";
 import { hasGuidedSolution } from "@/lib/lab/prototypes";
+import { hasMotionLesson } from "@/lib/motion/catalog";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -52,10 +53,14 @@ export function BankBlock({
     () => [...new Set(questions.map((question) => question.year))].sort(),
     [questions],
   );
+  const motionCount = useMemo(
+    () => questions.filter((question) => hasMotionLesson(question.id)).length,
+    [questions],
+  );
   const [paper, setPaper] = useState<(typeof papers)[number]["id"]>("all");
   const [section, setSection] = useState<(typeof sections)[number]["id"]>("all");
   const [year, setYear] = useState(initialYear);
-  const [scope, setScope] = useState<"all" | "refined">("all");
+  const [scope, setScope] = useState<"all" | "motion" | "refined">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [indexOpen, setIndexOpen] = useState(() => questions.length <= 120);
   const focusRef = useRef<HTMLDivElement>(null);
@@ -75,6 +80,7 @@ export function BankBlock({
         if (year !== "all" && String(question.year) !== year) return false;
         if (paper !== "all" && question.paper !== paper) return false;
         if (!sectionMatches(question, section)) return false;
+        if (scope === "motion" && !hasMotionLesson(question.id)) return false;
         if (scope === "refined" && !hasGuidedSolution(question.id)) return false;
         return true;
       }),
@@ -205,6 +211,20 @@ export function BankBlock({
                 >
                   {locale === "zh-HK" ? "全部" : "All"}
                 </FilterChip>
+                {motionCount > 0 ? (
+                  <FilterChip
+                    active={scope === "motion"}
+                    testId="bank-filter-motion"
+                    onClick={() => {
+                      setScope("motion");
+                      setSelectedId(null);
+                    }}
+                  >
+                    {locale === "zh-HK"
+                      ? `▶ 有聲動畫 (${motionCount})`
+                      : `▶ Animated (${motionCount})`}
+                  </FilterChip>
+                ) : null}
                 <FilterChip
                   active={scope === "refined"}
                   onClick={() => {
@@ -225,7 +245,13 @@ export function BankBlock({
               className="mt-3 text-sm underline"
               onClick={() => setIndexOpen((open) => !open)}
             >
-              {indexOpen ? "收合題號索引" : "展開題號索引"}
+              {zh
+                ? indexOpen
+                  ? "收合題號索引"
+                  : "展開題號索引"
+                : indexOpen
+                  ? "Hide question index"
+                  : "Show question index"}
             </button>
 
             {indexOpen ? (
@@ -248,10 +274,17 @@ export function BankBlock({
                     {capsule === "paper"
                       ? `Q${question.qNo}`
                       : `${question.year} ${question.paper} Q${question.qNo}`}
-                    {hasGuidedSolution(question.id) ? (
+                    {hasMotionLesson(question.id) ? (
+                      <span
+                        className="ml-1 inline-block text-[10px] leading-none text-amber-500 align-middle"
+                        aria-label={zh ? "有聲動畫" : "Animated lesson"}
+                      >
+                        ▶
+                      </span>
+                    ) : hasGuidedSolution(question.id) ? (
                       <span
                         className="ml-1 inline-block size-1.5 rounded-full bg-emerald-400 align-middle"
-                        aria-label="互動精講"
+                        aria-label={zh ? "互動精講" : "Guided"}
                       />
                     ) : null}
                   </button>
@@ -296,15 +329,18 @@ export function BankBlock({
 function FilterChip({
   active,
   onClick,
+  testId,
   children,
 }: {
   active: boolean;
   onClick: () => void;
+  testId?: string;
   children: ReactNode;
 }) {
   return (
     <button
       type="button"
+      data-testid={testId}
       className={cn("border px-2 py-1 text-sm", active && "bg-[#111827] text-white")}
       onClick={onClick}
     >

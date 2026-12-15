@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { Play } from "lucide-react";
 import { FigureStage } from "@/components/figure-stage";
 import { GuidedQuestionView } from "@/components/guided-question-view";
 import { OfficialMarkingPanel } from "@/components/official-marking-panel";
@@ -10,6 +12,7 @@ import type { BankPart, BankQuestion } from "@/lib/bank/types";
 import { messages } from "@/lib/i18n/messages";
 import { GUIDED_BY_QUESTION_ID } from "@/lib/lab/prototypes";
 import { readMastery, topicIdsOf, writeMastery } from "@/lib/mastery";
+import { hasMotionLesson } from "@/lib/motion/catalog";
 import { cn } from "@/lib/utils";
 
 function partIndent(depth: number) {
@@ -160,6 +163,7 @@ export function BankQuestionCard({
     });
   }
 
+  const hasMotion = hasMotionLesson(question.id);
   const guided = GUIDED_BY_QUESTION_ID[question.id];
   if (guided) {
     return (
@@ -167,12 +171,24 @@ export function BankQuestionCard({
         id={question.id}
         className="lab-wide-page min-w-0 max-w-full scroll-mt-24 px-1 pt-2 pb-2 md:pt-0 md:pb-0"
       >
-        {pager ? (
+        {pager || hasMotion ? (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
-            <span className="rounded-full bg-[#f5f3ff] px-2.5 py-0.5 text-xs font-semibold text-[#6d28d9]">
-              {guided.badge[locale]}
-            </span>
-            <div className="ml-auto">{pager}</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#f5f3ff] px-2.5 py-0.5 text-xs font-semibold text-[#6d28d9]">
+                {guided.badge[locale]}
+              </span>
+              {hasMotion ? (
+                <Link
+                  href={`/play?q=${question.id}`}
+                  data-testid="bank-open-motion-btn"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-0.5 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100"
+                >
+                  <Play className="size-3 fill-amber-500 text-amber-600" />
+                  {zh ? "睇有聲動畫講解（粵語配音）" : "Watch Animated Lesson"}
+                </Link>
+              ) : null}
+            </div>
+            {pager ? <div className="ml-auto">{pager}</div> : null}
           </div>
         ) : null}
 
@@ -263,7 +279,21 @@ export function BankQuestionCard({
             </span>
           ) : null}
         </header>
-        {pager ? <div className="ml-auto">{pager}</div> : null}
+        {pager || hasMotion ? (
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            {hasMotion ? (
+              <Link
+                href={`/play?q=${question.id}`}
+                data-testid="bank-open-motion-btn"
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100"
+              >
+                <Play className="size-3 fill-amber-500 text-amber-600" />
+                {zh ? "睇有聲動畫講解" : "Watch Animated Lesson"}
+              </Link>
+            ) : null}
+            {pager ? <div>{pager}</div> : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="mt-3 min-w-0 max-w-full">

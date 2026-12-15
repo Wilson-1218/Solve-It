@@ -1,6 +1,16 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Eraser, Minus, PenTool, Trash2, Undo2, X } from "lucide-react";
+import {
+  hitTestStroke,
+  pointsToSmoothSvgPath,
+  snapToNearestVertex,
+  type SketchColor,
+  type SketchPoint,
+  type SketchStroke,
+  type SketchTool,
+} from "@/lib/lab/sketch-utils";
 import {
   circleMinorArcPath,
   clamp01,
@@ -40,6 +50,27 @@ export type InteractiveAnglePickState = {
   onPick: (hotspot: AngleHotspot) => void;
 };
 
+export type MotionSketchState = {
+  /** Only true while student is actively in 試試看 draft mode; strictly false during playback */
+  active: boolean;
+  tool: SketchTool;
+  color: SketchColor;
+  strokes: SketchStroke[];
+  onToolChange: (tool: SketchTool) => void;
+  onColorChange: (color: SketchColor) => void;
+  onAddStroke: (stroke: SketchStroke) => void;
+  onEraseStrokeIds: (ids: string[]) => void;
+  onUndo: () => void;
+  onClear: () => void;
+  onExit: () => void;
+};
+
+const DARK_SKETCH_COLORS: Record<SketchColor, { hex: string; label: string }> = {
+  black: { hex: "#f8fafc", label: "白粉筆" },
+  orange: { hex: "#fb923c", label: "亮橘筆" },
+  green: { hex: "#34d399", label: "螢光綠" },
+};
+
 type MotionStageProps = {
   scene: CompiledMotionScene;
   clips: MotionClip[];
@@ -47,6 +78,7 @@ type MotionStageProps = {
   localTime: number;
   hoverSpotlight?: HoverSpotlight;
   interactivePick?: InteractiveAnglePickState | null;
+  sketch?: MotionSketchState | null;
 };
 
 function chevronPath(
@@ -98,10 +130,128 @@ export function MotionStage({
   localTime,
   hoverSpotlight,
   interactivePick,
+  sketch,
 }: MotionStageProps) {
   const clip = clips[clipIndex] || clips[0];
   const prevClip = clipIndex > 0 ? clips[clipIndex - 1] : null;
   const isPickActive = Boolean(interactivePick && !hoverSpotlight);
+  const isSketchActive = Boolean(sketch?.active && !isPickActive);
+
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [draftStroke, setDraftStroke] = useState<SketchStroke | null>(null);
+  const [snapVertexId, setSnapVertexId] = useState<string | null>(null);
+  const lastEraserPtRef = useRef<SketchPoint | null>(null);
+  const isPointerDownRef = useRef(false);
+
+  const toSvgPoint = useCallback((clientX: number, clientY: number): SketchPoint | null => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const local = pt.matrixTransform(ctm.inverse());
+    return { x: local.x, y: local.y };
+  }, []);
+
+  const handleSketchPointerDown = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (!isSketchActive || !sketch) return;
+      const rawPt = toSvgPoint(e.clientX, e.clientY);
+      if (!rawPt) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      isPointerDownRef.current = true;
+
+      if (sketch.tool === "eraser") {
+        lastEraserPtRef.current = rawPt;
+        const hitIds = sketch.strokes
+          .filter((s) => hitTestStroke(s, rawPt, rawPt, 14))
+          .map((s) => s.id);
+        if (hitIds.length > 0) sketch.onEraseStrokeIds(hitIds);
+        return;
+      }
+
+      if (sketch.tool === "line") {
+        const snapped = snapToNearestVertex(rawPt, scene.points, 16);
+        setSnapVertexId(snapped.snappedId);
+        setDraftStroke({
+          id: `sk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          kind: "line",
+          color: sketch.color,
+          a: snapped.point,
+          b: snapped.point,
+        });
+        return;
+      }
+
+      setDraftStroke({
+        id: `sk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        kind: "pen",
+        color: sketch.color,
+        points: [rawPt],
+      });
+    },
+    [isSketchActive, sketch, toSvgPoint, scene.points],
+  );
+
+  const handleSketchPointerMove = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (!isSketchActive || !sketch) return;
+      const rawPt = toSvgPoint(e.clientX, e.clientY);
+      if (!rawPt) return;
+
+      if (!isPointerDownRef.current) {
+        if (sketch.tool === "line") {
+          const snapped = snapToNearestVertex(rawPt, scene.points, 16);
+          setSnapVertexId(snapped.snappedId);
+        } else if (snapVertexId !== null) {
+          setSnapVertexId(null);
+        }
+        return;
+      }
+
+      if (sketch.tool === "eraser") {
+        const from = lastEraserPtRef.current ?? rawPt;
+        lastEraserPtRef.current = rawPt;
+        const hitIds = sketch.strokes
+          .filter((s) => hitTestStroke(s, from, rawPt, 14))
+          .map((s) => s.id);
+        if (hitIds.length > 0) sketch.onEraseStrokeIds(hitIds);
+        return;
+      }
+
+      setDraftStroke((prev) => {
+        if (!prev) return prev;
+        if (prev.kind === "line") {
+          const snapped = snapToNearestVertex(rawPt, scene.points, 16);
+          setSnapVertexId(snapped.snappedId);
+          return { ...prev, b: snapped.point };
+        }
+        const last = prev.points[prev.points.length - 1];
+        if (last && Math.hypot(rawPt.x - last.x, rawPt.y - last.y) < 2) {
+          return prev;
+        }
+        return { ...prev, points: [...prev.points, rawPt] };
+      });
+    },
+    [isSketchActive, sketch, toSvgPoint, scene.points, snapVertexId],
+  );
+
+  const finalizeSketchStroke = useCallback(() => {
+    if (!isPointerDownRef.current) return;
+    isPointerDownRef.current = false;
+    lastEraserPtRef.current = null;
+    if (draftStroke && sketch) {
+      if (
+        draftStroke.kind === "pen" ||
+        Math.hypot(draftStroke.b.x - draftStroke.a.x, draftStroke.b.y - draftStroke.a.y) >= 4
+      ) {
+        sketch.onAddStroke(draftStroke);
+      }
+    }
+    setDraftStroke(null);
+  }, [draftStroke, sketch]);
 
   const currentCamBox: ViewBoxRect = useMemo(
     () =>
@@ -127,14 +277,14 @@ export function MotionStage({
     [scene.points, scene.fullViewBox, prevClip],
   );
 
-  // Smooth camera transition over first 0.85s of clip (disabled while hovering stem)
+  // Smooth camera transition over first 0.85s of clip (always full diagram during hover or sketch draft)
   const activeViewBox = useMemo(() => {
-    if (hoverSpotlight) return scene.fullViewBox;
+    if (hoverSpotlight || isSketchActive) return scene.fullViewBox;
     const camFrac = clamp01(localTime / 0.85);
     return lerpViewBox(prevCamBox, currentCamBox, camFrac);
-  }, [hoverSpotlight, scene.fullViewBox, prevCamBox, currentCamBox, localTime]);
+  }, [hoverSpotlight, isSketchActive, scene.fullViewBox, prevCamBox, currentCamBox, localTime]);
 
-  const baseOpacity = hoverSpotlight ? 0.25 : clip.baseDimOpacity;
+  const baseOpacity = hoverSpotlight ? 0.25 : isSketchActive ? 0.9 : clip.baseDimOpacity;
 
   // Render subtle label pill halo for dark cinema legibility
   const labelTextStyle = {
@@ -187,11 +337,13 @@ export function MotionStage({
     <div
       data-testid="motion-stage"
       className={
-        isPickActive && !interactivePick?.solved
-          ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-amber-400/75 bg-[#0b1120] shadow-[0_0_28px_rgba(251,191,36,0.14)] transition-all"
-          : isPickActive && interactivePick?.solved
-            ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-emerald-400/60 bg-[#0b1120] shadow-[0_0_24px_rgba(52,211,153,0.12)] transition-all"
-            : "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] shadow-inner transition-all"
+        isSketchActive
+          ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-emerald-400/65 bg-[#0b1120] shadow-[0_0_24px_rgba(52,211,153,0.12)] transition-all"
+          : isPickActive && !interactivePick?.solved
+            ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-amber-400/75 bg-[#0b1120] shadow-[0_0_28px_rgba(251,191,36,0.14)] transition-all"
+            : isPickActive && interactivePick?.solved
+              ? "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-emerald-400/60 bg-[#0b1120] shadow-[0_0_24px_rgba(52,211,153,0.12)] transition-all"
+              : "relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] shadow-inner transition-all"
       }
     >
       {/* Subtle blueprint dot grid */}
@@ -204,9 +356,17 @@ export function MotionStage({
         }}
       />
 
-      {/* Camera / Focus indicator badge (switches to interactive pick banner during pick-angles checkpoint) */}
+      {/* Camera / Focus indicator badge (switches cleanly for Sketch Mode or Interactive Pick) */}
       <div className="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-2">
-        {isPickActive && interactivePick ? (
+        {isSketchActive ? (
+          <span
+            data-testid="motion-sketch-banner"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-emerald-500/20 px-3 py-1 text-[11.5px] font-bold text-emerald-100 shadow-lg backdrop-blur-sm"
+          >
+            <span className="size-2 rounded-full bg-emerald-400" />
+            ✏️ 試試看草稿模式（開始播放即自動收起，絕不遮擋講解動畫）
+          </span>
+        ) : isPickActive && interactivePick ? (
           <span
             data-testid="motion-pick-banner"
             className={
@@ -240,8 +400,119 @@ export function MotionStage({
         )}
       </div>
 
+      {/* Left-edge Vertical Floating Sketch Dock (only visible in 試試看 mode; zero vertical height cost) */}
+      {isSketchActive && sketch ? (
+        <div
+          data-testid="motion-sketch-dock"
+          className="absolute top-1/2 left-3 z-20 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl border border-slate-700/90 bg-slate-900/92 p-1.5 shadow-2xl backdrop-blur-sm"
+        >
+          <button
+            type="button"
+            data-testid="sketch-tool-pen"
+            onClick={() => sketch.onToolChange("pen")}
+            title="自由畫筆"
+            className={
+              sketch.tool === "pen"
+                ? "flex size-8 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm"
+                : "flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white"
+            }
+          >
+            <PenTool className="size-4" />
+          </button>
+          <button
+            type="button"
+            data-testid="sketch-tool-line"
+            onClick={() => sketch.onToolChange("line")}
+            title="直線（自動吸附頂點）"
+            className={
+              sketch.tool === "line"
+                ? "flex size-8 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm"
+                : "flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white"
+            }
+          >
+            <Minus className="size-4 -rotate-45" />
+          </button>
+          <button
+            type="button"
+            data-testid="sketch-tool-eraser"
+            onClick={() => sketch.onToolChange("eraser")}
+            title="橡皮擦"
+            className={
+              sketch.tool === "eraser"
+                ? "flex size-8 items-center justify-center rounded-xl bg-rose-400 text-slate-950 shadow-sm"
+                : "flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white"
+            }
+          >
+            <Eraser className="size-4" />
+          </button>
+
+          <div className="my-0.5 h-px w-5 bg-slate-700" />
+
+          {(["black", "orange", "green"] as const).map((c) => {
+            const swatch = DARK_SKETCH_COLORS[c];
+            const selected = sketch.color === c && sketch.tool !== "eraser";
+            return (
+              <button
+                key={c}
+                type="button"
+                data-testid={`sketch-color-${c}`}
+                onClick={() => {
+                  sketch.onColorChange(c);
+                  if (sketch.tool === "eraser") sketch.onToolChange("pen");
+                }}
+                title={swatch.label}
+                aria-label={swatch.label}
+                className={
+                  selected
+                    ? "flex size-7 items-center justify-center rounded-full ring-2 ring-white/90"
+                    : "flex size-7 items-center justify-center rounded-full opacity-75 hover:opacity-100"
+                }
+              >
+                <span
+                  className="size-4 rounded-full border border-slate-950/60"
+                  style={{ backgroundColor: swatch.hex }}
+                />
+              </button>
+            );
+          })}
+
+          <div className="my-0.5 h-px w-5 bg-slate-700" />
+
+          <button
+            type="button"
+            data-testid="sketch-undo"
+            onClick={sketch.onUndo}
+            disabled={sketch.strokes.length === 0}
+            title="復原上一筆"
+            className="flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35"
+          >
+            <Undo2 className="size-4" />
+          </button>
+          <button
+            type="button"
+            data-testid="sketch-clear"
+            onClick={sketch.onClear}
+            disabled={sketch.strokes.length === 0}
+            title="清除全部草稿"
+            className="flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-rose-500/20 hover:text-rose-300 disabled:opacity-35"
+          >
+            <Trash2 className="size-4" />
+          </button>
+          <button
+            type="button"
+            data-testid="sketch-close"
+            onClick={sketch.onExit}
+            title="收起草稿並回到講解畫面"
+            className="flex size-8 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/90 text-slate-200 hover:bg-slate-700"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+      ) : null}
+
       {/* Synced Bilingual Theorem Toast docked in top-right empty margin (zero diagram overlap) */}
       {!hoverSpotlight &&
+        !isSketchActive &&
         (() => {
           const activeTheorem = (clip.theorems || []).find(
             (th) => localTime >= th.start && localTime <= th.end,
@@ -288,10 +559,23 @@ export function MotionStage({
       </div>
 
       <svg
+        ref={svgRef}
         data-testid="motion-svg"
         viewBox={`${activeViewBox.x.toFixed(2)} ${activeViewBox.y.toFixed(2)} ${activeViewBox.w.toFixed(2)} ${activeViewBox.h.toFixed(2)}`}
-        className="relative z-0 h-full w-full select-none"
+        className={
+          isSketchActive
+            ? "relative z-0 h-full w-full cursor-crosshair touch-none select-none"
+            : "relative z-0 h-full w-full select-none"
+        }
         preserveAspectRatio="xMidYMid meet"
+        onPointerDown={handleSketchPointerDown}
+        onPointerMove={handleSketchPointerMove}
+        onPointerUp={finalizeSketchStroke}
+        onPointerCancel={finalizeSketchStroke}
+        onPointerLeave={() => {
+          setSnapVertexId(null);
+          finalizeSketchStroke();
+        }}
       >
         {/* 1. Base Simple-Diagram geometry (dimmed smoothly when spotlighting) */}
         <g opacity={baseOpacity}>
@@ -326,9 +610,11 @@ export function MotionStage({
           })}
         </g>
 
-        {/* 2. Carry-forward persistent stamps established in previous clips (hidden on hover preview) */}
-        {!hoverSpotlight &&
-          clip.carryForward?.map((stamp) => {
+        {/* 2..7.5 Animation layers (strictly hidden during stem hover or isolated 試試看 draft mode) */}
+        {!hoverSpotlight && !isSketchActive ? (
+          <>
+            {/* 2. Carry-forward persistent stamps established in previous clips */}
+            {clip.carryForward?.map((stamp) => {
             if (stamp.kind === "segment") {
               const pa = scene.points[stamp.a];
               const pb = scene.points[stamp.b];
@@ -753,6 +1039,8 @@ export function MotionStage({
               </g>
             );
           })}
+          </>
+        ) : null}
 
         {/* 8. Stem Hover Spotlight (instant pure-given preview on hover) */}
         {hoverSpotlight ? (
@@ -994,6 +1282,54 @@ export function MotionStage({
                 </g>
               );
             })}
+          </g>
+        ) : null}
+
+        {/* 8.8 Isolated Student Sketch Layer (ONLY rendered while 試試看 is active; NEVER affects animation playback) */}
+        {isSketchActive && sketch ? (
+          <g data-testid="motion-sketch-layer" className="pointer-events-none">
+            {[...sketch.strokes, ...(draftStroke ? [draftStroke] : [])].map((stroke) => {
+              const strokeHex = DARK_SKETCH_COLORS[stroke.color].hex;
+              if (stroke.kind === "line") {
+                return (
+                  <line
+                    key={stroke.id}
+                    x1={stroke.a.x}
+                    y1={stroke.a.y}
+                    x2={stroke.b.x}
+                    y2={stroke.b.y}
+                    stroke={strokeHex}
+                    strokeWidth={2.2}
+                    strokeDasharray="6 4"
+                    strokeLinecap="round"
+                    opacity={0.95}
+                  />
+                );
+              }
+              return (
+                <path
+                  key={stroke.id}
+                  d={pointsToSmoothSvgPath(stroke.points)}
+                  fill="none"
+                  stroke={strokeHex}
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity={0.95}
+                />
+              );
+            })}
+            {/* Glowing vertex snap indicator when drawing straight lines */}
+            {sketch.tool === "line" && snapVertexId && scene.points[snapVertexId] ? (
+              <circle
+                cx={scene.points[snapVertexId].x}
+                cy={scene.points[snapVertexId].y}
+                r={7}
+                fill="rgba(52, 211, 153, 0.25)"
+                stroke="#34d399"
+                strokeWidth={1.8}
+              />
+            ) : null}
           </g>
         ) : null}
 

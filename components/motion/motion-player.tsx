@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   Pause,
+  PenTool,
   Play,
   RotateCcw,
   SkipForward,
@@ -17,8 +18,10 @@ import {
   MotionStage,
   type HoverSpotlight,
   type InteractiveAnglePickState,
+  type MotionSketchState,
 } from "@/components/motion/motion-stage";
 import { RichMathText } from "@/components/rich-math-text";
+import type { SketchColor, SketchStroke, SketchTool } from "@/lib/lab/sketch-utils";
 import {
   compileSimpleDiagramScene,
   resolveClipAtGlobalTime,
@@ -32,9 +35,11 @@ import { cn } from "@/lib/utils";
 
 type MotionPlayerProps = {
   lesson: MotionLesson;
+  lessons?: readonly MotionLesson[];
+  onSelectLesson?: (lessonId: string) => void;
 };
 
-export function MotionPlayer({ lesson }: MotionPlayerProps) {
+export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerProps) {
   const scene = useMemo(
     () => compileSimpleDiagramScene(lesson.baseOps),
     [lesson.baseOps],
@@ -78,6 +83,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   }, [lesson.clips, totalDuration]);
 
   const [globalTime, setGlobalTime] = useState(0);
+  const [hasStartedPlayback, setHasStartedPlayback] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [playMode, setPlayMode] = useState<"continuous" | "step">("continuous");
@@ -95,6 +101,12 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   const [pausedClipEndIdx, setPausedClipEndIdx] = useState<number | null>(null);
   const [askAiOpen, setAskAiOpen] = useState(false);
   const [stemLang, setStemLang] = useState<"en-q-zh-exp" | "zh-HK">("en-q-zh-exp");
+
+  // Isolated student draft sketch state (strictly hidden whenever animation plays)
+  const [sketchMode, setSketchMode] = useState(false);
+  const [sketchTool, setSketchTool] = useState<SketchTool>("line");
+  const [sketchColor, setSketchColor] = useState<SketchColor>("orange");
+  const [sketchStrokes, setSketchStrokes] = useState<SketchStroke[]>([]);
 
   const resolved = useMemo(
     () => resolveClipAtGlobalTime(lesson.clips, globalTime),
@@ -294,10 +306,23 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     startAudioAt,
   ]);
 
+  const toggleSketchMode = useCallback(() => {
+    setSketchMode((prev) => {
+      const next = !prev;
+      if (next) {
+        audioRef.current?.pause();
+        setIsPlaying(false);
+      }
+      return next;
+    });
+  }, []);
+
   const jumpToClip = useCallback(
     (idx: number, autoPlay = false) => {
       const r = clipRanges[idx];
       if (!r) return;
+      setSketchMode(false);
+      setHasStartedPlayback(true);
       setPausedCheckpointId(null);
       setPausedClipEndIdx(null);
       const nextT = r.start + 0.01;
@@ -325,6 +350,9 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     }
     setPausedClipEndIdx(null);
     if (!isPlaying) {
+      // Strictly hide student draft strokes as soon as explanation animation starts
+      setSketchMode(false);
+      setHasStartedPlayback(true);
       const targetT = globalTimeRef.current >= totalDuration - 0.05 ? 0 : globalTimeRef.current;
       globalTimeRef.current = targetT;
       setGlobalTime(targetT);
@@ -362,6 +390,8 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   const replayCurrentClip = () => {
     const r = clipRanges[clipIndex];
     if (!r) return;
+    setSketchMode(false);
+    setHasStartedPlayback(true);
     setPausedCheckpointId(null);
     setPausedClipEndIdx(null);
     const nextT = r.start + 0.01;
@@ -470,6 +500,29 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
     handlePickAngle,
   ]);
 
+  const sketchState: MotionSketchState = useMemo(
+    () => ({
+      active: sketchMode && !interactivePick,
+      tool: sketchTool,
+      color: sketchColor,
+      strokes: sketchStrokes,
+      onToolChange: setSketchTool,
+      onColorChange: setSketchColor,
+      onAddStroke: (stroke) => setSketchStrokes((prev) => [...prev, stroke]),
+      onEraseStrokeIds: (ids) => {
+        const hitSet = new Set(ids);
+        setSketchStrokes((prev) => prev.filter((s) => !hitSet.has(s.id)));
+      },
+      onUndo: () => setSketchStrokes((prev) => prev.slice(0, -1)),
+      onClear: () => setSketchStrokes([]),
+      onExit: () => setSketchMode(false),
+    }),
+    [sketchMode, interactivePick, sketchTool, sketchColor, sketchStrokes],
+  );
+
+  const showTryFirstCard =
+    !hasStartedPlayback && !isPlaying && globalTime < 0.05 && !showCheckpointCard;
+
   const showStepPausePrompt =
     !showCheckpointCard &&
     pausedClipEndIdx === clipIndex &&
@@ -478,8 +531,9 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   const answerRevealed =
     clipIndex === lesson.clips.length - 1 && localTime >= clip.duration - 2.6;
 
-  const hoverChip = (key: string, display: string, isTarget = false) => (
+  const hoverChip = (key: string, display: string, isTarget = false, idx?: number) => (
     <button
+      key={`${key}-${idx ?? 0}`}
       type="button"
       onMouseEnter={() => setHoverKey(key)}
       onMouseLeave={() => setHoverKey(null)}
@@ -522,6 +576,8 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
   );
 
   const isSetupPhase = clip.phase === "setup";
+  const activeStemSegments =
+    stemLang === "en-q-zh-exp" ? lesson.stemSegmentsEn : lesson.stemSegmentsZh;
 
   return (
     <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-slate-950 text-slate-100">
@@ -531,20 +587,57 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         aria-label="Player header"
         className="flex h-10 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4"
       >
-        <div className="flex items-center gap-3">
-          <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35">
-            微電影時間軸 PoC
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="shrink-0 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35">
+            微電影講解
           </span>
-          <h1 className="text-sm font-bold text-white">
-            {lesson.code} · {lesson.title}
-          </h1>
+          {lessons && lessons.length > 1 && onSelectLesson ? (
+            <select
+              aria-label="選擇題目"
+              data-testid="play-lesson-select"
+              value={lesson.id}
+              onChange={(e) => onSelectLesson(e.target.value)}
+              className="max-w-[300px] truncate rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
+            >
+              {lessons.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.code} · {item.title}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <h1 className="truncate text-sm font-bold text-white">
+              {lesson.code} · {lesson.title}
+            </h1>
+          )}
           <span className="hidden items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 xl:inline-flex">
             <Volume2 className="size-3 text-emerald-400" />
-            粵語主力講解 ＋ 中英雙語定理
+            粵語講解 ＋ 中英定理
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            data-testid="motion-sketch-toggle"
+            disabled={Boolean(interactivePick && !interactivePick.solved)}
+            onClick={toggleSketchMode}
+            title="試試看：喺圖上自由畫輔助線草稿（開始播放時會自動收起，絕不影響動畫）"
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-40",
+              sketchMode
+                ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/10"
+                : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+            )}
+          >
+            <PenTool className="size-3.5" />
+            {sketchMode
+              ? "退出試試看"
+              : sketchStrokes.length > 0
+                ? `試試看 (${sketchStrokes.length})`
+                : "試試看"}
+          </button>
+
           <div className="flex items-center rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 text-[11px]">
             <button
               type="button"
@@ -582,7 +675,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             問 AI 這一步
           </button>
           <Link
-            href="/lab?q=dse-2026-p2-q38"
+            href={`/lab?q=${lesson.questionId}`}
             className="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
           >
             對照舊版 /lab
@@ -590,60 +683,51 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
         </div>
       </div>
 
-      {/* ── Compact Question Stem & MC Bar ─────────────────────────────────── */}
+      {/* ── Compact Question Stem & MC Bar (100% Data-Driven) ──────────────── */}
       <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-4 py-1.5">
-        {stemLang === "en-q-zh-exp" ? (
-          <p className="text-[12.5px] leading-snug text-slate-200">
-            <RichMathText text="In the figure, $ABCD$ is a circle. $AC$ and $BD$ intersect at $E$. $BD$ is produced to $T$ so that $TC$ is tangent to the circle. Given" />
-            {hoverChip("AB // TC", "$AB // TC$")}
-            <RichMathText text=". If" />
-            {hoverChip("85°", "$\\angle AED = 85^{\\circ}$")}
-            <RichMathText text=" and" />
-            {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
-            <RichMathText text=", then" />
-            {hoverChip("∠ADE", "$\\angle ADE =$", true)}
-            <span className="ml-1.5 hidden text-[11px] text-slate-400 2xl:inline">
-              （懸停亮圖）
-            </span>
-          </p>
-        ) : (
-          <p className="text-[12.5px] leading-snug text-slate-200">
-            <RichMathText text="在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知" />
-            {hoverChip("AB // TC", "$AB // TC$")}
-            <RichMathText text="。若" />
-            {hoverChip("85°", "$\\angle AED = 85^{\\circ}$")}
-            <RichMathText text=" 及" />
-            {hoverChip("23°", "$\\angle CTE = 23^{\\circ}$")}
-            <RichMathText text="，則" />
-            {hoverChip("∠ADE", "$\\angle ADE =$", true)}
-            <span className="ml-1.5 hidden text-[11px] text-slate-400 xl:inline">
-              （懸停亮圖）
-            </span>
-          </p>
-        )}
+        <p className="text-[12.5px] leading-snug text-slate-200">
+          {activeStemSegments && activeStemSegments.length > 0 ? (
+            <>
+              {activeStemSegments.map((seg, idx) =>
+                seg.givenKey ? (
+                  hoverChip(seg.givenKey, seg.text, Boolean(seg.isTarget), idx)
+                ) : (
+                  <RichMathText key={`seg-${idx}`} text={seg.text} />
+                ),
+              )}
+              <span className="ml-1.5 hidden text-[11px] text-slate-400 2xl:inline">
+                （懸停亮圖）
+              </span>
+            </>
+          ) : (
+            <RichMathText text={stemLang === "en-q-zh-exp" ? lesson.stemEn : lesson.stemZh} />
+          )}
+        </p>
 
-        <div className="mt-1 grid grid-cols-4 gap-2">
-          {lesson.choices.map((ch) => {
-            const isAns = answerRevealed && ch.label === lesson.answer;
-            return (
-              <div
-                key={ch.label}
-                className={cn(
-                  "flex items-center justify-between rounded-lg border px-2.5 py-0.5 text-xs transition-all",
-                  isAns
-                    ? "border-emerald-400 bg-emerald-500/20 font-bold text-emerald-200 shadow-sm shadow-emerald-500/10"
-                    : "border-slate-800 bg-slate-900/80 text-slate-300",
-                )}
-              >
-                <span>
-                  <strong className="mr-1.5 text-slate-100">{ch.label}.</strong>
-                  <RichMathText text={ch.text} />
-                </span>
-                {isAns ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : null}
-              </div>
-            );
-          })}
-        </div>
+        {lesson.choices.length > 0 ? (
+          <div className="mt-1 grid grid-cols-4 gap-2">
+            {lesson.choices.map((ch) => {
+              const isAns = answerRevealed && ch.label === lesson.answer;
+              return (
+                <div
+                  key={ch.label}
+                  className={cn(
+                    "flex items-center justify-between rounded-lg border px-2.5 py-0.5 text-xs transition-all",
+                    isAns
+                      ? "border-emerald-400 bg-emerald-500/20 font-bold text-emerald-200 shadow-sm shadow-emerald-500/10"
+                      : "border-slate-800 bg-slate-900/80 text-slate-300",
+                  )}
+                >
+                  <span>
+                    <strong className="mr-1.5 text-slate-100">{ch.label}.</strong>
+                    <RichMathText text={ch.text} />
+                  </span>
+                  {isAns ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : null}
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
       </section>
 
       {/* ── Main Full-Height Cinema Stage (Big SVG Canvas + Integrated Right Console Card) ── */}
@@ -656,6 +740,7 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
             localTime={localTime}
             hoverSpotlight={hoverSpotlight}
             interactivePick={interactivePick}
+            sketch={sketchState}
           />
         </div>
 
@@ -725,77 +810,135 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
               </div>
             </div>
 
-            {/* Clip Title + Replay Clip */}
+            {/* Clip Title + Replay Clip (spoiler-free warm-up header before playback starts) */}
             <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1">
               <div className="min-w-0">
                 <span
                   className={cn(
                     "inline-block rounded px-1.5 py-0.5 text-[10px] font-bold",
-                    isSetupPhase
-                      ? "bg-amber-500/20 text-amber-300"
-                      : "bg-purple-500/20 text-purple-300",
+                    showTryFirstCard
+                      ? "bg-emerald-500/20 text-emerald-300"
+                      : isSetupPhase
+                        ? "bg-amber-500/20 text-amber-300"
+                        : "bg-purple-500/20 text-purple-300",
                   )}
                 >
-                  {clip.phaseLabel}
+                  {showTryFirstCard ? "開始前先試做" : clip.phaseLabel}
                 </span>
                 <h2 className="mt-0.5 truncate text-[13px] font-bold text-white">
-                  {clip.title}
+                  {showTryFirstCard ? "先睇題目同左圖，試下自己找突破口" : clip.title}
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={replayCurrentClip}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
-                title="重播呢一段"
-              >
-                <RotateCcw className="size-3" />
-                重播本段
-              </button>
+              {!showTryFirstCard ? (
+                <button
+                  type="button"
+                  onClick={replayCurrentClip}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+                  title="重播呢一段"
+                >
+                  <RotateCcw className="size-3" />
+                  重播本段
+                </button>
+              ) : null}
             </div>
 
-            {/* Spoken Cantonese Teacher Script with live timing highlight */}
-            <div className="space-y-0.5">
-              {!showCheckpointCard ? (
-                <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                  老師粵語講解字幕（點擊句子跳轉）
-                </p>
-              ) : null}
-              <div className="space-y-0.5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-1.5">
-                {clip.narration.map((cue, idx) => {
-                  if (showCheckpointCard && idx !== activeNarrationIdx) return null;
-                  const isCurrent = idx === activeNarrationIdx;
-                  const isPast = idx < activeNarrationIdx;
-                  return (
-                    <p
-                      key={cue.id}
-                      onClick={() => {
-                        const base = clipRanges[clipIndex]?.start ?? 0;
-                        const nextLocal = cue.at + 0.02;
-                        const nextGlobal = base + nextLocal;
-                        setPausedClipEndIdx(null);
-                        globalTimeRef.current = nextGlobal;
-                        setGlobalTime(nextGlobal);
-                        if (isPlaying) {
-                          startAudioAt(clipIndex, nextLocal);
-                        }
-                      }}
-                      className={cn(
-                        "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
-                        isCurrent
-                          ? isSetupPhase
-                            ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
-                            : "border-l-2 border-purple-400 bg-purple-400/12 font-medium text-purple-100"
-                          : isPast
-                            ? "text-slate-400 hover:text-slate-200"
-                            : "text-slate-600 hover:text-slate-400",
-                      )}
-                    >
-                      {cue.text}
-                    </p>
-                  );
-                })}
+            {/* Pre-play Warm-up Card OR Live Cantonese Teacher Script */}
+            {showTryFirstCard ? (
+              <div
+                data-testid="motion-try-first-card"
+                className="space-y-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3"
+              >
+                <div className="space-y-1">
+                  <p className="text-[13px] font-bold text-emerald-200">
+                    {sketchMode
+                      ? "✍️ 草稿試畫進行中"
+                      : "✏️ 開始講解前，不妨先自己試一試？"}
+                  </p>
+                  <p className="text-[12px] leading-relaxed text-slate-200">
+                    {sketchMode
+                      ? "可以直接喺左圖連輔助線（直線會自動吸附頂點）或自由標記角度。諗好隨時按下面「開始播放講解」，你嘅草稿會自動收起，完全唔會遮住動畫！"
+                      : "先滑鼠掃過上方彩色條件睇清已知，再用「試試看」喺左圖畫兩筆輔助線。就算卡住都冇緊要，自己動過腦再聽講解會通透得多！"}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-testid="try-first-sketch-btn"
+                    onClick={toggleSketchMode}
+                    className={cn(
+                      "inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold transition-colors",
+                      sketchMode
+                        ? "border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                        : "border-emerald-400/70 bg-emerald-400 text-slate-950 hover:bg-emerald-300",
+                    )}
+                  >
+                    <PenTool className="size-3.5" />
+                    {sketchMode ? "收起草稿工具" : "先試畫兩筆"}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="try-first-play-btn"
+                    onClick={togglePlay}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-2.5 py-2 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-300"
+                  >
+                    <Play className="size-3.5 fill-current" />
+                    {sketchMode ? "開始聽講解" : "直接聽講解"}
+                  </button>
+                </div>
+
+                {sketchStrokes.length > 0 ? (
+                  <p className="text-[11px] text-emerald-200/85">
+                    ✓ 已保留 {sketchStrokes.length} 筆草稿；開始播放講解時會自動隱藏草稿層，保持動畫畫面乾淨。
+                  </p>
+                ) : null}
               </div>
-            </div>
+            ) : (
+              <div className="space-y-0.5">
+                {!showCheckpointCard ? (
+                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                    老師粵語講解字幕（點擊句子跳轉）
+                  </p>
+                ) : null}
+                <div className="space-y-0.5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-1.5">
+                  {clip.narration.map((cue, idx) => {
+                    if (showCheckpointCard && idx !== activeNarrationIdx) return null;
+                    const isCurrent = idx === activeNarrationIdx;
+                    const isPast = idx < activeNarrationIdx;
+                    return (
+                      <p
+                        key={cue.id}
+                        onClick={() => {
+                          const base = clipRanges[clipIndex]?.start ?? 0;
+                          const nextLocal = cue.at + 0.02;
+                          const nextGlobal = base + nextLocal;
+                          setSketchMode(false);
+                          setHasStartedPlayback(true);
+                          setPausedClipEndIdx(null);
+                          globalTimeRef.current = nextGlobal;
+                          setGlobalTime(nextGlobal);
+                          if (isPlaying) {
+                            startAudioAt(clipIndex, nextLocal);
+                          }
+                        }}
+                        className={cn(
+                          "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
+                          isCurrent
+                            ? isSetupPhase
+                              ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
+                              : "border-l-2 border-purple-400 bg-purple-400/12 font-medium text-purple-100"
+                            : isPast
+                              ? "text-slate-400 hover:text-slate-200"
+                              : "text-slate-600 hover:text-slate-400",
+                        )}
+                      >
+                        {cue.text}
+                      </p>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Revealed KaTeX Formula Lines */}
             {revealedFormulas.length > 0 ? (
@@ -1034,6 +1177,8 @@ export function MotionPlayer({ lesson }: MotionPlayerProps) {
                     const nextT = Number(e.target.value);
                     audioRef.current?.pause();
                     setIsPlaying(false);
+                    setSketchMode(false);
+                    setHasStartedPlayback(true);
                     setPausedCheckpointId(null);
                     setPausedClipEndIdx(null);
                     globalTimeRef.current = nextT;

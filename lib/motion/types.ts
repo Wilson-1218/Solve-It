@@ -254,6 +254,14 @@ export type CompiledMotionScene = {
   fullViewBox: ViewBoxRect;
 };
 
+export type MotionStemSegment = {
+  text: string;
+  /** Optional key in lesson.givenHighlights to turn this segment into an interactive hover chip */
+  givenKey?: string;
+  /** Highlight chip in coral rose as the target to find */
+  isTarget?: boolean;
+};
+
 export type MotionLesson = {
   id: string;
   questionId: string;
@@ -262,6 +270,9 @@ export type MotionLesson = {
   voiceStyle: string;
   stemZh: string;
   stemEn: string;
+  /** Optional structured segments for interactive hover-to-highlight chips in the top stem bar */
+  stemSegmentsZh?: MotionStemSegment[];
+  stemSegmentsEn?: MotionStemSegment[];
   choices: Array<{ label: string; text: string }>;
   answer: string;
   /** SimpleDiagram ops array compiled via applyOps(emptyDiagram(), baseOps) */

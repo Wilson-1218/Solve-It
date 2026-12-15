@@ -10,6 +10,26 @@ export const MOTION_2026_P2_Q38: MotionLesson = {
     "在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知 $AB // TC$。若 $\\angle AED = 85^{\\circ}$ 及 $\\angle CTE = 23^{\\circ}$，則 $\\angle ADE =$",
   stemEn:
     "In the figure, $ABCD$ is a circle. $AC$ and $BD$ intersect at $E$. $BD$ is produced to $T$ so that $TC$ is tangent to the circle. Given $AB // TC$. If $\\angle AED = 85^{\\circ}$ and $\\angle CTE = 23^{\\circ}$, then $\\angle ADE =$",
+  stemSegmentsZh: [
+    { text: "在圖中，$ABCD$ 是一個圓。$AC$ 與 $BD$ 相交於點 $E$。把 $BD$ 延長至點 $T$，使得 $TC$ 為該圓的切線。已知" },
+    { text: "$AB // TC$", givenKey: "AB // TC" },
+    { text: "。若" },
+    { text: "$\\angle AED = 85^{\\circ}$", givenKey: "85°" },
+    { text: " 及" },
+    { text: "$\\angle CTE = 23^{\\circ}$", givenKey: "23°" },
+    { text: "，則" },
+    { text: "$\\angle ADE =$", givenKey: "∠ADE", isTarget: true },
+  ],
+  stemSegmentsEn: [
+    { text: "In the figure, $ABCD$ is a circle. $AC$ and $BD$ intersect at $E$. $BD$ is produced to $T$ so that $TC$ is tangent to the circle. Given" },
+    { text: "$AB // TC$", givenKey: "AB // TC" },
+    { text: ". If" },
+    { text: "$\\angle AED = 85^{\\circ}$", givenKey: "85°" },
+    { text: " and" },
+    { text: "$\\angle CTE = 23^{\\circ}$", givenKey: "23°" },
+    { text: ", then" },
+    { text: "$\\angle ADE =$", givenKey: "∠ADE", isTarget: true },
+  ],
   choices: [
     { label: "A", text: "$39^{\\circ}$" },
     { label: "B", text: "$56^{\\circ}$" },

@@ -11,8 +11,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { assertNoAvoidedTtsWords } from "../lib/motion/cantonese-tts-lexicon.ts";
-import { MOTION_2026_P2_Q38 } from "../lib/motion/clips-2026-p2-q38.ts";
+import { DEFAULT_MOTION_LESSON_ID, getMotionLessonById } from "../lib/motion/registry.ts";
 
 const DEFAULT_ENDPOINT = process.env.MINIMAX_API_ENDPOINT || "https://api.minimax.io/v1/t2a_v2";
 const DEFAULT_MODEL = process.env.MINIMAX_TTS_MODEL || "speech-2.8-hd";
@@ -38,6 +39,8 @@ function parseArgs(argv) {
     model: DEFAULT_MODEL,
     voice: DEFAULT_VOICE,
     speed: DEFAULT_SPEED,
+    lesson: DEFAULT_MOTION_LESSON_ID,
+    file: null,
     clip: null,
     pauseSec: 0.32,
   };
@@ -46,10 +49,29 @@ function parseArgs(argv) {
     else if (arg.startsWith("--model=")) opts.model = arg.slice("--model=".length);
     else if (arg.startsWith("--speed=")) opts.speed = Number(arg.slice("--speed=".length));
     else if (arg.startsWith("--endpoint=")) opts.endpoint = arg.slice("--endpoint=".length);
+    else if (arg.startsWith("--lesson=")) opts.lesson = arg.slice("--lesson=".length);
+    else if (arg.startsWith("--file=")) opts.file = arg.slice("--file=".length);
     else if (arg.startsWith("--clip=")) opts.clip = arg.slice("--clip=".length);
     else if (arg.startsWith("--pause=")) opts.pauseSec = Number(arg.slice("--pause=".length));
   }
   return opts;
+}
+
+async function resolveTargetLesson(opts) {
+  if (opts.file) {
+    const absPath = path.resolve(process.cwd(), opts.file);
+    const mod = await import(pathToFileURL(absPath).href);
+    const candidate =
+      mod.default ||
+      Object.values(mod).find(
+        (v) => v && typeof v === "object" && "id" in v && Array.isArray(v.clips) && Array.isArray(v.baseOps),
+      );
+    if (!candidate) {
+      throw new Error(`No MotionLesson export found in ${opts.file}`);
+    }
+    return candidate;
+  }
+  return getMotionLessonById(opts.lesson);
 }
 
 function intToCantonese(num) {
@@ -218,7 +240,7 @@ async function main() {
   }
 
   const opts = parseArgs(process.argv.slice(2));
-  const lesson = MOTION_2026_P2_Q38;
+  const lesson = await resolveTargetLesson(opts);
   const outDir = path.resolve(process.cwd(), "public/audio", lesson.id);
   fs.mkdirSync(outDir, { recursive: true });
 

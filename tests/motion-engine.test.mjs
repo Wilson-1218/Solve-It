@@ -91,18 +91,10 @@ test("MOTION_2026_P2_Q38 pick-angles checkpoint hotspots resolve cleanly with sp
   }
 });
 
-test("MOTION_2026_P2_Q38 has pre-rendered MiniMax Cantonese MP3 files for every clip", async () => {
+test("Every registered MOTION_LESSONS entry satisfies geometry, SVG zero-CJK, MP3, and Cantonese TTS lexicon gates", async () => {
   const fs = await import("node:fs");
   const path = await import("node:path");
-  for (const clip of MOTION_2026_P2_Q38.clips) {
-    assert.ok(clip.audioSrc && clip.audioSrc.startsWith("/audio/"), `Missing audioSrc on ${clip.id}`);
-    const fullPath = path.join(process.cwd(), "public", clip.audioSrc);
-    const stat = fs.statSync(fullPath);
-    assert.ok(stat.size > 10_000, `Audio file too small for ${clip.id}: ${stat.size} bytes`);
-  }
-});
-
-test("Cantonese TTS avoid-word lexicon flags 搵/揾/返 and MOTION_2026_P2_Q38 has zero violations", async () => {
+  const { MOTION_LESSONS } = await import("../lib/motion/registry.ts");
   const {
     CANTONESE_TTS_AVOID_WORDS,
     assertNoAvoidedTtsWords,
@@ -110,6 +102,9 @@ test("Cantonese TTS avoid-word lexicon flags 搵/揾/返 and MOTION_2026_P2_Q38 
     findAvoidedTtsWords,
   } = await import("../lib/motion/cantonese-tts-lexicon.ts");
 
+  assert.ok(MOTION_LESSONS.length >= 1, "MOTION_LESSONS must contain at least one lesson");
+
+  // Lexicon sanity assertions
   const avoidedWords = CANTONESE_TTS_AVOID_WORDS.map((e) => e.word);
   assert.ok(avoidedWords.includes("搵"), "Lexicon must include 搵");
   assert.ok(avoidedWords.includes("返"), "Lexicon must include 返");
@@ -122,12 +117,74 @@ test("Cantonese TTS avoid-word lexicon flags 搵/揾/返 and MOTION_2026_P2_Q38 
   assert.throws(() => assertNoAvoidedTtsWords("點搵呢隻角", "unit-test"), /搵/);
   assert.throws(() => assertNoAvoidedTtsWords("搬返去", "unit-test"), /返/);
 
-  const issues = auditLessonTtsLexicon(MOTION_2026_P2_Q38);
-  assert.deepEqual(
-    issues,
-    [],
-    `Found avoided Cantonese TTS words in Q38 narration: ${JSON.stringify(issues)}`,
-  );
+  for (const lesson of MOTION_LESSONS) {
+    const scene = compileSimpleDiagramScene(lesson.baseOps);
+    assert.ok(Object.keys(scene.points).length > 0, `${lesson.id}: compiled zero points`);
+
+    // Forbidden terminology gate
+    const rawJson = JSON.stringify(lesson);
+    assert.equal(rawJson.includes("弦切角"), false, `${lesson.id}: forbidden term 弦切角 detected`);
+
+    // Cantonese TTS avoid-word lexicon gate
+    const lexiconIssues = auditLessonTtsLexicon(lesson);
+    assert.deepEqual(
+      lexiconIssues,
+      [],
+      `${lesson.id}: avoided Cantonese TTS words found: ${JSON.stringify(lexiconIssues)}`,
+    );
+
+    // Stem segment hover keys must exist in givenHighlights
+    for (const segList of [lesson.stemSegmentsEn, lesson.stemSegmentsZh]) {
+      if (!segList) continue;
+      for (const seg of segList) {
+        if (seg.givenKey) {
+          assert.ok(
+            lesson.givenHighlights?.[seg.givenKey],
+            `${lesson.id}: stemSegment givenKey "${seg.givenKey}" missing in givenHighlights`,
+          );
+        }
+      }
+    }
+
+    // Every clip must have valid audio file, non-empty narration, zero CJK inside SVG labels, and valid checkpoints
+    for (const clip of lesson.clips) {
+      assert.ok(clip.audioSrc && clip.audioSrc.startsWith("/audio/"), `${lesson.id}/${clip.id}: missing audioSrc`);
+      const fullPath = path.join(process.cwd(), "public", clip.audioSrc);
+      const stat = fs.statSync(fullPath);
+      assert.ok(stat.size > 10_000, `${lesson.id}/${clip.id}: audio file too small (${stat.size} bytes)`);
+
+      for (const action of clip.actions) {
+        if ("label" in action && action.label) {
+          assert.equal(
+            /[\u4e00-\u9fff]/.test(action.label),
+            false,
+            `${lesson.id}/${clip.id}/${action.id}: SVG label "${action.label}" must not contain CJK`,
+          );
+        }
+      }
+
+      if (clip.checkpoint?.kind === "pick-angles") {
+        const cp = clip.checkpoint;
+        assert.equal(
+          cp.hotspots.filter((h) => h.correct).length,
+          cp.requiredCount,
+          `${lesson.id}/${clip.id}: pick-angles correct hotspot count mismatch`,
+        );
+        for (const hs of cp.hotspots) {
+          assert.ok(
+            computeAngleArcGeo(scene.points, hs.vertex, hs.arm1, hs.arm2, hs.radius ?? 28),
+            `${lesson.id}/${clip.id}/${hs.id}: failed angle arc geo`,
+          );
+          assert.equal(
+            /[\u4e00-\u9fff]/.test(hs.label),
+            false,
+            `${lesson.id}/${clip.id}/${hs.id}: hotspot label "${hs.label}" must not contain CJK`,
+          );
+        }
+      }
+    }
+  }
 });
+
 
 

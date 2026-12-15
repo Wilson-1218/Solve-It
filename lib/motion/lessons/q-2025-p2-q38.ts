@@ -272,7 +272,7 @@ export const MOTION_2025_P2_Q38: MotionLesson = {
       duration: 29.1,
       audioSrc: "/audio/dse-2025-p2-q38/clip-2-aux-ad.mp3",
       baseDimOpacity: 0.48,
-      camera: { points: ["A", "B", "C", "D", "O"], pad: 34, label: "逆推 · 聚焦半圓直角" },
+      camera: { label: "逆推 · 聚焦半圓直角" },
       carryForward: [
         {
           kind: "angle",
@@ -466,16 +466,15 @@ export const MOTION_2025_P2_Q38: MotionLesson = {
         },
       ],
       formulas: [
-        { id: "f2-1", at: 2.2, latex: "\\text{連輔助弦 } AD" },
         {
-          id: "f2-2",
+          id: "f2-1",
           at: 8.5,
-          latex: "\\angle ADC = 90^{\\circ}",
+          latex: "\\text{連輔助弦 } AD \\implies \\angle ADC = 90^{\\circ}",
           reasonZh: "半圓上的圓周角",
           reasonEn: "∠ in semi-circle",
         },
         {
-          id: "f2-3",
+          id: "f2-2",
           at: 17.8,
           latex: "\\angle CDE = 90^{\\circ} - \\angle ADE",
         },
@@ -535,18 +534,6 @@ export const MOTION_2025_P2_Q38: MotionLesson = {
             labelOffset: [-8, -6],
             correct: false,
             feedback: "∠ACD 嘅頂點係 C，唔係 △ADE 嘅內角喎，望實綠色三角形 A、D、E！",
-          },
-          {
-            id: "hs-aeb",
-            label: "∠AEB",
-            vertex: "E",
-            arm1: "A",
-            arm2: "B",
-            radius: 24,
-            hitRadius: 44,
-            labelOffset: [-18, 4],
-            correct: false,
-            feedback: "點 B 唔喺 △ADE 入面，∠AEB 喺綠色區域外面，再望清楚三角形 A、D、E！",
           },
         ],
         solvedSummary: "啱晒！點齊 △ADE 另外兩隻角 ∠DAE 同 ∠AED，用 180° 減就計到 ∠ADE。",
@@ -804,17 +791,10 @@ export const MOTION_2025_P2_Q38: MotionLesson = {
       formulas: [
         {
           id: "f3-1",
-          at: 16.6,
-          latex: "\\angle DAE = \\angle CDT",
-          reasonZh: "交錯弓形的圓周角",
-          reasonEn: "∠ in alt. segment",
-        },
-        {
-          id: "f3-2",
           at: 28.0,
-          latex: "\\angle AED = \\angle BEC",
-          reasonZh: "對頂角",
-          reasonEn: "vert. opp. ∠s",
+          latex: "\\angle DAE = \\angle CDT,\\;\\;\\angle AED = \\angle BEC",
+          reasonZh: "交錯弓形的圓周角；對頂角",
+          reasonEn: "∠ in alt. segment; vert. opp. ∠s",
         },
       ],
     },
@@ -982,20 +962,13 @@ export const MOTION_2025_P2_Q38: MotionLesson = {
       formulas: [
         {
           id: "f4-1",
-          at: 7.4,
-          latex: "\\angle DAE = \\angle CDT = 41^{\\circ}",
-          reasonZh: "交錯弓形的圓周角",
-          reasonEn: "∠ in alt. segment",
+          at: 13.2,
+          latex: "\\angle DAE = 41^{\\circ},\\;\\;\\angle AED = 96^{\\circ}",
+          reasonZh: "交錯弓形的圓周角；對頂角",
+          reasonEn: "∠ in alt. segment; vert. opp. ∠s",
         },
         {
           id: "f4-2",
-          at: 13.2,
-          latex: "\\angle AED = \\angle BEC = 96^{\\circ}",
-          reasonZh: "對頂角",
-          reasonEn: "vert. opp. ∠s",
-        },
-        {
-          id: "f4-3",
           at: 25.8,
           latex: "\\angle ADE = 180^{\\circ} - 96^{\\circ} - 41^{\\circ} = 43^{\\circ}",
           reasonZh: "三角形內角和",
@@ -1014,7 +987,7 @@ export const MOTION_2025_P2_Q38: MotionLesson = {
       duration: 21.9,
       audioSrc: "/audio/dse-2025-p2-q38/clip-5-final.mp3",
       baseDimOpacity: 0.25,
-      camera: { points: ["A", "C", "D", "E"], pad: 40, label: "順推 · 聚焦直角 △ADC" },
+      camera: { points: ["A", "B", "C", "D", "T"], pad: 44, label: "順推 · 聚焦直角 △ADC" },
       carryForward: [
         { kind: "segment", id: "cf5-ad", a: "A", b: "D", style: "dashed", tone: "aux" },
         {

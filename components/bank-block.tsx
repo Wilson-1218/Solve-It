@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Play } from "lucide-react";
 import { BottomAutoHideDrawer, TopAutoHideDrawer } from "@/components/auto-hide-drawer";
 import { BankQuestionCard } from "@/components/bank-question";
 import { useLocale } from "@/components/locale-provider";
@@ -220,9 +221,12 @@ export function BankBlock({
                       setSelectedId(null);
                     }}
                   >
-                    {locale === "zh-HK"
-                      ? `▶ 有聲動畫 (${motionCount})`
-                      : `▶ Animated (${motionCount})`}
+                    <span className="inline-flex items-center gap-1">
+                      <Play className="size-3 fill-current" aria-hidden="true" />
+                      {locale === "zh-HK"
+                        ? `有聲動畫 (${motionCount})`
+                        : `Animated (${motionCount})`}
+                    </span>
                   </FilterChip>
                 ) : null}
                 <FilterChip
@@ -275,12 +279,10 @@ export function BankBlock({
                       ? `Q${question.qNo}`
                       : `${question.year} ${question.paper} Q${question.qNo}`}
                     {hasMotionLesson(question.id) ? (
-                      <span
-                        className="ml-1 inline-block text-[10px] leading-none text-amber-500 align-middle"
+                      <Play
+                        className="ml-1 inline-block size-2.5 fill-amber-500 text-amber-500 align-middle"
                         aria-label={zh ? "有聲動畫" : "Animated lesson"}
-                      >
-                        ▶
-                      </span>
+                      />
                     ) : hasGuidedSolution(question.id) ? (
                       <span
                         className="ml-1 inline-block size-1.5 rounded-full bg-emerald-400 align-middle"

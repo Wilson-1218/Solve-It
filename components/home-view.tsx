@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Play } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocale } from "@/components/locale-provider";
 import { compulsoryTopics, strands } from "@/lib/catalogue";
@@ -60,7 +61,7 @@ export function HomeView() {
             )}
           >
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-amber-300">▶</span>
+              <Play className="size-3.5 fill-amber-300 text-amber-300" aria-hidden="true" />
               {zh ? "有聲動畫精講 · 圓形求角全集" : "Animated Lessons · Circle Angles"}
               <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
                 NEW

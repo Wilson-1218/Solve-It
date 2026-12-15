@@ -27,6 +27,7 @@ import { RichMathText } from "@/components/rich-math-text";
 import type { SketchColor, SketchStroke, SketchTool } from "@/lib/lab/sketch-utils";
 import {
   compileSimpleDiagramScene,
+  MOTION_PALETTE,
   resolveClipAtGlobalTime,
 } from "@/lib/motion/scene-compiler";
 import type {
@@ -670,6 +671,16 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
   const isSetupPhase = clip.phase === "setup";
   const activeStemSegments =
     stemLang === "en-q-zh-exp" ? lesson.stemSegmentsEn : lesson.stemSegmentsZh;
+  const compactChoices =
+    lesson.choices.length === 4 &&
+    lesson.choices.every((c) => c.text.replace(/[\$\\{}\s]/g, "").length <= 10);
+  const latestFormula =
+    revealedFormulas.length > 0 ? revealedFormulas[revealedFormulas.length - 1] : null;
+  const showMobileTheoremPill = Boolean(
+    activeTheorem &&
+      !showTryFirstCard &&
+      (!latestFormula || latestFormula.reasonZh !== activeTheorem.zh),
+  );
 
   return (
     <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col bg-slate-950 text-slate-100 lg:overflow-hidden">
@@ -823,7 +834,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
         {lesson.choices.length > 0 ? (
           <div
             className={cn(
-              "mt-1.5 grid grid-cols-2 gap-1.5 lg:mt-1 lg:grid-cols-4 lg:gap-2",
+              "mt-1 grid lg:mt-1 lg:grid-cols-4 lg:gap-2",
+              compactChoices ? "grid-cols-4 gap-1" : "grid-cols-2 gap-1.5",
               !mobileStemOpen && "hidden lg:grid",
             )}
           >
@@ -833,17 +845,20 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 <div
                   key={ch.label}
                   className={cn(
-                    "flex items-center justify-between rounded-lg border px-2 py-0.5 text-xs transition-all lg:px-2.5",
+                    "flex items-center justify-between rounded-lg border py-0.5 transition-all lg:px-2.5 lg:text-xs",
+                    compactChoices ? "px-1.5 text-[11px]" : "px-2 text-xs",
                     isAns
                       ? "border-emerald-400 bg-emerald-500/20 font-bold text-emerald-200 shadow-sm shadow-emerald-500/10"
                       : "border-slate-800 bg-slate-900/80 text-slate-300",
                   )}
                 >
-                  <span>
-                    <strong className="mr-1.5 text-slate-100">{ch.label}.</strong>
+                  <span className="truncate">
+                    <strong className={cn("text-slate-100", compactChoices ? "mr-1 lg:mr-1.5" : "mr-1.5")}>
+                      {ch.label}.
+                    </strong>
                     <RichMathText text={ch.text} />
                   </span>
-                  {isAns ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : null}
+                  {isAns ? <CheckCircle2 className="size-3 shrink-0 text-emerald-400 lg:size-3.5" /> : null}
                 </div>
               );
             })}
@@ -852,8 +867,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
       </section>
 
       {/* ── Main Cinema Stage: Stacked Portrait Mobile (< lg) / Split Desktop (lg+) ── */}
-      <main className="flex min-h-0 flex-1 flex-col gap-2 p-2 lg:flex-row lg:gap-3 lg:p-2.5">
-        <div className="h-[39dvh] min-h-[250px] max-h-[380px] w-full shrink-0 lg:h-auto lg:min-h-0 lg:max-h-none lg:min-w-0 lg:flex-1">
+      <main className="flex min-h-0 flex-1 flex-col gap-2 px-2 pt-1.5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:flex-row lg:gap-3 lg:p-2.5">
+        <div className="h-[245px] w-full shrink-0 sm:h-[300px] lg:h-auto lg:min-h-0 lg:min-w-0 lg:flex-1">
           <MotionStage
             scene={scene}
             clips={lesson.clips}
@@ -868,7 +883,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
         {/* Companion Console Card: Compact Bottom Panel on Mobile (< lg) / Integrated Right Sidebar on Desktop (lg+) */}
         <aside
           data-testid="motion-companion-panel"
-          className="flex w-full flex-col justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-900/92 p-2.5 lg:w-[392px] lg:shrink-0 lg:gap-1.5 lg:overflow-y-auto"
+          className="flex w-full flex-col justify-between gap-1.5 rounded-2xl border border-slate-800 bg-slate-900/92 p-2 lg:w-[392px] lg:shrink-0 lg:gap-1.5 lg:overflow-y-auto lg:p-2.5"
         >
           {/* Top Section: 逆推 / 順推 Stepper + Simplified Mobile / Full Desktop Script & Formulas */}
           <div className="space-y-1.5">
@@ -935,7 +950,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             </div>
 
             {/* Clip Title + Replay Clip (spoiler-free warm-up header before playback starts) */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1">
+            <div className="flex items-center justify-between gap-1.5 border-b border-slate-800 pb-1">
               <div className="flex min-w-0 items-center gap-1.5 lg:block">
                 <span
                   className={cn(
@@ -949,23 +964,57 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 >
                   {showTryFirstCard ? "開始前先試做" : clip.phaseLabel}
                 </span>
-                <h2 className="truncate text-[12.5px] font-bold text-white lg:mt-0.5 lg:text-[13px]">
+                <h2 className="truncate text-[12px] font-bold text-white lg:mt-0.5 lg:text-[13px]">
                   {showTryFirstCard ? "先睇題目同圖，試下找突破口" : clip.title}
                 </h2>
               </div>
               {!showTryFirstCard ? (
-                <button
-                  type="button"
-                  onClick={replayCurrentClip}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
-                  title="重播呢一段"
-                >
-                  <RotateCcw className="size-3" />
-                  <span className="hidden sm:inline">重播本段</span>
-                  <span className="sm:hidden">重播</span>
-                </button>
+                <div className="flex shrink-0 items-center gap-1">
+                  {!showCheckpointCard && clip.narration.length > 1 ? (
+                    <button
+                      type="button"
+                      data-testid="mobile-transcript-toggle"
+                      onClick={() => setMobileTranscriptOpen((v) => !v)}
+                      className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-300 hover:bg-amber-400/20 lg:hidden"
+                    >
+                      {mobileTranscriptOpen ? "精簡" : `全文(${clip.narration.length})`}
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={replayCurrentClip}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 lg:py-1"
+                    title="重播呢一段"
+                  >
+                    <RotateCcw className="size-3" />
+                    <span className="hidden sm:inline">重播本段</span>
+                    <span className="sm:hidden">重播</span>
+                  </button>
+                </div>
               ) : null}
             </div>
+
+            {/* Inline Bilingual Theorem Strip on Mobile (< lg) — replaces floating SVG toast so vertices are never obscured */}
+            {showMobileTheoremPill && activeTheorem ? (
+              <div
+                data-testid="mobile-theorem-pill"
+                className="flex flex-wrap items-baseline gap-x-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1 text-[11.5px] lg:hidden"
+                style={{
+                  borderLeftWidth: "3px",
+                  borderLeftColor: MOTION_PALETTE[activeTheorem.tone].stroke,
+                }}
+              >
+                <span
+                  className="font-bold"
+                  style={{ color: MOTION_PALETTE[activeTheorem.tone].stroke }}
+                >
+                  {activeTheorem.zh}
+                </span>
+                <span className="font-mono text-[10.5px] text-slate-300">
+                  · {activeTheorem.en}
+                </span>
+              </div>
+            ) : null}
 
             {/* Pre-play Warm-up Card OR Live Cantonese Teacher Script */}
             {showTryFirstCard ? (
@@ -1026,22 +1075,9 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             ) : (
               <div className="space-y-0.5">
                 {!showCheckpointCard ? (
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                      <span className="lg:hidden">老師粵語字幕</span>
-                      <span className="hidden lg:inline">老師粵語講解字幕（點擊句子跳轉）</span>
-                    </p>
-                    {clip.narration.length > 1 ? (
-                      <button
-                        type="button"
-                        data-testid="mobile-transcript-toggle"
-                        onClick={() => setMobileTranscriptOpen((v) => !v)}
-                        className="text-[10.5px] font-semibold text-amber-300/90 hover:text-amber-200 lg:hidden"
-                      >
-                        {mobileTranscriptOpen ? "精簡只看當前句" : `展開全部 (${clip.narration.length}句)`}
-                      </button>
-                    ) : null}
-                  </div>
+                  <p className="hidden text-[10px] font-semibold tracking-wider text-slate-400 uppercase lg:block">
+                    老師粵語講解字幕（點擊句子跳轉）
+                  </p>
                 ) : null}
                 <div className="space-y-0.5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-1.5">
                   {clip.narration.map((cue, idx) => {
@@ -1065,7 +1101,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                           }
                         }}
                         className={cn(
-                          "cursor-pointer rounded-md px-2 py-0.5 text-[12.5px] leading-[1.35] transition-all lg:text-[12px] lg:leading-[1.32]",
+                          "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
                           !isCurrent && !mobileTranscriptOpen && "hidden lg:block",
                           isCurrent
                             ? isSetupPhase
@@ -1088,7 +1124,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             {revealedFormulas.length > 0 ? (
               <div className="space-y-0.5">
                 {!showCheckpointCard ? (
-                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                  <p className="hidden text-[10px] font-semibold tracking-wider text-slate-400 uppercase lg:block">
                     關鍵算式與依據
                   </p>
                 ) : null}

@@ -546,16 +546,16 @@ export function MotionStage({
             <div
               key={activeTheorem.id}
               data-testid="motion-theorem-toast"
-              className="pointer-events-none absolute top-2 right-2 z-10 max-w-[190px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-2.5 py-1.5 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200 sm:top-3.5 sm:right-3.5 sm:max-w-[275px] sm:px-4 sm:py-2.5"
-              style={{ borderLeftWidth: "4px", borderLeftColor: pal.stroke }}
+              className="pointer-events-none absolute top-3.5 right-3.5 z-10 hidden max-w-[275px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-4 py-2.5 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200 lg:block"
+              style={{ borderLeftWidth: "5px", borderLeftColor: pal.stroke }}
             >
-              <p className="text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase sm:text-[11px]">
+              <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                 本步定理 · Theorem
               </p>
-              <p className="mt-0.5 text-[13px] leading-snug font-bold sm:text-[16px]" style={{ color: pal.stroke }}>
+              <p className="mt-0.5 text-[16px] leading-snug font-bold" style={{ color: pal.stroke }}>
                 {activeTheorem.zh}
               </p>
-              <p className="mt-0.5 font-mono text-[11px] leading-snug font-semibold text-slate-100 sm:text-[13.5px]">
+              <p className="mt-0.5 font-mono text-[13.5px] leading-snug font-semibold text-slate-100">
                 {activeTheorem.en}
               </p>
             </div>

@@ -1,0 +1,423 @@
+{
+  "lessonId": "dse-2019-p2-q21",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T13:17:32.413Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2019-p2-q21/clip-1-read.mp3",
+      "durationSec": 26.35,
+      "audioBytes": 212244,
+      "usageCharacters": 252,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.63,
+          "speech": "今題分兩半做：先做逆推，由目標倒推找路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.05,
+          "endSec": 12.57,
+          "speech": "已知 O 係半圓 A B C D 圓心，等弦 A C等於B D，角 C O D等於四十八度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 12.99,
+          "endSec": 18.01,
+          "speech": "目標求 角 A B D，即係 三角形 O B D 嘅底角 角 O B D。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 18.5,
+          "endSec": 26.2,
+          "speech": "O B 同 O D 都係半徑，等腰底角 角 O B D等於角 O D B；計到頂角 角 B O D 就搞掂！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AB",
+          "startSec": 6.37,
+          "endSec": 6.92
+        },
+        {
+          "token": "CD",
+          "startSec": 6.97,
+          "endSec": 7.39
+        },
+        {
+          "token": "AC",
+          "startSec": 8.59,
+          "endSec": 9.1
+        },
+        {
+          "token": "BD",
+          "startSec": 9.57,
+          "endSec": 9.95
+        },
+        {
+          "token": "角COD",
+          "startSec": 9.99,
+          "endSec": 11.27
+        },
+        {
+          "token": "角ABD",
+          "startSec": 13.55,
+          "endSec": 14.4
+        },
+        {
+          "token": "三角形OBD",
+          "startSec": 15.13,
+          "endSec": 16.41
+        },
+        {
+          "token": "角OBD",
+          "startSec": 17.05,
+          "endSec": 17.81
+        },
+        {
+          "token": "OB",
+          "startSec": 18.54,
+          "endSec": 18.84
+        },
+        {
+          "token": "OD",
+          "startSec": 19.05,
+          "endSec": 19.44
+        },
+        {
+          "token": "角OBD",
+          "startSec": 21.32,
+          "endSec": 22.13
+        },
+        {
+          "token": "角ODB",
+          "startSec": 22.55,
+          "endSec": 23.32
+        },
+        {
+          "token": "角BOD",
+          "startSec": 24.69,
+          "endSec": 25.5
+        }
+      ]
+    },
+    "clip-2-equal-chords": {
+      "audioSrc": "/audio/dse-2019-p2-q21/clip-2-equal-chords.mp3",
+      "durationSec": 27.18,
+      "audioBytes": 218868,
+      "usageCharacters": 247,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 4.72,
+          "speech": "好啦，點求 角 B O D？望實已知等弦 A C等於B D！"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 5.14,
+          "endSec": 14.67,
+          "speech": "弦 A C 對弧 A D C，弦 B D 對弧 B C D，由等弦對等圓心角，角 A O C等於角 B O D。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 15.09,
+          "endSec": 18.23,
+          "speech": "留意佢哋共用中間嘅重疊角 角 C O D。"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 18.72,
+          "endSec": 27.01,
+          "speech": "停一停考下你：兩邊同時扣走中間嘅 角 C O D，喺左圖點選邊兩隻圓心角一定相等？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角BOD",
+          "startSec": 0.68,
+          "endSec": 1.49
+        },
+        {
+          "token": "AC",
+          "startSec": 2.86,
+          "endSec": 3.67
+        },
+        {
+          "token": "BD",
+          "startSec": 4.05,
+          "endSec": 4.48
+        },
+        {
+          "token": "AC",
+          "startSec": 5.27,
+          "endSec": 5.78
+        },
+        {
+          "token": "弧AD",
+          "startSec": 6.03,
+          "endSec": 6.72
+        },
+        {
+          "token": "BD",
+          "startSec": 7.23,
+          "endSec": 8.08
+        },
+        {
+          "token": "弧BC",
+          "startSec": 8.38,
+          "endSec": 9.06
+        },
+        {
+          "token": "角AOC",
+          "startSec": 11.84,
+          "endSec": 13.12
+        },
+        {
+          "token": "角BOD",
+          "startSec": 13.63,
+          "endSec": 14.48
+        },
+        {
+          "token": "角COD",
+          "startSec": 17.23,
+          "endSec": 18.08
+        },
+        {
+          "token": "角COD",
+          "startSec": 22.56,
+          "endSec": 23.28
+        }
+      ]
+    },
+    "clip-3-plan-complete": {
+      "audioSrc": "/audio/dse-2019-p2-q21/clip-3-plan-complete.mp3",
+      "durationSec": 21.92,
+      "audioBytes": 176820,
+      "usageCharacters": 225,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 6.42,
+          "speech": "冇錯！扣走重疊角 角 C O D，左右兩隻角 角 A O D 同 角 B O C 相等。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 6.84,
+          "endSec": 13.65,
+          "speech": "直徑 A O B 係直線，三隻角 角 A O D、四十八度 同 角 B O C 加埋係 一百八十度。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 14.14,
+          "endSec": 21.76,
+          "speech": "計出 角 B O C，加 四十八度 得 角 B O D，入等腰 三角形 O B D 就求出 角 A B D！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角COD",
+          "startSec": 1.45,
+          "endSec": 2.35
+        },
+        {
+          "token": "角AOD",
+          "startSec": 3.67,
+          "endSec": 4.61
+        },
+        {
+          "token": "角BOC",
+          "startSec": 4.82,
+          "endSec": 5.76
+        },
+        {
+          "token": "AO",
+          "startSec": 7.1,
+          "endSec": 7.48
+        },
+        {
+          "token": "角AOD",
+          "startSec": 9.19,
+          "endSec": 9.96
+        },
+        {
+          "token": "角BOC",
+          "startSec": 11.15,
+          "endSec": 12.01
+        },
+        {
+          "token": "角BOC",
+          "startSec": 14.44,
+          "endSec": 15.25
+        },
+        {
+          "token": "角BOD",
+          "startSec": 16.83,
+          "endSec": 17.56
+        },
+        {
+          "token": "三角形OBD",
+          "startSec": 18.58,
+          "endSec": 19.9
+        },
+        {
+          "token": "角ABD",
+          "startSec": 20.63,
+          "endSec": 21.53
+        }
+      ]
+    },
+    "clip-4-solve-central": {
+      "audioSrc": "/audio/dse-2019-p2-q21/clip-4-solve-central.mp3",
+      "durationSec": 27.65,
+      "audioBytes": 222612,
+      "usageCharacters": 280,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.14,
+          "speech": "路線齊晒啦！而家正式進入順推，動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.56,
+          "endSec": 13.18,
+          "speech": "由等弦 A C等於B D 得 角 A O C等於角 B O D，減走 角 C O D 得 角 A O D等於角 B O C。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 13.64,
+          "endSec": 21.77,
+          "speech": "由直線上的鄰角，一百八十度 減 四十八度 除以二，算出 角 A O D等於角 B O C等於六十六度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 22.19,
+          "endSec": 27.5,
+          "speech": "再加中間 四十八度，順利得到頂角 角 B O D等於一百一十四度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 4.16,
+          "endSec": 4.8
+        },
+        {
+          "token": "BD",
+          "startSec": 5.18,
+          "endSec": 5.61
+        },
+        {
+          "token": "角AOC",
+          "startSec": 6.08,
+          "endSec": 6.89
+        },
+        {
+          "token": "角BOD",
+          "startSec": 7.53,
+          "endSec": 8.34
+        },
+        {
+          "token": "角COD",
+          "startSec": 9.28,
+          "endSec": 10.17
+        },
+        {
+          "token": "角AOD",
+          "startSec": 10.39,
+          "endSec": 11.45
+        },
+        {
+          "token": "角BOC",
+          "startSec": 12.09,
+          "endSec": 12.95
+        },
+        {
+          "token": "角AOD",
+          "startSec": 18.42,
+          "endSec": 19.1
+        },
+        {
+          "token": "角BOC",
+          "startSec": 19.53,
+          "endSec": 20.3
+        },
+        {
+          "token": "角BOD",
+          "startSec": 25.14,
+          "endSec": 25.82
+        }
+      ]
+    },
+    "clip-5-solve-abd": {
+      "audioSrc": "/audio/dse-2019-p2-q21/clip-5-solve-abd.mp3",
+      "durationSec": 27.86,
+      "audioBytes": 224340,
+      "usageCharacters": 254,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 4.42,
+          "speech": "最後聚焦等腰 三角形 O B D，其他無關線收起。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 4.84,
+          "endSec": 11.56,
+          "speech": "O B 同 O D 係半徑，由等腰三角形底角，角 O B D等於角 O D B。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 11.98,
+          "endSec": 20.28,
+          "speech": "用三角形內角和，一百八十度 減 一百一十四度 除以二，算出 角 A B D等於三十三度！"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 20.77,
+          "endSec": 27.7,
+          "speech": "答案係 B，三十三度！半圓見等弦扣重疊，再配等腰半徑就輕鬆搞掂！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OBD",
+          "startSec": 1.11,
+          "endSec": 2.3
+        },
+        {
+          "token": "OB",
+          "startSec": 4.88,
+          "endSec": 5.13
+        },
+        {
+          "token": "OD",
+          "startSec": 5.39,
+          "endSec": 5.95
+        },
+        {
+          "token": "角OBD",
+          "startSec": 8.76,
+          "endSec": 9.91
+        },
+        {
+          "token": "角ODB",
+          "startSec": 10.47,
+          "endSec": 11.28
+        },
+        {
+          "token": "角ABD",
+          "startSec": 17.57,
+          "endSec": 18.64
+        }
+      ]
+    }
+  }
+}

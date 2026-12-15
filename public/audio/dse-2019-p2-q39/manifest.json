@@ -1,0 +1,404 @@
+{
+  "lessonId": "dse-2019-p2-q39",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T13:16:59.955Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2019-p2-q39/clip-1-read.mp3",
+      "durationSec": 29.84,
+      "audioBytes": 240180,
+      "usageCharacters": 298,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.44,
+          "endSec": 16.47,
+          "speech": "先睇清已知：T A 係圓喺點 A 嘅切線，仲有 角 B A D等於六十四度、角 E A T等於三十八度 同 角 D C E等於二十二度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 16.95,
+          "endSec": 23.46,
+          "speech": "目標係求 角 A D B；望入去 三角形 A B D，入面已經有已知角 六十四度。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 23.88,
+          "endSec": 29.7,
+          "speech": "所以只要計到另外嗰隻 角 A B D，用三角形內角和一減就出到答案！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "TA",
+          "startSec": 6.38,
+          "endSec": 6.98
+        },
+        {
+          "token": "角BAD",
+          "startSec": 9.58,
+          "endSec": 10.47
+        },
+        {
+          "token": "角EAT",
+          "startSec": 11.67,
+          "endSec": 12.78
+        },
+        {
+          "token": "角DCE",
+          "startSec": 14.1,
+          "endSec": 15.13
+        },
+        {
+          "token": "角ADB",
+          "startSec": 17.63,
+          "endSec": 18.4
+        },
+        {
+          "token": "三角形ABD",
+          "startSec": 19.47,
+          "endSec": 20.66
+        },
+        {
+          "token": "角ABD",
+          "startSec": 25.46,
+          "endSec": 26.27
+        }
+      ]
+    },
+    "clip-2-aux-de": {
+      "audioSrc": "/audio/dse-2019-p2-q39/clip-2-aux-de.mp3",
+      "durationSec": 34.85,
+      "audioBytes": 280212,
+      "usageCharacters": 329,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.53,
+          "speech": "但 角 A B D 仲未接通切線 T A 同點 E 嘅線索，點算？"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 5.95,
+          "endSec": 15.36,
+          "speech": "我哋由 D 畫條輔助弦去 E 連起佢，即刻同時圍出圓內接四邊形 A B D E 同 三角形 A D E！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 15.84,
+          "endSec": 24.86,
+          "speech": "喺圓內接四邊形 A B D E 入面，角 A B D 同對面嘅 角 A E D 係互補對角，所以改求 角 A E D 就得。"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 25.28,
+          "endSec": 34.69,
+          "speech": "停一停考下你：而家望實 三角形 A D E，想用內角和計 角 A E D，你直接喺左圖點選仲差邊兩隻內角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ABD",
+          "startSec": 0.09,
+          "endSec": 0.94
+        },
+        {
+          "token": "切線TA",
+          "startSec": 1.62,
+          "endSec": 2.94
+        },
+        {
+          "token": "AB",
+          "startSec": 12.09,
+          "endSec": 12.65
+        },
+        {
+          "token": "DE",
+          "startSec": 12.69,
+          "endSec": 13.08
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 13.46,
+          "endSec": 15.04
+        },
+        {
+          "token": "AB",
+          "startSec": 17.24,
+          "endSec": 17.71
+        },
+        {
+          "token": "DE",
+          "startSec": 17.76,
+          "endSec": 18.14
+        },
+        {
+          "token": "角ABD",
+          "startSec": 18.52,
+          "endSec": 19.68
+        },
+        {
+          "token": "角AED",
+          "startSec": 20.61,
+          "endSec": 21.43
+        },
+        {
+          "token": "角AED",
+          "startSec": 23.56,
+          "endSec": 24.41
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 27.71,
+          "endSec": 28.78
+        },
+        {
+          "token": "角AED",
+          "startSec": 30.57,
+          "endSec": 31.34
+        }
+      ]
+    },
+    "clip-3-routes": {
+      "audioSrc": "/audio/dse-2019-p2-q39/clip-3-routes.mp3",
+      "durationSec": 32.15,
+      "audioBytes": 258612,
+      "usageCharacters": 312,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 6.12,
+          "speech": "好啦，咁點樣求 角 A D E 同 角 D A E 呢？原來兩隻都可以直接接通已知角！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 6.54,
+          "endSec": 16.68,
+          "speech": "先睇 角 A D E：切線 T A 同弦 A E 所夾嘅 角 E A T，由交錯弓形的圓周角，直接等於對面弓形嘅 角 A D E。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 17.17,
+          "endSec": 26.27,
+          "speech": "再睇 角 D A E：佢同已知嘅 角 D C E 對住同一條弧 D E，由同弓形內的圓周角，兩隻角相等！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 26.69,
+          "endSec": 32,
+          "speech": "三角形 A D E 另外兩隻內角都有晒出處，路線全通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ADE",
+          "startSec": 0.81,
+          "endSec": 1.54
+        },
+        {
+          "token": "角DAE",
+          "startSec": 1.88,
+          "endSec": 2.77
+        },
+        {
+          "token": "角ADE",
+          "startSec": 6.84,
+          "endSec": 7.57
+        },
+        {
+          "token": "切線TA",
+          "startSec": 7.74,
+          "endSec": 8.89
+        },
+        {
+          "token": "AE",
+          "startSec": 9.49,
+          "endSec": 10
+        },
+        {
+          "token": "角EAT",
+          "startSec": 10.72,
+          "endSec": 11.45
+        },
+        {
+          "token": "角ADE",
+          "startSec": 15.72,
+          "endSec": 16.36
+        },
+        {
+          "token": "角DAE",
+          "startSec": 17.47,
+          "endSec": 18.23
+        },
+        {
+          "token": "角DCE",
+          "startSec": 19.77,
+          "endSec": 20.71
+        },
+        {
+          "token": "弧DE",
+          "startSec": 21.73,
+          "endSec": 22.37
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 26.74,
+          "endSec": 28.02
+        }
+      ]
+    },
+    "clip-4-solve-ade": {
+      "audioSrc": "/audio/dse-2019-p2-q39/clip-4-solve-ade.mp3",
+      "durationSec": 34.52,
+      "audioBytes": 277620,
+      "usageCharacters": 340,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.94,
+          "endSec": 12.67,
+          "speech": "第一步，對住同一條弧 D E，由同弓形內的圓周角，將 角 D C E 嘅 二十二度 搬去 角 D A E。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 13.14,
+          "endSec": 22.54,
+          "speech": "第二步，望住切線 T A 同弦 A E，由交錯弓形的圓周角，角 A D E 等於 角 E A T，即係 三十八度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 23.04,
+          "endSec": 34.36,
+          "speech": "第三步，入去 三角形 A D E 用三角形內角和：一百八十度 減 二十二度 再減 三十八度，順利算出 角 A E D等於一百二十度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "弧DE",
+          "startSec": 5.39,
+          "endSec": 6.12
+        },
+        {
+          "token": "角DCE",
+          "startSec": 9.1,
+          "endSec": 10.04
+        },
+        {
+          "token": "角DAE",
+          "startSec": 11.54,
+          "endSec": 12.39
+        },
+        {
+          "token": "切線TA",
+          "startSec": 14.25,
+          "endSec": 15.14
+        },
+        {
+          "token": "AE",
+          "startSec": 15.91,
+          "endSec": 16.42
+        },
+        {
+          "token": "角ADE",
+          "startSec": 18.55,
+          "endSec": 19.75
+        },
+        {
+          "token": "角EAT",
+          "startSec": 20.22,
+          "endSec": 21.11
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 24.06,
+          "endSec": 25.17
+        },
+        {
+          "token": "角AED",
+          "startSec": 31.95,
+          "endSec": 32.81
+        }
+      ]
+    },
+    "clip-5-final-adb": {
+      "audioSrc": "/audio/dse-2019-p2-q39/clip-5-final-adb.mp3",
+      "durationSec": 30.92,
+      "audioBytes": 248820,
+      "usageCharacters": 280,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 9.54,
+          "speech": "第四步，拉回全圖望實圓內接四邊形 A B D E，由圓內接四邊形對角互補，"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 9.96,
+          "endSec": 17.79,
+          "speech": "一百八十度 減走 角 A E D 嘅 一百二十度，即刻計到對面嘅 角 A B D等於六十度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 18.25,
+          "endSec": 26.25,
+          "speech": "最後一步，望入 三角形 A B D，用三角形內角和：一百八十度 減 六十四度 再減 六十度，"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 26.67,
+          "endSec": 30.79,
+          "speech": "計到目標 角 A D B等於五十六度！所以答案係 B。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AB",
+          "startSec": 4.18,
+          "endSec": 4.99
+        },
+        {
+          "token": "DE",
+          "startSec": 5.21,
+          "endSec": 5.8
+        },
+        {
+          "token": "角AED",
+          "startSec": 11.15,
+          "endSec": 12.13
+        },
+        {
+          "token": "角ABD",
+          "startSec": 15.03,
+          "endSec": 16.31
+        },
+        {
+          "token": "三角形ABD",
+          "startSec": 19.4,
+          "endSec": 20.89
+        },
+        {
+          "token": "角ADB",
+          "startSec": 27.18,
+          "endSec": 27.87
+        }
+      ]
+    }
+  }
+}

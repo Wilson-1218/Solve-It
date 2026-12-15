@@ -246,7 +246,7 @@ test("lightweight MOTION_LESSON_IDS catalog stays in 1:1 parity with MOTION_LESS
   assert.equal(hasMotionLesson("non-existent-q"), false);
 });
 
-test("LessonPicker metadata parser, facets, search, and grouping work across all 18 lessons", async () => {
+test("LessonPicker metadata parser, facets, search, and grouping work across all registered lessons", async () => {
   const { MOTION_LESSONS } = await import("../lib/motion/registry.ts");
   const {
     parseLessonMeta,
@@ -261,9 +261,11 @@ test("LessonPicker metadata parser, facets, search, and grouping work across all
   const facets = extractPickerFacets(metas);
   const secA = facets.sections.find((s) => s.key === "P2-A");
   const secB = facets.sections.find((s) => s.key === "P2-B");
-  assert.equal(secA?.count, 7, "Expected 7 MC Section A circle-angle lessons");
-  assert.equal(secB?.count, 11, "Expected 11 MC Section B circle-angle lessons");
-  assert.ok(facets.tags.some((t) => t.name === "切線" && t.count >= 8));
+  assert.equal((secA?.count ?? 0) + (secB?.count ?? 0), MOTION_LESSONS.length);
+  assert.equal(secA?.count, 11, "Expected 11 MC Section A circle-angle lessons");
+  assert.equal(secB?.count, 12, "Expected 12 MC Section B circle-angle lessons");
+  assert.ok(facets.tags.some((t) => t.name === "切線" && t.count >= 9));
+  assert.ok(facets.tags.some((t) => t.name === "弧長／等弧" && t.count >= 2));
 
   const allGroups = filterAndGroupLessons(metas);
   assert.equal(allGroups.length, 2, "Expected 2 groups (MC A and MC B)");

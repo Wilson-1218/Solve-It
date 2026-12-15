@@ -1,0 +1,363 @@
+{
+  "lessonId": "dse-2023-p2-q22",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T13:18:11.302Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2023-p2-q22/clip-1-read.mp3",
+      "durationSec": 20.95,
+      "audioBytes": 169044,
+      "usageCharacters": 210,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.1,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.52,
+          "endSec": 12.54,
+          "speech": "已知圓內接四邊形 R S T U 嘅 S T等於T U，仲有 三十二度 同 四十八度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 13.03,
+          "endSec": 20.81,
+          "speech": "目標 角 R S U 係 三角形 S U V 嘅外角，等於 角 T U S 加 四十八度；改求 角 T U S 就得！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "RS",
+          "startSec": 7.48,
+          "endSec": 8.12
+        },
+        {
+          "token": "TU",
+          "startSec": 8.17,
+          "endSec": 8.59
+        },
+        {
+          "token": "ST",
+          "startSec": 8.76,
+          "endSec": 9.15
+        },
+        {
+          "token": "TU",
+          "startSec": 9.62,
+          "endSec": 10
+        },
+        {
+          "token": "角RSU",
+          "startSec": 13.33,
+          "endSec": 14.22
+        },
+        {
+          "token": "三角形SUV",
+          "startSec": 14.44,
+          "endSec": 15.72
+        },
+        {
+          "token": "角TUS",
+          "startSec": 17,
+          "endSec": 17.76
+        },
+        {
+          "token": "角TUS",
+          "startSec": 19.51,
+          "endSec": 20.28
+        }
+      ]
+    },
+    "clip-2-isos-plan": {
+      "audioSrc": "/audio/dse-2023-p2-q22/clip-2-isos-plan.mp3",
+      "durationSec": 27.86,
+      "audioBytes": 224340,
+      "usageCharacters": 282,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 6.12,
+          "speech": "點求 角 T U S 呢？望住等腰 三角形 S T U，因為已知 S T等於T U，"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 6.54,
+          "endSec": 13.35,
+          "speech": "直接用等腰三角形底角，即刻知道 角 T U S 等於 角 T S U，我哋設佢哋做 x。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 13.77,
+          "endSec": 17.29,
+          "speech": "咁目標 角 R S U 就可以寫成 x 加 四十八度 啦！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 17.78,
+          "endSec": 27.7,
+          "speech": "停一停考下你：想喺 三角形 R S U 用三角形內角和列方程解 x，你直接喺左圖點選仲差邊兩隻內角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角TUS",
+          "startSec": 0.34,
+          "endSec": 1.11
+        },
+        {
+          "token": "三角形STU",
+          "startSec": 2.47,
+          "endSec": 3.71
+        },
+        {
+          "token": "ST",
+          "startSec": 4.69,
+          "endSec": 5.16
+        },
+        {
+          "token": "TU",
+          "startSec": 5.59,
+          "endSec": 5.93
+        },
+        {
+          "token": "角TUS",
+          "startSec": 9.53,
+          "endSec": 10.38
+        },
+        {
+          "token": "角TSU",
+          "startSec": 10.85,
+          "endSec": 11.62
+        },
+        {
+          "token": "角RSU",
+          "startSec": 14.15,
+          "endSec": 14.92
+        },
+        {
+          "token": "三角形RSU",
+          "startSec": 19.91,
+          "endSec": 21.32
+        }
+      ]
+    },
+    "clip-3-route-close": {
+      "audioSrc": "/audio/dse-2023-p2-q22/clip-3-route-close.mp3",
+      "durationSec": 20.27,
+      "audioBytes": 163572,
+      "usageCharacters": 200,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 6.63,
+          "speech": "先睇 角 S U R：佢係 三角形 S U W 嘅外角，直接寫成 x 加 三十二度。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 7.05,
+          "endSec": 12.58,
+          "speech": "再睇 角 S R U：三角形 S T U 嘅外角 角 S T V 等於 二 x；"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 13,
+          "endSec": 20.11,
+          "speech": "由圓內接四邊形外角，對面 角 S R U 同樣係 二 x，三角形 R S U 三隻角齊晒！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角SUR",
+          "startSec": 0.26,
+          "endSec": 1.28
+        },
+        {
+          "token": "三角形SUW",
+          "startSec": 2.01,
+          "endSec": 3.41
+        },
+        {
+          "token": "角SRU",
+          "startSec": 7.35,
+          "endSec": 8.29
+        },
+        {
+          "token": "三角形STU",
+          "startSec": 8.42,
+          "endSec": 9.87
+        },
+        {
+          "token": "角STV",
+          "startSec": 10.42,
+          "endSec": 11.45
+        },
+        {
+          "token": "角SRU",
+          "startSec": 15.52,
+          "endSec": 16.29
+        },
+        {
+          "token": "三角形RSU",
+          "startSec": 17.4,
+          "endSec": 18.89
+        }
+      ]
+    },
+    "clip-4-cyclic-ext": {
+      "audioSrc": "/audio/dse-2023-p2-q22/clip-4-cyclic-ext.mp3",
+      "durationSec": 20.66,
+      "audioBytes": 166740,
+      "usageCharacters": 220,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.31,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.73,
+          "endSec": 11.44,
+          "speech": "聚焦等腰 三角形 S T U：由 S T 等於 T U 得底角 角 T U S 等於 角 T S U 等於 x。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 11.91,
+          "endSec": 20.51,
+          "speech": "跟住用三角形外角，得 角 S T V 等於 二 x；再用圓內接四邊形外角，搬過去得 角 S R U 等於 二 x。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形STU",
+          "startSec": 4.42,
+          "endSec": 5.87
+        },
+        {
+          "token": "ST",
+          "startSec": 6.46,
+          "endSec": 6.93
+        },
+        {
+          "token": "TU",
+          "startSec": 7.4,
+          "endSec": 7.74
+        },
+        {
+          "token": "角TUS",
+          "startSec": 8.43,
+          "endSec": 9.24
+        },
+        {
+          "token": "角TSU",
+          "startSec": 9.58,
+          "endSec": 10.47
+        },
+        {
+          "token": "角STV",
+          "startSec": 13.58,
+          "endSec": 14.34
+        },
+        {
+          "token": "角SRU",
+          "startSec": 18.82,
+          "endSec": 19.55
+        }
+      ]
+    },
+    "clip-5-ext-eq": {
+      "audioSrc": "/audio/dse-2023-p2-q22/clip-5-ext-eq.mp3",
+      "durationSec": 23.69,
+      "audioBytes": 190932,
+      "usageCharacters": 242,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 8.9,
+          "speech": "拉回全圖，用兩次三角形外角寫出 角 R S U 等於 x 加 四十八度 同 角 S U R 等於 x 加 三十二度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 9.32,
+          "endSec": 18.34,
+          "speech": "代入 三角形 R S U 嘅三角形內角和：x 加 四十八度 加 x 加 三十二度 加 二 x 等於 一百八十度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 18.82,
+          "endSec": 23.54,
+          "speech": "化簡得 四 x 等於 一百度，即刻解出 x 等於 二十五度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角RSU",
+          "startSec": 3.33,
+          "endSec": 4.27
+        },
+        {
+          "token": "角SUR",
+          "startSec": 6.1,
+          "endSec": 7.21
+        },
+        {
+          "token": "三角形RSU",
+          "startSec": 9.62,
+          "endSec": 11.37
+        }
+      ]
+    },
+    "clip-6-final": {
+      "audioSrc": "/audio/dse-2023-p2-q22/clip-6-final.mp3",
+      "durationSec": 15.91,
+      "audioBytes": 128724,
+      "usageCharacters": 169,
+      "cues": [
+        {
+          "id": "n6-1",
+          "startSec": 0,
+          "endSec": 6.81,
+          "speech": "最後聚焦 三角形 S U V，將剛計到嘅 x 等於 二十五度 代回目標角 角 R S U。"
+        },
+        {
+          "id": "n6-2",
+          "startSec": 7.23,
+          "endSec": 13.22,
+          "speech": "由三角形外角，角 R S U 等於 二十五度 加 四十八度 等於 七十三度。"
+        },
+        {
+          "id": "n6-3",
+          "startSec": 13.64,
+          "endSec": 15.76,
+          "speech": "所以答案係 B，七十三度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形SUV",
+          "startSec": 0.64,
+          "endSec": 1.83
+        },
+        {
+          "token": "角RSU",
+          "startSec": 5.67,
+          "endSec": 6.66
+        },
+        {
+          "token": "角RSU",
+          "startSec": 8.42,
+          "endSec": 9.57
+        }
+      ]
+    }
+  }
+}

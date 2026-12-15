@@ -1,0 +1,396 @@
+{
+  "lessonId": "dse-2025-p2-q22",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T13:19:22.473Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2025-p2-q22/clip-1-read.mp3",
+      "durationSec": 20.41,
+      "audioBytes": 164724,
+      "usageCharacters": 182,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.63,
+          "speech": "今題分兩半做：先做逆推，由目標倒推找路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.05,
+          "endSec": 13.77,
+          "speech": "已知 R T 平行 V U，R T 平分 角 S R U，且 角 R T S等於角 U R V等於三十三度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.19,
+          "endSec": 20.27,
+          "speech": "目標係 角 R U T，連輔助弦 S U，拆成 角 R U S 加 角 S U T！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "RT平行VU",
+          "startSec": 5.34,
+          "endSec": 6.54
+        },
+        {
+          "token": "RT",
+          "startSec": 6.58,
+          "endSec": 7.35
+        },
+        {
+          "token": "角SRU",
+          "startSec": 7.82,
+          "endSec": 8.84
+        },
+        {
+          "token": "角RTS",
+          "startSec": 9.53,
+          "endSec": 10.59
+        },
+        {
+          "token": "角URV",
+          "startSec": 11.1,
+          "endSec": 12.17
+        },
+        {
+          "token": "角RUT",
+          "startSec": 14.66,
+          "endSec": 15.51
+        },
+        {
+          "token": "SU",
+          "startSec": 16.41,
+          "endSec": 16.96
+        },
+        {
+          "token": "角RUS",
+          "startSec": 17.86,
+          "endSec": 18.8
+        },
+        {
+          "token": "角SUT",
+          "startSec": 19.1,
+          "endSec": 20.03
+        }
+      ]
+    },
+    "clip-2-split-rut": {
+      "audioSrc": "/audio/dse-2025-p2-q22/clip-2-split-rut.mp3",
+      "durationSec": 31.79,
+      "audioBytes": 255732,
+      "usageCharacters": 298,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 9.11,
+          "speech": "上半份 角 R U S 同 角 R T S 同對弧 R S，由同弓形內的圓周角得 角 R U S等於三十三度。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 9.53,
+          "endSec": 21.45,
+          "speech": "設角平分線半角 角 U R T 等於 x，咁 角 S R T 等於 x；同對 弧 S T，得 角 S U T 等於 x，所以 角 R U T 等於三十三度加 x！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 21.92,
+          "endSec": 31.63,
+          "speech": "停一停考下你：仲未用 R T平行V U！沿截線 U R 望 Z字形，邊隻角係 角 U R T 嘅內錯角？喺左圖點選！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角RUS",
+          "startSec": 0.51,
+          "endSec": 1.41
+        },
+        {
+          "token": "角RTS",
+          "startSec": 1.71,
+          "endSec": 2.56
+        },
+        {
+          "token": "弧RS",
+          "startSec": 3.29,
+          "endSec": 4.01
+        },
+        {
+          "token": "角RUS",
+          "startSec": 6.53,
+          "endSec": 7.51
+        },
+        {
+          "token": "角URT",
+          "startSec": 11.06,
+          "endSec": 12.26
+        },
+        {
+          "token": "角SRT",
+          "startSec": 13.37,
+          "endSec": 14.26
+        },
+        {
+          "token": "弧ST",
+          "startSec": 15.54,
+          "endSec": 16.23
+        },
+        {
+          "token": "角SUT",
+          "startSec": 16.82,
+          "endSec": 17.68
+        },
+        {
+          "token": "角RUT",
+          "startSec": 18.83,
+          "endSec": 19.68
+        },
+        {
+          "token": "RT平行VU",
+          "startSec": 23.71,
+          "endSec": 24.91
+        },
+        {
+          "token": "UR",
+          "startSec": 25.8,
+          "endSec": 26.31
+        },
+        {
+          "token": "角URT",
+          "startSec": 28.28,
+          "endSec": 29.22
+        }
+      ]
+    },
+    "clip-3-equal-arcs": {
+      "audioSrc": "/audio/dse-2025-p2-q22/clip-3-equal-arcs.mp3",
+      "durationSec": 38.23,
+      "audioBytes": 307284,
+      "usageCharacters": 335,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 3.44,
+          "speech": "今步逐條睇清等弧點樣形成，絕唔跳步！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 3.86,
+          "endSec": 17.67,
+          "speech": "平行弦 R T 平行 V U 沿截線 U R 得內錯角 角 V U R 等於 角 U R T 等於 x；由等角對等弧，弧 V R 等於 弧 T U！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 18.14,
+          "endSec": 26.83,
+          "speech": "角平分線分出 角 S R T 等於 角 U R T 等於 x；同樣由等角對等弧，弧 S T 等於 弧 T U！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 27.25,
+          "endSec": 38.06,
+          "speech": "加上已知 角 R T S 等於 角 U R V 等於三十三度，等角對等弧得 弧 R S 等於 弧 U V。全圓五條弧全數分組！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "RT平行VU",
+          "startSec": 4.33,
+          "endSec": 6.12
+        },
+        {
+          "token": "UR",
+          "startSec": 7.23,
+          "endSec": 7.83
+        },
+        {
+          "token": "角VUR",
+          "startSec": 9.24,
+          "endSec": 10.52
+        },
+        {
+          "token": "角URT",
+          "startSec": 11.03,
+          "endSec": 12.48
+        },
+        {
+          "token": "弧VR",
+          "startSec": 15.08,
+          "endSec": 16.19
+        },
+        {
+          "token": "弧TU",
+          "startSec": 16.66,
+          "endSec": 17.43
+        },
+        {
+          "token": "角SRT",
+          "startSec": 19.33,
+          "endSec": 20.06
+        },
+        {
+          "token": "角URT",
+          "startSec": 20.53,
+          "endSec": 21.47
+        },
+        {
+          "token": "弧ST",
+          "startSec": 24.41,
+          "endSec": 25.35
+        },
+        {
+          "token": "弧TU",
+          "startSec": 25.82,
+          "endSec": 26.59
+        },
+        {
+          "token": "角RTS",
+          "startSec": 27.93,
+          "endSec": 28.7
+        },
+        {
+          "token": "角URV",
+          "startSec": 29.25,
+          "endSec": 30.19
+        },
+        {
+          "token": "弧RS",
+          "startSec": 33.48,
+          "endSec": 34.2
+        },
+        {
+          "token": "弧UV",
+          "startSec": 34.67,
+          "endSec": 35.36
+        }
+      ]
+    },
+    "clip-4-merge-arcs": {
+      "audioSrc": "/audio/dse-2025-p2-q22/clip-4-merge-arcs.mp3",
+      "durationSec": 20.95,
+      "audioBytes": 169044,
+      "usageCharacters": 202,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.82,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.24,
+          "endSec": 13.86,
+          "speech": "將相鄰等弧合併：弧 U V 等於 弧 R S，弧 V R 等於 弧 S T，相加即得 弧 U V R 等於 弧 R S T！"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 14.28,
+          "endSec": 20.79,
+          "speech": "由等弧對等角，所對嘅 角 U T R 等於 角 R U T，等於三十三度加 x！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "弧UV",
+          "startSec": 5.69,
+          "endSec": 6.72
+        },
+        {
+          "token": "弧RS",
+          "startSec": 7.1,
+          "endSec": 7.83
+        },
+        {
+          "token": "弧VR",
+          "startSec": 7.87,
+          "endSec": 8.81
+        },
+        {
+          "token": "弧ST",
+          "startSec": 9.32,
+          "endSec": 10.05
+        },
+        {
+          "token": "弧UV",
+          "startSec": 11.54,
+          "endSec": 12.09
+        },
+        {
+          "token": "弧RS",
+          "startSec": 12.78,
+          "endSec": 13.42
+        },
+        {
+          "token": "角UTR",
+          "startSec": 16.33,
+          "endSec": 17.18
+        },
+        {
+          "token": "角RUT",
+          "startSec": 17.7,
+          "endSec": 18.63
+        }
+      ]
+    },
+    "clip-5-solve-x": {
+      "audioSrc": "/audio/dse-2025-p2-q22/clip-5-solve-x.mp3",
+      "durationSec": 19.19,
+      "audioBytes": 154932,
+      "usageCharacters": 176,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 7.19,
+          "speech": "聚焦 三角形 R T U：三隻內角係 x、三十三度加 x 同三十三度加 x。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 7.61,
+          "endSec": 19.03,
+          "speech": "由三角形內角和，x 加三十三度加 x，再加三十三度加 x 等於一百八十度，即 三 x 等於一百一十四度，解出 x 等於三十八度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形RTU",
+          "startSec": 0.3,
+          "endSec": 1.58
+        }
+      ]
+    },
+    "clip-6-final": {
+      "audioSrc": "/audio/dse-2025-p2-q22/clip-6-final.mp3",
+      "durationSec": 12.31,
+      "audioBytes": 99924,
+      "usageCharacters": 117,
+      "cues": [
+        {
+          "id": "n6-1",
+          "startSec": 0,
+          "endSec": 6.51,
+          "speech": "拉回全圖，代 x 等於三十八度入目標角 角 R U T 等於三十三度加 x。"
+        },
+        {
+          "id": "n6-2",
+          "startSec": 6.93,
+          "endSec": 12.16,
+          "speech": "三十三度加三十八度等於七十一度，正確答案係選項 D！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角RUT",
+          "startSec": 3.75,
+          "endSec": 4.52
+        }
+      ]
+    }
+  }
+}

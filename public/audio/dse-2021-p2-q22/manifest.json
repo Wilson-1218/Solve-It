@@ -1,0 +1,374 @@
+{
+  "lessonId": "dse-2021-p2-q22",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T13:17:39.686Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2021-p2-q22/clip-1-read.mp3",
+      "durationSec": 23.36,
+      "audioBytes": 188340,
+      "usageCharacters": 228,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.1,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.52,
+          "endSec": 14.42,
+          "speech": "先睇清已知：圓內有等弦 A C等於B D，仲有 角 A E D等於九十六度 同 角 B D C等於十四度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.9,
+          "endSec": 23.19,
+          "speech": "目標係求 角 C A D；佢就喺 三角形 A C D 入面，只要接通埋 角 A C D 同 角 A D C，就解到啦！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 7.83,
+          "endSec": 8.55
+        },
+        {
+          "token": "BD",
+          "startSec": 8.89,
+          "endSec": 9.32
+        },
+        {
+          "token": "角AED",
+          "startSec": 10.13,
+          "endSec": 10.98
+        },
+        {
+          "token": "角BDC",
+          "startSec": 12.56,
+          "endSec": 13.29
+        },
+        {
+          "token": "角CAD",
+          "startSec": 15.54,
+          "endSec": 16.35
+        },
+        {
+          "token": "三角形ACD",
+          "startSec": 17.37,
+          "endSec": 18.57
+        },
+        {
+          "token": "角ACD",
+          "startSec": 20.19,
+          "endSec": 21
+        },
+        {
+          "token": "角ADC",
+          "startSec": 21.26,
+          "endSec": 22.24
+        }
+      ]
+    },
+    "clip-2-cyclic-split": {
+      "audioSrc": "/audio/dse-2021-p2-q22/clip-2-cyclic-split.mp3",
+      "durationSec": 28.22,
+      "audioBytes": 227220,
+      "usageCharacters": 242,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 7.11,
+          "speech": "先望 角 A C D：A、C、D、E 四點共圓，組成圓內接四邊形 A C D E。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 7.53,
+          "endSec": 16.86,
+          "speech": "由圓內接四邊形對角互補，角 A C D 正對住已知嘅 角 A E D，所以 角 A C D 已經有路線啦！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 17.35,
+          "endSec": 28.08,
+          "speech": "再望頂點 D：弦 B D 將 角 A D C 拆成已知嘅 角 B D C 同旁邊嘅 角 A D B，點樣接通 角 A D B 呢？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACD",
+          "startSec": 0.34,
+          "endSec": 1.19
+        },
+        {
+          "token": "AC",
+          "startSec": 5.63,
+          "endSec": 6.49
+        },
+        {
+          "token": "DE",
+          "startSec": 6.53,
+          "endSec": 6.87
+        },
+        {
+          "token": "角ACD",
+          "startSec": 10.52,
+          "endSec": 11.88
+        },
+        {
+          "token": "角AED",
+          "startSec": 13.16,
+          "endSec": 13.93
+        },
+        {
+          "token": "角ACD",
+          "startSec": 14.87,
+          "endSec": 15.51
+        },
+        {
+          "token": "BD",
+          "startSec": 19.1,
+          "endSec": 19.61
+        },
+        {
+          "token": "角ADC",
+          "startSec": 20.8,
+          "endSec": 21.74
+        },
+        {
+          "token": "角BDC",
+          "startSec": 22.98,
+          "endSec": 23.88
+        },
+        {
+          "token": "角ADB",
+          "startSec": 25.11,
+          "endSec": 26.01
+        },
+        {
+          "token": "角ADB",
+          "startSec": 27.12,
+          "endSec": 27.76
+        }
+      ]
+    },
+    "clip-3-equal-arcs": {
+      "audioSrc": "/audio/dse-2021-p2-q22/clip-3-equal-arcs.mp3",
+      "durationSec": 34.31,
+      "audioBytes": 275892,
+      "usageCharacters": 310,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 11.03,
+          "speech": "仲有一條關鍵已知未用：等弦 A C等於B D！由等弦對等弧，佢哋對應嘅劣弧 A B C 同弧 B C D 相等。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 11.45,
+          "endSec": 20.56,
+          "speech": "留意頂部佢哋共用重疊弧 B C；兩邊同時減去弧 B C，就會剩下左右兩段等弧 A B 等於弧 C D！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 21.02,
+          "endSec": 34.14,
+          "speech": "停一停考下你：而家知道弧 A B 等於弧 C D，目標 角 C A D 對住弧 C D，咁邊一隻圓周角對住弧 A B、同 角 C A D 相等？直接喺左圖點選出嚟！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 2.39,
+          "endSec": 3.11
+        },
+        {
+          "token": "BD",
+          "startSec": 3.58,
+          "endSec": 3.93
+        },
+        {
+          "token": "弧AB",
+          "startSec": 7.38,
+          "endSec": 8.28
+        },
+        {
+          "token": "弧BC",
+          "startSec": 9.05,
+          "endSec": 10.03
+        },
+        {
+          "token": "弧BC",
+          "startSec": 13.46,
+          "endSec": 14.14
+        },
+        {
+          "token": "弧BC",
+          "startSec": 15.89,
+          "endSec": 16.49
+        },
+        {
+          "token": "弧AB",
+          "startSec": 18.28,
+          "endSec": 19.39
+        },
+        {
+          "token": "弧CD",
+          "startSec": 19.82,
+          "endSec": 20.46
+        },
+        {
+          "token": "弧AB",
+          "startSec": 23.2,
+          "endSec": 23.88
+        },
+        {
+          "token": "弧CD",
+          "startSec": 24.31,
+          "endSec": 24.9
+        },
+        {
+          "token": "角CAD",
+          "startSec": 25.76,
+          "endSec": 26.61
+        },
+        {
+          "token": "弧CD",
+          "startSec": 26.99,
+          "endSec": 27.59
+        },
+        {
+          "token": "弧AB",
+          "startSec": 29.72,
+          "endSec": 30.32
+        },
+        {
+          "token": "角CAD",
+          "startSec": 30.58,
+          "endSec": 31.52
+        }
+      ]
+    },
+    "clip-4-solve-setup": {
+      "audioSrc": "/audio/dse-2021-p2-q22/clip-4-solve-setup.mp3",
+      "durationSec": 25.09,
+      "audioBytes": 202164,
+      "usageCharacters": 243,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.94,
+          "endSec": 13.94,
+          "speech": "第一步，喺圓內接四邊形 A C D E 入面，由對角互補，一百八十度 減 九十六度，即刻算出 角 A C D等於八十四度！"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 14.43,
+          "endSec": 24.96,
+          "speech": "第二步，設目標 角 C A D等於x；因為等弧 A B 等於弧 C D，由等弧對等圓周角，角 A D B 都等於 x！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 5.95,
+          "endSec": 6.33
+        },
+        {
+          "token": "DE",
+          "startSec": 6.37,
+          "endSec": 6.72
+        },
+        {
+          "token": "角ACD",
+          "startSec": 11.49,
+          "endSec": 12.56
+        },
+        {
+          "token": "角CAD",
+          "startSec": 15.67,
+          "endSec": 16.69
+        },
+        {
+          "token": "弧AB",
+          "startSec": 18.57,
+          "endSec": 19.25
+        },
+        {
+          "token": "弧CD",
+          "startSec": 19.68,
+          "endSec": 20.36
+        },
+        {
+          "token": "角ADB",
+          "startSec": 22.5,
+          "endSec": 23.9
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2021-p2-q22/clip-5-final.mp3",
+      "durationSec": 28.84,
+      "audioBytes": 232116,
+      "usageCharacters": 279,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 9.92,
+          "speech": "聚焦 三角形 A C D，喺頂點 D 將 角 A D B 等於 x 同已知嘅十四度相加，整隻 角 A D C 就係 x 加十四度。"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 10.34,
+          "endSec": 20.34,
+          "speech": "跟住用 三角形 A C D 內角和：x 加 x 加十四度，再加八十四度等於一百八十度，化簡得兩個 x 等於八十二度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 20.8,
+          "endSec": 28.68,
+          "speech": "兩邊除二，解出 x等於四十一度，即係 角 C A D等於四十一度！答案係 A，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ACD",
+          "startSec": 0.3,
+          "endSec": 1.49
+        },
+        {
+          "token": "角ADB",
+          "startSec": 3.03,
+          "endSec": 3.93
+        },
+        {
+          "token": "角ADC",
+          "startSec": 7.68,
+          "endSec": 8.41
+        },
+        {
+          "token": "三角形ACD",
+          "startSec": 10.77,
+          "endSec": 11.92
+        },
+        {
+          "token": "角CAD",
+          "startSec": 24.22,
+          "endSec": 25.07
+        }
+      ]
+    }
+  }
+}

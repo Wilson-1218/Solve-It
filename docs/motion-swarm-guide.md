@@ -94,6 +94,10 @@
    - 嚴禁任何 Worker 修改 `lib/motion/registry.ts`、`components/motion/*` 或其他題目檔。
    - 每題必須：
      - 從 `lib/bank/all-questions.json` 提取真實題幹、選項、答案與校準 `Simple-Diagram` `baseOps`（亦確認對應 `lib/lab/cinema/q-*.ts` 的幾何校準角度無失真，並填妥 `stemSegmentsEn`、`stemSegmentsZh`、`givenHighlights`）；
+       - **Wave M3 特別提醒**：
+         - `dse-2013-p2-q41` 原卷已知角 **`∠COB = 124°`** 印於圖上（題幹未寫出），請於開頭即以 `given` 標示並在 `stemZh`/`stemEn`（或 `stemSegments`）補清已知 `∠COB = 124°`；
+         - `dse-2013-p2-q19` 原卷已知角 **`∠DEC = 74°`** 印於圖上（題幹未寫出），請於開頭即以 `given` 標示並在題幹／首段旁白明確說明 `∠DEC = 74°`；
+         - `dse-2012-p2-q41` 含半圓 `PBQ`（`sectors`）與圓 `ABC` 雙弧，`compileSimpleDiagramScene` 與 `MotionStage` 已原生支援渲染半圓 `scene.arcs`，半圓圓心 `O` 切線垂直半徑務必標 `rightAngle: true`；
      - 採「先逆推（`phase: "setup"`）➔ 後順推（`phase: "solve"`）」4–6 段結構，逆推與順推開首均有口語轉場提示、上半場零數值劇透；
      - 含至少 1 處互動停頓（優先 `kind: "pick-angles"` 點圖選角，最後一句旁白讀出問題且對齊 `askAt`）；
      - 凡 90° 直角（半圓直角、切線垂直半徑）一律在 `sweep-angle`/`pulse-angle`/`carryForward` 加上 `rightAngle: true`；

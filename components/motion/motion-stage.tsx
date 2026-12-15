@@ -610,6 +610,17 @@ export function MotionStage({
               strokeWidth={1.35}
             />
           ))}
+          {scene.arcs.map((arc) => (
+            <path
+              key={arc.id}
+              d={arc.d}
+              fill="none"
+              stroke="#cbd5e1"
+              strokeWidth={1.35}
+              strokeDasharray={arc.dashed ? "5 5" : undefined}
+              strokeLinecap="round"
+            />
+          ))}
           {scene.segments.map((seg) => {
             const pa = scene.points[seg.a];
             const pb = scene.points[seg.b];

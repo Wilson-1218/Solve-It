@@ -1,6 +1,7 @@
 import type { LabPoint2D } from "@/lib/lab/figure-render.mjs";
 import { applyOps, emptyDiagram } from "../../vendor/simple-diagram/index.mjs";
 import type {
+  CompiledArc,
   CompiledCircle,
   CompiledLabel,
   CompiledMotionScene,
@@ -64,13 +65,23 @@ export function easeOutCubic(t: number): number {
 type RawDiagramDoc = {
   points?: Array<{ id: string; x: number; y: number }>;
   circles?: Array<{ id?: string; centerId: string; throughId: string }>;
+  sectors?: Array<{
+    id?: string;
+    centerId: string;
+    startId: string;
+    endId: string;
+    style?: string;
+    mode?: "arc" | "sector";
+    reflex?: boolean;
+    hidden?: boolean;
+  }>;
   segments?: Array<{ id?: string; a: string; b: string; style?: string; hidden?: boolean }>;
   labels?: Array<{ pointId: string; text?: string; ox?: number; oy?: number; hidden?: boolean }>;
 };
 
 /**
  * Compile `Simple-Diagram` ops[] using the canonical headless kernel
- * into clean coordinates, circles, segments, labels, and aspect-locked fullViewBox.
+ * into clean coordinates, circles, arcs, segments, labels, and aspect-locked fullViewBox.
  */
 export function compileSimpleDiagramScene(
   baseOps: Array<Record<string, unknown>>,
@@ -93,6 +104,42 @@ export function compileSimpleDiagramScene(
       cy: c.y,
       r: Math.hypot(t.x - c.x, t.y - c.y),
     });
+  }
+
+  const arcs: CompiledArc[] = [];
+  const arcBoundSamples: LabPoint2D[] = [];
+  for (const sec of doc.sectors || []) {
+    if (sec.hidden) continue;
+    const c = points[sec.centerId];
+    const s0 = points[sec.startId];
+    const s1 = points[sec.endId];
+    if (!c || !s0 || !s1) continue;
+    const r = Math.hypot(s0.x - c.x, s0.y - c.y) || Math.hypot(s1.x - c.x, s1.y - c.y);
+    if (r < 1e-3) continue;
+    const a0 = Math.atan2(s0.y - c.y, s0.x - c.x);
+    const a1 = Math.atan2(s1.y - c.y, s1.x - c.x);
+    let delta = a1 - a0;
+    while (delta <= -Math.PI) delta += Math.PI * 2;
+    while (delta > Math.PI) delta -= Math.PI * 2;
+    if (sec.reflex) {
+      if (Math.abs(delta) < Math.PI) delta = delta > 0 ? delta - Math.PI * 2 : delta + Math.PI * 2;
+    }
+    const large = Math.abs(delta) > Math.PI ? 1 : 0;
+    const sweep = delta < 0 ? 0 : 1;
+    const d =
+      sec.mode === "sector"
+        ? `M ${c.x.toFixed(2)} ${c.y.toFixed(2)} L ${s0.x.toFixed(2)} ${s0.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${large} ${sweep} ${s1.x.toFixed(2)} ${s1.y.toFixed(2)} Z`
+        : `M ${s0.x.toFixed(2)} ${s0.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${large} ${sweep} ${s1.x.toFixed(2)} ${s1.y.toFixed(2)}`;
+    arcs.push({
+      id: sec.id || `arc-${sec.centerId}-${sec.startId}-${sec.endId}`,
+      centerId: sec.centerId,
+      d,
+      dashed: sec.style === "dashed" || sec.style === "dotted",
+    });
+    for (let k = 0; k <= 8; k += 1) {
+      const ang = a0 + (delta * k) / 8;
+      arcBoundSamples.push({ x: c.x + r * Math.cos(ang), y: c.y + r * Math.sin(ang) });
+    }
   }
 
   const segments: CompiledSegment[] = (doc.segments || [])
@@ -141,6 +188,9 @@ export function compileSimpleDiagramScene(
     expand(c.cx - c.r, c.cy - c.r);
     expand(c.cx + c.r, c.cy + c.r);
   }
+  for (const p of arcBoundSamples) {
+    expand(p.x, p.y);
+  }
 
   if (!Number.isFinite(minX)) {
     minX = 0;
@@ -157,7 +207,7 @@ export function compileSimpleDiagramScene(
     h: maxY - minY + pad * 2,
   };
 
-  return { points, circles, segments, labels, fullViewBox };
+  return { points, circles, arcs, segments, labels, fullViewBox };
 }
 
 /**

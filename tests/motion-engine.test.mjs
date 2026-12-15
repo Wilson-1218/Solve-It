@@ -217,5 +217,19 @@ test("Cantonese TTS normalizer spaces all geometric vertex tokens and includes H
   assert.ok(CANTONESE_TTS_PRONUNCIATION_DICT.includes("Z字形/zed字形"));
 });
 
+test("compileSimpleDiagramScene compiles Simple-Diagram semicircle/arc sectors (e.g. dse-2012-p2-q41)", async () => {
+  const fs = await import("node:fs");
+  const bank = JSON.parse(fs.readFileSync("lib/bank/all-questions.json", "utf8"));
+  const q = bank.find((x) => x.id === "dse-2012-p2-q41");
+  assert.ok(q?.figure?.ops, "Expected dse-2012-p2-q41 figure ops");
+
+  const scene = compileSimpleDiagramScene(q.figure.ops);
+  assert.equal(scene.circles.length, 1, "Expected top circle ABC");
+  assert.equal(scene.arcs.length, 1, "Expected semicircle PBQ arc");
+  assert.equal(scene.arcs[0].centerId, "O");
+  assert.match(scene.arcs[0].d, /^M .* A .* 0 0 1 /);
+});
+
+
 
 

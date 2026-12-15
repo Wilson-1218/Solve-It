@@ -252,9 +252,17 @@ export type ViewBoxRect = {
   h: number;
 };
 
+export type CompiledArc = {
+  id: string;
+  centerId: string;
+  d: string;
+  dashed: boolean;
+};
+
 export type CompiledMotionScene = {
   points: Record<string, LabPoint2D>;
   circles: CompiledCircle[];
+  arcs: CompiledArc[];
   segments: CompiledSegment[];
   labels: CompiledLabel[];
   fullViewBox: ViewBoxRect;

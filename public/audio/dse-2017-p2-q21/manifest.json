@@ -1,0 +1,438 @@
+{
+  "lessonId": "dse-2017-p2-q21",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T14:22:07.738Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2017-p2-q21/clip-1-read.mp3",
+      "durationSec": 35.93,
+      "audioBytes": 288852,
+      "usageCharacters": 313,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.42,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 4.84,
+          "endSec": 13.35,
+          "speech": "已知 A D 係直徑，等弦 B C等於C D，仲有 角 A B C等於一百一十度，目標求 角 B E D。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 13.82,
+          "endSec": 24.63,
+          "speech": "留意等弦 B C等於C D 對住兩條等弧 B C 同 C D，我哋由 C 畫條輔助弦去 E 拆開目標角。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 25.05,
+          "endSec": 35.79,
+          "speech": "由等弦對等弧、等弧對等圓周角，角 B E C等於角 C E D；只要計到對住弧 C D 嘅 角 C E D，乘二就搞掂！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AD",
+          "startSec": 5.18,
+          "endSec": 5.65
+        },
+        {
+          "token": "BC",
+          "startSec": 7.14,
+          "endSec": 7.57
+        },
+        {
+          "token": "CD",
+          "startSec": 7.95,
+          "endSec": 8.33
+        },
+        {
+          "token": "角ABC",
+          "startSec": 9.23,
+          "endSec": 10.08
+        },
+        {
+          "token": "角BED",
+          "startSec": 12.26,
+          "endSec": 13.2
+        },
+        {
+          "token": "BC",
+          "startSec": 14.55,
+          "endSec": 15.74
+        },
+        {
+          "token": "CD",
+          "startSec": 16.42,
+          "endSec": 16.93
+        },
+        {
+          "token": "弧BC",
+          "startSec": 18.47,
+          "endSec": 19.62
+        },
+        {
+          "token": "CD",
+          "startSec": 19.92,
+          "endSec": 20.52
+        },
+        {
+          "token": "角BEC",
+          "startSec": 28.34,
+          "endSec": 29.62
+        },
+        {
+          "token": "角CED",
+          "startSec": 30.13,
+          "endSec": 30.94
+        },
+        {
+          "token": "弧CD",
+          "startSec": 32.52,
+          "endSec": 33.29
+        },
+        {
+          "token": "角CED",
+          "startSec": 33.46,
+          "endSec": 34.23
+        }
+      ]
+    },
+    "clip-2-diam-bd": {
+      "audioSrc": "/audio/dse-2017-p2-q21/clip-2-diam-bd.mp3",
+      "durationSec": 35.5,
+      "audioBytes": 285396,
+      "usageCharacters": 340,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 8.13,
+          "speech": "點樣把弧 C D 連過去直徑 A D 同 角 A B C等於一百一十度？答案係由 B 畫輔助弦去 D！"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 8.55,
+          "endSec": 15.06,
+          "speech": "因為 A D 係直徑，由半圓上的圓周角，即刻造出直角 角 A B D等於九十度。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 15.55,
+          "endSec": 23.59,
+          "speech": "望實頂點 B，成隻 角 A B C 減走直角 角 A B D，淨低嘅 角 C B D 就正正對住弧 C D！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 24.01,
+          "endSec": 35.33,
+          "speech": "停一停考下你：角 C B D 對住弧 C D，配合等弧 B C 等於弧 C D，喺左圖點選邊兩隻圓周角一定等於 角 C B D？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "弧CD",
+          "startSec": 0.34,
+          "endSec": 0.98
+        },
+        {
+          "token": "AD",
+          "startSec": 1.96,
+          "endSec": 2.43
+        },
+        {
+          "token": "角ABC",
+          "startSec": 2.73,
+          "endSec": 3.8
+        },
+        {
+          "token": "AD",
+          "startSec": 8.81,
+          "endSec": 9.19
+        },
+        {
+          "token": "角ABD",
+          "startSec": 12.99,
+          "endSec": 13.84
+        },
+        {
+          "token": "角ABC",
+          "startSec": 17.21,
+          "endSec": 17.98
+        },
+        {
+          "token": "角ABD",
+          "startSec": 19.09,
+          "endSec": 19.86
+        },
+        {
+          "token": "角CBD",
+          "startSec": 20.84,
+          "endSec": 21.56
+        },
+        {
+          "token": "弧CD",
+          "startSec": 22.67,
+          "endSec": 23.31
+        },
+        {
+          "token": "角CBD",
+          "startSec": 25.37,
+          "endSec": 26.61
+        },
+        {
+          "token": "弧CD",
+          "startSec": 27.04,
+          "endSec": 27.59
+        },
+        {
+          "token": "弧BC",
+          "startSec": 28.49,
+          "endSec": 29.43
+        },
+        {
+          "token": "弧CD",
+          "startSec": 29.85,
+          "endSec": 30.41
+        },
+        {
+          "token": "角CBD",
+          "startSec": 34.37,
+          "endSec": 35.19
+        }
+      ]
+    },
+    "clip-3-plan-link": {
+      "audioSrc": "/audio/dse-2017-p2-q21/clip-3-plan-link.mp3",
+      "durationSec": 32.08,
+      "audioBytes": 258036,
+      "usageCharacters": 254,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 7.53,
+          "speech": "冇錯！對住同一條弧 C D，由同弓形內的圓周角，角 C E D 等於 角 C B D。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 7.95,
+          "endSec": 22.56,
+          "speech": "再配等弦 B C等於C D 得出嘅等弧 B C等於C D，由等弧對等圓周角，角 B E C 亦等於 角 C B D！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 23.04,
+          "endSec": 31.93,
+          "speech": "成條路線全線打通：先喺頂點 B 算出 角 C B D，再搬落去 角 C E D 同 角 B E C 加埋就得 角 B E D！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "弧CD",
+          "startSec": 1.83,
+          "endSec": 2.43
+        },
+        {
+          "token": "角CED",
+          "startSec": 4.86,
+          "endSec": 6.06
+        },
+        {
+          "token": "角CBD",
+          "startSec": 6.49,
+          "endSec": 7.3
+        },
+        {
+          "token": "BC",
+          "startSec": 8.67,
+          "endSec": 9.78
+        },
+        {
+          "token": "CD",
+          "startSec": 10.55,
+          "endSec": 11.06
+        },
+        {
+          "token": "弧BC",
+          "startSec": 12.6,
+          "endSec": 13.96
+        },
+        {
+          "token": "CD",
+          "startSec": 14.69,
+          "endSec": 15.2
+        },
+        {
+          "token": "角BEC",
+          "startSec": 17.76,
+          "endSec": 19.68
+        },
+        {
+          "token": "角CBD",
+          "startSec": 20.58,
+          "endSec": 22.03
+        },
+        {
+          "token": "角CBD",
+          "startSec": 26.49,
+          "endSec": 27.22
+        },
+        {
+          "token": "角CED",
+          "startSec": 28.24,
+          "endSec": 28.97
+        },
+        {
+          "token": "角BEC",
+          "startSec": 29.18,
+          "endSec": 30.03
+        },
+        {
+          "token": "角BED",
+          "startSec": 31.06,
+          "endSec": 31.74
+        }
+      ]
+    },
+    "clip-4-solve-cbd": {
+      "audioSrc": "/audio/dse-2017-p2-q21/clip-4-solve-cbd.mp3",
+      "durationSec": 23.26,
+      "audioBytes": 187476,
+      "usageCharacters": 238,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.94,
+          "endSec": 11.18,
+          "speech": "先聚焦上半圓：因為 A D 係直徑，由半圓上的圓周角，角 A B D等於九十度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 11.66,
+          "endSec": 17.66,
+          "speech": "望實頂點 B，由已知 角 A B C等於一百一十度 減走直角 九十度，"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 18.08,
+          "endSec": 23.1,
+          "speech": "即刻順利算出對住弧 C D 嘅橋樑角 角 C B D等於二十度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AD",
+          "startSec": 5.73,
+          "endSec": 6.12
+        },
+        {
+          "token": "角ABD",
+          "startSec": 8.42,
+          "endSec": 9.74
+        },
+        {
+          "token": "角ABC",
+          "startSec": 13.71,
+          "endSec": 14.48
+        },
+        {
+          "token": "弧CD",
+          "startSec": 19.57,
+          "endSec": 20.12
+        },
+        {
+          "token": "角CBD",
+          "startSec": 20.98,
+          "endSec": 21.87
+        }
+      ]
+    },
+    "clip-5-solve-bed": {
+      "audioSrc": "/audio/dse-2017-p2-q21/clip-5-solve-bed.mp3",
+      "durationSec": 32.11,
+      "audioBytes": 258324,
+      "usageCharacters": 302,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 5.31,
+          "speech": "最後拉回全圖，把 二十度 經等弧搬落去目標角 角 B E D！"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 5.73,
+          "endSec": 17.36,
+          "speech": "對住同一條弧 C D，角 C E D等於角 C B D等於二十度；再由等弦 B C等於C D 對等弧，角 B E C 亦係 二十度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 17.82,
+          "endSec": 24.02,
+          "speech": "兩隻 二十度 合體，即刻算出 角 B E D等於二十度 加 二十度 等於 四十度！"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 24.44,
+          "endSec": 31.97,
+          "speech": "答案係 C，四十度！記住直徑造半圓直角，配等弦等弧搬圓周角就一招秒殺！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角BED",
+          "startSec": 3.93,
+          "endSec": 5.12
+        },
+        {
+          "token": "弧CD",
+          "startSec": 6.54,
+          "endSec": 7.31
+        },
+        {
+          "token": "角CED",
+          "startSec": 7.35,
+          "endSec": 8.46
+        },
+        {
+          "token": "角CBD",
+          "startSec": 8.89,
+          "endSec": 9.74
+        },
+        {
+          "token": "BC",
+          "startSec": 12.17,
+          "endSec": 12.94
+        },
+        {
+          "token": "CD",
+          "startSec": 13.45,
+          "endSec": 14.05
+        },
+        {
+          "token": "角BEC",
+          "startSec": 14.99,
+          "endSec": 16.18
+        },
+        {
+          "token": "角BED",
+          "startSec": 19.99,
+          "endSec": 20.89
+        }
+      ]
+    }
+  }
+}

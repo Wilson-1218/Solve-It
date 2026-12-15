@@ -1,0 +1,373 @@
+{
+  "lessonId": "dse-2015-p2-q20",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T14:21:21.212Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2015-p2-q20/clip-1-read.mp3",
+      "durationSec": 29.52,
+      "audioBytes": 237588,
+      "usageCharacters": 273,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.1,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.52,
+          "endSec": 14.24,
+          "speech": "已知 A D 係直徑、角 B A D等於五十八度，同埋等弦 B C等於C D，目標係求 角 A E C。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.66,
+          "endSec": 20.28,
+          "speech": "為咗連起直徑 A D 同等弦交點 C，我哋畫條輔助弦 A C。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 20.77,
+          "endSec": 29.36,
+          "speech": "角 A E C 同 角 A D C 同對弧 A B C，用同弓形內的圓周角，改求 角 A D C 就等於答案！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AD",
+          "startSec": 5.82,
+          "endSec": 6.2
+        },
+        {
+          "token": "角BAD",
+          "startSec": 6.97,
+          "endSec": 8.12
+        },
+        {
+          "token": "BC",
+          "startSec": 10.34,
+          "endSec": 10.98
+        },
+        {
+          "token": "CD",
+          "startSec": 11.49,
+          "endSec": 11.92
+        },
+        {
+          "token": "角AEC",
+          "startSec": 13.07,
+          "endSec": 13.97
+        },
+        {
+          "token": "AD",
+          "startSec": 15.6,
+          "endSec": 16.16
+        },
+        {
+          "token": "AC",
+          "startSec": 19.53,
+          "endSec": 20.04
+        },
+        {
+          "token": "角AEC",
+          "startSec": 20.81,
+          "endSec": 21.45
+        },
+        {
+          "token": "角ADC",
+          "startSec": 21.71,
+          "endSec": 22.65
+        },
+        {
+          "token": "弧AB",
+          "startSec": 23.33,
+          "endSec": 23.93
+        },
+        {
+          "token": "角ADC",
+          "startSec": 27.34,
+          "endSec": 28.15
+        }
+      ]
+    },
+    "clip-2-semi-right": {
+      "audioSrc": "/audio/dse-2015-p2-q20/clip-2-semi-right.mp3",
+      "durationSec": 28.01,
+      "audioBytes": 225492,
+      "usageCharacters": 278,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.69,
+          "speech": "而家望實上半圓嘅 三角形 A C D，我哋嘅新目標係求 角 A D C。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 6.11,
+          "endSec": 13.35,
+          "speech": "題目講明 A D 係直徑，由半圓上的圓周角，即刻鎖定 角 A C D 係直角！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 13.77,
+          "endSec": 20.88,
+          "speech": "成個直角 三角形 A C D 已經鎖定一隻直角，想計出 角 A D C 仲差邊隻內角呢？"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 21.34,
+          "endSec": 27.85,
+          "speech": "停一停考下你：望實綠色填色嘅 三角形 A C D，喺左圖點選仲差邊一隻內角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ACD",
+          "startSec": 1.41,
+          "endSec": 2.6
+        },
+        {
+          "token": "角ADC",
+          "startSec": 4.44,
+          "endSec": 5.42
+        },
+        {
+          "token": "AD",
+          "startSec": 6.71,
+          "endSec": 7.39
+        },
+        {
+          "token": "角ACD",
+          "startSec": 11.32,
+          "endSec": 12.51
+        },
+        {
+          "token": "三角形ACD",
+          "startSec": 14.37,
+          "endSec": 15.61
+        },
+        {
+          "token": "角ADC",
+          "startSec": 18.12,
+          "endSec": 19.02
+        },
+        {
+          "token": "三角形ACD",
+          "startSec": 23.73,
+          "endSec": 25.01
+        }
+      ]
+    },
+    "clip-3-equal-arcs": {
+      "audioSrc": "/audio/dse-2015-p2-q20/clip-3-equal-arcs.mp3",
+      "durationSec": 29.52,
+      "audioBytes": 237588,
+      "usageCharacters": 284,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 4.72,
+          "speech": "冇錯！就係要計 角 C A D，咁我哋點樣由已知條件求到佢呢？"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 5.14,
+          "endSec": 10.37,
+          "speech": "望實題目仲未用過嘅條件：等弦 B C等於C D。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 10.79,
+          "endSec": 20.11,
+          "speech": "等弦對等弧，所以弧 B C 等於弧 C D；佢哋各自對住嘅圓周角 角 B A C 同 角 C A D 亦一定相等！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 20.59,
+          "endSec": 29.36,
+          "speech": "兩隻相等嘅角夾埋剛好係已知嘅 角 B A D等於五十八度，一半就係 角 C A D，全條路線打通晒！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角CAD",
+          "startSec": 1.02,
+          "endSec": 1.75
+        },
+        {
+          "token": "BC",
+          "startSec": 7.74,
+          "endSec": 8.81
+        },
+        {
+          "token": "CD",
+          "startSec": 9.49,
+          "endSec": 10.04
+        },
+        {
+          "token": "弧BC",
+          "startSec": 12.58,
+          "endSec": 13.22
+        },
+        {
+          "token": "弧CD",
+          "startSec": 13.73,
+          "endSec": 14.37
+        },
+        {
+          "token": "角BAC",
+          "startSec": 16.8,
+          "endSec": 17.66
+        },
+        {
+          "token": "角CAD",
+          "startSec": 17.91,
+          "endSec": 18.85
+        },
+        {
+          "token": "角BAD",
+          "startSec": 23.28,
+          "endSec": 24.21
+        },
+        {
+          "token": "角CAD",
+          "startSec": 26.48,
+          "endSec": 27.2
+        }
+      ]
+    },
+    "clip-4-solve-acd": {
+      "audioSrc": "/audio/dse-2015-p2-q20/clip-4-solve-acd.mp3",
+      "durationSec": 34.63,
+      "audioBytes": 278484,
+      "usageCharacters": 306,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.94,
+          "endSec": 16.04,
+          "speech": "第一步，由等弦 B C等於C D 對等弧，平分 五十八度 得出 角 B A C等於角 C A D等於二十九度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 16.46,
+          "endSec": 23.7,
+          "speech": "第二步，A D 係直徑，用半圓上的圓周角即得 角 A C D等於九十度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 24.19,
+          "endSec": 34.49,
+          "speech": "第三步，喺 三角形 A C D 用三角形內角和，一百八十度 減 九十度 再減 二十九度，算出 角 A D C等於六十一度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "BC",
+          "startSec": 5.26,
+          "endSec": 6.37
+        },
+        {
+          "token": "CD",
+          "startSec": 7.14,
+          "endSec": 7.82
+        },
+        {
+          "token": "角BAC",
+          "startSec": 11.15,
+          "endSec": 12.56
+        },
+        {
+          "token": "角CAD",
+          "startSec": 13.12,
+          "endSec": 14.57
+        },
+        {
+          "token": "AD",
+          "startSec": 16.89,
+          "endSec": 17.4
+        },
+        {
+          "token": "角ACD",
+          "startSec": 21.12,
+          "endSec": 22.35
+        },
+        {
+          "token": "三角形ACD",
+          "startSec": 24.96,
+          "endSec": 26.19
+        },
+        {
+          "token": "角ADC",
+          "startSec": 32.25,
+          "endSec": 33.06
+        }
+      ]
+    },
+    "clip-5-final-aec": {
+      "audioSrc": "/audio/dse-2015-p2-q20/clip-5-final-aec.mp3",
+      "durationSec": 22.97,
+      "audioBytes": 185172,
+      "usageCharacters": 218,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 6.81,
+          "speech": "最後拉回全圖：角 A D C 同目標角 角 A E C 都係對住上面呢條弧 A B C。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 7.23,
+          "endSec": 14.85,
+          "speech": "由同弓形內的圓周角，直接將 六十一度 搬落去，即得 角 A E C等於六十一度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 15.27,
+          "endSec": 22.81,
+          "speech": "答案係 C，六十一度！記住直徑配等弦，連起弦 A C 就可以一次過用齊兩大條件！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ADC",
+          "startSec": 1.24,
+          "endSec": 2.35
+        },
+        {
+          "token": "角AEC",
+          "startSec": 3.2,
+          "endSec": 4.18
+        },
+        {
+          "token": "弧AB",
+          "startSec": 5.59,
+          "endSec": 6.31
+        },
+        {
+          "token": "角AEC",
+          "startSec": 11.96,
+          "endSec": 13.33
+        },
+        {
+          "token": "AC",
+          "startSec": 19.72,
+          "endSec": 20.1
+        }
+      ]
+    }
+  }
+}

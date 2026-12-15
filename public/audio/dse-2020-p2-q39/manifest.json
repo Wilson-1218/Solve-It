@@ -1,0 +1,499 @@
+{
+  "lessonId": "dse-2020-p2-q39",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T14:21:55.933Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2020-p2-q39/clip-1-read.mp3",
+      "durationSec": 45.29,
+      "audioBytes": 363732,
+      "usageCharacters": 404,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.44,
+          "endSec": 21.25,
+          "speech": "先睇清已知：大圓 A B C 同小圓 C D E 喺點 C 共用公切線 P Q，A B 切小圓於點 E，仲有 角 A D E等於一百度 同 角 B C Q等於三十五度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 21.7,
+          "endSec": 34.83,
+          "speech": "目標係大圓嘅 角 A B C；望住公切線 C P 同弦 A C，由交錯弓形的圓周角，角 A B C 等於 角 A C P，亦即係小圓旁邊嘅 角 D C P。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 35.31,
+          "endSec": 45.15,
+          "speech": "我哋加條輔助弦 C E，再喺小圓 C D E 用多次交錯弓形的圓周角，就可以將 角 D C P 搬入小圓變成 角 C E D！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AB",
+          "startSec": 7.19,
+          "endSec": 7.79
+        },
+        {
+          "token": "CD",
+          "startSec": 8.98,
+          "endSec": 9.54
+        },
+        {
+          "token": "切線PQ",
+          "startSec": 11.8,
+          "endSec": 12.95
+        },
+        {
+          "token": "AB",
+          "startSec": 13.12,
+          "endSec": 13.89
+        },
+        {
+          "token": "角ADE",
+          "startSec": 16.41,
+          "endSec": 17.26
+        },
+        {
+          "token": "角BCQ",
+          "startSec": 18.58,
+          "endSec": 19.82
+        },
+        {
+          "token": "角ABC",
+          "startSec": 22.86,
+          "endSec": 23.71
+        },
+        {
+          "token": "切線CP",
+          "startSec": 24.99,
+          "endSec": 25.97
+        },
+        {
+          "token": "AC",
+          "startSec": 26.53,
+          "endSec": 27.04
+        },
+        {
+          "token": "角ABC",
+          "startSec": 29.47,
+          "endSec": 30.62
+        },
+        {
+          "token": "角ACP",
+          "startSec": 31.09,
+          "endSec": 31.9
+        },
+        {
+          "token": "角DCP",
+          "startSec": 33.74,
+          "endSec": 34.59
+        },
+        {
+          "token": "CE",
+          "startSec": 36.46,
+          "endSec": 36.85
+        },
+        {
+          "token": "CD",
+          "startSec": 37.96,
+          "endSec": 38.43
+        },
+        {
+          "token": "角DCP",
+          "startSec": 41.97,
+          "endSec": 42.78
+        },
+        {
+          "token": "角CED",
+          "startSec": 44.19,
+          "endSec": 44.95
+        }
+      ]
+    },
+    "clip-2-pick-cde": {
+      "audioSrc": "/audio/dse-2020-p2-q39/clip-2-pick-cde.mp3",
+      "durationSec": 25.92,
+      "audioBytes": 208788,
+      "usageCharacters": 268,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 9.23,
+          "speech": "經過兩次交錯弓形的圓周角，目標已經順利由大圓跳入小圓嘅 三角形 C D E，改求 角 C E D 就係答案！"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 9.65,
+          "endSec": 16.46,
+          "speech": "既然 角 C E D 喺 三角形 C D E 入面，我哋只要用三角形內角和就可以計出佢。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 16.95,
+          "endSec": 25.77,
+          "speech": "停一停考下你：望實綠色填色嘅 三角形 C D E，想計上面嘅 角 C E D，你直接喺左圖點選仲差邊兩隻內角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形CDE",
+          "startSec": 5.5,
+          "endSec": 6.7
+        },
+        {
+          "token": "角CED",
+          "startSec": 7.55,
+          "endSec": 8.36
+        },
+        {
+          "token": "角CED",
+          "startSec": 9.91,
+          "endSec": 10.85
+        },
+        {
+          "token": "三角形CDE",
+          "startSec": 11.06,
+          "endSec": 12.34
+        },
+        {
+          "token": "三角形CDE",
+          "startSec": 19.26,
+          "endSec": 20.32
+        },
+        {
+          "token": "角CED",
+          "startSec": 21.6,
+          "endSec": 22.37
+        }
+      ]
+    },
+    "clip-3-routes": {
+      "audioSrc": "/audio/dse-2020-p2-q39/clip-3-routes.mp3",
+      "durationSec": 44.93,
+      "audioBytes": 360852,
+      "usageCharacters": 431,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 11.42,
+          "speech": "好啦，咁點樣求 角 C D E 同 角 D C E 呢？第一隻好易：因為 A D C 係直線，由直線上的鄰角，角 C D E 直接由已知嘅 角 A D E 計出。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 11.88,
+          "endSec": 24.4,
+          "speech": "至於 角 D C E，留意 A B 係小圓喺點 E 嘅切線：望住切線 A E 同弦 D E，由交錯弓形的圓周角，角 D C E 等於出面嘅 角 A E D。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 24.82,
+          "endSec": 33.3,
+          "speech": "咁 角 A E D 點求？入去 三角形 A D E 已經有 角 A D E，而 角 D A E 即係大圓嘅 角 B A C；"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 33.72,
+          "endSec": 44.76,
+          "speech": "喺大圓 A B C 用交錯弓形的圓周角，角 B A C 直接等於已知嘅 角 B C Q！兩條路全部接通已知，路線齊晒！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角CDE",
+          "startSec": 0.81,
+          "endSec": 1.54
+        },
+        {
+          "token": "角DCE",
+          "startSec": 1.88,
+          "endSec": 2.65
+        },
+        {
+          "token": "AD",
+          "startSec": 4.74,
+          "endSec": 5.08
+        },
+        {
+          "token": "角CDE",
+          "startSec": 7.64,
+          "endSec": 8.62
+        },
+        {
+          "token": "角ADE",
+          "startSec": 10.03,
+          "endSec": 10.84
+        },
+        {
+          "token": "角DCE",
+          "startSec": 12.13,
+          "endSec": 12.86
+        },
+        {
+          "token": "AB",
+          "startSec": 13.54,
+          "endSec": 13.97
+        },
+        {
+          "token": "切線AE",
+          "startSec": 16.95,
+          "endSec": 17.81
+        },
+        {
+          "token": "DE",
+          "startSec": 18.32,
+          "endSec": 18.75
+        },
+        {
+          "token": "角DCE",
+          "startSec": 21.05,
+          "endSec": 22.29
+        },
+        {
+          "token": "角AED",
+          "startSec": 23.27,
+          "endSec": 24.21
+        },
+        {
+          "token": "角AED",
+          "startSec": 24.94,
+          "endSec": 25.67
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 26.75,
+          "endSec": 27.86
+        },
+        {
+          "token": "角ADE",
+          "startSec": 28.71,
+          "endSec": 29.48
+        },
+        {
+          "token": "角DAE",
+          "startSec": 30.04,
+          "endSec": 31.1
+        },
+        {
+          "token": "角BAC",
+          "startSec": 32.17,
+          "endSec": 33.07
+        },
+        {
+          "token": "AB",
+          "startSec": 34.15,
+          "endSec": 34.88
+        },
+        {
+          "token": "角BAC",
+          "startSec": 37.18,
+          "endSec": 38.59
+        },
+        {
+          "token": "角BCQ",
+          "startSec": 40.08,
+          "endSec": 40.89
+        }
+      ]
+    },
+    "clip-4-solve-ade": {
+      "audioSrc": "/audio/dse-2020-p2-q39/clip-4-solve-ade.mp3",
+      "durationSec": 38.59,
+      "audioBytes": 310164,
+      "usageCharacters": 362,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.94,
+          "endSec": 16.56,
+          "speech": "第一步，喺大圓 A B C 望住公切線 C Q 同弦 B C，由交錯弓形的圓周角，將 角 B C Q 嘅 三十五度 搬去 角 B A C。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 17.02,
+          "endSec": 27.76,
+          "speech": "第二步，望入 三角形 A D E 用三角形內角和：一百八十度 減 一百度 再減 三十五度，順利算出 角 A E D等於四十五度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 28.22,
+          "endSec": 38.44,
+          "speech": "第三步，轉入小圓 C D E，望住切線 A E 同弦 D E，由交錯弓形的圓周角，將 四十五度 搬入去 角 D C E！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AB",
+          "startSec": 5.14,
+          "endSec": 5.78
+        },
+        {
+          "token": "切線CQ",
+          "startSec": 7.14,
+          "endSec": 8.25
+        },
+        {
+          "token": "BC",
+          "startSec": 9.06,
+          "endSec": 9.7
+        },
+        {
+          "token": "角BCQ",
+          "startSec": 12.39,
+          "endSec": 13.54
+        },
+        {
+          "token": "角BAC",
+          "startSec": 15.16,
+          "endSec": 16.23
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 18.13,
+          "endSec": 19.24
+        },
+        {
+          "token": "角AED",
+          "startSec": 25.64,
+          "endSec": 26.45
+        },
+        {
+          "token": "CD",
+          "startSec": 29.8,
+          "endSec": 30.35
+        },
+        {
+          "token": "切線AE",
+          "startSec": 31.46,
+          "endSec": 32.4
+        },
+        {
+          "token": "DE",
+          "startSec": 32.91,
+          "endSec": 33.3
+        },
+        {
+          "token": "角DCE",
+          "startSec": 37.35,
+          "endSec": 38.16
+        }
+      ]
+    },
+    "clip-5-final-abc": {
+      "audioSrc": "/audio/dse-2020-p2-q39/clip-5-final-abc.mp3",
+      "durationSec": 45.54,
+      "audioBytes": 365748,
+      "usageCharacters": 451,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 8.51,
+          "speech": "第四步，因為 A D C 係直線，由直線上的鄰角，一百八十度 減 一百度 計到 角 C D E等於八十度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 8.93,
+          "endSec": 18.55,
+          "speech": "跟住入去 三角形 C D E 用三角形內角和，一百八十度 減 八十度 再減 四十五度，算出 角 C E D等於五十五度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 19.04,
+          "endSec": 30.16,
+          "speech": "第五步，喺小圓 C D E 用交錯弓形的圓周角，將 五十五度 由 角 C E D 搬去公切線旁邊嘅 角 D C P，亦即係 角 A C P。"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 30.58,
+          "endSec": 40.41,
+          "speech": "最後喺大圓 A B C 再用一次交錯弓形的圓周角，將 五十五度 由 角 A C P 搬去目標 角 A B C！"
+        },
+        {
+          "id": "n5-5",
+          "startSec": 40.89,
+          "endSec": 45.39,
+          "speech": "順利計到 角 A B C等於五十五度，所以正確答案係 A！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AD",
+          "startSec": 1.02,
+          "endSec": 1.37
+        },
+        {
+          "token": "角CDE",
+          "startSec": 6.61,
+          "endSec": 7.3
+        },
+        {
+          "token": "三角形CDE",
+          "startSec": 9.45,
+          "endSec": 10.56
+        },
+        {
+          "token": "角CED",
+          "startSec": 16.4,
+          "endSec": 17.21
+        },
+        {
+          "token": "CD",
+          "startSec": 20.28,
+          "endSec": 20.75
+        },
+        {
+          "token": "角CED",
+          "startSec": 24.8,
+          "endSec": 25.7
+        },
+        {
+          "token": "角DCP",
+          "startSec": 27.49,
+          "endSec": 28.34
+        },
+        {
+          "token": "角ACP",
+          "startSec": 29.11,
+          "endSec": 29.88
+        },
+        {
+          "token": "AB",
+          "startSec": 31.47,
+          "endSec": 32.11
+        },
+        {
+          "token": "角ACP",
+          "startSec": 36.85,
+          "endSec": 37.96
+        },
+        {
+          "token": "角ABC",
+          "startSec": 39.11,
+          "endSec": 40.18
+        },
+        {
+          "token": "角ABC",
+          "startSec": 41.57,
+          "endSec": 42.47
+        }
+      ]
+    }
+  }
+}

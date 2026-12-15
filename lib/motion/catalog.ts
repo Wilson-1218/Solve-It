@@ -31,6 +31,10 @@ export const MOTION_LESSON_IDS = [
   "dse-2021-p2-q22",
   "dse-2019-p2-q39",
   "dse-2019-p2-q21",
+  "dse-2018-p2-q22",
+  "dse-2017-p2-q21",
+  "dse-2015-p2-q20",
+  "dse-2020-p2-q39",
 ] as const;
 
 const MOTION_LESSON_ID_SET = new Set<string>(MOTION_LESSON_IDS);

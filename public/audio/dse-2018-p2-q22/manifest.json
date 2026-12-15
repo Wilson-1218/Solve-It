@@ -1,0 +1,382 @@
+{
+  "lessonId": "dse-2018-p2-q22",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T14:23:07.774Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2018-p2-q22/clip-1-read.mp3",
+      "durationSec": 34.7,
+      "audioBytes": 279060,
+      "usageCharacters": 323,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.93,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.35,
+          "endSec": 15.65,
+          "speech": "先睇已知：圓 A B C D 入面 B D 等於 D E，仲有 角 B A C 等於 六十六度 同 角 A B D 等於 三十度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 16.12,
+          "endSec": 25.23,
+          "speech": "目標係圓外角 角 C E D，我哋先設佢做 x；望住等腰 三角形 B D E，因為 B D 等於 D E，"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 25.65,
+          "endSec": 34.55,
+          "speech": "用等腰三角形底角，即刻得 角 D B E 等於 x，合埋 三十度 就寫出 角 A B C 等於 三十度 加 x！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AB",
+          "startSec": 6.58,
+          "endSec": 7.1
+        },
+        {
+          "token": "CD",
+          "startSec": 7.14,
+          "endSec": 7.74
+        },
+        {
+          "token": "BD",
+          "startSec": 8.16,
+          "endSec": 8.89
+        },
+        {
+          "token": "DE",
+          "startSec": 9.4,
+          "endSec": 9.74
+        },
+        {
+          "token": "角BAC",
+          "startSec": 10.72,
+          "endSec": 11.83
+        },
+        {
+          "token": "角ABD",
+          "startSec": 13.41,
+          "endSec": 14.44
+        },
+        {
+          "token": "角CED",
+          "startSec": 17.28,
+          "endSec": 18.04
+        },
+        {
+          "token": "三角形BDE",
+          "startSec": 21.03,
+          "endSec": 22.52
+        },
+        {
+          "token": "BD",
+          "startSec": 23.46,
+          "endSec": 23.85
+        },
+        {
+          "token": "DE",
+          "startSec": 24.32,
+          "endSec": 24.83
+        },
+        {
+          "token": "角DBE",
+          "startSec": 28.13,
+          "endSec": 29.15
+        },
+        {
+          "token": "角ABC",
+          "startSec": 31.92,
+          "endSec": 32.9
+        }
+      ]
+    },
+    "clip-2-aux-cd": {
+      "audioSrc": "/audio/dse-2018-p2-q22/clip-2-aux-cd.mp3",
+      "durationSec": 37.87,
+      "audioBytes": 304404,
+      "usageCharacters": 352,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 8.51,
+          "speech": "三角形 B D E 兩隻底角都係 x，只要用 x 寫出頂角 角 B D E，用內角和就解到方程！"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 8.93,
+          "endSec": 16.17,
+          "speech": "點拆開 角 B D E 呢？連起輔助弦 C D，頂角即刻分開做 角 B D C 同 角 C D E。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 16.66,
+          "endSec": 25.26,
+          "speech": "左邊 角 B D C 對住弧 B C，同已知 角 B A C 係同弓形內的圓周角，直接搬 六十六度 過嚟！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 25.68,
+          "endSec": 37.74,
+          "speech": "停一停考下你：睇住圓內接四邊形 A B C D 同外角 角 C D E，用圓內接四邊形外角，佢等於邊隻內對角？喺左圖點出嚟！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形BDE",
+          "startSec": 0.04,
+          "endSec": 1.19
+        },
+        {
+          "token": "角BDE",
+          "startSec": 5.29,
+          "endSec": 6.06
+        },
+        {
+          "token": "角BDE",
+          "startSec": 9.36,
+          "endSec": 10.04
+        },
+        {
+          "token": "CD",
+          "startSec": 11.71,
+          "endSec": 12.18
+        },
+        {
+          "token": "角BDC",
+          "startSec": 13.93,
+          "endSec": 14.69
+        },
+        {
+          "token": "角CDE",
+          "startSec": 14.95,
+          "endSec": 15.97
+        },
+        {
+          "token": "角BDC",
+          "startSec": 16.96,
+          "endSec": 17.77
+        },
+        {
+          "token": "弧BC",
+          "startSec": 18.24,
+          "endSec": 18.97
+        },
+        {
+          "token": "角BAC",
+          "startSec": 19.99,
+          "endSec": 20.97
+        },
+        {
+          "token": "AB",
+          "startSec": 28.45,
+          "endSec": 29.09
+        },
+        {
+          "token": "CD",
+          "startSec": 29.22,
+          "endSec": 29.86
+        },
+        {
+          "token": "角CDE",
+          "startSec": 30.93,
+          "endSec": 31.82
+        }
+      ]
+    },
+    "clip-3-solve-isos": {
+      "audioSrc": "/audio/dse-2018-p2-q22/clip-3-solve-isos.mp3",
+      "durationSec": 24.08,
+      "audioBytes": 194100,
+      "usageCharacters": 245,
+      "cues": [
+        {
+          "id": "n3-0",
+          "startSec": 0,
+          "endSec": 3.6,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n3-1",
+          "startSec": 4.02,
+          "endSec": 14.76,
+          "speech": "設目標角 角 C E D 等於 x；喺等腰 三角形 B D E 入面，由 B D 等於 D E 同等腰三角形底角，得 角 D B E 等於 x。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 15.22,
+          "endSec": 23.95,
+          "speech": "將 角 D B E 同已知嘅 三十度 加埋，即刻寫出圓內接四邊形嘅內角 角 A B C 等於 三十度 加 x。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角CED",
+          "startSec": 4.71,
+          "endSec": 5.6
+        },
+        {
+          "token": "三角形BDE",
+          "startSec": 7.1,
+          "endSec": 8.46
+        },
+        {
+          "token": "BD",
+          "startSec": 9.31,
+          "endSec": 9.78
+        },
+        {
+          "token": "DE",
+          "startSec": 10.21,
+          "endSec": 10.64
+        },
+        {
+          "token": "角DBE",
+          "startSec": 12.81,
+          "endSec": 13.96
+        },
+        {
+          "token": "角DBE",
+          "startSec": 15.35,
+          "endSec": 16.08
+        },
+        {
+          "token": "角ABC",
+          "startSec": 20.86,
+          "endSec": 22.05
+        }
+      ]
+    },
+    "clip-4-solve-cyclic": {
+      "audioSrc": "/audio/dse-2018-p2-q22/clip-4-solve-cyclic.mp3",
+      "durationSec": 33.41,
+      "audioBytes": 268692,
+      "usageCharacters": 313,
+      "cues": [
+        {
+          "id": "n4-1",
+          "startSec": 0,
+          "endSec": 9.62,
+          "speech": "跟住連起輔助弦 C D：先睇同對弧 B C 嘅圓周角，由同弓形內的圓周角得 角 B D C 等於 六十六度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 10.04,
+          "endSec": 22.94,
+          "speech": "再睇圓內接四邊形 A B C D：延長 A D 出嚟嘅外角 角 C D E，由圓內接四邊形外角等於對面 角 A B C，即係 三十度 加 x。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 23.43,
+          "endSec": 33.27,
+          "speech": "兩隻角合埋，就得到等腰 三角形 B D E 嘅頂角 角 B D E 等於 六十六度 加 三十度 加 x，化簡即係 九十六度 加 x！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "CD",
+          "startSec": 1.37,
+          "endSec": 1.83
+        },
+        {
+          "token": "弧BC",
+          "startSec": 3.07,
+          "endSec": 3.75
+        },
+        {
+          "token": "角BDC",
+          "startSec": 7.3,
+          "endSec": 8.23
+        },
+        {
+          "token": "AB",
+          "startSec": 11.4,
+          "endSec": 12.04
+        },
+        {
+          "token": "CD",
+          "startSec": 12.21,
+          "endSec": 12.77
+        },
+        {
+          "token": "AD",
+          "startSec": 13.75,
+          "endSec": 14.3
+        },
+        {
+          "token": "角CDE",
+          "startSec": 15.54,
+          "endSec": 16.52
+        },
+        {
+          "token": "角ABC",
+          "startSec": 20.11,
+          "endSec": 21.09
+        },
+        {
+          "token": "三角形BDE",
+          "startSec": 25.18,
+          "endSec": 26.5
+        },
+        {
+          "token": "角BDE",
+          "startSec": 27.1,
+          "endSec": 28.13
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2018-p2-q22/clip-5-final.mp3",
+      "durationSec": 24.73,
+      "audioBytes": 199284,
+      "usageCharacters": 260,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 7.02,
+          "speech": "最後拉近聚焦等腰 三角形 B D E，三隻內角分別係 x、x 同 九十六度 加 x。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 7.44,
+          "endSec": 13.43,
+          "speech": "用三角形內角和列方程：x 加 x 加 九十六度 加 x 等於 一百八十度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 13.85,
+          "endSec": 19.67,
+          "speech": "整理得 三 x 等於 八十四度，兩邊除三，即刻計出 x 等於 二十八度！"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 20.16,
+          "endSec": 24.57,
+          "speech": "所求目標 角 C E D 正正就係 二十八度，所以答案係 B！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形BDE",
+          "startSec": 1.49,
+          "endSec": 2.65
+        },
+        {
+          "token": "角CED",
+          "startSec": 20.88,
+          "endSec": 21.61
+        }
+      ]
+    }
+  }
+}

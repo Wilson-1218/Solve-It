@@ -725,8 +725,8 @@ export const MOTION_2019_P2_Q39: MotionLesson = {
           b: "T",
           tone: "bridge",
           start: 7.7,
-          end: 8.9,
-          linger: true,
+          end: 10.6,
+          linger: false,
         },
         {
           id: "c3-chord-ae",
@@ -735,8 +735,8 @@ export const MOTION_2019_P2_Q39: MotionLesson = {
           b: "E",
           tone: "bridge",
           start: 9.3,
-          end: 10.3,
-          linger: true,
+          end: 11.4,
+          linger: false,
         },
         {
           id: "c3-pulse-eat",
@@ -1048,20 +1048,13 @@ export const MOTION_2019_P2_Q39: MotionLesson = {
       formulas: [
         {
           id: "f4-1",
-          at: 10.6,
-          latex: "\\angle DAE = \\angle DCE = 22^{\\circ}",
-          reasonZh: "同弓形內的圓周角",
-          reasonEn: "∠s in the same segment",
+          at: 20.5,
+          latex: "\\angle DAE = 22^{\\circ},\\;\\angle ADE = 38^{\\circ}",
+          reasonZh: "同弓形內／交錯弓形的圓周角",
+          reasonEn: "∠s in same / alt. segment",
         },
         {
           id: "f4-2",
-          at: 20.5,
-          latex: "\\angle ADE = \\angle EAT = 38^{\\circ}",
-          reasonZh: "交錯弓形的圓周角",
-          reasonEn: "∠ in alt. segment",
-        },
-        {
-          id: "f4-3",
           at: 31.8,
           latex: "\\angle AED = 180^{\\circ} - 22^{\\circ} - 38^{\\circ} = 120^{\\circ}",
           reasonZh: "三角形內角和",

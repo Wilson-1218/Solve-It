@@ -1026,20 +1026,13 @@ export const MOTION_2019_P2_Q21: MotionLesson = {
       formulas: [
         {
           id: "f4-1",
-          at: 6.1,
-          latex: "AC = BD \\implies \\angle AOC = \\angle BOD \\implies \\angle AOD = \\angle BOC",
-          reasonZh: "等弦對等圓心角",
-          reasonEn: "equal chords, equal ∠s",
-        },
-        {
-          id: "f4-2",
           at: 18.4,
           latex: "\\angle AOD = \\angle BOC = \\dfrac{180^{\\circ} - 48^{\\circ}}{2} = 66^{\\circ}",
           reasonZh: "直線上的鄰角",
           reasonEn: "adj. ∠s on st. line",
         },
         {
-          id: "f4-3",
+          id: "f4-2",
           at: 25.0,
           latex: "\\angle BOD = 66^{\\circ} + 48^{\\circ} = 114^{\\circ}",
         },

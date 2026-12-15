@@ -1163,17 +1163,23 @@ export const MOTION_2012_P2_Q20: MotionLesson = {
         {
           id: "n4-1",
           at: 3.73,
-          text: "第一步，喺圓內接四邊形 ABCD 入面，由對角互補：180° 減 114°，即刻計到 ∠BAD = 66°。",
+          text: "第一步，由對角互補：180° 減 114°，計到 ∠BAD = 66°。",
+          speech:
+            "第一步，喺圓內接四邊形 A B C D 入面，由對角互補：一百八十度 減 一百一十四度，即刻計到 角 B A D等於六十六度。",
         },
         {
           id: "n4-2",
           at: 14.72,
-          text: "第二步，望住點 A，用大角 66° 減走已知嘅 28°，順利算出入面隻 ∠OAD = 38°。",
+          text: "第二步，點 A 用 66° 減 28°，算出 ∠OAD = 38°。",
+          speech:
+            "第二步，望住點 A，用大角 六十六度 減走已知嘅 二十八度，順利算出入面隻 角 O A D等於三十八度。",
         },
         {
           id: "n4-3",
           at: 24.62,
-          text: "第三步，喺等腰 △OAD 入面，OA 等於 OD，由等腰三角形底角相等，直接將 38° 搬過去右邊得到 ∠ODA = 38°！",
+          text: "第三步，等腰 △OAD 底角相等，搬 38° 得 ∠ODA = 38°！",
+          speech:
+            "第三步，喺等腰 三角形 O A D 入面，O A 等於 O D，由等腰三角形底角相等，直接將 三十八度 搬過去右邊得到 角 O D A等於三十八度！",
         },
       ],
       formulas: [
@@ -1187,12 +1193,7 @@ export const MOTION_2012_P2_Q20: MotionLesson = {
         {
           id: "f4-2",
           at: 21.8,
-          latex: "\\angle OAD = 66^{\\circ} - 28^{\\circ} = 38^{\\circ}",
-        },
-        {
-          id: "f4-3",
-          at: 34.6,
-          latex: "\\angle ODA = \\angle OAD = 38^{\\circ}",
+          latex: "\\angle OAD = 66^{\\circ} - 28^{\\circ} = 38^{\\circ} = \\angle ODA",
           reasonZh: "等腰三角形底角",
           reasonEn: "base ∠s, isos. △",
         },

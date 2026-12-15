@@ -246,6 +246,53 @@ test("lightweight MOTION_LESSON_IDS catalog stays in 1:1 parity with MOTION_LESS
   assert.equal(hasMotionLesson("non-existent-q"), false);
 });
 
+test("LessonPicker metadata parser, facets, search, and grouping work across all 18 lessons", async () => {
+  const { MOTION_LESSONS } = await import("../lib/motion/registry.ts");
+  const {
+    parseLessonMeta,
+    extractPickerFacets,
+    filterAndGroupLessons,
+    formatDurationCompact,
+  } = await import("../lib/motion/picker-meta.ts");
+
+  const metas = MOTION_LESSONS.map((l) => parseLessonMeta(l));
+  assert.equal(metas.length, MOTION_LESSONS.length);
+
+  const facets = extractPickerFacets(metas);
+  const secA = facets.sections.find((s) => s.key === "P2-A");
+  const secB = facets.sections.find((s) => s.key === "P2-B");
+  assert.equal(secA?.count, 7, "Expected 7 MC Section A circle-angle lessons");
+  assert.equal(secB?.count, 11, "Expected 11 MC Section B circle-angle lessons");
+  assert.ok(facets.tags.some((t) => t.name === "切線" && t.count >= 8));
+
+  const allGroups = filterAndGroupLessons(metas);
+  assert.equal(allGroups.length, 2, "Expected 2 groups (MC A and MC B)");
+  for (const group of allGroups) {
+    for (let i = 1; i < group.items.length; i++) {
+      assert.ok(
+        group.items[i - 1].year >= group.items[i].year,
+        `${group.key}: expected newest-first year sorting`,
+      );
+    }
+  }
+
+  const search2014 = filterAndGroupLessons(metas, { query: "2014" });
+  const count2014 = search2014.reduce((acc, g) => acc + g.items.length, 0);
+  assert.equal(count2014, 3, "Expected 3 lessons from 2014 (Q20, Q21, Q41)");
+
+  const searchSemi = filterAndGroupLessons(metas, { query: "半圓" });
+  assert.ok(
+    searchSemi.some((g) => g.items.some((i) => i.id === "dse-2012-p2-q41")),
+    "Search for 半圓 should surface 2012 P2 Q41",
+  );
+
+  const filteredB = filterAndGroupLessons(metas, { section: "P2-B", tag: "切線" });
+  assert.equal(filteredB.length, 1);
+  assert.ok(filteredB[0].items.every((i) => i.sectionKey === "P2-B" && i.tags.includes("切線")));
+
+  assert.equal(formatDurationCompact(137), "2:17");
+});
+
 
 
 

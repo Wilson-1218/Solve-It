@@ -35,7 +35,7 @@ export function SiteHeader() {
       >
         <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
           <SidebarToggle dark={isPlay} />
-          <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
+          <Link href="/" className={cn("flex shrink-0 items-center gap-2 lg:hidden", isPlay && "hidden sm:flex")}>
             <Mark dark={isPlay} />
             <span
               className={cn(

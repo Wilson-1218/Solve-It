@@ -284,11 +284,14 @@ main:has(.lab-wide-page) {
   max-width: min(1720px, 100%);
 }
 
+body:has(.lab-cinema-shell) {
+  background-color: #020617;
+  background-image: none;
+}
+
 @media (min-width: 768px) {
   html:has(.lab-split-pane),
-  body:has(.lab-split-pane),
-  html:has(.lab-cinema-shell),
-  body:has(.lab-cinema-shell) {
+  body:has(.lab-split-pane) {
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
@@ -299,7 +302,33 @@ main:has(.lab-wide-page) {
   article:has(> #bank .lab-split-pane),
   #bank:has(.lab-split-pane),
   #bank > div:has(> .lab-wide-page .lab-split-pane),
-  .lab-wide-page:has(.lab-split-pane),
+  .lab-wide-page:has(.lab-split-pane) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  article:has(> #bank .lab-split-pane),
+  .lab-wide-page:has(.lab-split-pane) {
+    padding-bottom: 0;
+  }
+
+  [data-lab-scroll-pane="true"] {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) transparent;
+  }
+}
+
+@media (min-width: 1024px) {
+  html:has(.lab-cinema-shell),
+  body:has(.lab-cinema-shell) {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
   body:has(.lab-cinema-shell) > div:has(.lab-cinema-shell),
   main:has(.lab-cinema-shell),
   .lab-wide-page:has(.lab-cinema-shell),
@@ -311,16 +340,9 @@ main:has(.lab-wide-page) {
     overflow: hidden;
   }
 
-  article:has(> #bank .lab-split-pane),
-  .lab-wide-page:has(.lab-split-pane),
   .lab-wide-page:has(.lab-cinema-shell),
   .lab-cinema-shell {
     padding-bottom: 0;
-  }
-
-  [data-lab-scroll-pane="true"] {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) transparent;
   }
 }
 

@@ -377,29 +377,32 @@ export function MotionStage({
       />
 
       {/* Camera / Focus indicator badge (switches cleanly for Sketch Mode or Interactive Pick) */}
-      <div className="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-2">
+      <div className="pointer-events-none absolute top-2 left-2 z-10 flex max-w-[calc(100%-1rem)] items-center gap-2 sm:top-3 sm:left-3">
         {isSketchActive ? (
           <span
             data-testid="motion-sketch-banner"
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-emerald-500/20 px-3 py-1 text-[11.5px] font-bold text-emerald-100 shadow-lg backdrop-blur-sm"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-100 shadow-lg backdrop-blur-sm sm:px-3 sm:py-1 sm:text-[11.5px]"
           >
-            <span className="size-2 rounded-full bg-emerald-400" />
-            ✏️ 試試看草稿模式（開始播放即自動收起，絕不遮擋講解動畫）
+            <span className="size-2 shrink-0 rounded-full bg-emerald-400" />
+            <span className="sm:hidden">✏️ 草稿模式（播放時自動收起）</span>
+            <span className="hidden sm:inline">
+              ✏️ 試試看草稿模式（開始播放即自動收起，絕不遮擋講解動畫）
+            </span>
           </span>
         ) : isPickActive && interactivePick ? (
           <span
             data-testid="motion-pick-banner"
             className={
               interactivePick.solved
-                ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-emerald-500/20 px-3 py-1 text-[12px] font-bold text-emerald-200 shadow-lg backdrop-blur-sm"
-                : "inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-500/20 px-3 py-1 text-[12px] font-bold text-amber-100 shadow-lg backdrop-blur-sm"
+                ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200 shadow-lg backdrop-blur-sm sm:px-3 sm:py-1 sm:text-[12px]"
+                : "inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-100 shadow-lg backdrop-blur-sm sm:px-3 sm:py-1 sm:text-[12px]"
             }
           >
             <span
               className={
                 interactivePick.solved
-                  ? "size-2 rounded-full bg-emerald-400"
-                  : "size-2 animate-ping rounded-full bg-amber-300"
+                  ? "size-2 shrink-0 rounded-full bg-emerald-400"
+                  : "size-2 shrink-0 animate-ping rounded-full bg-amber-300"
               }
             />
             {interactivePick.solved
@@ -407,9 +410,9 @@ export function MotionStage({
               : `👆 ${interactivePick.checkpoint.stageHint || "直接喺圖上點選角"}（${interactivePick.pickedCorrectIds.length} / ${interactivePick.checkpoint.requiredCount}）`}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/85 px-2.5 py-1 text-[11px] font-semibold text-slate-200 backdrop-blur-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/85 px-2 py-0.5 text-[10px] font-semibold text-slate-200 backdrop-blur-xs sm:px-2.5 sm:py-1 sm:text-[11px]">
             <span
-              className="size-2 rounded-full"
+              className="size-2 shrink-0 rounded-full"
               style={{
                 backgroundColor:
                   clip.phase === "solve" ? MOTION_PALETTE.derived.stroke : MOTION_PALETTE.aux.stroke,
@@ -424,7 +427,7 @@ export function MotionStage({
       {isSketchActive && sketch ? (
         <div
           data-testid="motion-sketch-dock"
-          className="absolute top-1/2 left-3 z-20 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl border border-slate-700/90 bg-slate-900/92 p-1.5 shadow-2xl backdrop-blur-sm"
+          className="absolute top-1/2 left-1.5 z-20 flex -translate-y-1/2 flex-col items-center gap-1 rounded-2xl border border-slate-700/90 bg-slate-900/92 p-1 shadow-2xl backdrop-blur-sm sm:left-3 sm:gap-1.5 sm:p-1.5"
         >
           <button
             type="button"
@@ -433,11 +436,11 @@ export function MotionStage({
             title="自由畫筆"
             className={
               sketch.tool === "pen"
-                ? "flex size-8 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm"
-                : "flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white"
+                ? "flex size-7 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm sm:size-8"
+                : "flex size-7 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white sm:size-8"
             }
           >
-            <PenTool className="size-4" />
+            <PenTool className="size-3.5 sm:size-4" />
           </button>
           <button
             type="button"
@@ -446,11 +449,11 @@ export function MotionStage({
             title="直線（自動吸附頂點）"
             className={
               sketch.tool === "line"
-                ? "flex size-8 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm"
-                : "flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white"
+                ? "flex size-7 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm sm:size-8"
+                : "flex size-7 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white sm:size-8"
             }
           >
-            <Minus className="size-4 -rotate-45" />
+            <Minus className="size-3.5 -rotate-45 sm:size-4" />
           </button>
           <button
             type="button"
@@ -459,11 +462,11 @@ export function MotionStage({
             title="橡皮擦"
             className={
               sketch.tool === "eraser"
-                ? "flex size-8 items-center justify-center rounded-xl bg-rose-400 text-slate-950 shadow-sm"
-                : "flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white"
+                ? "flex size-7 items-center justify-center rounded-xl bg-rose-400 text-slate-950 shadow-sm sm:size-8"
+                : "flex size-7 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white sm:size-8"
             }
           >
-            <Eraser className="size-4" />
+            <Eraser className="size-3.5 sm:size-4" />
           </button>
 
           <div className="my-0.5 h-px w-5 bg-slate-700" />
@@ -484,12 +487,12 @@ export function MotionStage({
                 aria-label={swatch.label}
                 className={
                   selected
-                    ? "flex size-7 items-center justify-center rounded-full ring-2 ring-white/90"
-                    : "flex size-7 items-center justify-center rounded-full opacity-75 hover:opacity-100"
+                    ? "flex size-6 items-center justify-center rounded-full ring-2 ring-white/90 sm:size-7"
+                    : "flex size-6 items-center justify-center rounded-full opacity-75 hover:opacity-100 sm:size-7"
                 }
               >
                 <span
-                  className="size-4 rounded-full border border-slate-950/60"
+                  className="size-3.5 rounded-full border border-slate-950/60 sm:size-4"
                   style={{ backgroundColor: swatch.hex }}
                 />
               </button>
@@ -504,9 +507,9 @@ export function MotionStage({
             onClick={sketch.onUndo}
             disabled={sketch.strokes.length === 0}
             title="復原上一筆"
-            className="flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35"
+            className="flex size-7 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 sm:size-8"
           >
-            <Undo2 className="size-4" />
+            <Undo2 className="size-3.5 sm:size-4" />
           </button>
           <button
             type="button"
@@ -514,18 +517,18 @@ export function MotionStage({
             onClick={sketch.onClear}
             disabled={sketch.strokes.length === 0}
             title="清除全部草稿"
-            className="flex size-8 items-center justify-center rounded-xl text-slate-300 hover:bg-rose-500/20 hover:text-rose-300 disabled:opacity-35"
+            className="flex size-7 items-center justify-center rounded-xl text-slate-300 hover:bg-rose-500/20 hover:text-rose-300 disabled:opacity-35 sm:size-8"
           >
-            <Trash2 className="size-4" />
+            <Trash2 className="size-3.5 sm:size-4" />
           </button>
           <button
             type="button"
             data-testid="sketch-close"
             onClick={sketch.onExit}
             title="收起草稿並回到講解畫面"
-            className="flex size-8 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/90 text-slate-200 hover:bg-slate-700"
+            className="flex size-7 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/90 text-slate-200 hover:bg-slate-700 sm:size-8"
           >
-            <X className="size-4" />
+            <X className="size-3.5 sm:size-4" />
           </button>
         </div>
       ) : null}
@@ -543,24 +546,24 @@ export function MotionStage({
             <div
               key={activeTheorem.id}
               data-testid="motion-theorem-toast"
-              className="pointer-events-none absolute top-3.5 right-3.5 z-10 max-w-[275px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-4 py-2.5 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200"
-              style={{ borderLeftWidth: "5px", borderLeftColor: pal.stroke }}
+              className="pointer-events-none absolute top-2 right-2 z-10 max-w-[190px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-2.5 py-1.5 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200 sm:top-3.5 sm:right-3.5 sm:max-w-[275px] sm:px-4 sm:py-2.5"
+              style={{ borderLeftWidth: "4px", borderLeftColor: pal.stroke }}
             >
-              <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase sm:text-[11px]">
                 本步定理 · Theorem
               </p>
-              <p className="mt-0.5 text-[16px] leading-snug font-bold" style={{ color: pal.stroke }}>
+              <p className="mt-0.5 text-[13px] leading-snug font-bold sm:text-[16px]" style={{ color: pal.stroke }}>
                 {activeTheorem.zh}
               </p>
-              <p className="mt-0.5 font-mono text-[13.5px] leading-snug font-semibold text-slate-100">
+              <p className="mt-0.5 font-mono text-[11px] leading-snug font-semibold text-slate-100 sm:text-[13.5px]">
                 {activeTheorem.en}
               </p>
             </div>
           );
         })()}
 
-      {/* Color legend pill */}
-      <div className="pointer-events-none absolute bottom-2.5 left-3 z-10 flex flex-wrap items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-[10.5px] text-slate-300 backdrop-blur-xs">
+      {/* Color legend pill (shown on tablet/desktop to keep mobile portrait canvas spacious) */}
+      <div className="pointer-events-none absolute bottom-2.5 left-3 z-10 hidden flex-wrap items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-[10.5px] text-slate-300 backdrop-blur-xs sm:flex">
         <span className="inline-flex items-center gap-1">
           <i className="size-2 rounded-full bg-[#38bdf8]" /> 題幹已知
         </span>

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Pause,
   PenTool,
   Play,
@@ -14,6 +16,7 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { LessonPicker } from "@/components/motion/lesson-picker";
 import {
   MotionStage,
   type HoverSpotlight,
@@ -101,6 +104,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
   const [pausedClipEndIdx, setPausedClipEndIdx] = useState<number | null>(null);
   const [askAiOpen, setAskAiOpen] = useState(false);
   const [stemLang, setStemLang] = useState<"en-q-zh-exp" | "zh-HK">("en-q-zh-exp");
+  const [mobileStemOpen, setMobileStemOpen] = useState(true);
+  const [mobileTranscriptOpen, setMobileTranscriptOpen] = useState(false);
 
   // Isolated student draft sketch state (strictly hidden whenever animation plays)
   const [sketchMode, setSketchMode] = useState(false);
@@ -617,6 +622,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     <button
       key={`${key}-${idx ?? 0}`}
       type="button"
+      onClick={() => setHoverKey((prev) => (prev === key ? null : key))}
       onMouseEnter={() => setHoverKey(key)}
       onMouseLeave={() => setHoverKey(null)}
       onFocus={() => setHoverKey(key)}
@@ -624,8 +630,12 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
       className={cn(
         "mx-0.5 inline-flex items-center rounded px-1.5 py-0.5 font-semibold transition-colors",
         isTarget
-          ? "bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/40 hover:bg-rose-500/25"
-          : "bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/35 hover:bg-sky-500/25",
+          ? hoverKey === key
+            ? "bg-rose-500/30 text-rose-100 ring-1 ring-rose-300"
+            : "bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/40 hover:bg-rose-500/25"
+          : hoverKey === key
+            ? "bg-sky-500/30 text-sky-100 ring-1 ring-sky-300"
+            : "bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/35 hover:bg-sky-500/25",
       )}
     >
       <RichMathText text={display} />
@@ -662,31 +672,23 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     stemLang === "en-q-zh-exp" ? lesson.stemSegmentsEn : lesson.stemSegmentsZh;
 
   return (
-    <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-slate-950 text-slate-100">
+    <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col bg-slate-950 text-slate-100 lg:overflow-hidden">
       {/* ── Top Bar (~40px) ────────────────────────────────────────────────── */}
       <div
         role="region"
         aria-label="Player header"
-        className="flex h-10 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4"
+        className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-2.5 py-1 lg:h-10 lg:px-4 lg:py-0"
       >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="shrink-0 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35">
+        <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial lg:gap-2.5">
+          <span className="hidden shrink-0 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35 lg:inline-flex">
             {lessons && lessons.length > 1 ? `微電影講解 · ${lessons.length} 題` : "微電影講解"}
           </span>
           {lessons && lessons.length > 1 && onSelectLesson ? (
-            <select
-              aria-label="選擇題目"
-              data-testid="play-lesson-select"
-              value={lesson.id}
-              onChange={(e) => onSelectLesson(e.target.value)}
-              className="max-w-[300px] truncate rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
-            >
-              {lessons.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.code} · {item.title}
-                </option>
-              ))}
-            </select>
+            <LessonPicker
+              lessons={lessons}
+              currentLesson={lesson}
+              onSelectLesson={onSelectLesson}
+            />
           ) : (
             <h1 className="truncate text-sm font-bold text-white">
               {lesson.code} · {lesson.title}
@@ -698,7 +700,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
           <button
             type="button"
             data-testid="motion-sketch-toggle"
@@ -706,18 +708,23 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             onClick={toggleSketchMode}
             title="試試看：喺圖上自由畫輔助線草稿（開始播放時會自動收起，絕不影響動畫）"
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-40",
+              "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors disabled:opacity-40 sm:gap-1.5 sm:px-2.5 sm:text-xs",
               sketchMode
                 ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/10"
                 : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
             )}
           >
             <PenTool className="size-3.5" />
-            {sketchMode
-              ? "退出試試看"
-              : sketchStrokes.length > 0
-                ? `試試看 (${sketchStrokes.length})`
-                : "試試看"}
+            <span className="sm:hidden">
+              {sketchMode ? "退出" : sketchStrokes.length > 0 ? `試畫(${sketchStrokes.length})` : "試畫"}
+            </span>
+            <span className="hidden sm:inline">
+              {sketchMode
+                ? "退出試試看"
+                : sketchStrokes.length > 0
+                  ? `試試看 (${sketchStrokes.length})`
+                  : "試試看"}
+            </span>
           </button>
 
           <div className="flex items-center rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 text-[11px]">
@@ -726,22 +733,24 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
               data-testid="play-lang-en-q"
               onClick={() => setStemLang("en-q-zh-exp")}
               className={cn(
-                "rounded px-2 py-0.5 font-semibold transition-colors",
+                "rounded px-1.5 py-0.5 font-semibold transition-colors sm:px-2",
                 stemLang === "en-q-zh-exp" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
               )}
             >
-              英題粵講
+              <span className="sm:hidden">英</span>
+              <span className="hidden sm:inline">英題粵講</span>
             </button>
             <button
               type="button"
               data-testid="play-lang-zh"
               onClick={() => setStemLang("zh-HK")}
               className={cn(
-                "rounded px-2 py-0.5 font-semibold transition-colors",
+                "rounded px-1.5 py-0.5 font-semibold transition-colors sm:px-2",
                 stemLang === "zh-HK" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
               )}
             >
-              全中文
+              <span className="sm:hidden">中</span>
+              <span className="hidden sm:inline">全中文</span>
             </button>
           </div>
           <button
@@ -751,50 +760,80 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
               setIsPlaying(false);
               setAskAiOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-200 transition-colors hover:bg-indigo-500/25"
+            className="inline-flex items-center gap-1 rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-2 py-1 text-[11px] font-semibold text-indigo-200 transition-colors hover:bg-indigo-500/25 sm:gap-1.5 sm:px-2.5 sm:text-xs"
           >
             <Sparkles className="size-3.5 text-indigo-300" />
-            問 AI 這一步
+            <span className="sm:hidden">AI</span>
+            <span className="hidden sm:inline">問 AI 這一步</span>
           </button>
           <Link
             href={`/lab?q=${lesson.questionId}`}
-            className="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="hidden rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white lg:inline-flex"
           >
             圖文精講
           </Link>
         </div>
       </div>
 
-      {/* ── Compact Question Stem & MC Bar (100% Data-Driven) ──────────────── */}
-      <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-4 py-1.5">
-        <p className="text-[12.5px] leading-snug text-slate-200">
-          {activeStemSegments && activeStemSegments.length > 0 ? (
-            <>
-              {activeStemSegments.map((seg, idx) =>
-                seg.givenKey ? (
-                  hoverChip(seg.givenKey, seg.text, Boolean(seg.isTarget), idx)
-                ) : (
-                  <RichMathText key={`seg-${idx}`} text={seg.text} />
-                ),
-              )}
-              <span className="ml-1.5 hidden text-[11px] text-slate-400 2xl:inline">
-                （懸停亮圖）
-              </span>
-            </>
-          ) : (
-            <RichMathText text={stemLang === "en-q-zh-exp" ? lesson.stemEn : lesson.stemZh} />
-          )}
-        </p>
+      {/* ── Compact Question Stem & MC Bar (Collapsible on Mobile Portrait) ─── */}
+      <section className="shrink-0 border-b border-slate-800/80 bg-slate-900/55 px-3 py-1.5 lg:px-4">
+        <div className="flex items-start justify-between gap-2">
+          <p
+            className={cn(
+              "min-w-0 flex-1 text-[12px] leading-snug text-slate-200 lg:text-[12.5px]",
+              !mobileStemOpen && "line-clamp-1 lg:line-clamp-none",
+            )}
+          >
+            {activeStemSegments && activeStemSegments.length > 0 ? (
+              <>
+                {activeStemSegments.map((seg, idx) =>
+                  seg.givenKey ? (
+                    hoverChip(seg.givenKey, seg.text, Boolean(seg.isTarget), idx)
+                  ) : (
+                    <RichMathText key={`seg-${idx}`} text={seg.text} />
+                  ),
+                )}
+                <span className="ml-1.5 hidden text-[11px] text-slate-400 2xl:inline">
+                  （懸停亮圖）
+                </span>
+              </>
+            ) : (
+              <RichMathText text={stemLang === "en-q-zh-exp" ? lesson.stemEn : lesson.stemZh} />
+            )}
+          </p>
+          <button
+            type="button"
+            data-testid="mobile-stem-toggle"
+            onClick={() => setMobileStemOpen((v) => !v)}
+            aria-label={mobileStemOpen ? "收起題目" : "展開題目"}
+            className="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-slate-700/80 bg-slate-800/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-slate-300 hover:text-white lg:hidden"
+          >
+            {mobileStemOpen ? (
+              <>
+                收起 <ChevronUp className="size-3" />
+              </>
+            ) : (
+              <>
+                題目 <ChevronDown className="size-3" />
+              </>
+            )}
+          </button>
+        </div>
 
         {lesson.choices.length > 0 ? (
-          <div className="mt-1 grid grid-cols-4 gap-2">
+          <div
+            className={cn(
+              "mt-1.5 grid grid-cols-2 gap-1.5 lg:mt-1 lg:grid-cols-4 lg:gap-2",
+              !mobileStemOpen && "hidden lg:grid",
+            )}
+          >
             {lesson.choices.map((ch) => {
               const isAns = answerRevealed && ch.label === lesson.answer;
               return (
                 <div
                   key={ch.label}
                   className={cn(
-                    "flex items-center justify-between rounded-lg border px-2.5 py-0.5 text-xs transition-all",
+                    "flex items-center justify-between rounded-lg border px-2 py-0.5 text-xs transition-all lg:px-2.5",
                     isAns
                       ? "border-emerald-400 bg-emerald-500/20 font-bold text-emerald-200 shadow-sm shadow-emerald-500/10"
                       : "border-slate-800 bg-slate-900/80 text-slate-300",
@@ -812,9 +851,9 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
         ) : null}
       </section>
 
-      {/* ── Main Full-Height Cinema Stage (Big SVG Canvas + Integrated Right Console Card) ── */}
-      <main className="flex min-h-0 flex-1 gap-3 p-2.5">
-        <div className="min-w-0 flex-1">
+      {/* ── Main Cinema Stage: Stacked Portrait Mobile (< lg) / Split Desktop (lg+) ── */}
+      <main className="flex min-h-0 flex-1 flex-col gap-2 p-2 lg:flex-row lg:gap-3 lg:p-2.5">
+        <div className="h-[39dvh] min-h-[250px] max-h-[380px] w-full shrink-0 lg:h-auto lg:min-h-0 lg:max-h-none lg:min-w-0 lg:flex-1">
           <MotionStage
             scene={scene}
             clips={lesson.clips}
@@ -826,9 +865,12 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
           />
         </div>
 
-        {/* Integrated Right Panel: Phase Stepper + Narration + Formulas + Docked Timeline Scrubber */}
-        <aside className="flex w-[392px] shrink-0 flex-col justify-between gap-1.5 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/92 p-2.5">
-          {/* Top Section: 逆推 1-2-3 / 順推 1-2-3 Color-Coded Stepper + Script + Formulas */}
+        {/* Companion Console Card: Compact Bottom Panel on Mobile (< lg) / Integrated Right Sidebar on Desktop (lg+) */}
+        <aside
+          data-testid="motion-companion-panel"
+          className="flex w-full flex-col justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-900/92 p-2.5 lg:w-[392px] lg:shrink-0 lg:gap-1.5 lg:overflow-y-auto"
+        >
+          {/* Top Section: 逆推 / 順推 Stepper + Simplified Mobile / Full Desktop Script & Formulas */}
           <div className="space-y-1.5">
             {/* Color-coded 逆推 / 順推 step bar */}
             <div
@@ -894,10 +936,10 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
 
             {/* Clip Title + Replay Clip (spoiler-free warm-up header before playback starts) */}
             <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1">
-              <div className="min-w-0">
+              <div className="flex min-w-0 items-center gap-1.5 lg:block">
                 <span
                   className={cn(
-                    "inline-block rounded px-1.5 py-0.5 text-[10px] font-bold",
+                    "inline-block shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold",
                     showTryFirstCard
                       ? "bg-emerald-500/20 text-emerald-300"
                       : isSetupPhase
@@ -907,8 +949,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 >
                   {showTryFirstCard ? "開始前先試做" : clip.phaseLabel}
                 </span>
-                <h2 className="mt-0.5 truncate text-[13px] font-bold text-white">
-                  {showTryFirstCard ? "先睇題目同左圖，試下自己找突破口" : clip.title}
+                <h2 className="truncate text-[12.5px] font-bold text-white lg:mt-0.5 lg:text-[13px]">
+                  {showTryFirstCard ? "先睇題目同圖，試下找突破口" : clip.title}
                 </h2>
               </div>
               {!showTryFirstCard ? (
@@ -919,7 +961,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                   title="重播呢一段"
                 >
                   <RotateCcw className="size-3" />
-                  重播本段
+                  <span className="hidden sm:inline">重播本段</span>
+                  <span className="sm:hidden">重播</span>
                 </button>
               ) : null}
             </div>
@@ -928,15 +971,20 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             {showTryFirstCard ? (
               <div
                 data-testid="motion-try-first-card"
-                className="space-y-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3"
+                className="space-y-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-2.5 lg:space-y-2.5 lg:p-3"
               >
                 <div className="space-y-1">
-                  <p className="text-[13px] font-bold text-emerald-200">
+                  <p className="text-[12.5px] font-bold text-emerald-200 lg:text-[13px]">
                     {sketchMode
                       ? "✍️ 草稿試畫進行中"
                       : "✏️ 開始講解前，不妨先自己試一試？"}
                   </p>
-                  <p className="text-[12px] leading-relaxed text-slate-200">
+                  <p className="text-[11.5px] leading-snug text-slate-200 lg:hidden">
+                    {sketchMode
+                      ? "喺上圖畫好輔助線後，隨時按「開始聽講解」，草稿會自動收起零遮擋！"
+                      : "點按上方彩色條件可亮圖，先試畫兩筆再聽粵語老師拆解會更通透！"}
+                  </p>
+                  <p className="hidden text-[12px] leading-relaxed text-slate-200 lg:block">
                     {sketchMode
                       ? "可以直接喺左圖連輔助線（直線會自動吸附頂點）或自由標記角度。諗好隨時按下面「開始播放講解」，你嘅草稿會自動收起，完全唔會遮住動畫！"
                       : "先滑鼠掃過上方彩色條件睇清已知，再用「試試看」喺左圖畫兩筆輔助線。就算卡住都冇緊要，自己動過腦再聽講解會通透得多！"}
@@ -978,9 +1026,22 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             ) : (
               <div className="space-y-0.5">
                 {!showCheckpointCard ? (
-                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                    老師粵語講解字幕（點擊句子跳轉）
-                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                      <span className="lg:hidden">老師粵語字幕</span>
+                      <span className="hidden lg:inline">老師粵語講解字幕（點擊句子跳轉）</span>
+                    </p>
+                    {clip.narration.length > 1 ? (
+                      <button
+                        type="button"
+                        data-testid="mobile-transcript-toggle"
+                        onClick={() => setMobileTranscriptOpen((v) => !v)}
+                        className="text-[10.5px] font-semibold text-amber-300/90 hover:text-amber-200 lg:hidden"
+                      >
+                        {mobileTranscriptOpen ? "精簡只看當前句" : `展開全部 (${clip.narration.length}句)`}
+                      </button>
+                    ) : null}
+                  </div>
                 ) : null}
                 <div className="space-y-0.5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-1.5">
                   {clip.narration.map((cue, idx) => {
@@ -1004,7 +1065,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                           }
                         }}
                         className={cn(
-                          "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
+                          "cursor-pointer rounded-md px-2 py-0.5 text-[12.5px] leading-[1.35] transition-all lg:text-[12px] lg:leading-[1.32]",
+                          !isCurrent && !mobileTranscriptOpen && "hidden lg:block",
                           isCurrent
                             ? isSetupPhase
                               ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
@@ -1022,7 +1084,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
               </div>
             )}
 
-            {/* Revealed KaTeX Formula Lines */}
+            {/* Revealed KaTeX Formula Lines (latest on compact mobile, full stack on desktop or expanded) */}
             {revealedFormulas.length > 0 ? (
               <div className="space-y-0.5">
                 {!showCheckpointCard ? (
@@ -1031,26 +1093,34 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                   </p>
                 ) : null}
                 <div className="space-y-1">
-                  {(showCheckpointCard ? revealedFormulas.slice(-1) : revealedFormulas).map((f) => (
-                    <div
-                      key={f.id}
-                      className="rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1"
-                    >
-                      <div className="text-[13.5px] text-white">
-                        <RichMathText text={`$${f.latex}$`} />
-                      </div>
-                      {f.reasonZh || f.reasonEn ? (
-                        <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[10.5px] font-medium">
-                          {f.reasonZh ? (
-                            <span className="text-sky-300">依據：{f.reasonZh}</span>
+                  {(showCheckpointCard ? revealedFormulas.slice(-1) : revealedFormulas).map(
+                    (f, idx, arr) => {
+                      const isLatest = idx === arr.length - 1;
+                      return (
+                        <div
+                          key={f.id}
+                          className={cn(
+                            "rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1",
+                            !isLatest && !mobileTranscriptOpen && "hidden lg:block",
+                          )}
+                        >
+                          <div className="text-[13.5px] text-white">
+                            <RichMathText text={`$${f.latex}$`} />
+                          </div>
+                          {f.reasonZh || f.reasonEn ? (
+                            <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[10.5px] font-medium">
+                              {f.reasonZh ? (
+                                <span className="text-sky-300">依據：{f.reasonZh}</span>
+                              ) : null}
+                              {f.reasonEn ? (
+                                <span className="font-mono text-slate-300/90">· {f.reasonEn}</span>
+                              ) : null}
+                            </p>
                           ) : null}
-                          {f.reasonEn ? (
-                            <span className="font-mono text-slate-300/90">· {f.reasonEn}</span>
-                          ) : null}
-                        </p>
-                      ) : null}
-                    </div>
-                  ))}
+                        </div>
+                      );
+                    },
+                  )}
                 </div>
               </div>
             ) : null}
@@ -1116,14 +1186,23 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                                     : "border-dashed border-amber-400/45 bg-slate-950/60 text-amber-200/75",
                                 )}
                               >
-                                {filled ? `✓ ${filled.label}` : `👆 點左圖第 ${slotIdx + 1} 隻角`}
+                                {filled ? (
+                                  `✓ ${filled.label}`
+                                ) : (
+                                  <>
+                                    <span className="lg:hidden">👆 點上圖第 {slotIdx + 1} 隻角</span>
+                                    <span className="hidden lg:inline">
+                                      👆 點左圖第 {slotIdx + 1} 隻角
+                                    </span>
+                                  </>
+                                )}
                               </div>
                             );
                           })}
                         </div>
 
-                        {/* Live hover bridge: diagram wedge <-> 3-letter symbol */}
-                        <div className="flex items-center justify-between rounded-md bg-slate-950/70 px-2 py-1 text-[11px] text-slate-300">
+                        {/* Live hover bridge: diagram wedge <-> 3-letter symbol (desktop only) */}
+                        <div className="hidden items-center justify-between rounded-md bg-slate-950/70 px-2 py-1 text-[11px] text-slate-300 lg:flex">
                           <span>滑鼠移過左圖虛線角即會顯示角名</span>
                           <span
                             data-testid="pick-hover-readout"
@@ -1215,7 +1294,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             ) : null}
           </div>
 
-          {/* ── Docked Playback Deck Inside Right Card (Frees full canvas height!) ── */}
+          {/* ── Docked Playback Deck Inside Companion Card ── */}
           <div
             data-testid="motion-right-timeline"
             className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-2"

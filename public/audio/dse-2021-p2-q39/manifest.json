@@ -1,0 +1,360 @@
+{
+  "lessonId": "dse-2021-p2-q39",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T02:59:40.617Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2021-p2-q39/clip-1-read.mp3",
+      "durationSec": 30.28,
+      "audioBytes": 243636,
+      "usageCharacters": 277,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.31,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.73,
+          "endSec": 14.16,
+          "speech": "先睇已知：AC 係直徑，EF 係點 D 嘅切線，AB平行EC，仲有 四十九度 同 三十一度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.58,
+          "endSec": 22.6,
+          "speech": "目標係下面嘅 角ACB。因為 AC 係直徑，用半圓上的圓周角，角ABC 即係 九十度。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 23.02,
+          "endSec": 30.13,
+          "speech": "咁喺直角 三角形ABC 入面，只要計到隔離隻 角BAC，就可以即時求到 角ACB！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 6.54,
+          "endSec": 7.1
+        },
+        {
+          "token": "EF",
+          "startSec": 7.61,
+          "endSec": 8.42
+        },
+        {
+          "token": "AB平行EC",
+          "startSec": 9.7,
+          "endSec": 11.4
+        },
+        {
+          "token": "角ACB",
+          "startSec": 15.61,
+          "endSec": 16.33
+        },
+        {
+          "token": "AC",
+          "startSec": 16.99,
+          "endSec": 17.37
+        },
+        {
+          "token": "角ABC",
+          "startSec": 20.36,
+          "endSec": 21.43
+        },
+        {
+          "token": "三角形ABC",
+          "startSec": 23.66,
+          "endSec": 24.81
+        },
+        {
+          "token": "角BAC",
+          "startSec": 26.73,
+          "endSec": 27.5
+        },
+        {
+          "token": "角ACB",
+          "startSec": 29.08,
+          "endSec": 29.93
+        }
+      ]
+    },
+    "clip-2-alt-split": {
+      "audioSrc": "/audio/dse-2021-p2-q39/clip-2-alt-split.mp3",
+      "durationSec": 27.14,
+      "audioBytes": 218580,
+      "usageCharacters": 263,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.61,
+          "speech": "但係 角BAC 喺圓嘅下半邊，已知角度全部喺上面，點樣接通過去？"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 6.03,
+          "endSec": 12.36,
+          "speech": "記得仲有平行線 AB平行EC！沿截線 AC 望住個 Z 字形內錯角，"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 12.78,
+          "endSec": 17.8,
+          "speech": "角BAC 就等於上面嘅 角A C E，所以我哋改求 角A C E 就得！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 18.28,
+          "endSec": 27.01,
+          "speech": "望實頂點 C，射線 CE 將大角 角ACD 分成兩份，所以 角A C E 就係 角ACD 減走 角DCE。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角BAC",
+          "startSec": 0.26,
+          "endSec": 0.85
+        },
+        {
+          "token": "AB平行EC",
+          "startSec": 7.23,
+          "endSec": 8.68
+        },
+        {
+          "token": "AC",
+          "startSec": 9.66,
+          "endSec": 10.09
+        },
+        {
+          "token": "角BAC",
+          "startSec": 12.83,
+          "endSec": 13.38
+        },
+        {
+          "token": "CE",
+          "startSec": 20.2,
+          "endSec": 20.5
+        },
+        {
+          "token": "角ACD",
+          "startSec": 21.31,
+          "endSec": 21.95
+        },
+        {
+          "token": "角ACD",
+          "startSec": 24.6,
+          "endSec": 25.32
+        },
+        {
+          "token": "角DCE",
+          "startSec": 26.01,
+          "endSec": 26.77
+        }
+      ]
+    },
+    "clip-3-aux-ad": {
+      "audioSrc": "/audio/dse-2021-p2-q39/clip-3-aux-ad.mp3",
+      "durationSec": 35.86,
+      "audioBytes": 288276,
+      "usageCharacters": 326,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 10.22,
+          "speech": "好啦，咁點求呢兩隻角呢？先睇右邊 三角形CDE，已有 四十九度 同 三十一度，用三角形外角好快計到 角DCE。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 10.64,
+          "endSec": 15.66,
+          "speech": "至於大角 角ACD，條切線 DF 同直徑 AC 仲未串連起嚟。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 16.12,
+          "endSec": 24.85,
+          "speech": "我哋連一條輔助弦 A D，即刻砌出直角 三角形ACD，角ADC 又係半圓上的圓周角 九十度！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 25.27,
+          "endSec": 35.7,
+          "speech": "停一停考下你：對住切線 DF 同弦 CD 夾出嘅 角CDF，用交錯弓形的圓周角，左圖邊隻角同佢相等？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形CDE",
+          "startSec": 2.82,
+          "endSec": 3.97
+        },
+        {
+          "token": "角DCE",
+          "startSec": 9.17,
+          "endSec": 9.94
+        },
+        {
+          "token": "角ACD",
+          "startSec": 11.28,
+          "endSec": 11.92
+        },
+        {
+          "token": "DF",
+          "startSec": 12.77,
+          "endSec": 13.2
+        },
+        {
+          "token": "AC",
+          "startSec": 13.84,
+          "endSec": 14.23
+        },
+        {
+          "token": "三角形ACD",
+          "startSec": 19.45,
+          "endSec": 20.65
+        },
+        {
+          "token": "角ADC",
+          "startSec": 20.69,
+          "endSec": 22.14
+        },
+        {
+          "token": "DF",
+          "startSec": 28.21,
+          "endSec": 28.55
+        },
+        {
+          "token": "CD",
+          "startSec": 29.02,
+          "endSec": 29.41
+        },
+        {
+          "token": "角CDF",
+          "startSec": 29.88,
+          "endSec": 30.73
+        }
+      ]
+    },
+    "clip-4-solve-ace": {
+      "audioSrc": "/audio/dse-2021-p2-q39/clip-4-solve-ace.mp3",
+      "durationSec": 34.7,
+      "audioBytes": 279060,
+      "usageCharacters": 349,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.6,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.02,
+          "endSec": 10.53,
+          "speech": "先望 三角形ACD：由交錯弓形的圓周角，將 四十九度 搬過去 角C A D。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 10.95,
+          "endSec": 19.46,
+          "speech": "再用三角形內角和，一百八十度 減 九十度 再減 四十九度，計出 角ACD等於四十一度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 19.94,
+          "endSec": 28.15,
+          "speech": "跟住睇右邊 三角形CDE：用三角形外角，四十九度 減 三十一度，即得 角DCE等於十八度。"
+        },
+        {
+          "id": "n4-4",
+          "startSec": 28.57,
+          "endSec": 34.57,
+          "speech": "兩隻一減，四十一度 減 十八度，橋樑角 角A C E等於二十三度 即刻出爐！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ACD",
+          "startSec": 4.36,
+          "endSec": 5.47
+        },
+        {
+          "token": "角ACD",
+          "startSec": 17.31,
+          "endSec": 18.07
+        },
+        {
+          "token": "三角形CDE",
+          "startSec": 20.71,
+          "endSec": 21.99
+        },
+        {
+          "token": "角DCE",
+          "startSec": 26.38,
+          "endSec": 27.07
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2021-p2-q39/clip-5-final.mp3",
+      "durationSec": 21.6,
+      "audioBytes": 174228,
+      "usageCharacters": 227,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 3.14,
+          "speech": "拎住呢個 二十三度，我哋拉闊全圖，準備收官。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 3.56,
+          "endSec": 9.76,
+          "speech": "靠平行線 AB平行EC 嘅內錯角，將 二十三度 搬落去下面嘅 角BAC。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 10.18,
+          "endSec": 19.08,
+          "speech": "最後望實直角 三角形ABC：一百八十度 減 九十度 再減 二十三度，順利算出 角ACB等於六十七度。"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 19.54,
+          "endSec": 21.44,
+          "speech": "答案就係 D，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AB平行EC",
+          "startSec": 4.28,
+          "endSec": 5.61
+        },
+        {
+          "token": "角BAC",
+          "startSec": 8.76,
+          "endSec": 9.53
+        },
+        {
+          "token": "三角形ABC",
+          "startSec": 11.12,
+          "endSec": 12.23
+        },
+        {
+          "token": "角ACB",
+          "startSec": 16.92,
+          "endSec": 17.78
+        }
+      ]
+    }
+  }
+}

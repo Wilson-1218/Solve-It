@@ -1,0 +1,324 @@
+{
+  "lessonId": "dse-2022-p2-q38",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T02:59:02.004Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2022-p2-q38/clip-1-read.mp3",
+      "durationSec": 28.08,
+      "audioBytes": 226068,
+      "usageCharacters": 271,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.1,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.52,
+          "endSec": 13.82,
+          "speech": "先睇清題目已知：P A 同 QB 係兩條切線，仲有三隻角：七十九度、三十九度同四十二度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.29,
+          "endSec": 19.98,
+          "speech": "目標係左上角 角BCD；但佢冇直接連去兩條切線，好難一步出答案。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 20.4,
+          "endSec": 27.93,
+          "speech": "所以我哋連起輔助對角線 AC，把目標角 角BCD 拆開成 角ACD 同 角ACB 兩份！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "QB",
+          "startSec": 8.04,
+          "endSec": 8.64
+        },
+        {
+          "token": "角BCD",
+          "startSec": 15.35,
+          "endSec": 16.08
+        },
+        {
+          "token": "AC",
+          "startSec": 22.41,
+          "endSec": 22.75
+        },
+        {
+          "token": "角BCD",
+          "startSec": 23.99,
+          "endSec": 24.75
+        },
+        {
+          "token": "角ACD",
+          "startSec": 25.39,
+          "endSec": 26.25
+        },
+        {
+          "token": "角ACB",
+          "startSec": 26.46,
+          "endSec": 27.27
+        }
+      ]
+    },
+    "clip-2-aux-ab": {
+      "audioSrc": "/audio/dse-2022-p2-q38/clip-2-aux-ab.mp3",
+      "durationSec": 31.46,
+      "audioBytes": 253140,
+      "usageCharacters": 300,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 8.09,
+          "speech": "先睇右邊嗰份角ACD：對住切線 P A 同弦 A D 嘅交錯弓形，佢直接等於已知嘅角 D A P！"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 8.51,
+          "endSec": 12.41,
+          "speech": "右半份已經有着落，而家只差左邊嗰份 角ACB。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 12.83,
+          "endSec": 19.34,
+          "speech": "點樣包住 角ACB 嚟計？我哋由 A 連條輔助弦去 B，封起整個 三角形ABC！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 19.8,
+          "endSec": 31.29,
+          "speech": "停一停考下你：目標仲差 三角形ABC 入面嘅 角ACB，想用三角形內角和計佢，直接喺左圖點選仲需要求邊兩隻角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACD",
+          "startSec": 0.94,
+          "endSec": 1.62
+        },
+        {
+          "token": "角ACB",
+          "startSec": 11.58,
+          "endSec": 12.22
+        },
+        {
+          "token": "角ACB",
+          "startSec": 13.39,
+          "endSec": 14.03
+        },
+        {
+          "token": "三角形ABC",
+          "startSec": 18.04,
+          "endSec": 19.15
+        },
+        {
+          "token": "三角形ABC",
+          "startSec": 22.14,
+          "endSec": 23.34
+        },
+        {
+          "token": "角ACB",
+          "startSec": 24.11,
+          "endSec": 25.04
+        }
+      ]
+    },
+    "clip-3-paths": {
+      "audioSrc": "/audio/dse-2022-p2-q38/clip-3-paths.mp3",
+      "durationSec": 28.48,
+      "audioBytes": 229236,
+      "usageCharacters": 265,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 3.31,
+          "speech": "好啦，咁我哋點樣求 三角形ABC 入面呢兩隻角呢？"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 3.73,
+          "endSec": 12.12,
+          "speech": "第一隻 角BAC：望住左邊切線 QB 同弦 BC 嘅交錯弓形，佢正好等於已知嘅 角CBQ！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 12.6,
+          "endSec": 23.5,
+          "speech": "第二隻 角ABC：四點 A、B、C、D 共圓，由圓內接四邊形對角，佢同對面 角ADC 加埋等於 一百八十度！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 23.92,
+          "endSec": 28.34,
+          "speech": "所有步驟都駁通晒，一條完整解題路線已經成形！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ABC",
+          "startSec": 0.9,
+          "endSec": 2.13
+        },
+        {
+          "token": "角BAC",
+          "startSec": 4.07,
+          "endSec": 4.8
+        },
+        {
+          "token": "QB",
+          "startSec": 6.38,
+          "endSec": 7.15
+        },
+        {
+          "token": "BC",
+          "startSec": 7.57,
+          "endSec": 8.13
+        },
+        {
+          "token": "角CBQ",
+          "startSec": 11.11,
+          "endSec": 11.88
+        },
+        {
+          "token": "角ABC",
+          "startSec": 13.02,
+          "endSec": 13.75
+        },
+        {
+          "token": "角ADC",
+          "startSec": 21.09,
+          "endSec": 21.73
+        }
+      ]
+    },
+    "clip-4-solve-abc": {
+      "audioSrc": "/audio/dse-2022-p2-q38/clip-4-solve-abc.mp3",
+      "durationSec": 36,
+      "audioBytes": 289428,
+      "usageCharacters": 342,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.82,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.24,
+          "endSec": 13.44,
+          "speech": "第一步，靠交錯弓形的圓周角，將左邊切線夾出嚟嘅 三十九度 搬過去，得出 角BAC等於三十九度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 13.93,
+          "endSec": 23.77,
+          "speech": "第二步，望住圓內接四邊形 ABCD，用對角互補：一百八十度 減 七十九度，計出 角ABC等於一百零一度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 24.22,
+          "endSec": 35.85,
+          "speech": "第三步，集中望實 三角形ABC，用三角形內角和：一百八十度 減 三十九度 再減 一百零一度，順利得出 角ACB等於四十度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角BAC",
+          "startSec": 11.07,
+          "endSec": 11.92
+        },
+        {
+          "token": "AB",
+          "startSec": 16.4,
+          "endSec": 16.87
+        },
+        {
+          "token": "CD",
+          "startSec": 16.87,
+          "endSec": 17.38
+        },
+        {
+          "token": "角ABC",
+          "startSec": 21.57,
+          "endSec": 22.25
+        },
+        {
+          "token": "三角形ABC",
+          "startSec": 25.72,
+          "endSec": 26.78
+        },
+        {
+          "token": "角ACB",
+          "startSec": 33.65,
+          "endSec": 34.51
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2022-p2-q38/clip-5-final.mp3",
+      "durationSec": 25.13,
+      "audioBytes": 202452,
+      "usageCharacters": 255,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 5.31,
+          "speech": "左半邊 角ACB等於四十度 已經到手，而家計埋右半邊 角ACD。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 5.73,
+          "endSec": 14.93,
+          "speech": "再一次用交錯弓形的圓周角，將右邊切線 P A 夾出嚟嘅四十二度搬上去，得到角ACD等於四十二度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 15.4,
+          "endSec": 22.42,
+          "speech": "最後將兩隻角加埋一齊：四十度 加 四十二度，即刻算出目標角 角BCD等於八十二度！"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 22.84,
+          "endSec": 24.96,
+          "speech": "答案就係 D，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACB",
+          "startSec": 0.47,
+          "endSec": 1.15
+        },
+        {
+          "token": "角ACD",
+          "startSec": 4.44,
+          "endSec": 5.12
+        },
+        {
+          "token": "角ACD",
+          "startSec": 12.9,
+          "endSec": 13.62
+        },
+        {
+          "token": "角BCD",
+          "startSec": 20.4,
+          "endSec": 21.12
+        }
+      ]
+    }
+  }
+}

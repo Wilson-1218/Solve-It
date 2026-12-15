@@ -1,0 +1,396 @@
+{
+  "lessonId": "dse-2023-p2-q38",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T03:00:33.616Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2023-p2-q38/clip-1-read.mp3",
+      "durationSec": 32.22,
+      "audioBytes": 259188,
+      "usageCharacters": 296,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.1,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.52,
+          "endSec": 12.76,
+          "speech": "先睇已知：三條線都係切線，夾出 角PSR等於三十四度 同 角QPT等於四十六度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 13.24,
+          "endSec": 17.23,
+          "speech": "目標係 角PVQ，我哋鎖定 三角形PQV："
+        },
+        {
+          "id": "n1-3",
+          "startSec": 17.65,
+          "endSec": 22.45,
+          "speech": "P、T、V 一直線，入面隻 角QPV 就係 四十六度。"
+        },
+        {
+          "id": "n1-4",
+          "startSec": 22.87,
+          "endSec": 32.07,
+          "speech": "R、Q、V 又一直線，角PQR 係 三角形PQV 嘅外角；只要先求到 角PQR，減 四十六度 就搞掂！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角PSR",
+          "startSec": 8.47,
+          "endSec": 9.11
+        },
+        {
+          "token": "角QPT",
+          "startSec": 10.47,
+          "endSec": 11.45
+        },
+        {
+          "token": "角PVQ",
+          "startSec": 13.8,
+          "endSec": 14.52
+        },
+        {
+          "token": "三角形PQV",
+          "startSec": 15.8,
+          "endSec": 16.96
+        },
+        {
+          "token": "角QPV",
+          "startSec": 20.42,
+          "endSec": 21.06
+        },
+        {
+          "token": "角PQR",
+          "startSec": 24.83,
+          "endSec": 26.24
+        },
+        {
+          "token": "三角形PQV",
+          "startSec": 26.45,
+          "endSec": 27.73
+        },
+        {
+          "token": "角PQR",
+          "startSec": 29.61,
+          "endSec": 30.34
+        }
+      ]
+    },
+    "clip-2-aux-pr": {
+      "audioSrc": "/audio/dse-2023-p2-q38/clip-2-aux-pr.mp3",
+      "durationSec": 34.09,
+      "audioBytes": 274164,
+      "usageCharacters": 324,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 2.71,
+          "speech": "咁點樣求圓上面呢隻 角PQR 呢？"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 3.13,
+          "endSec": 10.96,
+          "speech": "留意左邊仲未用到 角PSR等於三十四度，而 SP 同 SR 係由 S 出發嘅兩條切線。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 11.38,
+          "endSec": 15.8,
+          "speech": "既然佢哋分別切於 P 同 R，我哋連起輔助弦 PR！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 16.27,
+          "endSec": 24.48,
+          "speech": "連完即刻見到等腰 三角形SPR，SP 等於 SR，而且弦 PR 正正對住我哋要找嘅 角PQR。"
+        },
+        {
+          "id": "n2-5",
+          "startSec": 24.9,
+          "endSec": 33.93,
+          "speech": "停一停考下你：根據交錯弓形的圓周角，圖中邊兩隻角會直接等於 角PQR？喺左圖點選兩隻角！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角PQR",
+          "startSec": 1.54,
+          "endSec": 2.39
+        },
+        {
+          "token": "角PSR",
+          "startSec": 4.49,
+          "endSec": 5.56
+        },
+        {
+          "token": "SP",
+          "startSec": 7.05,
+          "endSec": 7.78
+        },
+        {
+          "token": "SR",
+          "startSec": 8.04,
+          "endSec": 8.51
+        },
+        {
+          "token": "PR",
+          "startSec": 15.22,
+          "endSec": 15.6
+        },
+        {
+          "token": "三角形SPR",
+          "startSec": 17.55,
+          "endSec": 18.79
+        },
+        {
+          "token": "SP",
+          "startSec": 18.83,
+          "endSec": 19.55
+        },
+        {
+          "token": "SR",
+          "startSec": 19.94,
+          "endSec": 20.41
+        },
+        {
+          "token": "PR",
+          "startSec": 21.35,
+          "endSec": 21.77
+        },
+        {
+          "token": "角PQR",
+          "startSec": 23.39,
+          "endSec": 24.2
+        },
+        {
+          "token": "角PQR",
+          "startSec": 30.79,
+          "endSec": 31.56
+        }
+      ]
+    },
+    "clip-3-solve-spr": {
+      "audioSrc": "/audio/dse-2023-p2-q38/clip-3-solve-spr.mp3",
+      "durationSec": 29.99,
+      "audioBytes": 241332,
+      "usageCharacters": 290,
+      "cues": [
+        {
+          "id": "n3-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n3-1",
+          "startSec": 3.94,
+          "endSec": 11.18,
+          "speech": "先聚焦左邊嘅 三角形SPR：因為 SP 同 SR 係由點 S 畫落去圓嘅兩條切線，"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 11.6,
+          "endSec": 18.02,
+          "speech": "根據切線性質，SP 等於 SR，所以 三角形SPR 係等腰三角形。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 18.5,
+          "endSec": 24.11,
+          "speech": "已知頂角 角PSR 係 三十四度，用三角形內角和減完再除二，"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 24.53,
+          "endSec": 29.84,
+          "speech": "即刻計到兩隻底角，角SPR 同 角SRP，都等於 七十三度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形SPR",
+          "startSec": 5.01,
+          "endSec": 6.2
+        },
+        {
+          "token": "SP",
+          "startSec": 6.93,
+          "endSec": 7.31
+        },
+        {
+          "token": "SR",
+          "startSec": 7.53,
+          "endSec": 7.95
+        },
+        {
+          "token": "SP",
+          "startSec": 12.62,
+          "endSec": 13.35
+        },
+        {
+          "token": "SR",
+          "startSec": 13.82,
+          "endSec": 14.37
+        },
+        {
+          "token": "三角形SPR",
+          "startSec": 15.14,
+          "endSec": 16.42
+        },
+        {
+          "token": "角PSR",
+          "startSec": 19.18,
+          "endSec": 19.82
+        },
+        {
+          "token": "角SPR",
+          "startSec": 25.85,
+          "endSec": 26.92
+        },
+        {
+          "token": "角SRP",
+          "startSec": 27.13,
+          "endSec": 27.95
+        }
+      ]
+    },
+    "clip-4-glide-pqr": {
+      "audioSrc": "/audio/dse-2023-p2-q38/clip-4-glide-pqr.mp3",
+      "durationSec": 19.33,
+      "audioBytes": 156084,
+      "usageCharacters": 180,
+      "cues": [
+        {
+          "id": "n4-1",
+          "startSec": 0,
+          "endSec": 6.81,
+          "speech": "拎住計出嚟嘅 角SPR等於七十三度，我哋望住切線 SP 同輔助弦 PR。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 7.23,
+          "endSec": 13.65,
+          "speech": "留意佢對住左邊嘅弧 PR，而對面嘅 角PQR 正正對住同一條弦 PR，"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 14.07,
+          "endSec": 19.17,
+          "speech": "用交錯弓形的圓周角，將 七十三度 直接搬入去 角PQR！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角SPR",
+          "startSec": 1.02,
+          "endSec": 2.01
+        },
+        {
+          "token": "SP",
+          "startSec": 4.74,
+          "endSec": 5.16
+        },
+        {
+          "token": "PR",
+          "startSec": 6.14,
+          "endSec": 6.57
+        },
+        {
+          "token": "PR",
+          "startSec": 8.93,
+          "endSec": 9.32
+        },
+        {
+          "token": "角PQR",
+          "startSec": 10.43,
+          "endSec": 11.24
+        },
+        {
+          "token": "PR",
+          "startSec": 12.99,
+          "endSec": 13.41
+        },
+        {
+          "token": "角PQR",
+          "startSec": 18.21,
+          "endSec": 18.94
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2023-p2-q38/clip-5-final.mp3",
+      "durationSec": 27.18,
+      "audioBytes": 218868,
+      "usageCharacters": 263,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 5.91,
+          "speech": "最後拉近望實右下角嘅 三角形PQV，三條邊原本已經喺圖度！"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 6.33,
+          "endSec": 14.77,
+          "speech": "因為 R、Q、V 係一直線，外角 角PQR 係 七十三度，佢等於入面 角QPV 同 角PVQ 加埋。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 15.22,
+          "endSec": 22.03,
+          "speech": "所以將 七十三度 減走已知嘅 四十六度，即刻計到目標 角PVQ等於二十七度！"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 22.45,
+          "endSec": 27.04,
+          "speech": "甚至唔使兜去切線 TU，直接一步出答案 C，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形PQV",
+          "startSec": 2.01,
+          "endSec": 3.2
+        },
+        {
+          "token": "角PQR",
+          "startSec": 9.32,
+          "endSec": 9.96
+        },
+        {
+          "token": "角QPV",
+          "startSec": 12.14,
+          "endSec": 13.03
+        },
+        {
+          "token": "角PVQ",
+          "startSec": 13.33,
+          "endSec": 14.14
+        },
+        {
+          "token": "角PVQ",
+          "startSec": 19.79,
+          "endSec": 20.69
+        },
+        {
+          "token": "TU",
+          "startSec": 23.73,
+          "endSec": 23.99
+        }
+      ]
+    }
+  }
+}

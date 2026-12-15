@@ -1,0 +1,376 @@
+{
+  "lessonId": "dse-2025-p2-q38",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T02:59:13.532Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2025-p2-q38/clip-1-read.mp3",
+      "durationSec": 29.27,
+      "audioBytes": 235572,
+      "usageCharacters": 277,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.1,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.52,
+          "endSec": 15.36,
+          "speech": "先睇清已知：AC 係圓嘅直徑，TD 係 D 點嘅切線，仲有 角BEC等於九十六度 同 角CDT等於四十一度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 15.84,
+          "endSec": 22.77,
+          "speech": "目標係求 角CDE；但係圖入面，直徑 AC 仲未同 D 點連成直角三角形。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 23.19,
+          "endSec": 29.11,
+          "speech": "一睇到直徑 AC 配上圓周上一點 D，第一步就係要將直徑條件用出嚟！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 6.59,
+          "endSec": 7.19
+        },
+        {
+          "token": "TD",
+          "startSec": 8.21,
+          "endSec": 8.93
+        },
+        {
+          "token": "角BEC",
+          "startSec": 10.94,
+          "endSec": 11.62
+        },
+        {
+          "token": "角CDT",
+          "startSec": 13.12,
+          "endSec": 14.01
+        },
+        {
+          "token": "角CDE",
+          "startSec": 16.43,
+          "endSec": 17.2
+        },
+        {
+          "token": "AC",
+          "startSec": 19.33,
+          "endSec": 19.8
+        },
+        {
+          "token": "AC",
+          "startSec": 23.92,
+          "endSec": 24.3
+        }
+      ]
+    },
+    "clip-2-aux-ad": {
+      "audioSrc": "/audio/dse-2025-p2-q38/clip-2-aux-ad.mp3",
+      "durationSec": 29.09,
+      "audioBytes": 234132,
+      "usageCharacters": 277,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 4.8,
+          "speech": "既然 AC 係直徑，我哋由 A 畫條輔助弦去 D 連起佢。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 5.22,
+          "endSec": 10.62,
+          "speech": "連完即刻見到半圓上的圓周角：成隻 角ADC 就係直角 九十度！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 11.04,
+          "endSec": 19.64,
+          "speech": "因為目標 角CDE 同旁邊隻 角ADE 拼埋正好係直角 角ADC，所以改求 角ADE 就計到答案！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 20.12,
+          "endSec": 28.94,
+          "speech": "停一停考下你：目標已經轉入 三角形ADE，想計 角ADE，你直接喺左圖點選仲差邊兩隻角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "AC",
+          "startSec": 0.26,
+          "endSec": 0.68
+        },
+        {
+          "token": "角ADC",
+          "startSec": 8.46,
+          "endSec": 9.1
+        },
+        {
+          "token": "角CDE",
+          "startSec": 11.68,
+          "endSec": 12.41
+        },
+        {
+          "token": "角ADE",
+          "startSec": 13.39,
+          "endSec": 14.03
+        },
+        {
+          "token": "角ADC",
+          "startSec": 15.82,
+          "endSec": 16.55
+        },
+        {
+          "token": "角ADE",
+          "startSec": 17.87,
+          "endSec": 18.51
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 22.89,
+          "endSec": 23.92
+        },
+        {
+          "token": "角ADE",
+          "startSec": 25.03,
+          "endSec": 25.54
+        }
+      ]
+    },
+    "clip-3-paths": {
+      "audioSrc": "/audio/dse-2025-p2-q38/clip-3-paths.mp3",
+      "durationSec": 33.66,
+      "audioBytes": 270708,
+      "usageCharacters": 311,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 7.11,
+          "speech": "好啦，咁我哋點樣求 三角形ADE 入面嘅 角DAE 同 角AED 呢？原來兩隻都直接對接已知！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 7.53,
+          "endSec": 13.22,
+          "speech": "先睇第一隻 角DAE：對住切線 TD 同弦 CD 嘅交錯弓形，"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 13.64,
+          "endSec": 19.98,
+          "speech": "用交錯弓形的圓周角，角DAE 就正正等於右邊已知嘅 角CDT！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 20.44,
+          "endSec": 26.57,
+          "speech": "再睇第二隻 角AED：弦 AC 同 BD 相交於點 E，用對頂角，"
+        },
+        {
+          "id": "n3-5",
+          "startSec": 26.99,
+          "endSec": 33.49,
+          "speech": "角AED 就直接等於下面已知嘅 角BEC！成條解題路線完全接通。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ADE",
+          "startSec": 0.98,
+          "endSec": 2.05
+        },
+        {
+          "token": "角DAE",
+          "startSec": 2.65,
+          "endSec": 3.37
+        },
+        {
+          "token": "角AED",
+          "startSec": 3.5,
+          "endSec": 4.31
+        },
+        {
+          "token": "角DAE",
+          "startSec": 8.17,
+          "endSec": 8.98
+        },
+        {
+          "token": "TD",
+          "startSec": 10.26,
+          "endSec": 10.64
+        },
+        {
+          "token": "CD",
+          "startSec": 11.16,
+          "endSec": 11.67
+        },
+        {
+          "token": "角DAE",
+          "startSec": 15.44,
+          "endSec": 16.59
+        },
+        {
+          "token": "角CDT",
+          "startSec": 18.85,
+          "endSec": 19.74
+        },
+        {
+          "token": "角AED",
+          "startSec": 21.13,
+          "endSec": 22.07
+        },
+        {
+          "token": "AC",
+          "startSec": 22.62,
+          "endSec": 23.09
+        },
+        {
+          "token": "BD",
+          "startSec": 23.39,
+          "endSec": 24.03
+        },
+        {
+          "token": "角AED",
+          "startSec": 27.03,
+          "endSec": 27.75
+        },
+        {
+          "token": "角BEC",
+          "startSec": 29.85,
+          "endSec": 30.66
+        }
+      ]
+    },
+    "clip-4-solve-ade": {
+      "audioSrc": "/audio/dse-2025-p2-q38/clip-4-solve-ade.mp3",
+      "durationSec": 28.48,
+      "audioBytes": 229236,
+      "usageCharacters": 292,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.82,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.24,
+          "endSec": 9.94,
+          "speech": "第一步，由交錯弓形的圓周角，將右邊嘅 四十一度 搬過去 角DAE。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 10.36,
+          "endSec": 15.97,
+          "speech": "第二步，由對頂角，將下面嘅 九十六度 直接搬上去 角AED。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 16.45,
+          "endSec": 21.17,
+          "speech": "而家望實 三角形ADE，三隻內角加埋等於 一百八十度："
+        },
+        {
+          "id": "n4-4",
+          "startSec": 21.59,
+          "endSec": 28.31,
+          "speech": "一百八十度 減 九十六度 再減 四十一度，順利算出 角ADE等於四十三度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角DAE",
+          "startSec": 9.24,
+          "endSec": 9.75
+        },
+        {
+          "token": "角AED",
+          "startSec": 14.97,
+          "endSec": 15.73
+        },
+        {
+          "token": "三角形ADE",
+          "startSec": 17.09,
+          "endSec": 18.07
+        },
+        {
+          "token": "角ADE",
+          "startSec": 25.85,
+          "endSec": 26.58
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2025-p2-q38/clip-5-final.mp3",
+      "durationSec": 21.85,
+      "audioBytes": 176244,
+      "usageCharacters": 217,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 4.42,
+          "speech": "最後拉近望實直角 三角形ADC，準備做埋最後一步。"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 4.84,
+          "endSec": 10.83,
+          "speech": "因為 AC 係直徑，由半圓上的圓周角，成隻 角ADC 等於 九十度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 11.25,
+          "endSec": 19.26,
+          "speech": "用 九十度 減走剛才計到嘅 角ADE等於四十三度，即刻得到目標 角CDE等於四十七度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 19.72,
+          "endSec": 21.71,
+          "speech": "答案就係 A，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ADC",
+          "startSec": 1.41,
+          "endSec": 2.47
+        },
+        {
+          "token": "AC",
+          "startSec": 5.05,
+          "endSec": 5.48
+        },
+        {
+          "token": "角ADC",
+          "startSec": 8.97,
+          "endSec": 9.61
+        },
+        {
+          "token": "角ADE",
+          "startSec": 13.68,
+          "endSec": 14.37
+        },
+        {
+          "token": "角CDE",
+          "startSec": 17.1,
+          "endSec": 17.86
+        }
+      ]
+    }
+  }
+}

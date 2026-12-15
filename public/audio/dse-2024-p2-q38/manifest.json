@@ -1,0 +1,344 @@
+{
+  "lessonId": "dse-2024-p2-q38",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T03:01:45.212Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2024-p2-q38/clip-1-read.mp3",
+      "durationSec": 24.7,
+      "audioBytes": 198996,
+      "usageCharacters": 215,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.82,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 6.24,
+          "endSec": 16.38,
+          "speech": "先睇已知：切線 TA 夾出 角DAT等於五十五度，仲有 角ACB等於四十三度 同 角CPD等於二十九度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 16.84,
+          "endSec": 24.55,
+          "speech": "目標係右邊嘅 角CBE，暫時同切線 TA 仲有左邊點 P 都未接通，點樣搭橋過去？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "TA",
+          "startSec": 7.78,
+          "endSec": 8.37
+        },
+        {
+          "token": "角DAT",
+          "startSec": 8.97,
+          "endSec": 9.7
+        },
+        {
+          "token": "角ACB",
+          "startSec": 11.62,
+          "endSec": 12.43
+        },
+        {
+          "token": "角CPD",
+          "startSec": 13.88,
+          "endSec": 14.9
+        },
+        {
+          "token": "角CBE",
+          "startSec": 17.91,
+          "endSec": 18.59
+        },
+        {
+          "token": "TA",
+          "startSec": 20.3,
+          "endSec": 20.6
+        }
+      ]
+    },
+    "clip-2-aux-cd": {
+      "audioSrc": "/audio/dse-2024-p2-q38/clip-2-aux-cd.mp3",
+      "durationSec": 35.96,
+      "audioBytes": 289140,
+      "usageCharacters": 325,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 6.73,
+          "speech": "圓上面四點 B、C、D、E：我哋先畫條輔助弦 CD 連起佢。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 7.15,
+          "endSec": 12.25,
+          "speech": "BCDE 即刻成為圓內接四邊形，而 ED 延長去到點 P。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 12.67,
+          "endSec": 17.94,
+          "speech": "用圓內接四邊形外角，目標 角CBE 等於外角 角PDC！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 18.43,
+          "endSec": 25.67,
+          "speech": "目標一搬入 三角形PCD，已經有 角CPD等於二十九度，只要計到 角PCD 就搞掂。"
+        },
+        {
+          "id": "n2-5",
+          "startSec": 26.09,
+          "endSec": 35.8,
+          "speech": "停一停考下你：望實直線 BCP 上嘅點 C，你直接喺左圖點選同 角PCD 拼成 一百八十度 嘅另外兩隻角！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "CD",
+          "startSec": 5.33,
+          "endSec": 5.8
+        },
+        {
+          "token": "BC",
+          "startSec": 7.19,
+          "endSec": 7.4
+        },
+        {
+          "token": "DE",
+          "startSec": 7.4,
+          "endSec": 7.66
+        },
+        {
+          "token": "ED",
+          "startSec": 10.13,
+          "endSec": 10.86
+        },
+        {
+          "token": "角CBE",
+          "startSec": 15.27,
+          "endSec": 16.08
+        },
+        {
+          "token": "角PDC",
+          "startSec": 17.02,
+          "endSec": 17.7
+        },
+        {
+          "token": "三角形PCD",
+          "startSec": 19.32,
+          "endSec": 20.35
+        },
+        {
+          "token": "角CPD",
+          "startSec": 21.33,
+          "endSec": 22.01
+        },
+        {
+          "token": "角PCD",
+          "startSec": 24.32,
+          "endSec": 25
+        },
+        {
+          "token": "BC",
+          "startSec": 28.52,
+          "endSec": 28.94
+        },
+        {
+          "token": "角PCD",
+          "startSec": 31.97,
+          "endSec": 32.95
+        }
+      ]
+    },
+    "clip-3-alt-seg": {
+      "audioSrc": "/audio/dse-2024-p2-q38/clip-3-alt-seg.mp3",
+      "durationSec": 25.56,
+      "audioBytes": 205908,
+      "usageCharacters": 257,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 4.34,
+          "speech": "好啦，而家全題只差中間呢隻角ACD，咁我哋點樣求佢呢？"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 4.76,
+          "endSec": 9.47,
+          "speech": "記唔記得我哋仲未用過右上角條切線 TA 同埋已知 角DAT？"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 9.89,
+          "endSec": 18.49,
+          "speech": "望實切線 TA 同弦 A D 夾出嘅 角DAT，佢對住弧 AED 另一邊嘅圓周角，正正就係 角ACD！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 18.97,
+          "endSec": 25.39,
+          "speech": "由交錯弓形的圓周角，角ACD 等於 角DAT，成條逆推路線完全打通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACD",
+          "startSec": 2.09,
+          "endSec": 2.77
+        },
+        {
+          "token": "TA",
+          "startSec": 7.32,
+          "endSec": 7.74
+        },
+        {
+          "token": "角DAT",
+          "startSec": 8.64,
+          "endSec": 9.19
+        },
+        {
+          "token": "TA",
+          "startSec": 10.49,
+          "endSec": 10.87
+        },
+        {
+          "token": "角DAT",
+          "startSec": 12.62,
+          "endSec": 13.35
+        },
+        {
+          "token": "AE",
+          "startSec": 14.71,
+          "endSec": 15.23
+        },
+        {
+          "token": "角ACD",
+          "startSec": 17.66,
+          "endSec": 18.34
+        },
+        {
+          "token": "角ACD",
+          "startSec": 20.8,
+          "endSec": 21.78
+        },
+        {
+          "token": "角DAT",
+          "startSec": 22.13,
+          "endSec": 22.77
+        }
+      ]
+    },
+    "clip-4-solve-pcd": {
+      "audioSrc": "/audio/dse-2024-p2-q38/clip-4-solve-pcd.mp3",
+      "durationSec": 27.4,
+      "audioBytes": 220596,
+      "usageCharacters": 281,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.44,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.86,
+          "endSec": 12.16,
+          "speech": "第一步，用交錯弓形的圓周角，將切線夾角 五十五度 搬落去，即得 角ACD等於五十五度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 12.63,
+          "endSec": 18.84,
+          "speech": "第二步，望實底部一直線 BCP，點 C 上面三隻角加埋等於 一百八十度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 19.26,
+          "endSec": 27.26,
+          "speech": "用直線上的鄰角：一百八十度 減 四十三度 再減 五十五度，順利計出 角PCD等於八十二度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACD",
+          "startSec": 10.09,
+          "endSec": 10.86
+        },
+        {
+          "token": "BC",
+          "startSec": 14.55,
+          "endSec": 15.06
+        },
+        {
+          "token": "角PCD",
+          "startSec": 25.23,
+          "endSec": 25.91
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2024-p2-q38/clip-5-final.mp3",
+      "durationSec": 26.5,
+      "audioBytes": 213396,
+      "usageCharacters": 268,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 6.73,
+          "speech": "最後一步，集中望實左邊嘅 三角形PCD：入面已經有 八十二度 同 二十九度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 7.15,
+          "endSec": 15.15,
+          "speech": "用三角形內角和，一百八十度 減 八十二度 再減 二十九度，即刻計到外角 角PDC等於六十九度！"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 15.62,
+          "endSec": 21.44,
+          "speech": "再由圓內接四邊形外角，將 六十九度 搬回右邊目標角 角CBE。"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 21.86,
+          "endSec": 26.36,
+          "speech": "所以 角CBE等於六十九度，答案係 B，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形PCD",
+          "startSec": 2.35,
+          "endSec": 3.5
+        },
+        {
+          "token": "角PDC",
+          "startSec": 13.12,
+          "endSec": 13.76
+        },
+        {
+          "token": "角CBE",
+          "startSec": 20.48,
+          "endSec": 21.21
+        },
+        {
+          "token": "角CBE",
+          "startSec": 22.12,
+          "endSec": 22.76
+        }
+      ]
+    }
+  }
+}

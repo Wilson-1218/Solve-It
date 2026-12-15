@@ -11,6 +11,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { assertNoAvoidedTtsWords } from "../lib/motion/cantonese-tts-lexicon.ts";
 import { MOTION_2026_P2_Q38 } from "../lib/motion/clips-2026-p2-q38.ts";
 
 const DEFAULT_ENDPOINT = process.env.MINIMAX_API_ENDPOINT || "https://api.minimax.io/v1/t2a_v2";
@@ -246,6 +247,15 @@ async function main() {
   if (targetClips.length === 0) {
     console.error(`No clip matched --clip=${opts.clip}`);
     process.exit(1);
+  }
+
+  // Preflight check: refuse to spend TTS quota if any cue contains avoided Cantonese words
+  for (const clip of targetClips) {
+    for (const cue of clip.narration) {
+      assertNoAvoidedTtsWords(cue.text, `${clip.id}/${cue.id} (text)`);
+      const spoken = cue.speech ? cue.speech.trim() : normalizeCantoneseMathSpeech(cue.text);
+      assertNoAvoidedTtsWords(spoken, `${clip.id}/${cue.id} (speech)`);
+    }
   }
 
   let totalChars = 0;

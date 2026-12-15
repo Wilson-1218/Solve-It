@@ -102,3 +102,32 @@ test("MOTION_2026_P2_Q38 has pre-rendered MiniMax Cantonese MP3 files for every 
   }
 });
 
+test("Cantonese TTS avoid-word lexicon flags 搵/揾/返 and MOTION_2026_P2_Q38 has zero violations", async () => {
+  const {
+    CANTONESE_TTS_AVOID_WORDS,
+    assertNoAvoidedTtsWords,
+    auditLessonTtsLexicon,
+    findAvoidedTtsWords,
+  } = await import("../lib/motion/cantonese-tts-lexicon.ts");
+
+  const avoidedWords = CANTONESE_TTS_AVOID_WORDS.map((e) => e.word);
+  assert.ok(avoidedWords.includes("搵"), "Lexicon must include 搵");
+  assert.ok(avoidedWords.includes("返"), "Lexicon must include 返");
+
+  const sampleHits = findAvoidedTtsWords("改搵 ∠ACB 再搬返去，唔好用揾");
+  assert.deepEqual(
+    sampleHits.map((h) => h.matched),
+    ["搵", "返", "揾"],
+  );
+  assert.throws(() => assertNoAvoidedTtsWords("點搵呢隻角", "unit-test"), /搵/);
+  assert.throws(() => assertNoAvoidedTtsWords("搬返去", "unit-test"), /返/);
+
+  const issues = auditLessonTtsLexicon(MOTION_2026_P2_Q38);
+  assert.deepEqual(
+    issues,
+    [],
+    `Found avoided Cantonese TTS words in Q38 narration: ${JSON.stringify(issues)}`,
+  );
+});
+
+

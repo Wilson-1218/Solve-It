@@ -3,111 +3,111 @@
   "model": "speech-2.8-hd",
   "voiceId": "Cantonese_ProfessionalHost（F)",
   "speed": 1,
-  "generatedAt": "2026-12-14T19:34:01.177Z",
+  "generatedAt": "2026-12-15T02:09:31.535Z",
   "clips": {
     "clip-1-read": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-1-read.mp3",
-      "durationSec": 20.38,
-      "audioBytes": 164436,
+      "durationSec": 20.2,
+      "audioBytes": 162996,
       "usageCharacters": 203,
       "cues": [
         {
           "id": "n1-0",
           "startSec": 0,
-          "endSec": 5.1,
-          "speech": "今題分兩半做：我哋先做逆推，由目標倒推搵解題路線。"
+          "endSec": 5.23,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
         },
         {
           "id": "n1-1",
-          "startSec": 5.52,
-          "endSec": 10.92,
+          "startSec": 5.65,
+          "endSec": 10.96,
           "speech": "先睇清已知：AB 平行切線 TC，仲有 八十五度 同 二十三度。"
         },
         {
           "id": "n1-2",
-          "startSec": 11.34,
-          "endSec": 14.87,
+          "startSec": 11.38,
+          "endSec": 14.69,
           "speech": "目標係 角ADE；因為點 E 喺 BD 上面，"
         },
         {
           "id": "n1-3",
-          "startSec": 15.29,
-          "endSec": 20.21,
+          "startSec": 15.11,
+          "endSec": 20.04,
           "speech": "所以 角ADE 伸長睇，就係對住弧 AB 嘅圓周角 角ADB。"
         }
       ],
       "mentions": [
         {
           "token": "AB",
-          "startSec": 6.63,
-          "endSec": 7.31
+          "startSec": 6.67,
+          "endSec": 7.23
         },
         {
           "token": "TC",
-          "startSec": 8.12,
-          "endSec": 8.42
+          "startSec": 7.95,
+          "endSec": 8.29
         },
         {
           "token": "角ADE",
-          "startSec": 11.77,
-          "endSec": 12.45
+          "startSec": 11.81,
+          "endSec": 12.4
         },
         {
           "token": "BD",
-          "startSec": 13.95,
-          "endSec": 14.29
+          "startSec": 13.81,
+          "endSec": 14.15
         },
         {
           "token": "角ADE",
-          "startSec": 15.59,
-          "endSec": 16.27
+          "startSec": 15.37,
+          "endSec": 16.05
         },
         {
           "token": "AB",
-          "startSec": 18.02,
-          "endSec": 18.49
+          "startSec": 17.89,
+          "endSec": 18.31
         },
         {
           "token": "角ADB",
-          "startSec": 19.25,
-          "endSec": 19.98
+          "startSec": 19.08,
+          "endSec": 19.81
         }
       ]
     },
     "clip-2-aux-bc": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-2-aux-bc.mp3",
-      "durationSec": 28.76,
-      "audioBytes": 231540,
+      "durationSec": 28.69,
+      "audioBytes": 230964,
       "usageCharacters": 278,
       "cues": [
         {
           "id": "n2-1",
           "startSec": 0,
-          "endSec": 3.6,
+          "endSec": 3.73,
           "speech": "但 角ADB 暫時未連過去條切線 TC，點算？"
         },
         {
           "id": "n2-2",
-          "startSec": 4.02,
-          "endSec": 8.74,
+          "startSec": 4.15,
+          "endSec": 8.49,
           "speech": "既然 C 係切點，我哋由 B 畫條輔助弦去 C 連起佢。"
         },
         {
           "id": "n2-3",
-          "startSec": 9.16,
-          "endSec": 14.26,
+          "startSec": 8.91,
+          "endSec": 14.22,
           "speech": "畫完即刻見到：角ADB 同 角ACB 對住同一條弧 AB，"
         },
         {
           "id": "n2-4",
-          "startSec": 14.68,
-          "endSec": 19.31,
-          "speech": "用同弓形內的圓周角，改搵 角ACB 就等於答案！"
+          "startSec": 14.64,
+          "endSec": 18.84,
+          "speech": "用同弓形內的圓周角，改求 角ACB 就等於答案！"
         },
         {
           "id": "n2-5",
-          "startSec": 19.8,
-          "endSec": 28.61,
+          "startSec": 19.33,
+          "endSec": 28.53,
           "speech": "停一停考下你：目標已經搬入 三角形ABC，想計頂角 角ACB，你直接喺左圖點選仲差邊兩隻角？"
         }
       ],
@@ -115,274 +115,274 @@
         {
           "token": "角ADB",
           "startSec": 0.13,
-          "endSec": 0.68
+          "endSec": 0.77
         },
         {
           "token": "TC",
-          "startSec": 2.43,
-          "endSec": 2.77
+          "startSec": 2.56,
+          "endSec": 2.86
         },
         {
           "token": "角ADB",
-          "startSec": 10.23,
-          "endSec": 11.25
+          "startSec": 9.97,
+          "endSec": 10.95
         },
         {
           "token": "角ACB",
-          "startSec": 11.55,
-          "endSec": 12.36
+          "startSec": 11.3,
+          "endSec": 12.19
         },
         {
           "token": "AB",
-          "startSec": 13.6,
-          "endSec": 14.03
+          "startSec": 13.47,
+          "endSec": 13.9
         },
         {
           "token": "角ACB",
-          "startSec": 17.29,
-          "endSec": 18.14
+          "startSec": 17.03,
+          "endSec": 17.75
         },
         {
           "token": "三角形ABC",
-          "startSec": 22.31,
-          "endSec": 23.42
+          "startSec": 22.19,
+          "endSec": 23.34
         },
         {
           "token": "角ACB",
-          "startSec": 24.75,
-          "endSec": 25.51
+          "startSec": 24.66,
+          "endSec": 25.3
         }
       ]
     },
     "clip-3-paths": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-3-paths.mp3",
-      "durationSec": 24.77,
-      "audioBytes": 199572,
+      "durationSec": 24.98,
+      "audioBytes": 201300,
       "usageCharacters": 256,
       "cues": [
         {
           "id": "n3-1",
           "startSec": 0,
-          "endSec": 4.11,
-          "speech": "好啦，咁我哋點樣搵呢兩隻角呢？原來兩隻都指去同一個位。"
+          "endSec": 4.42,
+          "speech": "好啦，咁我哋點樣求呢兩隻角呢？原來兩隻都指去同一個位。"
         },
         {
           "id": "n3-2",
-          "startSec": 4.53,
-          "endSec": 10.36,
+          "startSec": 4.84,
+          "endSec": 10.15,
           "speech": "先睇第一隻：由 AB平行TC，沿截線 AC 望 Z 字形內錯角，"
         },
         {
           "id": "n3-3",
-          "startSec": 10.78,
-          "endSec": 14.51,
+          "startSec": 10.57,
+          "endSec": 14.6,
           "speech": "角BAC 就等於下面切線夾出嚟嘅 角TCE。"
         },
         {
           "id": "n3-4",
-          "startSec": 14.97,
-          "endSec": 19.99,
-          "speech": "跟住睇埋 角ABC：對返切線 TC 同弦 AC 嘅交錯弓形，"
+          "startSec": 15.08,
+          "endSec": 20.31,
+          "speech": "跟住睇埋 角ABC：對住切線 TC 同弦 AC 嘅交錯弓形，"
         },
         {
           "id": "n3-5",
-          "startSec": 20.41,
-          "endSec": 24.62,
+          "startSec": 20.73,
+          "endSec": 24.84,
           "speech": "佢又係等於 角TCE！只要集中計到 角TCE 就搞掂。"
         }
       ],
       "mentions": [
         {
           "token": "AB平行TC",
-          "startSec": 5.77,
-          "endSec": 7.01
+          "startSec": 5.99,
+          "endSec": 7.05
         },
         {
           "token": "AC",
-          "startSec": 7.91,
-          "endSec": 8.37
+          "startSec": 7.99,
+          "endSec": 8.46
         },
         {
           "token": "角BAC",
-          "startSec": 10.82,
-          "endSec": 11.33
+          "startSec": 10.61,
+          "endSec": 11.25
         },
         {
           "token": "角TCE",
-          "startSec": 13.46,
-          "endSec": 14.23
+          "startSec": 13.6,
+          "endSec": 14.32
         },
         {
           "token": "角ABC",
-          "startSec": 15.48,
-          "endSec": 16.12
+          "startSec": 15.59,
+          "endSec": 16.27
         },
         {
           "token": "TC",
-          "startSec": 17.32,
-          "endSec": 17.66
+          "startSec": 17.6,
+          "endSec": 17.94
         },
         {
           "token": "AC",
-          "startSec": 18.26,
-          "endSec": 18.73
+          "startSec": 18.54,
+          "endSec": 19.01
         },
         {
           "token": "角TCE",
-          "startSec": 21.01,
-          "endSec": 21.73
+          "startSec": 21.41,
+          "endSec": 22.05
         },
         {
           "token": "角TCE",
-          "startSec": 23.23,
-          "endSec": 23.87
+          "startSec": 23.5,
+          "endSec": 24.14
         }
       ]
     },
     "clip-4-solve-cet": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-4-solve-cet.mp3",
-      "durationSec": 26.17,
-      "audioBytes": 210804,
+      "durationSec": 25.24,
+      "audioBytes": 203316,
       "usageCharacters": 262,
       "cues": [
         {
           "id": "n4-0",
           "startSec": 0,
-          "endSec": 3.91,
-          "speech": "路線搵齊啦！而家正式進入順推，開始動手計數。"
+          "endSec": 3.31,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
         },
         {
           "id": "n4-1",
-          "startSec": 4.33,
-          "endSec": 8.82,
+          "startSec": 3.73,
+          "endSec": 8.15,
           "speech": "暫時唔理上面啲線，集中望實右下角 三角形CET。"
         },
         {
           "id": "n4-2",
-          "startSec": 9.24,
-          "endSec": 13.36,
+          "startSec": 8.57,
+          "endSec": 12.78,
           "speech": "A、E、C 係一直線，用直線上的鄰角："
         },
         {
           "id": "n4-3",
-          "startSec": 13.78,
-          "endSec": 19.31,
+          "startSec": 13.2,
+          "endSec": 18.51,
           "speech": "一百八十度 減 八十五度，即刻得到入面呢隻 角CET等於九十五度。"
         },
         {
           "id": "n4-4",
-          "startSec": 19.8,
-          "endSec": 26,
+          "startSec": 18.97,
+          "endSec": 25.09,
           "speech": "再用三角形內角和減走埋 二十三度，順利算出 角TCE等於六十二度。"
         }
       ],
       "mentions": [
         {
           "token": "三角形CET",
-          "startSec": 7.4,
-          "endSec": 8.59
+          "startSec": 6.81,
+          "endSec": 7.91
         },
         {
           "token": "角CET",
-          "startSec": 17.06,
-          "endSec": 17.87
+          "startSec": 16.35,
+          "endSec": 17.12
         },
         {
           "token": "角TCE",
-          "startSec": 23.89,
-          "endSec": 24.66
+          "startSec": 22.98,
+          "endSec": 23.75
         }
       ]
     },
     "clip-5-glide-62": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-5-glide-62.mp3",
-      "durationSec": 15.91,
-      "audioBytes": 128724,
-      "usageCharacters": 161,
+      "durationSec": 15.41,
+      "audioBytes": 124692,
+      "usageCharacters": 159,
       "cues": [
         {
           "id": "n5-1",
           "startSec": 0,
-          "endSec": 4.59,
-          "speech": "拎住呢個 六十二度，我哋一步一步搬返入去 三角形ABC："
+          "endSec": 4.46,
+          "speech": "拎住呢個 六十二度，我哋一步一步搬入去 三角形ABC："
         },
         {
           "id": "n5-2",
-          "startSec": 5.01,
-          "endSec": 10.03,
+          "startSec": 4.88,
+          "endSec": 9.6,
           "speech": "第一，靠平行線內錯角，將 六十二度 搬上去 角BAC。"
         },
         {
           "id": "n5-3",
-          "startSec": 10.45,
-          "endSec": 15.76,
+          "startSec": 10.02,
+          "endSec": 15.25,
           "speech": "第二，靠交錯弓形的圓周角，將 六十二度 再搬過去 角ABC！"
         }
       ],
       "mentions": [
         {
           "token": "三角形ABC",
-          "startSec": 3.16,
-          "endSec": 4.35
+          "startSec": 2.99,
+          "endSec": 4.22
         },
         {
           "token": "角BAC",
-          "startSec": 8.94,
-          "endSec": 9.7
+          "startSec": 8.55,
+          "endSec": 9.36
         },
         {
           "token": "角ABC",
-          "startSec": 14.76,
-          "endSec": 15.49
+          "startSec": 14.37,
+          "endSec": 15.01
         }
       ]
     },
     "clip-6-final": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-6-final.mp3",
-      "durationSec": 19.87,
-      "audioBytes": 160404,
-      "usageCharacters": 207,
+      "durationSec": 19.04,
+      "audioBytes": 153780,
+      "usageCharacters": 205,
       "cues": [
         {
           "id": "n6-1",
           "startSec": 0,
-          "endSec": 4.67,
+          "endSec": 4.63,
           "speech": "最後望實 三角形ABC，三隻角加埋等於 一百八十度："
         },
         {
           "id": "n6-2",
-          "startSec": 5.09,
-          "endSec": 11.21,
+          "startSec": 5.05,
+          "endSec": 10.96,
           "speech": "一百八十度 減 六十二度 再減 六十二度，即得頂角 角ACB等於五十六度。"
         },
         {
           "id": "n6-3",
-          "startSec": 11.63,
-          "endSec": 17.17,
-          "speech": "再由一開始嘅同弓形內的圓周角，將 五十六度 搬返去 角ADE，"
+          "startSec": 11.38,
+          "endSec": 16.65,
+          "speech": "再由一開始嘅同弓形內的圓周角，將 五十六度 搬回 角ADE，"
         },
         {
           "id": "n6-4",
-          "startSec": 17.59,
-          "endSec": 19.7,
+          "startSec": 17.07,
+          "endSec": 18.89,
           "speech": "答案就係 B，成題解完！"
         }
       ],
       "mentions": [
         {
           "token": "三角形ABC",
-          "startSec": 0.64,
+          "startSec": 0.6,
           "endSec": 1.71
         },
         {
           "token": "角ACB",
-          "startSec": 9.1,
-          "endSec": 9.83
+          "startSec": 9.01,
+          "endSec": 9.7
         },
         {
           "token": "角ADE",
-          "startSec": 16.16,
-          "endSec": 16.84
+          "startSec": 15.73,
+          "endSec": 16.58
         }
       ]
     }

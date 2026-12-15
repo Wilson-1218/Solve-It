@@ -48,3 +48,7 @@
 18. **右側公式卡公整數學格式（分行、`=` 對齊與放大字體）**：
     - **字體與行距**：右側公式卡與步驟總覽採擴大數學字級（右欄 `text-[15px]` 配 `.cinema-formula .katex { font-size: 1.08em; line-height: 1.45; }`，約 `16.2px`）並於 `.mtable td` 留上下 `2px` 間距，確保分數與上下標清晰不擁擠。
     - **自動分行與 KaTeX `\begin{aligned}` 對齊 `=`**：右側欄與總覽呼叫 `formatCinemaFormulaLines(raw, { alignEquals: true })`：(a) 遇到連續 2 個以上箭頭（`\implies`/`\Longrightarrow`/`\Longleftarrow`）、頂層逗號／分號分隔之獨立等式（如 `$k = 12,\; XY = 13(12) = 156\,\mathrm{cm}$`）、或含分數／3 個等號以上之連等式（如 `Area(△EDC) = ... = ... = 225 cm²`），自動拆成逐行推導；(b) 將連續單一等式或連等式自動包入 KaTeX `\begin{aligned}` 對齊 `&=`（若多行 `maxLhs + maxRhs > 26` 視覺字元則自動退回左對齊分行以防向右溢位）；(c) 編寫題目 `formula` 時一律保持純數學式 `$...$`（將中文解釋放 `subtitle`），以利共用引擎自動完美分行對齊。
+19. **粵語配音避免使用字庫（`/play` MiniMax Speech 2.8 HD `Chinese,Yue`）**：
+    - 單一來源：[`CANTONESE_TTS_AVOID_WORDS`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts)（目前禁字：**`搵`／`揾`** ➔ 改用「找／求／計／齊晒」；**`返`** ➔ 改用「回／對住／入去／望住」）。
+    - 撰寫微電影旁白（`narration[].text` 與 `narration[].speech`）時一律避開字庫內字詞；[`generate-motion-audio.mjs`](file:///home/antigravity/Wilson-1218/Solve-It/scripts/generate-motion-audio.mjs) 合成前與 [`motion-engine.test.mjs`](file:///home/antigravity/Wilson-1218/Solve-It/tests/motion-engine.test.mjs) 均會自動攔截，後續若試聽再發現發音不準字詞，直接追加進該字庫即可全站自動把關。
+

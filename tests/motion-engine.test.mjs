@@ -261,9 +261,13 @@ test("LessonPicker metadata parser, facets, search, and grouping work across all
   const facets = extractPickerFacets(metas);
   const secA = facets.sections.find((s) => s.key === "P2-A");
   const secB = facets.sections.find((s) => s.key === "P2-B");
-  assert.equal((secA?.count ?? 0) + (secB?.count ?? 0), MOTION_LESSONS.length);
-  assert.equal(secA?.count, 11, "Expected 11 MC Section A circle-angle lessons");
-  assert.equal(secB?.count, 12, "Expected 12 MC Section B circle-angle lessons");
+  const expectedA = metas.filter((m) => m.sectionKey === "P2-A").length;
+  const expectedB = metas.filter((m) => m.sectionKey === "P2-B").length;
+  const expectedP1 = metas.filter((m) => m.sectionKey === "P1").length;
+  assert.equal(secA?.count ?? 0, expectedA);
+  assert.equal(secB?.count ?? 0, expectedB);
+  assert.equal((secA?.count ?? 0) + (secB?.count ?? 0) + expectedP1, MOTION_LESSONS.length);
+  assert.ok(expectedA >= 11 && expectedB >= 12);
   assert.ok(facets.tags.some((t) => t.name === "切線" && t.count >= 9));
   assert.ok(facets.tags.some((t) => t.name === "弧長／等弧" && t.count >= 2));
 

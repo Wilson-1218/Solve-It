@@ -148,6 +148,7 @@
    - **通用規格**：
      - 從 `lib/bank/all-questions.json` 提取真實題幹、選項、答案與 `baseOps`，填妥 `stemSegmentsEn`、`stemSegmentsZh`、`givenHighlights`；
      - 採「先逆推（`phase: "setup"`）➔ 後順推（`phase: "solve"`）」4–6 段結構，上半場零數值劇透；至少 1 處互動停頓（優先 `kind: "pick-angles"`，旁白讀出問題且對齊 `askAt`）；
+     - **防桌面右側欄溢位**：每段旁白精簡控制在 **3–5 句**、每段公式 **1–2 條**，確保 `1280×712` 桌面右側 `aside` 零垂直捲軸（`asideScroll <= asideClient`）；
      - 嚴守避用字庫（禁 `搵`/`揾`/`返`）、考評局術語（禁「弦切角」、「鄰補角」）、幾何點串逐字空格、SVG 0 中文；
      - 執行 `node scripts/generate-motion-audio.mjs --file=lib/motion/lessons/q-<id>.ts` 合成 `Cantonese_ProfessionalHost（F)` (`1.0x`) MP3 並依 `manifest.json` 精準對齊，最後跑 `npx tsc --noEmit` 確認無誤再回報。
 

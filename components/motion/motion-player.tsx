@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  List,
   Pause,
   PenTool,
   Play,
@@ -106,7 +107,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
   const [askAiOpen, setAskAiOpen] = useState(false);
   const [stemLang, setStemLang] = useState<"en-q-zh-exp" | "zh-HK">("en-q-zh-exp");
   const [mobileStemOpen, setMobileStemOpen] = useState(true);
-  const [mobileTranscriptOpen, setMobileTranscriptOpen] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
   // Isolated student draft sketch state (strictly hidden whenever animation plays)
   const [sketchMode, setSketchMode] = useState(false);
@@ -676,11 +677,38 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     lesson.choices.every((c) => c.text.replace(/[\$\\{}\s]/g, "").length <= 10);
   const latestFormula =
     revealedFormulas.length > 0 ? revealedFormulas[revealedFormulas.length - 1] : null;
-  const showMobileTheoremPill = Boolean(
-    activeTheorem &&
-      !showTryFirstCard &&
-      (!latestFormula || latestFormula.reasonZh !== activeTheorem.zh),
+  const mobilePreferTheorem = Boolean(
+    activeTheorem && (!latestFormula || activeTheorem.start > latestFormula.at),
   );
+  const mobileCheckpointUnsolved = Boolean(
+    showCheckpointCard && activeCheckpoint && !solvedCheckpoints[activeCheckpoint.id],
+  );
+  const mobileCanAdvanceNext = Boolean(
+    (showStepPausePrompt ||
+      (showCheckpointCard && activeCheckpoint && solvedCheckpoints[activeCheckpoint.id])) &&
+      clipIndex + 1 < lesson.clips.length,
+  );
+  const handleScrub = (nextT: number) => {
+    audioRef.current?.pause();
+    setIsPlaying(false);
+    setSketchMode(false);
+    setHasStartedPlayback(true);
+    setPausedCheckpointId(null);
+    setPausedClipEndIdx(null);
+    globalTimeRef.current = nextT;
+    setGlobalTime(nextT);
+  };
+  const handleMobilePrimaryAction = () => {
+    if (mobileCheckpointUnsolved) return;
+    if (mobileCanAdvanceNext) {
+      jumpToClip(clipIndex + 1, true);
+      return;
+    }
+    togglePlay();
+  };
+  const cycleSpeed = () => {
+    setSpeed((prev) => (prev === 1 ? 1.25 : prev === 1.25 ? 0.75 : 1));
+  };
 
   return (
     <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col bg-slate-950 text-slate-100 lg:overflow-hidden">
@@ -867,7 +895,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
       </section>
 
       {/* ── Main Cinema Stage: Stacked Portrait Mobile (< lg) / Split Desktop (lg+) ── */}
-      <main className="flex min-h-0 flex-1 flex-col gap-2 px-2 pt-1.5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:flex-row lg:gap-3 lg:p-2.5">
+      <main className="flex min-h-0 flex-1 flex-col gap-2 px-2 pt-1.5 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:flex-row lg:gap-3 lg:p-2.5">
         <div className="h-[245px] w-full shrink-0 sm:h-[300px] lg:h-auto lg:min-h-0 lg:min-w-0 lg:flex-1">
           <MotionStage
             scene={scene}
@@ -880,12 +908,341 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
           />
         </div>
 
-        {/* Companion Console Card: Compact Bottom Panel on Mobile (< lg) / Integrated Right Sidebar on Desktop (lg+) */}
+        {/* ── Mobile Portrait Fixed-Height Dock (< lg): ZERO layout shift, always above iOS Safari bar ── */}
+        <section
+          data-testid="mobile-fixed-dock"
+          aria-label="流動版播放與對白面板"
+          className="flex h-[188px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/95 p-2.5 lg:hidden"
+        >
+          {/* Fixed-height Content Slot (96px): never expands or shrinks */}
+          <div className="h-[96px] shrink-0 overflow-hidden">
+            {showTryFirstCard ? (
+              <div
+                data-testid="mobile-try-first-slot"
+                className="flex h-full flex-col justify-between rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-2"
+              >
+                <div>
+                  <p className="text-[12px] font-bold text-emerald-200">
+                    {sketchMode
+                      ? "✍️ 草稿試畫進行中"
+                      : "✏️ 開始講解前，不妨先自己試一試？"}
+                  </p>
+                  <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-300">
+                    {sketchMode
+                      ? "喺上圖畫好輔助線，按「開始聽講解」自動收起草稿"
+                      : "點上方彩色條件可亮圖，先試畫再聽拆解更通透"}
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-testid="mobile-try-first-sketch-btn"
+                    onClick={toggleSketchMode}
+                    className={cn(
+                      "inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11.5px] font-bold transition-colors",
+                      sketchMode
+                        ? "border-slate-600 bg-slate-800 text-slate-200"
+                        : "border-emerald-400/70 bg-emerald-400 text-slate-950",
+                    )}
+                  >
+                    <PenTool className="size-3.5" />
+                    {sketchMode ? "收起草稿" : "先試畫兩筆"}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="mobile-try-first-play-btn"
+                    onClick={togglePlay}
+                    className="inline-flex items-center justify-center gap-1 rounded-lg bg-amber-400 px-2 py-1.5 text-[11.5px] font-extrabold text-slate-950"
+                  >
+                    <Play className="size-3.5 fill-current" />
+                    {sketchMode ? "開始聽講解" : "直接聽講解"}
+                  </button>
+                </div>
+              </div>
+            ) : showCheckpointCard && activeCheckpoint ? (
+              <div
+                data-testid="mobile-checkpoint-slot"
+                className="flex h-full flex-col justify-between overflow-y-auto rounded-xl border border-amber-400/40 bg-amber-500/10 px-2.5 py-1.5"
+              >
+                <p className="line-clamp-2 text-[11.5px] leading-snug font-bold text-amber-200">
+                  ⏸️ 停一停：{activeCheckpoint.prompt}
+                </p>
+                {solvedCheckpoints[activeCheckpoint.id] ? (
+                  <p className="line-clamp-2 rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-1 text-[11px] font-semibold text-emerald-200">
+                    ✓ {activeCheckpoint.solvedSummary}
+                  </p>
+                ) : activeCheckpoint.kind === "pick-angles" ? (
+                  (() => {
+                    const pickedIds = pickedAnglesByCp[activeCheckpoint.id] || [];
+                    const pickedHotspots = pickedIds
+                      .map((id) => activeCheckpoint.hotspots.find((h) => h.id === id))
+                      .filter(Boolean);
+                    const fb = pickFeedbackByCp[activeCheckpoint.id];
+                    return (
+                      <div className="space-y-1">
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {Array.from({ length: activeCheckpoint.requiredCount }).map((_, slotIdx) => {
+                            const filled = pickedHotspots[slotIdx];
+                            return (
+                              <div
+                                key={slotIdx}
+                                className={cn(
+                                  "flex items-center justify-center rounded-md border px-1.5 py-1 text-[11px] font-bold",
+                                  filled
+                                    ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200"
+                                    : "border-dashed border-amber-400/45 bg-slate-950/60 text-amber-200/80",
+                                )}
+                              >
+                                {filled ? `✓ ${filled.label}` : `👆 點上圖第 ${slotIdx + 1} 隻角`}
+                              </div>
+                            );
+                          })}
+                        </div>
+                        {fb ? (
+                          <p
+                            className={cn(
+                              "line-clamp-1 text-[10.5px] font-medium",
+                              fb.tone === "good" ? "text-emerald-200" : "text-rose-200",
+                            )}
+                          >
+                            {fb.text}
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })()
+                ) : (
+                  <div className="flex flex-wrap gap-1">
+                    {activeCheckpoint.options.map((opt) => {
+                      const pickedWrong = wrongOptionByCp[activeCheckpoint.id] === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            if (opt.correct) {
+                              setSolvedCheckpoints((s) => ({ ...s, [activeCheckpoint.id]: true }));
+                              setWrongOptionByCp((w) => ({ ...w, [activeCheckpoint.id]: null }));
+                              setPausedCheckpointId(null);
+                            } else {
+                              setWrongOptionByCp((w) => ({ ...w, [activeCheckpoint.id]: opt.id }));
+                            }
+                          }}
+                          className={cn(
+                            "rounded-md border px-2 py-0.5 text-[11px] font-semibold",
+                            pickedWrong
+                              ? "border-rose-400 bg-rose-500/20 text-rose-200"
+                              : "border-slate-700 bg-slate-900 text-slate-200",
+                          )}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              /* Option B: 2-line active Cantonese subtitle + fixed 1-line synced formula/theorem strip */
+              <div className="flex h-full flex-col justify-between gap-1.5">
+                <div
+                  data-testid="mobile-active-subtitle"
+                  className={cn(
+                    "flex flex-1 items-center rounded-xl border border-slate-800/90 bg-slate-950/65 px-2.5 py-1.5",
+                    isSetupPhase ? "border-l-[3px] border-l-amber-400" : "border-l-[3px] border-l-purple-400",
+                  )}
+                >
+                  <p className="line-clamp-2 text-[12.5px] leading-[1.38] font-medium text-slate-100">
+                    <span
+                      className={cn(
+                        "mr-1.5 inline-block rounded px-1 py-0.5 align-middle text-[9.5px] font-extrabold",
+                        isSetupPhase
+                          ? "bg-amber-400/20 text-amber-300"
+                          : "bg-purple-400/20 text-purple-300",
+                      )}
+                    >
+                      {clip.phaseLabel}
+                    </span>
+                    {clip.narration[activeNarrationIdx]?.text || clip.title}
+                  </p>
+                </div>
+
+                {/* Fixed 1-line synced Formula OR Theorem strip (28px, never expands) */}
+                <div
+                  data-testid="mobile-formula-strip"
+                  className="flex h-[28px] shrink-0 items-center justify-between gap-2 overflow-hidden rounded-lg border border-slate-800 bg-slate-950/90 px-2.5 text-[11.5px]"
+                  style={
+                    mobilePreferTheorem && activeTheorem
+                      ? {
+                          borderLeftWidth: "3px",
+                          borderLeftColor: MOTION_PALETTE[activeTheorem.tone].stroke,
+                        }
+                      : undefined
+                  }
+                >
+                  {mobilePreferTheorem && activeTheorem ? (
+                    <p className="min-w-0 truncate">
+                      <span
+                        className="font-bold"
+                        style={{ color: MOTION_PALETTE[activeTheorem.tone].stroke }}
+                      >
+                        {activeTheorem.zh}
+                      </span>
+                      <span className="ml-1.5 font-mono text-[10.5px] text-slate-300">
+                        · {activeTheorem.en}
+                      </span>
+                    </p>
+                  ) : latestFormula ? (
+                    <div className="flex min-w-0 items-baseline gap-1.5 truncate text-white">
+                      <span className="shrink-0 text-[12px]">
+                        <RichMathText text={`$${latestFormula.latex}$`} />
+                      </span>
+                      {latestFormula.reasonZh ? (
+                        <span className="truncate text-[10.5px] font-medium text-sky-300">
+                          · {latestFormula.reasonZh}
+                        </span>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <p className="truncate text-[11px] text-slate-400">
+                      {clip.title}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Fixed Bottom Timeline + Single-Row Controls (never moves) */}
+          <div className="shrink-0 space-y-1.5">
+            {/* Two-tone Scrubber (Amber 逆推 | Violet 順推) */}
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between text-[10px] font-semibold">
+                <div className="flex items-center gap-2">
+                  <span className="text-amber-300">● 逆推</span>
+                  <span className="text-purple-300">● 順推</span>
+                </div>
+                <span className="font-mono text-slate-300">
+                  {`${Math.floor(globalTime / 60)}:${String(Math.floor(globalTime % 60)).padStart(2, "0")}`} /{" "}
+                  {`${Math.floor(totalDuration / 60)}:${String(Math.floor(totalDuration % 60)).padStart(2, "0")}`}
+                </span>
+              </div>
+              <div className="relative flex items-center">
+                <div className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="absolute inset-y-0 left-0 bg-amber-500/35"
+                    style={{ width: `${setupEndPct}%` }}
+                  />
+                  <div
+                    className="absolute inset-y-0 right-0 bg-purple-500/35"
+                    style={{ width: `${100 - setupEndPct}%` }}
+                  />
+                  <div
+                    className="absolute inset-y-0 w-[2px] bg-white/70"
+                    style={{ left: `${setupEndPct}%` }}
+                  />
+                </div>
+                <input
+                  type="range"
+                  aria-label="Mobile timeline scrubber"
+                  min={0}
+                  max={totalDuration}
+                  step={0.05}
+                  value={globalTime}
+                  onChange={(e) => handleScrub(Number(e.target.value))}
+                  className={cn(
+                    "relative z-10 h-3 w-full cursor-pointer appearance-none bg-transparent",
+                    isSetupPhase ? "accent-amber-400" : "accent-purple-400",
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Minimal Single-Row Bar: Smart Continue/Pause + Mute + Speed Cycle + Chapters/Notes Drawer */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="mobile-play-toggle"
+                disabled={mobileCheckpointUnsolved}
+                onClick={handleMobilePrimaryAction}
+                className={cn(
+                  "inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-extrabold transition-colors disabled:opacity-55",
+                  mobileCanAdvanceNext
+                    ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300"
+                    : isSetupPhase
+                      ? "bg-amber-400 text-slate-950 hover:bg-amber-300"
+                      : "bg-purple-400 text-slate-950 hover:bg-purple-300",
+                )}
+              >
+                {mobileCheckpointUnsolved ? (
+                  <>👆 請先點上圖作答</>
+                ) : isPlaying ? (
+                  <>
+                    <Pause className="size-3.5 fill-current" /> 暫停
+                  </>
+                ) : mobileCanAdvanceNext ? (
+                  <>
+                    <SkipForward className="size-3.5" /> 繼續下一段
+                  </>
+                ) : globalTime >= totalDuration - 0.1 ? (
+                  <>
+                    <RotateCcw className="size-3.5" /> 重播全題
+                  </>
+                ) : globalTime > 0.05 ? (
+                  <>
+                    <Play className="size-3.5 fill-current" /> 繼續
+                  </>
+                ) : (
+                  <>
+                    <Play className="size-3.5 fill-current" /> 開始講解
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                data-testid="mobile-mute-toggle"
+                onClick={() => setIsMuted((m) => !m)}
+                aria-label={isMuted ? "開啟配音" : "靜音"}
+                className={cn(
+                  "inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
+                  isMuted
+                    ? "border-slate-700 bg-slate-950 text-slate-400"
+                    : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
+                )}
+              >
+                {isMuted ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
+              </button>
+
+              <button
+                type="button"
+                data-testid="mobile-speed-cycle"
+                onClick={cycleSpeed}
+                aria-label="切換倍速"
+                className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 px-2 font-mono text-[11px] font-bold text-slate-200 hover:bg-slate-800"
+              >
+                {speed}x
+              </button>
+
+              <button
+                type="button"
+                data-testid="mobile-sheet-toggle"
+                onClick={() => setMobileSheetOpen(true)}
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+              >
+                <List className="size-3.5 text-amber-300" />
+                分段/筆記
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Desktop Integrated Right Sidebar (lg+): 100% Unchanged Full Console ── */}
         <aside
           data-testid="motion-companion-panel"
-          className="flex w-full flex-col justify-between gap-1.5 rounded-2xl border border-slate-800 bg-slate-900/92 p-2 lg:w-[392px] lg:shrink-0 lg:gap-1.5 lg:overflow-y-auto lg:p-2.5"
+          className="hidden w-[392px] shrink-0 flex-col justify-between gap-1.5 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900/92 p-2.5 lg:flex"
         >
-          {/* Top Section: 逆推 / 順推 Stepper + Simplified Mobile / Full Desktop Script & Formulas */}
+          {/* Top Section: 逆推 / 順推 Stepper + Script + Formulas */}
           <div className="space-y-1.5">
             {/* Color-coded 逆推 / 順推 step bar */}
             <div
@@ -950,11 +1307,11 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             </div>
 
             {/* Clip Title + Replay Clip (spoiler-free warm-up header before playback starts) */}
-            <div className="flex items-center justify-between gap-1.5 border-b border-slate-800 pb-1">
-              <div className="flex min-w-0 items-center gap-1.5 lg:block">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1">
+              <div className="min-w-0">
                 <span
                   className={cn(
-                    "inline-block shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold",
+                    "inline-block rounded px-1.5 py-0.5 text-[10px] font-bold",
                     showTryFirstCard
                       ? "bg-emerald-500/20 text-emerald-300"
                       : isSetupPhase
@@ -964,76 +1321,36 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 >
                   {showTryFirstCard ? "開始前先試做" : clip.phaseLabel}
                 </span>
-                <h2 className="truncate text-[12px] font-bold text-white lg:mt-0.5 lg:text-[13px]">
-                  {showTryFirstCard ? "先睇題目同圖，試下找突破口" : clip.title}
+                <h2 className="mt-0.5 truncate text-[13px] font-bold text-white">
+                  {showTryFirstCard ? "先睇題目同左圖，試下自己找突破口" : clip.title}
                 </h2>
               </div>
               {!showTryFirstCard ? (
-                <div className="flex shrink-0 items-center gap-1">
-                  {!showCheckpointCard && clip.narration.length > 1 ? (
-                    <button
-                      type="button"
-                      data-testid="mobile-transcript-toggle"
-                      onClick={() => setMobileTranscriptOpen((v) => !v)}
-                      className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-300 hover:bg-amber-400/20 lg:hidden"
-                    >
-                      {mobileTranscriptOpen ? "精簡" : `全文(${clip.narration.length})`}
-                    </button>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={replayCurrentClip}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 lg:py-1"
-                    title="重播呢一段"
-                  >
-                    <RotateCcw className="size-3" />
-                    <span className="hidden sm:inline">重播本段</span>
-                    <span className="sm:hidden">重播</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={replayCurrentClip}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+                  title="重播呢一段"
+                >
+                  <RotateCcw className="size-3" />
+                  重播本段
+                </button>
               ) : null}
             </div>
-
-            {/* Inline Bilingual Theorem Strip on Mobile (< lg) — replaces floating SVG toast so vertices are never obscured */}
-            {showMobileTheoremPill && activeTheorem ? (
-              <div
-                data-testid="mobile-theorem-pill"
-                className="flex flex-wrap items-baseline gap-x-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1 text-[11.5px] lg:hidden"
-                style={{
-                  borderLeftWidth: "3px",
-                  borderLeftColor: MOTION_PALETTE[activeTheorem.tone].stroke,
-                }}
-              >
-                <span
-                  className="font-bold"
-                  style={{ color: MOTION_PALETTE[activeTheorem.tone].stroke }}
-                >
-                  {activeTheorem.zh}
-                </span>
-                <span className="font-mono text-[10.5px] text-slate-300">
-                  · {activeTheorem.en}
-                </span>
-              </div>
-            ) : null}
 
             {/* Pre-play Warm-up Card OR Live Cantonese Teacher Script */}
             {showTryFirstCard ? (
               <div
                 data-testid="motion-try-first-card"
-                className="space-y-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-2.5 lg:space-y-2.5 lg:p-3"
+                className="space-y-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3"
               >
                 <div className="space-y-1">
-                  <p className="text-[12.5px] font-bold text-emerald-200 lg:text-[13px]">
+                  <p className="text-[13px] font-bold text-emerald-200">
                     {sketchMode
                       ? "✍️ 草稿試畫進行中"
                       : "✏️ 開始講解前，不妨先自己試一試？"}
                   </p>
-                  <p className="text-[11.5px] leading-snug text-slate-200 lg:hidden">
-                    {sketchMode
-                      ? "喺上圖畫好輔助線後，隨時按「開始聽講解」，草稿會自動收起零遮擋！"
-                      : "點按上方彩色條件可亮圖，先試畫兩筆再聽粵語老師拆解會更通透！"}
-                  </p>
-                  <p className="hidden text-[12px] leading-relaxed text-slate-200 lg:block">
+                  <p className="text-[12px] leading-relaxed text-slate-200">
                     {sketchMode
                       ? "可以直接喺左圖連輔助線（直線會自動吸附頂點）或自由標記角度。諗好隨時按下面「開始播放講解」，你嘅草稿會自動收起，完全唔會遮住動畫！"
                       : "先滑鼠掃過上方彩色條件睇清已知，再用「試試看」喺左圖畫兩筆輔助線。就算卡住都冇緊要，自己動過腦再聽講解會通透得多！"}
@@ -1075,7 +1392,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             ) : (
               <div className="space-y-0.5">
                 {!showCheckpointCard ? (
-                  <p className="hidden text-[10px] font-semibold tracking-wider text-slate-400 uppercase lg:block">
+                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                     老師粵語講解字幕（點擊句子跳轉）
                   </p>
                 ) : null}
@@ -1102,7 +1419,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                         }}
                         className={cn(
                           "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
-                          !isCurrent && !mobileTranscriptOpen && "hidden lg:block",
                           isCurrent
                             ? isSetupPhase
                               ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
@@ -1120,48 +1436,40 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
               </div>
             )}
 
-            {/* Revealed KaTeX Formula Lines (latest on compact mobile, full stack on desktop or expanded) */}
+            {/* Revealed KaTeX Formula Lines */}
             {revealedFormulas.length > 0 ? (
               <div className="space-y-0.5">
                 {!showCheckpointCard ? (
-                  <p className="hidden text-[10px] font-semibold tracking-wider text-slate-400 uppercase lg:block">
+                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                     關鍵算式與依據
                   </p>
                 ) : null}
                 <div className="space-y-1">
-                  {(showCheckpointCard ? revealedFormulas.slice(-1) : revealedFormulas).map(
-                    (f, idx, arr) => {
-                      const isLatest = idx === arr.length - 1;
-                      return (
-                        <div
-                          key={f.id}
-                          className={cn(
-                            "rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1",
-                            !isLatest && !mobileTranscriptOpen && "hidden lg:block",
-                          )}
-                        >
-                          <div className="text-[13.5px] text-white">
-                            <RichMathText text={`$${f.latex}$`} />
-                          </div>
-                          {f.reasonZh || f.reasonEn ? (
-                            <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[10.5px] font-medium">
-                              {f.reasonZh ? (
-                                <span className="text-sky-300">依據：{f.reasonZh}</span>
-                              ) : null}
-                              {f.reasonEn ? (
-                                <span className="font-mono text-slate-300/90">· {f.reasonEn}</span>
-                              ) : null}
-                            </p>
+                  {(showCheckpointCard ? revealedFormulas.slice(-1) : revealedFormulas).map((f) => (
+                    <div
+                      key={f.id}
+                      className="rounded-xl border border-slate-800 bg-slate-950/85 px-2.5 py-1"
+                    >
+                      <div className="text-[13.5px] text-white">
+                        <RichMathText text={`$${f.latex}$`} />
+                      </div>
+                      {f.reasonZh || f.reasonEn ? (
+                        <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[10.5px] font-medium">
+                          {f.reasonZh ? (
+                            <span className="text-sky-300">依據：{f.reasonZh}</span>
                           ) : null}
-                        </div>
-                      );
-                    },
-                  )}
+                          {f.reasonEn ? (
+                            <span className="font-mono text-slate-300/90">· {f.reasonEn}</span>
+                          ) : null}
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
                 </div>
               </div>
             ) : null}
 
-            {/* Interactive Checkpoint Card (supports both direct-on-diagram pick-angles and choice) */}
+            {/* Interactive Checkpoint Card */}
             {showCheckpointCard && activeCheckpoint ? (
               <div
                 data-testid="motion-checkpoint"
@@ -1207,7 +1515,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                     const fb = pickFeedbackByCp[activeCheckpoint.id];
                     return (
                       <div className="space-y-1.5">
-                        {/* Live selection slots */}
                         <div className="grid grid-cols-2 gap-1.5">
                           {Array.from({ length: activeCheckpoint.requiredCount }).map((_, slotIdx) => {
                             const filled = pickedHotspots[slotIdx];
@@ -1222,23 +1529,13 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                                     : "border-dashed border-amber-400/45 bg-slate-950/60 text-amber-200/75",
                                 )}
                               >
-                                {filled ? (
-                                  `✓ ${filled.label}`
-                                ) : (
-                                  <>
-                                    <span className="lg:hidden">👆 點上圖第 {slotIdx + 1} 隻角</span>
-                                    <span className="hidden lg:inline">
-                                      👆 點左圖第 {slotIdx + 1} 隻角
-                                    </span>
-                                  </>
-                                )}
+                                {filled ? `✓ ${filled.label}` : `👆 點左圖第 ${slotIdx + 1} 隻角`}
                               </div>
                             );
                           })}
                         </div>
 
-                        {/* Live hover bridge: diagram wedge <-> 3-letter symbol (desktop only) */}
-                        <div className="hidden items-center justify-between rounded-md bg-slate-950/70 px-2 py-1 text-[11px] text-slate-300 lg:flex">
+                        <div className="flex items-center justify-between rounded-md bg-slate-950/70 px-2 py-1 text-[11px] text-slate-300">
                           <span>滑鼠移過左圖虛線角即會顯示角名</span>
                           <span
                             data-testid="pick-hover-readout"
@@ -1330,12 +1627,11 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             ) : null}
           </div>
 
-          {/* ── Docked Playback Deck Inside Companion Card ── */}
+          {/* ── Docked Playback Deck Inside Right Card ── */}
           <div
             data-testid="motion-right-timeline"
             className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-2"
           >
-            {/* Two-tone Scrubber (Amber 逆推 | Violet 順推) */}
             <div className="space-y-1">
               <div className="flex items-center justify-between text-[10.5px] font-semibold">
                 <div className="flex items-center gap-2">
@@ -1348,7 +1644,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 </span>
               </div>
               <div className="relative flex items-center">
-                {/* Phase boundary visual track underlay */}
                 <div className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-slate-800">
                   <div
                     className="absolute inset-y-0 left-0 bg-amber-500/35"
@@ -1370,17 +1665,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                   max={totalDuration}
                   step={0.05}
                   value={globalTime}
-                  onChange={(e) => {
-                    const nextT = Number(e.target.value);
-                    audioRef.current?.pause();
-                    setIsPlaying(false);
-                    setSketchMode(false);
-                    setHasStartedPlayback(true);
-                    setPausedCheckpointId(null);
-                    setPausedClipEndIdx(null);
-                    globalTimeRef.current = nextT;
-                    setGlobalTime(nextT);
-                  }}
+                  onChange={(e) => handleScrub(Number(e.target.value))}
                   className={cn(
                     "relative z-10 h-3 w-full cursor-pointer appearance-none bg-transparent",
                     isSetupPhase ? "accent-amber-400" : "accent-purple-400",
@@ -1389,7 +1674,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
               </div>
             </div>
 
-            {/* Play/Pause + Mute + Continuous/Step Toggle + Speed */}
             <div className="flex items-center justify-between gap-1">
               <div className="flex shrink-0 items-center gap-1">
                 <button
@@ -1435,18 +1719,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 </button>
               </div>
 
-              {/* Hidden master audio track + next-clip background preloader */}
-              <audio ref={audioRef} preload="auto" className="hidden" />
-              {lesson.clips[clipIndex + 1]?.audioSrc ? (
-                <audio
-                  key={lesson.clips[clipIndex + 1].audioSrc}
-                  src={lesson.clips[clipIndex + 1].audioSrc}
-                  preload="auto"
-                  className="hidden"
-                />
-              ) : null}
-
-              {/* Continuous vs Step-pause mode toggle */}
               <div
                 className="flex shrink-0 items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[10.5px]"
                 title="連播：自動播放全部片段；逐段停：每段結束自動停頓方便消化"
@@ -1482,7 +1754,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                 </button>
               </div>
 
-              {/* Playback Speed */}
               <div className="flex shrink-0 items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[10.5px]">
                 {([0.75, 1, 1.25] as const).map((s) => (
                   <button
@@ -1502,6 +1773,218 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
           </div>
         </aside>
       </main>
+
+      {/* Singular master audio track + next-clip preloader (mounted for both desktop & mobile) */}
+      <audio ref={audioRef} preload="auto" className="hidden" />
+      {lesson.clips[clipIndex + 1]?.audioSrc ? (
+        <audio
+          key={lesson.clips[clipIndex + 1].audioSrc}
+          src={lesson.clips[clipIndex + 1].audioSrc}
+          preload="auto"
+          className="hidden"
+        />
+      ) : null}
+
+      {/* ── Mobile Chapters, Playback Mode & Full Notes Bottom Sheet (< lg) ── */}
+      {mobileSheetOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="分段與講解筆記"
+          data-testid="mobile-notes-sheet"
+          className="fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-xs lg:hidden"
+          onClick={() => setMobileSheetOpen(false)}
+        >
+          <div
+            className="flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t border-slate-700 bg-slate-900 text-slate-100 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950/75 px-4 py-3">
+              <div className="flex items-center gap-2">
+                <List className="size-4 text-amber-300" />
+                <h3 className="text-sm font-bold text-white">分段跳轉 · 完整字幕與算式</h3>
+              </div>
+              <button
+                type="button"
+                data-testid="mobile-sheet-close"
+                onClick={() => setMobileSheetOpen(false)}
+                aria-label="關閉"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+              {/* Phase Stepper + Play Mode */}
+              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1 rounded-lg bg-amber-500/10 px-1.5 py-0.5 ring-1 ring-amber-400/25">
+                    <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">逆推</span>
+                    {setupEntries.map((item) => {
+                      const active = item.idx === clipIndex;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          data-testid={`mobile-clip-pill-${item.idx + 1}`}
+                          onClick={() => {
+                            jumpToClip(item.idx);
+                            setMobileSheetOpen(false);
+                          }}
+                          className={cn(
+                            "flex size-7 items-center justify-center rounded-md text-xs font-extrabold",
+                            active
+                              ? "bg-amber-400 text-slate-950"
+                              : "bg-slate-800 text-slate-300 hover:bg-slate-700",
+                          )}
+                        >
+                          {item.localNo}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-xs text-slate-600">➔</span>
+                  <div className="flex items-center gap-1 rounded-lg bg-purple-500/10 px-1.5 py-0.5 ring-1 ring-purple-400/25">
+                    <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">順推</span>
+                    {solveEntries.map((item) => {
+                      const active = item.idx === clipIndex;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          data-testid={`mobile-clip-pill-${item.idx + 1}`}
+                          onClick={() => {
+                            jumpToClip(item.idx);
+                            setMobileSheetOpen(false);
+                          }}
+                          className={cn(
+                            "flex size-7 items-center justify-center rounded-md text-xs font-extrabold",
+                            active
+                              ? "bg-purple-400 text-slate-950"
+                              : "bg-slate-800 text-slate-300 hover:bg-slate-700",
+                          )}
+                        >
+                          {item.localNo}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <div className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPlayMode("continuous");
+                        setPausedClipEndIdx(null);
+                      }}
+                      className={cn(
+                        "rounded px-2.5 py-1 font-semibold",
+                        playMode === "continuous" ? "bg-slate-600 text-white" : "text-slate-400",
+                      )}
+                    >
+                      連播
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPlayMode("step")}
+                      className={cn(
+                        "rounded px-2.5 py-1 font-semibold",
+                        playMode === "step" ? "bg-sky-500 text-slate-950" : "text-slate-400",
+                      )}
+                    >
+                      逐段停
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      replayCurrentClip();
+                      setMobileSheetOpen(false);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200"
+                  >
+                    <RotateCcw className="size-3.5" />
+                    重播本段
+                  </button>
+                </div>
+              </div>
+
+              {/* Full Transcript for Current Clip */}
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                  {clip.phaseLabel} · {clip.title}（點擊句子跳轉）
+                </p>
+                <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-950/60 p-2">
+                  {clip.narration.map((cue, idx) => {
+                    const isCurrent = idx === activeNarrationIdx;
+                    return (
+                      <p
+                        key={cue.id}
+                        onClick={() => {
+                          const base = clipRanges[clipIndex]?.start ?? 0;
+                          const nextLocal = cue.at + 0.02;
+                          const nextGlobal = base + nextLocal;
+                          setSketchMode(false);
+                          setHasStartedPlayback(true);
+                          setPausedClipEndIdx(null);
+                          globalTimeRef.current = nextGlobal;
+                          setGlobalTime(nextGlobal);
+                          if (isPlaying) startAudioAt(clipIndex, nextLocal);
+                          setMobileSheetOpen(false);
+                        }}
+                        className={cn(
+                          "cursor-pointer rounded-md px-2 py-1 text-xs leading-relaxed",
+                          isCurrent
+                            ? isSetupPhase
+                              ? "border-l-2 border-amber-400 bg-amber-400/12 font-medium text-amber-100"
+                              : "border-l-2 border-purple-400 bg-purple-400/15 font-medium text-purple-100"
+                            : "text-slate-300 hover:bg-slate-800/70",
+                        )}
+                      >
+                        {cue.text}
+                      </p>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* All Revealed Formulas in Current Clip */}
+              {revealedFormulas.length > 0 ? (
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                    本段算式與依據
+                  </p>
+                  <div className="space-y-1.5">
+                    {revealedFormulas.map((f) => (
+                      <div
+                        key={f.id}
+                        className="rounded-xl border border-slate-800 bg-slate-950/85 px-3 py-2"
+                      >
+                        <div className="text-sm text-white">
+                          <RichMathText text={`$${f.latex}$`} />
+                        </div>
+                        {f.reasonZh || f.reasonEn ? (
+                          <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-[11px] font-medium">
+                            {f.reasonZh ? (
+                              <span className="text-sky-300">依據：{f.reasonZh}</span>
+                            ) : null}
+                            {f.reasonEn ? (
+                              <span className="font-mono text-slate-300/90">· {f.reasonEn}</span>
+                            ) : null}
+                          </p>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* ── Contextual Ask-AI Preview Modal (Step 3 Gemini API Context Demo) ──── */}
       {askAiOpen ? (

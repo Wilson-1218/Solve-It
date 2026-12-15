@@ -58,7 +58,7 @@ test("resolveClipAtGlobalTime maps 0..53s seamlessly across all 6 Q38 micro-clip
   assert.equal(start.clipIndex, 0);
   assert.equal(start.localTime, 0);
 
-  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 76);
+  const zoomClip = resolveClipAtGlobalTime(MOTION_2026_P2_Q38.clips, 80);
   assert.equal(zoomClip.clip.id, "clip-4-solve-cet");
   assert.equal(zoomClip.clip.phase, "solve");
 
@@ -184,6 +184,37 @@ test("Every registered MOTION_LESSONS entry satisfies geometry, SVG zero-CJK, MP
       }
     }
   }
+});
+
+test("computeAngleArcGeo detects 90° right angles and builds perpendicular square paths", () => {
+  const pts = {
+    D: { x: 100, y: 100 },
+    A: { x: 0, y: 100 },
+    C: { x: 100, y: 200 },
+    B: { x: 200, y: 150 },
+  };
+  const rightGeo = computeAngleArcGeo(pts, "D", "A", "C", 20);
+  assert.ok(rightGeo);
+  assert.equal(rightGeo.isRightAngle, true);
+  assert.ok(Math.abs(rightGeo.angleDeg - 90) < 0.01);
+  assert.match(rightGeo.rightAnglePath(1), /^M .* L .* L /);
+  assert.match(rightGeo.rightAngleFillPath(1), /^M .* L .* L .* L .* Z$/);
+
+  const acuteGeo = computeAngleArcGeo(pts, "D", "C", "B", 20);
+  assert.ok(acuteGeo);
+  assert.equal(acuteGeo.isRightAngle, false);
+});
+
+test("Cantonese TTS normalizer spaces all geometric vertex tokens and includes HK Z -> zed override", async () => {
+  const { normalizeCantoneseMathSpeech } = await import("../scripts/generate-motion-audio.mjs");
+  const { CANTONESE_TTS_PRONUNCIATION_DICT } = await import("../lib/motion/cantonese-tts-lexicon.ts");
+
+  assert.equal(
+    normalizeCantoneseMathSpeech("求 △ADE 入面嘅 ∠DAE 同 ∠DAT，沿截線 AC 望 Z 字形內錯角"),
+    "求 三角形 A D E 入面嘅 角 D A E 同 角 D A T，沿截線 A C 望 Z字形內錯角。",
+  );
+  assert.ok(CANTONESE_TTS_PRONUNCIATION_DICT.includes("Z/zed"));
+  assert.ok(CANTONESE_TTS_PRONUNCIATION_DICT.includes("Z字形/zed字形"));
 });
 
 

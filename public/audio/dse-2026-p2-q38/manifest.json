@@ -3,7 +3,7 @@
   "model": "speech-2.8-hd",
   "voiceId": "Cantonese_ProfessionalHost（F)",
   "speed": 1,
-  "generatedAt": "2026-12-15T02:09:31.535Z",
+  "generatedAt": "2026-12-15T04:38:54.665Z",
   "clips": {
     "clip-1-read": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-1-read.mp3",
@@ -156,9 +156,9 @@
     },
     "clip-3-paths": {
       "audioSrc": "/audio/dse-2026-p2-q38/clip-3-paths.mp3",
-      "durationSec": 24.98,
-      "audioBytes": 201300,
-      "usageCharacters": 256,
+      "durationSec": 28.01,
+      "audioBytes": 225492,
+      "usageCharacters": 275,
       "cues": [
         {
           "id": "n3-1",
@@ -169,73 +169,73 @@
         {
           "id": "n3-2",
           "startSec": 4.84,
-          "endSec": 10.15,
-          "speech": "先睇第一隻：由 AB平行TC，沿截線 AC 望 Z 字形內錯角，"
+          "endSec": 11.17,
+          "speech": "先睇第一隻：由 A B平行T C，沿截線 A C 望 Z字形內錯角，"
         },
         {
           "id": "n3-3",
-          "startSec": 10.57,
-          "endSec": 14.6,
-          "speech": "角BAC 就等於下面切線夾出嚟嘅 角TCE。"
+          "startSec": 11.59,
+          "endSec": 15.41,
+          "speech": "角 B A C 就等於下面切線夾出嚟嘅 角 T C E。"
         },
         {
           "id": "n3-4",
-          "startSec": 15.08,
-          "endSec": 20.31,
-          "speech": "跟住睇埋 角ABC：對住切線 TC 同弦 AC 嘅交錯弓形，"
+          "startSec": 15.87,
+          "endSec": 22.63,
+          "speech": "跟住睇埋 角 A B C：對住切線 T C 同弦 A C 嘅交錯弓形，"
         },
         {
           "id": "n3-5",
-          "startSec": 20.73,
-          "endSec": 24.84,
-          "speech": "佢又係等於 角TCE！只要集中計到 角TCE 就搞掂。"
+          "startSec": 23.05,
+          "endSec": 27.85,
+          "speech": "佢又係等於 角 T C E！只要集中計到 角 T C E 就搞掂。"
         }
       ],
       "mentions": [
         {
           "token": "AB平行TC",
-          "startSec": 5.99,
-          "endSec": 7.05
+          "startSec": 6.07,
+          "endSec": 7.27
         },
         {
           "token": "AC",
-          "startSec": 7.99,
-          "endSec": 8.46
+          "startSec": 8.29,
+          "endSec": 8.85
         },
         {
           "token": "角BAC",
-          "startSec": 10.61,
-          "endSec": 11.25
+          "startSec": 11.63,
+          "endSec": 12.27
         },
         {
           "token": "角TCE",
-          "startSec": 13.6,
-          "endSec": 14.32
+          "startSec": 14.32,
+          "endSec": 15.21
         },
         {
           "token": "角ABC",
-          "startSec": 15.59,
-          "endSec": 16.27
+          "startSec": 16.34,
+          "endSec": 17.58
         },
         {
-          "token": "TC",
-          "startSec": 17.6,
-          "endSec": 17.94
+          "token": "切線TC",
+          "startSec": 18.6,
+          "endSec": 19.54
         },
         {
           "token": "AC",
-          "startSec": 18.54,
-          "endSec": 19.01
+          "startSec": 20.65,
+          "endSec": 21.25
         },
         {
           "token": "角TCE",
-          "startSec": 21.41,
-          "endSec": 22.05
+          "startSec": 23.78,
+          "endSec": 24.67
         },
         {
           "token": "角TCE",
-          "startSec": 23.5,
-          "endSec": 24.14
+          "startSec": 26.34,
+          "endSec": 27.06
         }
       ]
     },

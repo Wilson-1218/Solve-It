@@ -116,6 +116,9 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const loadedAudioSrcRef = useRef<string>("");
+  const audioFallbackRef = useRef<boolean>(false);
+  const pendingSeekRef = useRef<number | null>(null);
+  const readyListenerRef = useRef<(() => void) | null>(null);
   const lastTickRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const globalTimeRef = useRef<number>(globalTime);
@@ -123,6 +126,21 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
   useEffect(() => {
     globalTimeRef.current = globalTime;
   }, [globalTime]);
+
+  // Eagerly preload Clip 1 as soon as the lesson mounts so first Play starts with zero network stall
+  useEffect(() => {
+    const audio = audioRef.current;
+    const firstSrc = lesson.clips[0]?.audioSrc;
+    if (!audio || !firstSrc) return;
+    if (loadedAudioSrcRef.current !== firstSrc) {
+      loadedAudioSrcRef.current = firstSrc;
+      audioFallbackRef.current = false;
+      pendingSeekRef.current = null;
+      audio.src = firstSrc;
+      audio.preload = "auto";
+      audio.load();
+    }
+  }, [lesson.id, lesson.clips]);
 
   const startAudioAt = useCallback(
     (targetIdx: number, targetLocalSec: number) => {
@@ -133,19 +151,50 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
       const desiredSrc = targetClip.audioSrc;
       const clampedSec = Math.max(0, Math.min(targetLocalSec, Math.max(0, targetClip.duration - 0.08)));
 
+      // Clean up any stale loadedmetadata listener from an earlier clip switch
+      if (readyListenerRef.current) {
+        audio.removeEventListener("loadedmetadata", readyListenerRef.current);
+        readyListenerRef.current = null;
+      }
+
+      // Avoid restarting/stuttering if this exact clip is already playing at this position
+      if (
+        loadedAudioSrcRef.current === desiredSrc &&
+        !audio.paused &&
+        !audio.ended &&
+        Math.abs(audio.currentTime - clampedSec) < 0.25
+      ) {
+        audio.playbackRate = speed;
+        audio.muted = isMuted;
+        audioFallbackRef.current = false;
+        return;
+      }
+
+      audioFallbackRef.current = false;
+      pendingSeekRef.current = clampedSec > 0.15 ? clampedSec : null;
+
       const playFromTarget = () => {
         audio.playbackRate = speed;
         audio.muted = isMuted;
         try {
-          if (Math.abs(audio.currentTime - clampedSec) > 0.12) {
+          if (Math.abs(audio.currentTime - clampedSec) > 0.12 || audio.ended) {
             audio.currentTime = clampedSec;
           }
         } catch {
           // ignore if media not seekable yet
         }
-        void audio.play().catch(() => {
-          // Graceful fallback to RAF timer if browser blocks autoplay
-        });
+        void audio
+          .play()
+          .then(() => {
+            audioFallbackRef.current = false;
+          })
+          .catch((err: unknown) => {
+            // AbortError happens when switching clips rapidly; only fall back to RAF on real autoplay/media block
+            const name = err && typeof err === "object" && "name" in err ? String(err.name) : "";
+            if (name !== "AbortError") {
+              audioFallbackRef.current = true;
+            }
+          });
       };
 
       if (loadedAudioSrcRef.current !== desiredSrc) {
@@ -154,13 +203,22 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
         audio.load();
         const onReady = () => {
           audio.removeEventListener("loadedmetadata", onReady);
-          playFromTarget();
+          if (readyListenerRef.current === onReady) {
+            readyListenerRef.current = null;
+          }
+          if (loadedAudioSrcRef.current === desiredSrc) {
+            playFromTarget();
+          }
         };
         if (audio.readyState >= 1) {
           playFromTarget();
         } else {
+          readyListenerRef.current = onReady;
           audio.addEventListener("loadedmetadata", onReady);
-          void audio.play().catch(() => {});
+          if (clampedSec <= 0.15) {
+            // Kick off play inside the user-gesture turn so mobile/Safari keeps autoplay unlocked
+            playFromTarget();
+          }
         }
       } else {
         playFromTarget();
@@ -190,7 +248,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     }
   }, [isPlaying]);
 
-  // 60fps Audio Master Clock (tracks `<audio>.currentTime` when voice is playing, falls back cleanly when muted/no-audio)
+  // 60fps Audio Master Clock (strictly locked to `<audio>.currentTime` when voice is active;
+  // holds position during cold network buffering and waits for `audio.ended` so the final cue never gets cut off)
   useEffect(() => {
     if (!isPlaying) {
       lastTickRef.current = null;
@@ -214,25 +273,48 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
       const curRange = clipRanges[curIdx];
       const audio = audioRef.current;
 
-      let next = prev + dt;
-      if (
-        audio &&
-        !isMuted &&
-        curClip.audioSrc &&
-        loadedAudioSrcRef.current === curClip.audioSrc
-      ) {
-        if (audio.ended) {
+      const useAudioMaster = Boolean(
+        audio && !isMuted && curClip.audioSrc && !audioFallbackRef.current && !audio.error,
+      );
+
+      let next = prev;
+      if (useAudioMaster && audio) {
+        if (loadedAudioSrcRef.current !== curClip.audioSrc) {
+          // Clip audio is switching; hold visual clock cleanly until ready
+          next = prev;
+        } else if (audio.ended) {
+          pendingSeekRef.current = null;
           next = curRange.end;
-        } else if (!audio.paused && audio.readyState >= 2 && Number.isFinite(audio.currentTime)) {
-          const audioGlobal = curRange.start + Math.min(audio.currentTime, curClip.duration);
-          // Follow audio master clock smoothly (guard against momentary 0 before seek settles)
-          if (audioGlobal >= prev - 0.15) {
-            next = audioGlobal;
+        } else if (
+          !audio.paused &&
+          !audio.seeking &&
+          audio.readyState >= 2 &&
+          Number.isFinite(audio.currentTime)
+        ) {
+          if (pendingSeekRef.current !== null) {
+            if (Math.abs(audio.currentTime - pendingSeekRef.current) < 0.45) {
+              pendingSeekRef.current = null;
+              next = curRange.start + Math.min(audio.currentTime, Math.max(0, curClip.duration - 0.06));
+            } else {
+              next = prev;
+            }
+          } else {
+            // Lock 1:1 to `<audio>.currentTime` and hold at `duration - 0.06` until `audio.ended` fires
+            // so minor MP3 encoder padding or initial buffering NEVER cuts off the final spoken sentence
+            next = curRange.start + Math.min(audio.currentTime, Math.max(0, curClip.duration - 0.06));
           }
+        } else {
+          // Audio is buffering (`readyState < 2`) or seeking: hold timeline instead of drifting ahead
+          next = prev;
         }
+      } else {
+        // Muted / no audioSrc / autoplay blocked fallback
+        next = prev + dt;
       }
 
-      const crossedEnd = prev < curRange.end - 0.04 && next >= curRange.end - 0.04;
+      const crossedEnd = useAudioMaster
+        ? Boolean(audio && loadedAudioSrcRef.current === curClip.audioSrc && audio.ended)
+        : prev < curRange.end - 0.04 && next >= curRange.end - 0.04;
       if (crossedEnd) {
         // 1. Always pause at an unsolved interactive Checkpoint
         if (curClip.checkpoint && !solvedCheckpoints[curClip.checkpoint.id]) {

@@ -304,19 +304,39 @@ export function MotionStage({
     );
     if (!geo) return null;
     const pal = MOTION_PALETTE[stamp.tone];
-    const anchor = geo.labelAnchor((stamp.radius ?? 26) + 15, stamp.labelOffset);
+    const useRightAngle = Boolean(stamp.rightAngle || (geo.isRightAngle && stamp.label === "90°"));
+    const anchor = geo.labelAnchor(
+      (useRightAngle ? Math.max(18, (stamp.radius ?? 26) * 0.85) : (stamp.radius ?? 26)) + 15,
+      stamp.labelOffset,
+    );
     return (
       <g key={key} opacity={0.86}>
-        <path d={geo.wedgePath(1)} fill={pal.fill} />
-        <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.65} />
-        {stamp.doubleArc ? (
-          <path
-            d={geo.arcPath(1, (stamp.radius ?? 26) + 4)}
-            fill="none"
-            stroke={pal.stroke}
-            strokeWidth={1.2}
-          />
-        ) : null}
+        {useRightAngle ? (
+          <>
+            <path d={geo.rightAngleFillPath(1)} fill={pal.fill} />
+            <path
+              d={geo.rightAnglePath(1)}
+              fill="none"
+              stroke={pal.stroke}
+              strokeWidth={1.65}
+              strokeLinecap="round"
+              strokeLinejoin="miter"
+            />
+          </>
+        ) : (
+          <>
+            <path d={geo.wedgePath(1)} fill={pal.fill} />
+            <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.65} />
+            {stamp.doubleArc ? (
+              <path
+                d={geo.arcPath(1, (stamp.radius ?? 26) + 4)}
+                fill="none"
+                stroke={pal.stroke}
+                strokeWidth={1.2}
+              />
+            ) : null}
+          </>
+        )}
         <text
           x={anchor.x}
           y={anchor.y}
@@ -784,21 +804,43 @@ export function MotionStage({
             );
             if (!geo) return null;
             const pal = MOTION_PALETTE[action.tone];
-            const anchor = geo.labelAnchor((action.radius ?? 28) + 16, action.labelOffset);
+            const useRightAngle = Boolean(
+              action.rightAngle || (geo.isRightAngle && action.label === "90°"),
+            );
+            const anchor = geo.labelAnchor(
+              (useRightAngle ? Math.max(18, (action.radius ?? 28) * 0.85) : (action.radius ?? 28)) + 16,
+              action.labelOffset,
+            );
             const labelOpacity = clamp01((rawP - 0.45) / 0.35);
             return (
               <g key={action.id}>
-                <path d={geo.wedgePath(p)} fill={pal.fill} />
-                <path d={geo.arcPath(p)} fill="none" stroke={pal.stroke} strokeWidth={1.85} strokeLinecap="round" />
-                {action.doubleArc ? (
-                  <path
-                    d={geo.arcPath(p, (action.radius ?? 28) + 4.5)}
-                    fill="none"
-                    stroke={pal.stroke}
-                    strokeWidth={1.35}
-                    strokeLinecap="round"
-                  />
-                ) : null}
+                {useRightAngle ? (
+                  <>
+                    <path d={geo.rightAngleFillPath(p)} fill={pal.fill} />
+                    <path
+                      d={geo.rightAnglePath(p)}
+                      fill="none"
+                      stroke={pal.stroke}
+                      strokeWidth={1.85}
+                      strokeLinecap="round"
+                      strokeLinejoin="miter"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <path d={geo.wedgePath(p)} fill={pal.fill} />
+                    <path d={geo.arcPath(p)} fill="none" stroke={pal.stroke} strokeWidth={1.85} strokeLinecap="round" />
+                    {action.doubleArc ? (
+                      <path
+                        d={geo.arcPath(p, (action.radius ?? 28) + 4.5)}
+                        fill="none"
+                        stroke={pal.stroke}
+                        strokeWidth={1.35}
+                        strokeLinecap="round"
+                      />
+                    ) : null}
+                  </>
+                )}
                 {action.label ? (
                   <text
                     x={anchor.x}
@@ -966,7 +1008,13 @@ export function MotionStage({
             const pv = scene.points[action.vertex];
             const p1 = scene.points[action.arm1];
             const p2 = scene.points[action.arm2];
-            const anchor = geo.labelAnchor(r + 16, action.labelOffset);
+            const useRightAngle = Boolean(
+              action.rightAngle || (geo.isRightAngle && action.label === "90°"),
+            );
+            const anchor = geo.labelAnchor(
+              (useRightAngle ? Math.max(18, r * 0.85) : r) + 16,
+              action.labelOffset,
+            );
 
             return (
               <g key={action.id} opacity={env}>
@@ -1012,16 +1060,41 @@ export function MotionStage({
                     />
                   </g>
                 ) : null}
-                <path d={geo.wedgePath(1)} fill={pal.fill} />
-                <path
-                  d={geo.arcPath(1)}
-                  fill="none"
-                  stroke={pal.glow}
-                  strokeWidth={4.5}
-                  strokeLinecap="round"
-                  opacity={0.55}
-                />
-                <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={2.1} strokeLinecap="round" />
+                {useRightAngle ? (
+                  <>
+                    <path d={geo.rightAngleFillPath(1)} fill={pal.fill} />
+                    <path
+                      d={geo.rightAnglePath(1)}
+                      fill="none"
+                      stroke={pal.glow}
+                      strokeWidth={4.2}
+                      strokeLinecap="round"
+                      strokeLinejoin="miter"
+                      opacity={0.55}
+                    />
+                    <path
+                      d={geo.rightAnglePath(1)}
+                      fill="none"
+                      stroke={pal.stroke}
+                      strokeWidth={2.0}
+                      strokeLinecap="round"
+                      strokeLinejoin="miter"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <path d={geo.wedgePath(1)} fill={pal.fill} />
+                    <path
+                      d={geo.arcPath(1)}
+                      fill="none"
+                      stroke={pal.glow}
+                      strokeWidth={4.5}
+                      strokeLinecap="round"
+                      opacity={0.55}
+                    />
+                    <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={2.1} strokeLinecap="round" />
+                  </>
+                )}
                 {action.label ? (
                   <text
                     x={anchor.x}
@@ -1082,11 +1155,28 @@ export function MotionStage({
               if (!geo) return null;
               const isTarget = ang.text === "?";
               const pal = isTarget ? MOTION_PALETTE.target : MOTION_PALETTE.given;
-              const anchor = geo.labelAnchor(44);
+              const useRightAngle = Boolean(geo.isRightAngle && ang.text === "90°");
+              const anchor = geo.labelAnchor(useRightAngle ? 34 : 44);
               return (
                 <g key={`hov-a-${i}`}>
-                  <path d={geo.wedgePath(1)} fill={pal.fill} />
-                  <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.95} />
+                  {useRightAngle ? (
+                    <>
+                      <path d={geo.rightAngleFillPath(1)} fill={pal.fill} />
+                      <path
+                        d={geo.rightAnglePath(1)}
+                        fill="none"
+                        stroke={pal.stroke}
+                        strokeWidth={1.95}
+                        strokeLinecap="round"
+                        strokeLinejoin="miter"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <path d={geo.wedgePath(1)} fill={pal.fill} />
+                      <path d={geo.arcPath(1)} fill="none" stroke={pal.stroke} strokeWidth={1.95} />
+                    </>
+                  )}
                   {ang.text ? (
                     <text
                       x={anchor.x}

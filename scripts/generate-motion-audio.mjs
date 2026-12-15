@@ -12,7 +12,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { assertNoAvoidedTtsWords } from "../lib/motion/cantonese-tts-lexicon.ts";
+import {
+  assertNoAvoidedTtsWords,
+  CANTONESE_TTS_PRONUNCIATION_DICT,
+} from "../lib/motion/cantonese-tts-lexicon.ts";
 import { DEFAULT_MOTION_LESSON_ID, getMotionLessonById } from "../lib/motion/registry.ts";
 
 const DEFAULT_ENDPOINT = process.env.MINIMAX_API_ENDPOINT || "https://api.minimax.io/v1/t2a_v2";
@@ -20,17 +23,13 @@ const DEFAULT_MODEL = process.env.MINIMAX_TTS_MODEL || "speech-2.8-hd";
 const DEFAULT_VOICE = process.env.MINIMAX_VOICE_ID || "Cantonese_ProfessionalHost（F)";
 const DEFAULT_SPEED = Number(process.env.MINIMAX_TTS_SPEED || "1.0");
 
-// Common English words that happen to be 2-3 uppercase letters (only space these so TTS spells letters)
-const ENGLISH_WORD_TOKENS = new Set([
-  "AD", "AM", "AN", "AS", "AT", "BE", "BY", "DO", "GO", "HE", "HI", "IF",
-  "IN", "IS", "IT", "ME", "MY", "NO", "OF", "OH", "OK", "ON", "OR", "SO",
-  "TO", "UP", "US", "WE", "ACE", "ADD", "AGE", "AID", "BAD", "BAG", "BED",
-  "BEE", "CAB", "CAD", "CAT", "DAB", "DAD", "EAT", "END", "FED", "GET",
-  "HAD", "ODD", "PAD", "SAT", "SEA", "SET", "TAB", "TAD", "TAG", "TEA",
-]);
-
-function formatGeoLetters(letters) {
-  return ENGLISH_WORD_TOKENS.has(letters) ? letters.split("").join(" ") : letters;
+/**
+ * Always space 2–4 letter uppercase geometric vertex sequences (`DAE` -> `D A E`, `DAT` -> `D A T`)
+ * so MiniMax TTS spells every angle, triangle, chord, and tangent letter-by-letter instead of
+ * collapsing pronounceable letter combos (like `DAE`, `DAT`, `ADE`, `CET`) into whole English words.
+ */
+export function formatGeoLetters(letters) {
+  return letters.split("").join(" ");
 }
 
 function parseArgs(argv) {
@@ -95,16 +94,19 @@ function intToCantonese(num) {
 /**
  * Normalize on-screen Cantonese geometry subtitles into smooth spoken Cantonese for MiniMax TTS:
  * - Spell out ∠, △, //, °, = cleanly
- * - Keep geometric acronyms (AB, TC, BC, ADB, ACB...) smoothly connected unless they match an English word
+ * - Always space 2–4 letter uppercase geometric vertex sequences (`∠DAE` -> `角 D A E`, `△ADE` -> `三角形 A D E`)
+ *   so every angle/segment/triangle is reliably read letter-by-letter
+ * - Normalize `Z 字形` -> `Z字形` so `pronunciation_dict` reliably applies HK `"zed"`
  */
 export function normalizeCantoneseMathSpeech(text) {
   let out = text
     .replace(/[「」]/g, "")
     .replace(/\s*\/\/+\s*/g, "平行")
-    .replace(/∠\s*([A-Z]{2,4})/g, (_, letters) => `角${formatGeoLetters(letters)}`)
-    .replace(/△\s*([A-Z]{3})/g, (_, letters) => `三角形${formatGeoLetters(letters)}`)
+    .replace(/∠\s*([A-Z]{2,4})/g, (_, letters) => `角 ${formatGeoLetters(letters)}`)
+    .replace(/△\s*([A-Z]{3})/g, (_, letters) => `三角形 ${formatGeoLetters(letters)}`)
     .replace(/(\d+)°/g, (_, n) => `${intToCantonese(Number(n))}度`)
     .replace(/\s*=\s*/g, "等於")
+    .replace(/\bZ\s*字形/g, "Z字形")
     .replace(/\b([A-Z]{2,4})\b/g, (_, letters) => formatGeoLetters(letters))
     .replace(/\s+/g, " ")
     .trim();
@@ -118,7 +120,13 @@ export function normalizeCantoneseMathSpeech(text) {
 
 function extractEntityMentions(subtitles) {
   const mentions = [];
-  const entityRe = /(角[A-Z]{2,3}|弧[A-Z]{2}|三角形[A-Z]{3}|[A-Z]{2}平行[A-Z]{2}|切線[A-Z]{2}|[A-Z]{2})/g;
+  const g2 = "[A-Z](?:\\s*[A-Z])";
+  const g23 = "[A-Z](?:\\s*[A-Z]){1,2}";
+  const g3 = "[A-Z](?:\\s*[A-Z]){2}";
+  const entityRe = new RegExp(
+    `(角\\s*${g23}|弧\\s*${g2}|三角形\\s*${g3}|${g2}\\s*平行\\s*${g2}|切線\\s*${g2}|\\b${g2}\\b)`,
+    "g",
+  );
   for (const seg of subtitles) {
     const words = seg.timestamped_words || [];
     if (!words.length) continue;
@@ -130,7 +138,7 @@ function extractEntityMentions(subtitles) {
       const hitWords = words.filter((w) => w.word_begin < mEnd && w.word_end > mStart);
       if (hitWords.length > 0) {
         mentions.push({
-          token: match[0],
+          token: match[0].replace(/\s+/g, ""),
           startSec: Number((hitWords[0].time_begin / 1000).toFixed(2)),
           endSec: Number((hitWords[hitWords.length - 1].time_end / 1000).toFixed(2)),
         });
@@ -161,6 +169,9 @@ async function synthesizeClip(clip, opts, apiKey) {
       text: combinedText,
       stream: false,
       language_boost: "Chinese,Yue",
+      pronunciation_dict: {
+        tone: [...CANTONESE_TTS_PRONUNCIATION_DICT],
+      },
       subtitle_enable: true,
       subtitle_type: "word",
       voice_setting: {

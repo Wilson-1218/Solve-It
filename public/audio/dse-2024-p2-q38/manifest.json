@@ -3,7 +3,7 @@
   "model": "speech-2.8-hd",
   "voiceId": "Cantonese_ProfessionalHost（F)",
   "speed": 1,
-  "generatedAt": "2026-12-15T03:01:45.212Z",
+  "generatedAt": "2026-12-15T04:38:43.745Z",
   "clips": {
     "clip-1-read": {
       "audioSrc": "/audio/dse-2024-p2-q38/clip-1-read.mp3",
@@ -160,80 +160,85 @@
     },
     "clip-3-alt-seg": {
       "audioSrc": "/audio/dse-2024-p2-q38/clip-3-alt-seg.mp3",
-      "durationSec": 25.56,
-      "audioBytes": 205908,
-      "usageCharacters": 257,
+      "durationSec": 25.92,
+      "audioBytes": 208788,
+      "usageCharacters": 276,
       "cues": [
         {
           "id": "n3-1",
           "startSec": 0,
-          "endSec": 4.34,
+          "endSec": 4.03,
           "speech": "好啦，而家全題只差中間呢隻角ACD，咁我哋點樣求佢呢？"
         },
         {
           "id": "n3-2",
-          "startSec": 4.76,
-          "endSec": 9.47,
-          "speech": "記唔記得我哋仲未用過右上角條切線 TA 同埋已知 角DAT？"
+          "startSec": 4.45,
+          "endSec": 9.25,
+          "speech": "記唔記得我哋仲未用過右上角條切線 T A 同埋已知 角 D A T？"
         },
         {
           "id": "n3-3",
-          "startSec": 9.89,
-          "endSec": 18.49,
-          "speech": "望實切線 TA 同弦 A D 夾出嘅 角DAT，佢對住弧 AED 另一邊嘅圓周角，正正就係 角ACD！"
+          "startSec": 9.67,
+          "endSec": 18.78,
+          "speech": "望實切線 T A 同弦 A D 夾出嘅 角 D A T，佢對住弧 A E D 另一邊嘅圓周角，正正就係 角 A C D！"
         },
         {
           "id": "n3-4",
-          "startSec": 18.97,
-          "endSec": 25.39,
-          "speech": "由交錯弓形的圓周角，角ACD 等於 角DAT，成條逆推路線完全打通！"
+          "startSec": 19.26,
+          "endSec": 25.76,
+          "speech": "由交錯弓形的圓周角，角 A C D 等於 角 D A T，成條逆推路線完全打通！"
         }
       ],
       "mentions": [
         {
           "token": "角ACD",
-          "startSec": 2.09,
-          "endSec": 2.77
+          "startSec": 1.96,
+          "endSec": 2.6
         },
         {
-          "token": "TA",
-          "startSec": 7.32,
-          "endSec": 7.74
+          "token": "切線TA",
+          "startSec": 6.59,
+          "endSec": 7.35
         },
         {
           "token": "角DAT",
-          "startSec": 8.64,
-          "endSec": 9.19
+          "startSec": 8.25,
+          "endSec": 9.02
         },
         {
-          "token": "TA",
-          "startSec": 10.49,
-          "endSec": 10.87
+          "token": "切線TA",
+          "startSec": 10.01,
+          "endSec": 10.78
+        },
+        {
+          "token": "AD",
+          "startSec": 11.38,
+          "endSec": 11.85
         },
         {
           "token": "角DAT",
           "startSec": 12.62,
-          "endSec": 13.35
+          "endSec": 13.51
         },
         {
-          "token": "AE",
-          "startSec": 14.71,
-          "endSec": 15.23
-        },
-        {
-          "token": "角ACD",
-          "startSec": 17.66,
-          "endSec": 18.34
+          "token": "弧AE",
+          "startSec": 14.49,
+          "endSec": 15.13
         },
         {
           "token": "角ACD",
-          "startSec": 20.8,
-          "endSec": 21.78
+          "startSec": 17.91,
+          "endSec": 18.63
+        },
+        {
+          "token": "角ACD",
+          "startSec": 21.09,
+          "endSec": 22.11
         },
         {
           "token": "角DAT",
-          "startSec": 22.13,
-          "endSec": 22.77
+          "startSec": 22.5,
+          "endSec": 23.31
         }
       ]
     },

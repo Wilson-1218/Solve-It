@@ -52,6 +52,16 @@ export const CANTONESE_TTS_AVOID_WORDS: readonly CantoneseTtsAvoidEntry[] = [
   },
 ];
 
+/**
+ * MiniMax `t2a_v2` `pronunciation_dict.tone` overrides enforcing HK classroom pronunciation.
+ * - Letter "Z" is pronounced British/HK "zed" (/zɛd/), never American "zee".
+ */
+export const CANTONESE_TTS_PRONUNCIATION_DICT: readonly string[] = [
+  "Z字形/zed字形",
+  "Z形/zed形",
+  "Z/zed",
+];
+
 export type CantoneseTtsAvoidHit = {
   matched: string;
   index: number;

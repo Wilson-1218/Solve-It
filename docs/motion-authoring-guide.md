@@ -47,14 +47,17 @@
 - **考評局術語紅線**：
   - 全站嚴禁出現「弦切角」，一律使用 **「交錯弓形的圓周角」 / `∠ in alt. segment`**。
   - 直線鄰角統一用 **「直線上的鄰角」 / `adj. ∠s on st. line`**（勿寫「鄰補角」）。
-- **TTS 讀音調校技巧**：
-  - 幾何點串（`AB`、`TC`、`∠ADB`、`△ABC`）直接連寫，生成器 `normalizeCantoneseMathSpeech` 會保留連音（只會將與英文單字撞字的 `AD`/`AT`/`BE` 拆開拼讀）。
+- **TTS 讀音調校與標準化規則**：
+  - **幾何點串一律逐字母拼讀**：生成器 [`normalizeCantoneseMathSpeech`](file:///home/antigravity/Wilson-1218/Solve-It/scripts/generate-motion-audio.mjs) 會自動將所有 2–4 位大寫幾何點串（`∠DAE`、`∠DAT`、`△ADE`、`AB`、`TC` 等）拆成帶空格拼讀（`角 D A E`、`角 D A T`、`三角形 A D E`），徹底杜絕模型把可拼讀組合（如 `DAE`、`DAT`、`ADE`、`CET`）當成英文整字讀出。若在個別句子手寫 `speech` 覆蓋欄位，**亦必須逐字母加空格**（例如 `"角 D A E"`）。
+  - **字母 `Z` 統一讀港式 `"zed"`**：[`CANTONESE_TTS_PRONUNCIATION_DICT`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts) 已內建 `["Z字形/zed字形", "Z形/zed形", "Z/zed"]`，由配音腳本透過 MiniMax `pronunciation_dict.tone` 自動下發，確保香港課堂標準讀音 `"zed"`（非美式 `"zee"`）。
   - 若個別極短句首語氣詞被吞音（例如「好，咁點…」），在該句加上 `speech` 欄位略為拉長（例如 `"好啦，咁我哋點樣…"`），保留精簡字幕 `text`。
 
 ### Step 4｜設計乾淨、細線、無重疊的動畫分鏡（`actions` & `theorems`）
 - **SVG 內零中文字（硬性規則）**：
   - SVG 內只放純數學符號、頂點字母與角度數值（`∠ADB`、`62°`、`?`），絕不把「橋樑角」「內錯角」等中文畫進 `<svg>`。
   - 定理一律透過 `theorems: [{ id, start, end, tone, zh, en }]` 顯示於畫布右上角雙語定理牌（`本步定理 · Theorem`）。
+- **直角專用方框標記（硬性規則）**：
+  - 凡屬 $90^{\circ}$ 直角（如半圓上的圓周角、切線垂直半徑），一律使用標準**直角方框**取代彎曲角弧：在 `sweep-angle`、`pulse-angle` 或 `carryForward` 上顯式標註 `rightAngle: true`（即使該動作無 `"90°"` 標籤亦須加上）；引擎同時會對幾何角度為 $90^{\circ}$ 且 `label: "90°"` 的角自動套用直角方框。
 - **語音同步 `pulse-angle` 高亮**：
   - 每當旁白讀到某個角名（如 `∠ADB`、`∠ACB`、`∠BAC`、`∠TCE`），在該字眼朗讀時間窗加入 `kind: "pulse-angle"`，自動閃亮該角兩條臂、角弧與角名。
   - **必檢 `labelOffset` 防重疊**：特別留意接近已知度數（如 `85°`）或頂點字母的角，透過 `labelOffset: [dx, dy]` 拉開距離，絕不壓字。
@@ -71,10 +74,10 @@
    ```bash
    node scripts/generate-motion-audio.mjs --file=lib/motion/lessons/q-2025-p2-q38.ts
    ```
-   - 腳本會先執行 **避用字庫預檢**（命中禁字立即中止，絕不浪費配音額度）。
+   - 腳本會先執行 **避用字庫預檢**（命中禁字立即中止，絕不浪費配音額度），並自動套用幾何字母逐字空格拼讀與 `CANTONESE_TTS_PRONUNCIATION_DICT`（`Z` ➔ `"zed"`）。
    - 產出 `public/audio/<lesson.id>/*.mp3` 與 `public/audio/<lesson.id>/manifest.json`。
 2. 打開 `manifest.json`，逐段精準同步回題目 `.ts` 檔：
-   - `clip.duration` = `Math.ceil(durationSec * 10) / 10`（保留約 0.1s 尾韻緩衝）。
+   - `clip.duration` = `Math.ceil(durationSec * 10) / 10`（保留約 0.1s 尾韻緩衝；播放器亦會於頁面掛載時預載第 1 段並於音訊播放期嚴格等待 `audio.ended` 才換段，防止首播緩衝導致尾句被截斷）。
    - 每句 `narration[].at` = `manifest.clips[id].cues[i].startSec`。
    - 每個 `pulse-angle` / `draw-segment` / `glide-angle` / `theorems` / `formulas` 的 `start` / `end` / `at` 依 `mentions`（例如 `角ADB@9.97-10.95s`）精準卡點。
    - 若含 Checkpoint，`checkpoint.askAt` 嚴格等於發問句的 `startSec`。

@@ -3,7 +3,7 @@
   "model": "speech-2.8-hd",
   "voiceId": "Cantonese_ProfessionalHost（F)",
   "speed": 1,
-  "generatedAt": "2026-12-15T02:59:40.617Z",
+  "generatedAt": "2026-12-15T04:38:49.363Z",
   "clips": {
     "clip-1-read": {
       "audioSrc": "/audio/dse-2021-p2-q39/clip-1-read.mp3",
@@ -86,75 +86,90 @@
     },
     "clip-2-alt-split": {
       "audioSrc": "/audio/dse-2021-p2-q39/clip-2-alt-split.mp3",
-      "durationSec": 27.14,
-      "audioBytes": 218580,
-      "usageCharacters": 263,
+      "durationSec": 28.94,
+      "audioBytes": 232980,
+      "usageCharacters": 284,
       "cues": [
         {
           "id": "n2-1",
           "startSec": 0,
-          "endSec": 5.61,
-          "speech": "但係 角BAC 喺圓嘅下半邊，已知角度全部喺上面，點樣接通過去？"
+          "endSec": 5.91,
+          "speech": "但係 角 B A C 喺圓嘅下半邊，已知角度全部喺上面，點樣接通過去？"
         },
         {
           "id": "n2-2",
-          "startSec": 6.03,
-          "endSec": 12.36,
-          "speech": "記得仲有平行線 AB平行EC！沿截線 AC 望住個 Z 字形內錯角，"
+          "startSec": 6.33,
+          "endSec": 12.84,
+          "speech": "記得仲有平行線 A B平行E C！沿截線 A C 望住個 Z字形內錯角，"
         },
         {
           "id": "n2-3",
-          "startSec": 12.78,
-          "endSec": 17.8,
-          "speech": "角BAC 就等於上面嘅 角A C E，所以我哋改求 角A C E 就得！"
+          "startSec": 13.26,
+          "endSec": 18.79,
+          "speech": "角 B A C 就等於上面嘅 角 A C E，所以我哋改求 角 A C E 就得！"
         },
         {
           "id": "n2-4",
-          "startSec": 18.28,
-          "endSec": 27.01,
-          "speech": "望實頂點 C，射線 CE 將大角 角ACD 分成兩份，所以 角A C E 就係 角ACD 減走 角DCE。"
+          "startSec": 19.26,
+          "endSec": 28.79,
+          "speech": "望實頂點 C，射線 C E 將大角 角 A C D 分成兩份，所以 角 A C E 就係 角 A C D 減走 角 D C E。"
         }
       ],
       "mentions": [
         {
           "token": "角BAC",
-          "startSec": 0.26,
-          "endSec": 0.85
+          "startSec": 0.21,
+          "endSec": 1.07
         },
         {
           "token": "AB平行EC",
-          "startSec": 7.23,
-          "endSec": 8.68
+          "startSec": 7.49,
+          "endSec": 9.11
         },
         {
           "token": "AC",
-          "startSec": 9.66,
-          "endSec": 10.09
+          "startSec": 10.26,
+          "endSec": 10.69
         },
         {
           "token": "角BAC",
-          "startSec": 12.83,
-          "endSec": 13.38
+          "startSec": 13.3,
+          "endSec": 14.03
+        },
+        {
+          "token": "角ACE",
+          "startSec": 15.35,
+          "endSec": 16.16
+        },
+        {
+          "token": "角ACE",
+          "startSec": 17.57,
+          "endSec": 18.38
         },
         {
           "token": "CE",
-          "startSec": 20.2,
-          "endSec": 20.5
+          "startSec": 21.22,
+          "endSec": 21.73
         },
         {
           "token": "角ACD",
-          "startSec": 21.31,
-          "endSec": 21.95
+          "startSec": 22.5,
+          "endSec": 23.31
+        },
+        {
+          "token": "角ACE",
+          "startSec": 24.89,
+          "endSec": 25.66
         },
         {
           "token": "角ACD",
-          "startSec": 24.6,
-          "endSec": 25.32
+          "startSec": 26.08,
+          "endSec": 26.85
         },
         {
           "token": "角DCE",
-          "startSec": 26.01,
-          "endSec": 26.77
+          "startSec": 27.19,
+          "endSec": 28.56
         }
       ]
     },

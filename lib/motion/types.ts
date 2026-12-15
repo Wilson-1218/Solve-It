@@ -61,6 +61,8 @@ export type SweepAngleAction = MotionActionBase & {
   arm2: string;
   radius?: number;
   doubleArc?: boolean;
+  /** Draw a perpendicular right-angle square marker instead of a curved arc */
+  rightAngle?: boolean;
   label?: string;
   labelOffset?: [number, number];
 };
@@ -86,6 +88,8 @@ export type PulseAngleAction = MotionActionBase & {
   radius?: number;
   /** Highlight both bounding arms while pulsing (default true) */
   highlightArms?: boolean;
+  /** Draw a perpendicular right-angle square marker instead of a curved arc */
+  rightAngle?: boolean;
   label?: string;
   labelOffset?: [number, number];
 };
@@ -189,6 +193,8 @@ export type PersistentStamp =
       arm2: string;
       radius?: number;
       doubleArc?: boolean;
+      /** Draw a perpendicular right-angle square marker instead of a curved arc */
+      rightAngle?: boolean;
       tone: MotionTone;
       label: string;
       labelOffset?: [number, number];

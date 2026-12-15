@@ -219,10 +219,18 @@ export type AngleArcGeo = {
   sweepRad: number;
   bisectorRad: number;
   radius: number;
+  /** Unsigned interior angle magnitude in degrees (0..180) */
+  angleDeg: number;
+  /** True when the geometric angle is within 0.8° of 90° */
+  isRightAngle: boolean;
   /** Build wedge fill path at sweep fraction p in [0, 1] */
   wedgePath: (p: number) => string;
   /** Build arc stroke path at sweep fraction p in [0, 1] */
   arcPath: (p: number, rOverride?: number) => string;
+  /** Build perpendicular right-angle square corner stroke (`┐`) at draw fraction p in [0, 1] */
+  rightAnglePath: (p: number, sizeOverride?: number) => string;
+  /** Build perpendicular right-angle square fill polygon at draw fraction p in [0, 1] */
+  rightAngleFillPath: (p: number, sizeOverride?: number) => string;
   /** Label anchor outside the arc along true bisector */
   labelAnchor: (dist?: number, offset?: [number, number]) => LabPoint2D;
 };
@@ -250,6 +258,8 @@ export function computeAngleArcGeo(
   const a2 = Math.atan2(p2.y - v.y, p2.x - v.x);
   const sweepRad = normalizeSweep(a1, a2);
   const bisectorRad = a1 + sweepRad / 2;
+  const angleDeg = (Math.abs(sweepRad) * 180) / Math.PI;
+  const isRightAngle = Math.abs(angleDeg - 90) < 0.8;
 
   const arcPt = (rad: number, r: number) => ({
     x: v.x + r * Math.cos(rad),
@@ -279,6 +289,50 @@ export function computeAngleArcGeo(
     return `M ${v.x.toFixed(2)} ${v.y.toFixed(2)} L ${pStart.x.toFixed(2)} ${pStart.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} ${sweepFlag} ${pEnd.x.toFixed(2)} ${pEnd.y.toFixed(2)} Z`;
   };
 
+  const rightAngleSquarePts = (sizeOverride?: number) => {
+    const s = sizeOverride ?? Math.max(11, Math.min(radius * 0.68, 17));
+    const u1x = Math.cos(a1);
+    const u1y = Math.sin(a1);
+    const u2x = Math.cos(a2);
+    const u2y = Math.sin(a2);
+    const s1 = { x: v.x + s * u1x, y: v.y + s * u1y };
+    const sc = { x: v.x + s * (u1x + u2x), y: v.y + s * (u1y + u2y) };
+    const s2 = { x: v.x + s * u2x, y: v.y + s * u2y };
+    return { s1, sc, s2 };
+  };
+
+  const rightAnglePath = (p: number, sizeOverride?: number) => {
+    const frac = clamp01(p);
+    if (frac <= 0.001) return "";
+    const { s1, sc, s2 } = rightAngleSquarePts(sizeOverride);
+    if (frac <= 0.5) {
+      const t = frac * 2;
+      const mx = s1.x + (sc.x - s1.x) * t;
+      const my = s1.y + (sc.y - s1.y) * t;
+      return `M ${s1.x.toFixed(2)} ${s1.y.toFixed(2)} L ${mx.toFixed(2)} ${my.toFixed(2)}`;
+    }
+    const t = (frac - 0.5) * 2;
+    const ex = sc.x + (s2.x - sc.x) * t;
+    const ey = sc.y + (s2.y - sc.y) * t;
+    return `M ${s1.x.toFixed(2)} ${s1.y.toFixed(2)} L ${sc.x.toFixed(2)} ${sc.y.toFixed(2)} L ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+  };
+
+  const rightAngleFillPath = (p: number, sizeOverride?: number) => {
+    const frac = clamp01(p);
+    if (frac <= 0.001) return "";
+    const { s1, sc, s2 } = rightAngleSquarePts(sizeOverride);
+    if (frac <= 0.5) {
+      const t = frac * 2;
+      const mx = s1.x + (sc.x - s1.x) * t;
+      const my = s1.y + (sc.y - s1.y) * t;
+      return `M ${v.x.toFixed(2)} ${v.y.toFixed(2)} L ${s1.x.toFixed(2)} ${s1.y.toFixed(2)} L ${mx.toFixed(2)} ${my.toFixed(2)} Z`;
+    }
+    const t = (frac - 0.5) * 2;
+    const ex = sc.x + (s2.x - sc.x) * t;
+    const ey = sc.y + (s2.y - sc.y) * t;
+    return `M ${v.x.toFixed(2)} ${v.y.toFixed(2)} L ${s1.x.toFixed(2)} ${s1.y.toFixed(2)} L ${sc.x.toFixed(2)} ${sc.y.toFixed(2)} L ${ex.toFixed(2)} ${ey.toFixed(2)} Z`;
+  };
+
   const labelAnchor = (dist = radius + 16, offset?: [number, number]) => ({
     x: v.x + dist * Math.cos(bisectorRad) + (offset?.[0] ?? 0),
     y: v.y + dist * Math.sin(bisectorRad) + (offset?.[1] ?? 0),
@@ -291,8 +345,12 @@ export function computeAngleArcGeo(
     sweepRad,
     bisectorRad,
     radius,
+    angleDeg,
+    isRightAngle,
     wedgePath,
     arcPath,
+    rightAnglePath,
+    rightAngleFillPath,
     labelAnchor,
   };
 }

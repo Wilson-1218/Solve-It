@@ -3,7 +3,7 @@
   "model": "speech-2.8-hd",
   "voiceId": "Cantonese_ProfessionalHost（F)",
   "speed": 1,
-  "generatedAt": "2026-12-15T02:59:13.532Z",
+  "generatedAt": "2026-12-15T04:38:38.445Z",
   "clips": {
     "clip-1-read": {
       "audioSrc": "/audio/dse-2025-p2-q38/clip-1-read.mp3",
@@ -150,166 +150,166 @@
     },
     "clip-3-paths": {
       "audioSrc": "/audio/dse-2025-p2-q38/clip-3-paths.mp3",
-      "durationSec": 33.66,
-      "audioBytes": 270708,
-      "usageCharacters": 311,
+      "durationSec": 34.81,
+      "audioBytes": 279924,
+      "usageCharacters": 342,
       "cues": [
         {
           "id": "n3-1",
           "startSec": 0,
-          "endSec": 7.11,
-          "speech": "好啦，咁我哋點樣求 三角形ADE 入面嘅 角DAE 同 角AED 呢？原來兩隻都直接對接已知！"
+          "endSec": 8,
+          "speech": "好啦，咁我哋點樣求 三角形 A D E 入面嘅 角 D A E 同 角 A E D 呢？原來兩隻都直接對接已知！"
         },
         {
           "id": "n3-2",
-          "startSec": 7.53,
-          "endSec": 13.22,
-          "speech": "先睇第一隻 角DAE：對住切線 TD 同弦 CD 嘅交錯弓形，"
+          "startSec": 8.42,
+          "endSec": 14.12,
+          "speech": "先睇第一隻 角 D A E：對住切線 T D 同弦 C D 嘅交錯弓形，"
         },
         {
           "id": "n3-3",
-          "startSec": 13.64,
-          "endSec": 19.98,
-          "speech": "用交錯弓形的圓周角，角DAE 就正正等於右邊已知嘅 角CDT！"
+          "startSec": 14.54,
+          "endSec": 20.53,
+          "speech": "用交錯弓形的圓周角，角 D A E 就正正等於右邊已知嘅 角 C D T！"
         },
         {
           "id": "n3-4",
-          "startSec": 20.44,
-          "endSec": 26.57,
-          "speech": "再睇第二隻 角AED：弦 AC 同 BD 相交於點 E，用對頂角，"
+          "startSec": 21.02,
+          "endSec": 28.13,
+          "speech": "再睇第二隻 角 A E D：弦 A C 同 B D 相交於點 E，用對頂角，"
         },
         {
           "id": "n3-5",
-          "startSec": 26.99,
-          "endSec": 33.49,
-          "speech": "角AED 就直接等於下面已知嘅 角BEC！成條解題路線完全接通。"
+          "startSec": 28.55,
+          "endSec": 34.67,
+          "speech": "角 A E D 就直接等於下面已知嘅 角 B E C！成條解題路線完全接通。"
         }
       ],
       "mentions": [
         {
           "token": "三角形ADE",
-          "startSec": 0.98,
-          "endSec": 2.05
+          "startSec": 0.94,
+          "endSec": 2.26
         },
         {
           "token": "角DAE",
-          "startSec": 2.65,
-          "endSec": 3.37
+          "startSec": 2.77,
+          "endSec": 3.8
         },
         {
           "token": "角AED",
-          "startSec": 3.5,
-          "endSec": 4.31
+          "startSec": 4.05,
+          "endSec": 4.99
         },
         {
           "token": "角DAE",
-          "startSec": 8.17,
-          "endSec": 8.98
+          "startSec": 9.11,
+          "endSec": 10.13
         },
         {
-          "token": "TD",
-          "startSec": 10.26,
-          "endSec": 10.64
+          "token": "切線TD",
+          "startSec": 10.9,
+          "endSec": 11.79
         },
         {
           "token": "CD",
-          "startSec": 11.16,
-          "endSec": 11.67
+          "startSec": 12.35,
+          "endSec": 12.95
         },
         {
           "token": "角DAE",
-          "startSec": 15.44,
-          "endSec": 16.59
+          "startSec": 16.33,
+          "endSec": 17.4
         },
         {
           "token": "角CDT",
-          "startSec": 18.85,
-          "endSec": 19.74
+          "startSec": 19.53,
+          "endSec": 20.38
         },
         {
           "token": "角AED",
-          "startSec": 21.13,
-          "endSec": 22.07
+          "startSec": 21.7,
+          "endSec": 22.9
         },
         {
           "token": "AC",
-          "startSec": 22.62,
-          "endSec": 23.09
+          "startSec": 23.62,
+          "endSec": 24.31
         },
         {
           "token": "BD",
-          "startSec": 23.39,
-          "endSec": 24.03
+          "startSec": 24.6,
+          "endSec": 25.29
         },
         {
           "token": "角AED",
-          "startSec": 27.03,
-          "endSec": 27.75
+          "startSec": 28.59,
+          "endSec": 29.19
         },
         {
           "token": "角BEC",
-          "startSec": 29.85,
-          "endSec": 30.66
+          "startSec": 31.07,
+          "endSec": 31.84
         }
       ]
     },
     "clip-4-solve-ade": {
       "audioSrc": "/audio/dse-2025-p2-q38/clip-4-solve-ade.mp3",
-      "durationSec": 28.48,
-      "audioBytes": 229236,
-      "usageCharacters": 292,
+      "durationSec": 28.4,
+      "audioBytes": 228660,
+      "usageCharacters": 304,
       "cues": [
         {
           "id": "n4-0",
           "startSec": 0,
-          "endSec": 3.82,
+          "endSec": 3.6,
           "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
         },
         {
           "id": "n4-1",
-          "startSec": 4.24,
-          "endSec": 9.94,
-          "speech": "第一步，由交錯弓形的圓周角，將右邊嘅 四十一度 搬過去 角DAE。"
+          "startSec": 4.02,
+          "endSec": 10.23,
+          "speech": "第一步，由交錯弓形的圓周角，將右邊嘅 四十一度 搬過去 角 D A E。"
         },
         {
           "id": "n4-2",
-          "startSec": 10.36,
-          "endSec": 15.97,
-          "speech": "第二步，由對頂角，將下面嘅 九十六度 直接搬上去 角AED。"
+          "startSec": 10.65,
+          "endSec": 16.26,
+          "speech": "第二步，由對頂角，將下面嘅 九十六度 直接搬上去 角 A E D。"
         },
         {
           "id": "n4-3",
-          "startSec": 16.45,
-          "endSec": 21.17,
-          "speech": "而家望實 三角形ADE，三隻內角加埋等於 一百八十度："
+          "startSec": 16.74,
+          "endSec": 21.62,
+          "speech": "而家望實 三角形 A D E，三隻內角加埋等於 一百八十度："
         },
         {
           "id": "n4-4",
-          "startSec": 21.59,
-          "endSec": 28.31,
-          "speech": "一百八十度 減 九十六度 再減 四十一度，順利算出 角ADE等於四十三度！"
+          "startSec": 22.04,
+          "endSec": 28.24,
+          "speech": "一百八十度 減 九十六度 再減 四十一度，順利算出 角 A D E等於四十三度！"
         }
       ],
       "mentions": [
         {
           "token": "角DAE",
-          "startSec": 9.24,
-          "endSec": 9.75
+          "startSec": 9.19,
+          "endSec": 10
         },
         {
           "token": "角AED",
-          "startSec": 14.97,
-          "endSec": 15.73
+          "startSec": 15.34,
+          "endSec": 16.11
         },
         {
           "token": "三角形ADE",
-          "startSec": 17.09,
-          "endSec": 18.07
+          "startSec": 17.42,
+          "endSec": 18.57
         },
         {
           "token": "角ADE",
-          "startSec": 25.85,
-          "endSec": 26.58
+          "startSec": 26.18,
+          "endSec": 26.86
         }
       ]
     },

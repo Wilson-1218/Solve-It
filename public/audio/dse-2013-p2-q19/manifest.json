@@ -1,0 +1,359 @@
+{
+  "lessonId": "dse-2013-p2-q19",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T07:08:40.953Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2013-p2-q19/clip-1-read.mp3",
+      "durationSec": 28.66,
+      "audioBytes": 230676,
+      "usageCharacters": 276,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.8,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.22,
+          "endSec": 13.82,
+          "speech": "先睇已知：圖上標明 角 D E C等於七十四度，仲有 A B等於A D 同 A D平行B C。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.24,
+          "endSec": 21.25,
+          "speech": "目標 角 B A E 喺 三角形 A B E 入面，要先求另外兩隻角 角 A E B 同 角 A B E。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 21.74,
+          "endSec": 28.5,
+          "speech": "角 A E B 同 角 D E C 係對頂角，已經接通已知！淨低只需求 角 A B D。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角DEC",
+          "startSec": 7.05,
+          "endSec": 8.21
+        },
+        {
+          "token": "AB",
+          "startSec": 10.21,
+          "endSec": 10.68
+        },
+        {
+          "token": "AD",
+          "startSec": 11.19,
+          "endSec": 11.66
+        },
+        {
+          "token": "AD平行BC",
+          "startSec": 11.92,
+          "endSec": 13.5
+        },
+        {
+          "token": "角BAE",
+          "startSec": 14.53,
+          "endSec": 15.26
+        },
+        {
+          "token": "三角形ABE",
+          "startSec": 15.56,
+          "endSec": 16.88
+        },
+        {
+          "token": "角AEB",
+          "startSec": 18.97,
+          "endSec": 19.87
+        },
+        {
+          "token": "角ABE",
+          "startSec": 20.12,
+          "endSec": 20.98
+        },
+        {
+          "token": "角AEB",
+          "startSec": 21.78,
+          "endSec": 22.42
+        },
+        {
+          "token": "角DEC",
+          "startSec": 22.68,
+          "endSec": 23.79
+        },
+        {
+          "token": "角ABD",
+          "startSec": 27.37,
+          "endSec": 28.18
+        }
+      ]
+    },
+    "clip-2-set-x": {
+      "audioSrc": "/audio/dse-2013-p2-q19/clip-2-set-x.mp3",
+      "durationSec": 35.71,
+      "audioBytes": 287124,
+      "usageCharacters": 342,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.69,
+          "speech": "淨低 角 A B D 未知，今題唔使畫輔助線，我哋直接設 角 A B D等於x。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 6.11,
+          "endSec": 16.72,
+          "speech": "因為已知等弦 A B等於A D，三角形 A B D 係等腰三角形，由等腰三角形底角，右上角 角 A D B 都等於 x。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 17.2,
+          "endSec": 23.03,
+          "speech": "而圖上已知嘅 七十四度，正正係下面綠色 三角形 E B C 嘅外角！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 23.45,
+          "endSec": 35.55,
+          "speech": "停一停考下你：靠平行線 A D平行B C 同圓周角，綠色 三角形 E B C 入面邊兩隻內角都等於 x？你直接喺左圖點選呢兩隻角！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ABD",
+          "startSec": 0.3,
+          "endSec": 0.98
+        },
+        {
+          "token": "角ABD",
+          "startSec": 4.22,
+          "endSec": 4.99
+        },
+        {
+          "token": "AB",
+          "startSec": 6.97,
+          "endSec": 7.65
+        },
+        {
+          "token": "AD",
+          "startSec": 8.08,
+          "endSec": 8.46
+        },
+        {
+          "token": "三角形ABD",
+          "startSec": 8.5,
+          "endSec": 10.29
+        },
+        {
+          "token": "角ADB",
+          "startSec": 14.86,
+          "endSec": 15.67
+        },
+        {
+          "token": "三角形EBC",
+          "startSec": 20.75,
+          "endSec": 22.24
+        },
+        {
+          "token": "AD平行BC",
+          "startSec": 25.75,
+          "endSec": 26.99
+        },
+        {
+          "token": "三角形EBC",
+          "startSec": 28.86,
+          "endSec": 30.19
+        }
+      ]
+    },
+    "clip-3-close-loop": {
+      "audioSrc": "/audio/dse-2013-p2-q19/clip-3-close-loop.mp3",
+      "durationSec": 31.5,
+      "audioBytes": 253428,
+      "usageCharacters": 306,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 4.72,
+          "speech": "好啦，睇清楚點解 三角形 E B C 兩隻底角都等於 x："
+        },
+        {
+          "id": "n3-2",
+          "startSec": 5.14,
+          "endSec": 12.97,
+          "speech": "第一，由 A D平行B C，沿截線 B D 望 Z字形內錯角，將 x 搬落去 角 E B C。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 13.42,
+          "endSec": 22.32,
+          "speech": "第二，角 A D B 同 角 E C B 對住同一條弧 A B，用同弓形內的圓周角，再將 x 搬過去 角 E C B！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 22.74,
+          "endSec": 31.34,
+          "speech": "路線全通！喺 三角形 E B C 用三角形外角，兩個 x 加埋就等於 七十四度，解出 x 就計到目標角。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形EBC",
+          "startSec": 1.32,
+          "endSec": 2.69
+        },
+        {
+          "token": "AD平行BC",
+          "startSec": 5.56,
+          "endSec": 7.06
+        },
+        {
+          "token": "BD",
+          "startSec": 8.3,
+          "endSec": 8.76
+        },
+        {
+          "token": "角EBC",
+          "startSec": 11.92,
+          "endSec": 12.65
+        },
+        {
+          "token": "角ADB",
+          "startSec": 13.72,
+          "endSec": 14.87
+        },
+        {
+          "token": "角ECB",
+          "startSec": 15.13,
+          "endSec": 15.98
+        },
+        {
+          "token": "弧AB",
+          "startSec": 16.97,
+          "endSec": 17.56
+        },
+        {
+          "token": "角ECB",
+          "startSec": 21.4,
+          "endSec": 22.17
+        },
+        {
+          "token": "三角形EBC",
+          "startSec": 23.72,
+          "endSec": 25.05
+        }
+      ]
+    },
+    "clip-4-solve-x": {
+      "audioSrc": "/audio/dse-2013-p2-q19/clip-4-solve-x.mp3",
+      "durationSec": 23.62,
+      "audioBytes": 190356,
+      "usageCharacters": 251,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 4.03,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.45,
+          "endSec": 11.26,
+          "speech": "集中望實右下角 三角形 E B C，由三角形外角列式：x 加 x 等於 七十四度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 11.68,
+          "endSec": 17.29,
+          "speech": "即係兩個 x 等於七十四度，兩邊除二，即刻解出 x 等於三十七度！"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 17.78,
+          "endSec": 23.47,
+          "speech": "既然一開始設咗 角 A B D等於x，咁樣 角 A B E 就順利得到 三十七度。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形EBC",
+          "startSec": 5.69,
+          "endSec": 7.06
+        },
+        {
+          "token": "角ABD",
+          "startSec": 18.85,
+          "endSec": 19.61
+        },
+        {
+          "token": "角ABE",
+          "startSec": 20.72,
+          "endSec": 21.45
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2013-p2-q19/clip-5-final.mp3",
+      "durationSec": 27.29,
+      "audioBytes": 219732,
+      "usageCharacters": 261,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 5.61,
+          "speech": "拉回全圖望實左上角 三角形 A B E，最後兩步直取答案。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 6.03,
+          "endSec": 13.94,
+          "speech": "先由對頂角，將圖上已知嘅 七十四度 直接搬過去，得到 角 A E B等於七十四度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 14.43,
+          "endSec": 24.73,
+          "speech": "最後喺 三角形 A B E 用三角形內角和：一百八十度 減 七十四度 再減 三十七度，算出 角 B A E等於六十九度！"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 25.15,
+          "endSec": 27.14,
+          "speech": "答案就係 C，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形ABE",
+          "startSec": 2.01,
+          "endSec": 3.41
+        },
+        {
+          "token": "角AEB",
+          "startSec": 10.94,
+          "endSec": 12.3
+        },
+        {
+          "token": "三角形ABE",
+          "startSec": 14.9,
+          "endSec": 16.31
+        },
+        {
+          "token": "角BAE",
+          "startSec": 22.5,
+          "endSec": 23.35
+        }
+      ]
+    }
+  }
+}

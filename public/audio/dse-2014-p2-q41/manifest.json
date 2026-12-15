@@ -1,0 +1,328 @@
+{
+  "lessonId": "dse-2014-p2-q41",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T07:07:28.823Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2014-p2-q41/clip-1-read.mp3",
+      "durationSec": 31.25,
+      "audioBytes": 251412,
+      "usageCharacters": 289,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.53,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.95,
+          "endSec": 13.78,
+          "speech": "先睇清已知：R S 係圓 P Q S 喺切點 S 嘅切線，I 係 三角形 Q R S 嘅內心。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.2,
+          "endSec": 21.6,
+          "speech": "仲有 角 I R Q等於十二度 同 角 P S Q等於七十度，目標係求左下角 角 Q P S。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 22.06,
+          "endSec": 31.09,
+          "speech": "我哋先設 角 Q P S 等於 x；佢離右邊兩個已知比較遠，第一步要借切線 R S 把 x 搬去右邊！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "RS",
+          "startSec": 6.89,
+          "endSec": 7.66
+        },
+        {
+          "token": "PQ",
+          "startSec": 8.17,
+          "endSec": 8.68
+        },
+        {
+          "token": "三角形QRS",
+          "startSec": 11.63,
+          "endSec": 12.82
+        },
+        {
+          "token": "角IRQ",
+          "startSec": 14.5,
+          "endSec": 15.35
+        },
+        {
+          "token": "角PSQ",
+          "startSec": 16.5,
+          "endSec": 17.74
+        },
+        {
+          "token": "角QPS",
+          "startSec": 20.47,
+          "endSec": 21.37
+        },
+        {
+          "token": "角QPS",
+          "startSec": 22.62,
+          "endSec": 23.47
+        },
+        {
+          "token": "切線RS",
+          "startSec": 28.17,
+          "endSec": 29.23
+        }
+      ]
+    },
+    "clip-2-alt-seg": {
+      "audioSrc": "/audio/dse-2014-p2-q41/clip-2-alt-seg.mp3",
+      "durationSec": 24.7,
+      "audioBytes": 198996,
+      "usageCharacters": 228,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 7.24,
+          "speech": "一睇到切線 R S 碰上圓內接 三角形 P Q S，就要即刻聯想交錯弓形的圓周角。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 7.66,
+          "endSec": 16.38,
+          "speech": "望實切點 S 同弦 S Q，佢對面弓形嘅圓周角正正就係我哋設嘅 角 Q P S 等於 x。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 16.84,
+          "endSec": 24.55,
+          "speech": "停一停考下你：用交錯弓形的圓周角，左圖邊一隻角等於 角 Q P S？直接喺圖上點選！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "切線RS",
+          "startSec": 0.38,
+          "endSec": 1.28
+        },
+        {
+          "token": "三角形PQS",
+          "startSec": 2.65,
+          "endSec": 3.97
+        },
+        {
+          "token": "SQ",
+          "startSec": 9.24,
+          "endSec": 9.83
+        },
+        {
+          "token": "角QPS",
+          "startSec": 13.97,
+          "endSec": 15.34
+        },
+        {
+          "token": "角QPS",
+          "startSec": 21.79,
+          "endSec": 22.77
+        }
+      ]
+    },
+    "clip-3-plan-prs": {
+      "audioSrc": "/audio/dse-2014-p2-q41/clip-3-plan-prs.mp3",
+      "durationSec": 34.34,
+      "audioBytes": 276180,
+      "usageCharacters": 328,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 6.2,
+          "speech": "好啦，既然 角 R S Q 等於 角 Q P S，我哋順勢將 x 搬上去切點 S！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 6.62,
+          "endSec": 14.92,
+          "speech": "跟住放眼望實成個大 三角形 P R S：頂角 角 P S R 由七十度同 x 合併成七十度加 x。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 15.4,
+          "endSec": 23.54,
+          "speech": "想喺 三角形 P R S 用三角形內角和列方程解 x，就只差右下角 角 P R S，即係 角 Q R S！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 23.96,
+          "endSec": 34.18,
+          "speech": "點求 角 Q R S？記住 I 係 三角形 Q R S 嘅內心，R I 正正平分 角 Q R S，上下兩半角相等，路線全通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角RSQ",
+          "startSec": 0.73,
+          "endSec": 1.71
+        },
+        {
+          "token": "角QPS",
+          "startSec": 2.18,
+          "endSec": 3.03
+        },
+        {
+          "token": "三角形PRS",
+          "startSec": 8.25,
+          "endSec": 9.57
+        },
+        {
+          "token": "角PSR",
+          "startSec": 10.42,
+          "endSec": 11.19
+        },
+        {
+          "token": "三角形PRS",
+          "startSec": 15.7,
+          "endSec": 16.94
+        },
+        {
+          "token": "角PRS",
+          "startSec": 21.08,
+          "endSec": 21.85
+        },
+        {
+          "token": "角QRS",
+          "startSec": 22.44,
+          "endSec": 23.3
+        },
+        {
+          "token": "角QRS",
+          "startSec": 24.25,
+          "endSec": 25.06
+        },
+        {
+          "token": "三角形QRS",
+          "startSec": 26.64,
+          "endSec": 27.88
+        },
+        {
+          "token": "RI",
+          "startSec": 28.44,
+          "endSec": 29.25
+        },
+        {
+          "token": "角QRS",
+          "startSec": 30.1,
+          "endSec": 30.95
+        }
+      ]
+    },
+    "clip-4-solve-incentre": {
+      "audioSrc": "/audio/dse-2014-p2-q41/clip-4-solve-incentre.mp3",
+      "durationSec": 24.66,
+      "audioBytes": 198708,
+      "usageCharacters": 248,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.52,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.94,
+          "endSec": 8.06,
+          "speech": "先推近望實右邊 三角形 Q R S 同內心 I。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 8.48,
+          "endSec": 18.22,
+          "speech": "因為內心係三條角平分線嘅交點，R I 平分 角 Q R S，所以上面 角 I R S 等於下面已知嘅 十二度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 18.68,
+          "endSec": 24.5,
+          "speech": "將兩隻 十二度 加埋，即刻算出成隻右下角 角 P R S等於二十四度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形QRS",
+          "startSec": 5.48,
+          "endSec": 6.93
+        },
+        {
+          "token": "RI",
+          "startSec": 11.34,
+          "endSec": 12.02
+        },
+        {
+          "token": "角QRS",
+          "startSec": 12.83,
+          "endSec": 13.68
+        },
+        {
+          "token": "角IRS",
+          "startSec": 14.96,
+          "endSec": 15.86
+        },
+        {
+          "token": "角PRS",
+          "startSec": 22.22,
+          "endSec": 23.12
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2014-p2-q41/clip-5-final.mp3",
+      "durationSec": 29.74,
+      "audioBytes": 239316,
+      "usageCharacters": 295,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 6.12,
+          "speech": "跟住拉回全圖，望實成個大 三角形 P R S，做埋最後一步列方程！"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 6.54,
+          "endSec": 13.78,
+          "speech": "三隻內角分別係左下角 x、上面合併頂角七十度加 x，同埋啱啱算出嘅二十四度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 14.25,
+          "endSec": 22.16,
+          "speech": "用三角形內角和：x 加七十度加 x 加二十四度等於一百八十度，化簡得 二 x 等於八十六度。"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 22.58,
+          "endSec": 29.6,
+          "speech": "兩邊除以二，即刻解出目標 角 Q P S 等於四十三度，答案就係 C，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形PRS",
+          "startSec": 2.47,
+          "endSec": 3.71
+        },
+        {
+          "token": "角QPS",
+          "startSec": 24.84,
+          "endSec": 25.7
+        }
+      ]
+    }
+  }
+}

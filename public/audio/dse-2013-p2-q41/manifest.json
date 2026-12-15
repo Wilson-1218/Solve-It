@@ -1,0 +1,418 @@
+{
+  "lessonId": "dse-2013-p2-q41",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T07:08:53.907Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2013-p2-q41/clip-1-read.mp3",
+      "durationSec": 25.34,
+      "audioBytes": 204180,
+      "usageCharacters": 246,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.44,
+          "endSec": 14.34,
+          "speech": "先睇已知：O 係圓心，圖示 角 C O B 等於一百二十四度，D E 係 A 嘅切線，A B 平分 角 C A E。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 14.83,
+          "endSec": 21.25,
+          "speech": "目標係求 角 A C O；但係 B 同 C 仲未連埋，圓心角同切線分開咗。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 21.67,
+          "endSec": 25.2,
+          "speech": "想一次串通佢哋，第一步先連起弦 B C！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角COB",
+          "startSec": 7.87,
+          "endSec": 8.73
+        },
+        {
+          "token": "DE",
+          "startSec": 10.09,
+          "endSec": 10.82
+        },
+        {
+          "token": "AB",
+          "startSec": 12.01,
+          "endSec": 12.82
+        },
+        {
+          "token": "角CAE",
+          "startSec": 13.29,
+          "endSec": 14.19
+        },
+        {
+          "token": "角ACO",
+          "startSec": 15.51,
+          "endSec": 16.36
+        },
+        {
+          "token": "BC",
+          "startSec": 24.49,
+          "endSec": 24.96
+        }
+      ]
+    },
+    "clip-2-aux-bc": {
+      "audioSrc": "/audio/dse-2013-p2-q41/clip-2-aux-bc.mp3",
+      "durationSec": 32.62,
+      "audioBytes": 262356,
+      "usageCharacters": 286,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 8,
+          "speech": "由 B 連輔助弦去 C，同時圍出等腰 三角形 O B C 同內接 三角形 A B C！"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 8.42,
+          "endSec": 15.23,
+          "speech": "望實頂點 C：成隻 角 A C B 包住 角 A C O 同 角 O C B，相減即得答案。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 15.65,
+          "endSec": 21.57,
+          "speech": "三角形 O B C 兩腰係半徑，頂角已知，底角 角 O C B 直接計到。"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 22.03,
+          "endSec": 32.46,
+          "speech": "停一停考下你：望實切線 D E 同弦 A B，由交錯弓形的圓周角，左圖邊隻角等於 角 A C B？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OBC",
+          "startSec": 3.5,
+          "endSec": 5.08
+        },
+        {
+          "token": "三角形ABC",
+          "startSec": 6.19,
+          "endSec": 7.72
+        },
+        {
+          "token": "角ACB",
+          "startSec": 10.22,
+          "endSec": 10.9
+        },
+        {
+          "token": "角ACO",
+          "startSec": 11.58,
+          "endSec": 12.26
+        },
+        {
+          "token": "角OCB",
+          "startSec": 12.56,
+          "endSec": 13.54
+        },
+        {
+          "token": "三角形OBC",
+          "startSec": 15.69,
+          "endSec": 16.68
+        },
+        {
+          "token": "角OCB",
+          "startSec": 19.71,
+          "endSec": 20.56
+        },
+        {
+          "token": "切線DE",
+          "startSec": 24.08,
+          "endSec": 24.93
+        },
+        {
+          "token": "AB",
+          "startSec": 25.83,
+          "endSec": 26.59
+        },
+        {
+          "token": "角ACB",
+          "startSec": 30.77,
+          "endSec": 31.93
+        }
+      ]
+    },
+    "clip-3-chain": {
+      "audioSrc": "/audio/dse-2013-p2-q41/clip-3-chain.mp3",
+      "durationSec": 26.64,
+      "audioBytes": 214548,
+      "usageCharacters": 266,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 4.03,
+          "speech": "好啦，順住呢個方向，我哋三步就將 角 A C B 連去圓心角！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 4.45,
+          "endSec": 11.47,
+          "speech": "第一步，由交錯弓形的圓周角，角 A C B 等於切線夾出嘅 角 B A E。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 11.89,
+          "endSec": 18.4,
+          "speech": "第二步，因為 A B 平分 角 C A E，所以 角 B A E 就等於旁邊嘅 角 B A C。"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 18.86,
+          "endSec": 26.48,
+          "speech": "第三步，同弧 B C 上面，角 B A C 剛好係圓心 角 C O B 嘅一半！路線全通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACB",
+          "startSec": 2.13,
+          "endSec": 2.86
+        },
+        {
+          "token": "角ACB",
+          "startSec": 6.97,
+          "endSec": 8.42
+        },
+        {
+          "token": "角BAE",
+          "startSec": 10.21,
+          "endSec": 11.19
+        },
+        {
+          "token": "AB",
+          "startSec": 12.79,
+          "endSec": 13.21
+        },
+        {
+          "token": "角CAE",
+          "startSec": 13.6,
+          "endSec": 14.45
+        },
+        {
+          "token": "角BAE",
+          "startSec": 15.18,
+          "endSec": 16.03
+        },
+        {
+          "token": "角BAC",
+          "startSec": 17.31,
+          "endSec": 18.16
+        },
+        {
+          "token": "弧BC",
+          "startSec": 19.76,
+          "endSec": 20.52
+        },
+        {
+          "token": "角BAC",
+          "startSec": 20.91,
+          "endSec": 22.32
+        },
+        {
+          "token": "角COB",
+          "startSec": 23.81,
+          "endSec": 24.71
+        }
+      ]
+    },
+    "clip-4-solve-obc": {
+      "audioSrc": "/audio/dse-2013-p2-q41/clip-4-solve-obc.mp3",
+      "durationSec": 23.22,
+      "audioBytes": 187188,
+      "usageCharacters": 245,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.6,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 4.02,
+          "endSec": 7.63,
+          "speech": "我哋先拉近望實上面嘅等腰 三角形 O B C。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 8.05,
+          "endSec": 14.38,
+          "speech": "因為 O B等於O C 都係半徑，兩隻底角 角 O C B 同 角 O B C 相等。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 14.86,
+          "endSec": 23.08,
+          "speech": "用三角形內角和：一百八十度 減 一百二十四度 再除以二，即刻計出 角 O C B 等於二十八度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OBC",
+          "startSec": 6.2,
+          "endSec": 7.39
+        },
+        {
+          "token": "OB",
+          "startSec": 8.3,
+          "endSec": 8.73
+        },
+        {
+          "token": "OC",
+          "startSec": 9.16,
+          "endSec": 9.58
+        },
+        {
+          "token": "角OCB",
+          "startSec": 11.76,
+          "endSec": 12.48
+        },
+        {
+          "token": "角OBC",
+          "startSec": 12.78,
+          "endSec": 13.72
+        },
+        {
+          "token": "角OCB",
+          "startSec": 20.97,
+          "endSec": 21.78
+        }
+      ]
+    },
+    "clip-5-solve-62": {
+      "audioSrc": "/audio/dse-2013-p2-q41/clip-5-solve-62.mp3",
+      "durationSec": 25.42,
+      "audioBytes": 204756,
+      "usageCharacters": 254,
+      "cues": [
+        {
+          "id": "n5-1",
+          "startSec": 0,
+          "endSec": 4.21,
+          "speech": "拉回全圖，由 一百二十四度 推出成隻 角 A C B。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 4.63,
+          "endSec": 10.32,
+          "speech": "同弧 B C 上，圓心角兩倍於圓周角，得 角 B A C等於六十二度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 10.74,
+          "endSec": 16.86,
+          "speech": "由角平分線 A B，把 六十二度 搬去切線角，得 角 B A E等於六十二度。"
+        },
+        {
+          "id": "n5-4",
+          "startSec": 17.35,
+          "endSec": 25.26,
+          "speech": "最後用交錯弓形的圓周角，把 六十二度 搬上頂點 C，得 角 A C B等於六十二度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACB",
+          "startSec": 3.16,
+          "endSec": 3.97
+        },
+        {
+          "token": "弧BC",
+          "startSec": 4.76,
+          "endSec": 5.31
+        },
+        {
+          "token": "角BAC",
+          "startSec": 8.3,
+          "endSec": 9.06
+        },
+        {
+          "token": "AB",
+          "startSec": 11.64,
+          "endSec": 12.15
+        },
+        {
+          "token": "角BAE",
+          "startSec": 14.54,
+          "endSec": 15.56
+        },
+        {
+          "token": "角ACB",
+          "startSec": 22.13,
+          "endSec": 23.79
+        }
+      ]
+    },
+    "clip-6-final": {
+      "audioSrc": "/audio/dse-2013-p2-q41/clip-6-final.mp3",
+      "durationSec": 14.58,
+      "audioBytes": 118068,
+      "usageCharacters": 165,
+      "cues": [
+        {
+          "id": "n6-1",
+          "startSec": 0,
+          "endSec": 2.71,
+          "speech": "最後一步，望實頂點 C 嘅兩隻角。"
+        },
+        {
+          "id": "n6-2",
+          "startSec": 3.13,
+          "endSec": 8.15,
+          "speech": "用成隻 角 A C B 嘅 六十二度，減去上面 角 O C B 嘅 二十八度，"
+        },
+        {
+          "id": "n6-3",
+          "startSec": 8.57,
+          "endSec": 11.88,
+          "speech": "即刻算出目標 角 A C O等於三十四度！"
+        },
+        {
+          "id": "n6-4",
+          "startSec": 12.3,
+          "endSec": 14.42,
+          "speech": "答案就係 D，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角ACB",
+          "startSec": 3.6,
+          "endSec": 4.45
+        },
+        {
+          "token": "角OCB",
+          "startSec": 6.37,
+          "endSec": 7.05
+        },
+        {
+          "token": "角ACO",
+          "startSec": 9.51,
+          "endSec": 10.53
+        }
+      ]
+    }
+  }
+}

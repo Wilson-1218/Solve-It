@@ -1,0 +1,303 @@
+{
+  "lessonId": "dse-2014-p2-q21",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T07:08:45.567Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2014-p2-q21/clip-1-read.mp3",
+      "durationSec": 31.03,
+      "audioBytes": 249684,
+      "usageCharacters": 292,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "今題分兩半做：我哋先做逆推，由目標倒推找解題路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.44,
+          "endSec": 14.98,
+          "speech": "先睇清已知：O 係圓心，角 Q P R等於三十八度，仲有三條等弦 A B等於C D等於E F。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 15.4,
+          "endSec": 20.8,
+          "speech": "目標係求 角 Q O R，佢啱啱好坐喺下面嘅 三角形 O Q R 入面。"
+        },
+        {
+          "id": "n1-3",
+          "startSec": 21.27,
+          "endSec": 30.89,
+          "speech": "停一停考下你：想喺 三角形 O Q R 入面用三角形內角和計到 角 Q O R，你直接喺左圖點選仲差邊兩隻底角？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角QPR",
+          "startSec": 7.57,
+          "endSec": 8.77
+        },
+        {
+          "token": "AB",
+          "startSec": 11.63,
+          "endSec": 12.74
+        },
+        {
+          "token": "CD",
+          "startSec": 13.21,
+          "endSec": 13.72
+        },
+        {
+          "token": "EF",
+          "startSec": 14.4,
+          "endSec": 14.74
+        },
+        {
+          "token": "角QOR",
+          "startSec": 16.12,
+          "endSec": 16.97
+        },
+        {
+          "token": "三角形OQR",
+          "startSec": 19.15,
+          "endSec": 20.35
+        },
+        {
+          "token": "三角形OQR",
+          "startSec": 22.85,
+          "endSec": 24.09
+        },
+        {
+          "token": "角QOR",
+          "startSec": 26.48,
+          "endSec": 27.33
+        }
+      ]
+    },
+    "clip-2-equidistant": {
+      "audioSrc": "/audio/dse-2014-p2-q21/clip-2-equidistant.mp3",
+      "durationSec": 33.05,
+      "audioBytes": 265812,
+      "usageCharacters": 305,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 9.84,
+          "speech": "好啦，知道只要計到 三角形 O Q R 兩隻底角之和就搞掂，咁三條等弦 A B等於C D等於E F 有咩用？"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 10.26,
+          "endSec": 14.98,
+          "speech": "由圓心 O 分別向三條弦作垂線，會形成三個直角 九十度。"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 15.44,
+          "endSec": 24.04,
+          "speech": "用等弦與圓心等距，三條弦心距完全相等，即係 O 到 三角形 P Q R 三條邊等距！"
+        },
+        {
+          "id": "n2-4",
+          "startSec": 24.46,
+          "endSec": 32.89,
+          "speech": "所以 O 正正係 三角形 P Q R 嘅內心，代表 O Q 同 O R 分別係兩隻底角嘅角平分線。"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OQR",
+          "startSec": 1.45,
+          "endSec": 2.77
+        },
+        {
+          "token": "AB",
+          "startSec": 6.1,
+          "endSec": 7.08
+        },
+        {
+          "token": "CD",
+          "startSec": 7.55,
+          "endSec": 8.06
+        },
+        {
+          "token": "EF",
+          "startSec": 8.7,
+          "endSec": 9.09
+        },
+        {
+          "token": "三角形PQR",
+          "startSec": 20.94,
+          "endSec": 22.57
+        },
+        {
+          "token": "三角形PQR",
+          "startSec": 25.57,
+          "endSec": 27.23
+        },
+        {
+          "token": "OQ",
+          "startSec": 28.64,
+          "endSec": 29.11
+        },
+        {
+          "token": "OR",
+          "startSec": 29.41,
+          "endSec": 30
+        }
+      ]
+    },
+    "clip-3-bundle": {
+      "audioSrc": "/audio/dse-2014-p2-q21/clip-3-bundle.mp3",
+      "durationSec": 34.92,
+      "audioBytes": 280788,
+      "usageCharacters": 345,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 7.11,
+          "speech": "既然 O Q 同 O R 平分兩隻底角，我哋將右邊兩半設做 a，左邊兩半設做 b。"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 7.53,
+          "endSec": 16.56,
+          "speech": "咁樣大 三角形 P Q R 嘅兩隻底角就係 兩倍 a 同 兩倍 b，加上 角 Q P R 就湊齊 一百八十度。"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 17.02,
+          "endSec": 26.35,
+          "speech": "關鍵位嚟啦：唔使分開求 a 同 b，直接由大 三角形 P Q R 計出 兩倍 a 加 兩倍 b，除二就整體得到 a 加 b！"
+        },
+        {
+          "id": "n3-4",
+          "startSec": 26.77,
+          "endSec": 34.78,
+          "speech": "最後將 a 加 b 打包代入小 三角形 O Q R，即刻計到目標 角 Q O R，成條路線完全接通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "OQ",
+          "startSec": 0.26,
+          "endSec": 0.64
+        },
+        {
+          "token": "OR",
+          "startSec": 0.9,
+          "endSec": 1.54
+        },
+        {
+          "token": "三角形PQR",
+          "startSec": 7.96,
+          "endSec": 9.32
+        },
+        {
+          "token": "角QPR",
+          "startSec": 13.59,
+          "endSec": 14.66
+        },
+        {
+          "token": "三角形PQR",
+          "startSec": 20.61,
+          "endSec": 21.85
+        },
+        {
+          "token": "三角形OQR",
+          "startSec": 28.95,
+          "endSec": 30.18
+        },
+        {
+          "token": "角QOR",
+          "startSec": 31.55,
+          "endSec": 32.32
+        }
+      ]
+    },
+    "clip-4-solve-ab": {
+      "audioSrc": "/audio/dse-2014-p2-q21/clip-4-solve-ab.mp3",
+      "durationSec": 25.24,
+      "audioBytes": 203316,
+      "usageCharacters": 285,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.22,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.64,
+          "endSec": 12.36,
+          "speech": "先望住整個大 三角形 P Q R，由三角形內角和，三十八度 加 兩倍 a 加 兩倍 b 等於 一百八十度。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 12.85,
+          "endSec": 19.35,
+          "speech": "將 一百八十度 減走 三十八度，即刻得出 兩倍 a 加 兩倍 b 等於 一百四十二度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 19.77,
+          "endSec": 25.08,
+          "speech": "跟住兩邊一齊除二，唔使拆開計，直接整體算出 a 加 b 等於 七十一度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形PQR",
+          "startSec": 4.66,
+          "endSec": 6.24
+        }
+      ]
+    },
+    "clip-5-final": {
+      "audioSrc": "/audio/dse-2014-p2-q21/clip-5-final.mp3",
+      "durationSec": 17.75,
+      "audioBytes": 143412,
+      "usageCharacters": 184,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 7.11,
+          "speech": "最後推近望實下面嘅 三角形 O Q R，兩隻底角 a 同 b 夾埋已經知係 七十一度。"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 7.53,
+          "endSec": 15.06,
+          "speech": "再用三角形內角和，角 Q O R 就等於 一百八十度 減去 七十一度，順利計出 一百零九度！"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 15.48,
+          "endSec": 17.6,
+          "speech": "答案就係 A，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OQR",
+          "startSec": 1.58,
+          "endSec": 2.94
+        },
+        {
+          "token": "角QOR",
+          "startSec": 9.07,
+          "endSec": 10.43
+        }
+      ]
+    }
+  }
+}

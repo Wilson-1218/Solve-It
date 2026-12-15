@@ -1,0 +1,409 @@
+{
+  "lessonId": "dse-2012-p2-q41",
+  "model": "speech-2.8-hd",
+  "voiceId": "Cantonese_ProfessionalHost（F)",
+  "speed": 1,
+  "generatedAt": "2026-12-15T07:11:11.964Z",
+  "clips": {
+    "clip-1-read": {
+      "audioSrc": "/audio/dse-2012-p2-q41/clip-1-read.mp3",
+      "durationSec": 22.36,
+      "audioBytes": 180276,
+      "usageCharacters": 180,
+      "cues": [
+        {
+          "id": "n1-0",
+          "startSec": 0,
+          "endSec": 4.63,
+          "speech": "今題分兩半做：先做逆推，由目標倒推找路線。"
+        },
+        {
+          "id": "n1-1",
+          "startSec": 5.05,
+          "endSec": 16.16,
+          "speech": "已知 P Q 切圓 A B C 於 O，O 係半圓 P B Q 圓心，B C P 共線，角 B P Q等於十二度。"
+        },
+        {
+          "id": "n1-2",
+          "startSec": 16.58,
+          "endSec": 22.19,
+          "speech": "目標係求 角 B A C；先標出圓心 K，連通目標角同切點 O！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "PQ",
+          "startSec": 5.34,
+          "endSec": 5.64
+        },
+        {
+          "token": "AB",
+          "startSec": 6.28,
+          "endSec": 7.09
+        },
+        {
+          "token": "PB",
+          "startSec": 9.4,
+          "endSec": 10.29
+        },
+        {
+          "token": "BC",
+          "startSec": 11.53,
+          "endSec": 12.34
+        },
+        {
+          "token": "角BPQ",
+          "startSec": 13.19,
+          "endSec": 14.82
+        },
+        {
+          "token": "角BAC",
+          "startSec": 17.22,
+          "endSec": 18.03
+        }
+      ]
+    },
+    "clip-2-centre-k": {
+      "audioSrc": "/audio/dse-2012-p2-q41/clip-2-centre-k.mp3",
+      "durationSec": 21.24,
+      "audioBytes": 171348,
+      "usageCharacters": 198,
+      "cues": [
+        {
+          "id": "n2-1",
+          "startSec": 0,
+          "endSec": 5.02,
+          "speech": "標出圓心 K 之後，連三條輔助半徑 K B、K C 同 K O。"
+        },
+        {
+          "id": "n2-2",
+          "startSec": 5.44,
+          "endSec": 12.55,
+          "speech": "對住弧 B C，由圓心角兩倍於圓周角，計到 角 B K C 除二就係 角 B A C！"
+        },
+        {
+          "id": "n2-3",
+          "startSec": 12.97,
+          "endSec": 21.1,
+          "speech": "停一停考下你：半徑 K O 將 角 B K C 一分為二，你直接喺左圖點選邊兩隻角相加？"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "KB",
+          "startSec": 2.9,
+          "endSec": 3.41
+        },
+        {
+          "token": "KC",
+          "startSec": 3.58,
+          "endSec": 4.01
+        },
+        {
+          "token": "KO",
+          "startSec": 4.31,
+          "endSec": 4.82
+        },
+        {
+          "token": "弧BC",
+          "startSec": 5.7,
+          "endSec": 6.34
+        },
+        {
+          "token": "角BKC",
+          "startSec": 9.49,
+          "endSec": 10.47
+        },
+        {
+          "token": "角BAC",
+          "startSec": 11.54,
+          "endSec": 12.35
+        },
+        {
+          "token": "KO",
+          "startSec": 15.06,
+          "endSec": 15.44
+        },
+        {
+          "token": "角BKC",
+          "startSec": 15.74,
+          "endSec": 16.81
+        }
+      ]
+    },
+    "clip-3-routes": {
+      "audioSrc": "/audio/dse-2012-p2-q41/clip-3-routes.mp3",
+      "durationSec": 27,
+      "audioBytes": 217428,
+      "usageCharacters": 256,
+      "cues": [
+        {
+          "id": "n3-1",
+          "startSec": 0,
+          "endSec": 5.31,
+          "speech": "好啦，點求 角 C K O 同 角 B K O？連半圓半徑 O B 就全通！"
+        },
+        {
+          "id": "n3-2",
+          "startSec": 5.73,
+          "endSec": 15.95,
+          "speech": "左邊 角 C K O 同 角 O B C 對住弧 O C，係兩倍關係；半圓 O P等於O B，等腰底角接通 角 B P Q！"
+        },
+        {
+          "id": "n3-3",
+          "startSec": 16.41,
+          "endSec": 26.84,
+          "speech": "右邊等腰 三角形 K O B，由切線垂直於半徑得 角 K O Q等於九十度，外角計到 角 B O Q 就得 角 K O B，路線全通！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角CKO",
+          "startSec": 0.68,
+          "endSec": 1.45
+        },
+        {
+          "token": "角BKO",
+          "startSec": 1.66,
+          "endSec": 2.43
+        },
+        {
+          "token": "OB",
+          "startSec": 4.01,
+          "endSec": 4.48
+        },
+        {
+          "token": "角CKO",
+          "startSec": 6.03,
+          "endSec": 6.71
+        },
+        {
+          "token": "角OBC",
+          "startSec": 6.97,
+          "endSec": 7.82
+        },
+        {
+          "token": "弧OC",
+          "startSec": 8.5,
+          "endSec": 9.31
+        },
+        {
+          "token": "OP",
+          "startSec": 11.49,
+          "endSec": 12.13
+        },
+        {
+          "token": "OB",
+          "startSec": 12.6,
+          "endSec": 13.03
+        },
+        {
+          "token": "角BPQ",
+          "startSec": 14.82,
+          "endSec": 15.67
+        },
+        {
+          "token": "三角形KOB",
+          "startSec": 17.05,
+          "endSec": 18.16
+        },
+        {
+          "token": "角KOQ",
+          "startSec": 20.72,
+          "endSec": 21.4
+        },
+        {
+          "token": "角BOQ",
+          "startSec": 23.62,
+          "endSec": 24.39
+        },
+        {
+          "token": "角KOB",
+          "startSec": 24.86,
+          "endSec": 25.5
+        }
+      ]
+    },
+    "clip-4-solve-semi": {
+      "audioSrc": "/audio/dse-2012-p2-q41/clip-4-solve-semi.mp3",
+      "durationSec": 25.06,
+      "audioBytes": 201876,
+      "usageCharacters": 265,
+      "cues": [
+        {
+          "id": "n4-0",
+          "startSec": 0,
+          "endSec": 3.44,
+          "speech": "路線齊晒啦！而家正式進入順推，開始動手計數。"
+        },
+        {
+          "id": "n4-1",
+          "startSec": 3.86,
+          "endSec": 7.98,
+          "speech": "先拉近望實下方半圓入面嘅等腰 三角形 O P B。"
+        },
+        {
+          "id": "n4-2",
+          "startSec": 8.4,
+          "endSec": 16.53,
+          "speech": "因為 O P 同 O B 都係半圓半徑，由等腰三角形底角，角 O B C等於角 O B P等於十二度。"
+        },
+        {
+          "id": "n4-3",
+          "startSec": 16.99,
+          "endSec": 24.9,
+          "speech": "跟住睇直線 P O Q，用三角形外角定理，十二度 加 十二度，順利算出 角 B O Q等於二十四度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "三角形OPB",
+          "startSec": 6.59,
+          "endSec": 7.74
+        },
+        {
+          "token": "OP",
+          "startSec": 8.65,
+          "endSec": 9.04
+        },
+        {
+          "token": "OB",
+          "startSec": 9.25,
+          "endSec": 9.72
+        },
+        {
+          "token": "角OBC",
+          "startSec": 12.96,
+          "endSec": 13.98
+        },
+        {
+          "token": "角OBP",
+          "startSec": 14.45,
+          "endSec": 15.31
+        },
+        {
+          "token": "PO",
+          "startSec": 17.71,
+          "endSec": 18.1
+        },
+        {
+          "token": "角BOQ",
+          "startSec": 22.83,
+          "endSec": 23.56
+        }
+      ]
+    },
+    "clip-5-solve-centre": {
+      "audioSrc": "/audio/dse-2012-p2-q41/clip-5-solve-centre.mp3",
+      "durationSec": 29.77,
+      "audioBytes": 239604,
+      "usageCharacters": 276,
+      "cues": [
+        {
+          "id": "n5-0",
+          "startSec": 0,
+          "endSec": 3.82,
+          "speech": "跟住聚焦切點 O 同圓心 K，計齊兩隻圓心角。"
+        },
+        {
+          "id": "n5-1",
+          "startSec": 4.24,
+          "endSec": 12.07,
+          "speech": "由切線垂直於半徑，角 K O Q等於九十度，減 二十四度 得 角 K O B等於六十六度。"
+        },
+        {
+          "id": "n5-2",
+          "startSec": 12.56,
+          "endSec": 21.28,
+          "speech": "等腰 三角形 K O B 入面 K O等於K B，一百八十度 減兩隻 六十六度，得 角 B K O等於四十八度。"
+        },
+        {
+          "id": "n5-3",
+          "startSec": 21.7,
+          "endSec": 29.61,
+          "speech": "對住弧 O C，圓心角兩倍於圓周角，左邊 角 C K O等於二十四度！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角KOQ",
+          "startSec": 5.99,
+          "endSec": 7.32
+        },
+        {
+          "token": "角KOB",
+          "startSec": 9.92,
+          "endSec": 10.73
+        },
+        {
+          "token": "三角形KOB",
+          "startSec": 12.82,
+          "endSec": 14.18
+        },
+        {
+          "token": "KO",
+          "startSec": 14.48,
+          "endSec": 15.08
+        },
+        {
+          "token": "KB",
+          "startSec": 15.46,
+          "endSec": 15.89
+        },
+        {
+          "token": "角BKO",
+          "startSec": 19.09,
+          "endSec": 19.98
+        },
+        {
+          "token": "弧OC",
+          "startSec": 22,
+          "endSec": 22.86
+        },
+        {
+          "token": "角CKO",
+          "startSec": 26.48,
+          "endSec": 27.89
+        }
+      ]
+    },
+    "clip-6-final": {
+      "audioSrc": "/audio/dse-2012-p2-q41/clip-6-final.mp3",
+      "durationSec": 15.44,
+      "audioBytes": 124980,
+      "usageCharacters": 158,
+      "cues": [
+        {
+          "id": "n6-0",
+          "startSec": 0,
+          "endSec": 6.81,
+          "speech": "拉回全圖，喺圓心 K 合併 四十八度 加 二十四度，得 角 B K C等於七十二度。"
+        },
+        {
+          "id": "n6-1",
+          "startSec": 7.23,
+          "endSec": 13.05,
+          "speech": "由圓心角兩倍於圓周角，七十二度 除二，角 B A C等於三十六度！"
+        },
+        {
+          "id": "n6-2",
+          "startSec": 13.47,
+          "endSec": 15.28,
+          "speech": "答案係 C，成題解完！"
+        }
+      ],
+      "mentions": [
+        {
+          "token": "角BKC",
+          "startSec": 4.65,
+          "endSec": 5.46
+        },
+        {
+          "token": "角BAC",
+          "startSec": 10.51,
+          "endSec": 11.71
+        }
+      ]
+    }
+  }
+}

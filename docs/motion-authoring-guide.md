@@ -58,6 +58,9 @@
   - 定理一律透過 `theorems: [{ id, start, end, tone, zh, en }]` 顯示於畫布右上角雙語定理牌（`本步定理 · Theorem`）。
 - **直角專用方框標記（硬性規則）**：
   - 凡屬 $90^{\circ}$ 直角（如半圓上的圓周角、切線垂直半徑），一律使用標準**直角方框**取代彎曲角弧：在 `sweep-angle`、`pulse-angle` 或 `carryForward` 上顯式標註 `rightAngle: true`（即使該動作無 `"90°"` 標籤亦須加上）；引擎同時會對幾何角度為 $90^{\circ}$ 且 `label: "90°"` 的角自動套用直角方框。
+- **等弦／等腰記號與圓弧高亮（Type B／雙圓必用）**：
+  - 凡等弦或等腰邊（如 $ST = TU$、$AC = BD$、$BC = CD$），在 `draw-segment` 與 `carryForward` 加上 **`tickCount: 1`**（或 `2`）繪製標準垂直等長記號；平行線加 `parallelCount: 1 | 2`。
+  - 使用 `arc-glow` 高亮弧段時，若屬半圓（$180^{\circ}$）或優弧（$> 180^{\circ}$），務必填寫 **`via: "<弧上中間點>"`** 鎖定正確方向；引擎亦原生支援半圓 `centerId` 自動推導（如 `2019 P2 Q21`）與雙圓（`O1` / `O2`，如 `2020 P2 Q39`）；可選加純數學 `label`（如 `"180°"`、`"x"`，嚴禁中文）與 `labelOffset`。
 - **語音同步 `pulse-angle` 高亮**：
   - 每當旁白讀到某個角名（如 `∠ADB`、`∠ACB`、`∠BAC`、`∠TCE`），在該字眼朗讀時間窗加入 `kind: "pulse-angle"`，自動閃亮該角兩條臂、角弧與角名。
   - **必檢 `labelOffset` 防重疊**：特別留意接近已知度數（如 `85°`）或頂點字母的角，透過 `labelOffset: [dx, dy]` 拉開距離，絕不壓字。
@@ -84,12 +87,12 @@
    - 若只需改單段台詞，可加 `--clip=<clipId>` 只重配該段省額度。
 
 ### Step 7｜註冊、自動化閘門與 Playwright `1280×712` 實測
-1. 在 [`lib/motion/registry.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/registry.ts) 的 `MOTION_LESSONS` 註冊該題（Swarm 模式下由 Coordinator 統一註冊）。
+1. 在 [`lib/motion/registry.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/registry.ts) 的 `MOTION_LESSONS` 與輕量索引 [`lib/motion/catalog.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/catalog.ts) 的 `MOTION_LESSON_IDS` 同步註冊該題（保持 1:1 順序一致；Swarm 模式下由 Coordinator 統一註冊）。
 2. 執行全站自動化檢查：
    ```bash
    npm test && npm run lint && npx next typegen && npx tsc --noEmit
    ```
-   - `tests/motion-engine.test.mjs` 會自動對 `MOTION_LESSONS` 內**每一題**檢查：Simple-Diagram 編譯、避用字庫零違規、禁「弦切角」、SVG 零中文、MP3 存在且 >10KB、點圖熱區有效、`stemSegments` 對應 `givenHighlights`。
+   - `tests/motion-engine.test.mjs` 會自動對 `MOTION_LESSONS` 內**每一題**檢查：Simple-Diagram 編譯、`catalog.ts` 1:1 同步、避用字庫零違規、禁「弦切角」、SVG 零中文、MP3 存在且 >10KB、點圖熱區有效、`stemSegments` 對應 `givenHighlights`。
 3. 部署上線後，以 Playwright `1280×712` 實測 `/play?q=<lesson.id>`：
    - `scrollHeight === 712`（零垂直捲軸）
    - `aside.scrollHeight <= aside.clientHeight`（右側解說欄零捲軸溢位）

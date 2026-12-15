@@ -31,6 +31,8 @@ const TAG_RULES: Array<{ tag: string; pattern: RegExp }> = [
   { tag: "圓內接四邊形", pattern: /圓內接四邊形/ },
   { tag: "平行線", pattern: /平行/ },
   { tag: "等弦／等腰", pattern: /等弦|等腰/ },
+  { tag: "弧長／等弧", pattern: /弧|等弧/ },
+  { tag: "雙圓", pattern: /雙圓/ },
   { tag: "圓心／內心", pattern: /圓心|內心/ },
   { tag: "設未知數", pattern: /方程|設\s*x|設角/i },
 ];

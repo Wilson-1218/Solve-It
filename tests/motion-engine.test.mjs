@@ -293,6 +293,29 @@ test("LessonPicker metadata parser, facets, search, and grouping work across all
   assert.equal(formatDurationCompact(137), "2:17");
 });
 
+test("circleMinorArcPath honors viaPt for 180° semicircles & major arcs, and circleArcMidpoint places outer labels", async () => {
+  const { circleMinorArcPath, circleArcMidpoint } = await import("../lib/motion/scene-compiler.ts");
+  const cir = { cx: 100, cy: 100, r: 50 };
+  const left = { x: 50, y: 100 };
+  const right = { x: 150, y: 100 };
+  const top = { x: 100, y: 50 };
+  const bottom = { x: 100, y: 150 };
+
+  // Upper semicircle left -> right via top: midpoint should be above center (y < 100)
+  const upperMid = circleArcMidpoint(cir, left, right, top, 15);
+  assert.ok(Math.abs(upperMid.x - 100) < 0.1);
+  assert.ok(Math.abs(upperMid.y - 35) < 0.1, `Expected y=35, got ${upperMid.y}`);
+
+  // Lower semicircle left -> right via bottom: midpoint should be below center (y > 100)
+  const lowerMid = circleArcMidpoint(cir, left, right, bottom, 15);
+  assert.ok(Math.abs(lowerMid.x - 100) < 0.1);
+  assert.ok(Math.abs(lowerMid.y - 165) < 0.1, `Expected y=165, got ${lowerMid.y}`);
+
+  // Major arc (> 180°) from top to right via bottom -> large-arc flag must be 1
+  const majorPath = circleMinorArcPath(cir, top, right, 1, bottom);
+  assert.match(majorPath, /A 50 50 0 1 /);
+});
+
 
 
 

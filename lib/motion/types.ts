@@ -34,6 +34,8 @@ export type DrawSegmentAction = MotionActionBase & {
   style?: "solid" | "dashed";
   strokeWidth?: number;
   parallelCount?: 1 | 2;
+  /** Draw equal-length hash tick mark(s) at segment midpoint */
+  tickCount?: 1 | 2;
   /** Show glowing pen dot at tip while drawing */
   penTip?: boolean;
 };
@@ -45,6 +47,9 @@ export type ArcGlowAction = MotionActionBase & {
   to: string;
   via?: string;
   strokeWidth?: number;
+  /** Optional pure-math arc label (e.g. "180°", "2x", "3"); never Chinese */
+  label?: string;
+  labelOffset?: [number, number];
 };
 
 export type PolyFillAction = MotionActionBase & {
@@ -183,6 +188,8 @@ export type PersistentStamp =
       a: string;
       b: string;
       style?: "solid" | "dashed";
+      parallelCount?: 1 | 2;
+      tickCount?: 1 | 2;
       tone: MotionTone;
     }
   | {

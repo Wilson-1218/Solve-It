@@ -12,6 +12,7 @@ import {
   type SketchTool,
 } from "@/lib/lab/sketch-utils";
 import {
+  circleArcMidpoint,
   circleMinorArcPath,
   clamp01,
   computeAngleArcGeo,
@@ -110,6 +111,37 @@ function chevronPath(
       const p2x = cx - ux * size - nx * (size * 0.75);
       const p2y = cy - uy * size - ny * (size * 0.75);
       return `M ${p1x.toFixed(1)} ${p1y.toFixed(1)} L ${cx.toFixed(1)} ${cy.toFixed(1)} L ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+
+function tickPath(
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+  count: 1 | 2 = 1,
+): string {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const nx = -uy;
+  const ny = ux;
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
+  const half = 5;
+  const offsets = count === 2 ? [-2.6, 2.6] : [0];
+  return offsets
+    .map((off) => {
+      const cx = mx + ux * off;
+      const cy = my + uy * off;
+      const x1 = cx + nx * half;
+      const y1 = cy + ny * half;
+      const x2 = cx - nx * half;
+      const y2 = cy - ny * half;
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     })
     .join(" ");
 }
@@ -655,18 +687,40 @@ export function MotionStage({
               if (!pa || !pb) return null;
               const pal = MOTION_PALETTE[stamp.tone];
               return (
-                <line
-                  key={stamp.id}
-                  x1={pa.x}
-                  y1={pa.y}
-                  x2={pb.x}
-                  y2={pb.y}
-                  stroke={pal.stroke}
-                  strokeOpacity={0.8}
-                  strokeWidth={1.6}
-                  strokeDasharray={stamp.style === "dashed" ? "5 4" : undefined}
-                  strokeLinecap="round"
-                />
+                <g key={stamp.id}>
+                  <line
+                    x1={pa.x}
+                    y1={pa.y}
+                    x2={pb.x}
+                    y2={pb.y}
+                    stroke={pal.stroke}
+                    strokeOpacity={0.8}
+                    strokeWidth={1.6}
+                    strokeDasharray={stamp.style === "dashed" ? "5 4" : undefined}
+                    strokeLinecap="round"
+                  />
+                  {stamp.parallelCount ? (
+                    <path
+                      d={chevronPath(pa.x, pa.y, pb.x, pb.y, stamp.parallelCount)}
+                      fill="none"
+                      stroke={pal.stroke}
+                      strokeWidth={1.4}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      opacity={0.85}
+                    />
+                  ) : null}
+                  {stamp.tickCount ? (
+                    <path
+                      d={tickPath(pa.x, pa.y, pb.x, pb.y, stamp.tickCount)}
+                      fill="none"
+                      stroke={pal.stroke}
+                      strokeWidth={1.5}
+                      strokeLinecap="round"
+                      opacity={0.9}
+                    />
+                  ) : null}
+                </g>
               );
             }
             return renderAngleStamp(stamp, stamp.id);
@@ -698,20 +752,36 @@ export function MotionStage({
             );
           })}
 
-        {/* 4. Circle arc glows */}
+        {/* 4. Circle arc glows (supports full circles, semicircles via centerId fallback, via routing & math labels) */}
         {!hoverSpotlight &&
           clip.actions.map((action) => {
             if (action.kind !== "arc-glow") return null;
             const rawP = actionProgress(action, localTime);
             if (rawP === null) return null;
             const easeP = easeInOutCubic(rawP);
-            const cir = scene.circles.find((c) => c.centerId === action.centerId) || scene.circles[0];
             const pFrom = scene.points[action.from];
             const pTo = scene.points[action.to];
-            if (!cir || !pFrom || !pTo) return null;
-            const d = circleMinorArcPath(cir, pFrom, pTo, easeP);
+            if (!pFrom || !pTo) return null;
+            const pCenter = scene.points[action.centerId];
+            const matchedCir = scene.circles.find((c) => c.centerId === action.centerId);
+            const cir =
+              matchedCir ||
+              (pCenter
+                ? {
+                    cx: pCenter.x,
+                    cy: pCenter.y,
+                    r: Math.hypot(pFrom.x - pCenter.x, pFrom.y - pCenter.y),
+                  }
+                : scene.circles[0]);
+            if (!cir || cir.r <= 0.1) return null;
+            const pVia = action.via ? scene.points[action.via] : null;
+            const d = circleMinorArcPath(cir, pFrom, pTo, easeP, pVia);
             const pal = MOTION_PALETTE[action.tone];
             const arcW = action.strokeWidth ?? 2.6;
+            const labelPt =
+              action.label && rawP > 0.45
+                ? circleArcMidpoint(cir, pFrom, pTo, pVia, 15)
+                : null;
             return (
               <g key={action.id}>
                 <path
@@ -728,6 +798,26 @@ export function MotionStage({
                   strokeWidth={arcW}
                   strokeLinecap="round"
                 />
+                {labelPt && action.label ? (
+                  <text
+                    x={labelPt.x + (action.labelOffset?.[0] ?? 0)}
+                    y={labelPt.y + (action.labelOffset?.[1] ?? 0)}
+                    fill={pal.stroke}
+                    fontSize={12.5}
+                    fontWeight={700}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    opacity={clamp01((rawP - 0.45) / 0.35)}
+                    style={{
+                      paintOrder: "stroke",
+                      stroke: "#020617",
+                      strokeWidth: "4.5px",
+                      strokeLinejoin: "round",
+                    }}
+                  >
+                    {action.label}
+                  </text>
+                ) : null}
               </g>
             );
           })}
@@ -792,6 +882,16 @@ export function MotionStage({
                     strokeWidth={1.5}
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    opacity={clamp01((p - 0.55) / 0.35)}
+                  />
+                ) : null}
+                {action.tickCount && p > 0.55 ? (
+                  <path
+                    d={tickPath(pa.x, pa.y, pb.x, pb.y, action.tickCount)}
+                    fill="none"
+                    stroke={pal.stroke}
+                    strokeWidth={1.6}
+                    strokeLinecap="round"
                     opacity={clamp01((p - 0.55) / 0.35)}
                   />
                 ) : null}

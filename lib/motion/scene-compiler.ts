@@ -405,18 +405,36 @@ export function computeAngleArcGeo(
   };
 }
 
-/** Build minor circle arc path between two points on circle, supporting draw progress p in [0, 1]. */
+function resolveArcSweep(
+  circle: Pick<CompiledCircle, "cx" | "cy">,
+  fromPt: LabPoint2D,
+  toPt: LabPoint2D,
+  viaPt?: LabPoint2D | null,
+): { a1: number; sweep: number } {
+  const TAU = Math.PI * 2;
+  const a1 = Math.atan2(fromPt.y - circle.cy, fromPt.x - circle.cx);
+  const a2 = Math.atan2(toPt.y - circle.cy, toPt.x - circle.cx);
+  if (viaPt) {
+    const av = Math.atan2(viaPt.y - circle.cy, viaPt.x - circle.cx);
+    const ccw = (((a2 - a1) % TAU) + TAU) % TAU;
+    const vCcw = (((av - a1) % TAU) + TAU) % TAU;
+    const sweep = vCcw <= ccw ? ccw : -(TAU - ccw);
+    return { a1, sweep };
+  }
+  return { a1, sweep: normalizeSweep(a1, a2) };
+}
+
+/** Build circle arc path between two points on circle, honoring optional `viaPt` for semicircles/major arcs. */
 export function circleMinorArcPath(
-  circle: CompiledCircle,
+  circle: Pick<CompiledCircle, "cx" | "cy" | "r">,
   fromPt: LabPoint2D,
   toPt: LabPoint2D,
   p = 1,
+  viaPt?: LabPoint2D | null,
 ): string {
   const frac = clamp01(p);
   if (frac <= 0.001) return "";
-  const a1 = Math.atan2(fromPt.y - circle.cy, fromPt.x - circle.cx);
-  const a2 = Math.atan2(toPt.y - circle.cy, toPt.x - circle.cx);
-  const sweep = normalizeSweep(a1, a2);
+  const { a1, sweep } = resolveArcSweep(circle, fromPt, toPt, viaPt);
   const end = a1 + sweep * frac;
   const x1 = circle.cx + circle.r * Math.cos(a1);
   const y1 = circle.cy + circle.r * Math.sin(a1);
@@ -425,6 +443,23 @@ export function circleMinorArcPath(
   const large = Math.abs(sweep * frac) > Math.PI ? 1 : 0;
   const sweepFlag = sweep >= 0 ? 1 : 0;
   return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${circle.r} ${circle.r} 0 ${large} ${sweepFlag} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+/** Compute an outer label anchor along the midpoint ray of a circle arc. */
+export function circleArcMidpoint(
+  circle: Pick<CompiledCircle, "cx" | "cy" | "r">,
+  fromPt: LabPoint2D,
+  toPt: LabPoint2D,
+  viaPt?: LabPoint2D | null,
+  outerPad = 16,
+): LabPoint2D {
+  const { a1, sweep } = resolveArcSweep(circle, fromPt, toPt, viaPt);
+  const mid = a1 + sweep / 2;
+  const dist = circle.r + outerPad;
+  return {
+    x: circle.cx + dist * Math.cos(mid),
+    y: circle.cy + dist * Math.sin(mid),
+  };
 }
 
 /** Quadratic Bezier helper returning SVG path + exact point at t in [0, 1]. */

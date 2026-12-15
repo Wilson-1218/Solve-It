@@ -12,8 +12,8 @@
 > | :--- | :---: | :---: | :--- |
 > | 黃金範本 + **Wave M1** | **6 題** | `[DONE]` | 切線交錯弓形、平行線、直徑半圓直角、圓內接四邊形 |
 > | **Wave M2** | **6 題** | `[DONE]` | 圓心角、等腰半徑、雙直徑半圓直角、切線垂直半徑 |
-> | **Wave M3**（Type A 收官） | **6 題** | `[TODO]` 就緒 | 進階切線、角平分線／內心、等弦與設未知數 $x$ 方程求角 |
-> | **合計（Type A 全集）** | **18 題** | **12 / 18 (67%)** | 完成即達「HKDSE 15 年圓形求角微電影全集」對外發布門檻 |
+> | **Wave M3**（Type A 收官） | **6 題** | `[DONE]` | 進階切線、角平分線／內心、等弦與設未知數 $x$ 方程求角 |
+> | **合計（Type A 全集）** | **18 題** | **18 / 18 (100%)** | 已達「HKDSE 15 年圓形求角微電影全集」對外發布門檻！ |
 > | *(後續擴充)* Wave M4 | 8 題 | 預留 | `cp-11` Type B 弧長／等弦比例求角（完成即涵蓋全部 26 題 P2 圓形求角） |
 
 ---
@@ -61,13 +61,13 @@
 - [x] `[DONE]` `dse-2014-p2-q20`（Ans **B**: $62^{\circ}$）· 直徑半圓直角（`rightAngle: true`）＋同弓形圓周角（[`q-2014-p2-q20.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2014-p2-q20.ts)）
 - [x] `[DONE]` `dse-2012-p2-q20`（Ans **C**: $100^{\circ}$）· 圓心半徑等腰轉角＋圓內接四邊形對角互補（[`q-2012-p2-q20.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2012-p2-q20.ts)）
 
-### Wave M3｜進階切線、角平分線／內心、等弦與設 $x$ 方程求角（6 題 · Type A 收官，立即可啟動）
-- [ ] `[TODO]` `dse-2018-p2-q39`（Ans **B**: $66^{\circ}$）· 切線 $TA$＋等弦 $AB=CD$＋設未知數方程解 $x$
-- [ ] `[TODO]` `dse-2014-p2-q41`（Ans **C**: $43^{\circ}$）· 切線 $RS$＋內心 $I$ 平分角＋交錯弓形設 $x$ 求解
-- [ ] `[TODO]` `dse-2014-p2-q21`（Ans **A**: $109^{\circ}$）· 等弦距圓心等距 ➔ $O$ 為內心求 $\angle QOR$
-- [ ] `[TODO]` `dse-2013-p2-q41`（Ans **D**: $34^{\circ}$）· 圓心角兩倍＋角平分線＋交錯弓形的圓周角
-- [ ] `[TODO]` `dse-2013-p2-q19`（Ans **C**: $69^{\circ}$）· 等弦 $AB=AD$＋平行線 $AD \parallel BC$＋設角比例求 $\angle BAE$
-- [ ] `[TODO]` `dse-2012-p2-q41`（Ans **C**: $36^{\circ}$）· 半圓中心 $O$ 作另一圓切點＋半徑垂直切線（`rightAngle: true`）
+### Wave M3｜進階切線、角平分線／內心、等弦與設 $x$ 方程求角（6 題 · Type A 收官，已全數上線並過黑箱 QA）
+- [x] `[DONE]` `dse-2018-p2-q39`（Ans **B**: $66^{\circ}$）· 切線 $TA$＋等弦 $AB=CD$＋設未知數方程解 $x$（[`q-2018-p2-q39.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2018-p2-q39.ts)）
+- [x] `[DONE]` `dse-2014-p2-q41`（Ans **C**: $43^{\circ}$）· 切線 $RS$＋內心 $I$ 平分角＋交錯弓形設 $x$ 求解（[`q-2014-p2-q41.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2014-p2-q41.ts)）
+- [x] `[DONE]` `dse-2014-p2-q21`（Ans **A**: $109^{\circ}$）· 等弦距圓心等距（`rightAngle: true`）➔ $O$ 為內心求 $\angle QOR$（[`q-2014-p2-q21.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2014-p2-q21.ts)）
+- [x] `[DONE]` `dse-2013-p2-q41`（Ans **D**: $34^{\circ}$）· 圓心角兩倍（已知圖示 $\angle COB=124^{\circ}$）＋角平分線＋交錯弓形的圓周角（[`q-2013-p2-q41.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2013-p2-q41.ts)）
+- [x] `[DONE]` `dse-2013-p2-q19`（Ans **C**: $69^{\circ}$）· 等弦 $AB=AD$＋平行線 $AD \parallel BC$（已知圖示 $\angle DEC=74^{\circ}$）＋設未知數方程求 $\angle BAE$（[`q-2013-p2-q19.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2013-p2-q19.ts)）
+- [x] `[DONE]` `dse-2012-p2-q41`（Ans **C**: $36^{\circ}$）· 半圓 $PBQ$ 雙弧＋圓心 $O$ 作另一圓切點＋切線垂直半徑（`rightAngle: true`）（[`q-2012-p2-q41.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2012-p2-q41.ts)）
 
 ---
 

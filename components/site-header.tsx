@@ -17,7 +17,16 @@ export function SiteHeader() {
   const isCompactStage = isLab || isPlay;
 
   return (
-    <header data-site-header="true" className="sticky top-0 z-40 shrink-0 border-b border-border/80 bg-white">
+    <header
+      data-site-header="true"
+      data-theme={isPlay ? "dark" : "light"}
+      className={cn(
+        "sticky top-0 z-40 shrink-0 border-b transition-colors",
+        isPlay
+          ? "border-slate-800/90 bg-slate-950 text-slate-200"
+          : "border-border/80 bg-white",
+      )}
+    >
       <div
         className={cn(
           "flex flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:gap-x-3 sm:px-4",
@@ -25,21 +34,26 @@ export function SiteHeader() {
         )}
       >
         <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
-          <SidebarToggle />
+          <SidebarToggle dark={isPlay} />
           <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
-            <Mark />
-            <span className="font-heading whitespace-nowrap text-base leading-none font-medium tracking-tight sm:text-lg">
+            <Mark dark={isPlay} />
+            <span
+              className={cn(
+                "font-heading whitespace-nowrap text-base leading-none font-medium tracking-tight sm:text-lg",
+                isPlay && "text-slate-100",
+              )}
+            >
               {messages.brand.name}
             </span>
           </Link>
-          <HeaderTrail />
+          <HeaderTrail dark={isPlay} />
         </div>
         <div
           id="site-header-drawer-slot"
           className="order-3 flex basis-full items-center justify-center max-md:empty:hidden md:order-2 md:min-w-0 md:flex-1 md:basis-auto md:px-2"
         />
         <nav className="order-2 ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-1 md:order-3 md:ml-0">
-          <QuickJump />
+          <QuickJump dark={isPlay} />
           <Link
             href="/play"
             data-testid="nav-play"
@@ -47,7 +61,7 @@ export function SiteHeader() {
               "shrink-0 whitespace-nowrap rounded-lg px-1.5 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-sm",
               isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
               isPlay
-                ? "bg-slate-900 text-amber-300"
+                ? "bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/40"
                 : "bg-amber-50 text-amber-900 ring-1 ring-amber-300/70 hover:bg-amber-100",
             )}
           >
@@ -59,9 +73,13 @@ export function SiteHeader() {
           <Link
             href="/lab"
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold hover:bg-muted sm:px-2.5 sm:text-sm",
+              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-sm",
               isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
-              pathname.startsWith("/lab") ? "bg-accent text-primary" : "text-foreground",
+              isPlay
+                ? "text-slate-300 hover:bg-slate-800 hover:text-white"
+                : pathname.startsWith("/lab")
+                  ? "bg-accent text-primary hover:bg-muted"
+                  : "text-foreground hover:bg-muted",
             )}
           >
             <span className="sm:hidden">{locale === "zh-HK" ? "圖文" : "Guided"}</span>
@@ -71,8 +89,11 @@ export function SiteHeader() {
             href="/papers"
             prefetch={false}
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:text-sm",
+              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-sm",
               isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
+              isPlay
+                ? "text-slate-300 hover:bg-slate-800 hover:text-white"
+                : "text-foreground hover:bg-muted",
             )}
           >
             {messages.nav.papers[locale]}
@@ -80,8 +101,11 @@ export function SiteHeader() {
           <Link
             href="/topics"
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:text-sm",
+              "shrink-0 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-sm",
               isCompactStage ? "py-1 sm:py-1" : "py-1 sm:py-2",
+              isPlay
+                ? "text-slate-300 hover:bg-slate-800 hover:text-white"
+                : "text-foreground hover:bg-muted",
             )}
           >
             {messages.nav.topics[locale]}
@@ -91,29 +115,53 @@ export function SiteHeader() {
               type="button"
               aria-pressed={studyLangMode === "zh"}
               data-testid="locale-zh"
-              className={cn(studyLangMode === "zh" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
+              className={cn(
+                studyLangMode === "zh"
+                  ? isPlay
+                    ? "font-semibold text-amber-300 underline decoration-amber-300/60 underline-offset-4"
+                    : "font-semibold text-primary underline decoration-primary/50 underline-offset-4"
+                  : isPlay
+                    ? "text-slate-400 hover:text-slate-100"
+                    : "text-muted-foreground hover:text-foreground",
+              )}
               onClick={() => setStudyLangMode("zh")}
             >
               {messages.locale.zh}
             </button>
-            <span className="text-muted-foreground" aria-hidden="true">|</span>
+            <span className={isPlay ? "text-slate-600" : "text-muted-foreground"} aria-hidden="true">|</span>
             <button
               type="button"
               aria-pressed={studyLangMode === "en-q-zh-exp"}
               data-testid="locale-en-q-zh-exp"
               title={locale === "zh-HK" ? "英文題目 ＋ 中文解釋" : "English Question + Chinese Explanation"}
-              className={cn(studyLangMode === "en-q-zh-exp" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
+              className={cn(
+                studyLangMode === "en-q-zh-exp"
+                  ? isPlay
+                    ? "font-semibold text-amber-300 underline decoration-amber-300/60 underline-offset-4"
+                    : "font-semibold text-primary underline decoration-primary/50 underline-offset-4"
+                  : isPlay
+                    ? "text-slate-400 hover:text-slate-100"
+                    : "text-muted-foreground hover:text-foreground",
+              )}
               onClick={() => setStudyLangMode("en-q-zh-exp")}
             >
               <span className="sm:hidden">{messages.locale.enQZhExpShort}</span>
               <span className="hidden sm:inline">{messages.locale.enQZhExp}</span>
             </button>
-            <span className="text-muted-foreground" aria-hidden="true">|</span>
+            <span className={isPlay ? "text-slate-600" : "text-muted-foreground"} aria-hidden="true">|</span>
             <button
               type="button"
               aria-pressed={studyLangMode === "en"}
               data-testid="locale-en"
-              className={cn(studyLangMode === "en" ? "font-semibold text-primary underline decoration-primary/50 underline-offset-4" : "text-muted-foreground hover:text-foreground")}
+              className={cn(
+                studyLangMode === "en"
+                  ? isPlay
+                    ? "font-semibold text-amber-300 underline decoration-amber-300/60 underline-offset-4"
+                    : "font-semibold text-primary underline decoration-primary/50 underline-offset-4"
+                  : isPlay
+                    ? "text-slate-400 hover:text-slate-100"
+                    : "text-muted-foreground hover:text-foreground",
+              )}
               onClick={() => setStudyLangMode("en")}
             >
               {messages.locale.en}
@@ -140,7 +188,7 @@ export function SiteHeader() {
   );
 }
 
-function HeaderTrail() {
+function HeaderTrail({ dark = false }: { dark?: boolean }) {
   const pathname = usePathname();
   const { locale } = useLocale();
   const topicId = pathname.match(/^\/topics\/([^/]+)/)?.[1];
@@ -154,15 +202,30 @@ function HeaderTrail() {
   else if (pathname.startsWith("/topics")) label = messages.nav.topics[locale];
   else if (pathname === "/papers") label = messages.nav.papers[locale];
   else if (paper) label = `${paper[1]} ${paper[2].toUpperCase()}`;
-  return <p className="hidden min-w-0 truncate text-sm font-medium lg:block">{label}</p>;
+  return (
+    <p className={cn("hidden min-w-0 truncate text-sm font-medium lg:block", dark && "text-slate-300")}>
+      {label}
+    </p>
+  );
 }
 
-function Mark() {
+function Mark({ dark = false }: { dark?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className="size-7 shrink-0 text-foreground sm:size-9" aria-hidden="true">
+    <svg
+      viewBox="0 0 32 32"
+      className={cn("size-7 shrink-0 sm:size-9", dark ? "text-slate-100" : "text-foreground")}
+      aria-hidden="true"
+    >
       <path d="M6 9.2c5-1.3 14-1.5 20.5.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M6.4 16.2h14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M6.6 23h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="text-primary" />
+      <path
+        d="M6.6 23h8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        className={dark ? "text-amber-400" : "text-primary"}
+      />
     </svg>
   );
 }

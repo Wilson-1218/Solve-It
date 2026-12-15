@@ -23,13 +23,18 @@ export function SidebarRoot({ children }: { children: ReactNode }) {
   return <DrawerContext.Provider value={{ open, setOpen }}>{children}</DrawerContext.Provider>;
 }
 
-export function SidebarToggle() {
+export function SidebarToggle({ dark = false }: { dark?: boolean }) {
   const drawer = useContext(DrawerContext);
   const { locale } = useLocale();
   return (
     <button
       type="button"
-      className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold text-foreground hover:bg-muted sm:px-2.5 sm:py-2 sm:text-sm"
+      className={cn(
+        "shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-sm",
+        dark
+          ? "text-slate-200 hover:bg-slate-800 hover:text-white sm:py-1"
+          : "text-foreground hover:bg-muted sm:py-2",
+      )}
       onClick={() => drawer?.setOpen(!drawer.open)}
     >
       {locale === "zh-HK" ? "☰ 課題" : "☰ Topics"}

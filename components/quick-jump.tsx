@@ -7,7 +7,9 @@ import { compulsoryTopics, juniorTopics } from "@/lib/catalogue";
 import { loadBankQuestions } from "@/lib/bank/load";
 import { matchJump } from "@/lib/search";
 
-export function QuickJump() {
+import { cn } from "@/lib/utils";
+
+export function QuickJump({ dark = false }: { dark?: boolean }) {
   const { locale } = useLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -55,7 +57,16 @@ export function QuickJump() {
 
   if (!open) {
     return (
-      <button type="button" className="shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] text-muted-foreground hover:bg-muted sm:px-2 sm:text-sm" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        className={cn(
+          "shrink-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] transition-colors sm:px-2 sm:text-sm",
+          dark
+            ? "text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+            : "text-muted-foreground hover:bg-muted",
+        )}
+        onClick={() => setOpen(true)}
+      >
         <span className="sm:hidden">{locale === "zh-HK" ? "搜尋" : "Search"}</span>
         <span className="hidden sm:inline">{locale === "zh-HK" ? "搜尋 /" : "Search /"}</span>
       </button>
@@ -63,9 +74,9 @@ export function QuickJump() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#111827]/25" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-50 bg-[#111827]/40" onClick={() => setOpen(false)}>
       <form
-        className="relative mx-auto mt-24 w-[min(32rem,92vw)] rounded-xl border border-[#cbd5e1] bg-white p-3 shadow-[0_10px_25px_rgba(0,0,0,0.12)]"
+        className="relative mx-auto mt-24 w-[min(32rem,92vw)] rounded-xl border border-[#cbd5e1] bg-white p-3 text-[#111827] shadow-[0_10px_25px_rgba(0,0,0,0.12)]"
         onClick={(event) => event.stopPropagation()}
         onSubmit={(event) => {
           event.preventDefault();
@@ -81,14 +92,14 @@ export function QuickJump() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={locale === "zh-HK" ? "課題、題號或關鍵字" : "Topic, question or keyword"}
-          className="w-full rounded-md border border-[#cbd5e1] bg-white px-3 py-2"
+          className="w-full rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-[#111827]"
         />
         {results.length ? <ul className="search-results max-h-80 overflow-auto py-1">
           {results.map((item) => (
             <li key={item.href}>
               <button
                 type="button"
-                className="block w-full px-2 py-1.5 text-left hover:bg-muted"
+                className="block w-full px-2 py-1.5 text-left text-[#111827] hover:bg-muted"
                 onClick={() => {
                   setOpen(false);
                   setQuery("");

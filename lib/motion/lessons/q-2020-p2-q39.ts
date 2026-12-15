@@ -247,8 +247,6 @@ export const MOTION_2020_P2_Q39: MotionLesson = {
           arm2: "C",
           tone: "target",
           radius: 30,
-          label: "∠ABC",
-          labelOffset: [-4, 2],
           start: 22.8,
           end: 24.4,
           linger: false,
@@ -500,8 +498,6 @@ export const MOTION_2020_P2_Q39: MotionLesson = {
           arm2: "D",
           tone: "target",
           radius: 24,
-          label: "∠CED",
-          labelOffset: [4, -2],
           start: 7.5,
           end: 8.8,
           linger: false,
@@ -1476,14 +1472,7 @@ export const MOTION_2020_P2_Q39: MotionLesson = {
       formulas: [
         {
           id: "f5-1",
-          at: 16.4,
-          latex: "\\angle CDE = 80^{\\circ},\\;\\angle CED = 180^{\\circ} - 80^{\\circ} - 45^{\\circ} = 55^{\\circ}",
-          reasonZh: "直線上的鄰角；三角形內角和",
-          reasonEn: "adj. ∠s on st. line; ∠ sum of △",
-        },
-        {
-          id: "f5-2",
-          at: 38.8,
+          at: 37.4,
           latex: "\\angle ABC = \\angle ACP = \\angle DCP = \\angle CED = 55^{\\circ}",
           reasonZh: "交錯弓形的圓周角",
           reasonEn: "∠ in alt. segment",

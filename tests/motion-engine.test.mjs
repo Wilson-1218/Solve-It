@@ -322,6 +322,58 @@ test("circleMinorArcPath honors viaPt for 180° semicircles & major arcs, and ci
   assert.match(majorPath, /A 50 50 0 1 /);
 });
 
+test("resolveEffectiveCueSpeech and formatAudioQaBatchPrompt support /play?qa=1 voice auditing", async () => {
+  const { resolveEffectiveCueSpeech } = await import("../lib/motion/cantonese-tts-lexicon.ts");
+  const { formatAudioQaBatchPrompt } = await import("../lib/motion/audio-qa-store.ts");
+
+  assert.equal(
+    resolveEffectiveCueSpeech({ text: "由 AB // TC 知 ∠DAE = 85°" }),
+    "由 A B平行T C 知 角 D A E等於八十五度。",
+  );
+  assert.equal(
+    resolveEffectiveCueSpeech({ text: "螢幕字幕", speech: "  自訂粵語讀稿。  " }),
+    "自訂粵語讀稿。",
+  );
+
+  const emptyMd = formatAudioQaBatchPrompt([], { "dse-2026-p2-q38": true }, 27);
+  assert.match(emptyMd, /已審核 1\/27 題/);
+  assert.match(emptyMd, /0 項需修正紀錄/);
+
+  const md = formatAudioQaBatchPrompt(
+    [
+      {
+        id: "aqa-1",
+        createdAt: 1,
+        lessonId: "dse-2022-p2-q38",
+        lessonCode: "2022 P2 Q38",
+        clipId: "clip-1-read",
+        clipIndex: 1,
+        clipTitle: "先讀題",
+        cueId: "n1-1",
+        cueIndex: 1,
+        cueAt: 0.4,
+        globalTime: 0.4,
+        cueText: "先睇清題目已知：PA 同 QB 係兩條切線。",
+        effectiveSpeech: "先睇清題目已知：P A 同 QB 係兩條切線。",
+        hasCustomSpeech: true,
+        tags: ["字母符號黏音", "字音讀歪"],
+        badWord: "QB",
+        addToLexicon: true,
+        suggestedSpeech: "先睇清題目已知：P A 同 Q B 係兩條切線。",
+        note: "QB 連讀咗",
+      },
+    ],
+    { "dse-2022-p2-q38": true },
+    27,
+    ["dse-2026-p2-q38", "dse-2022-p2-q38"],
+  );
+  assert.match(md, /全站避用字庫／讀音字典更新/);
+  assert.match(md, /audit-cantonese-tts\.mjs --word=QB/);
+  assert.match(md, /只需局部重配的 clips：`clip-1-read`/);
+  assert.match(md, /lib\/motion\/lessons\/q-2022-p2-q38\.ts/);
+  assert.match(md, /建議改讀：`先睇清題目已知：P A 同 Q B 係兩條切線。`/);
+});
+
 
 
 

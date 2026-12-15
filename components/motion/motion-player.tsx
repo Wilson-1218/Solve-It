@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Flag,
   List,
+  Mic,
   Pause,
   PenTool,
   Play,
@@ -17,6 +19,11 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import {
+  AudioQaFlagModal,
+  AudioQaQueueDrawer,
+  type AudioQaFlagTarget,
+} from "@/components/motion/audio-qa-panel";
 import { LessonPicker } from "@/components/motion/lesson-picker";
 import {
   MotionStage,
@@ -26,6 +33,19 @@ import {
 } from "@/components/motion/motion-stage";
 import { RichMathText } from "@/components/rich-math-text";
 import type { SketchColor, SketchStroke, SketchTool } from "@/lib/lab/sketch-utils";
+import {
+  createAudioQaId,
+  getEmptyAudioQaEntries,
+  getEmptyAudioQaReviewed,
+  loadAudioQaEntries,
+  loadAudioQaReviewed,
+  saveAudioQaEntries,
+  saveAudioQaReviewed,
+  subscribeAudioQaStore,
+  type AudioQaEntry,
+  type AudioQaTag,
+} from "@/lib/motion/audio-qa-store";
+import { resolveEffectiveCueSpeech } from "@/lib/motion/cantonese-tts-lexicon";
 import {
   compileSimpleDiagramScene,
   MOTION_PALETTE,
@@ -41,10 +61,18 @@ import { cn } from "@/lib/utils";
 type MotionPlayerProps = {
   lesson: MotionLesson;
   lessons?: readonly MotionLesson[];
-  onSelectLesson?: (lessonId: string) => void;
+  onSelectLesson?: (lessonId: string, seekGlobalTime?: number) => void;
+  qaMode?: boolean;
+  initialGlobalTime?: number;
 };
 
-export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerProps) {
+export function MotionPlayer({
+  lesson,
+  lessons,
+  onSelectLesson,
+  qaMode = false,
+  initialGlobalTime = 0,
+}: MotionPlayerProps) {
   const scene = useMemo(
     () => compileSimpleDiagramScene(lesson.baseOps),
     [lesson.baseOps],
@@ -87,12 +115,17 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     };
   }, [lesson.clips, totalDuration]);
 
-  const [globalTime, setGlobalTime] = useState(0);
-  const [hasStartedPlayback, setHasStartedPlayback] = useState(false);
+  const clampedInitialTime =
+    initialGlobalTime > 0 ? Math.min(initialGlobalTime, Math.max(0, totalDuration - 0.1)) : 0;
+
+  const [globalTime, setGlobalTime] = useState(clampedInitialTime);
+  const [hasStartedPlayback, setHasStartedPlayback] = useState(
+    Boolean(qaMode || clampedInitialTime > 0),
+  );
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [playMode, setPlayMode] = useState<"continuous" | "step">("continuous");
-  const [speed, setSpeed] = useState<0.75 | 1 | 1.25>(1);
+  const [speed, setSpeed] = useState<0.75 | 1 | 1.25 | 1.5>(1);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [solvedCheckpoints, setSolvedCheckpoints] = useState<Record<string, boolean>>({});
   const [wrongOptionByCp, setWrongOptionByCp] = useState<Record<string, string | null>>({});
@@ -108,6 +141,22 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
   const [stemLang, setStemLang] = useState<"en-q-zh-exp" | "zh-HK">("en-q-zh-exp");
   const [mobileStemOpen, setMobileStemOpen] = useState(true);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+
+  // Audio QA mode (`?qa=1`) state — dormant when qaMode === false
+  const [qaSkipPauses, setQaSkipPauses] = useState(true);
+  const [qaShowSpeech, setQaShowSpeech] = useState(true);
+  const qaEntries = useSyncExternalStore(
+    subscribeAudioQaStore,
+    qaMode ? loadAudioQaEntries : getEmptyAudioQaEntries,
+    getEmptyAudioQaEntries,
+  );
+  const qaReviewed = useSyncExternalStore(
+    subscribeAudioQaStore,
+    qaMode ? loadAudioQaReviewed : getEmptyAudioQaReviewed,
+    getEmptyAudioQaReviewed,
+  );
+  const [qaFlagTarget, setQaFlagTarget] = useState<AudioQaFlagTarget | null>(null);
+  const [qaDrawerOpen, setQaDrawerOpen] = useState(false);
 
   // Isolated student draft sketch state (strictly hidden whenever animation plays)
   const [sketchMode, setSketchMode] = useState(false);
@@ -323,8 +372,12 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
         ? Boolean(audio && loadedAudioSrcRef.current === curClip.audioSrc && audio.ended)
         : prev < curRange.end - 0.04 && next >= curRange.end - 0.04;
       if (crossedEnd) {
-        // 1. Always pause at an unsolved interactive Checkpoint
-        if (curClip.checkpoint && !solvedCheckpoints[curClip.checkpoint.id]) {
+        // 1. Pause at an unsolved interactive Checkpoint (skipped during ?qa=1 fast audio audit when qaSkipPauses is enabled)
+        if (
+          curClip.checkpoint &&
+          !solvedCheckpoints[curClip.checkpoint.id] &&
+          !(qaMode && qaSkipPauses)
+        ) {
           audio?.pause();
           setIsPlaying(false);
           setPausedCheckpointId(curClip.checkpoint.id);
@@ -393,6 +446,8 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     clipRanges,
     solvedCheckpoints,
     startAudioAt,
+    qaMode,
+    qaSkipPauses,
   ]);
 
   const toggleSketchMode = useCallback(() => {
@@ -463,19 +518,6 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     startAudioAt,
   ]);
 
-  // Spacebar play/pause shortcut
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        togglePlay();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [togglePlay]);
-
   const replayCurrentClip = () => {
     const r = clipRanges[clipIndex];
     if (!r) return;
@@ -499,6 +541,204 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     return idx;
   }, [clip.narration, localTime]);
 
+  const replayCueAt = useCallback(
+    (targetClipIdx: number, cueLocalAt: number) => {
+      const r = clipRanges[targetClipIdx];
+      if (!r) return;
+      const clampedLocal = Math.max(0, Math.min(cueLocalAt, Math.max(0, r.duration - 0.1)));
+      const nextGlobal = r.start + clampedLocal + 0.01;
+      setSketchMode(false);
+      setHasStartedPlayback(true);
+      setPausedCheckpointId(null);
+      setPausedClipEndIdx(null);
+      globalTimeRef.current = nextGlobal;
+      setGlobalTime(nextGlobal);
+      setIsPlaying(true);
+      startAudioAt(targetClipIdx, clampedLocal);
+    },
+    [clipRanges, startAudioAt],
+  );
+
+  const replayCurrentCue = useCallback(() => {
+    const cue = clip.narration[activeNarrationIdx];
+    replayCueAt(clipIndex, cue ? cue.at : 0);
+  }, [clip.narration, activeNarrationIdx, clipIndex, replayCueAt]);
+
+  const seekRelativeSec = useCallback(
+    (deltaSec: number) => {
+      const nextT = Math.max(0, Math.min(totalDuration - 0.05, globalTimeRef.current + deltaSec));
+      const res = resolveClipAtGlobalTime(lesson.clips, nextT);
+      setSketchMode(false);
+      setHasStartedPlayback(true);
+      setPausedCheckpointId(null);
+      setPausedClipEndIdx(null);
+      globalTimeRef.current = nextT;
+      setGlobalTime(nextT);
+      if (isPlaying) {
+        startAudioAt(res.clipIndex, res.localTime);
+      }
+    },
+    [totalDuration, lesson.clips, isPlaying, startAudioAt],
+  );
+
+  const openFlagForCue = useCallback(
+    (targetCueIdx?: number) => {
+      const idx = targetCueIdx ?? activeNarrationIdx;
+      const cue = clip.narration[idx] ?? clip.narration[0];
+      if (!cue) return;
+      audioRef.current?.pause();
+      setIsPlaying(false);
+      const clipStart = clipRanges[clipIndex]?.start ?? 0;
+      setQaFlagTarget({
+        lessonId: lesson.id,
+        lessonCode: lesson.code,
+        clipId: clip.id,
+        clipIndex: clipIndex + 1,
+        clipTitle: clip.title,
+        cueId: cue.id,
+        cueIndex: idx + 1,
+        cueAt: cue.at,
+        globalTime: clipStart + cue.at,
+        cueText: cue.text,
+        effectiveSpeech: resolveEffectiveCueSpeech(cue),
+        hasCustomSpeech: Boolean(cue.speech && cue.speech.trim().length > 0),
+      });
+    },
+    [activeNarrationIdx, clip, clipIndex, clipRanges, lesson.id, lesson.code],
+  );
+
+  const handleSaveQaFlag = useCallback(
+    (
+      payload: {
+        tags: AudioQaTag[];
+        badWord: string;
+        addToLexicon: boolean;
+        suggestedSpeech: string;
+        note: string;
+      },
+      resumeAfterSave: boolean,
+    ) => {
+      if (!qaFlagTarget) return;
+      const entry: AudioQaEntry = {
+        id: createAudioQaId(),
+        createdAt: Date.now(),
+        ...qaFlagTarget,
+        tags: payload.tags,
+        badWord: payload.badWord.trim() || undefined,
+        addToLexicon: payload.addToLexicon || undefined,
+        suggestedSpeech: payload.suggestedSpeech.trim() || undefined,
+        note: payload.note.trim() || undefined,
+      };
+      saveAudioQaEntries([...loadAudioQaEntries(), entry]);
+      setQaFlagTarget(null);
+      if (resumeAfterSave) {
+        const targetRes = resolveClipAtGlobalTime(lesson.clips, globalTimeRef.current);
+        startAudioAt(targetRes.clipIndex, targetRes.localTime);
+        setIsPlaying(true);
+      }
+    },
+    [qaFlagTarget, lesson.clips, startAudioAt],
+  );
+
+  const handleDeleteQaEntry = useCallback((id: string) => {
+    saveAudioQaEntries(loadAudioQaEntries().filter((item) => item.id !== id));
+  }, []);
+
+  const handleClearQaEntries = useCallback(() => {
+    saveAudioQaEntries([]);
+  }, []);
+
+  const handleToggleReviewed = useCallback((lessonId: string) => {
+    const prev = loadAudioQaReviewed();
+    saveAudioQaReviewed({ ...prev, [lessonId]: !prev[lessonId] });
+  }, []);
+
+  const handleJumpNextUnreviewed = useCallback(() => {
+    if (!lessons || !onSelectLesson) return;
+    const curIdx = lessons.findIndex((l) => l.id === lesson.id);
+    for (let offset = 1; offset <= lessons.length; offset += 1) {
+      const candidate = lessons[(curIdx + offset) % lessons.length];
+      if (!qaReviewed[candidate.id] && candidate.id !== lesson.id) {
+        onSelectLesson(candidate.id);
+        return;
+      }
+    }
+    // All reviewed: simply advance to next lesson
+    const nextLesson = lessons[(curIdx + 1) % lessons.length];
+    if (nextLesson && nextLesson.id !== lesson.id) {
+      onSelectLesson(nextLesson.id);
+    }
+  }, [lessons, onSelectLesson, lesson.id, qaReviewed]);
+
+  const handleJumpFromQaDrawer = useCallback(
+    (lessonId: string, seekTime?: number) => {
+      if (lessonId === lesson.id) {
+        if (typeof seekTime === "number") {
+          const res = resolveClipAtGlobalTime(lesson.clips, seekTime);
+          replayCueAt(res.clipIndex, res.localTime);
+        }
+        return;
+      }
+      onSelectLesson?.(lessonId, seekTime);
+    },
+    [lesson.id, lesson.clips, onSelectLesson, replayCueAt],
+  );
+
+  const qaFlaggedCueIds = useMemo(() => {
+    if (!qaMode) return new Set<string>();
+    const set = new Set<string>();
+    for (const e of qaEntries) {
+      if (e.lessonId === lesson.id && e.clipId === clip.id) {
+        set.add(e.cueId);
+      }
+    }
+    return set;
+  }, [qaMode, qaEntries, lesson.id, clip.id]);
+
+  // Spacebar play/pause + `?qa=1` audio audit hotkeys (R replay cue, [ / ] ±2s, M flag current cue)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (qaFlagTarget || qaDrawerOpen || askAiOpen) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePlay();
+        return;
+      }
+      if (!qaMode) return;
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        replayCurrentCue();
+      } else if (e.key === "[") {
+        e.preventDefault();
+        seekRelativeSec(-2);
+      } else if (e.key === "]") {
+        e.preventDefault();
+        seekRelativeSec(2);
+      } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        openFlagForCue();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [
+    togglePlay,
+    qaMode,
+    qaFlagTarget,
+    qaDrawerOpen,
+    askAiOpen,
+    replayCurrentCue,
+    seekRelativeSec,
+    openFlagForCue,
+  ]);
+
   const revealedFormulas = useMemo(
     () => clip.formulas.filter((f) => localTime >= f.at),
     [clip.formulas, localTime],
@@ -515,6 +755,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     : Number.POSITIVE_INFINITY;
   const showCheckpointCard = Boolean(
     activeCheckpoint &&
+      !(qaMode && qaSkipPauses) &&
       (pausedCheckpointId === activeCheckpoint.id || localTime >= checkpointAskAt),
   );
 
@@ -707,8 +948,19 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
     togglePlay();
   };
   const cycleSpeed = () => {
-    setSpeed((prev) => (prev === 1 ? 1.25 : prev === 1.25 ? 0.75 : 1));
+    setSpeed((prev) => {
+      if (qaMode) {
+        return prev === 1 ? 1.25 : prev === 1.25 ? 1.5 : prev === 1.5 ? 0.75 : 1;
+      }
+      return prev === 1 ? 1.25 : prev === 1.25 ? 0.75 : 1;
+    });
   };
+
+  const qaReviewedCount = useMemo(
+    () => (lessons ? lessons.filter((l) => qaReviewed[l.id]).length : 0),
+    [lessons, qaReviewed],
+  );
+  const currentLessonReviewed = Boolean(qaReviewed[lesson.id]);
 
   return (
     <div className="lab-wide-page lab-cinema-shell flex min-h-0 w-full flex-1 flex-col bg-slate-950 text-slate-100 lg:overflow-hidden">
@@ -719,99 +971,210 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
         className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-2.5 py-1 lg:h-10 lg:px-4 lg:py-0"
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial lg:gap-2.5">
-          <span className="hidden shrink-0 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35 lg:inline-flex">
-            {lessons && lessons.length > 1 ? `微電影講解 · ${lessons.length} 題` : "微電影講解"}
-          </span>
+          {qaMode ? (
+            <span
+              data-testid="audio-qa-badge"
+              className="hidden shrink-0 items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-slate-950 lg:inline-flex"
+            >
+              <Mic className="size-3" />
+              審音 QA
+            </span>
+          ) : (
+            <span className="hidden shrink-0 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 ring-1 ring-amber-400/35 lg:inline-flex">
+              {lessons && lessons.length > 1 ? `微電影講解 · ${lessons.length} 題` : "微電影講解"}
+            </span>
+          )}
           {lessons && lessons.length > 1 && onSelectLesson ? (
             <LessonPicker
               lessons={lessons}
               currentLesson={lesson}
-              onSelectLesson={onSelectLesson}
+              onSelectLesson={(id) => onSelectLesson(id)}
             />
           ) : (
             <h1 className="truncate text-sm font-bold text-white">
               {lesson.code} · {lesson.title}
             </h1>
           )}
-          <span className="hidden items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 xl:inline-flex">
-            <Volume2 className="size-3 text-emerald-400" />
-            粵語講解 ＋ 中英定理
-          </span>
+          {!qaMode ? (
+            <span className="hidden items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 xl:inline-flex">
+              <Volume2 className="size-3 text-emerald-400" />
+              粵語講解 ＋ 中英定理
+            </span>
+          ) : null}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
-          <button
-            type="button"
-            data-testid="motion-sketch-toggle"
-            disabled={Boolean(interactivePick && !interactivePick.solved)}
-            onClick={toggleSketchMode}
-            title="試試看：喺圖上自由畫輔助線草稿（開始播放時會自動收起，絕不影響動畫）"
-            className={cn(
-              "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors disabled:opacity-40 sm:gap-1.5 sm:px-2.5 sm:text-xs",
-              sketchMode
-                ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/10"
-                : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
-            )}
+        {qaMode ? (
+          <div
+            data-testid="audio-qa-toolbar"
+            className="flex shrink-0 items-center gap-1.5"
           >
-            <PenTool className="size-3.5" />
-            <span className="sm:hidden">
-              {sketchMode ? "退出" : sketchStrokes.length > 0 ? `試畫(${sketchStrokes.length})` : "試畫"}
-            </span>
-            <span className="hidden sm:inline">
-              {sketchMode
-                ? "退出試試看"
-                : sketchStrokes.length > 0
-                  ? `試試看 (${sketchStrokes.length})`
-                  : "試試看"}
-            </span>
-          </button>
-
-          <div className="flex items-center rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 text-[11px]">
             <button
               type="button"
-              data-testid="play-lang-en-q"
-              onClick={() => setStemLang("en-q-zh-exp")}
-              className={cn(
-                "rounded px-1.5 py-0.5 font-semibold transition-colors sm:px-2",
-                stemLang === "en-q-zh-exp" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
-              )}
+              data-testid="audio-qa-replay-cue"
+              onClick={replayCurrentCue}
+              title="重聽當前這一句（快捷鍵 R；[ / ] 倒退或快進 2 秒）"
+              className="hidden items-center gap-1 rounded-lg border border-sky-400/40 bg-sky-500/15 px-2 py-1 text-[11px] font-semibold text-sky-200 hover:bg-sky-500/25 md:inline-flex"
             >
-              <span className="sm:hidden">英</span>
-              <span className="hidden sm:inline">英題粵講</span>
+              <RotateCcw className="size-3" />
+              重聽本句 (R)
             </button>
             <button
               type="button"
-              data-testid="play-lang-zh"
-              onClick={() => setStemLang("zh-HK")}
+              data-testid="audio-qa-flag-current"
+              onClick={() => openFlagForCue()}
+              title="標記當前句子的粵語發音／節奏問題（快捷鍵 M）"
+              className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:bg-amber-300"
+            >
+              <Flag className="size-3" />
+              <span>標記此句</span>
+              <span className="hidden sm:inline">(M)</span>
+            </button>
+            <button
+              type="button"
+              data-testid="audio-qa-toggle-skip"
+              onClick={() => setQaSkipPauses((v) => !v)}
+              title="開啟時自動跳過互動停頓，一口氣連播全題審音"
               className={cn(
-                "rounded px-1.5 py-0.5 font-semibold transition-colors sm:px-2",
-                stemLang === "zh-HK" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
+                "hidden rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors xl:inline-flex",
+                qaSkipPauses
+                  ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
+                  : "border-slate-700 bg-slate-800 text-slate-400 hover:text-white",
               )}
             >
-              <span className="sm:hidden">中</span>
-              <span className="hidden sm:inline">全中文</span>
+              {qaSkipPauses ? "✓ 跳過停頓" : "跳過停頓"}
+            </button>
+            <button
+              type="button"
+              data-testid="audio-qa-toggle-speech"
+              onClick={() => setQaShowSpeech((v) => !v)}
+              title="在每句字幕底下顯露實際送給 MiniMax 朗讀的 speech 原文"
+              className={cn(
+                "hidden rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors xl:inline-flex",
+                qaShowSpeech
+                  ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
+                  : "border-slate-700 bg-slate-800 text-slate-400 hover:text-white",
+              )}
+            >
+              {qaShowSpeech ? "✓ 送讀稿" : "送讀稿"}
+            </button>
+            <button
+              type="button"
+              data-testid="audio-qa-toggle-reviewed"
+              onClick={() => handleToggleReviewed(lesson.id)}
+              className={cn(
+                "hidden items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors lg:inline-flex",
+                currentLessonReviewed
+                  ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
+                  : "border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500 hover:text-white",
+              )}
+            >
+              <CheckCircle2 className="size-3.5" />
+              {currentLessonReviewed ? "本題已審" : "標記已審"}
+            </button>
+            {lessons && lessons.length > 1 ? (
+              <button
+                type="button"
+                data-testid="audio-qa-next-unreviewed"
+                onClick={handleJumpNextUnreviewed}
+                title="直接跳去下一題未審核課堂"
+                className="hidden items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 lg:inline-flex"
+              >
+                下一未審
+                <SkipForward className="size-3" />
+              </button>
+            ) : null}
+            <button
+              type="button"
+              data-testid="audio-qa-open-queue"
+              onClick={() => setQaDrawerOpen(true)}
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/50 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:bg-slate-700"
+            >
+              <List className="size-3.5" />
+              <span>
+                清單 ({qaEntries.length})
+              </span>
+              {lessons && lessons.length > 1 ? (
+                <span className="hidden text-[10px] font-normal text-slate-400 sm:inline">
+                  · {qaReviewedCount}/{lessons.length}
+                </span>
+              ) : null}
             </button>
           </div>
-          <button
-            type="button"
-            data-testid="play-ask-ai-btn"
-            onClick={() => {
-              setIsPlaying(false);
-              setAskAiOpen(true);
-            }}
-            className="inline-flex items-center gap-1 rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-2 py-1 text-[11px] font-semibold text-indigo-200 transition-colors hover:bg-indigo-500/25 sm:gap-1.5 sm:px-2.5 sm:text-xs"
-          >
-            <Sparkles className="size-3.5 text-indigo-300" />
-            <span className="sm:hidden">AI</span>
-            <span className="hidden sm:inline">問 AI 這一步</span>
-          </button>
-          <Link
-            href={`/lab?q=${lesson.questionId}`}
-            className="hidden rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white lg:inline-flex"
-          >
-            圖文精講
-          </Link>
-        </div>
+        ) : (
+          <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
+            <button
+              type="button"
+              data-testid="motion-sketch-toggle"
+              disabled={Boolean(interactivePick && !interactivePick.solved)}
+              onClick={toggleSketchMode}
+              title="試試看：喺圖上自由畫輔助線草稿（開始播放時會自動收起，絕不影響動畫）"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors disabled:opacity-40 sm:gap-1.5 sm:px-2.5 sm:text-xs",
+                sketchMode
+                  ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/10"
+                  : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+              )}
+            >
+              <PenTool className="size-3.5" />
+              <span className="sm:hidden">
+                {sketchMode ? "退出" : sketchStrokes.length > 0 ? `試畫(${sketchStrokes.length})` : "試畫"}
+              </span>
+              <span className="hidden sm:inline">
+                {sketchMode
+                  ? "退出試試看"
+                  : sketchStrokes.length > 0
+                    ? `試試看 (${sketchStrokes.length})`
+                    : "試試看"}
+              </span>
+            </button>
+
+            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 text-[11px]">
+              <button
+                type="button"
+                data-testid="play-lang-en-q"
+                onClick={() => setStemLang("en-q-zh-exp")}
+                className={cn(
+                  "rounded px-1.5 py-0.5 font-semibold transition-colors sm:px-2",
+                  stemLang === "en-q-zh-exp" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
+                )}
+              >
+                <span className="sm:hidden">英</span>
+                <span className="hidden sm:inline">英題粵講</span>
+              </button>
+              <button
+                type="button"
+                data-testid="play-lang-zh"
+                onClick={() => setStemLang("zh-HK")}
+                className={cn(
+                  "rounded px-1.5 py-0.5 font-semibold transition-colors sm:px-2",
+                  stemLang === "zh-HK" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white",
+                )}
+              >
+                <span className="sm:hidden">中</span>
+                <span className="hidden sm:inline">全中文</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              data-testid="play-ask-ai-btn"
+              onClick={() => {
+                setIsPlaying(false);
+                setAskAiOpen(true);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-2 py-1 text-[11px] font-semibold text-indigo-200 transition-colors hover:bg-indigo-500/25 sm:gap-1.5 sm:px-2.5 sm:text-xs"
+            >
+              <Sparkles className="size-3.5 text-indigo-300" />
+              <span className="sm:hidden">AI</span>
+              <span className="hidden sm:inline">問 AI 這一步</span>
+            </button>
+            <Link
+              href={`/lab?q=${lesson.questionId}`}
+              className="hidden rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white lg:inline-flex"
+            >
+              圖文精講
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* ── Compact Question Stem & MC Bar (Collapsible on Mobile Portrait) ─── */}
@@ -1401,35 +1764,93 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
                     if (showCheckpointCard && idx !== activeNarrationIdx) return null;
                     const isCurrent = idx === activeNarrationIdx;
                     const isPast = idx < activeNarrationIdx;
+                    const isFlagged = qaMode && qaFlaggedCueIds.has(cue.id);
+                    const handleCueJump = () => {
+                      const base = clipRanges[clipIndex]?.start ?? 0;
+                      const nextLocal = cue.at + 0.02;
+                      const nextGlobal = base + nextLocal;
+                      setSketchMode(false);
+                      setHasStartedPlayback(true);
+                      setPausedClipEndIdx(null);
+                      globalTimeRef.current = nextGlobal;
+                      setGlobalTime(nextGlobal);
+                      if (isPlaying || qaMode) {
+                        setIsPlaying(true);
+                        startAudioAt(clipIndex, nextLocal);
+                      }
+                    };
+                    if (!qaMode) {
+                      return (
+                        <p
+                          key={cue.id}
+                          onClick={handleCueJump}
+                          className={cn(
+                            "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
+                            isCurrent
+                              ? isSetupPhase
+                                ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
+                                : "border-l-2 border-purple-400 bg-purple-400/12 font-medium text-purple-100"
+                              : isPast
+                                ? "text-slate-400 hover:text-slate-200"
+                                : "text-slate-600 hover:text-slate-400",
+                          )}
+                        >
+                          {cue.text}
+                        </p>
+                      );
+                    }
+                    const effectiveSpeech = resolveEffectiveCueSpeech(cue);
                     return (
-                      <p
+                      <div
                         key={cue.id}
-                        onClick={() => {
-                          const base = clipRanges[clipIndex]?.start ?? 0;
-                          const nextLocal = cue.at + 0.02;
-                          const nextGlobal = base + nextLocal;
-                          setSketchMode(false);
-                          setHasStartedPlayback(true);
-                          setPausedClipEndIdx(null);
-                          globalTimeRef.current = nextGlobal;
-                          setGlobalTime(nextGlobal);
-                          if (isPlaying) {
-                            startAudioAt(clipIndex, nextLocal);
-                          }
-                        }}
                         className={cn(
-                          "cursor-pointer rounded-md px-2 py-0.5 text-[12px] leading-[1.32] transition-all",
+                          "group flex items-start gap-1.5 rounded-md px-2 py-1 transition-all",
                           isCurrent
                             ? isSetupPhase
-                              ? "border-l-2 border-amber-400 bg-amber-400/10 font-medium text-amber-100"
-                              : "border-l-2 border-purple-400 bg-purple-400/12 font-medium text-purple-100"
+                              ? "border-l-2 border-amber-400 bg-amber-400/10 text-amber-100"
+                              : "border-l-2 border-purple-400 bg-purple-400/12 text-purple-100"
                             : isPast
-                              ? "text-slate-400 hover:text-slate-200"
-                              : "text-slate-600 hover:text-slate-400",
+                              ? "text-slate-300 hover:bg-slate-900/70"
+                              : "text-slate-500 hover:bg-slate-900/70 hover:text-slate-300",
                         )}
                       >
-                        {cue.text}
-                      </p>
+                        <button
+                          type="button"
+                          onClick={handleCueJump}
+                          className="min-w-0 flex-1 text-left"
+                        >
+                          <span className="block text-[12px] leading-[1.32] font-medium">
+                            {cue.text}
+                            {isFlagged ? (
+                              <span className="ml-1.5 inline-block rounded bg-rose-500/25 px-1 py-0.2 text-[9.5px] font-bold text-rose-200">
+                                已標記
+                              </span>
+                            ) : null}
+                          </span>
+                          {qaShowSpeech ? (
+                            <span
+                              data-testid={`qa-cue-speech-${cue.id}`}
+                              className="mt-0.5 block font-mono text-[10px] leading-snug text-amber-300/80"
+                            >
+                              TTS{cue.speech ? "*" : ""}: {effectiveSpeech}
+                            </span>
+                          ) : null}
+                        </button>
+                        <button
+                          type="button"
+                          data-testid={`qa-flag-cue-${cue.id}`}
+                          onClick={() => openFlagForCue(idx)}
+                          title="標記呢一句粵語配音"
+                          className={cn(
+                            "mt-0.5 shrink-0 rounded p-1 transition-colors",
+                            isFlagged
+                              ? "bg-rose-500/20 text-rose-300 hover:bg-rose-500/35"
+                              : "text-slate-500 hover:bg-amber-400/20 hover:text-amber-300",
+                          )}
+                        >
+                          <Flag className="size-3" />
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -1755,7 +2176,7 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
               </div>
 
               <div className="flex shrink-0 items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[10.5px]">
-                {([0.75, 1, 1.25] as const).map((s) => (
+                {(qaMode ? ([0.75, 1, 1.25, 1.5] as const) : ([0.75, 1, 1.25] as const)).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -2022,6 +2443,32 @@ export function MotionPlayer({ lesson, lessons, onSelectLesson }: MotionPlayerPr
             </div>
           </div>
         </div>
+      ) : null}
+
+      {qaMode ? (
+        <>
+          <AudioQaFlagModal
+            target={qaFlagTarget}
+            onClose={() => setQaFlagTarget(null)}
+            onReplayCue={() => {
+              if (!qaFlagTarget) return;
+              replayCueAt(qaFlagTarget.clipIndex - 1, qaFlagTarget.cueAt);
+            }}
+            onSave={handleSaveQaFlag}
+          />
+          <AudioQaQueueDrawer
+            open={qaDrawerOpen}
+            onClose={() => setQaDrawerOpen(false)}
+            lessons={lessons ?? [lesson]}
+            currentLessonId={lesson.id}
+            entries={qaEntries}
+            reviewedMap={qaReviewed}
+            onDeleteEntry={handleDeleteQaEntry}
+            onClearEntries={handleClearQaEntries}
+            onToggleReviewed={handleToggleReviewed}
+            onJumpToLesson={handleJumpFromQaDrawer}
+          />
+        </>
       ) : null}
     </div>
   );

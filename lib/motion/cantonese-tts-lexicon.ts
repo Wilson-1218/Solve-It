@@ -62,6 +62,67 @@ export const CANTONESE_TTS_PRONUNCIATION_DICT: readonly string[] = [
   "Z/zed",
 ];
 
+/**
+ * Always space 2–4 letter uppercase geometric vertex sequences (`DAE` -> `D A E`, `DAT` -> `D A T`)
+ * so MiniMax TTS spells every angle, triangle, chord, and tangent letter-by-letter instead of
+ * collapsing pronounceable letter combos (like `DAE`, `DAT`, `ADE`, `CET`) into whole English words.
+ */
+export function formatGeoLetters(letters: string): string {
+  return letters.split("").join(" ");
+}
+
+export function intToCantonese(num: number): string {
+  const digits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  if (!Number.isInteger(num) || num < 0 || num > 999) return String(num);
+  if (num < 10) return digits[num];
+  if (num < 20) return num === 10 ? "十" : `十${digits[num % 10]}`;
+  if (num < 100) {
+    const tens = Math.floor(num / 10);
+    const ones = num % 10;
+    return `${digits[tens]}十${ones ? digits[ones] : ""}`;
+  }
+  const hundreds = Math.floor(num / 100);
+  const rem = num % 100;
+  if (rem === 0) return `${digits[hundreds]}百`;
+  if (rem < 10) return `${digits[hundreds]}百零${digits[rem]}`;
+  if (rem < 20) return `${digits[hundreds]}百一十${rem % 10 ? digits[rem % 10] : ""}`;
+  return `${digits[hundreds]}百${intToCantonese(rem)}`;
+}
+
+/**
+ * Normalize on-screen Cantonese geometry subtitles into smooth spoken Cantonese for MiniMax TTS:
+ * - Spell out ∠, △, //, °, = cleanly
+ * - Always space 2–4 letter uppercase geometric vertex sequences (`∠DAE` -> `角 D A E`, `△ADE` -> `三角形 A D E`)
+ * - Normalize `Z 字形` -> `Z字形` so `pronunciation_dict` reliably applies HK `"zed"`
+ */
+export function normalizeCantoneseMathSpeech(text: string): string {
+  let out = text
+    .replace(/[「」]/g, "")
+    .replace(/\s*\/\/+\s*/g, "平行")
+    .replace(/∠\s*([A-Z]{2,4})/g, (_, letters: string) => `角 ${formatGeoLetters(letters)}`)
+    .replace(/△\s*([A-Z]{3})/g, (_, letters: string) => `三角形 ${formatGeoLetters(letters)}`)
+    .replace(/(\d+)°/g, (_, n: string) => `${intToCantonese(Number(n))}度`)
+    .replace(/\s*=\s*/g, "等於")
+    .replace(/\bZ\s*字形/g, "Z字形")
+    .replace(/\b([A-Z]{2,4})\b/g, (_, letters: string) => formatGeoLetters(letters))
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!/[。！？：，；?!]$/.test(out)) {
+    out += "。";
+  }
+  return out;
+}
+
+/**
+ * Resolve the exact string sent to MiniMax Speech 2.8 HD for a narration cue.
+ */
+export function resolveEffectiveCueSpeech(cue: { text: string; speech?: string }): string {
+  return cue.speech && cue.speech.trim().length > 0
+    ? cue.speech.trim()
+    : normalizeCantoneseMathSpeech(cue.text);
+}
+
 export type CantoneseTtsAvoidHit = {
   matched: string;
   index: number;

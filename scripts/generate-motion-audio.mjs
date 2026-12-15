@@ -15,22 +15,18 @@ import { pathToFileURL } from "node:url";
 import {
   assertNoAvoidedTtsWords,
   CANTONESE_TTS_PRONUNCIATION_DICT,
+  formatGeoLetters,
+  normalizeCantoneseMathSpeech,
+  resolveEffectiveCueSpeech,
 } from "../lib/motion/cantonese-tts-lexicon.ts";
 import { DEFAULT_MOTION_LESSON_ID, getMotionLessonById } from "../lib/motion/registry.ts";
+
+export { formatGeoLetters, normalizeCantoneseMathSpeech };
 
 const DEFAULT_ENDPOINT = process.env.MINIMAX_API_ENDPOINT || "https://api.minimax.io/v1/t2a_v2";
 const DEFAULT_MODEL = process.env.MINIMAX_TTS_MODEL || "speech-2.8-hd";
 const DEFAULT_VOICE = process.env.MINIMAX_VOICE_ID || "Cantonese_ProfessionalHost（F)";
 const DEFAULT_SPEED = Number(process.env.MINIMAX_TTS_SPEED || "1.0");
-
-/**
- * Always space 2–4 letter uppercase geometric vertex sequences (`DAE` -> `D A E`, `DAT` -> `D A T`)
- * so MiniMax TTS spells every angle, triangle, chord, and tangent letter-by-letter instead of
- * collapsing pronounceable letter combos (like `DAE`, `DAT`, `ADE`, `CET`) into whole English words.
- */
-export function formatGeoLetters(letters) {
-  return letters.split("").join(" ");
-}
 
 function parseArgs(argv) {
   const opts = {
@@ -73,51 +69,6 @@ async function resolveTargetLesson(opts) {
   return getMotionLessonById(opts.lesson);
 }
 
-function intToCantonese(num) {
-  const digits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
-  if (!Number.isInteger(num) || num < 0 || num > 999) return String(num);
-  if (num < 10) return digits[num];
-  if (num < 20) return num === 10 ? "十" : `十${digits[num % 10]}`;
-  if (num < 100) {
-    const tens = Math.floor(num / 10);
-    const ones = num % 10;
-    return `${digits[tens]}十${ones ? digits[ones] : ""}`;
-  }
-  const hundreds = Math.floor(num / 100);
-  const rem = num % 100;
-  if (rem === 0) return `${digits[hundreds]}百`;
-  if (rem < 10) return `${digits[hundreds]}百零${digits[rem]}`;
-  if (rem < 20) return `${digits[hundreds]}百一十${rem % 10 ? digits[rem % 10] : ""}`;
-  return `${digits[hundreds]}百${intToCantonese(rem)}`;
-}
-
-/**
- * Normalize on-screen Cantonese geometry subtitles into smooth spoken Cantonese for MiniMax TTS:
- * - Spell out ∠, △, //, °, = cleanly
- * - Always space 2–4 letter uppercase geometric vertex sequences (`∠DAE` -> `角 D A E`, `△ADE` -> `三角形 A D E`)
- *   so every angle/segment/triangle is reliably read letter-by-letter
- * - Normalize `Z 字形` -> `Z字形` so `pronunciation_dict` reliably applies HK `"zed"`
- */
-export function normalizeCantoneseMathSpeech(text) {
-  let out = text
-    .replace(/[「」]/g, "")
-    .replace(/\s*\/\/+\s*/g, "平行")
-    .replace(/∠\s*([A-Z]{2,4})/g, (_, letters) => `角 ${formatGeoLetters(letters)}`)
-    .replace(/△\s*([A-Z]{3})/g, (_, letters) => `三角形 ${formatGeoLetters(letters)}`)
-    .replace(/(\d+)°/g, (_, n) => `${intToCantonese(Number(n))}度`)
-    .replace(/\s*=\s*/g, "等於")
-    .replace(/\bZ\s*字形/g, "Z字形")
-    .replace(/\b([A-Z]{2,4})\b/g, (_, letters) => formatGeoLetters(letters))
-    .replace(/\s+/g, " ")
-    .trim();
-
-  // Ensure every spoken sentence ends with punctuation so MiniMax sentence timestamps split cleanly
-  if (!/[。！？：，；?!]$/.test(out)) {
-    out += "。";
-  }
-  return out;
-}
-
 function extractEntityMentions(subtitles) {
   const mentions = [];
   const g2 = "[A-Z](?:\\s*[A-Z])";
@@ -152,7 +103,7 @@ async function synthesizeClip(clip, opts, apiKey) {
   const spokenCues = clip.narration.map((cue) => ({
     id: cue.id,
     display: cue.text,
-    speech: cue.speech ? cue.speech.trim() : normalizeCantoneseMathSpeech(cue.text),
+    speech: resolveEffectiveCueSpeech(cue),
   }));
 
   const pauseTag = `<#${opts.pauseSec.toFixed(2)}#>`;

@@ -904,13 +904,18 @@ export function MotionPlayer({
       activeTheorem: activeTheorem ? `${activeTheorem.zh} (${activeTheorem.en})` : null,
       revealedFormulas: revealedFormulas.map((f) => f.latex),
       carriedFacts: (clip.carryForward || []).map((s) =>
-        s.kind === "segment" ? `aux segment ${s.a}${s.b}` : `${s.vertex}:${s.label}`,
+        s.kind === "segment"
+          ? `segment ${s.a}${s.b}${s.label ? `=${s.label}` : ""}`
+          : s.kind === "polygon"
+            ? `polygon ${s.points.join("")}${s.label ? `=${s.label}` : ""}`
+            : `${s.vertex}:${s.label}`,
       ),
     }),
     [lesson.questionId, clip, globalTime, activeNarrationIdx, activeTheorem, revealedFormulas],
   );
 
   const isSetupPhase = clip.phase === "setup";
+  const [setupPhaseLabel, solvePhaseLabel] = lesson.phaseLabels ?? ["逆推", "順推"];
   const activeStemSegments =
     stemLang === "en-q-zh-exp" ? lesson.stemSegmentsEn : lesson.stemSegmentsZh;
   const compactChoices =
@@ -1265,6 +1270,7 @@ export function MotionPlayer({
             clips={lesson.clips}
             clipIndex={clipIndex}
             localTime={localTime}
+            legendTargetLabel={lesson.legendTargetLabel}
             hoverSpotlight={hoverSpotlight}
             interactivePick={interactivePick}
             sketch={sketchState}
@@ -1482,8 +1488,8 @@ export function MotionPlayer({
             <div className="space-y-0.5">
               <div className="flex items-center justify-between text-[10px] font-semibold">
                 <div className="flex items-center gap-2">
-                  <span className="text-amber-300">● 逆推</span>
-                  <span className="text-purple-300">● 順推</span>
+                  <span className="text-amber-300">● {setupPhaseLabel}</span>
+                  <span className="text-purple-300">● {solvePhaseLabel}</span>
                 </div>
                 <span className="font-mono text-slate-300">
                   {`${Math.floor(globalTime / 60)}:${String(Math.floor(globalTime % 60)).padStart(2, "0")}`} /{" "}
@@ -1614,7 +1620,7 @@ export function MotionPlayer({
             >
               {/* 逆推 Group (Amber) */}
               <div className="flex items-center gap-1 rounded-lg bg-amber-500/10 px-1.5 py-0.5 ring-1 ring-amber-400/25">
-                <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">逆推</span>
+                <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">{setupPhaseLabel}</span>
                 {setupEntries.map((item) => {
                   const active = item.idx === clipIndex;
                   const passed = item.idx < clipIndex;
@@ -1643,7 +1649,7 @@ export function MotionPlayer({
 
               {/* 順推 Group (Violet) */}
               <div className="flex items-center gap-1 rounded-lg bg-purple-500/10 px-1.5 py-0.5 ring-1 ring-purple-400/25">
-                <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">順推</span>
+                <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">{solvePhaseLabel}</span>
                 {solveEntries.map((item) => {
                   const active = item.idx === clipIndex;
                   const passed = item.idx < clipIndex;
@@ -2056,8 +2062,8 @@ export function MotionPlayer({
             <div className="space-y-1">
               <div className="flex items-center justify-between text-[10.5px] font-semibold">
                 <div className="flex items-center gap-2">
-                  <span className="text-amber-300">● 逆推</span>
-                  <span className="text-purple-300">● 順推</span>
+                  <span className="text-amber-300">● {setupPhaseLabel}</span>
+                  <span className="text-purple-300">● {solvePhaseLabel}</span>
                 </div>
                 <span className="font-mono text-slate-300">
                   {`${Math.floor(globalTime / 60)}:${String(Math.floor(globalTime % 60)).padStart(2, "0")}`} /{" "}
@@ -2241,7 +2247,7 @@ export function MotionPlayer({
               <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1 rounded-lg bg-amber-500/10 px-1.5 py-0.5 ring-1 ring-amber-400/25">
-                    <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">逆推</span>
+                    <span className="mr-0.5 text-[10.5px] font-bold text-amber-300">{setupPhaseLabel}</span>
                     {setupEntries.map((item) => {
                       const active = item.idx === clipIndex;
                       return (
@@ -2267,7 +2273,7 @@ export function MotionPlayer({
                   </div>
                   <span className="text-xs text-slate-600">➔</span>
                   <div className="flex items-center gap-1 rounded-lg bg-purple-500/10 px-1.5 py-0.5 ring-1 ring-purple-400/25">
-                    <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">順推</span>
+                    <span className="mr-0.5 text-[10.5px] font-bold text-purple-300">{solvePhaseLabel}</span>
                     {solveEntries.map((item) => {
                       const active = item.idx === clipIndex;
                       return (

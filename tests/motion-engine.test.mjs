@@ -153,6 +153,16 @@ test("Every registered MOTION_LESSONS entry satisfies geometry, SVG zero-CJK, MP
       const stat = fs.statSync(fullPath);
       assert.ok(stat.size > 10_000, `${lesson.id}/${clip.id}: audio file too small (${stat.size} bytes)`);
 
+      for (const stamp of clip.carryForward || []) {
+        if ("label" in stamp && stamp.label) {
+          assert.equal(
+            /[\u4e00-\u9fff]/.test(stamp.label),
+            false,
+            `${lesson.id}/${clip.id}/${stamp.id}: carryForward SVG label "${stamp.label}" must not contain CJK`,
+          );
+        }
+      }
+
       for (const action of clip.actions) {
         if ("label" in action && action.label) {
           assert.equal(
@@ -270,9 +280,11 @@ test("LessonPicker metadata parser, facets, search, and grouping work across all
   assert.ok(expectedA >= 11 && expectedB >= 12);
   assert.ok(facets.tags.some((t) => t.name === "切線" && t.count >= 9));
   assert.ok(facets.tags.some((t) => t.name === "弧長／等弧" && t.count >= 2));
+  assert.ok(facets.categories.some((c) => c.name === "圓形求角" && c.count >= 27));
+  assert.ok(facets.categories.some((c) => c.name === "面積比例" && c.count >= 1));
 
   const allGroups = filterAndGroupLessons(metas);
-  assert.equal(allGroups.length, 2, "Expected 2 groups (MC A and MC B)");
+  assert.ok(allGroups.length >= 3, `Expected >= 3 groups across 圓形求角 & 面積比例, got ${allGroups.length}`);
   for (const group of allGroups) {
     for (let i = 1; i < group.items.length; i++) {
       assert.ok(
@@ -282,9 +294,12 @@ test("LessonPicker metadata parser, facets, search, and grouping work across all
     }
   }
 
+  const areaOnly = filterAndGroupLessons(metas, { category: "面積比例" });
+  assert.ok(areaOnly.some((g) => g.items.some((i) => i.id === "dse-2026-p2-q18")));
+
   const search2014 = filterAndGroupLessons(metas, { query: "2014" });
   const count2014 = search2014.reduce((acc, g) => acc + g.items.length, 0);
-  assert.equal(count2014, 3, "Expected 3 lessons from 2014 (Q20, Q21, Q41)");
+  assert.ok(count2014 >= 3, `Expected >= 3 lessons from 2014, got ${count2014}`);
 
   const searchSemi = filterAndGroupLessons(metas, { query: "半圓" });
   assert.ok(

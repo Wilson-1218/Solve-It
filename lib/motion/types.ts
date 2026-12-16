@@ -33,9 +33,14 @@ export type DrawSegmentAction = MotionActionBase & {
   b: string;
   style?: "solid" | "dashed";
   strokeWidth?: number;
+  /** Hide the segment stroke and render only its ratio/length pill tag */
+  strokeHidden?: boolean;
   parallelCount?: 1 | 2;
   /** Draw equal-length hash tick mark(s) at segment midpoint */
   tickCount?: 1 | 2;
+  /** Optional pure-math segment ratio/length pill (e.g. "2", "3", "6k", "15k", "25k"); never Chinese */
+  label?: string;
+  labelOffset?: [number, number];
   /** Show glowing pen dot at tip while drawing */
   penTip?: boolean;
 };
@@ -57,6 +62,39 @@ export type PolyFillAction = MotionActionBase & {
   points: string[];
   opacity?: number;
   strokeOutline?: boolean;
+  /** Render polygon outline as dashed (e.g. parent triangle outline in "大拆小") */
+  dashedOutline?: boolean;
+  /** Hide solid fill and render only outline and/or label */
+  fillHidden?: boolean;
+  /** Render subtle diagonal hatch pattern (for persistent target-area indicator) */
+  hatch?: boolean;
+  /** Optional pure-math area label (e.g. "225 cm²", "△BCD = 375 cm²", "?"); never Chinese */
+  label?: string;
+  labelOffset?: [number, number];
+  /** Render crisp dark pill box around label */
+  labelBox?: boolean;
+  /** Draw a thin leader line from polygon centroid to offset off-figure label */
+  leader?: boolean;
+};
+
+export type MotionAnchor =
+  | { kind: "point"; id: string; offset?: [number, number] }
+  | { kind: "segment"; a: string; b: string; offset?: [number, number] }
+  | { kind: "polygon"; points: string[]; offset?: [number, number] };
+
+export type TransferArrowAction = MotionActionBase & {
+  kind: "transfer-arrow";
+  from: MotionAnchor;
+  to: MotionAnchor;
+  /** Dashed for ratio comparison (e.g. 5 : 2), solid for area/value propagation (e.g. × 5/3) */
+  style?: "solid" | "dashed";
+  /** Perpendicular curve bow in SVG units (+ or -) */
+  curveLift?: number;
+  /** Render crisp anchor dot at arrow start */
+  startDot?: boolean;
+  /** Optional pure-math ratio or multiplier badge (e.g. "5 : 2", "× 5/3", "× (2/5)²"); never Chinese */
+  label?: string;
+  labelOffset?: [number, number];
 };
 
 export type SweepAngleAction = MotionActionBase & {
@@ -103,6 +141,7 @@ export type MotionAction =
   | DrawSegmentAction
   | ArcGlowAction
   | PolyFillAction
+  | TransferArrowAction
   | SweepAngleAction
   | GlideAngleAction
   | PulseAngleAction;
@@ -188,8 +227,13 @@ export type PersistentStamp =
       a: string;
       b: string;
       style?: "solid" | "dashed";
+      /** Hide the segment stroke and render only its pinned ratio/length pill tag */
+      strokeHidden?: boolean;
       parallelCount?: 1 | 2;
       tickCount?: 1 | 2;
+      /** Optional pure-math pinned ratio/length pill (e.g. "6k", "15k", "25k"); never Chinese */
+      label?: string;
+      labelOffset?: [number, number];
       tone: MotionTone;
     }
   | {
@@ -205,6 +249,21 @@ export type PersistentStamp =
       tone: MotionTone;
       label: string;
       labelOffset?: [number, number];
+    }
+  | {
+      kind: "polygon";
+      id: string;
+      points: string[];
+      tone: MotionTone;
+      opacity?: number;
+      strokeOutline?: boolean;
+      dashedOutline?: boolean;
+      fillHidden?: boolean;
+      hatch?: boolean;
+      label?: string;
+      labelOffset?: [number, number];
+      labelBox?: boolean;
+      leader?: boolean;
     };
 
 export type MotionClip = {
@@ -288,6 +347,10 @@ export type MotionLesson = {
   questionId: string;
   code: string;
   title: string;
+  /** Optional two-stage labels [setupLabel, solveLabel] (defaults to ["逆推", "順推"], e.g. ["建比例尺", "面積傳遞"]) */
+  phaseLabels?: [string, string];
+  /** Optional target legend label on stage (defaults to "目標角", e.g. "目標面積") */
+  legendTargetLabel?: string;
   voiceStyle: string;
   stemZh: string;
   stemEn: string;
@@ -304,8 +367,15 @@ export type MotionLesson = {
     {
       label: string;
       segments?: Array<[string, string]>;
+      segmentLabels?: Array<{ a: string; b: string; label: string; labelOffset?: [number, number] }>;
       circles?: string[];
       angles?: Array<{ vertex: string; arm1: string; arm2: string; text?: string }>;
+      polygons?: Array<{
+        points: string[];
+        label?: string;
+        labelOffset?: [number, number];
+        isTarget?: boolean;
+      }>;
     }
   >;
   clips: MotionClip[];

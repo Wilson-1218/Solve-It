@@ -29,12 +29,17 @@ const TAG_RULES: Array<{ tag: string; pattern: RegExp }> = [
   { tag: "切線", pattern: /切線/ },
   { tag: "直徑／半圓", pattern: /直徑|半圓/ },
   { tag: "圓內接四邊形", pattern: /圓內接四邊形/ },
-  { tag: "平行線", pattern: /平行/ },
+  { tag: "平行線", pattern: /平行(?!四邊形)/ },
   { tag: "等弦／等腰", pattern: /等弦|等腰/ },
   { tag: "弧長／等弧", pattern: /弧|等弧/ },
   { tag: "雙圓", pattern: /雙圓/ },
   { tag: "圓心／內心", pattern: /圓心|內心/ },
-  { tag: "設未知數", pattern: /方程|設\s*x|設角/i },
+  { tag: "設未知數", pattern: /方程|設\s*x|設角|二次/i },
+  { tag: "梯形", pattern: /梯形/ },
+  { tag: "平行四邊形", pattern: /平行四邊形/ },
+  { tag: "正方形", pattern: /正方形/ },
+  { tag: "相似三角形", pattern: /相似/ },
+  { tag: "同高底比", pattern: /同高|底比|等底|中點/ },
 ];
 
 export type LessonPickerFilter = {

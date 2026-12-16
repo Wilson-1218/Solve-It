@@ -25,6 +25,7 @@ import { MOTION_2018_P2_Q22 } from "./lessons/q-2018-p2-q22.ts";
 import { MOTION_2017_P2_Q21 } from "./lessons/q-2017-p2-q21.ts";
 import { MOTION_2015_P2_Q20 } from "./lessons/q-2015-p2-q20.ts";
 import { MOTION_2020_P2_Q39 } from "./lessons/q-2020-p2-q39.ts";
+import { MOTION_2026_P2_Q18 } from "./lessons/q-2026-p2-q18.ts";
 import type { MotionLesson } from "./types.ts";
 
 /**
@@ -63,6 +64,7 @@ export const MOTION_LESSONS: readonly MotionLesson[] = [
   MOTION_2017_P2_Q21,
   MOTION_2015_P2_Q20,
   MOTION_2020_P2_Q39,
+  MOTION_2026_P2_Q18,
 ];
 
 export const DEFAULT_MOTION_LESSON_ID = MOTION_2026_P2_Q38.id;

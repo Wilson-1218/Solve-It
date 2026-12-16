@@ -27,6 +27,7 @@ import type {
   AngleHotspot,
   CompiledMotionScene,
   MotionAction,
+  MotionAnchor,
   MotionClip,
   MotionTone,
   PersistentStamp,
@@ -37,8 +38,15 @@ import type {
 export type HoverSpotlight = {
   label: string;
   segments?: Array<[string, string]>;
+  segmentLabels?: Array<{ a: string; b: string; label: string; labelOffset?: [number, number] }>;
   circles?: string[];
   angles?: Array<{ vertex: string; arm1: string; arm2: string; text?: string }>;
+  polygons?: Array<{
+    points: string[];
+    label?: string;
+    labelOffset?: [number, number];
+    isTarget?: boolean;
+  }>;
 } | null;
 
 export type InteractiveAnglePickState = {
@@ -77,10 +85,50 @@ type MotionStageProps = {
   clips: MotionClip[];
   clipIndex: number;
   localTime: number;
+  legendTargetLabel?: string;
   hoverSpotlight?: HoverSpotlight;
   interactivePick?: InteractiveAnglePickState | null;
   sketch?: MotionSketchState | null;
 };
+
+function polygonCentroid(
+  points: Record<string, { x: number; y: number }>,
+  ids: string[],
+): { x: number; y: number } | null {
+  const pts = ids.map((id) => points[id]).filter(Boolean);
+  if (pts.length === 0) return null;
+  const sx = pts.reduce((acc, p) => acc + p.x, 0);
+  const sy = pts.reduce((acc, p) => acc + p.y, 0);
+  return { x: sx / pts.length, y: sy / pts.length };
+}
+
+function resolveAnchor(
+  points: Record<string, { x: number; y: number }>,
+  anchor: MotionAnchor,
+): { x: number; y: number } | null {
+  const ox = anchor.offset?.[0] ?? 0;
+  const oy = anchor.offset?.[1] ?? 0;
+  if (anchor.kind === "point") {
+    const p = points[anchor.id];
+    return p ? { x: p.x + ox, y: p.y + oy } : null;
+  }
+  if (anchor.kind === "segment") {
+    const pa = points[anchor.a];
+    const pb = points[anchor.b];
+    if (!pa || !pb) return null;
+    return { x: (pa.x + pb.x) / 2 + ox, y: (pa.y + pb.y) / 2 + oy };
+  }
+  const c = polygonCentroid(points, anchor.points);
+  return c ? { x: c.x + ox, y: c.y + oy } : null;
+}
+
+function estimatePillWidth(text: string, fontSize: number): number {
+  let units = 0;
+  for (const ch of text) {
+    units += /[\u25b3△]/.test(ch) ? 0.95 : /[\s.:/×]/.test(ch) ? 0.45 : 0.64;
+  }
+  return Math.max(24, Math.round(units * fontSize + 14));
+}
 
 function chevronPath(
   ax: number,
@@ -160,6 +208,7 @@ export function MotionStage({
   clips,
   clipIndex,
   localTime,
+  legendTargetLabel = "目標角",
   hoverSpotlight,
   interactivePick,
   sketch,
@@ -600,7 +649,7 @@ export function MotionStage({
           <i className="size-2 rounded-full bg-[#38bdf8]" /> 題幹已知
         </span>
         <span className="inline-flex items-center gap-1">
-          <i className="size-2 rounded-full bg-[#fb7185]" /> 目標角
+          <i className="size-2 rounded-full bg-[#fb7185]" /> {legendTargetLabel}
         </span>
         <span className="inline-flex items-center gap-1">
           <i className="size-2 rounded-full bg-[#34d399]" /> 輔助線
@@ -632,6 +681,40 @@ export function MotionStage({
           finalizeSketchStroke();
         }}
       >
+        <defs>
+          <pattern
+            id="motion-target-hatch"
+            width="8"
+            height="8"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+          >
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="8"
+              stroke="#fb7185"
+              strokeWidth="2.1"
+              strokeOpacity="0.28"
+            />
+          </pattern>
+          {(["given", "target", "aux", "bridge", "derived"] as const).map((tone) => (
+            <marker
+              key={tone}
+              id={`motion-arrow-${tone}`}
+              viewBox="0 0 10 10"
+              refX="8.2"
+              refY="5"
+              markerWidth="6.5"
+              markerHeight="6.5"
+              orient="auto-start-reverse"
+            >
+              <path d="M 1.2 1.5 L 8.8 5 L 1.2 8.5 z" fill={MOTION_PALETTE[tone].stroke} />
+            </marker>
+          ))}
+        </defs>
+
         {/* 1. Base Simple-Diagram geometry (dimmed smoothly when spotlighting) */}
         <g opacity={baseOpacity}>
           {scene.circles.map((cir) => (
@@ -676,57 +759,86 @@ export function MotionStage({
           })}
         </g>
 
-        {/* 2..7.5 Animation layers (strictly hidden during stem hover or isolated 試試看 draft mode) */}
+        {/* 2..7.8 Animation layers (strictly hidden during stem hover or isolated 試試看 draft mode) */}
         {!hoverSpotlight && !isSketchActive ? (
           <>
             {/* 2. Carry-forward persistent stamps established in previous clips */}
             {clip.carryForward?.map((stamp) => {
-            if (stamp.kind === "segment") {
-              const pa = scene.points[stamp.a];
-              const pb = scene.points[stamp.b];
-              if (!pa || !pb) return null;
-              const pal = MOTION_PALETTE[stamp.tone];
-              return (
-                <g key={stamp.id}>
-                  <line
-                    x1={pa.x}
-                    y1={pa.y}
-                    x2={pb.x}
-                    y2={pb.y}
-                    stroke={pal.stroke}
-                    strokeOpacity={0.8}
-                    strokeWidth={1.6}
-                    strokeDasharray={stamp.style === "dashed" ? "5 4" : undefined}
-                    strokeLinecap="round"
+              if (stamp.kind === "polygon") {
+                const pal = MOTION_PALETTE[stamp.tone];
+                const ptsStr = stamp.points
+                  .map((id) => scene.points[id])
+                  .filter(Boolean)
+                  .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
+                  .join(" ");
+                if (!ptsStr) return null;
+                return (
+                  <polygon
+                    key={stamp.id}
+                    points={ptsStr}
+                    fill={
+                      stamp.fillHidden
+                        ? "none"
+                        : stamp.hatch
+                          ? "url(#motion-target-hatch)"
+                          : pal.stroke
+                    }
+                    fillOpacity={stamp.fillHidden ? 0 : stamp.hatch ? 1 : (stamp.opacity ?? 0.14)}
+                    stroke={stamp.strokeOutline || stamp.dashedOutline ? pal.stroke : "none"}
+                    strokeWidth={stamp.dashedOutline ? 1.55 : 1.2}
+                    strokeDasharray={stamp.dashedOutline ? "5 4" : undefined}
+                    strokeOpacity={0.85}
                   />
-                  {stamp.parallelCount ? (
-                    <path
-                      d={chevronPath(pa.x, pa.y, pb.x, pb.y, stamp.parallelCount)}
-                      fill="none"
-                      stroke={pal.stroke}
-                      strokeWidth={1.4}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      opacity={0.85}
-                    />
-                  ) : null}
-                  {stamp.tickCount ? (
-                    <path
-                      d={tickPath(pa.x, pa.y, pb.x, pb.y, stamp.tickCount)}
-                      fill="none"
-                      stroke={pal.stroke}
-                      strokeWidth={1.5}
-                      strokeLinecap="round"
-                      opacity={0.9}
-                    />
-                  ) : null}
-                </g>
-              );
-            }
-            return renderAngleStamp(stamp, stamp.id);
-          })}
+                );
+              }
+              if (stamp.kind === "segment") {
+                const pa = scene.points[stamp.a];
+                const pb = scene.points[stamp.b];
+                if (!pa || !pb) return null;
+                const pal = MOTION_PALETTE[stamp.tone];
+                return (
+                  <g key={stamp.id}>
+                    {!stamp.strokeHidden ? (
+                      <line
+                        x1={pa.x}
+                        y1={pa.y}
+                        x2={pb.x}
+                        y2={pb.y}
+                        stroke={pal.stroke}
+                        strokeOpacity={0.8}
+                        strokeWidth={1.6}
+                        strokeDasharray={stamp.style === "dashed" ? "5 4" : undefined}
+                        strokeLinecap="round"
+                      />
+                    ) : null}
+                    {stamp.parallelCount ? (
+                      <path
+                        d={chevronPath(pa.x, pa.y, pb.x, pb.y, stamp.parallelCount)}
+                        fill="none"
+                        stroke={pal.stroke}
+                        strokeWidth={1.4}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        opacity={0.85}
+                      />
+                    ) : null}
+                    {stamp.tickCount ? (
+                      <path
+                        d={tickPath(pa.x, pa.y, pb.x, pb.y, stamp.tickCount)}
+                        fill="none"
+                        stroke={pal.stroke}
+                        strokeWidth={1.5}
+                        strokeLinecap="round"
+                        opacity={0.9}
+                      />
+                    ) : null}
+                  </g>
+                );
+              }
+              return renderAngleStamp(stamp, stamp.id);
+            })}
 
-        {/* 3. Polygon fills (soft area tint) */}
+        {/* 3. Polygon fills (soft area tint, optional target hatch & dashed/solid outline) */}
         {!hoverSpotlight &&
           clip.actions.map((action) => {
             if (action.kind !== "poly-fill") return null;
@@ -744,10 +856,24 @@ export function MotionStage({
               <polygon
                 key={action.id}
                 points={ptsStr}
-                fill={pal.stroke}
-                fillOpacity={(action.opacity ?? 0.14) * easeP}
-                stroke={action.strokeOutline ? pal.stroke : "none"}
-                strokeWidth={1.1}
+                fill={
+                  action.fillHidden
+                    ? "none"
+                    : action.hatch
+                      ? "url(#motion-target-hatch)"
+                      : pal.stroke
+                }
+                fillOpacity={
+                  action.fillHidden
+                    ? 0
+                    : action.hatch
+                      ? easeP
+                      : (action.opacity ?? 0.16) * easeP
+                }
+                stroke={action.strokeOutline || action.dashedOutline ? pal.stroke : "none"}
+                strokeWidth={action.dashedOutline ? 1.8 : 1.35}
+                strokeDasharray={action.dashedOutline ? "6 4" : undefined}
+                strokeOpacity={easeP * 0.92}
               />
             );
           })}
@@ -839,41 +965,45 @@ export function MotionStage({
             const sw = action.strokeWidth ?? 1.9;
             return (
               <g key={action.id}>
-                {/* Subtle outer glow */}
-                <line
-                  x1={pa.x}
-                  y1={pa.y}
-                  x2={tipX}
-                  y2={tipY}
-                  stroke={pal.glow}
-                  strokeWidth={sw + 2.5}
-                  strokeLinecap="round"
-                  opacity={0.38}
-                />
-                {action.style === "dashed" ? (
-                  <line
-                    x1={pa.x}
-                    y1={pa.y}
-                    x2={tipX}
-                    y2={tipY}
-                    stroke={pal.stroke}
-                    strokeWidth={sw}
-                    strokeDasharray="5 4"
-                    strokeLinecap="round"
-                  />
-                ) : (
-                  <line
-                    x1={pa.x}
-                    y1={pa.y}
-                    x2={pb.x}
-                    y2={pb.y}
-                    stroke={pal.stroke}
-                    strokeWidth={sw}
-                    strokeDasharray={len}
-                    strokeDashoffset={len * (1 - p)}
-                    strokeLinecap="round"
-                  />
-                )}
+                {!action.strokeHidden ? (
+                  <>
+                    {/* Subtle outer glow */}
+                    <line
+                      x1={pa.x}
+                      y1={pa.y}
+                      x2={tipX}
+                      y2={tipY}
+                      stroke={pal.glow}
+                      strokeWidth={sw + 2.5}
+                      strokeLinecap="round"
+                      opacity={0.38}
+                    />
+                    {action.style === "dashed" ? (
+                      <line
+                        x1={pa.x}
+                        y1={pa.y}
+                        x2={tipX}
+                        y2={tipY}
+                        stroke={pal.stroke}
+                        strokeWidth={sw}
+                        strokeDasharray="5 4"
+                        strokeLinecap="round"
+                      />
+                    ) : (
+                      <line
+                        x1={pa.x}
+                        y1={pa.y}
+                        x2={pb.x}
+                        y2={pb.y}
+                        stroke={pal.stroke}
+                        strokeWidth={sw}
+                        strokeDasharray={len}
+                        strokeDashoffset={len * (1 - p)}
+                        strokeLinecap="round"
+                      />
+                    )}
+                  </>
+                ) : null}
                 {action.parallelCount && p > 0.55 ? (
                   <path
                     d={chevronPath(pa.x, pa.y, pb.x, pb.y, action.parallelCount)}
@@ -1226,12 +1356,344 @@ export function MotionStage({
               </g>
             );
           })}
+
+        {/* 7.6 Animated curved transfer arrows (ratio comparisons & area propagation) */}
+        {!hoverSpotlight &&
+          clip.actions.map((action) => {
+            if (action.kind !== "transfer-arrow") return null;
+            const rawP = actionProgress(action, localTime);
+            if (rawP === null) return null;
+            const p = easeInOutCubic(rawP);
+            const fromPt = resolveAnchor(scene.points, action.from);
+            const toPt = resolveAnchor(scene.points, action.to);
+            if (!fromPt || !toPt) return null;
+            const dx = toPt.x - fromPt.x;
+            const dy = toPt.y - fromPt.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const nx = -dy / dist;
+            const ny = dx / dist;
+            const lift = action.curveLift ?? 34;
+            const ctrl = {
+              x: (fromPt.x + toPt.x) / 2 + nx * lift,
+              y: (fromPt.y + toPt.y) / 2 + ny * lift,
+            };
+            // Subdivide quadratic Bézier up to parameter p for smooth progressive draw-in
+            const p01 = { x: fromPt.x + (ctrl.x - fromPt.x) * p, y: fromPt.y + (ctrl.y - fromPt.y) * p };
+            const p12 = { x: ctrl.x + (toPt.x - ctrl.x) * p, y: ctrl.y + (toPt.y - ctrl.y) * p };
+            const endPt = { x: p01.x + (p12.x - p01.x) * p, y: p01.y + (p12.y - p01.y) * p };
+            const d = `M ${fromPt.x.toFixed(1)} ${fromPt.y.toFixed(1)} Q ${p01.x.toFixed(1)} ${p01.y.toFixed(1)} ${endPt.x.toFixed(1)} ${endPt.y.toFixed(1)}`;
+            const pal = MOTION_PALETTE[action.tone];
+            const midPt = {
+              x: 0.25 * fromPt.x + 0.5 * ctrl.x + 0.25 * toPt.x,
+              y: 0.25 * fromPt.y + 0.5 * ctrl.y + 0.25 * toPt.y,
+            };
+            const lx = midPt.x + (action.labelOffset?.[0] ?? 0);
+            const ly = midPt.y + (action.labelOffset?.[1] ?? 0);
+            const pillW = action.label ? estimatePillWidth(action.label, 12) : 0;
+            return (
+              <g key={action.id}>
+                {/* Dark halo underlay so arrows read cleanly when crossing edges */}
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="#0b1120"
+                  strokeWidth={5.2}
+                  strokeLinecap="round"
+                  opacity={0.85}
+                />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={pal.stroke}
+                  strokeWidth={2.05}
+                  strokeDasharray={action.style === "dashed" ? "6 4" : undefined}
+                  strokeLinecap="round"
+                  markerEnd={p > 0.15 ? `url(#motion-arrow-${action.tone})` : undefined}
+                />
+                {action.startDot ? (
+                  <circle
+                    cx={fromPt.x}
+                    cy={fromPt.y}
+                    r={3.2}
+                    fill={pal.stroke}
+                    stroke="#0b1120"
+                    strokeWidth={1.3}
+                  />
+                ) : null}
+                {action.label && rawP > 0.35 ? (
+                  <g opacity={clamp01((rawP - 0.35) / 0.35)}>
+                    <rect
+                      x={lx - pillW / 2}
+                      y={ly - 10.5}
+                      width={pillW}
+                      height={21}
+                      rx={10.5}
+                      fill="#0f172a"
+                      fillOpacity={0.95}
+                      stroke={pal.stroke}
+                      strokeWidth={1.35}
+                    />
+                    <text
+                      x={lx}
+                      y={ly}
+                      fill={pal.stroke}
+                      fontSize="12"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                    >
+                      {action.label}
+                    </text>
+                  </g>
+                ) : null}
+              </g>
+            );
+          })}
+
+        {/* 7.8 Top-layer segment ratio pills & polygon area labels (always crisp above lines & arrows) */}
+        {!hoverSpotlight && (
+          <g>
+            {/* Carry-forward segment ratio pills & polygon area labels */}
+            {clip.carryForward?.map((stamp) => {
+              if (stamp.kind === "segment" && stamp.label) {
+                const pa = scene.points[stamp.a];
+                const pb = scene.points[stamp.b];
+                if (!pa || !pb) return null;
+                const pal = MOTION_PALETTE[stamp.tone];
+                const lx = (pa.x + pb.x) / 2 + (stamp.labelOffset?.[0] ?? 0);
+                const ly = (pa.y + pb.y) / 2 + (stamp.labelOffset?.[1] ?? 0);
+                const pillW = estimatePillWidth(stamp.label, 12);
+                return (
+                  <g key={`cf-seglbl-${stamp.id}`}>
+                    <rect
+                      x={lx - pillW / 2}
+                      y={ly - 10.5}
+                      width={pillW}
+                      height={21}
+                      rx={6.5}
+                      fill="#0f172a"
+                      fillOpacity={0.93}
+                      stroke={pal.stroke}
+                      strokeWidth={1.25}
+                    />
+                    <text
+                      x={lx}
+                      y={ly}
+                      fill={pal.stroke}
+                      fontSize="12"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                    >
+                      {stamp.label}
+                    </text>
+                  </g>
+                );
+              }
+              if (stamp.kind === "polygon" && stamp.label) {
+                const c = polygonCentroid(scene.points, stamp.points);
+                if (!c) return null;
+                const pal = MOTION_PALETTE[stamp.tone];
+                const lx = c.x + (stamp.labelOffset?.[0] ?? 0);
+                const ly = c.y + (stamp.labelOffset?.[1] ?? 0);
+                const pillW = estimatePillWidth(stamp.label, 12.5);
+                return (
+                  <g key={`cf-polylbl-${stamp.id}`}>
+                    {stamp.leader ? (
+                      <line
+                        x1={c.x}
+                        y1={c.y}
+                        x2={lx}
+                        y2={ly}
+                        stroke={pal.stroke}
+                        strokeWidth={1.2}
+                        strokeDasharray="3 3"
+                        opacity={0.75}
+                      />
+                    ) : null}
+                    {stamp.labelBox !== false ? (
+                      <rect
+                        x={lx - pillW / 2}
+                        y={ly - 11}
+                        width={pillW}
+                        height={22}
+                        rx={7}
+                        fill="#0f172a"
+                        fillOpacity={0.92}
+                        stroke={pal.stroke}
+                        strokeWidth={1.25}
+                      />
+                    ) : null}
+                    <text
+                      x={lx}
+                      y={ly}
+                      fill={stamp.labelBox === false ? pal.stroke : "#f8fafc"}
+                      fontSize="12.5"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      style={stamp.labelBox === false ? labelTextStyle : undefined}
+                    >
+                      {stamp.label}
+                    </text>
+                  </g>
+                );
+              }
+              return null;
+            })}
+
+            {/* Active draw-segment ratio pills */}
+            {clip.actions.map((action) => {
+              if (action.kind !== "draw-segment" || !action.label) return null;
+              const rawP = actionProgress(action, localTime);
+              if (rawP === null || rawP < 0.2) return null;
+              const pa = scene.points[action.a];
+              const pb = scene.points[action.b];
+              if (!pa || !pb) return null;
+              const pal = MOTION_PALETTE[action.tone];
+              const lx = (pa.x + pb.x) / 2 + (action.labelOffset?.[0] ?? 0);
+              const ly = (pa.y + pb.y) / 2 + (action.labelOffset?.[1] ?? 0);
+              const pillW = estimatePillWidth(action.label, 12.5);
+              return (
+                <g key={`act-seglbl-${action.id}`} opacity={clamp01((rawP - 0.2) / 0.35)}>
+                  <rect
+                    x={lx - pillW / 2}
+                    y={ly - 11}
+                    width={pillW}
+                    height={22}
+                    rx={6.5}
+                    fill="#0f172a"
+                    fillOpacity={0.95}
+                    stroke={pal.stroke}
+                    strokeWidth={1.4}
+                  />
+                  <text
+                    x={lx}
+                    y={ly}
+                    fill={pal.stroke}
+                    fontSize="12.5"
+                    fontWeight="800"
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                  >
+                    {action.label}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Active poly-fill area labels */}
+            {clip.actions.map((action) => {
+              if (action.kind !== "poly-fill" || !action.label) return null;
+              const rawP = actionProgress(action, localTime);
+              if (rawP === null || rawP < 0.2) return null;
+              const c = polygonCentroid(scene.points, action.points);
+              if (!c) return null;
+              const pal = MOTION_PALETTE[action.tone];
+              const lx = c.x + (action.labelOffset?.[0] ?? 0);
+              const ly = c.y + (action.labelOffset?.[1] ?? 0);
+              const pillW = estimatePillWidth(action.label, 13);
+              return (
+                <g key={`act-polylbl-${action.id}`} opacity={clamp01((rawP - 0.2) / 0.35)}>
+                  {action.leader ? (
+                    <line
+                      x1={c.x}
+                      y1={c.y}
+                      x2={lx}
+                      y2={ly}
+                      stroke={pal.stroke}
+                      strokeWidth={1.3}
+                      strokeDasharray="3 3"
+                      opacity={0.85}
+                    />
+                  ) : null}
+                  {action.labelBox !== false ? (
+                    <rect
+                      x={lx - pillW / 2}
+                      y={ly - 11.5}
+                      width={pillW}
+                      height={23}
+                      rx={7.5}
+                      fill="#0f172a"
+                      fillOpacity={0.95}
+                      stroke={pal.stroke}
+                      strokeWidth={1.45}
+                    />
+                  ) : null}
+                  <text
+                    x={lx}
+                    y={ly}
+                    fill={action.labelBox === false ? pal.stroke : "#f8fafc"}
+                    fontSize="13"
+                    fontWeight="800"
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    style={action.labelBox === false ? labelTextStyle : undefined}
+                  >
+                    {action.label}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        )}
           </>
         ) : null}
 
         {/* 8. Stem Hover Spotlight (instant pure-given preview on hover) */}
         {hoverSpotlight ? (
           <g>
+            {hoverSpotlight.polygons?.map((poly, i) => {
+              const ptsStr = poly.points
+                .map((id) => scene.points[id])
+                .filter(Boolean)
+                .map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`)
+                .join(" ");
+              if (!ptsStr) return null;
+              const pal = poly.isTarget ? MOTION_PALETTE.target : MOTION_PALETTE.given;
+              const c = polygonCentroid(scene.points, poly.points);
+              const lx = c ? c.x + (poly.labelOffset?.[0] ?? 0) : 0;
+              const ly = c ? c.y + (poly.labelOffset?.[1] ?? 0) : 0;
+              const pillW = poly.label ? estimatePillWidth(poly.label, 12.5) : 0;
+              return (
+                <g key={`hov-p-${i}`}>
+                  <polygon
+                    points={ptsStr}
+                    fill={poly.isTarget ? "url(#motion-target-hatch)" : pal.stroke}
+                    fillOpacity={poly.isTarget ? 1 : 0.22}
+                    stroke={pal.stroke}
+                    strokeWidth={1.9}
+                    strokeDasharray={poly.isTarget ? "5 4" : undefined}
+                  />
+                  {poly.label && c ? (
+                    <g>
+                      <rect
+                        x={lx - pillW / 2}
+                        y={ly - 11}
+                        width={pillW}
+                        height={22}
+                        rx={7}
+                        fill="#0f172a"
+                        fillOpacity={0.95}
+                        stroke={pal.stroke}
+                        strokeWidth={1.35}
+                      />
+                      <text
+                        x={lx}
+                        y={ly}
+                        fill={pal.stroke}
+                        fontSize="12.5"
+                        fontWeight="800"
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                      >
+                        {poly.label}
+                      </text>
+                    </g>
+                  ) : null}
+                </g>
+              );
+            })}
             {hoverSpotlight.circles?.map((cid) => {
               const cir = scene.circles.find((c) => c.centerId === cid) || scene.circles[0];
               if (!cir) return null;
@@ -1262,6 +1724,40 @@ export function MotionStage({
                   strokeWidth={2.1}
                   strokeLinecap="round"
                 />
+              );
+            })}
+            {hoverSpotlight.segmentLabels?.map((sl, i) => {
+              const pa = scene.points[sl.a];
+              const pb = scene.points[sl.b];
+              if (!pa || !pb) return null;
+              const lx = (pa.x + pb.x) / 2 + (sl.labelOffset?.[0] ?? 0);
+              const ly = (pa.y + pb.y) / 2 + (sl.labelOffset?.[1] ?? 0);
+              const pillW = estimatePillWidth(sl.label, 12);
+              return (
+                <g key={`hov-sl-${i}`}>
+                  <rect
+                    x={lx - pillW / 2}
+                    y={ly - 10.5}
+                    width={pillW}
+                    height={21}
+                    rx={6.5}
+                    fill="#0f172a"
+                    fillOpacity={0.95}
+                    stroke={MOTION_PALETTE.given.stroke}
+                    strokeWidth={1.3}
+                  />
+                  <text
+                    x={lx}
+                    y={ly}
+                    fill={MOTION_PALETTE.given.stroke}
+                    fontSize="12"
+                    fontWeight="800"
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                  >
+                    {sl.label}
+                  </text>
+                </g>
               );
             })}
             {hoverSpotlight.angles?.map((ang, i) => {

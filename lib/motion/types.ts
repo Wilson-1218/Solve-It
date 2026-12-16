@@ -38,9 +38,11 @@ export type DrawSegmentAction = MotionActionBase & {
   parallelCount?: 1 | 2;
   /** Draw equal-length hash tick mark(s) at segment midpoint */
   tickCount?: 1 | 2;
-  /** Optional pure-math segment ratio/length pill (e.g. "2", "3", "6k", "15k", "25k"); never Chinese */
+  /** Optional pure-math segment ratio/length label (e.g. "2", "3", "6k", "15k", "25k"); rendered frameless with a dimension brace */
   label?: string;
   labelOffset?: [number, number];
+  /** Draw a sleek curly dimension brace hugging the segment toward the label (default true when label is set) */
+  brace?: boolean;
   /** Show glowing pen dot at tip while drawing */
   penTip?: boolean;
 };
@@ -231,9 +233,11 @@ export type PersistentStamp =
       strokeHidden?: boolean;
       parallelCount?: 1 | 2;
       tickCount?: 1 | 2;
-      /** Optional pure-math pinned ratio/length pill (e.g. "6k", "15k", "25k"); never Chinese */
+      /** Optional pure-math pinned ratio/length label (e.g. "6k", "15k", "25k"); rendered frameless with a dimension brace */
       label?: string;
       labelOffset?: [number, number];
+      /** Draw a sleek curly dimension brace hugging the segment toward the label (default true when label is set) */
+      brace?: boolean;
       tone: MotionTone;
     }
   | {
@@ -266,6 +270,20 @@ export type PersistentStamp =
       leader?: boolean;
     };
 
+export type MotionFocusWindow = {
+  id: string;
+  /** Clip-local start time (seconds) */
+  start: number;
+  /** Clip-local end time (seconds) */
+  end: number;
+  /** IDs of carryForward stamps and/or actions that stay razor-sharp & spotlighted */
+  activeIds: string[];
+  /** Opacity for non-focused elements (default 0.20) */
+  dimOpacity?: number;
+  /** Apply soft Gaussian blur to non-focused elements (default true) */
+  blur?: boolean;
+};
+
 export type MotionClip = {
   id: string;
   stepNo: number;
@@ -278,6 +296,8 @@ export type MotionClip = {
   /** Opacity of base exam figure lines (0.14..1.0) so non-active clutter recedes */
   baseDimOpacity: number;
   camera?: MotionCameraSpec;
+  /** Optional voice-synced spotlight windows that keep activeIds sharp while softly blurring everything else */
+  focusWindows?: MotionFocusWindow[];
   /** Facts/constructions already established BEFORE this clip starts */
   carryForward?: PersistentStamp[];
   actions: MotionAction[];

@@ -11,8 +11,8 @@
 - **主線｜`/play` 有聲幾何動畫微電影引擎（當前主力開發方向）**：
   - 製作單題與引擎開發必讀：[`docs/motion-authoring-guide.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/motion-authoring-guide.md)
   - 粵語配音避用字庫（單一來源）：[`lib/motion/cantonese-tts-lexicon.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts)（目前禁 `搵`/`揾`、`返`；合成腳本與測試均會自動攔截）
-  - 批量 `/swarm` 量產流程與啟動 Prompt：[`docs/motion-swarm-guide.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/motion-swarm-guide.md)
-  - 黃金範本：[`lib/motion/clips-2026-p2-q38.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/clips-2026-p2-q38.ts)
+  - 批量 `/swarm` 量產流程與啟動 Prompt：[`docs/motion-swarm-guide.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/motion-swarm-guide.md)（圓形求角）｜[`docs/motion-ratio-swarm-guide.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/motion-ratio-swarm-guide.md)（面積比例）
+  - 黃金範本：[`lib/motion/clips-2026-p2-q38.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/clips-2026-p2-q38.ts)（圓形求角）｜[`lib/motion/lessons/q-2026-p2-q18.ts`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/lessons/q-2026-p2-q18.ts)（面積比例）
 - **維護線｜`/lab` 與 `/lab-build` 舊版靜態分鏡舞台**：
   - 僅在明確修改舊版 `/lab` 或 `lib/lab/waves/*` 時查閱 [`docs/legacy-lab-rules.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/legacy-lab-rules.md)。
 

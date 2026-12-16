@@ -54,16 +54,26 @@
    - **下半場（`phase: "solve"`，2–3 個 clip）**：開場明確講轉場（例如「比例尺齊晒啦！而家正式進入下半場面積傳遞，開始動手計數」），把上半場建立的比例尺透過 `carryForward` 釘在邊上，用紫色實線 `transfer-arrow`（`style: "solid"`, `tone: "derived"`, `label: "× 5/3"` 或 `"× (2/5)²"`）視覺化面積傳遞。
    - **常駐目標底紋**：在中間步驟以 `carryForward` `kind: "polygon"`（`tone: "target"`, `hatch: true`, `dashedOutline: true`）弱化標出最終所求區域；尾段揭曉答案時以實色 `poly-fill`（`tone: "target"`, `opacity: 0.28`, `label: "279 cm²"` 或 `"3 : 5"`）接棒並設 `revealChoiceAtEnd`。
 
-2. **「大拆小」面積繪圖鐵律（嚴防起點憑空插在子三角形內）**：
+2. **1D 比例（大括弧無框斜體）vs 2D 面積（發光方框卡片）視覺分離**：
+   - 引擎已自動將所有 1D 線段比例（`draw-segment` / `carryForward` `segment` / `givenHighlights.segmentLabels` 的 `label`）渲染為 **3Blue1Brown 風格曲線大括弧（curly brace）＋無框粗斜體字**（`brace !== false` 預設開啟）；而 2D 區域面積（`poly-fill` / `carryForward` `polygon`）統一使用**深色發光圓角卡片**，徹底避免比例與面積同款方框混亂！
+   - `labelOffset` 對線段比例大括弧只需給對方向（例如 `[0, -20]` 往上、`[0, 22]` 往下、`[-20, -14]` 往左上），引擎會自動把大括弧貼緊邊線並把文字置中對齊大括弧尖端。
+
+3. **語音同步景深聚焦（`focusWindows` Rack-Focus 柔焦背景）**：
+   - 每個 clip 必須配對 `focusWindows`（`{ id, start, end, activeIds, dimOpacity?, blur? }`），嚴格做到：
+     - **講到邊長比例時**：`activeIds` 只放該步提及的邊段大括弧與比例箭頭，**將面積塊與其餘雜線自動柔焦（Gaussian blur）淡化**；
+     - **講到面積傳遞時**：`activeIds` 只放來源三角形、目標三角形、輔助線與紫色面積傳遞箭頭，**將無關比例尺與底線自動柔焦淡化**（頂點字母 A–F 引擎會自動保持清晰不模糊）。
+   - 注意：若某條 `carryForward` 邊段設了 `strokeHidden: true`，只要它的 `id` 被放進 `activeIds`，引擎會自動把該邊段點亮成發光實線，讓大括弧與邊線一齊跳出！
+
+4. **「大拆小」面積繪圖鐵律（嚴防起點憑空插在子三角形內）**：
    - 當某步由大三角形（如 $\triangle BCD = 375\,\mathrm{cm}^2$）拆出內部小三角形（如 $\triangle EDC = 225\,\mathrm{cm}^2$）時：
      1. 用 `poly-fill`（`tone: "bridge"`, `fillHidden: true`, `dashedOutline: true`）勾勒大三角形完整外框，並將 `label: "△BCD = 375 cm²"` 用 `labelOffset` 放於**圖外空白區**（絕不塞在子區域內）；
      2. 紫色實線 `transfer-arrow` 從該圖外標籤出發，彎入紫色填色的子三角形；
      3. 底部公式明確寫出來源主詞（如 `\mathrm{Area}(\triangle EDC) = \mathrm{Area}(\triangle BCD) \times \frac{3}{5} = 225\,\mathrm{cm}^2`）。
 
-3. **其他必守紅線**：
+5. **其他必守紅線**：
    - **SVG 內零中文字**：所有 `label`（含 `draw-segment`、`poly-fill`、`transfer-arrow`、`givenHighlights`）只能寫純數學符號／數字／單位（`225 cm²`、`6k`、`5 : 2`、`× 3/5`、`△BCD = 375 cm²`、`?`），絕不可出現中文。
    - **每段節奏與右側欄不溢位**：每段 `3–5` 句 `narration`、`1–2` 行 `formulas`，全題總長約 `75–120s`；含至少 1 處高價值 `choice` Checkpoint（例如通分公共邊設幾多 $k$、相似面積比要平方 `(2/5)²` 而非 `2/5` 等，正確選項勿永遠排第 1 顆，且最後一句旁白讀出題目並對齊 `askAt`）。
-   - **粵語避用字與拼讀**：禁 `搵`/`揾`/`返`，手寫 `speech` 時幾何字母逐字空格（`A B`、`三角形 E B F`），單一無標點子句不超過 26 字；合成完成後跑 `node scripts/audit-cantonese-tts.mjs --lesson=<id>` 確認 0 黏讀、0 避用字、0 超長句！
+   - **粵語避用字與拼讀（含大寫 `K` 規範）**：禁 `搵`/`揾`/`返`；手寫 `speech` 時幾何字母逐字空格（`A B`、`三角形 E B F`），**比例常數一律寫大寫 `K`（如 `六 K`、`十五 K`、`幾多 K`）**配合 `K/kay` 發音字典避免被 MiniMax 讀成 `"care"`；單一無標點子句不超過 26 字；合成完成後跑 `node scripts/audit-cantonese-tts.mjs --lesson=<id>` 確認 0 黏讀、0 避用字、0 超長句！
    - **零衝突權限**：Workers 每人只寫獨立 `lib/motion/lessons/q-<id>.ts` ＋ 合成 `public/audio/<id>/*`，**嚴禁修改 `registry.ts`、`catalog.ts`、`components/motion/*`**；由 Coordinator 統一註冊、測試與部署。
 
 ---

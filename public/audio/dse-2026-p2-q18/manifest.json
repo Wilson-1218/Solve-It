@@ -3,7 +3,7 @@
   "model": "speech-2.8-hd",
   "voiceId": "Cantonese_ProfessionalHost（F)",
   "speed": 1,
-  "generatedAt": "2026-12-16T04:20:08.964Z",
+  "generatedAt": "2026-12-16T05:25:56.459Z",
   "clips": {
     "clip-1-read-sim": {
       "audioSrc": "/audio/dse-2026-p2-q18/clip-1-read-sim.mp3",
@@ -96,137 +96,137 @@
     },
     "clip-2-unify-scale": {
       "audioSrc": "/audio/dse-2026-p2-q18/clip-2-unify-scale.mp3",
-      "durationSec": 28.66,
-      "audioBytes": 230676,
+      "durationSec": 29.7,
+      "audioBytes": 239028,
       "usageCharacters": 279,
       "cues": [
         {
           "id": "n2-1",
           "startSec": 0,
-          "endSec": 10.22,
+          "endSec": 11.2,
           "speech": "而家手上有兩組獨立比例：剛才計出嘅 A B 比 E F 等於五比二，仲有題目本身畀嘅 A B 比 C D 等於三比五。"
         },
         {
           "id": "n2-2",
-          "startSec": 10.64,
-          "endSec": 17.58,
+          "startSec": 11.62,
+          "endSec": 18.85,
           "speech": "兩組比例都用到公共邊 A B，但一邊係五份、另一邊係三份，點樣統一成整數？"
         },
         {
           "id": "n2-3",
-          "startSec": 18.07,
-          "endSec": 28.5,
-          "speech": "停一停考下你：A B 比 E F 等於五比二，A B 比 C D 等於三比五，應該把公共邊 A B 設為幾多 k 先唔會出現分數呢？"
+          "startSec": 19.33,
+          "endSec": 29.55,
+          "speech": "停一停考下你：A B 比 E F 等於五比二，A B 比 C D 等於三比五，應該把公共邊 A B 設為幾多 K 先唔會出現分數呢？"
         }
       ],
       "mentions": [
         {
           "token": "AB",
-          "startSec": 3.5,
-          "endSec": 3.97
+          "startSec": 3.33,
+          "endSec": 3.8
         },
         {
           "token": "EF",
-          "startSec": 4.01,
-          "endSec": 4.65
+          "startSec": 3.93,
+          "endSec": 4.99
         },
         {
           "token": "AB",
-          "startSec": 7.68,
-          "endSec": 8.23
+          "startSec": 8.23,
+          "endSec": 8.79
         },
         {
           "token": "CD",
-          "startSec": 8.36,
-          "endSec": 8.83
+          "startSec": 9,
+          "endSec": 9.69
         },
         {
           "token": "AB",
-          "startSec": 12.48,
-          "endSec": 12.99
+          "startSec": 13.58,
+          "endSec": 14.01
         },
         {
           "token": "AB",
-          "startSec": 19.09,
-          "endSec": 19.82
+          "startSec": 20.57,
+          "endSec": 21.25
         },
         {
           "token": "EF",
-          "startSec": 19.95,
-          "endSec": 20.41
+          "startSec": 21.33,
+          "endSec": 21.85
         },
         {
           "token": "AB",
-          "startSec": 21.48,
-          "endSec": 22.25
+          "startSec": 22.74,
+          "endSec": 23.42
         },
         {
           "token": "CD",
-          "startSec": 22.42,
-          "endSec": 22.85
+          "startSec": 23.55,
+          "endSec": 23.94
         },
         {
           "token": "AB",
-          "startSec": 25.32,
-          "endSec": 25.75
+          "startSec": 26.54,
+          "endSec": 26.97
         }
       ]
     },
     "clip-3-area-bcd": {
       "audioSrc": "/audio/dse-2026-p2-q18/clip-3-area-bcd.mp3",
-      "durationSec": 27.9,
-      "audioBytes": 224628,
+      "durationSec": 27.83,
+      "audioBytes": 224052,
       "usageCharacters": 259,
       "cues": [
         {
           "id": "n3-1",
           "startSec": 0,
-          "endSec": 5.02,
+          "endSec": 4.93,
           "speech": "比例尺齊晒啦！而家正式進入下半場面積傳遞，開始動手計數。"
         },
         {
           "id": "n3-2",
-          "startSec": 5.44,
-          "endSec": 14.04,
+          "startSec": 5.35,
+          "endSec": 13.35,
           "speech": "因為 A B 平行 D C，平行線之間距離一樣，三角形 B C D 同三角形 A B D 等高！"
         },
         {
           "id": "n3-3",
-          "startSec": 14.46,
-          "endSec": 27.76,
-          "speech": "直接讀出底比 C D 比 A B 等於二十五 k 比十五 k，即係五比三。將二百二十五乘三分之五，即得三角形 B C D 等於三百七十五平方厘米！"
+          "startSec": 13.77,
+          "endSec": 27.68,
+          "speech": "直接讀出底比 C D 比 A B 等於二十五 K 比十五 K，即係五比三。將二百二十五乘三分之五，即得三角形 B C D 等於三百七十五平方厘米！"
         }
       ],
       "mentions": [
         {
           "token": "AB平行DC",
-          "startSec": 5.7,
-          "endSec": 7.1
+          "startSec": 5.6,
+          "endSec": 6.88
         },
         {
           "token": "三角形BCD",
-          "startSec": 9.07,
-          "endSec": 11.2
+          "startSec": 8.89,
+          "endSec": 10.98
         },
         {
           "token": "三角形ABD",
-          "startSec": 11.58,
-          "endSec": 13.29
+          "startSec": 11.28,
+          "endSec": 12.73
         },
         {
           "token": "CD",
-          "startSec": 15.65,
-          "endSec": 16.33
+          "startSec": 15.05,
+          "endSec": 15.73
         },
         {
           "token": "AB",
-          "startSec": 16.67,
-          "endSec": 17.23
+          "startSec": 16.2,
+          "endSec": 17.06
         },
         {
           "token": "三角形BCD",
-          "startSec": 23.55,
-          "endSec": 25.09
+          "startSec": 23.6,
+          "endSec": 25.13
         }
       ]
     },
@@ -310,59 +310,59 @@
     },
     "clip-5-efc-total": {
       "audioSrc": "/audio/dse-2026-p2-q18/clip-5-efc-total.mp3",
-      "durationSec": 28.55,
-      "audioBytes": 229812,
+      "durationSec": 28.44,
+      "audioBytes": 228948,
       "usageCharacters": 277,
       "cues": [
         {
           "id": "n5-1",
           "startSec": 0,
-          "endSec": 8.39,
+          "endSec": 8.9,
           "speech": "最後一塊三角形 E F C：因為 E F 平行 D C，佢同三角形 E D C 夾喺平行線之間，所以都係等高！"
         },
         {
           "id": "n5-2",
-          "startSec": 8.81,
-          "endSec": 19.71,
-          "speech": "直接讀出之前釘實嘅比例尺六 k 比二十五 k，將二百二十五乘二十五分之六，得出三角形 E F C 等於五十四平方厘米。"
+          "startSec": 9.32,
+          "endSec": 20.13,
+          "speech": "直接讀出之前釘實嘅比例尺六 K 比二十五 K，將二百二十五乘二十五分之六，得出三角形 E F C 等於五十四平方厘米。"
         },
         {
           "id": "n5-3",
-          "startSec": 20.19,
-          "endSec": 28.4,
+          "startSec": 20.59,
+          "endSec": 28.29,
           "speech": "將二百二十五加五十四，即得梯形 C D E F 面積等於二百七十九平方厘米，答案係 C！"
         }
       ],
       "mentions": [
         {
           "token": "三角形EFC",
-          "startSec": 0.55,
-          "endSec": 1.79
+          "startSec": 0.6,
+          "endSec": 1.83
         },
         {
           "token": "EF平行DC",
-          "startSec": 2.47,
-          "endSec": 3.63
+          "startSec": 2.69,
+          "endSec": 4.05
         },
         {
           "token": "三角形EDC",
-          "startSec": 4.27,
-          "endSec": 5.55
+          "startSec": 4.82,
+          "endSec": 6.02
         },
         {
           "token": "三角形EFC",
-          "startSec": 16.02,
-          "endSec": 17.51
+          "startSec": 16.44,
+          "endSec": 17.89
         },
         {
           "token": "CD",
-          "startSec": 22.92,
-          "endSec": 23.56
+          "startSec": 23.53,
+          "endSec": 23.96
         },
         {
           "token": "EF",
-          "startSec": 23.61,
-          "endSec": 24.29
+          "startSec": 24,
+          "endSec": 24.39
         }
       ]
     }

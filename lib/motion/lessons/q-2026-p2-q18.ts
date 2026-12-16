@@ -270,6 +270,43 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           linger: true,
         },
       ],
+      focusWindows: [
+        { id: "fw1-target", start: 0.6, end: 7.9, activeIds: ["c1-target-hatch"] },
+        {
+          id: "fw1-par",
+          start: 8.1,
+          end: 18.0,
+          activeIds: [
+            "c1-ab-par",
+            "c1-ef-par",
+            "c1-ad-par",
+            "c1-bf-par",
+            "c1-ang-bef",
+            "c1-ang-abd",
+            "c1-ang-ebf",
+            "c1-ang-adb",
+          ],
+        },
+        {
+          id: "fw1-sim",
+          start: 18.1,
+          end: 25.7,
+          activeIds: [
+            "c1-poly-ebf",
+            "c1-poly-bda",
+            "c1-ang-bef",
+            "c1-ang-abd",
+            "c1-ang-ebf",
+            "c1-ang-adb",
+          ],
+        },
+        {
+          id: "fw1-ratio",
+          start: 25.8,
+          end: 34.2,
+          activeIds: ["c1-be-seg", "c1-ed-seg", "c1-ab-par", "c1-ef-par", "c1-arrow-ab-ef"],
+        },
+      ],
       theorems: [
         {
           id: "th-c1-alt",
@@ -339,7 +376,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
       title: "通分公共邊 AB：釘實 6k : 15k : 25k",
       phase: "setup",
       phaseLabel: "建比例尺 2/2",
-      duration: 28.8,
+      duration: 29.8,
       audioSrc: "/audio/dse-2026-p2-q18/clip-2-unify-scale.mp3",
       baseDimOpacity: 0.45,
       camera: { label: "通分公共邊 AB 建尺" },
@@ -392,8 +429,8 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           b: "F",
           tone: "bridge",
           parallelCount: 1,
-          start: 2.8,
-          end: 4.0,
+          start: 3.1,
+          end: 4.3,
           linger: true,
         },
         {
@@ -407,8 +444,8 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           startDot: true,
           label: "5 : 2",
           labelOffset: [-10, -2],
-          start: 3.4,
-          end: 5.4,
+          start: 3.5,
+          end: 5.5,
           linger: true,
         },
         {
@@ -418,8 +455,8 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           b: "D",
           tone: "given",
           parallelCount: 1,
-          start: 7.2,
-          end: 8.6,
+          start: 8.0,
+          end: 9.4,
           linger: true,
         },
         {
@@ -433,16 +470,36 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           startDot: true,
           label: "3 : 5",
           labelOffset: [12, 0],
-          start: 7.6,
-          end: 9.8,
+          start: 8.4,
+          end: 10.6,
           linger: true,
+        },
+      ],
+      focusWindows: [
+        {
+          id: "fw2-ab-ef",
+          start: 0.5,
+          end: 7.9,
+          activeIds: ["c2-ab", "c2-ef", "c2-arr-ab-ef"],
+        },
+        {
+          id: "fw2-ab-cd",
+          start: 8.0,
+          end: 11.5,
+          activeIds: ["c2-ab", "c2-cd", "c2-arr-ab-cd"],
+        },
+        {
+          id: "fw2-both",
+          start: 11.6,
+          end: 29.8,
+          activeIds: ["c2-ab", "c2-ef", "c2-cd", "c2-arr-ab-ef", "c2-arr-ab-cd"],
         },
       ],
       theorems: [
         {
           id: "th-c2-lcm",
           start: 3.0,
-          end: 28.8,
+          end: 29.8,
           tone: "given",
           zh: "通分公共邊建比例尺",
           en: "Unify common base AB (LCM)",
@@ -457,28 +514,28 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
         },
         {
           id: "n2-2",
-          at: 10.64,
+          at: 11.62,
           text: "兩組比例都用到公共邊 AB，但一邊係 5 份、另一邊係 3 份，點樣統一成整數？",
           speech: "兩組比例都用到公共邊 A B，但一邊係五份、另一邊係三份，點樣統一成整數？",
         },
         {
           id: "n2-3",
-          at: 18.07,
+          at: 19.33,
           text: "停一停考下你：AB : EF = 5 : 2，AB : CD = 3 : 5，應該把公共邊 AB 設為幾多 k 才免分數？",
-          speech: "停一停考下你：A B 比 E F 等於五比二，A B 比 C D 等於三比五，應該把公共邊 A B 設為幾多 k 先唔會出現分數呢？",
+          speech: "停一停考下你：A B 比 E F 等於五比二，A B 比 C D 等於三比五，應該把公共邊 A B 設為幾多 K 先唔會出現分數呢？",
         },
       ],
       formulas: [
         {
           id: "f2-align",
-          at: 7.6,
+          at: 8.4,
           latex: "AB : EF = 5 : 2,\\quad AB : CD = 3 : 5",
         },
       ],
       checkpoint: {
         kind: "choice",
         id: "cp-q18-lcm",
-        askAt: 18.07,
+        askAt: 19.33,
         prompt: "AB : EF = 5 : 2 且 AB : CD = 3 : 5，應把公共邊 AB 設為幾多 k 才免分數？",
         options: [
           {
@@ -576,6 +633,18 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
         },
       ],
       actions: [
+        // Brief preview outline when △BCD is mentioned as equal-height partner
+        {
+          id: "c3-poly-bcd-pre",
+          kind: "poly-fill",
+          points: ["B", "C", "D"],
+          tone: "derived",
+          opacity: 0.14,
+          dashedOutline: true,
+          start: 8.8,
+          end: 19.3,
+          linger: false,
+        },
         {
           id: "c3-poly-abd",
           kind: "poly-fill",
@@ -585,8 +654,8 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           strokeOutline: true,
           label: "225 cm²",
           labelOffset: [-18, -6],
-          start: 11.2,
-          end: 13.0,
+          start: 11.1,
+          end: 12.8,
           linger: true,
         },
         {
@@ -594,7 +663,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           kind: "poly-fill",
           points: ["B", "C", "D"],
           tone: "derived",
-          opacity: 0.2,
+          opacity: 0.22,
           strokeOutline: true,
           label: "375 cm²",
           labelOffset: [38, 22],
@@ -613,15 +682,49 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           startDot: true,
           label: "× 5/3",
           labelOffset: [0, 6],
-          start: 19.6,
-          end: 22.4,
+          start: 19.5,
+          end: 22.3,
           linger: true,
+        },
+      ],
+      focusWindows: [
+        {
+          id: "fw3-scale",
+          start: 0.0,
+          end: 5.2,
+          activeIds: ["cf3-ab-tag", "cf3-ef-tag", "cf3-cd-tag"],
+        },
+        {
+          id: "fw3-par",
+          start: 5.3,
+          end: 8.7,
+          activeIds: ["cf3-ab-tag", "cf3-cd-tag"],
+        },
+        {
+          id: "fw3-eqh-tri",
+          start: 8.8,
+          end: 13.7,
+          activeIds: ["cf3-ab-tag", "cf3-cd-tag", "c3-poly-bcd-pre", "c3-poly-abd"],
+        },
+        // Pure RATIO spotlight: only 15k & 25k curly braces sharp, areas softly blurred
+        {
+          id: "fw3-ratio",
+          start: 13.8,
+          end: 19.3,
+          activeIds: ["cf3-ab-tag", "cf3-cd-tag"],
+        },
+        // Pure AREA spotlight: only 225 -> ×5/3 -> 375 sharp, all edge ratios softly blurred
+        {
+          id: "fw3-area",
+          start: 19.4,
+          end: 28.0,
+          activeIds: ["c3-poly-abd", "c3-arrow-abd-bcd", "c3-poly-bcd"],
         },
       ],
       theorems: [
         {
           id: "th-c3-eqh",
-          start: 5.5,
+          start: 5.4,
           end: 28.0,
           tone: "derived",
           zh: "同高三角形面積比",
@@ -637,15 +740,15 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
         },
         {
           id: "n3-2",
-          at: 5.44,
+          at: 5.35,
           text: "因為 AB // DC，平行線之間距離一樣，三角形 BCD 同三角形 ABD 等高！",
           speech: "因為 A B 平行 D C，平行線之間距離一樣，三角形 B C D 同三角形 A B D 等高！",
         },
         {
           id: "n3-3",
-          at: 14.46,
+          at: 13.77,
           text: "直接讀出底比 CD : AB = 25k : 15k，即係 5 比 3。將 225 乘 3 分之 5，即得三角形 BCD 等於 375 cm²！",
-          speech: "直接讀出底比 C D 比 A B 等於二十五 k 比十五 k，即係五比三。將二百二十五乘三分之五，即得三角形 B C D 等於三百七十五平方厘米！",
+          speech: "直接讀出底比 C D 比 A B 等於二十五 K 比十五 K，即係五比三。將二百二十五乘三分之五，即得三角形 B C D 等於三百七十五平方厘米！",
         },
       ],
       formulas: [
@@ -658,7 +761,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
         },
         {
           id: "f3-bcd",
-          at: 19.5,
+          at: 19.4,
           latex: "\\mathrm{Area}(\\triangle BCD) = 225 \\times \\frac{25k}{15k} = 375\\,\\mathrm{cm}^2",
           reasonZh: "同高三角形面積比",
           reasonEn: "equal heights, area ratio = base ratio",
@@ -741,6 +844,29 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           end: 3.8,
           linger: true,
         },
+        // Brief split previews when narrator names △EDC and △EFC
+        {
+          id: "c4-split-edc",
+          kind: "poly-fill",
+          points: ["E", "D", "C"],
+          tone: "derived",
+          opacity: 0.2,
+          strokeOutline: true,
+          start: 7.4,
+          end: 11.6,
+          linger: false,
+        },
+        {
+          id: "c4-split-efc",
+          kind: "poly-fill",
+          points: ["E", "F", "C"],
+          tone: "bridge",
+          opacity: 0.22,
+          strokeOutline: true,
+          start: 9.3,
+          end: 11.6,
+          linger: false,
+        },
         // "大拆小" golden rule: dashed amber outline around full △BCD + off-figure source badge outside BC!
         {
           id: "c4-bcd-outline",
@@ -754,6 +880,18 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           start: 12.8,
           end: 14.8,
           linger: true,
+        },
+        // Brief △EDC preview when narrator says "△EDC 同佢共用頂點 C"
+        {
+          id: "c4-edc-pre",
+          kind: "poly-fill",
+          points: ["E", "D", "C"],
+          tone: "derived",
+          opacity: 0.16,
+          dashedOutline: true,
+          start: 17.2,
+          end: 27.3,
+          linger: false,
         },
         {
           id: "c4-poly-edc",
@@ -782,6 +920,34 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           start: 27.4,
           end: 30.2,
           linger: true,
+        },
+      ],
+      focusWindows: [
+        {
+          id: "fw4-split",
+          start: 0.6,
+          end: 11.6,
+          activeIds: ["cf4-target", "c4-aux-ec", "c4-split-edc", "c4-split-efc"],
+        },
+        {
+          id: "fw4-parent",
+          start: 11.7,
+          end: 22.8,
+          activeIds: ["c4-aux-ec", "c4-bcd-outline", "c4-edc-pre"],
+        },
+        // Pure RATIO spotlight: only diagonal BE (2) & ED (3) braces sharp, areas softly blurred
+        {
+          id: "fw4-ratio",
+          start: 22.9,
+          end: 27.3,
+          activeIds: ["cf4-be-tag", "cf4-ed-tag"],
+        },
+        // Pure AREA spotlight: only △BCD=375 -> ×3/5 -> 225 + aux EC sharp, all edge ratios blurred
+        {
+          id: "fw4-area",
+          start: 27.4,
+          end: 34.6,
+          activeIds: ["c4-aux-ec", "c4-bcd-outline", "c4-arrow-bcd-edc", "c4-poly-edc"],
         },
       ],
       theorems: [
@@ -832,7 +998,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
       title: "推 △EFC 並相加得出 279 cm²（選 C）",
       phase: "solve",
       phaseLabel: "面積傳遞 3/3",
-      duration: 28.7,
+      duration: 28.6,
       audioSrc: "/audio/dse-2026-p2-q18/clip-5-efc-total.mp3",
       baseDimOpacity: 0.42,
       camera: { label: "合併兩塊三角形 · 答案揭曉" },
@@ -868,16 +1034,28 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
         },
       ],
       actions: [
+        // Brief preview outline when △EFC is introduced at 0.6s
+        {
+          id: "c5-efc-pre",
+          kind: "poly-fill",
+          points: ["E", "F", "C"],
+          tone: "derived",
+          opacity: 0.16,
+          dashedOutline: true,
+          start: 0.5,
+          end: 9.2,
+          linger: false,
+        },
         {
           id: "c5-poly-edc",
           kind: "poly-fill",
           points: ["E", "D", "C"],
           tone: "bridge",
-          opacity: 0.16,
+          opacity: 0.18,
           label: "225 cm²",
           labelOffset: [-34, 18],
           start: 0.3,
-          end: 19.9,
+          end: 20.3,
           linger: false,
         },
         {
@@ -891,8 +1069,8 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           startDot: true,
           label: "× 6/25",
           labelOffset: [-4, -14],
-          start: 13.0,
-          end: 19.9,
+          start: 13.4,
+          end: 20.3,
           linger: false,
         },
         {
@@ -905,8 +1083,8 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           label: "54 cm²",
           labelOffset: [104, -4],
           leader: true,
-          start: 15.6,
-          end: 19.9,
+          start: 16.0,
+          end: 20.3,
           linger: false,
         },
         // Finale merge: entire trapezium CDEF lights up cleanly with 279 cm²!
@@ -919,24 +1097,53 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           strokeOutline: true,
           label: "279 cm²",
           labelOffset: [26, 8],
-          start: 20.2,
-          end: 22.4,
+          start: 20.6,
+          end: 22.8,
           linger: true,
+        },
+      ],
+      focusWindows: [
+        {
+          id: "fw5-eqh",
+          start: 0.3,
+          end: 9.2,
+          activeIds: ["cf5-ef-tag", "cf5-cd-tag", "cf5-ec", "c5-poly-edc", "c5-efc-pre"],
+        },
+        // Pure RATIO spotlight: only 6k & 25k curly braces sharp, areas softly blurred
+        {
+          id: "fw5-ratio",
+          start: 9.3,
+          end: 13.3,
+          activeIds: ["cf5-ef-tag", "cf5-cd-tag"],
+        },
+        // Pure AREA spotlight: only 225 -> ×6/25 -> 54 + aux EC sharp, edge ratios blurred
+        {
+          id: "fw5-area",
+          start: 13.4,
+          end: 20.3,
+          activeIds: ["cf5-ec", "c5-poly-edc", "c5-arrow-edc-efc", "c5-poly-efc"],
+        },
+        // Finale spotlight: entire trapezium CDEF = 279 cm² stands alone
+        {
+          id: "fw5-finale",
+          start: 20.6,
+          end: 28.6,
+          activeIds: ["c5-final-cdef"],
         },
       ],
       theorems: [
         {
           id: "th-c5-eqh",
           start: 2.0,
-          end: 19.9,
+          end: 20.3,
           tone: "derived",
           zh: "同高三角形面積比",
           en: "equal heights (EF // DC)",
         },
         {
           id: "th-c5-sum",
-          start: 20.2,
-          end: 28.7,
+          start: 20.6,
+          end: 28.6,
           tone: "target",
           zh: "兩塊面積相加",
           en: "Area(△EDC) + Area(△EFC)",
@@ -951,13 +1158,13 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
         },
         {
           id: "n5-2",
-          at: 8.81,
+          at: 9.32,
           text: "直接讀出之前釘實嘅比例尺 6k 比 25k，將 225 乘 25 分之 6，得出 △EFC = 54 cm²。",
-          speech: "直接讀出之前釘實嘅比例尺六 k 比二十五 k，將二百二十五乘二十五分之六，得出三角形 E F C 等於五十四平方厘米。",
+          speech: "直接讀出之前釘實嘅比例尺六 K 比二十五 K，將二百二十五乘二十五分之六，得出三角形 E F C 等於五十四平方厘米。",
         },
         {
           id: "n5-3",
-          at: 20.19,
+          at: 20.59,
           text: "將 225 加 54，即得梯形 CDEF 面積等於 279 cm²，答案係 C！",
           speech: "將二百二十五加五十四，即得梯形 C D E F 面積等於二百七十九平方厘米，答案係 C！",
         },
@@ -965,14 +1172,14 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
       formulas: [
         {
           id: "f5-efc",
-          at: 13.0,
+          at: 13.4,
           latex: "\\mathrm{Area}(\\triangle EFC) = 225 \\times \\frac{6k}{25k} = 54\\,\\mathrm{cm}^2",
           reasonZh: "同高三角形面積比",
           reasonEn: "equal heights, area ratio = base ratio",
         },
         {
           id: "f5-total",
-          at: 20.2,
+          at: 20.6,
           latex: "\\mathrm{Area}(CDEF) = 225 + 54 = 279\\,\\mathrm{cm}^2",
           reasonZh: "答案選 C",
           reasonEn: "Answer: C",

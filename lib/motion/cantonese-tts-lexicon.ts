@@ -60,6 +60,8 @@ export const CANTONESE_TTS_PRONUNCIATION_DICT: readonly string[] = [
   "Z字形/zed字形",
   "Z形/zed形",
   "Z/zed",
+  "k/kay",
+  "K/kay",
 ];
 
 /**
@@ -94,6 +96,7 @@ export function intToCantonese(num: number): string {
  * - Spell out ∠, △, //, °, = cleanly
  * - Always space 2–4 letter uppercase geometric vertex sequences (`∠DAE` -> `角 D A E`, `△ADE` -> `三角形 A D E`)
  * - Normalize `Z 字形` -> `Z字形` so `pronunciation_dict` reliably applies HK `"zed"`
+ * - Normalize variable `k` (`6k` -> `六 K`, standalone `k` -> `K`) so `pronunciation_dict` applies crisp `/keɪ/`
  */
 export function normalizeCantoneseMathSpeech(text: string): string {
   let out = text
@@ -104,6 +107,8 @@ export function normalizeCantoneseMathSpeech(text: string): string {
     .replace(/(\d+)\s*cm²/gi, (_, n: string) => `${intToCantonese(Number(n))}平方厘米`)
     .replace(/\bcm²\b/gi, "平方厘米")
     .replace(/(\d+)°/g, (_, n: string) => `${intToCantonese(Number(n))}度`)
+    .replace(/(\d+)\s*[kK]\b/g, (_, n: string) => `${intToCantonese(Number(n))} K`)
+    .replace(/\bk\b/g, "K")
     .replace(/\s*~\s*/g, "相似於")
     .replace(/\s*×\s*/g, "乘")
     .replace(/\s*÷\s*/g, "除")

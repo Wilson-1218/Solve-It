@@ -292,6 +292,7 @@ function tickPath(
 
 function actionProgress(action: MotionAction, t: number): number | null {
   if (t < action.start) return null;
+  if (action.hideAt !== undefined && t > action.hideAt) return null;
   if (t <= action.end) {
     const dur = Math.max(0.05, action.end - action.start);
     return clamp01((t - action.start) / dur);

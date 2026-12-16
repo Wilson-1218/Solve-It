@@ -25,6 +25,8 @@ export type MotionActionBase = {
   tone: MotionTone;
   /** Remain dimly or brightly visible for remainder of this clip after `end` */
   linger?: boolean;
+  /** Optional clip-local time to hide this action after it finishes drawing (allows fast start->end draw-in followed by clean hold) */
+  hideAt?: number;
 };
 
 export type DrawSegmentAction = MotionActionBase & {

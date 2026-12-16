@@ -254,7 +254,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           end: 27.8,
           linger: true,
         },
-        // Composite whole-diagonal span: visually unites 2 + 3 = 5 along full BD
+        // Composite whole-diagonal span: visually unites 2 + 3 = 5 along full BD before 5 : 2 arrow launches
         {
           id: "c1-bd-span",
           kind: "draw-segment",
@@ -263,8 +263,9 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "bridge",
           spanLift: -44,
           label: "2+3 = 5",
-          start: 27.4,
-          end: 29.2,
+          start: 27.0,
+          end: 28.4,
+          hideAt: 30.7,
           linger: true,
         },
         {
@@ -690,9 +691,10 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           startDot: true,
           label: "5 : 3",
           labelOffset: [16, 0],
-          start: 16.4,
-          end: 19.3,
-          linger: false,
+          start: 16.0,
+          end: 17.1,
+          hideAt: 19.3,
+          linger: true,
         },
         {
           id: "c3-poly-bcd",
@@ -945,8 +947,9 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           label: "3",
           labelOffset: [-15, -14],
           start: 22.9,
-          end: 27.3,
-          linger: false,
+          end: 23.7,
+          hideAt: 27.3,
+          linger: true,
         },
         // 2. Full diagonal BD sweeps out in amber (2+3 = 5) matching △BCD
         {
@@ -957,25 +960,27 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "bridge",
           spanLift: -46,
           label: "2+3 = 5",
-          start: 24.0,
-          end: 27.3,
-          linger: false,
+          start: 23.8,
+          end: 24.9,
+          hideAt: 27.3,
+          linger: true,
         },
-        // 3. Curved dashed purple arrow links amber BD(5) -> purple ED(3) with explicit 3 : 5 badge
+        // 3. Curved dashed purple arrow links amber 2+3=5 directly down onto purple ED (zero ray crossing!)
         {
           id: "c4-ratio-3-5",
           kind: "transfer-arrow",
-          from: { kind: "segment", a: "D", b: "B", offset: [-46, -20] },
-          to: { kind: "segment", a: "E", b: "D", offset: [-26, 22] },
+          from: { kind: "segment", a: "D", b: "B", offset: [-30, -21] },
+          to: { kind: "segment", a: "E", b: "D", offset: [4, -4] },
           style: "dashed",
           tone: "derived",
-          curveLift: 44,
+          curveLift: -32,
           startDot: true,
           label: "3 : 5",
-          labelOffset: [-14, -8],
+          labelOffset: [16, 0],
           start: 24.9,
-          end: 27.3,
-          linger: false,
+          end: 25.9,
+          hideAt: 27.3,
+          linger: true,
         },
         // Keep dimmed cyan ED = 3 after area focus takes over
         {
@@ -1168,9 +1173,10 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           startDot: true,
           label: "6 : 25",
           labelOffset: [16, 0],
-          start: 10.4,
-          end: 13.3,
-          linger: false,
+          start: 10.2,
+          end: 11.2,
+          hideAt: 13.3,
+          linger: true,
         },
         {
           id: "c5-arrow-edc-efc",

@@ -54,9 +54,9 @@
    - **下半場（`phase: "solve"`，2–3 個 clip）**：開場明確講轉場（例如「比例尺齊晒啦！而家正式進入下半場面積傳遞，開始動手計數」），把上半場建立的比例尺透過 `carryForward` 釘在邊上，用紫色實線 `transfer-arrow`（`style: "solid"`, `tone: "derived"`, `label: "× 5/3"` 或 `"× (2/5)²"`）視覺化面積傳遞。
    - **常駐目標底紋**：在中間步驟以 `carryForward` `kind: "polygon"`（`tone: "target"`, `hatch: true`, `dashedOutline: true`）弱化標出最終所求區域；尾段揭曉答案時以實色 `poly-fill`（`tone: "target"`, `opacity: 0.28`, `label: "279 cm²"` 或 `"3 : 5"`）接棒並設 `revealChoiceAtEnd`。
 
-2. **1D 比例（大括弧無框斜體）vs 2D 面積（發光方框卡片）視覺分離**：
-   - 引擎已自動將所有 1D 線段比例（`draw-segment` / `carryForward` `segment` / `givenHighlights.segmentLabels` 的 `label`）渲染為 **3Blue1Brown 風格曲線大括弧（curly brace）＋無框粗斜體字**（`brace !== false` 預設開啟）；而 2D 區域面積（`poly-fill` / `carryForward` `polygon`）統一使用**深色發光圓角卡片**，徹底避免比例與面積同款方框混亂！
-   - `labelOffset` 對線段比例大括弧只需給對方向（例如 `[0, -20]` 往上、`[0, 22]` 往下、`[-20, -14]` 往左上），引擎會自動把大括弧貼緊邊線並把文字置中對齊大括弧尖端。
+2. **1D 比例（方案 B：純無框斜體字＋端點圓點）vs 2D 面積（發光方框卡片）視覺分離**：
+   - 引擎已自動將所有常規 1D 線段比例（`draw-segment` / `carryForward` `segment` / `givenHighlights.segmentLabels` 的 `label`）渲染為 **方案 B：邊線兩端發光小圓點＋無框粗斜體字**（`endpointDots !== false` 預設開啟，零括弧、零方框）；而 2D 區域面積（`poly-fill` / `carryForward` `polygon`）統一使用**深色發光圓角卡片**，徹底避免比例與面積混亂！
+   - **複合總長標尺（`spanLift`）與直覺比對箭頭**：當旁白將兩段相連份數相加成整條邊（例如由 `BE = 2`、`ED = 3` 讀出整條 `BD = 5` 與 `ED : BD = 3 : 5`）時，務必加入帶 `spanLift` 的 `draw-segment`（例如 `spanLift: -46`, `label: "2+3 = 5"`）把整條總長在邊線外側拉出雙向標尺，並搭配虛線 `transfer-arrow` 明確標出 `3 : 5`、`5 : 3`、`6 : 25` 等比值關係，絕不可只靠口講而畫面缺少視覺動畫！
 
 3. **語音同步景深聚焦（`focusWindows` Rack-Focus 柔焦背景）**：
    - 每個 clip 必須配對 `focusWindows`（`{ id, start, end, activeIds, dimOpacity?, blur? }`），嚴格做到：

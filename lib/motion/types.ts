@@ -38,11 +38,13 @@ export type DrawSegmentAction = MotionActionBase & {
   parallelCount?: 1 | 2;
   /** Draw equal-length hash tick mark(s) at segment midpoint */
   tickCount?: 1 | 2;
-  /** Optional pure-math segment ratio/length label (e.g. "2", "3", "6k", "15k", "25k"); rendered frameless with a dimension brace */
+  /** Optional pure-math segment ratio/length label (e.g. "2", "3", "6k", "15k", "25k"); rendered frameless bold-italic with endpoint dots */
   label?: string;
   labelOffset?: [number, number];
-  /** Draw a sleek curly dimension brace hugging the segment toward the label (default true when label is set) */
-  brace?: boolean;
+  /** Draw glowing endpoint dots at segment ends a and b when label is present (default true) */
+  endpointDots?: boolean;
+  /** Render as an offset parallel dimension span line (`|← label →|`) lifted perpendicular to segment by `spanLift` px (ideal for whole-segment sums like `BD = 2 + 3 = 5`) */
+  spanLift?: number;
   /** Show glowing pen dot at tip while drawing */
   penTip?: boolean;
 };
@@ -233,11 +235,11 @@ export type PersistentStamp =
       strokeHidden?: boolean;
       parallelCount?: 1 | 2;
       tickCount?: 1 | 2;
-      /** Optional pure-math pinned ratio/length label (e.g. "6k", "15k", "25k"); rendered frameless with a dimension brace */
+      /** Optional pure-math pinned ratio/length label (e.g. "6k", "15k", "25k"); rendered frameless bold-italic with endpoint dots */
       label?: string;
       labelOffset?: [number, number];
-      /** Draw a sleek curly dimension brace hugging the segment toward the label (default true when label is set) */
-      brace?: boolean;
+      /** Draw glowing endpoint dots at segment ends a and b when label is present (default true) */
+      endpointDots?: boolean;
       tone: MotionTone;
     }
   | {

@@ -131,75 +131,99 @@ function estimatePillWidth(text: string, fontSize: number): number {
 }
 
 /**
- * Build a sleek curly dimension brace (`{`) hugging segment `pa -> pb` on the side indicated by `labelOffset`,
- * plus the frameless text anchor right outside the brace tip. Visually distinguishes 1D edge ratios from 2D area boxes.
+ * Resolve clean frameless label coordinates for Plan B 1D edge ratios (bold-italic text + glowing endpoint dots).
  */
-function buildSegmentBraceGeometry(
+function resolveFramelessRatioAnchor(
   pa: { x: number; y: number },
   pb: { x: number; y: number },
-  label: string,
   labelOffset?: [number, number],
-): { bracePath: string; textX: number; textY: number } {
+): { x: number; y: number } {
+  const mx = (pa.x + pb.x) / 2;
+  const my = (pa.y + pb.y) / 2;
+  if (labelOffset && (labelOffset[0] !== 0 || labelOffset[1] !== 0)) {
+    return { x: mx + labelOffset[0], y: my + labelOffset[1] };
+  }
+  const dx = pb.x - pa.x;
+  const dy = pb.y - pa.y;
+  const len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len;
+  let ny = dx / len;
+  if (ny > 0.25) {
+    nx = -nx;
+    ny = -ny;
+  }
+  return { x: mx + nx * 16, y: my + ny * 16 };
+}
+
+/**
+ * Build an offset parallel dimension span (`|← label →|`) lifted perpendicular to segment `pa -> pb` by `spanLift` px.
+ * Ideal for animating whole-segment composite sums (e.g. `BD = 2 + 3 = 5`) cleanly alongside sub-segments (`BE = 2`, `ED = 3`).
+ */
+function buildSegmentSpanGeometry(
+  pa: { x: number; y: number },
+  pb: { x: number; y: number },
+  spanLift: number,
+  label: string,
+  progress: number,
+): {
+  extA: { x1: number; y1: number; x2: number; y2: number };
+  extB: { x1: number; y1: number; x2: number; y2: number };
+  rayA: { x1: number; y1: number; x2: number; y2: number } | null;
+  rayB: { x1: number; y1: number; x2: number; y2: number } | null;
+  textX: number;
+  textY: number;
+} {
   const dx = pb.x - pa.x;
   const dy = pb.y - pa.y;
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len;
   const uy = dy / len;
-  let nx = -uy;
-  let ny = ux;
+  const nx = -uy;
+  const ny = ux;
+  const sign = spanLift >= 0 ? 1 : -1;
+  const absLift = Math.abs(spanLift);
 
-  const ox = labelOffset?.[0] ?? 0;
-  const oy = labelOffset?.[1] ?? 0;
-  if (ox !== 0 || oy !== 0) {
-    // Orient normal toward the author's labelOffset side
-    if (nx * ox + ny * oy < 0) {
-      nx = -nx;
-      ny = -ny;
-    }
-  } else if (ny > 0.25) {
-    // Default above horizontal segments
-    nx = -nx;
-    ny = -ny;
-  }
+  const ax = pa.x + nx * spanLift;
+  const ay = pa.y + ny * spanLift;
+  const bx = pb.x + nx * spanLift;
+  const by = pb.y + ny * spanLift;
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
 
-  const inset = Math.min(7, len * 0.12);
-  const standoff = 5.0;
-  const bodyLift = standoff + 5.2;
-  const tipLift = standoff + 10.4;
-
-  const sx = pa.x + ux * inset + nx * standoff;
-  const sy = pa.y + uy * inset + ny * standoff;
-  const ex = pb.x - ux * inset + nx * standoff;
-  const ey = pb.y - uy * inset + ny * standoff;
-  const mx = (pa.x + pb.x) / 2;
-  const my = (pa.y + pb.y) / 2;
-  const tipX = mx + nx * tipLift;
-  const tipY = my + ny * tipLift;
-
-  const span = Math.max(8, len - inset * 2);
-  const q1x = pa.x + ux * (inset + span * 0.14) + nx * bodyLift;
-  const q1y = pa.y + uy * (inset + span * 0.14) + ny * bodyLift;
-  const q2x = mx - ux * (span * 0.12) + nx * bodyLift;
-  const q2y = my - uy * (span * 0.12) + ny * bodyLift;
-
-  const q3x = mx + ux * (span * 0.12) + nx * bodyLift;
-  const q3y = my + uy * (span * 0.12) + ny * bodyLift;
-  const q4x = pb.x - ux * (inset + span * 0.14) + nx * bodyLift;
-  const q4y = pb.y - uy * (inset + span * 0.14) + ny * bodyLift;
-
-  const bracePath = [
-    `M ${sx.toFixed(1)} ${sy.toFixed(1)}`,
-    `C ${q1x.toFixed(1)} ${q1y.toFixed(1)}, ${q2x.toFixed(1)} ${q2y.toFixed(1)}, ${tipX.toFixed(1)} ${tipY.toFixed(1)}`,
-    `C ${q3x.toFixed(1)} ${q3y.toFixed(1)}, ${q4x.toFixed(1)} ${q4y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`,
-  ].join(" ");
-
-  const extraHoriz = Math.abs(nx) * Math.max(0, label.length * 3.8 - 4);
-  const textGap = 12.2 + extraHoriz;
-  return {
-    bracePath,
-    textX: tipX + nx * textGap,
-    textY: tipY + ny * textGap,
+  const extStart = 5 * sign;
+  const extEnd = (absLift + 5) * sign;
+  const extA = {
+    x1: pa.x + nx * extStart,
+    y1: pa.y + ny * extStart,
+    x2: pa.x + nx * extEnd,
+    y2: pa.y + ny * extEnd,
   };
+  const extB = {
+    x1: pb.x + nx * extStart,
+    y1: pb.y + ny * extStart,
+    x2: pb.x + nx * extEnd,
+    y2: pb.y + ny * extEnd,
+  };
+
+  const halfGap = Math.max(12, label.length * 4.4 + 8);
+  const availHalf = len / 2 - 4;
+  if (availHalf <= halfGap + 6 || progress <= 0.05) {
+    return { extA, extB, rayA: null, rayB: null, textX: mx, textY: my };
+  }
+  const reach = halfGap + (availHalf - halfGap) * progress;
+  const rayA = {
+    x1: mx - ux * halfGap,
+    y1: my - uy * halfGap,
+    x2: mx - ux * reach,
+    y2: my - uy * reach,
+  };
+  const rayB = {
+    x1: mx + ux * halfGap,
+    y1: my + uy * halfGap,
+    x2: mx + ux * reach,
+    y2: my + uy * reach,
+  };
+  return { extA, extB, rayA, rayB, textX: mx, textY: my };
 }
 
 function chevronPath(
@@ -970,6 +994,26 @@ export function MotionStage({
                         opacity={0.95}
                       />
                     ) : null}
+                    {showStroke && stamp.label && stamp.endpointDots !== false ? (
+                      <>
+                        <circle
+                          cx={pa.x}
+                          cy={pa.y}
+                          r={fs.isSpotlight ? 3.6 : 2.9}
+                          fill={pal.stroke}
+                          stroke="#0b1120"
+                          strokeWidth={1.3}
+                        />
+                        <circle
+                          cx={pb.x}
+                          cy={pb.y}
+                          r={fs.isSpotlight ? 3.6 : 2.9}
+                          fill={pal.stroke}
+                          stroke="#0b1120"
+                          strokeWidth={1.3}
+                        />
+                      </>
+                    ) : null}
                   </g>
                 );
               }
@@ -1098,7 +1142,7 @@ export function MotionStage({
             );
           })}
 
-        {/* 5. Animated draw-segment actions (stroke-dashoffset + moving pen tip) */}
+        {/* 5. Animated draw-segment actions (regular edges with Plan B endpoint dots, or offset spanLift dimension lines) */}
         {!hoverSpotlight &&
           clip.actions.map((action) => {
             if (action.kind !== "draw-segment") return null;
@@ -1108,11 +1152,105 @@ export function MotionStage({
             const pa = scene.points[action.a];
             const pb = scene.points[action.b];
             if (!pa || !pb) return null;
+            const pal = MOTION_PALETTE[action.tone];
+            const fs = focusStyle(action.id);
+
+            // Composite whole-segment dimension span (`|← 2 + 3 = 5 →|`) lifted parallel to edge
+            if (action.spanLift) {
+              const spanGeo = buildSegmentSpanGeometry(
+                pa,
+                pb,
+                action.spanLift,
+                action.label || "",
+                p,
+              );
+              const extOp = clamp01(rawP / 0.35);
+              return (
+                <g
+                  key={action.id}
+                  opacity={fs.opacity}
+                  filter={fs.filter}
+                  style={{ transition: "opacity 180ms ease" }}
+                >
+                  {/* Delicate dashed extension ticks connecting real endpoints a, b to the span */}
+                  <line
+                    x1={spanGeo.extA.x1}
+                    y1={spanGeo.extA.y1}
+                    x2={spanGeo.extA.x2}
+                    y2={spanGeo.extA.y2}
+                    stroke={pal.stroke}
+                    strokeWidth={1.2}
+                    strokeDasharray="3 3"
+                    opacity={extOp * 0.72}
+                  />
+                  <line
+                    x1={spanGeo.extB.x1}
+                    y1={spanGeo.extB.y1}
+                    x2={spanGeo.extB.x2}
+                    y2={spanGeo.extB.y2}
+                    stroke={pal.stroke}
+                    strokeWidth={1.2}
+                    strokeDasharray="3 3"
+                    opacity={extOp * 0.72}
+                  />
+                  {spanGeo.rayA ? (
+                    <>
+                      <line
+                        x1={spanGeo.rayA.x1}
+                        y1={spanGeo.rayA.y1}
+                        x2={spanGeo.rayA.x2}
+                        y2={spanGeo.rayA.y2}
+                        stroke={pal.glow}
+                        strokeWidth={4.5}
+                        strokeLinecap="round"
+                        opacity={0.42}
+                      />
+                      <line
+                        x1={spanGeo.rayA.x1}
+                        y1={spanGeo.rayA.y1}
+                        x2={spanGeo.rayA.x2}
+                        y2={spanGeo.rayA.y2}
+                        stroke={pal.stroke}
+                        strokeWidth={1.85}
+                        strokeLinecap="round"
+                        markerEnd={p > 0.25 ? `url(#motion-arrow-${action.tone})` : undefined}
+                      />
+                    </>
+                  ) : null}
+                  {spanGeo.rayB ? (
+                    <>
+                      <line
+                        x1={spanGeo.rayB.x1}
+                        y1={spanGeo.rayB.y1}
+                        x2={spanGeo.rayB.x2}
+                        y2={spanGeo.rayB.y2}
+                        stroke={pal.glow}
+                        strokeWidth={4.5}
+                        strokeLinecap="round"
+                        opacity={0.42}
+                      />
+                      <line
+                        x1={spanGeo.rayB.x1}
+                        y1={spanGeo.rayB.y1}
+                        x2={spanGeo.rayB.x2}
+                        y2={spanGeo.rayB.y2}
+                        stroke={pal.stroke}
+                        strokeWidth={1.85}
+                        strokeLinecap="round"
+                        markerEnd={p > 0.25 ? `url(#motion-arrow-${action.tone})` : undefined}
+                      />
+                    </>
+                  ) : null}
+                  {/* Highlighted anchor dots on the real endpoints a & b */}
+                  <circle cx={pa.x} cy={pa.y} r={3.5} fill={pal.stroke} stroke="#0b1120" strokeWidth={1.3} opacity={extOp} />
+                  <circle cx={pb.x} cy={pb.y} r={3.5} fill={pal.stroke} stroke="#0b1120" strokeWidth={1.3} opacity={extOp} />
+                </g>
+              );
+            }
+
             const len = Math.hypot(pb.x - pa.x, pb.y - pa.y) || 1;
             const tipX = pa.x + (pb.x - pa.x) * p;
             const tipY = pa.y + (pb.y - pa.y) * p;
-            const pal = MOTION_PALETTE[action.tone];
-            const fs = focusStyle(action.id);
             const sw = (action.strokeWidth ?? 1.9) + (fs.isSpotlight ? 0.55 : 0);
             const showStroke = !action.strokeHidden || fs.isSpotlight;
             return (
@@ -1181,6 +1319,28 @@ export function MotionStage({
                     strokeLinecap="round"
                     opacity={clamp01((p - 0.55) / 0.35)}
                   />
+                ) : null}
+                {showStroke && action.label && action.endpointDots !== false && p > 0.35 ? (
+                  <>
+                    <circle
+                      cx={pa.x}
+                      cy={pa.y}
+                      r={fs.isSpotlight ? 3.6 : 3.0}
+                      fill={pal.stroke}
+                      stroke="#0b1120"
+                      strokeWidth={1.3}
+                      opacity={clamp01((p - 0.35) / 0.35)}
+                    />
+                    <circle
+                      cx={pb.x}
+                      cy={pb.y}
+                      r={fs.isSpotlight ? 3.6 : 3.0}
+                      fill={pal.stroke}
+                      stroke="#0b1120"
+                      strokeWidth={1.3}
+                      opacity={clamp01((p - 0.35) / 0.35)}
+                    />
+                  </>
                 ) : null}
                 {action.penTip && rawP < 0.99 ? (
                   <circle cx={tipX} cy={tipY} r={3.3} fill="#ffffff" stroke={pal.stroke} strokeWidth={1.7} />
@@ -1641,10 +1801,10 @@ export function MotionStage({
             );
           })}
 
-        {/* 7.8 Top-layer 1D curly-brace ratios (frameless italic) & 2D polygon area cards (glowing boxes) */}
+        {/* 7.8 Top-layer Plan B 1D frameless edge ratios & 2D glowing polygon area cards */}
         {!hoverSpotlight && (
           <g>
-            {/* Carry-forward 1D segment curly-brace ratios & 2D polygon area cards */}
+            {/* Carry-forward 1D segment frameless ratios & 2D polygon area cards */}
             {clip.carryForward?.map((stamp) => {
               if (stamp.kind === "segment" && stamp.label) {
                 const pa = scene.points[stamp.a];
@@ -1652,12 +1812,7 @@ export function MotionStage({
                 if (!pa || !pb) return null;
                 const pal = MOTION_PALETTE[stamp.tone];
                 const fs = focusStyle(stamp.id);
-                const useBrace = stamp.brace !== false;
-                const brace = useBrace
-                  ? buildSegmentBraceGeometry(pa, pb, stamp.label, stamp.labelOffset)
-                  : null;
-                const tx = brace ? brace.textX : (pa.x + pb.x) / 2 + (stamp.labelOffset?.[0] ?? 0);
-                const ty = brace ? brace.textY : (pa.y + pb.y) / 2 + (stamp.labelOffset?.[1] ?? 0);
+                const anchor = resolveFramelessRatioAnchor(pa, pb, stamp.labelOffset);
                 return (
                   <g
                     key={`cf-seglbl-${stamp.id}`}
@@ -1665,43 +1820,11 @@ export function MotionStage({
                     filter={fs.filter}
                     style={{ transition: "opacity 180ms ease" }}
                   >
-                    {brace ? (
-                      <>
-                        <path
-                          d={brace.bracePath}
-                          fill="none"
-                          stroke="#0b1120"
-                          strokeWidth={4.2}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          opacity={0.78}
-                        />
-                        {fs.isSpotlight ? (
-                          <path
-                            d={brace.bracePath}
-                            fill="none"
-                            stroke={pal.glow}
-                            strokeWidth={4.8}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            opacity={0.55}
-                          />
-                        ) : null}
-                        <path
-                          d={brace.bracePath}
-                          fill="none"
-                          stroke={pal.stroke}
-                          strokeWidth={fs.isSpotlight ? 2.0 : 1.45}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </>
-                    ) : null}
                     <text
-                      x={tx}
-                      y={ty}
+                      x={anchor.x}
+                      y={anchor.y}
                       fill={pal.stroke}
-                      fontSize={fs.isSpotlight ? 16 : 14.5}
+                      fontSize={fs.isSpotlight ? 17 : 15}
                       fontWeight="800"
                       fontStyle="italic"
                       textAnchor="middle"
@@ -1792,7 +1915,7 @@ export function MotionStage({
               return null;
             })}
 
-            {/* Active draw-segment 1D curly-brace ratios (frameless bold-italic) */}
+            {/* Active draw-segment Plan B frameless ratios & spanLift composite labels */}
             {clip.actions.map((action) => {
               if (action.kind !== "draw-segment" || !action.label) return null;
               const rawP = actionProgress(action, localTime);
@@ -1803,12 +1926,17 @@ export function MotionStage({
               const pal = MOTION_PALETTE[action.tone];
               const fs = focusStyle(action.id);
               const revealOp = clamp01((rawP - 0.2) / 0.35);
-              const useBrace = action.brace !== false;
-              const brace = useBrace
-                ? buildSegmentBraceGeometry(pa, pb, action.label, action.labelOffset)
-                : null;
-              const tx = brace ? brace.textX : (pa.x + pb.x) / 2 + (action.labelOffset?.[0] ?? 0);
-              const ty = brace ? brace.textY : (pa.y + pb.y) / 2 + (action.labelOffset?.[1] ?? 0);
+
+              const anchor = action.spanLift
+                ? (() => {
+                    const sg = buildSegmentSpanGeometry(pa, pb, action.spanLift, action.label, 1);
+                    return {
+                      x: sg.textX + (action.labelOffset?.[0] ?? 0),
+                      y: sg.textY + (action.labelOffset?.[1] ?? 0),
+                    };
+                  })()
+                : resolveFramelessRatioAnchor(pa, pb, action.labelOffset);
+
               return (
                 <g
                   key={`act-seglbl-${action.id}`}
@@ -1816,43 +1944,11 @@ export function MotionStage({
                   filter={fs.filter}
                   style={{ transition: "opacity 180ms ease" }}
                 >
-                  {brace ? (
-                    <>
-                      <path
-                        d={brace.bracePath}
-                        fill="none"
-                        stroke="#0b1120"
-                        strokeWidth={4.2}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        opacity={0.78}
-                      />
-                      {fs.isSpotlight ? (
-                        <path
-                          d={brace.bracePath}
-                          fill="none"
-                          stroke={pal.glow}
-                          strokeWidth={4.8}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          opacity={0.55}
-                        />
-                      ) : null}
-                      <path
-                        d={brace.bracePath}
-                        fill="none"
-                        stroke={pal.stroke}
-                        strokeWidth={fs.isSpotlight ? 2.0 : 1.5}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </>
-                  ) : null}
                   <text
-                    x={tx}
-                    y={ty}
+                    x={anchor.x}
+                    y={anchor.y}
                     fill={pal.stroke}
-                    fontSize={fs.isSpotlight ? 16 : 14.5}
+                    fontSize={action.spanLift ? 15.5 : fs.isSpotlight ? 17 : 15}
                     fontWeight="800"
                     fontStyle="italic"
                     textAnchor="middle"
@@ -2041,31 +2137,30 @@ export function MotionStage({
               const pa = scene.points[sl.a];
               const pb = scene.points[sl.b];
               if (!pa || !pb) return null;
-              const brace = buildSegmentBraceGeometry(pa, pb, sl.label, sl.labelOffset);
+              const anchor = resolveFramelessRatioAnchor(pa, pb, sl.labelOffset);
               return (
                 <g key={`hov-sl-${i}`}>
-                  <path
-                    d={brace.bracePath}
-                    fill="none"
+                  <circle
+                    cx={pa.x}
+                    cy={pa.y}
+                    r={3.4}
+                    fill={MOTION_PALETTE.given.stroke}
                     stroke="#0b1120"
-                    strokeWidth={4.2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity={0.8}
+                    strokeWidth={1.3}
                   />
-                  <path
-                    d={brace.bracePath}
-                    fill="none"
-                    stroke={MOTION_PALETTE.given.stroke}
-                    strokeWidth={1.7}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                  <circle
+                    cx={pb.x}
+                    cy={pb.y}
+                    r={3.4}
+                    fill={MOTION_PALETTE.given.stroke}
+                    stroke="#0b1120"
+                    strokeWidth={1.3}
                   />
                   <text
-                    x={brace.textX}
-                    y={brace.textY}
+                    x={anchor.x}
+                    y={anchor.y}
                     fill={MOTION_PALETTE.given.stroke}
-                    fontSize="15"
+                    fontSize="16"
                     fontWeight="800"
                     fontStyle="italic"
                     textAnchor="middle"

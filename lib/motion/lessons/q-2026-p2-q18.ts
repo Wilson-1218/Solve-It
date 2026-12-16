@@ -237,9 +237,9 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           b: "E",
           tone: "given",
           label: "2",
-          labelOffset: [-20, -14],
-          start: 26.2,
-          end: 27.6,
+          labelOffset: [-15, -14],
+          start: 26.0,
+          end: 27.2,
           linger: true,
         },
         {
@@ -249,9 +249,22 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           b: "D",
           tone: "given",
           label: "3",
-          labelOffset: [-20, -14],
-          start: 27.0,
-          end: 28.4,
+          labelOffset: [-15, -14],
+          start: 26.6,
+          end: 27.8,
+          linger: true,
+        },
+        // Composite whole-diagonal span: visually unites 2 + 3 = 5 along full BD
+        {
+          id: "c1-bd-span",
+          kind: "draw-segment",
+          a: "D",
+          b: "B",
+          tone: "bridge",
+          spanLift: -44,
+          label: "2+3 = 5",
+          start: 27.4,
+          end: 29.2,
           linger: true,
         },
         {
@@ -304,7 +317,14 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           id: "fw1-ratio",
           start: 25.8,
           end: 34.2,
-          activeIds: ["c1-be-seg", "c1-ed-seg", "c1-ab-par", "c1-ef-par", "c1-arrow-ab-ef"],
+          activeIds: [
+            "c1-be-seg",
+            "c1-ed-seg",
+            "c1-bd-span",
+            "c1-ab-par",
+            "c1-ef-par",
+            "c1-arrow-ab-ef",
+          ],
         },
       ],
       theorems: [
@@ -397,7 +417,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "2",
-          labelOffset: [-20, -14],
+          labelOffset: [-15, -14],
         },
         {
           kind: "segment",
@@ -407,7 +427,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "3",
-          labelOffset: [-20, -14],
+          labelOffset: [-15, -14],
         },
       ],
       actions: [
@@ -589,7 +609,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           parallelCount: 1,
           label: "15k",
-          labelOffset: [0, -20],
+          labelOffset: [0, -17],
         },
         {
           kind: "segment",
@@ -599,7 +619,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "6k",
-          labelOffset: [0, -24],
+          labelOffset: [0, -17],
         },
         {
           kind: "segment",
@@ -609,7 +629,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           parallelCount: 1,
           label: "25k",
-          labelOffset: [0, 22],
+          labelOffset: [0, 19],
         },
         {
           kind: "segment",
@@ -619,7 +639,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "2",
-          labelOffset: [-20, -14],
+          labelOffset: [-15, -14],
         },
         {
           kind: "segment",
@@ -629,7 +649,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "3",
-          labelOffset: [-20, -14],
+          labelOffset: [-15, -14],
         },
       ],
       actions: [
@@ -657,6 +677,22 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           start: 11.1,
           end: 12.8,
           linger: true,
+        },
+        // Ratio comparison arrow when narrator says "底比 CD : AB = 25K : 15K，即係五比三"
+        {
+          id: "c3-ratio-5-3",
+          kind: "transfer-arrow",
+          from: { kind: "segment", a: "C", b: "D", offset: [110, 0] },
+          to: { kind: "segment", a: "A", b: "B", offset: [68, 0] },
+          style: "dashed",
+          tone: "given",
+          curveLift: 58,
+          startDot: true,
+          label: "5 : 3",
+          labelOffset: [16, 0],
+          start: 16.4,
+          end: 19.3,
+          linger: false,
         },
         {
           id: "c3-poly-bcd",
@@ -706,12 +742,12 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           end: 13.7,
           activeIds: ["cf3-ab-tag", "cf3-cd-tag", "c3-poly-bcd-pre", "c3-poly-abd"],
         },
-        // Pure RATIO spotlight: only 15k & 25k curly braces sharp, areas softly blurred
+        // Pure RATIO spotlight: 15k & 25k + dashed 5 : 3 comparison arrow sharp, areas softly blurred
         {
           id: "fw3-ratio",
           start: 13.8,
           end: 19.3,
-          activeIds: ["cf3-ab-tag", "cf3-cd-tag"],
+          activeIds: ["cf3-ab-tag", "cf3-cd-tag", "c3-ratio-5-3"],
         },
         // Pure AREA spotlight: only 225 -> ×5/3 -> 375 sharp, all edge ratios softly blurred
         {
@@ -797,7 +833,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "6k",
-          labelOffset: [0, -24],
+          labelOffset: [0, -17],
         },
         {
           kind: "segment",
@@ -807,7 +843,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "25k",
-          labelOffset: [0, 22],
+          labelOffset: [0, 19],
         },
         {
           kind: "segment",
@@ -817,20 +853,24 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           strokeHidden: true,
           label: "2",
-          labelOffset: [-20, -14],
+          labelOffset: [-15, -14],
         },
+      ],
+      actions: [
+        // Subtle cyan ED = 3 before & after the purple ED : BD = 3 : 5 ratio focus window
         {
-          kind: "segment",
-          id: "cf4-ed-tag",
+          id: "c4-ed-early",
+          kind: "draw-segment",
           a: "E",
           b: "D",
           tone: "given",
           strokeHidden: true,
           label: "3",
-          labelOffset: [-20, -14],
+          labelOffset: [-15, -14],
+          start: 0.0,
+          end: 22.8,
+          linger: false,
         },
-      ],
-      actions: [
         {
           id: "c4-aux-ec",
           kind: "draw-segment",
@@ -890,8 +930,66 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           opacity: 0.16,
           dashedOutline: true,
           start: 17.2,
+          end: 22.8,
+          linger: false,
+        },
+        // ── Crystal-clear ED : BD = 3 : 5 visual choreography (22.9s -> 27.3s) ──
+        // 1. ED lights up in purple (3) matching △EDC
+        {
+          id: "c4-ed-focus",
+          kind: "draw-segment",
+          a: "E",
+          b: "D",
+          tone: "derived",
+          strokeWidth: 2.7,
+          label: "3",
+          labelOffset: [-15, -14],
+          start: 22.9,
           end: 27.3,
           linger: false,
+        },
+        // 2. Full diagonal BD sweeps out in amber (2+3 = 5) matching △BCD
+        {
+          id: "c4-bd-span",
+          kind: "draw-segment",
+          a: "D",
+          b: "B",
+          tone: "bridge",
+          spanLift: -46,
+          label: "2+3 = 5",
+          start: 24.0,
+          end: 27.3,
+          linger: false,
+        },
+        // 3. Curved dashed purple arrow links amber BD(5) -> purple ED(3) with explicit 3 : 5 badge
+        {
+          id: "c4-ratio-3-5",
+          kind: "transfer-arrow",
+          from: { kind: "segment", a: "D", b: "B", offset: [-46, -20] },
+          to: { kind: "segment", a: "E", b: "D", offset: [-26, 22] },
+          style: "dashed",
+          tone: "derived",
+          curveLift: 44,
+          startDot: true,
+          label: "3 : 5",
+          labelOffset: [-14, -8],
+          start: 24.9,
+          end: 27.3,
+          linger: false,
+        },
+        // Keep dimmed cyan ED = 3 after area focus takes over
+        {
+          id: "c4-ed-late",
+          kind: "draw-segment",
+          a: "E",
+          b: "D",
+          tone: "given",
+          strokeHidden: true,
+          label: "3",
+          labelOffset: [-15, -14],
+          start: 27.4,
+          end: 27.6,
+          linger: true,
         },
         {
           id: "c4-poly-edc",
@@ -935,12 +1033,12 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           end: 22.8,
           activeIds: ["c4-aux-ec", "c4-bcd-outline", "c4-edc-pre"],
         },
-        // Pure RATIO spotlight: only diagonal BE (2) & ED (3) braces sharp, areas softly blurred
+        // Pure RATIO spotlight: purple ED(3) + cyan BE(2) + amber full BD(2+3=5) + 3:5 arrow!
         {
           id: "fw4-ratio",
           start: 22.9,
           end: 27.3,
-          activeIds: ["cf4-be-tag", "cf4-ed-tag"],
+          activeIds: ["cf4-be-tag", "c4-ed-focus", "c4-bd-span", "c4-ratio-3-5"],
         },
         // Pure AREA spotlight: only △BCD=375 -> ×3/5 -> 225 + aux EC sharp, all edge ratios blurred
         {
@@ -1020,7 +1118,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           parallelCount: 1,
           label: "6k",
-          labelOffset: [0, -24],
+          labelOffset: [0, -17],
         },
         {
           kind: "segment",
@@ -1030,7 +1128,7 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           tone: "given",
           parallelCount: 1,
           label: "25k",
-          labelOffset: [0, 22],
+          labelOffset: [0, 19],
         },
       ],
       actions: [
@@ -1056,6 +1154,22 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           labelOffset: [-34, 18],
           start: 0.3,
           end: 20.3,
+          linger: false,
+        },
+        // Ratio comparison arrow when narrator says "比例尺 6K 比 25K"
+        {
+          id: "c5-ratio-6-25",
+          kind: "transfer-arrow",
+          from: { kind: "segment", a: "C", b: "D", offset: [40, 0] },
+          to: { kind: "segment", a: "E", b: "F", offset: [0, 0] },
+          style: "dashed",
+          tone: "given",
+          curveLift: 44,
+          startDot: true,
+          label: "6 : 25",
+          labelOffset: [16, 0],
+          start: 10.4,
+          end: 13.3,
           linger: false,
         },
         {
@@ -1109,12 +1223,12 @@ export const MOTION_2026_P2_Q18: MotionLesson = {
           end: 9.2,
           activeIds: ["cf5-ef-tag", "cf5-cd-tag", "cf5-ec", "c5-poly-edc", "c5-efc-pre"],
         },
-        // Pure RATIO spotlight: only 6k & 25k curly braces sharp, areas softly blurred
+        // Pure RATIO spotlight: 6k & 25k + dashed 6 : 25 arrow sharp, areas softly blurred
         {
           id: "fw5-ratio",
           start: 9.3,
           end: 13.3,
-          activeIds: ["cf5-ef-tag", "cf5-cd-tag"],
+          activeIds: ["cf5-ef-tag", "cf5-cd-tag", "c5-ratio-6-25"],
         },
         // Pure AREA spotlight: only 225 -> ×6/25 -> 54 + aux EC sharp, edge ratios blurred
         {

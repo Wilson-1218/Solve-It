@@ -627,16 +627,16 @@ export function MotionStage({
             <div
               key={activeTheorem.id}
               data-testid="motion-theorem-toast"
-              className="pointer-events-none absolute top-3.5 right-3.5 z-10 hidden max-w-[275px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-4 py-2.5 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200 lg:block"
-              style={{ borderLeftWidth: "5px", borderLeftColor: pal.stroke }}
+              className="pointer-events-none absolute top-3 right-3 z-10 hidden max-w-[228px] rounded-xl border border-slate-700/85 bg-slate-900/92 px-3 py-2 shadow-xl backdrop-blur-sm animate-in fade-in slide-in-from-top-1 duration-200 lg:block"
+              style={{ borderLeftWidth: "4px", borderLeftColor: pal.stroke }}
             >
-              <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                 本步定理 · Theorem
               </p>
-              <p className="mt-0.5 text-[16px] leading-snug font-bold" style={{ color: pal.stroke }}>
+              <p className="mt-0.5 text-[14.5px] leading-snug font-bold" style={{ color: pal.stroke }}>
                 {activeTheorem.zh}
               </p>
-              <p className="mt-0.5 font-mono text-[13.5px] leading-snug font-semibold text-slate-100">
+              <p className="mt-0.5 font-mono text-[12px] leading-snug font-semibold text-slate-100">
                 {activeTheorem.en}
               </p>
             </div>

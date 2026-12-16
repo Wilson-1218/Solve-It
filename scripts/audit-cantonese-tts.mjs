@@ -11,6 +11,7 @@
 import {
   findAvoidedTtsWords,
   resolveEffectiveCueSpeech,
+  shouldSpaceGeoToken,
 } from "../lib/motion/cantonese-tts-lexicon.ts";
 import { MOTION_LESSONS } from "../lib/motion/registry.ts";
 
@@ -119,9 +120,11 @@ function runRadar(lessons, maxClause) {
           });
         }
 
-        // 2. Unspaced 2-4 uppercase letter clusters (excluding Z字形/Z形 and HKDSE/OK)
+        // 2. Risky word-like unspaced 2-4 uppercase clusters (e.g. TAB, SAT, ATE, DAE, DAT, ADE, CET, OR, AT)
         const strippedZ = speech.replace(/\bZ字形|\bZ形/g, "");
-        const upperMatches = [...strippedZ.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]);
+        const upperMatches = [...strippedZ.matchAll(/\b([A-Z]{2,4})\b/g)]
+          .map((m) => m[1])
+          .filter((tok) => shouldSpaceGeoToken(tok));
         if (upperMatches.length > 0) {
           unspacedUpperHits.push({
             loc: `${lesson.id}/${clip.id}/${cue.id}`,
@@ -150,10 +153,14 @@ function runRadar(lessons, maxClause) {
           });
         }
 
-        // 5. Suspicious English words or lowercase letter clusters (beyond single x/y/r/k or zed/cos/sin)
+        // 5. Suspicious English words or lowercase letter clusters (allow safe connected uppercase geo tokens)
         const enMatch = [...speech.matchAll(/\b([a-zA-Z]{2,})\b/g)]
           .map((m) => m[1])
-          .filter((tok) => !/^(zed|OK|MC|DSE|SSS|SAS|ASA|AAS|RHS|AAA)$/i.test(tok));
+          .filter(
+            (tok) =>
+              !/^(zed|OK|MC|DSE|SSS|SAS|ASA|AAS|RHS|AAA)$/i.test(tok) &&
+              !(/^[A-Z]{2,4}$/.test(tok) && !shouldSpaceGeoToken(tok)),
+          );
         if (enMatch.length > 0) {
           asciiAlnumHits.push({
             loc: `${lesson.id}/${clip.id}/${cue.id}`,

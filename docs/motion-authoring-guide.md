@@ -48,7 +48,7 @@
   - 全站嚴禁出現「弦切角」，一律使用 **「交錯弓形的圓周角」 / `∠ in alt. segment`**。
   - 直線鄰角統一用 **「直線上的鄰角」 / `adj. ∠s on st. line`**（勿寫「鄰補角」）。
 - **TTS 讀音調校與標準化規則**：
-  - **幾何點串一律逐字母拼讀**：生成器 [`normalizeCantoneseMathSpeech`](file:///home/antigravity/Wilson-1218/Solve-It/scripts/generate-motion-audio.mjs) 會自動將所有 2–4 位大寫幾何點串（`∠DAE`、`∠DAT`、`△ADE`、`AB`、`TC` 等）拆成帶空格拼讀（`角 D A E`、`角 D A T`、`三角形 A D E`），徹底杜絕模型把可拼讀組合（如 `DAE`、`DAT`、`ADE`、`CET`）當成英文整字讀出。若在個別句子手寫 `speech` 覆蓋欄位，**亦必須逐字母加空格**（例如 `"角 D A E"`）。
+  - **幾何點串「智能連讀＋詞語防誤讀」**：生成器 [`formatGeoLetters`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts) 預設將安全幾何線段／多邊形（`AB`、`CD`、`EF`、`BD`、`ED`、`BCD`、`EBF`、`CDEF` 等）**保持連寫自然連讀**（杜絕生硬逐字停頓），僅對內建 [`WORDLIKE_GEO_TOKENS`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts) 內易被誤讀成英文單詞的組合（如 `TAB`、`SAT`、`ATE`、`CAT`、`DAE`、`DAT`、`ADE`、`CET`、`OR`、`AT`）自動加空格拆讀（`T A B`、`D A E`）。手寫 `speech` 亦遵循此雙全規則。
   - **字母 `Z` 統一讀港式 `"zed"`、常數 `k` 統一讀 `"K"`**：[`CANTONESE_TTS_PRONUNCIATION_DICT`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts) 已內建 `["Z字形/zed字形", "Z形/zed形", "Z/zed", "k/kay", "K/kay"]`，且自動把 `6k`/`幾多 k` 轉為 `六 K`/`幾多 K`，由配音腳本透過 MiniMax `pronunciation_dict.tone` 自動下發，確保香港課堂標準讀音（避免把 `k` 讀成 `"care"`）；手寫 `speech` 時比例常數亦一律寫大寫 `K`。
   - 若個別極短句首語氣詞被吞音（例如「好，咁點…」），在該句加上 `speech` 欄位略為拉長（例如 `"好啦，咁我哋點樣…"`），保留精簡字幕 `text`。
 

@@ -215,17 +215,17 @@ test("computeAngleArcGeo detects 90° right angles and builds perpendicular squa
   assert.equal(acuteGeo.isRightAngle, false);
 });
 
-test("Cantonese TTS normalizer spaces all geometric vertex tokens and includes HK Z -> zed & k -> kay overrides", async () => {
+test("Cantonese TTS normalizer keeps safe geo tokens connected, spaces risky English-word traps, and enforces Z/zed & K/kay", async () => {
   const { normalizeCantoneseMathSpeech } = await import("../scripts/generate-motion-audio.mjs");
   const { CANTONESE_TTS_PRONUNCIATION_DICT } = await import("../lib/motion/cantonese-tts-lexicon.ts");
 
   assert.equal(
-    normalizeCantoneseMathSpeech("求 △ADE 入面嘅 ∠DAE 同 ∠DAT，沿截線 AC 望 Z 字形內錯角"),
-    "求 三角形 A D E 入面嘅 角 D A E 同 角 D A T，沿截線 A C 望 Z字形內錯角。",
+    normalizeCantoneseMathSpeech("求 △ADE 入面嘅 ∠DAE、∠DAT 同 ∠TAB，沿截線 AC 望 Z 字形內錯角"),
+    "求 三角形 A D E 入面嘅 角 D A E、角 D A T 同 角 T A B，沿截線 AC 望 Z字形內錯角。",
   );
   assert.equal(
-    normalizeCantoneseMathSpeech("把 AB 設為幾多 k，得到 6k 比 15k 比 25k"),
-    "把 A B 設為幾多 K，得到 六 K 比 十五 K 比 二十五 K。",
+    normalizeCantoneseMathSpeech("把 AB 設為幾多 k，得到 CD : AB = 25k : 15k，對角線 ED : BD"),
+    "把 AB 設為幾多 K，得到 CD比AB等於二十五 K比十五 K，對角線 ED比BD。",
   );
   assert.ok(CANTONESE_TTS_PRONUNCIATION_DICT.includes("Z/zed"));
   assert.ok(CANTONESE_TTS_PRONUNCIATION_DICT.includes("Z字形/zed字形"));
@@ -349,7 +349,7 @@ test("resolveEffectiveCueSpeech and formatAudioQaBatchPrompt support /play?qa=1 
 
   assert.equal(
     resolveEffectiveCueSpeech({ text: "由 AB // TC 知 ∠DAE = 85°" }),
-    "由 A B平行T C 知 角 D A E等於八十五度。",
+    "由 AB平行TC 知 角 D A E等於八十五度。",
   );
   assert.equal(
     resolveEffectiveCueSpeech({ text: "螢幕字幕", speech: "  自訂粵語讀稿。  " }),

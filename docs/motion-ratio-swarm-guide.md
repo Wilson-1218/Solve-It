@@ -73,7 +73,7 @@
 5. **其他必守紅線**：
    - **SVG 內零中文字**：所有 `label`（含 `draw-segment`、`poly-fill`、`transfer-arrow`、`givenHighlights`）只能寫純數學符號／數字／單位（`225 cm²`、`6k`、`5 : 2`、`× 3/5`、`△BCD = 375 cm²`、`?`），絕不可出現中文。
    - **每段節奏與右側欄不溢位**：每段 `3–5` 句 `narration`、`1–2` 行 `formulas`，全題總長約 `75–120s`；含至少 1 處高價值 `choice` Checkpoint（例如通分公共邊設幾多 $k$、相似面積比要平方 `(2/5)²` 而非 `2/5` 等，正確選項勿永遠排第 1 顆，且最後一句旁白讀出題目並對齊 `askAt`）。
-   - **粵語避用字與拼讀（含大寫 `K` 規範）**：禁 `搵`/`揾`/`返`；手寫 `speech` 時幾何字母逐字空格（`A B`、`三角形 E B F`），**比例常數一律寫大寫 `K`（如 `六 K`、`十五 K`、`幾多 K`）**配合 `K/kay` 發音字典避免被 MiniMax 讀成 `"care"`；單一無標點子句不超過 26 字；合成完成後跑 `node scripts/audit-cantonese-tts.mjs --lesson=<id>` 確認 0 黏讀、0 避用字、0 超長句！
+   - **粵語避用字與智能連讀（含大寫 `K` 規範）**：禁 `搵`/`揾`/`返`；手寫 `speech` 時安全線段與三角形名（`AB`、`CD`、`EF`、`BD`、`ED`、`BCD`、`EBF`、`CDEF`）**保持連寫自然連讀**，僅易誤讀成英文詞者（`TAB`、`SAT`、`ATE`、`DAE`、`DAT`、`ADE`、`OR`、`AT` 等）才加空格拆讀；**比例常數一律寫大寫 `K`（如 `六 K`、`十五 K`、`幾多 K`）**配合 `K/kay` 發音字典避免被讀成 `"care"`；單一無標點子句不超過 26 字；合成後跑 `node scripts/audit-cantonese-tts.mjs --lesson=<id>` 確認 0 風險！
    - **零衝突權限**：Workers 每人只寫獨立 `lib/motion/lessons/q-<id>.ts` ＋ 合成 `public/audio/<id>/*`，**嚴禁修改 `registry.ts`、`catalog.ts`、`components/motion/*`**；由 Coordinator 統一註冊、測試與部署。
 
 ---

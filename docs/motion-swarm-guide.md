@@ -1,6 +1,8 @@
-# `/play` 微電影講解量產 Swarm 架構與啟動指引
+# `/play` 微電影講解量產 Swarm 架構與啟動指引（P2 圓形求角 · 27/27 已結案）
 
-本文件定義以 `/swarm` 並行量產 **`/play` 有聲幾何微電影** 的零衝突協作架構、**「11 圓的基本性質 · P2 純圓形求角（Type A 全 18 題）」** 完整三波排程，以及可直接複製啟動的下一波總控 Prompt。
+> ✅ **本系列已全數結案歸檔（27 / 27 全滿貫）**：以下歷史 Prompt 僅作紀錄。**撰寫任何新題目時，最新引擎原語與「智能連讀＋英文詞防誤讀（勿再全面逐字空格）」規範一律以 [`docs/motion-authoring-guide.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/motion-authoring-guide.md) 為準**；面積比例量產請見 [`docs/motion-ratio-swarm-guide.md`](file:///home/antigravity/Wilson-1218/Solve-It/docs/motion-ratio-swarm-guide.md)。
+
+本文件記錄以 `/swarm` 並行量產 **`/play` 有聲幾何微電影** 的零衝突協作架構與 **「11 圓的基本性質 · P2 圓形求角（Type A 18 題 ＋ Type B／雙圓 9 題 ＝ 全 27 題）」** 完成清單。
 
 ---
 
@@ -31,9 +33,9 @@
 
 ---
 
-## 三、MiniMax 配音額度與品質護欄（已納入 `f02c673` ＋ Wave M4 預檢升級）
+## 三、MiniMax 配音額度與品質護欄
 1. **固定聲線與語速**：全站統一 `Cantonese_ProfessionalHost（F)`、`speed = 1.0`（約 `1,200–1,500` 字元／題）。
-2. **先預檢再調 API**：`generate-motion-audio.mjs` 在發請求前會自動跑 [`CANTONESE_TTS_AVOID_WORDS`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts)（禁 `搵`/`揾`/`返`），並自動把所有 2–4 位幾何字母逐字空格拼讀（`角 D A E`）及下發 `Z -> zed` 港式讀音字典。
+2. **先預檢再調 API**：`generate-motion-audio.mjs` 在發請求前會自動跑 [`CANTONESE_TTS_AVOID_WORDS`](file:///home/antigravity/Wilson-1218/Solve-It/lib/motion/cantonese-tts-lexicon.ts)（禁 `搵`/`揾`/`返`），預設保持安全幾何點串自然連讀、僅對 `WORDLIKE_GEO_TOKENS` 英文詞陷阱自動加空格拆讀，並下發 `Z/zed`、`K/kay` 港式讀音字典。
 3. **局部重配省額度**：若 QA 只修某一段旁白，Worker 必須加 `--clip=<clipId>` 只重配該段，絕不整題重合成。
 4. **幾何視覺護欄（Wave M4 新增等弦記號與弧段支援）**：
    - 凡 $90^{\circ}$ 直角（半圓直角、切線垂直半徑）一律標 `rightAngle: true`，嚴禁畫成彎曲角弧。
